@@ -1,0 +1,121 @@
+/* 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu").
+   Ölçüm (7. kat, kart kalktıktan sonraki 14 sn): 31-33 gölgelendirici derleniyor, 86-97 doku yükleniyordu; 45 model hâlâ iniyordu. Sebep: ısınma işleri (674) XTICK'te,
+   XTICK ise kart açıkken donuk; hepsi ilk dövüşe kalıyordu. Ayrıca fps17 girişten 1,5 / 4 / 8 sn sonra bütün sahneyi yeniden tarayıp çiziyordu.
+   Şimdi aynı işler kartın altında, küçük dilimlerle: dosyalar → düşman bedenleri → efekt provası → dokular → sahne → ekran kartı → deneme kareleri.
+   Oyun sırasında yalnız yeni gelen malzeme ve doku, kare başına bir tane hazırlanır. Metinler 755'de. Yeni ışık yok, kayıt şeması değişmez. Kapatma: ?c754=0 */
+const AKICI754=(()=>{
+ const AK=!/[?&]c754=0\b/.test(location.search)&&typeof LOADCARD297!=='undefined'&&typeof renderer!=='undefined'&&!!renderer;
+ const S={on:0,pct:0,yazi:'',sicak:new WeakMap(),gor:new WeakSet(),kuy:[],fx:0,sayi:0,t:0,asama:[],inen:0,istek:0,son:0,kare:0};
+ const TS=AK?new THREE.Scene():null;if(TS)TS.matrixAutoUpdate=false;
+ const T=(a,b)=>T16(a,b),simdi=()=>performance.now(),kare=()=>new Promise(r=>requestAnimationFrame(r));
+ /* --- inen dosyalar: three.js'in bütün model ve resimleri bu yöneticiden geçer --- */
+ const LM=THREE.DefaultLoadingManager;
+ if(AK)for(const [ad,al] of [['itemStart','istek'],['itemEnd','inen']]){const f=LM[ad];LM[ad]=function(){S[al]++;S.son=simdi();return f.apply(this,arguments);};}
+ const bekleyen=()=>Math.max(0,S.istek-S.inen);
+ /* --- mahzende kullanılan modeller bir sonraki açılışta kale yüklenirken iner --- */
+ const KEY='km_glb754',ILK='Barrel_02 treasure_chest ceramic_vase_01 marble_bust_01 WoodenChair_01 rock_moss_set_01 lantern_chandelier_01 root_cluster_01 Chandelier_02 Lantern_01 stone_fire_pit wooden_lantern_01 dining_table drawer_cabinet moon_rock_01 moon_rock_02 moon_rock_03 stone_01'.split(' ');
+ const adlar=new Set();
+ function listeOku(){try{const L=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(L)&&L.length)return L.filter(x=>typeof x==='string'&&/^[\w/-]{2,60}$/.test(x)).slice(0,60);}catch(e){}return ILK;}
+ function listeYaz(){try{const L=[...adlar];if(L.length>8)localStorage.setItem(KEY,JSON.stringify(L.slice(-60)));}catch(e){}}
+ if(AK){const _l=loadGLB;loadGLB=function(ad){if(S.kat)adlar.add(ad);return _l.apply(this,arguments);};}
+ /* --- dokular --- */
+ const surum=t=>{try{return renderer.properties.get(t).__version;}catch(e){return -1;}};
+ const hazirDoku=t=>{const g=t.image;return !!g&&t.version>0&&surum(t)!==t.version&&!t.isRenderTargetTexture&&(g.complete===undefined||g.complete&&g.naturalWidth>0);};
+ function dokular(){const L=new Set(),kat=t=>{if(t&&t.isTexture&&hazirDoku(t))L.add(t);};const s=new Set();
+  try{tex17(scene,s);for(const k in GLBW)tex17(GLBW[k].scene,s);}catch(e){}
+  s.forEach(kat);for(const k in FX13.T)kat(FX13.T[k]);for(const k in VT)kat(VT[k]);return [...L];}
+ /* kuşanılan becerilerin görüntüsü, başka oyuncunun büyüsünü oynatan yolla (12_net, NET.cosm): hasar, mana ve bekleme yok; bu eşzamanlı blokta ses de başlamaz */
+ const yapildi=new Set();
+ function beceri(){const A=AudioScheduledSourceNode.prototype,B=AudioBufferSourceNode.prototype,a=A.start,b=B.start,h=HTMLMediaElement.prototype,pl=h.play,sv=[P.x,P.z,P.face,NET.cosm];
+  const sus=function(){};A.start=sus;B.start=sus;h.play=()=>Promise.resolve();NET.cosm=true;
+  const e0=Z.enemies.find(e=>!e.dead),boy=[];for(const k in Z)if(Array.isArray(Z[k]))boy.push([Z[k],Z[k].length]);if(e0){P.x=e0.x+2;P.z=e0.z;}const bx=P.x,bz=P.z;/* zincir ve halka efektleri yakında düşman ister */
+  try{for(const k of P.load){const sk=k&&SKILLS[k];if(!sk||yapildi.has(k)||/whirl|leap|dash|orbit|summon|corpse|totem|trap|buff/.test(sk.a))continue;yapildi.add(k);try{const s=skillInst(k);s.cosm=1;ARCH[sk.a](s,e0?{x:e0.x,z:e0.z}:{x:P.x+3,z:P.z});}catch(e){}P.x=bx;P.z=bz;}}
+  finally{for(const [L,n] of boy)if(L.length>n)L.length=n;A.start=a;B.start=b;h.play=pl;NET.cosm=sv[3];P.x=sv[0];P.z=sv[1];P.face=sv[2];}}
+ /* --- efekt provası: dövüşte ilk kez görünecek efektler yerin altında bir kez kurulup çizilir --- */
+ function prova(){const n0=fxl.length,x=P.x,y=-40,z=P.z,l=FX13.live;const dene=f=>{try{f();}catch(e){}};
+  dene(()=>flashFx(x,y,z,0xffffff,1,.2));dene(()=>ringFx(x,z,0xffffff,.4,1,.2,y));dene(()=>boltFx([[x,y,z],[x+1,y,z]],0xffffff,.1));
+  dene(()=>SPELL282.flare(x,y,z,1));dene(()=>SPELL282.wall(x,z,.2));
+  dene(()=>sparks(x,y,z,[[1,.9,.6]],6,1,.2,.05));dene(()=>smoke(x,y,z,2));dene(()=>YARIK460.draw({key:'s_ezici'},P.x,P.z,1,0,2));
+  const p0=PROJ.length,t0=TIMERS.length,m0=FX13.dec.length;
+  if(S.kat){dene(()=>decal13('rune',P.x,P.z,.01,1));dene(()=>decal13('frost',P.x,P.z,.01,1));beceri();}
+  const d0=DEB.length;for(const k of ['ice','gore','bone','stone','wood'])dene(()=>spawnDebris(x,y,z,0,0,0,k,0x777777));
+  /* aynı düşmandan dördü yan yana gelince kurulan toplu çizim (71) ve hedef dış hattı (fps17) */
+  if(S.kat&&SET.suru71!==false)dene(()=>suBuild71());
+  const e0=Z.enemies.find(e=>!e.dead&&e.rig&&e.rig.sk17&&e.rig.sk17[0]&&e.rig.sk17[0].skeleton);
+  if(e0)for(const kal of [.012,.015,.0175,.02])for(const say of [0,1])dene(()=>{const b=e0.rig.sk17[0],m=olSk17(0xffffff,kal);const h=new THREE.SkinnedMesh(b.geometry,m);h.bind(b.skeleton,b.bindMatrix);h.frustumCulled=false;TS.fog=scene.fog;TS.environment=scene.environment;TS.children=lights17().concat([h]);const o=m.transparent;m.transparent=!!say;try{renderer.compile(TS,camera);}finally{TS.children=[];m.transparent=o;}});
+  for(const k in FX13.n)dene(()=>spr13(k,x,y,z,1,.2));for(const k in VT){dene(()=>vSprite(x,y,z,k,0xffffff,1,.2));break;}
+  const ek=[];dene(()=>{for(let i=DN12.pool.length;i<24;i++){const s=dnSprite12('\u0000'+i,'#fff',0);ek.push(s);}});/* hasar sayılarının tuvalleri: ilk büyük dövüşte onlarcası birden kuruluyordu */
+  for(const s of ek){s.position.set(x,y,z);s.visible=true;scene.add(s);}
+  return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}for(let i=fxl.length-1;i>=n0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}fxl.length=n0;FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
+ /* --- ekran kartı gerçekten bitirdi mi --- */
+ async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
+  while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
+ const birlesecek=()=>{let n=0;for(const e of Z.enemies){const r=e.rig;if(r&&!r.sk17&&!r.gm&&!e.dead&&(r.p674|0)<=2&&r.root.parent&&!(typeof e.wound==='object'&&e.wound))n++;}return n;};
+ /* bölge değişince oyun döngüsünde malzemeleri yeniden işaretleyen taramalar (671 görsel, 680 dekor): işaret değişince program da değişir, o yüzden derlemeden önce */
+ function tara(){const z=Z;try{if(on671()){G671.z=z;G671.scan=0;G671.t=.4;G671.win=null;ton671(z);alan671(z);tara671(z);bosluk671(z);for(const e of z.enemies)if(!e.g671&&!e.dead&&e.rig)dusman671(e);tara671(z);}}catch(e){S.hata=String(e);}
+  try{if(DIYAR680.S.z!==z&&DIYAR680.kur){DIYAR680.S.z=z;DIYAR680.S.t=-1;DIYAR680.kur(z);}}catch(e){S.hata=String(e);}}
+ const yaz=(p,m)=>{S.pct=Math.max(S.pct,Math.round(p));if(m)S.yazi=m;if(S.goster)S.goster(S.pct,S.yazi);};
+ const say=(ad,t0)=>S.asama.push([ad,Math.round(simdi()-t0)]);
+ async function dilim(n,is,canli,p0,p1){/* is(i): tek parça; kare başına ~14 ms */let i=0;while(i<n&&canli()){const t=simdi();do{is(i++);}while(i<n&&simdi()-t<14);yaz(p0+(p1-p0)*i/n);await kare();}}
+ /* bölgenin o katta bulunmayan türleri: takviye ya da pusu ilk kez dövüşün ortasında gelince derleniyordu. Oturumda tür başına bir kez, geçici olarak kurulur, perde kalkmadan silinir. */
+ const TUR=new Set(),GEC=[];
+ async function turler(canli){const z=Z,A=ACTS[z.act];if(!A||!A.mobs)return;
+  if(z.boss){/* patron sahneye sonradan iner: bedeni o anda derlenmesin */const k='P'+z.act;if(TUR.has(k)||z.enemies.some(e=>e.boss)||!BOSS[A.boss])return;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,A.boss,P.x,P.z,0,{boss:true});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();return;}for(const e of z.enemies)TUR.add(z.act+e.t);
+  for(const t of A.mobs){if(!canli()||Z!==z)return;const k=z.act+t;if(TUR.has(k)||!ENEMY[t])continue;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,t,P.x,P.z,0,{});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();}}
+ function turSil(){for(const [z,e] of GEC){const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);const r=e.rig&&e.rig.root;if(r&&r.parent)r.parent.remove(r);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}GEC.length=0;}
+ async function isle(q,canli){try{await isle0(q,canli);}finally{turSil();}}
+ async function isle0(q,canli){
+  S.on=1;S.pct=0;S.asama=[];S.kat=Z&&Z.kind==='dungeon';let t=simdi();const z=Z,bas=t;
+  yaz(6,T('Yol açılıyor','Clearing the way'));
+  if(q.start&&!(typeof LOW!=='undefined'&&LOW))for(const ad of listeOku())try{loadGLB(ad);}catch(e){}
+  if(S.kat)for(const k in FX13.n)for(let i=0;i<FX13.n[k];i++)try{fxt13(k,i);}catch(e){}
+  /* 1 dosyalar: ilerleme oldukça bekle; 1,6 sn hiç dosya bitmezse ya da süre dolarsa geç */
+  {const cap=q.start?9000:5000,n0=S.inen,b0=Math.max(1,bekleyen());S.son=simdi();
+   while(canli()&&bekleyen()>0&&simdi()-t<cap&&simdi()-S.son<1600){yaz(8+32*Math.min(1,(S.inen-n0)/Math.max(b0,S.inen-n0+bekleyen())),T('Taşlar ve eşyalar yerine konuyor','Setting stone and furniture'));await kare();}}
+  try{METIN755.kat(Z);}catch(e){}
+  await kare();say('dosya',t);if(!canli()||Z!==z)return;
+  /* 2 düşman bedenleri */
+  t=simdi();if(S.kat)await turler(canli);
+  if(S.kat&&typeof birlesT674==='function'){const n=Math.max(1,birlesecek());P674.yeni=90;for(let i=0;i<60&&canli()&&birlesecek()>0;i++){yaz(40+12*(1-birlesecek()/n),T('Aşağıdakiler uyanıyor','Those below are stirring'));birlesT674();await kare();}}
+  if(S.kat){tara();await kare();}
+  say('beden',t);if(!canli()||Z!==z)return;
+  /* 3 efektler ve düşmanların saydam hâli */
+  t=simdi();yaz(54,T('Büyüler sınanıyor','Testing the spells'));await kare();let topla=null;
+  if(typeof efekt674==='function'){if(!S.fx){tut674();efekt674();S.fx=1;await kare();}
+   if(S.kat){P674.z=Z;P674.gor.clear();P674.bekle=0;P674.yeni=90;for(let i=0,o=-1;i<40&&canli()&&o!==P674.isin;i++){o=P674.isin;isit674(2);yaz(54+Math.min(12,i));await kare();}tut674();}}
+  say('efekt',t);if(!canli()||Z!==z)return;
+  /* 4 dekor birleştirme, dokular */
+  t=simdi();yaz(67,T('Duvarlar isleniyor','Dressing the walls'));if(S.kat){dec17(Z);await kare();}
+  /* bölge girişinde döngünün ilk yarım saniyesinde kurulanlar (toplu çizim 71, kalabalık 594, kapı ışığı 76, hava 678, gölge 680): kart altında kurulsun. Düşman ve oyuncu ilerlemez, hasar kapalıdır. */
+  {const x=P.x,y=P.z,h=P.hp;for(const dt of [.05,.25,.25]){for(const f of XTICK)try{f(dt);}catch(e){}await kare();if(!canli()||Z!==z)return;}P.x=x;P.z=y;P.hp=Math.max(P.hp,h);}
+  topla=prova();
+  try{
+   {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
+   say('doku',t);if(!canli()||Z!==z)return;
+   /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+  }finally{topla();}
+  await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
+  /* 6 deneme kareleri: üst üste üç kare düzgün akınca (ya da 1,8 sn) perde kalkar */
+  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi();while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi();iyi=n-o<40?iyi+1:0;o=n;}
+  say('deneme',t);S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
+ }
+ /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
+ function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])S.gor.add(m);});}
+ function artim(){S.kuy.length=0;scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(S.gor.has(m))continue;S.gor.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture&&hazirDoku(v))S.kuy.push(v);}if(!m.isShaderMaterial)S.kuy.push(o);}});}
+ function birIs(){const o=S.kuy.shift();if(!o)return;if(o.isTexture){if(hazirDoku(o))renderer.initTexture(o);return;}
+  if(!o.parent)return;const c=o.children;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);try{renderer.compile(TS,camera);}finally{TS.children=[];o.children=c;}}
+ if(AK){
+  const _w=warm17;warm17=function(){if(S.on&&!S.ben)return;/* kart açılırken istenen ilk ısınma: dosyalar gelmeden yapılırdı, isle() sonunda bir kez yapar */if(!S.on&&Z&&S.sicak.get(Z)){try{artim();}catch(e){}return;}const r=_w.apply(this,arguments);if(!S.on&&Z){S.sicak.set(Z,1);gordum();}return r;};
+  /* geç gelen dekor yoksa oyun ortasında yeniden birleştirme taraması yapılmaz */
+  const _d=dec17,dn=new WeakMap();dec17=function(z){if(z&&!S.on&&MODE==='play'&&S.sicak.get(z)&&dn.get(z)===S.inen)return;if(z)dn.set(z,S.inen);return _d.apply(this,arguments);};
+  /* doğan düşman, malzemesi işaretlendikten sonra bir kez derlenir (önce işaretsiz, sonra işaretli iki kez derleniyordu); kart altındaysa isle() yapar */
+  const _is=isit674;isit674=function(){if(on671()&&Z)for(const e of Z.enemies){const r=e.rig;if(r&&!e.dead&&e.m754!==(r.sk17||1)){e.m754=r.sk17||1;dusmanMat671(e);}}return _is.apply(this,arguments);};/* beden sonradan değişince (635) işaret derlemeden önce */
+  let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum)return;return _wr.apply(this,arguments);};
+  const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
+  XTICK.push(()=>{if(S.kuy.length&&!S.on)try{birIs();S.kare++;}catch(e){S.hata=String(e);}});
+  HAZIR297.kur({isle,metin:(q,d,n)=>{S.on=1;S.pct=0;try{METIN755.ac(q,d,n);}catch(e){console.warn('754 metin',e);}},dokun:()=>{try{METIN755.sonraki();}catch(e){}},
+   bitti:q=>{S.on=0;if(q&&q.start&&q.cut&&!(typeof LOW!=='undefined'&&LOW)){/* yeni oyun: açılış sahnesi oynarken mahzenin modelleri sırayla iner */const L=listeOku().slice();(function in_(){const ad=L.shift();if(!ad)return;const g=()=>setTimeout(in_,150);loadGLB(ad).then(g,g);})();}if(MODE==='play'&&Z&&!S.sicak.get(Z))requestAnimationFrame(warm17);try{METIN755.kapa();}catch(e){}FGOV.grace=Math.max(FGOV.grace,simdi()+2500);}});
+ }
+ return {S,AK,bekleyen,artim,dokular};
+})();
