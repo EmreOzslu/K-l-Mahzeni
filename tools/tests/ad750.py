@@ -127,7 +127,7 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("P.x=orta[0];P.z=orta[1];tam();adim(3);const e=dusman(2,0);e.max=e.hp=1e6;const n=PTR752.S.isin,l=P.lvl;for(let i=0;i<9&&P.lvl===l;i++)gainXp(xpNeed(P.lvl));const k=Math.hypot(...e.kb);adim(5);return [P.lvl-l,PTR752.S.isin-n,+k.toFixed(1),PTR752.sok()?.visible]")
         ok(r[0] == 1 and r[1] == 1 and r[2] > 2, f'18 seviye şok dalgası {r}'); await foto('18_seviye')
         # 12
-        r = await fn("bos();adim(60);SLOW=0;window.__yer=dropItem;const it=makeGear(6,4);it.rar=4;it._k=1;dropItem(it,P.x+1.6,P.z-.8);adim(9);__cb.splice(0).forEach(c=>{});const o=PTR752.S.ao,k=document.getElementById('kar752');return [PTR752.S.aniN,!!PTR752.sutun()?.visible,!!o,it.kind,it.rar,Z.ground.map(o=>o.kind+(o.it?.rar??''))]")
+        r = await fn("bos();adim(60);SLOW=0;const it=makeGear(6,4);it.rar=4;it._k=1;CAD418.fixed(it,P.x+1.6,P.z-.8);adim(9);__cb.splice(0).forEach(c=>{});const o=PTR752.S.ao,k=document.getElementById('kar752');return [PTR752.S.aniN,!!PTR752.sutun()?.visible,!!o,it.kind,it.rar,Z.ground.map(o=>o.kind+(o.it?.rar??''))]")
         ok(r[0] == 1 and r[1], f'12 eşsiz anı {r}')
         if FOTO:
             await fn("let k=document.getElementById('kar752');if(!k){k=document.createElement('div');k.id='kar752';document.body.appendChild(k);}const o=PTR752.S.ao,V=new THREE.Vector3(o.x,.4,o.z).project(camera);k.style.setProperty('--x',(V.x*50+50)+'%');k.style.setProperty('--y',(50-V.y*50)+'%');k.style.opacity=1;return 1"); await foto('12_essiz'); await fn("document.getElementById('kar752').style.opacity='';return 1")
