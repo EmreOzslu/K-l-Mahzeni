@@ -1,0 +1,31 @@
+diff --git a/src/js/cekirdek/10_main.js b/src/js/cekirdek/10_main.js
+index 2e0b8b1f..318fb9f1 100644
+--- a/src/js/cekirdek/10_main.js
++++ b/src/js/cekirdek/10_main.js
+@@ -182,6 +182,13 @@ function render(){contrastMobile610.value=activeContrast610()?1:0;if(composer){t
+ function previewTick(dt){T+=dt;if(MODE==='title'){const a=T*.08;camera.position.set(30+Math.sin(a)*18,12,26+Math.cos(a)*18);camera.lookAt(30,1,26);}
+  else if(MODE==='create'&&P&&P.rig){P.rig.yaw.rotation.y+=dt*.6;camera.position.set(30.2,2.4,20.5+5.6);camera.lookAt(30.2,1.1,20.5);torch.position.set(30.5,2.8,22.6);torch.intensity=2.2;
+   animRig(P.rig,dt,{spd:0,act:P.act,actT:P.actT,actDur:P.actDur,hurt:0,T});if(P.act){P.actT+=dt;if(P.actT>P.actDur)P.act=null;}if(!P.rig.gm)gmPlayer(0);if(P.rig.gm){if(!P.rig.gmCheer){P.rig.gmCheer=1;gmPlay(P.rig,'Spellcast_Raise',{once:true});setTimeout(()=>{if(P.rig&&P.rig.gm)gmPlay(P.rig,'Idle');},1600);}P.rig.gm.mixer.update(dt);}}}
++/* V9-A30 · Kendini onaran döngü: adımlar tek try içindeydi; biri hata verince arkasındakiler (mermi, tehlike, ganimet, çizim) her karede atlanıyor, oyun donmuş görünüyordu.
++   Her adım kendi başına korunur. Düşman adımı art arda 12 kare hata verirse bozuk düşman bulunup ödülsüz kaldırılır. İlk hata kayda düşer (99i ERR10). */
++const ONAR={n:{},ust:{},ayik:0};
++function adimV9(ad,f,a){try{const r=f(a);if(ONAR.ust[ad])ONAR.ust[ad]=0;return r;}catch(e){const k=ONAR.n[ad]=(ONAR.n[ad]||0)+1;ONAR.ust[ad]=(ONAR.ust[ad]||0)+1;if(k===1)console.error('onarım '+ad,e);
++ if(ad==='düşman'&&ONAR.ust[ad]>=12&&Z&&Z.enemies){ONAR.ust[ad]=0;ayiklaV9(f);}}}
++function ayiklaV9(f){const L=Z.enemies;for(let i=L.length-1;i>=0;i--){const e=L[i];if(!e||e.boss||e.lord)continue;let bad=false;Z.enemies=[e];try{f(.0001);}catch(_){bad=true;}Z.enemies=L;
++ if(bad){L.splice(i,1);ONAR.ayik++;try{e.dead=true;const r=e.rig&&e.rig.root;if(r&&r.parent)r.parent.remove(r);}catch(_){}}}}
+ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.min(.05,(now-last)/1000);
+  const sideways=typeof landscapeBlock87==='function'&&landscapeBlock87();
+  if(sideways&&!(MODE==='play'&&NET.on)){last=now;if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;return;}
+@@ -192,9 +199,9 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
+  if(MODE==='create')return; // the 2D folio never renders or updates the old class stage
+  if(MODE!=='play'){previewTick(raw);updateZoneAnim(raw);updateFx(raw);PA.update(raw);PN.update(raw);if(P)updateLights(raw,T);updateLabels();render();return;}
+  let dt=raw;if(!NET.on&&(panelOpen()||P.dead||BOON_OPEN)){dt=0;clearHoverClick();}if(MODE==='play')netTick(raw);if(HS>0){HS-=raw;dt*=.08;}else if(SLOW>0){SLOW-=raw;dt*=.3;}if(P.comboT>0)P.comboT-=raw;T+=dt;
+- if(dt>0){updatePlayer(dt);updateFlow(dt);updateEnemies(dt);updateAllies(dt);updateOrbits(dt);updateProj(dt);updateTele(dt);updateHaz(dt);updateEvents(dt);updateTimers(dt);updatePickups(dt);updateDebris(dt);updateDecals(dt);ambTick(dt);}
+- updateZoneAnim(dt);updateFx(dt);PA.update(dt);PN.update(dt);updateLights(raw,T);cam.zoom=lerp(cam.zoom,cam.zoomT||1,Math.min(1,raw*3));updateCamera(raw);updatePlayerVisual(dt||0);AIL283?.update();updateLabels();updateDN(raw);hud(raw);
+- mmT-=raw;if(mmT<=0){mmT=NET.on?.08:.2;drawMap();}try{drsTick(raw);}catch(e){}
++ if(dt>0){adimV9('oyuncu',updatePlayer,dt);adimV9('akış',updateFlow,dt);adimV9('düşman',updateEnemies,dt);adimV9('yoldaş',updateAllies,dt);adimV9('yörünge',updateOrbits,dt);adimV9('mermi',updateProj,dt);adimV9('uyarı',updateTele,dt);adimV9('tehlike',updateHaz,dt);adimV9('olay',updateEvents,dt);adimV9('sayaç',updateTimers,dt);adimV9('ganimet',updatePickups,dt);adimV9('kırıntı',updateDebris,dt);adimV9('iz',updateDecals,dt);adimV9('ortam',ambTick,dt);}
++ updateZoneAnim(dt);updateFx(dt);PA.update(dt);PN.update(dt);updateLights(raw,T);cam.zoom=lerp(cam.zoom,cam.zoomT||1,Math.min(1,raw*3));updateCamera(raw);updatePlayerVisual(dt||0);AIL283?.update();adimV9('etiket',updateLabels);adimV9('sayı',updateDN,raw);adimV9('hud',hud,raw);
++ mmT-=raw;if(mmT<=0){mmT=NET.on?.08:.2;adimV9('harita',drawMap);}try{drsTick(raw);}catch(e){}
+  }catch(err){console.error(err);}
+  if(!sideways)render();}
+ 
