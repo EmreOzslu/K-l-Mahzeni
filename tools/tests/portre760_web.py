@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""760 · Düşman gövdeleri bestiyar portresine benziyor mu? Gerçek oyunda dizilir, yakın ve oyun kamerasından çekilir.
+Kullanım: portre760_web.py oyun.html çıktı [--onc] [--parca=1/3] [--log]   (--onc: eski sürüm, yalnız görüntü)
+--log: kareleri günlüğe küçük JPEG olarak yazar (paket indirilemeyen ortam için)."""
+import base64,functools,glob,http.server,io,json,os,sys,threading,time
+from playwright.sync_api import sync_playwright
+KOK=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));HTML=open(sys.argv[1],'rb').read();OUT=sys.argv[2];ONC='--onc' in sys.argv;LOG='--log' in sys.argv;os.makedirs(OUT,exist_ok=True);hata=[]
+PC=next((a[8:] for a in sys.argv if a.startswith('--parca=')),'1/1').split('/')
+IDS=[x for x in sum(json.load(open(KOK+'/ops/cloudflare/account/bestiary-portfolio.json')),[])];BOS=['king','nun','kok','smith','bishop','ash_hask','ash_gisli']
+GR=[BOS[i:i+3] for i in range(0,7,3)]+[IDS[i:i+6] for i in range(0,len(IDS),6)]
+GR=[g for i,g in enumerate(GR) if i%int(PC[1])==int(PC[0])-1]
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+def ok(ad,v,ek=''):
+    print('✔' if v else ('·' if ONC else '✘'),ad,ek,flush=True)
+    if not v and not ONC: hata.append(ad)
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));srv.handle_error=lambda *a:None;threading.Thread(target=srv.serve_forever,daemon=True).start()
+INIT="""{let s=77;Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
+localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');localStorage.setItem('km2set',JSON.stringify({q:'high',sound:false,k21cin:false,lang:'tr'}));
+{const n=performance.now.bind(performance);window.__vt=null;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}"""
+KUR="""(()=>{const G=window;
+G.adim=n=>{const R0=render;render=()=>{};try{for(let i=0;i<n;i++){__vt+=33;__cb.length=0;loop(__vt);}}finally{render=R0;}__cb.length=0;return 1;};
+G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;MODE='play';P.dead=false;P.hp=ST.maxHp;};
+G.bos=()=>{for(const e of Z.enemies){e.dead=9;e.rig&&scene.traverse&&(e.rig.root.visible=false,e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root));}Z.enemies.length=0;};
+G.diz=(ids,ara)=>{bos();const n=ids.length;ids.forEach((t,i)=>{const x=orta[0]+(i-(n-1)/2)*ara,z=orta[1]-1.2;let e;
+ if(t==='ash_hask'||t==='ash_gisli'){e=spawnEnemy(Z,t==='ash_hask'?'brute':'knight',x,z,2);if(e){e.k557=t==='ash_hask'?1:2;e.guard=1;e.name=t==='ash_hask'?'Kapı Bekçisi Hask':'Çıkrıkçı Gisli';BESTIARY635.apply(e);e.rig.root.scale.setScalar(1.35);}}
+ else e=spawnEnemy(Z,t,x,z,0,BOSS[t]?{boss:true}:{});if(!e)return;e.rise=e.rise35=0;e.rise10=null;e.x=x;e.z=z;e.qa=t;e.spd=0;e.cd=99;});
+ for(let k=0;k<14;k++){for(const e of Z.enemies){e.cd=99;e.act=null;e.aggro=0;}adim(1);}
+ for(const e of Z.enemies){const i=ids.indexOf(e.qa);e.rig.root.position.set(orta[0]+(i-(n-1)/2)*ara,0,orta[1]-1.2);e.rig.yaw.rotation.y=.45;}
+ return Z.enemies.map(e=>[e.qa,e.rig.p760||e.rig.bestiary635||'']);};
+G.yakin=(ids,ara,boy)=>{const n=ids.length,w=ara*n;const a=camera.aspect,f=camera.fov;let d=Math.max(w/a,boy*1.25)/2/Math.tan(f*Math.PI/360);
+ const pr=P.rig.root.visible;P.rig.root.visible=false;const p0=camera.position.clone(),q0=camera.quaternion.clone();camera.position.set(orta[0],boy*.5+d*.30,orta[1]-1.2+d*.95);camera.lookAt(orta[0],boy*.47,orta[1]-1.2);camera.updateMatrixWorld();render();camera.position.copy(p0);camera.quaternion.copy(q0);P.rig.root.visible=pr;return 1;};
+return 1})()"""
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],executable_path=os.getenv('KM_CHROME') or None)
+    c=b.new_context(viewport={'width':1100,'height':500},service_workers='block')
+    c.route('**/*',lambda r:r.abort() if '127.0.0.1' not in r.request.url else (r.fulfill(body=HTML,content_type='text/html; charset=utf-8') if r.request.url.split('?')[0].endswith('/index.html') else r.continue_()))
+    pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:300]));pg.on('console',lambda m:js.append(m.type+': '+m.text[:500]) if (m.type in('error','warning') and any(k in m.text for k in ('760','Bestiyar','WebGLProgram','shader'))) else None)
+    pg.add_init_script(INIT);pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr',wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
+    pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
+    ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};startGame(newPlayer('sovalye','QA',0),true);1")
+    W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
+    pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")&&"+W,timeout=120000)
+    ev("FGOV.grace=Infinity;ON.add('die',()=>true,9999,'qa');P.lvl=12;calcStats();P.atl7={};for(let i=0;i<20;i++)P.atl7[i]='katedral';enterFloor(3,7);1")
+    pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===3\")&&"+W,timeout=120000);pg.wait_for_timeout(3500)
+    ev('window.__dur=1,1');pg.wait_for_timeout(1000);ev(KUR)
+    ev("__vt=performance.now();temiz();bos();adim(3);{const r=Z.rooms.slice(1).sort((a,b)=>b.w*b.h-a.w*a.h)[0];const q=freeSpot(Z,r.x+r.w/2,r.y+r.h/2);window.orta=[q.x,q.z];P.x=q.x;P.z=q.z+1.6;}adim(30);document.querySelector('#hud')?.classList.add('hide');1")
+    pg.add_style_tag(content='#hud,.lbl,#banner,#msgs,#lootlog,#ctx,#bb,#bpc12,.dn,#kat750,#kar752{visibility:hidden!important}')
+    say=0
+    def cek(ad):
+        global say
+        y=f'{OUT}/{ad}.jpg';pg.screenshot(path=y,type='jpeg',quality=80,timeout=90000);say+=1
+        if LOG:
+            v=base64.b64encode(open(y,'rb').read()).decode()
+            for i in range(0,len(v),6000): print(f'@@{ad}@@{v[i:i+6000]}',flush=True)
+    for g in GR:
+        bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
+        try: r=ev(f"temiz();diz({json.dumps(g)},{ara})")
+        except Exception as e: ok('dizildi '+g[0],False,str(e)[:300]);continue
+        ok('dizildi '+' '.join(g),len(r)==len(g) and (ONC or all(x[1] for x in r)),str([x[1] for x in r]))
+        ad=('patron_' if bs else 'dusman_')+g[0]
+        ev(f"yakin({json.dumps(g)},{ara},{boy})");cek(ad+'_yakin')
+        ev("render();1");cek(ad+'_oyun');print(f'{time.time()-t0:.1f} sn',ev("renderer.info.render.calls+' çizim '+renderer.info.render.triangles+' üçgen'"),flush=True)
+    ok('JS hatası yok',not js,str(js[:4]));b.close()
+print('portre760:',say,'kare','SORUN '+', '.join(hata) if hata else 'temiz');sys.exit(1 if hata else 0)
