@@ -195,7 +195,12 @@ function ringFx(x,z,col,r0,r1,life,y,op){
  const floor=Z?.kind==='dungeon'&&(y??.06)<=.18,alpha=floor?groundAlpha334(op||.9):(op||.9);
  const m=new THREE.Mesh(FXG.ring,fadeMat(floor?0xffffff:col,alpha,!floor));
  m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=alpha*(1-k);});}
-function flashFx(x,y,z,col,r,life){const m=new THREE.Mesh(FXG.sph,fadeMat(col,.8));m.position.set(x,y,z);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.3+k));o.material.opacity=.8*(1-k);});}
+/* 678 · parlama düz beyaz küre değil, kenarı yumuşak ışık lekesi (tek geçiş, kameraya dönük) */
+let PAR678=null;
+function parTex678(){if(PAR678)return PAR678;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.16,'rgba(255,255,255,.62)');g.addColorStop(.42,'rgba(255,255,255,.17)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return PAR678=new THREE.CanvasTexture(c);}
+const PG678=new THREE.PlaneGeometry(3.2,3.2);
+function flashFx(x,y,z,col,r,life){const M=fadeMat(col,.8,true,parTex678());M.side=THREE.FrontSide;const m=new THREE.Mesh(PG678,M);m.position.set(x,y,z);m.quaternion.copy(camera.quaternion);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.45+k*.75));o.material.opacity=.8*(1-k)*(1-k);});}
 function boltFx(pts,col,w,fork=false,conceal=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
  if(fork){for(let i=0;i<pts.length-1;i++){
   const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[2]-a[2],d=Math.hypot(dx,dz);
