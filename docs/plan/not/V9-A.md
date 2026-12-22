@@ -22,3 +22,4 @@
 - Bekliyor: A28. `297_yukleme.js` DOT-JACK-FRAME-IMPACT kilidinde. Sahne hazır olsa da kart sabit 3,15 sn duruyor. `V9-A28.patch` en az 0,9 sn'ye indirir; uygulanmadı, denenmedi. 12 sn'lik oyun açılışı bilerek konmuş (473), dokunulmadı.
 - B oturumuna: `ad712.py` kart kapanmadan vuruyor (297 kart açıkken hasarı keser), hıza göre kırmızı/yeşil oynar; `kat()` kartın kapanmasını beklemeli. "bahçe" satırı main'de de 3'te 1 kırmızı (kese yeri rastgele).
 - Dosyalar: 674, 08_events, 149, 673, 63_innov, 684 css, `tools/tests/dalga3.py`, `panel684.py`.
+- Yayın düzeltmesi: 711'deki dördüncü `P.noMana` satırı web paketleyicisini durduruyordu (`c00b2bcb` ve `d9fa1252` web yayını kırmızı). `action-cues.mjs` beklentisi 4 oldu. Göndermeden önce `ops/cloudflare/assemble.mjs` yerelde çalıştırılmalı.

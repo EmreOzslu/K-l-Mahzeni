@@ -8,7 +8,7 @@ const hooks=[
   [
     "P.noMana=1.5;}return false;",
     "sfx('ui_ashResource');P.noMana=1.5;}return false;",
-    3
+    4
   ],
   [
     " if(sampleLayer(k))return;\n switch(k){",
