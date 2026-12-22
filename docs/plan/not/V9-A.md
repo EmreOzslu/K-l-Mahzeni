@@ -43,3 +43,9 @@
 - Test: `isik678.py [ön ek] [yer]`. Yazılımsal çizimde +%2–7 (katlar birebir aynı değil). Cihazda ölçülmedi. LOW'da 678 kapalı.
 - 673: kahraman modeli inmeden çanta açılırsa resim çizilmiyor ve bir daha denenmiyordu; model gelene dek 0,4 sn'de bir dener.
 - Derleme süresi ve program sayısı artmadı (142 / 174 program).
+
+## Referans bedenler oyunda (2026-12-22)
+- `686_yeni_beden.js`: yeni gövde ve başlangıç kıyafeti ayrı GLB, 170'in klonuna aynı kemiklerle takılır. Eski taban `visible` kalır, katmandan çıkar (540/546/553/388 ölçü olarak okuyor). Geri dönüş: `SET.yb686=false` ya da `?yb686=0`.
+- Zırh, eldiven, çizme, başlık giyilince karşılık gelen yeni parça gizlenir; cadıda başlıkla yalnız topuz ve örgü gizlenir.
+- 177: Thyra cadının eski tabanını giydiği için katmanı geri açılır.
+- Test `tools/blender/taban/oyun_test.py [ön ek] [sınıf] [dur,arka,yuz,kos,vur,zirh,kask]`. Cihazda ölçülmedi.

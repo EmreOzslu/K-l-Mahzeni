@@ -27,7 +27,10 @@ Yazı tipi:
 - Cinzel (Natanael Gama), SIL Open Font License 1.1: assets/fonts/cinzel-latin.woff2, cinzel-latinext.woff2 (Google Fonts alt kümeleri; çevrimdışı APK için gömülü).
 - Deri ayrıntı dokuları assets/tex/nc_skin_e0..e3 (renk/normal/pürüzlülük): Emre'nin sağladığı yüz atlaslarının alın bölgesinden tools/deri.py ile türetildi.
 
+Kül Şövalyesi ve Fırtına Cadısı yeni gövdeleri (assets/hero/sovalye_yeni.glb, cadi_yeni.glb, 2026-12-22): beden MakeHuman/MPFB2 (CC0), deri dokusu MakeHuman sistem varlıkları (CC0); kıyafet, saç ve diğer dokular tools/blender/taban/referans ile Blender'da proje içinde üretildi.
+
 ## Eşleme (tools/lisans.py)
+- `hero/*_yeni.glb` · MakeHuman/MPFB2 beden ve deri (CC0) + proje içi Blender üretimi (tools/blender/taban/referans)
 - `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
 - `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
 - `muzik/han457.mp3` · Proje için özgün, tools/han_muzik457.py ile prosedürel; dış örnek yok

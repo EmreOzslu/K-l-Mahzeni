@@ -22,10 +22,10 @@ for k,(p,n) in enumerate(samp(1100,hm)):  # az sayıda serbest tel
     rn=random.Random(9000+k);fl,top,fr=akis(p);A.extend(tutam(dalga(p,rn,mix3(.03,.08,top)*rn.uniform(.6,1.1),mix3(.003,.014,top)*rn.uniform(.5,1.25),1.2,fl+V(rn.gauss(0,.15),rn.gauss(0,.12),rn.gauss(0,.1))),rn,4,.0014,.7,5,.0008))
 # beyaz tutam: ayrımdan yükselir, kavis çizip alna düşer
 def pr_(k,rn):
-    f=k/21;a=yz(-.010-.014*f,.057+.002*f);b=yz(-.030-.008*(1-f)+rn.gauss(0,.0008),.030+.004*f);t=.018+.006*f
+    f=k/21;a=yz(-.010-.014*f,.057+.002*f);b=yz(-.026-.016*(1-f)+rn.gauss(0,.0018),.028+.012*f*rn.uniform(.6,1.3));t=.018+.006*f
     return spl([tuple(q) for q in(a+V(0,.010,.001),a+V(-.002,-.003,.013),a+V(-.008,-.011,t),a+V(-.019-.003*f,-.013,t*.72),b+V(-.006,-.012,.010),b+V(-.003,-.0085,.002),b+V(.003,-.0065,-.006),b+V(.0085,-.0055,-.0105)+V(rn.gauss(0,.0012),0,rn.gauss(0,.0015)))],52)
 for k in range(22):
-    rn=random.Random(400+k);(A if k in(5,13) else W).extend(tutam(pr_(k,rn),rn,46,.0016,.35,6,.0009))
+    rn=random.Random(400+k);(A if k in(5,13) else W).extend(tutam(pr_(k,rn),rn,46,.0021,.42,6,.0013))
 for k in range(9):
     rn=random.Random(460+k);p=yz(-.013-.0009*k,.058);W.extend(tutam(dalga(p,rn,.070,.0150,1.,V(-.12,.95,.35)),rn,40,.0018,.25,5,.0006))
 for x0,x1,z1 in((.018,.034,.040),(-.044,-.058,.018)):
@@ -38,7 +38,11 @@ def bmk(c):
 def bmk2(c):
     m=bmk(c)&(c[:,1]<hy-.030);x=np.abs(c[:,0]);z=c[:,2]-e.z;return m|((x<.033)&(x>.0004)&(z<-.0585-.14*x)&(z>-.0695-.22*x)&(c[:,1]<e.y+.014)&~((x/.0285)**2+((z+.0762)/.0088)**2<1))|((x>.025)&(x<.037)&(z<-.062)&(z>-.10)&(c[:,1]<e.y+.02))
 boya('sakd',bmk2,9);cs=[];gr=[]
-for p,n in samp(40000,bmk2):
+_S=samp(46000,bmk2);_Q=np.array([tuple(p) for p,_ in _S]);_ic=np.zeros(len(_S))
+for dy,dz in((0,.006),(-.007,.004),(.006,.004),(0,.011),(-.012,.006)):
+    _ic+=bmk2(_Q+np.array([0,dy,dz]))/5.
+for (p,n),_k in zip(_S,_ic):
+    if R.random()>.12+.95*_k:continue
     z=p.z-e.z;chin=math.exp(-(p.x/.030)**2)*sst(-.080,-.100,z);mu=math.exp(-((z+.062)/.008)**2)*(abs(p.x)<.04);L=(.0032+.0050*chin+.0026*mu)*R.uniform(.6,1.25)*(.55+.45*(1-sst(-.05,.0,z)));sx=1 if p.x>0 else -1
     d=(n*.42+(V(sx*.9,-.05,-.55) if mu>.4 else V(p.x*1.6,-.10,-1.))+V(*(R.gauss(0,.22) for _ in range(3)))).normalized();q=[tuple(p+d*L*t-n*L*.26*t*t+V(-p.x*.14*t*t*chin,0,0)) for t in(0,.3,.6,.85,1)];(gr if R.random()<(.06 if chin>.4 else .015) else cs).append(q)
 strands('Sakal',cs,.00011,hairmat('SakM',lin(0x120d0b),.35),.3);strands('SakalKir',gr,.00011,hairmat('SakG',lin(0x8b8680),.35),.3)

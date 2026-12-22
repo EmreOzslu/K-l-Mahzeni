@@ -1,4 +1,4 @@
-DK=deri('Deri',0x46301f,.6,.7);DKo=deri('DeriKoyu',0x32241b,.45);DB=deri('Cizme',0x3b2a20,.5,.8);IP=kumas('Iplik',0x9a7a55,weave=900);KA=kumas('Kapitone',0x302f2d,0x453a30,z0=.90);PN=kumas('Pantolon',0x2b2a29,0x4a3f35,z0=.45);KR=kumas('Bordo',0x4f1c1b,weave=430,ton=1.45);KR2=kumas('BordoIc',0x4f1616,0x3a2018,z0=.80);SARG=kumas('Sargi',0xb0a28e,weave=600);CE=celik('Celik',0x7a766f,.46);CK=celik('CelikKoyu',0x5c5955,.46,.35);PR=gold('Pirinc',0x86704a,.38);KMR=celik('Percin',0x5a5248,.4)
+DK=deri('Deri',0x46301f,.6,.7);DKo=deri('DeriKoyu',0x32241b,.45);DB=deri('Cizme',0x3b2a20,.6,.8,.68);IP=kumas('Iplik',0x9a7a55,weave=900);KA=kumas('Kapitone',0x302f2d,0x453a30,z0=.90);PN=kumas('Pantolon',0x2b2a29,0x4a3f35,z0=.45);KR=kumas('Bordo',0x4f1c1b,weave=430,ton=1.45);KR2=kumas('BordoIc',0x4f1616,0x3a2018,z0=.80);SARG=kumas('Sargi',0xb0a28e,weave=600);CE=celik('Celik',0x7a766f,.46);CK=celik('CelikKoyu',0x5c5955,.46,.35);PR=gold('Pirinc',0x86704a,.38);KMR=celik('Percin',0x5a5248,.4)
 EL=deri('Eldiven',0x231d1a,.35)
 # --- kapitone ceket (gövde + kol)
 nk=J['neck_01'][0]
@@ -16,7 +16,7 @@ H0=bvh(gv);kap(gv)
 # --- pantolon
 pt=P(plate(['pelvis','thigh','calf'],.011,PN,th=.0025,sm=8,name='Pantolon',cuts=[(V(0,0,1.17),V(0,0,-1)),(V(0,0,.36),V(0,0,1))]))
 hp=bvh(pt)
-hdis(pt,lambda c,n:.0105*nz3(V(c.x*8,c.y*8,c.z*21),1)*(1-sst(.72,.95,c.z)*.6)+.0065*nz3(V(c.x*17+c.z*9,c.y*15,c.z*26),1)+.004*sst(.40,.36,c.z),2)
+hdis(pt,lambda c,n:.0058*nz3(V(c.x*8,c.y*8,c.z*21),1)*(1-sst(.72,.95,c.z)*.6)+.0036*nz3(V(c.x*17+c.z*9,c.y*15,c.z*26),1)+.004*sst(.40,.36,c.z),2)
 def eks(b,z):
     h,t=J[b];u=(h.z-z)/(h.z-t.z);return h+(t-h)*u
 # --- çizmeler
@@ -123,10 +123,10 @@ for k in range(1,-1,-1):
     if k==0:
         for v in bm.verts:v.co+=v.normal*(.0022*nz3(v.co,24)+.0012*nz3(v.co,55))
     bm.to_mesh(o.data);bm.free();P_(temiz(o,.004,CK));P(tube(ornek(rm_,.008,k==0),.0036 if k==0 else .0026,CE,4,cyc=k==0))
-YR=kumas('Yarik',0x6a1f14)
+YR=kumas('Yarik',0x7c2416)
 for du in(-.0,.085):  # pençe izleri
-    q=[pol(.655+du-.15*t,.26+.40*t)+V(-.0,-.0055,.0036) for t in np.linspace(0,1,14)];P(tube(q,.0046,YR,4,taper=lambda u:math.sin(3.14*min(1,max(0,u*.96+.02)))**.7));
-    for s_ in(1,-1):P(tube([p+V(.0040*s_,-.0012,.0022) for p in q],.0017,CE,3,taper=lambda u:.4+math.sin(3.14*u)))
+    q=[pol(.655+du-.15*t,.26+.40*t)+V(-.0,-.0055,.0036) for t in np.linspace(0,1,14)];P(tube(q,.0062,YR,4,taper=lambda u:math.sin(3.14*min(1,max(0,u*.96+.02)))**.7));
+    for s_ in(1,-1):P(tube([p+V(.0056*s_,-.0012,.0022) for p in q],.0017,CE,3,taper=lambda u:.4+math.sin(3.14*u)))
 percin([(pol(u,v)+V(0,-math.sin((u-.5)*2.75),math.cos((u-.5)*2.75))*.0045,V(0,-math.sin((u-.5)*2.75),math.cos((u-.5)*2.75))) for u,v in((.07,.15),(.07,.45),(.12,.80),(.93,.15),(.93,.45),(.88,.8))],PR,.0048)
 # --- önkol: sargı, deri kolluk, kayışlar, parmaksız eldiven
 for s in 'lr':
@@ -185,10 +185,9 @@ for u in(.14,.86):dikis([sark(u,v)+V(0,-.005,0) for v in np.linspace(.01,.92,80)
 percin([(sark(.5,v)+V(0,-.0045,0),V(0,-1,0)) for v in(.15,.21,.27,.33)],PR,.0026)
 # --- çanta
 c,n=at(268,362,Hs);n=V(-.55,-.85,0).normalized();cc=etek(-1.02,.30,.46,.012,0);canta(cc+V(-.012,-.012,0),n,.108,.130,.046,DK,PR)
-for dx in(-.028,.028):
-    t=V(0,0,1).cross(n);p=cc+t*dx+n*.018;P(serit_:=tube([p+V(0,0,.05),p+V(0,0,.085)+n*.012,p+V(0,0,.115)+n*.012],.006,DKo,4))
+askilar(cc+V(-.012,-.012,0),n,.130,(-.028,.028),DKo)
 # sol kalçada küçük kılıf
-canta(etek(1.32,.16,.46,.010,0),V(.97,-.25,0),.040,.070,.018,DKo,PR)
+c3=etek(1.32,.16,.46,.010,0);canta(c3,V(.97,-.25,0),.040,.070,.018,DKo,PR);askilar(c3,V(.97,-.25,0),.070,(0,),DKo)
 # --- boyun atkısı: iç içe dökümlü halkalar + sırta düşen yırtık uç
 nb=V(0,J['neck_01'][0].y-.002,0)
 def atki(i,n_,seed):
