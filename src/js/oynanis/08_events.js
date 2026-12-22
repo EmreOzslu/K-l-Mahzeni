@@ -4,6 +4,12 @@ const RCOL=[0xd6d6d6,0x8f8fff,0xffef6a,0xff8a24,0xd4a35a,0x3dffd0];
 function labelText(it){if(it.kind==='gear'&&it.unid)return it.rar===4?'Eşsiz '+it.base:it.base;return it.name;}
 function groundLabel(o,text,cls){const el=document.createElement('div');el.className='lbl '+cls;el.textContent=text;
  el.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(dist(o.x,o.z,P.x,P.z)<1.6)pickup(o,true);else if(ev.pointerType==='mouse'||dist(o.x,o.z,P.x,P.z)<14)walkToGround(o);else msg('Çok uzak');});LBL.appendChild(el);o.el=el;}
+/* V9-A23: nadir ve üstü parça düştüğü yerden yay çizip yana iner, yere çarpınca bir kez seker; eşsiz ve mitikte an yavaşlar */
+function yayla08(o){const r=o.it.rar;if(o.it.kind!=='gear'||r<2)return;
+ for(let i=0;i<6;i++){const a=R(0,6.28),d=R(.9,1.5),x=o.x+Math.cos(a)*d,z=o.z+Math.sin(a)*d;if(blocked(x,z,.3)||blocked((x+o.x)/2,(z+o.z)/2,.3))continue;o.sx=o.x;o.sz=o.z;o.x=x;o.z=z;break;}
+ o.vy=5.4+r*.5;o.uc=(o.vy+Math.sqrt(o.vy*o.vy+36*o.y))/18;o.sek=r>=3?2:1;if(r>=4&&!NET.on)slowmo(.45);}
+function carp08(o){const r=o.it.rar;if(o.sx!=null){o.g.position.x=o.x;o.g.position.z=o.z;o.sx=null;}
+ if(o.sek===2||o.sek===1){const ilk=o.sek>0;o.sek=-1;if(r>=3){o.vy=2.7;shake(.08);}ringFx(o.x,o.z,RCOL[r],.2,r>=4?2.4:1.3,.4,.05,.55);if(ilk&&r>=3)sfx('clang');}}
 function popIn(o,h){o.vy=R(3,4.5);o.y=.6;o.h=h||0;}
 /* Ganimet kaynağı yalnız eşya gerçekten zemine konurken okunur; kayda yazılmaz. */
 let wardenDropOrigin08=null;
@@ -11,7 +17,7 @@ function withWardenDropOrigin08(origin,fn){const previous=wardenDropOrigin08;war
 function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=lerp(z,P.z,.5);}const g=new THREE.Group();const col=it.kind==='support'?0x5fe0c8:it.kind==='charm'?0x9fe8ff:it.kind==='waystone'?0xb0c8d8:RCOL[it.rar];
  const b=mesh(RG.box,mkMat(col,{e:col,ei:.35,nomap:1}),g,0,.08,0,it.kind==='gear'?.3:.22,.1,it.kind==='gear'?.42:.22);b.rotation.y=R(0,3);
  if(it.kind!=='gear'||it.rar>0){const my=it.rar===5;const op=it.rar>=3?.75:.42;const bm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,my?9:it.rar>=3?3:1.6,6,1,true),fadeMat(my?0x0e7a60:col,my?.32:op));bm.userData.own=1;bm.position.y=my?4.5:it.rar>=3?1.5:.8;bm.scale.set(my?3:it.rar>=3?2.4:1.2,1,my?3:it.rar>=3?2.4:1.2);g.add(bm);g.userData.bm=bm;}
- g.position.set(x,0,z);Z.group.add(g);const o={kind:'item',it,g,x,z,t:0};popIn(o);groundLabel(o,labelText(it),rarCls(it));Z.ground.push(o);
+ g.position.set(x,0,z);Z.group.add(g);const o={kind:'item',it,g,x,z,t:0};popIn(o);yayla08(o);groundLabel(o,labelText(it),rarCls(it));Z.ground.push(o);
  const dr=it.kind==='gear'?it.rar:it.kind==='waystone'?2:1;sfx('drop'+dr);
  if(it.kind==='gear'&&it.rar>=3){rumble(.3,.9,160);setTimeout(()=>rumble(.8,.3,220),200);}
  if(it.rar===5&&it.kind==='gear')myDropFx(x,z);else if(it.rar===4&&it.kind==='gear'){msg('<span class="r4">Eşsiz eşya düştü!</span>');shake(.25);flashFx(x,1.5,z,0xd4a35a,2.5,.5);}else if(it.rar===3&&it.kind==='gear'){msg('<span class="r3">Efsanevi eşya düştü!</span>');shake(.2);flashFx(x,1.5,z,0xff8a24,2.5,.5);}
@@ -118,7 +124,7 @@ function pickup(o,manual){const i=Z.ground.indexOf(o);if(i<0)return;
  removeGround(i);}
 function updatePickups(dt){if(!Z)return;if(P.fullWarn>0)P.fullWarn-=dt;
  for(let i=Z.ground.length-1;i>=0;i--){const o=Z.ground[i];o.t+=dt;
-  if(o.vy!=null){o.vy-=18*dt;o.y+=o.vy*dt;if(o.y<=0){o.y=0;o.vy=null;}o.g.position.y=o.y;}
+  if(o.vy!=null){o.vy-=18*dt;o.y+=o.vy*dt;if(o.sx!=null){const k=Math.min(1,o.t/o.uc);o.g.position.x=o.sx+(o.x-o.sx)*k;o.g.position.z=o.sz+(o.z-o.sz)*k;}if(o.y<=0){o.y=0;o.vy=null;if(o.sek>0)carp08(o);}o.g.position.y=o.y;}
   if(o.kind==='orb')o.g.position.y=(o.y||0)+Math.sin(o.t*3)*.08;
   if(o.kind==='cur'||o.kind==='mat'){o.g.children[0].rotation.y+=dt*2;}
   if(o.g.userData.bm)o.g.userData.bm.material.opacity=(o.it.rar>=3?.6:.35)+Math.sin(o.t*3)*.12;if(o.it&&o.it.rar===5&&chance(.7))PA.emit(o.x+R(-.3,.3),R(.1,.6),o.z+R(-.3,.3),R(-.2,.2),R(1,2.6),R(-.2,.2),R(.4,.9),R(.08,.2),C_MY,-.4,1,0);

@@ -18,6 +18,22 @@ function tut674(){const L=renderer.info.programs;if(!L)return;for(const p of L)i
 if(!P674.off&&typeof renderer!=='undefined'&&renderer){const C0=renderer.compile;
  renderer.compile=function(){const h=typeof composer!=='undefined'&&composer&&composer.renderTarget1;if(!h)return C0.apply(this,arguments);
   const eski=renderer.getRenderTarget();renderer.setRenderTarget(h);try{return C0.apply(this,arguments);}finally{renderer.setRenderTarget(eski);}};}
+/* V9-A29: kata girişteki ısınma çizimi (warm17) ekrana çiziyordu; bütün sahne ikinci kez, hiç kullanılmayan renk uzayıyla derleniyordu.
+   Aynı çizim birleştiricinin hedefinde tek piksele yapılır; hedef sonraki karede zaten baştan çizilir. */
+if(!P674.off&&typeof warm17==='function'&&typeof renderer!=='undefined'&&renderer){const w0=warm17;
+ warm17=function(){const h=typeof composer!=='undefined'&&composer&&composer.renderTarget1;if(!h)return w0.apply(this,arguments);
+  const eski=renderer.getRenderTarget(),t=h.scissorTest,s=h.scissor.clone();h.scissorTest=true;h.scissor.set(0,0,1,1);renderer.setRenderTarget(h);
+  try{return w0.apply(this,arguments);}finally{h.scissorTest=t;h.scissor.copy(s);renderer.setRenderTarget(eski);}};}
+/* Kare hızı düşünce kademe (69, 145) birleştiriciyi tümden kaldırıyordu: çizim hedefi değişince bütün sahne o anda yeniden derlenir, donma tam yavaşlarken gelirdi.
+   Birleştirici kalır, yalnız parlama geçidi kapanır; 2. kademeden sonra çoklu örnekleme de bırakılır. */
+if(!P674.off&&typeof fgApply==='function'){const f0=fgApply;
+ fgApply=function(){const r=f0.apply(this,arguments);try{
+  const geri=!composer&&FGOV.comp;if(geri){composer=FGOV.comp;FGOV.comp=null;}
+  if(composer){for(const p of composer.passes)if(p.isUnrealBloom674||(p.isUnrealBloom674=THREE.UnrealBloomPass&&p instanceof THREE.UnrealBloomPass))p.enabled=FGOV.lv<1;
+   const A=composer.renderTarget1,B=composer.renderTarget2;if(P674.ms==null)P674.ms=A.samples||0;const n=FGOV.lv>=2?0:P674.ms;
+   if(A.samples!==n){A.samples=B.samples=n;A.dispose();B.dispose();}
+   if(geri){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}}
+ }catch(e){P674.fgHata=String(e);}return r;};}
 /* 3 · Ölürken saydamlaşan düşman yeni program ister: iki hali de kata girişte derlenir */
 const SC674=new THREE.Scene();SC674.matrixAutoUpdate=false;
 function isit674(cok){
