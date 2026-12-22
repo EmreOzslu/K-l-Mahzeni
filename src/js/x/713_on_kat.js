@@ -144,7 +144,7 @@ const KAT713=(()=>{
    if(S0.run>0){S0.run-=dt;const f=flow[S0.x],a=Math.min(1,(1.5-S0.run)/.35);f.scale.y=24*a;f.position.z=36+12*a;if(S0.run<=0){f.visible=false;S0.hold=0;}}
    for(let i=0;i<2;i++){const w=(i===S0.i&&S0.t<1.5)||(S0.run>0&&i===S0.x)?.75:0;pot[i].rotation.x+=(w-pot[i].rotation.x)*Math.min(1,dt*3);}
    if(!nr)return;S0.t-=dt;if(S0.t<=0&&S0.run<=0){const x=lane[S0.i],i=S0.i;S0.i=1-S0.i;S0.t=6;
-    tele({shape:'rect',x,z:36,ang:0,w:2.7,len:23,delay:1.35,dmg:9*zoneMul(z).dmg,el:'fire',own:'e',src:null,col:0xff7020,onRes:()=>{if(Z!==z)return;S0.run=1.5;S0.x=i;flow[i].visible=true;flow[i].scale.y=.01;sfx('fire');shake(.25);
+    tele({shape:'line',x,z:36,ang:0,w:2.7,len:23,delay:1.35,dmg:9*zoneMul(z).dmg,el:'fire',own:'e',src:null,col:0xff7020,onRes:()=>{if(Z!==z)return;S0.run=1.5;S0.x=i;flow[i].visible=true;flow[i].scale.y=.01;sfx('fire');shake(.25);
      if(host())for(const e of z.enemies)if(!e.dead&&Math.abs(e.x-x)<1.6+e.r&&e.z>35.5&&e.z<60)crush(e,.7);}});}};},
  /* 25 · gözlemevi: dönen ışık kimi görürse yakar. Sütunun arkası karanlıktır. Merceği muhafıza çevir. */
  25(z,k){const M=k.M,c=[40,45];const g=new THREE.Group();g.position.set(40,0,45);g.userData.dyn=1;mesh(RG.cyl,M.bronze,g,0,1.9,0,.5,3.4,.5);const tb=mesh(RG.cyl,M.bronze,g,0,3.3,1.1,.55,2.8,.55);tb.rotation.x=Math.PI/2;mesh(RG.sph,pm().beam,g,0,3.3,2.5,.6,.6,.2);
@@ -194,7 +194,7 @@ const KAT713=(()=>{
   const S0={cd:0,n:0};const cans=[[33,54.4,0],[47,54.4,0],[33,45.6,Math.PI],[47,45.6,Math.PI]];
   for(const[x,q,a]of cans){const g=new THREE.Group();g.position.set(x,0,q);g.rotation.y=a;g.userData.dyn=1;mesh(RG.box,M.woodD,g,0,.35,-.1,.7,.5,1.1);const b=mesh(RG.cyl,M.bronze,g,0,.78,.25,.24,1.7,.24);b.rotation.x=Math.PI/2;z.group.add(g);
    const it=act(z,x+1.1,q+Math.cos(a)*.5,T('Topu ateşle','Fire the cannon'),i=>{if(z.t713<(i.cd||0)){line('Namlu daha soğumadı.','The barrel is still hot.');return;}i.cd=z.t713+9;sfx('clang');line('Fitil yanıyor…','The fuse is lit…');
-    const f=Math.cos(a);tele({shape:'rect',x,z:q+f*1.2,ang:a,w:3.4,len:14,delay:1.1,dmg:12*zoneMul(z).dmg,el:'fire',own:'e',src:null,col:0xffb040,onRes:()=>{if(Z!==z)return;sfx('boom');shake(.9);hitstop(.08);g.position.z=q-f*.6;after(.5,()=>{g.position.z=q;});smoke(x,1,q+f*1.6,LOW?6:14,[.5,.5,.5],1.6,1.4);for(let j=1;j<5;j++)fireBurst(x,.4,q+f*(1+j*3),.8);
+    const f=Math.cos(a);tele({shape:'line',x,z:q+f*1.2,ang:a,w:3.4,len:14,delay:1.1,dmg:12*zoneMul(z).dmg,el:'fire',own:'e',src:null,col:0xffb040,onRes:()=>{if(Z!==z)return;sfx('boom');shake(.9);hitstop(.08);g.position.z=q-f*.6;after(.5,()=>{g.position.z=q;});smoke(x,1,q+f*1.6,LOW?6:14,[.5,.5,.5],1.6,1.4);for(let j=1;j<5;j++)fireBurst(x,.4,q+f*(1+j*3),.8);
      if(host())for(const e of z.enemies)if(!e.dead&&Math.abs(e.x-x)<1.9+e.r&&(e.z-q)*f>0&&(e.z-q)*f<15.5)crush(e,1.01);if(S0.n++===3)loot(z,cx,cz+5,3);}});});}
   lore557(z,66,23.5,T('Kaptan mezarı',"Captain's grave"),T('“Son dört gülleyi saklayın, dedim. Buz için değil. Gelenler için.”','“Save the last four shots, I said. Not for the ice. For what is coming.”'));},
  /* 45 · körük: ızgaralar sırayla nefes verir; tek ve çift sıralar. Körüğü kırarsan susar. */
@@ -205,7 +205,7 @@ const KAT713=(()=>{
   lore557(z,68,34.5,T('Adak taşı','Offering stone'),T('“Tek nefes alır, çift nefes verir. İkisinin arasında dua edilir.”','“The odd breathe in, the even breathe out. Between the two, one prays.”'));
   return dt=>{const n=bl.reduce((a,b)=>a+(b.dead?0:1),0);for(const b of bl)if(!b.dead){const u=.5+.5*Math.sin(z.t713*2.2);b.t.position.y=1.05+u*.55;b.c.scale.y=.6+u*.6;}
    if(!n||!inR(r,P.x,P.z,-1)||P.dead)return;S0.t-=dt;if(S0.t>0)return;S0.t=n===2?3.1:4.6;S0.odd^=1;
-   for(let i=S0.odd;i<8;i+=2){const q=rows[i];if(Math.abs(q-P.z)>13)continue;tele({shape:'rect',x:25.4,z:q,ang:Math.PI/2,w:1.8,len:27.4,delay:1.15,dmg:8*zoneMul(z).dmg,el:'fire',own:'e',src:null,col:0xff7a30,onRes:()=>{if(Z!==z)return;for(let j=0;j<(LOW?2:5);j++)fireBurst(28+j*5.5,.3,q,.7);if(i<2+S0.odd)sfx('fire');if(host())for(const e of z.enemies)if(!e.dead&&!e.boss&&Math.abs(e.z-q)<1+e.r&&inR(r,e.x,e.z))crush(e,.35);}});}};},
+   for(let i=S0.odd;i<8;i+=2){const q=rows[i];if(Math.abs(q-P.z)>13)continue;tele({shape:'line',x:25.4,z:q,ang:Math.PI/2,w:1.8,len:27.4,delay:1.15,dmg:8*zoneMul(z).dmg,el:'fire',own:'e',src:null,col:0xff7a30,onRes:()=>{if(Z!==z)return;for(let j=0;j<(LOW?2:5);j++)fireBurst(28+j*5.5,.3,q,.7);if(i<2+S0.odd)sfx('fire');if(host())for(const e of z.enemies)if(!e.dead&&!e.boss&&Math.abs(e.z-q)<1+e.r&&inR(r,e.x,e.z))crush(e,.35);}});}};},
  /* 50 · mumlar yolu: yendiğin her lord için bir mum yanar; sen geçtikçe arkanda söner */
  50(z,k){const M=k.M,C=[],L=typeof LD_LFL!=='undefined'?LD_LFL:[5,10,15,20,30,35,40,45],rec=(P&&P.lords)||{};
   k.box(M.cloth,40,.05,67,4,.06,40);const fm=new THREE.MeshBasicMaterial({color:0xffc070});

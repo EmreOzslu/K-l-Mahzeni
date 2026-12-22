@@ -65,7 +65,7 @@ const SIR714=(()=>{
   if(c.l>0){c.l-=dt;e.act=null;const mv=Math.hypot(P.x-c.x,P.z-c.z);c.x=P.x;c.z=P.z;if((c.gt+=dt)>.35&&!c.hit&&(mv>.03||P.act||P.roll>0)){c.hit=1;const x=P.x,z=P.z;msg(`<b style="color:#a8c0e8">${T('Duydu.','It heard you.')}</b>`);for(let i=0;i<(f<.5?5:3);i++){const a=i*2.1;TL({x:x+(i?Math.cos(a)*2:0),z:z+(i?Math.sin(a)*2:0),r:1.7,delay:.75+i*.12,dmg:e.dmg*1.9,el:'cold',src:e,col:L.c,onRes:()=>sfx('ice')});}}
    if(c.l<=0){if(!c.hit){e.ail.stunned=Math.max(e.ail.stunned||0,2.2);msg(`<b style="color:#e8d8a0">${T('Seni bulamadı: şimdi vur!','It could not find you: strike now!')}</b>`);ringFx(e.x,e.z,0xe8d8a0,.4,2.4,.5);}}return;}
   c.t-=dt;if(c.t<=0){c.t=f<.5?5.5:7.5;c.l=1.9;c.gt=0;c.hit=0;c.x=P.x;c.z=P.z;sfx('phase');ringFx(P.x,P.z,L.c,6,.6,1.6,.06,.8);bigMsg(T('DİNLİYOR','LISTENING'),'#a8c0e8');return;}
-  c.s=(c.s||2.5)-dt;if(c.s<=0){c.s=f<.5?2.2:3.1;const a=Math.atan2(P.x-e.x,P.z-e.z);for(let i=-1;i<=1;i++)TL({shape:'rect',x:e.x,z:e.z,ang:a+i*.5,w:1.2,len:10,delay:.95,dmg:e.dmg*1.2,el:'cold',src:e,col:L.c});}};
+  c.s=(c.s||2.5)-dt;if(c.s<=0){c.s=f<.5?2.2:3.1;const a=Math.atan2(P.x-e.x,P.z-e.z);for(let i=-1;i<=1;i++)TL({shape:'line',x:e.x,z:e.z,ang:a+i*.5,w:1.2,len:10,delay:.95,dmg:e.dmg*1.2,el:'cold',src:e,col:L.c});}};
  /* Morwe: altın saçar, sonra ona yürür. Önce alan güçlenir. */
  LD_LMECH.sir_morwe=(e,L,dt)=>{const c=e.u7||(e.u7={t:3,g:[],s:4,b:0});const f=e.hp/e.max;
   for(let i=c.g.length-1;i>=0;i--){const g=c.g[i];g.t+=dt;g.m.rotation.y+=dt*3;let who=0;if(dist(g.x,g.z,P.x,P.z)<1)who=1;else if(dist(g.x,g.z,e.x,e.z)<e.r+.7&&g.t>1.2)who=2;if(!who&&g.t<14)continue;Z.group.remove(g.m);c.g.splice(i,1);
