@@ -1,7 +1,7 @@
 /* 681 · Dövüş hissi (V9-A09, A10, A14, A15, A16) · sarmalama yok: yalnız XTICK ve ON
  kamera: tek düşmanda yaklaşır, sürünün ağırlık merkezine doğru açılır (CAM7 üzerinden, oyuncunun kendi yakınlığı ezilmez).
  patron: 99z_boss11'in girişinde kamera 1,7 sn patrona iner; dokunma/tuş/hareket keser. Bu sürede oyuncu hasar almaz. Çok oyunculuda yok.
- evrim: 10 ve 20. seviyeye ulaşan beceri aynı dilde ikinci halka ve kıvılcım kazanır (hasar değişmez).
+ evrim: beceri açıldıktan 10 seviye sonra halka, 20 seviye sonra ikinci halka ve kıvılcım kazanır (hasar değişmez).
  son: dövüşün son düşmanı düşünce kısa ağır çekim. kıyı: can %35 altına inince dünyanın rengi çekilir (678 tablosu).
  Hareket azaltma ve SET.nf12 tercihine uyar. Kapatma: SET.his681=false ya da ?c681=0. */
 const HIS681=(()=>{
@@ -28,8 +28,8 @@ const HIS681=(()=>{
   if(S.zinc<4||sakin())return;for(const q of Z.enemies)if(q!==e&&!q.dead&&!q.ally&&q.aggro&&dist(q.x,q.z,P.x,P.z)<14)return;
   S.zinc=0;S.son++;slowmo(.32);zpulse34(.9,.36);},-5,'his681');
  const RENK={fire:0xff8a3a,cold:0x8ad8ff,light:0xb8b0ff,phys:0xffd9a0};
- ON.add('skill',i=>{if(!on()||LOW)return;const id=P.bar&&P.bar[i],s=id&&typeof skillInst==='function'?skillInst(id):null,L=s?s.lv||s.lvl||s.L||0:0;if(L<10||typeof FGOV!=='undefined'&&FGOV.lv>=2)return;
-  const el=(s.sk&&s.sk.el)||s.el||'phys',c=RENK[el]||RENK.phys;S.ev++;ringFx(P.x,P.z,c,.5,2.4,.4);
+ ON.add('skill',i=>{if(!on()||LOW)return;const s=SKILLS[P.load&&P.load[i]],L=s?P.lvl-(s.lvl||1):0;if(L<10||typeof FGOV!=='undefined'&&FGOV.lv>=2)return;
+  const el=s.el||'phys',c=RENK[el]||RENK.phys;S.ev++;ringFx(P.x,P.z,c,.5,2.4,.4);
   if(L>=20){after(.09,()=>ringFx(P.x,P.z,c,.8,3.6,.5));sparks(P.x,.9,P.z,[hexArr(c),[1,1,1]],12,4.5,.45,.09);}},0,'his681s');
  return {S,on,sahne};
 })();

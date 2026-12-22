@@ -57,7 +57,7 @@
 | `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
 | `20_mid.js` | BÖLÜM ORTASI MUHAFIZI (25. kat) + 25 sonrası zorluk rampası | 5 |
 | `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 21 |
-| `22_assets.js` | GERÇEK 3D VARLIKLAR (Poly Haven · CC0) | 10 |
+| `22_assets.js` | GERÇEK 3D VARLIKLAR (Poly Haven · CC0) | 11 |
 | `23_hero.js` | DETAYLI KAHRAMAN GÖVDESİ | 19 |
 | `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 12 |
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
@@ -696,3 +696,4 @@
 | `x/680_diyar.js` | 680 · Dünya dokunuşları (V9-A04, A05, A08) · tek sahip: Z.group içindeki var olan örnekli çizimler | 5 |
 | `x/681_his.js` | 681 · Dövüş hissi (V9-A09, A10, A14, A15, A16) · sarmalama yok: yalnız XTICK ve ON | 3 |
 | `x/682_hud.js` | 682 · HUD trafiği (V9-A17, A18, A19, A22): ekranın üst orta bandı tek yerden sıralanır. | 1 |
+| `x/684_panel.js` | 684 · Paneller (V9-A20, A21, A24) · panel açılınca bir kez çalışır, kare başına iş yok | 6 |

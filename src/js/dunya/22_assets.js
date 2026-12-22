@@ -19,7 +19,13 @@ function placeGLB(g,name,o,cb){o=o||{};const put=A=>{if(!g.parent&&!o.force&&g.u
  if(GLBW[name])put(GLBW[name]);else loadGLB(name).then(put).catch(()=>{});}
 /* ---------- PBR doku kütüphanesi ---------- */
 const PBRT={};
-function pbr(name,kind){const k=name+'_'+kind;if(PBRT[k])return PBRT[k];const t=new THREE.TextureLoader().load(ASSET_BASE+'tex/'+name+'_'+kind+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;if(kind==='diff')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PBRT[k]=t;}
+/* V9-A27: açılışta istenen dokular menü ve resmi gelene kadar bekler, sonra altışar altışar iner; oyuna girilince (MODE≠title) sıra beklemez */
+const DOKUQ={L:[],ac:false,n:0};
+function dokuAl(t,u){DOKUQ.n++;new THREE.ImageLoader().load(u,im=>{DOKUQ.n--;t.image=im;t.needsUpdate=true;dokuSira();},undefined,()=>{DOKUQ.n--;dokuSira();});}
+function dokuSira(){if(!DOKUQ.ac)return;const hep=typeof MODE!=='undefined'&&MODE!=='title';while(DOKUQ.L.length&&(hep||DOKUQ.n<6)){const q=DOKUQ.L.shift();dokuAl(q[0],q[1]);}}
+function dokuYukle(t,u){if(DOKUQ.ac&&!DOKUQ.L.length)dokuAl(t,u);else{DOKUQ.L.push([t,u]);dokuSira();}}
+{const ac=()=>{if(!DOKUQ.ac){DOKUQ.ac=true;dokuSira();}};const im=new Image();im.onload=im.onerror=()=>setTimeout(ac,60);im.src='assets/ui/esik.webp';setTimeout(ac,4000);addEventListener('pointerdown',ac,{once:true,capture:true});}
+function pbr(name,kind){const k=name+'_'+kind;if(PBRT[k])return PBRT[k];const t=new THREE.Texture();dokuYukle(t,ASSET_BASE+'tex/'+name+'_'+kind+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;if(kind==='diff')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PBRT[k]=t;}
 /* ---------- ortam: zemin + duvar PBR ---------- */
 const ENVPBR={0:['monastery_stone_floor','cobblestone_floor_04','medieval_blocks_05'],1:['mossy_cobblestone','old_stone_wall','castle_wall_varriation'],3:['dark_rock','cobblestone_floor_04','old_stone_wall'],4:['monastery_stone_floor','medieval_blocks_05','medieval_wall_02'],5:['cobblestone_floor_04','mossy_cobblestone','castle_wall_varriation']};
 {const _am=actMats;actMats=function(a){const fresh=!ACTMAT[a];const M=_am(a);if(fresh&&!LOW&&ENVPBR[a]&&SET.q!=='low'&&(a==='town'||!ACTS[a].outdoor||ENVPBR[a].out)){try{const A=a==='town'?TOWNPAL:ACTS[a],L=ENVPBR[a];const tint=(c,f)=>{const v=c.b;const mx=Math.max(v[0],v[1],v[2],1);return new THREE.Color(v[0]/mx*.55+.45,v[1]/mx*.55+.45,v[2]/mx*.55+.45).multiplyScalar(f);};
