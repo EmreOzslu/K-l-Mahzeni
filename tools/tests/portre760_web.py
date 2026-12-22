@@ -27,6 +27,7 @@ G.diz=(ids,ara)=>{bos();const n=ids.length;ids.forEach((t,i)=>{const x=orta[0]+(
  else e=spawnEnemy(Z,t,x,z,0,BOSS[t]?{boss:true}:{});if(!e)return;e.rise=e.rise35=0;e.rise10=null;e.x=x;e.z=z;e.qa=t;e.spd=0;e.cd=99;});
  for(let k=0;k<14;k++){for(const e of Z.enemies){e.cd=99;e.act=null;e.aggro=0;}adim(1);}
  for(const e of Z.enemies){const i=ids.indexOf(e.qa);e.rig.root.position.set(orta[0]+(i-(n-1)/2)*ara,0,orta[1]-1.2);e.rig.yaw.rotation.y=.45;}
+ for(const e of Z.enemies)if(!e.qa){e.rig.root.visible=false;e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root);}Z.enemies=Z.enemies.filter(e=>e.qa);
  return Z.enemies.map(e=>[e.qa,e.rig.p760||e.rig.bestiary635||'']);};
 G.yakin=(ids,ara,boy)=>{const n=ids.length,w=ara*n;const a=camera.aspect,f=camera.fov;let d=Math.max(w/a,boy*1.25)/2/Math.tan(f*Math.PI/360);
  const pr=P.rig.root.visible;P.rig.root.visible=false;const p0=camera.position.clone(),q0=camera.quaternion.clone();camera.position.set(orta[0],boy*.5+d*.30,orta[1]-1.2+d*.95);camera.lookAt(orta[0],boy*.47,orta[1]-1.2);camera.updateMatrixWorld();render();camera.position.copy(p0);camera.quaternion.copy(q0);P.rig.root.visible=pr;return 1;};
