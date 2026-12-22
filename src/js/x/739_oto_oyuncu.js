@@ -38,6 +38,8 @@ const BOT739=acik710(739)?(()=>{
   /* çıkış kapalıysa bölüm muhafızının odasına yürü (yaklaşınca uyanır) */
   if(!S.goal&&!ex){const c=Z.inter.find(i=>i.kind==='gchest'&&!i.used&&near(i.x,i.z)>=0);if(c){S.goal=c;if(dist(c.x,c.z,P.x,P.z)<1.5){c.act();S.goal=null;return;}}}
   if(!S.goal&&!ex&&Z.exitIt&&near(Z.exitIt.x,Z.exitIt.z)>=0)S.goal=Z.exitIt;
+  /* patron katı: çanağın ortasına yürü, patron orada uyanır */
+  if(!S.goal&&Z.boss&&Z.arena&&dist(Z.arena.x,Z.arena.z,P.x,P.z)>2)S.goal=S.ar||(S.ar={kind:'arena',x:Z.arena.x,z:Z.arena.z,hidden:1});
   const g=S.goal;if(!g){S.idle=(S.idle||0)+.12;return;}S.idle=0;
   /* 8 sn'de ne yaklaştın ne vurdun: hedefi bırak */
   if(S.w!==g||S.wd!==S.dmgOut){S.w=g;S.wd=S.dmgOut;S.wt=S.t;S.wx=P.x;S.wz=P.z;}else if(dist(P.x,P.z,S.wx,S.wz)>1.5){S.wt=S.t;S.wx=P.x;S.wz=P.z;}
@@ -70,17 +72,20 @@ const BOT739=acik710(739)?(()=>{
  function gir(f,o={}){document.querySelectorAll('.modal').forEach(x=>x.remove());try{modalClose();closePanel();}catch(_){}P.dead=false;gear();tree();P.hp=ST.maxHp;enterFloor(f,o.seed==null?7*f+3:o.seed);}
  function begin(f,o={}){
   document.querySelectorAll('.modal').forEach(x=>x.remove());try{modalClose();closePanel();}catch(_){}
-  Object.assign(S,{on:1,t:0,goal:null,tgt:null,first:null,stuck:0,out:0,idle:0,dmgIn:{},dmgOut:0,taken:0,ttk:[],err:[],roll:0,flask:0,think:0,skip:null,atla:0,w:null});
+  Object.assign(S,{on:1,t:0,goal:null,tgt:null,first:null,stuck:0,out:0,idle:0,dmgIn:{},dmgOut:0,taken:0,ttk:[],err:[],roll:0,flask:0,think:0,skip:null,atla:0,w:null,ar:null,pin:[]});
   P.dead=false;P.hp=ST.maxHp;P.fl[0]=Math.max(P.fl[0],3);P.fl[1]=Math.max(P.fl[1],3);
   const n=live().length;S.need=o.temiz?1e9:Math.ceil(n*(o.oran==null?.6:o.oran));Z.kills739=0;
   R0={kat:f,ad:Z.name,dusman:n,lvl:P.lvl,xp:P.xp,gold:P.gold,x:P.x,z:P.z};return n;}
  function done(){return S.out||P.dead||Z.floor!==R0.kat;}
  function tick(sn){const x=P.x,z=P.z,k=Z.kills739||0,h=S.dmgOut;sim(sn);
-  if(!done()&&Math.hypot(P.x-x,P.z-z)<.6&&k===(Z.kills739||0)&&h===S.dmgOut)S.stuck+=sn;else S.stuck=0;return done()||S.stuck>=20;}
+  if(!done()&&Math.hypot(P.x-x,P.z-z)<.6&&k===(Z.kills739||0)&&h===S.dmgOut)S.stuck+=sn;else S.stuck=0;
+  /* 8 sn kımıldamadıysa yeri not düş ve yol üstünde üç hücre ilerlet; üç kez olursa kat 'takıldı' sayılır */
+  if(!done()&&S.stuck>=8&&S.pin.length<3){S.pin.push([+P.x.toFixed(1),+P.z.toFixed(1),S.goal?(S.goal.kind||S.goal.name||'?'):'hedefsiz']);const g=S.goal;let q=null;if(g){spread(Math.floor(P.x),Math.floor(P.z));const R1=route(g.x,g.z);q=R1&&R1[Math.min(R1.length-1,3)];}if(!q){const f=freeSpot(Z,P.x+R(-2,2),P.z+R(-2,2));q=[f.x,f.z];}P.x=q[0];P.z=q[1];S.stuck=0;S.skip=null;}
+  return done()||S.stuck>=20;}
  function end(){S.on=0;halt();const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?+a[a.length>>1].toFixed(1):0;};
   const top=Object.entries(S.dmgIn).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>k+':'+Math.round(v/ST.maxHp*100)+'%');
   const r={kat:R0.kat,ad:R0.ad,sinif:P.cls,sonuc:P.dead?'öldü':S.out?'geçti':S.stuck>=20?'takıldı':'süre bitti',sn:Math.round(S.t),lvl:R0.lvl,lvl2:P.lvl,dusman:R0.dusman,olen:Z.kills739||0,ttk:med(S.ttk.filter(x=>x[1]<2&&!x[2]).map(x=>x[0])),ttkSeckin:med(S.ttk.filter(x=>x[1]>=2&&!x[2]).map(x=>x[0])),ttkPatron:med(S.ttk.filter(x=>x[2]).map(x=>x[0])),
-   atla:S.atla,alinan:+(S.taken/ST.maxHp).toFixed(2),kaynak:top.join(' '),altin:P.gold-R0.gold,yer:[+P.x.toFixed(1),+P.z.toFixed(1)],hata:S.err.slice()};
+   atla:S.atla,alinan:+(S.taken/ST.maxHp).toFixed(2),kaynak:top.join(' '),altin:P.gold-R0.gold,yer:[+P.x.toFixed(1),+P.z.toFixed(1)],hata:S.err.slice()};if(S.pin.length)r.sikisma=S.pin.slice();
   if(r.sonuc==='takıldı')r.hedef=S.goal?[S.goal.key||S.goal.kind||S.goal.name,+S.goal.x.toFixed(1),+S.goal.z.toFixed(1)]:null;
   return r;}
  return{S,gir,begin,tick,end,sim,step,live,halt,spread,near,done,get base(){return R0;}};

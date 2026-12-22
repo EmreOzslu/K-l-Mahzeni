@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tes
 from ad710_ortak import kos, ROOT
 ap = argparse.ArgumentParser(); ap.add_argument('--kat', default='1-50'); ap.add_argument('--sinif', default='sovalye,cadi,avci,rahip')
 ap.add_argument('--sn', type=int, default=300); ap.add_argument('--temiz', action='store_true'); ap.add_argument('--dogal', action='store_true'); ap.add_argument('--rapor', default='docs/oto/OTO_OYUNCU.md'); ap.add_argument('--tekrar', type=int, default=0); ap.add_argument('--is', dest='isci', type=int, default=4)
-A = ap.parse_args(); a, b = (A.kat.split('-') + [A.kat])[:2]; KAT = list(range(int(a), int(b) + 1)); SINIF = A.sinif.split(',')
+A = ap.parse_args(); KAT = [k for g in A.kat.split(',') for k in (lambda u: range(int(u[0]), int(u[-1]) + 1))(g.split('-'))]; SINIF = A.sinif.split(',')
 # katın beklenen karakteri: seviye, eşya ve ağaç oyunun kendi üreticilerinden
 HAZIR = """(()=>{P.lvl=%d;P.xp=0;P.treePts=Math.max(0,P.lvl-1-P.tree.length);P.path=P.lvl>=5?'%s':null;P.yol710=1;
  let r=1234567+%d;const R=Math.random;Math.random=()=>{r=(r*16807)%%2147483647;return r/2147483647;};
