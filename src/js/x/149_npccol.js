@@ -55,6 +55,16 @@ XTICK.push(()=>{try{if(!P||!P.rig||!P.rig.root)return;if(!AU149.s){const m=new T
   const s=new THREE.Sprite(m);s.scale.set(1.25,2.5,1);s.renderOrder=999;s.frustumCulled=false;AU149.s=s;scene.add(s);}
  const s=AU149.s;s.visible=!P.dead&&P.rig.root.visible&&MODE==='play';if(!s.visible)return;
  const v=AU149.v;v.set(camera.position.x-P.x,camera.position.y-1.05,camera.position.z-P.z).normalize().multiplyScalar(.55);s.position.set(P.x+v.x,1.05+v.y,P.z+v.z);}catch(e){}});
+/* V9-A06: seçkin düşman ve patron duvar arkasındayken kızıl çerçeveyle belli olur. En çok 3 sprite; yalnız kamera yönündeki hücre doluysa açılır. */
+const AU684={L:[],t:0};
+XTICK.push(dt=>{try{if((AU684.t-=dt)<=0){AU684.t=.12;let n=0;if(MODE==='play'&&P&&!P.dead&&Z&&Z.kind==='dungeon'&&AU149.s){
+   const cx=camera.position.x-P.x,cz=camera.position.z-P.z,q=Math.hypot(cx,cz)||1,ux=cx/q,uz=cz/q;
+   for(const e of Z.enemies){if(n>=3)break;if(e.dead||!(e.boss||e.champ||e.rar>=2)||Math.abs(e.x-P.x)>11||Math.abs(e.z-P.z)>11)continue;
+    if(!blocked(e.x+ux*.9,e.z+uz*.9,.05)&&!blocked(e.x+ux*1.6,e.z+uz*1.6,.05))continue;
+    let s=AU684.L[n];if(!s){const m=AU149.s.material.clone();m.depthFunc=THREE.GreaterDepth;m.color.setHex(0xff7a55);s=new THREE.Sprite(m);s.renderOrder=998;s.frustumCulled=false;scene.add(s);AU684.L.push(s);}
+    s.userData.e=e;n++;}}
+  for(let i=0;i<AU684.L.length;i++){AU684.L[i].visible=i<n;if(i>=n)AU684.L[i].userData.e=null;}}
+ for(const s of AU684.L){const e=s.userData.e;if(!s.visible||!e)continue;const k=e.boss?1.7:1.15,v=AU149.v;v.set(camera.position.x-e.x,camera.position.y-k,camera.position.z-e.z).normalize().multiplyScalar(.55*k);s.scale.set(1.25*k,2.5*k,1);s.position.set(e.x+v.x,1.05*k+v.y,e.z+v.z);}}catch(e){}});
 /* Emre 2026-12-10: ayarlar açıkken çarpının hemen solunda ana menü butonu (ayarlardaki 'slots' akışının aynısı) */
 (function(){const c=document.getElementById('pClose');if(!c)return;const b=document.createElement('button');b.className='btn';b.id='pHome149';
  b.setAttribute('aria-label','Ana menü');b.title='Ana menü';

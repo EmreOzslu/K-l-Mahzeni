@@ -11,3 +11,7 @@
 }
 /* menü: köşe çerçevesi kalsın, 67 piksellik yan şeritler ve kahverengi tül gitsin; sahne kenardan kenara */
 html body #startO#startO.fr5 .fr5w{background-size:var(--ka-size) var(--ka-size),var(--ka-size) var(--ka-size),var(--ka-size) var(--ka-size),var(--ka-size) var(--ka-size),0 0,0 0,0 0!important}
+/* çantadaki kahraman nefes alır, sürüklenince döner */
+@keyframes nefes684{50%{scale:1.006 1.012}}
+html body #panel#panel #pBody .doll5 .hero673{transform-origin:50% 92%;animation:nefes684 3.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){html body #panel#panel #pBody .doll5 .hero673{animation:none}}
