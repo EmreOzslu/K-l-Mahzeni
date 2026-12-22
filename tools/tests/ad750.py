@@ -18,7 +18,7 @@ G.ciz=()=>{render();return 1;};
 G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;};
 G.tam=()=>{MODE='play';BOON_OPEN=false;P.dead=false;P.hp=ST.maxHp;P.mp=ST.maxMp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};};
 G.bos=()=>{for(const e of Z.enemies){e.dead=9;e.rig&&(e.rig.root.visible=false);}Z.enemies.length=0;};
-G.dusman=(dx,dz,rar,o)=>{const q=freeSpot(Z,P.x+dx,P.z+dz),e=spawnEnemy(Z,G.tur||ACTS[Z.act].mobs[0],q.x,q.z,rar||0,Object.assign({aggro:1},o||{}));e.rise=0;e.rig.root.position.y=0;return e;};
+G.dusman=(dx,dz,rar,o)=>{const q=freeSpot(Z,P.x+dx,P.z+dz),e=spawnEnemy(Z,G.tur||ACTS[Z.act].mobs[0],q.x,q.z,rar||0,Object.assign({aggro:1},o||{}));e.rise=e.rise35=0;e.rise10=null;e.rig.root.position.y=0;return e;};
 G.sil=(el,c)=>{const s=skillInst(P.load[0]);s.crit=c||0;s.sk=Object.assign({},s.sk,{el:el||'phys',cost:0,a:'proj'});const v=s.pk[ELS.find(k=>s.pk[k]>0)]||10;for(const k of ELS)s.pk[k]=0;s.pk[el||'phys']=Math.max(5,v);return s;};
 return 1})()"""
 class Q(http.server.SimpleHTTPRequestHandler):

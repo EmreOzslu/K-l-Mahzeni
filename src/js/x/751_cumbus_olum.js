@@ -12,13 +12,13 @@ const OLM751=(()=>{
  let im=null,im4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v1=new THREE.Vector3(),v2=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0),sira=0,canli=0;
  function doku(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
   /* önce is lekesi (her zeminde kenarı okunur), üstüne ışığı sol üstten alan kül tepeciği, en son kömür ve kemik kırıntısı */
-  for(let i=0;i<150;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*50;x.globalAlpha=(1-r/58)*.2;x.fillStyle='#1d1916';x.beginPath();x.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,3+rnd()*9,0,7);x.fill();}
-  for(let i=0;i<430;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.7)*39,X=Math.cos(a)*r,Y=Math.sin(a)*r,g=Math.max(70,Math.min(214,146-(X*.6+Y)*1.15+rnd()*44-22))|0;x.globalAlpha=(1-r/46)*.5+.05;x.fillStyle=`rgb(${g},${g-7},${g-17})`;x.beginPath();x.arc(64+X,64+Y,1.5+rnd()*5.5*(1-r/50),0,7);x.fill();}
+  for(let i=0;i<150;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*50;x.globalAlpha=(1-r/58)*.3;x.fillStyle='#1d1916';x.beginPath();x.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,3+rnd()*9,0,7);x.fill();}
+  for(let i=0;i<430;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.7)*39,X=Math.cos(a)*r,Y=Math.sin(a)*r,g=Math.max(70,Math.min(214,146-(X*.6+Y)*1.15+rnd()*44-22))|0;x.globalAlpha=(1-r/46)*.72+.1;x.fillStyle=`rgb(${g},${g-7},${g-17})`;x.beginPath();x.arc(64+X,64+Y,1.5+rnd()*5.5*(1-r/50),0,7);x.fill();}
   for(let i=0;i<54;i++){const a=rnd()*6.283,r=rnd()*47,g=rnd()<.65?26:226;x.globalAlpha=.75;x.fillStyle=`rgb(${g},${g-4},${g-12})`;x.fillRect(64+Math.cos(a)*r,64+Math.sin(a)*r,1.4+rnd()*1.6,1.4+rnd()*1.2);}
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
  function kur(){if(im)return;vb(()=>{
   const g=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),p=g.attributes.position;
-  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z)*2;p.setY(i,Math.max(0,1-r*r)*.16*(.75+.5*rnd()));}g.computeVertexNormals();
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z)*2;p.setY(i,Math.max(0,1-r*r)*.22*(.75+.5*rnd()));}g.computeVertexNormals();
   /* normaller yukarı yaslanır: yığın tek yandan kararmaz, zeminle aynı ışığı alır */
   {const q=g.attributes.normal;for(let i=0;i<q.count;i++){v1.set(q.getX(i)*.35,1,q.getZ(i)*.35).normalize();q.setXYZ(i,v1.x,v1.y,v1.z);}}
   im=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({map:doku(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}),N);});
