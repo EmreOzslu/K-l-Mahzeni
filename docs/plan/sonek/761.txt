@@ -1,0 +1,3 @@
+dal: claude/portre-760
+tarih: 2026-12-23
+modül: src/js/x/760_yontu.js, 761_portre_yaratik.js, 762_portre_hayvan.js, 763_portre_patron.js
