@@ -3,8 +3,10 @@ var SKP5=0;
 function eFac(alvl){const a=alvl||1;return a<=45?1.82:a>=65?1:1.82-(a-45)/20*.82;}
 let SPZ=null;
 {const _sz=spawnZone;spawnZone=function(z){SPZ=z;try{return _sz.apply(this,arguments);}finally{SPZ=null;}};}
+/* denge-15 · 1: 1. bölgede kat 1–15 can ×1,55 hasar ×1,35; 15–30 arası yumuşak geçişle ×1,82'ye. Doğma atlaması eski f ile aynı. */
+function eFacK15(z,f){if(!z||f<=1||(z.act||0)!==0||!(z.ff>0))return[f,f];const t=smooth(clamp((z.ff-15)/15,0,1));return[1.55+.27*t,1.35+.47*t];}
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const f=eFac(z&&z.alvl);if(SPZ===z&&f>1&&!(o&&(o.boss||o.summon))&&(rar||0)===0&&Math.random()<.4*Math.min(1,(f-1)/.4)){SKP5=(typeof SKP5==="number"?SKP5:0)+1;return null;}const e=_se.apply(this,arguments);
- try{if(e&&f>1&&!(o&&o.summon)){e.max*=f;e.hp=e.max;e.dmg*=f;e.xpm=(e.xpm==null?1:e.xpm)*1.25;}}catch(x){}return e;};}
+ try{if(e&&f>1&&!(o&&o.summon)){const k=eFacK15(z,f);e.max*=k[0];e.hp=e.max;e.dmg*=k[1];e.xpm=(e.xpm==null?1:e.xpm)*1.25;}}catch(x){}return e;};}
 /* ================= GENİŞ LABİRENT: zindan ızgarası ×1,3 büyütülür (koridorlar 2→3, odalar daha geniş) ================= */
 const GSC=1.3;
 {const _gd=genDungeon;genDungeon=function(z){const r=_gd.apply(this,arguments);try{if(!z||z.boss||z.noScale9||z.world||z.kind!=='dungeon'&&z.kind!=='map'||z.chasm||!z.grid||(ACTS[z.act]&&ACTS[z.act].outdoor))return r;

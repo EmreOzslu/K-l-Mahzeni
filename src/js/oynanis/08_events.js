@@ -64,9 +64,11 @@ function enemyLoot08(e){
   !e.quest&&!e.bound&&!e.duel&&!e.gobLoot&&!e.lord&&!e.mid&&Z?.floor===1&&!Z.boss&&!Z.prolog10&&realFloor(Z)?Z:null;
  try{return dropLoot(e.x,e.z,e.rar);}finally{ordinarySource08=prev;}
 }
+/* denge-15 · 5: ganimet eşya seviyesi kata bağlı (1. bölgede kat 50'de 21); düşman ölçeği bölge sv'de kalır. Hiçbir zaman bölge sv'nin altına inmez. */
+function lootIl08(z){z=z||Z;const a=(z&&z.alvl)||1;if(!z||z.kind!=='dungeon'||!(z.ff>0)||!Number.isInteger(z.floor)||(typeof realFloor==='function'&&!realFloor(z)))return a;return Math.max(a,1+floorAct(z.floor)*11+Math.round(z.ff*.4));}
 function dropLoot(x,z,rar,boss){const Ti=TIERS[P.tier];const q=(1+(Z.wq||0)/100)*Ti.drop;
  let n=boss?RI(4,6):rar===2?RI(1,3):rar===1?(chance(.4)?1:0):(chance(.1*q)?1:0);
- const il=Z.alvl+(chance(.3)?1:0);
+ const il=lootIl08(Z)+(chance(.3)?1:0);
  for(let i=0;i<n;i++){
   const it=chance(MY_ODDS*(boss?5:rar===2?2:1))?makeMythic(il):makeGear(il,ilahLoot(rollRarity(boss?1.6:rar===2?.8:rar===1?.3:0)));
   if(!boss&&rar===0&&it?.rar===0&&ordinarySource08===Z)plainLoot08.set(it,Z);
@@ -221,12 +223,12 @@ function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){
  }const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
  const L={x,y:1,z:y,c:0xffc050,i:2.2,r:6};z.lights.push(L);if(typeof addZoneLight==='function')addZoneLight(L);ringFx(x,y,0xffc050,.3,2.4,.6);flashFx(x,.8,y,0xffd080,3,.3);sfx('drop3');
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
-function openGuardChest(it){if(!it||it.used||!Z?.inter?.includes(it))return;const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
+function openGuardChest(it){if(!it||it.used||!Z?.inter?.includes(it))return;const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);/* denge-15 · 12: 1–12. katta erken altın desteği (gösterilen ~2 altın) */if((Z.act||0)===0&&Z.floor>=1&&Z.floor<=12&&(typeof realFloor!=='function'||realFloor(Z)))dropGold(440,it.x+R(-.6,.6),it.z+R(.4,1));sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
  const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
  P.keys=(P.keys||0)+1;
  if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));
  else banner('Kat Anahtarı','Alt katın mührü kırıldı · +1 Mühür Anahtarı ('+P.keys+')');
- const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(Z.alvl,Math.max(1,rollRarity(.9)));it2.bound=1;
+ const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(lootIl08(Z),Math.max(1,rollRarity(.9)));it2.bound=1;
   const x=it.x+R(-1,1),z=it.z+R(.4,1.3);if(src)withWardenDropOrigin08(src,()=>dropItem(it2,x,z));else dropItem(it2,x,z);});
  dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();
  if(src&&ex&&!ex.hidden)ON.emit('wardenChestOpen',Z,it);}

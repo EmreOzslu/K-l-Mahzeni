@@ -6,5 +6,5 @@
 function oldDepth12(ff){return Math.pow(1.022,ff-1)*(ff>25?1+.1*(ff-25):1);}
 function newDepth12(f){const act=floorAct(f),ff=floorFF(f);return Math.pow(1.6,act)*(1+.6*smooth(clamp((ff-1)/49,0,1)));}
 {const _zm=zoneMul;zoneMul=function(z){const m=_zm.apply(this,arguments);try{if(m&&typeof m==='object'&&z&&realFloor(z)&&!z.boss&&z.ff>0&&z.floor>0&&!z.world){
-  const o=oldDepth12(z.ff),n=newDepth12(z.floor),od=Math.pow(1.022,z.ff-1);/* hasar: eskisi depth^.62 × k */const odm=Math.pow(od,.62)*(z.ff>25?1+.1*(z.ff-25):1);
+  const n=newDepth12(z.floor),od=Math.pow(1.022,z.ff-1),o=od;/* denge-15 · 14: 20_mid'in +%10/kat çarpanı artık sıradan katlara girmiyor, burada bölmek de gerekmiyor */const odm=Math.pow(od,.62);
   m.hp*=n/o;m.dmg*=Math.pow(n,.7)/odm;}}catch(e){}return m;};}

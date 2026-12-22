@@ -19,7 +19,7 @@ function ubReroll14(k){const L=ubMyth14(),o=L[k];if(!o||ubLeft14()<5)return;cons
 
 /* ---- C47 beceri gücü: 5 hedef + sınıflar arası ---- */
 function skPow14(cls){const L=[];for(const k of((CLASSES[cls]||{}).sk||[])){const sk=SKILLS[k];if(!sk)continue;let s;try{s=skillInst(k);}catch(e){continue;}if(!s||!s.pk)continue;let h=0;for(const el of ELS)h+=s.pk[el]||0;
-  const cr=Math.min(1,(s.crit||0)/100),hit=h*(1+cr*((ST.critM||1.5)-1)),per=s.atk?1/(1.45*(s.rate||1)):1/(s.rate||1),cyc=Math.max(per,(sk.cd||0)*(s.cdM||1)*(1-(ST.cdr||0)/100));
+  const cr=Math.min(1,(s.crit||0)/100),hit=h*(1+cr*((ST.critM||1.5)-1)),per=s.atk?1/(1.6*(s.rate||1)):1/(s.rate||1),cyc=Math.max(per,(sk.cd||0)*(s.cdM||1)*(1-(ST.cdr||0)/100));
   const area=/area|aoe/.test((sk.tags||[]).join(','))||['arc','circle','cone','ground','line'].includes(sk.a);const dps=hit/Math.max(.05,cyc);L.push({k,n:sk.n,lv:sk.lvl||1,hit,dps,d5:area?dps*5:dps,area,own:(P.load||[]).includes(k)});}return L;}
 {const _cx=XP.codex,_h=_cx.html;_cx.html=function(){const h=_h.apply(this,arguments);if((PTAB||'c')!=='sk12')return h;try{const L=skPow14(P.cls).sort((a,b)=>b.d5-a.d5);if(!L.length)return h;const mx=L[0].d5||1,f=x=>Math.round(x).toLocaleString('tr');
   const t1=`<table class="sk14"><tr><td>Beceri</td><td>Sv</td><td>Vuruş</td><td>Tek hedef/sn</td><td>5 hedefte/sn</td><td></td></tr>${L.map(x=>`<tr><td>${x.own?'● ':''}${esc(x.n)}${x.area?' <small>(alan)</small>':''}</td><td>${x.lv}</td><td>${f(x.hit)}</td><td>${f(x.dps)}</td><td>${f(x.d5)}</td><td style="width:22%"><i style="width:${Math.round(x.d5/mx*100)}%"></i></td></tr>`).join('')}</table>`;

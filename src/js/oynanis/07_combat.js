@@ -57,7 +57,7 @@ function spawnZone(z){if(z.kind==='town'||z.boss)return;const A=ACTS[z.act],m=z.
  const nr=RI(1,2)+(m.rares||0)+(z.alvl>10?1:0);
  for(let i=0;i<nr;i++){const r=pick(z.rooms.slice(1)),p=randIn(z,r);if(!p)continue;const t=pick(A.mobs);spawnEnemy(z,t,p.x,p.z,2);for(let k=0;k<2;k++){const q=randIn(z,r);if(q)spawnEnemy(z,t,q.x,q.z,1,{aff:['hiz']});}}
  if(z.kind==='dungeon'){const er=z.exitRoom;const p=randIn(z,er,1.5)||{x:er.cx+.5,z:er.cy+.5};const big=A.mobs.filter(m=>ENEMY[m]&&(ENEMY[m].sc||1)>=1.1);const t=pick(big.length?big:A.mobs);
-  const g=spawnEnemy(z,t,p.x,p.z,2,{hpMul:2.2+(z.ff||1)*.04,paceGuard07:true});if(g){g.guard=1;g.name='Kat Bekçisi · '+g.name;g.rig.root.scale.setScalar(1.3);g.r*=1.3;g.dmg*=1.15;g.xpm=(g.xpm||1)*3;}
+  const g=spawnEnemy(z,t,p.x,p.z,2,{hpMul:1.8+(z.ff||1)*.02,paceGuard07:true}/* denge-15 · 9: önce 2.2+ff*.04 */);if(g){g.guard=1;g.name='Kat Bekçisi · '+g.name;g.rig.root.scale.setScalar(1.3);g.r*=1.3;g.dmg*=1.15;g.xpm=(g.xpm||1)*3;}
   for(let k=0;k<3;k++){const q=randIn(z,er);if(q)spawnEnemy(z,t,q.x,q.z,1);}}
  if(z.kind==='map'){const er=z.exitRoom,bk=ACTS[z.act].boss;const p=randIn(z,er,2)||{x:er.cx+.5,z:er.cy+.5};const b=spawnEnemy(z,bk,p.x,p.z,3,{boss:true,hpMul:.55});b.mapBoss=1;}
 }
@@ -219,6 +219,7 @@ function ailTick(e,dt){const A=e.ail;
  if(A.stunned>0)A.stunned-=dt;A.stunB=Math.max(0,A.stunB-dt*.12);
  if(A.stunB>=1){A.stunned=e.boss?3:2;A.stunB=0;dmgNum(e.x,e.z,e.boss?'SERSEMLEDİ':'Sersemledi','stun',false,2);shake(.15);if(e.boss){shake(.5);hitstop(.12);}}
 }
+const LEECH07={t:0,u:0};
 function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||{};if(e.shieldT>0){if(!surface265.blocked(e,s,o,FOLEY281.block(s,o)))sparks(e.x,1,e.z,[[1,.9,.5]],4,2,.3,.08);return 0;}
  mult=mult||1;const p={};let crit=chance(s.crit/100)||!!P.buff.olum;let more=1;const A=e.ail;
  if(A.shock>0)more*=1.2;if(A.curse>0)more*=1.25;if(A.vuln>0)more*=1.2*(1+ST.vsVuln/100);if(A.stunned>0)more*=1.3*(1+ST.vsStun/100);if(A.frozen>0)more*=1+ST.vsFrozen/100;if(A.ign>0)more*=1+ST.vsIgnited/100;
@@ -231,7 +232,7 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(p.light>0&&chance(s.shk+(crit?.2:0)))A.shock=4;
  if(p.phys>0)A.stunB+=p.phys/(controlLife07(e)*(e.boss?1.4:.55))*s.stun;
  if(s.vuln)A.vuln=4;
- const lc=(s.leech||0)+(P.buff.vamp||0);if(lc&&p.phys)P.hp=Math.min(ST.maxHp,P.hp+p.phys*lc);
+ const lc=(s.leech||0)+(P.buff.vamp||0);if(lc&&p.phys){/* denge-15 · 7: emme saniyede en çok maks canın %6'sı */const L=LEECH07,n=performance.now();if(n-L.t>1000){L.t=n;L.u=0;}const g=Math.min(p.phys*lc,Math.max(0,ST.maxHp*.06-L.u));L.u+=g;P.hp=Math.min(ST.maxHp,P.hp+g);}
  if(!o.noLuck)luckyHit(e,s);
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
@@ -294,7 +295,7 @@ function gainXp(n){if(P.lvl>=100){ilahXp(n);return;}P.xp+=n;while(P.xp>=xpNeed(P
 const xpNeed=l=>Math.floor(45*Math.pow(l,1.62)*(l>20?1+(l-20)*.032:1)*(l>=80?Math.pow(1+(l-79)*.15,2):1)*(l>=95?1.6:1));
 
 /* ---------- player damage ---------- */
-function evadeChance(){return Math.min(.7,ST.eva/(ST.eva+90+22*(Z?Z.alvl:1)));}
+function evadeChance(){return Math.min(.7,ST.eva/(ST.eva+90+22*(Z?Z.alvl:1)+4*((P&&P.lvl)||1)));}/* denge-15 · 8: payda oyuncu seviyesiyle büyür */
 function enemyHitPlayer(src,dmg,el,kind){if(NET.tg&&!(src&&src.net)){if(!NET.tg.alive||NET.tg.zk!==zoneKey())return;toPid(NET.tg.i,{k:'hit',to:NET.tg.i,d:dmg,el,nm:src&&src.name,kd:kind,z:zoneKey(),n:src&&src.nid!=null?src.nid:null});return;}if(P.dead||P.ifr>0)return;
  if(P.buff.koruma){sparks(P.x,1,P.z,[[1,.9,.5]],6,2,.3,.08);return;}
  if((kind==='attack'||kind==='proj')&&chance(evadeChance())){dmgNum(P.x,P.z,'Kaçındı','evade',false,2);sfx('evade');return;}
@@ -471,7 +472,7 @@ const DUEL279=(()=>{
 function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.frozen>0||Z.kind==='town'||P.leap||P.dashS)return false;if(P.riding){dismount(true);}
  if(P.busy>0||P.whirl||P.pend)return false;const sk=SKILLS[key];if((P.cds[key]||0)>0)return false;
  const s=skillInst(key);if(!payCost(s.cost)){if(P.noMana<=0){msg((ST.bloodMagic?'Can':CLASSES[P.cls].res)+' yetmiyor');P.noMana=1.5;}return false;}
- P.busy=s.atk?1/(1.45*s.rate):1/s.rate;
+ P.busy=s.atk?1/(1.6*s.rate):1/s.rate;/* denge-15 · 3: önce 1,45 */
  if(sk.cd){P.cds[key]=sk.cd*(s.cdM||1)*(1-ST.cdr/100)*(P.buff.kanal?.5:1);P.cdMax[key]=P.cds[key];}
  const t=aimTarget(s.range||12);if(t)P.face=Math.atan2(t.x-P.x,t.z-P.z);
  P.act=sk.anim;P.actSk=sk;P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=Math.max(.3,Math.min(P.busy*1.15,.62));

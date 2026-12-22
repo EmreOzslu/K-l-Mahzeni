@@ -3,9 +3,9 @@
 /* 1) Dövüşmeden öldürme yok: otomatik Kül Mızrağı ve otomatik Tanrı Çağrısı Sv 30'a kadar kapalı */
 {const _cs=castSpear;castSpear=function(){if(P&&P.lvl<30)return;return _cs.apply(this,arguments);};}
 {const _gc=godCall;godCall=function(){if(P&&P.lvl<30)return;return _gc.apply(this,arguments);};}
-/* 2) Sv 1–30: oyuncu hasarı %60'tan başlayıp Sv 30'da %100'e çıkar */
-function earlyMul11(){const l=P?P.lvl||1:30;return l>=30?1:.6+.4*(l-1)/29;}
-{const _dh=dealHit;dealHit=function(e,s,m,o){if(e&&!e.dummy10&&!e.pvp&&P&&P.lvl<30&&s&&!(s.cosm))m=(m==null?1:m)*earlyMul11();return _dh.call(this,e,s,m,o);};}
+/* 2) Sv 1–15: oyuncu hasarı %80'den başlayıp Sv 15'te %100'e çıkar (denge-15 · 1; önce %60 → Sv 30) */
+function earlyMul11(){const l=P?P.lvl||1:30;return l>=15?1:.8+.2*(l-1)/14;}
+{const _dh=dealHit;dealHit=function(e,s,m,o){if(e&&!e.dummy10&&!e.pvp&&P&&P.lvl<15&&s&&!(s.cosm))m=(m==null?1:m)*earlyMul11();return _dh.call(this,e,s,m,o);};}
 /* 3) 15. kata kadar tempo: düşman sayısı yarı, akış hız bonusları kapalı */
 const TEMPO11=f=>f>0&&f<=15;
 const firstVault11=z=>z&&z.floor===1&&!z.boss&&!z.prolog10&&realFloor(z);
@@ -23,7 +23,7 @@ const tempoMob11=e=>!(e.boss||e.lord||e.mid||(e.rar||0)>=2||e.amb10||e.dummy10||
 XTICK.push(()=>{if(Z&&Z.kind==='dungeon'&&TEMPO11(Z.floor)&&typeof FLW!=='undefined'){FLW.t=0;FLW.calm=0;}});
 /* 4) 25. kata kadar düşmandan eşya düşüşü yarı (sandık, görev, etkinlik ödülleri etkilenmez) */
 let KILL11=0;{const _ke=killEnemy;killEnemy=function(){KILL11++;try{return _ke.apply(this,arguments);}finally{KILL11--;}};}
-{const _di=dropItem;dropItem=function(it,x,z){if(KILL11>0&&Z&&Z.kind==='dungeon'&&Z.floor>0&&Z.floor<=25&&it&&it.kind!=='waystone'&&(it.rar||0)<4&&Math.random()<.5)return;return _di.apply(this,arguments);};}
+/* denge-15 · 4: 25. kata kadarki ek yarılama kaldırıldı; erken ganimet kesintisi tek yerde (fix26 eco26). KILL11 sayacı başka kancalar için kalır. */
 /* 5) En zor kademe (IV · İşkence) son 5 kat (246–250): düşman can ×2,6, hasar ×1,9 — mitik eşya ve doğru build gerekir */
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&z&&z.kind==='dungeon'&&P&&P.tier>=TIERS.length-1&&z.floor>=MAXFLOOR-4&&!e.pvp&&!e.dummy10){e.max*=2.6;e.hp=e.max;e.dmg=(e.dmg||0)*1.9;e.end11=1;}}catch(x){}return e;};}
 {const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments);try{if(Z&&Z.floor>=MAXFLOOR-4&&P.tier>=TIERS.length-1)after(1.2,()=>{banner('SON BEŞ KAT','Düşmanlar ×2,6 can · ×1,9 hasar — mitik eşya ve doğru build olmadan geçilmez');try{sfx('roar');}catch(e){}});}catch(e){}return r;};}
