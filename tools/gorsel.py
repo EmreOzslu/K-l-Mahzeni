@@ -68,7 +68,8 @@ async def main():
             await shot('kasaba')
             for k in ('inv','set','skills','pas'):
                 await ev(f"(()=>{{try{{PTAB=null;openPanel('{k}')}}catch(e){{}}return 1}})()"); await shot('panel-'+k); await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
-            await ev("(()=>{enterFloor(1,11);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean)
+            await ev("(()=>{enterFloor(1,11);return 1})()"); await pg.wait_for_timeout(1500)
+            await pg.wait_for_function("()=>{const k=document.querySelector('#kmWellLoad297');return !k||k.hidden}",timeout=90000); await pg.wait_for_timeout(3000); await ev(clean)  # yükleme kartı (754) işi bitince kalkar
             await shot('zindan')
             for tag,v in rows:
                 if v is None: print(f"  {nm:14s} {tag:14s} referans kaydedildi"); continue

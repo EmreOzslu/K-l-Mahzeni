@@ -1,5 +1,6 @@
 /* 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
+const HAZIR297={};/* 754 buradan bağlanır; aşağıdaki dönüş satırı yayın yamasının çıpası */
 const LOADCARD297=(()=>{
  const cards=new Map(),enAz=900,holdMs=3150,startMs=12000;
  const startTips=[
@@ -9,6 +10,7 @@ const LOADCARD297=(()=>{
  ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
+ let prep=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
  function register(id,data){
   if(!/^(town|dungeon|(?:act|boss|floor)-\d+)$/.test(id)||!data||typeof data!=='object')return false;
@@ -38,6 +40,7 @@ const LOADCARD297=(()=>{
   credit.textContent=text(m.credit);credit.hidden=!credit.textContent;
   status.lastElementChild.textContent=q.start?T16('Kül Kalesi hazırlanıyor…','Preparing Ash Keep…'):T16('Bölge hazırlanıyor…','Preparing the area…');
   n.style.setProperty('--start-progress297','0%');
+  if(prep)prep.metin(q,d,n);
   n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Only one destination image, and never leave the player waiting for it.
@@ -50,7 +53,7 @@ const LOADCARD297=(()=>{
  const canStart=()=>!NET.on&&!GFX69.lost&&(MODE==='title'||MODE==='create');
  const valid=q=>(q.start?(canStart()&&MODE===q.mode):eligible())&&P===q.p&&Z===q.z&&SLOT===q.slot;
  function startProgress(q,now=performance.now()){
-  if(!q.start)return;
+  if(!q.start||prep)return;
   const ms=Math.min(startMs,q.elapsed+(q.liveAt!=null?Math.max(0,now-q.liveAt):0));
   const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.min(q.ready?100:95,Math.floor(ms/startMs*100));
   if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}
@@ -58,11 +61,11 @@ const LOADCARD297=(()=>{
  }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
-  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;
+  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;if(prep)prep.bitti(q);
   release();resumeFrame=true;
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
- function duration(q){return q.cut?0:q.start?startMs:holdMs;}
+ function duration(q){return q.cut?0:prep?(q.start?4200:2200):q.start?startMs:holdMs;}
  function status(q,tr,en){
   if(job===q)node().querySelector('[role="status"] em').textContent=T16(tr,en);
  }
@@ -78,8 +81,8 @@ const LOADCARD297=(()=>{
  function waitVisible(q,ticket){
   /* V9-A28: sahne hazırsa sabit süre beklenmez; dokular hâlâ iniyorsa en çok eski süre kadar durur */
   const gecen=q.elapsed+(q.liveAt==null?0:performance.now()-q.liveAt),iner=typeof DOKUQ!=='undefined'&&DOKUQ.n>0;
-  if(!q.cut&&!q.start&&iner&&gecen<holdMs){q.timer=setTimeout(()=>{if(job===q&&q.ticket===ticket)waitVisible(q,ticket);},120);return;}
-  const remain=(!q.cut&&!q.start?enAz:duration(q))-gecen;
+  if(!prep&&!q.cut&&!q.start&&iner&&gecen<holdMs){q.timer=setTimeout(()=>{if(job===q&&q.ticket===ticket)waitVisible(q,ticket);},120);return;}
+  const remain=(!prep&&!q.cut&&!q.start?enAz:duration(q))-gecen;
   q.timer=setTimeout(()=>uncover(q,ticket),Math.max(0,remain));
  }
  function finish(q){
@@ -100,6 +103,10 @@ const LOADCARD297=(()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||ticket!==q.ticket||!visible())return;
    if(GFX69.lost){retire(q,false);return;}
+   if(prep&&!q.cut&&!q.hazir){/* gerçek hazırlık (754); bitince aynı akış ilk örtülü kareyle sürer */
+    const son=e=>{if(e)console.warn('Zone prepare',e);if(job===q&&ticket===q.ticket){q.hazir=true;finish(q);}};
+    prep.isle(q,()=>job===q&&ticket===q.ticket&&visible()&&!GFX69.lost).then(()=>son(),son);return;
+   }
    try{if(MODE==='play'||MODE==='ship176')render();}
    catch(e){
     q.drawRetry043=(q.drawRetry043||0)+1;
@@ -129,7 +136,7 @@ const LOADCARD297=(()=>{
   // Two painted frames keep the overlay visible even on a slow first build.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
-   q.liveAt=performance.now();clearTimeout(q.watch);q.watch=setTimeout(watch,Math.max(0,duration(q)-q.elapsed)+8500);finish(q);
+   q.liveAt=performance.now();clearTimeout(q.watch);q.watch=setTimeout(watch,Math.max(0,duration(q)-q.elapsed)+(prep?60000:8500));finish(q);
   }));
  }
  function queue(d,work,startPlayer=null){
@@ -163,6 +170,7 @@ const LOADCARD297=(()=>{
  for(const type of ['keydown','keyup','pointerdown','pointerup','touchstart','touchend','click','wheel','contextmenu']){
   addEventListener(type,e=>{
    if(!paused())return;
+   if(prep&&(type==='pointerup'||type==='keydown'&&!e.repeat))prep.dokun();
    if(e.cancelable&&!e.ctrlKey&&!e.metaKey)e.preventDefault();e.stopImmediatePropagation();
   },{capture:true,passive:false});
  }
@@ -211,5 +219,6 @@ const LOADCARD297=(()=>{
    queue(d,()=>setup.apply(self,args),p);
   };
  }
+ HAZIR297.kur=p=>{prep=p;};HAZIR297.is=()=>job;
  return {register};
 })();

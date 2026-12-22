@@ -40,7 +40,14 @@ addEventListener('orientationchange',()=>resetTransient9('rot'));
 /* düğmelerde pointer capture: parmak kaysa da bırakma olayı aynı düğmeye gelir */
 for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){const b=document.getElementById(id);if(!b)continue;b.style.touchAction='none';
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;try{b.setPointerCapture(e.pointerId);}catch(x){}},{capture:true});}
-{const t=$('#touch');if(t){t.style.touchAction='none';t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&INP.joy?.id===e.pointerId)try{t.setPointerCapture(e.pointerId);}catch(x){}});
+function modalReleaseJoy9(){
+ const j=INP.joy;if(!j)return;INP.joy=null;INP.mv.x=INP.mv.z=0;
+ const n=$('#joy'),t=$('#touch');if(n)n.style.display='none';
+ try{if(t?.hasPointerCapture(j.id))t.releasePointerCapture(j.id);}catch(_){}
+}
+{const t=$('#touch');if(t){t.style.touchAction='none';
+ t.addEventListener('pointerdown',e=>{if(PANEL&&e.pointerType!=='mouse'){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
+t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&INP.joy?.id===e.pointerId)try{t.setPointerCapture(e.pointerId);}catch(x){}});
  // Losing the movement finger's capture can precede or replace pointerup/cancel.
  // Do not release a second finger's skill/interact button, or a newer joystick.
  t.addEventListener('lostpointercapture',e=>{if(e.target!==t||e.pointerType==='mouse'||INP.joy?.id!==e.pointerId||t.hasPointerCapture(e.pointerId))return;

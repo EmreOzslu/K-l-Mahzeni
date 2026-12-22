@@ -16,9 +16,8 @@ function remOf429(rig){for(const k in NET.remote){const r=NET.remote[k];if(r.rig
 {const _nb=netBuildRemote;netBuildRemote=function(r,m){const out=_nb.apply(this,arguments);try{
  const rig=r&&r.rig,c=m&&m.c;if(!rig||!c)return out;rig.net429=1;
  if(on172()&&rig.yaw)rig.yaw.scale.setScalar(BOY172.P);
- if(KG170.URL[c]&&on170()){rig.kgc=c;const E=KG170.C[c];
-  if(!(E&&E.g)&&!(E&&E.st===3)){rig.kgw=[];rig.kgt=performance.now();wait170(rig);}
-  load170(c,()=>{unwait170(rig);if(r.rig===rig&&!rig.kg170)att170(rig,c);});}
+ if(KG170.URL[c]&&on170()){bekle170(rig,c);
+  load170(c,()=>{if(r.rig===rig&&!rig.kg170)tak170(rig,c);});}
  }catch(e){console.warn('net429',e);}return out;};}
 /* uzak iskelette ekipman görünürlüğü gönderenden; yerel oyuncunun P.eq'ye bakan zincir (223, 213, 183, 424) atlanır */
 {const _eq=eq170;eq170=function(r,K){if(!r||!r.net429)return _eq.apply(this,arguments);
@@ -30,9 +29,9 @@ function remOf429(rig){for(const k in NET.remote){const r=NET.remote[k];if(r.rig
 /* çizimden hemen önce uzak GLB'leri prosedürel poza oturt; tutuş konumları çizimden sonra eski yerine (170 ile aynı) */
 {const _r=renderer.render;renderer.render=function(sc){
  const L=NETRIG429.list;L.length=0;
- if(sc===scene&&typeof NET!=='undefined'&&NET.on)try{const now=performance.now();
+ if(sc===scene&&typeof NET!=='undefined'&&NET.on)try{
   for(const k in NET.remote){const rig=NET.remote[k].rig;if(!rig||!rig.net429)continue;
-   if(rig.kgw){const E=KG170.C[rig.kgc];if(now-rig.kgt>14000||!E||E.st===3)unwait170(rig);else wait170(rig);}
+   if(rig.kgw)wait170(rig);
    if(rig.kg170&&rig.root.visible){u170(rig);L.push(rig.kg170);}}
  }catch(e){if(!NETRIG429.t++)console.warn('net429',e);}
  try{return _r.apply(this,arguments);}finally{for(let i=0;i<L.length;i++){const K=L[i];if(K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}L.length=0;}};}

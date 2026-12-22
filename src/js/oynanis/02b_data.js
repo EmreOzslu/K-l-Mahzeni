@@ -113,8 +113,8 @@ const SKILLS={
  s_yeryarigi:{n:'Yer Yarığı',lvl:18,el:'fire',a:'wall',ic:'wall',cost:20,cd:4,mult:.8,tags:['attack','area','dot'],p:{n:7,t:4,line:1},ign:.4,anim:'slam',d:'Önündeki toprağı yarar, yarıktan lav fışkırır.'},
  s_totem:{n:'Savaş Totemi',lvl:20,el:'phys',a:'totem',ic:'totem',cost:25,cd:10,mult:1.2,tags:['attack','totem','area'],p:{kind:'slam',dur:8,rate:1.1,r:2.6},anim:'slam',d:'Etrafını döven bir totem diker.'},
  s_gok:{n:'Gök Gürültüsü',lvl:23,el:'light',a:'circle',ic:'circle',cost:22,cd:4,mult:2.2,tags:['attack','area'],p:{r:3.6},shk:.5,anim:'slam',d:'Kılıcını yere saplar; şimşek halkası patlar.'},
- s_zincir:{n:'Cehennem Zinciri',lvl:26,el:'fire',a:'chain',ic:'bolt',cost:18,mult:1.5,tags:['spell','chain'],p:{chains:5},ign:.4,anim:'cast',d:'Düşmandan düşmana sıçrayan alev zinciri.'},
- s_kiyamet:{n:'Kül Kıyameti',lvl:30,el:'fire',a:'ground',ic:'ground',cost:40,cd:12,mult:6,tags:['spell','area'],p:{r:4.2,delay:1.1,meteor:1,haz:1},ign:.6,anim:'cast',d:'Gökten dev bir kor kütlesi indirir.'},
+ s_zincir:{n:'Cehennem Zinciri',lvl:26,el:'fire',a:'chain',ic:'bolt',cost:18,mult:1.5,tags:['attack','chain'],p:{chains:5},ign:.4,anim:'cast',d:'Düşmandan düşmana sıçrayan alev zinciri.'},
+ s_kiyamet:{n:'Kül Kıyameti',lvl:30,el:'fire',a:'ground',ic:'ground',cost:40,cd:12,mult:7,tags:['attack','area'],p:{r:4.2,delay:1.1,meteor:1,haz:1},ign:.6,anim:'cast',d:'Gökten dev bir kor kütlesi indirir.'},
  // Fırtına Cadısı
  c_kivilcim:{n:'Kıvılcım Oku',lvl:1,el:'light',a:'proj',ic:'bolt',cost:0,gen:3,mult:.95,tags:['spell','projectile'],p:{kind:'bolt',spd:18,n:1,life:.9},shk:.25,anim:'cast',d:'Hızlı bir şimşek oku. Mana üretir.'},
  c_atestopu:{n:'Ateş Topu',lvl:1,el:'fire',a:'proj',ic:'fire',cost:9,mult:1.5,tags:['spell','projectile','area'],p:{kind:'fireball',spd:14,expl:1.6},ign:.25,anim:'cast',d:'Çarpınca patlayan bir ateş topu.'},

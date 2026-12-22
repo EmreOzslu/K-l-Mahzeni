@@ -79,7 +79,7 @@ const MOTION675=(()=>{
   K.s.updateMatrixWorld(true);
   return true;
  }
- // Pose-only matching inside one semantic slot. Respect shuffle without replacement.
+ // Pose and predicted motion matching inside one semantic slot. Respect shuffle without replacement.
  function score(B,row){
   let sum=0;
   const raw=MOCAP588.raw;
@@ -87,7 +87,7 @@ const MOTION675=(()=>{
    const q=B[j].quaternion;
    sum+=1-Math.min(1,Math.abs(q.x*raw[i]+q.y*raw[i+1]+q.z*raw[i+2]+q.w*raw[i+3])/32767);
   }
-  return sum;
+  return sum+COMBAT740.velocityCost(B,row);
  }
  const pick=MOCAP588.pick;
  MOCAP588.pick=function(y){
@@ -114,7 +114,10 @@ const MOTION675=(()=>{
  const prev675=applyStance180;
  applyStance180=function(r,K,p=P){
   const out=prev675.apply(this,arguments);
-  if(p===P&&r===p?.rig&&K?.bones)MOTION675.pose(r,K,p);
+  if(p===P&&r===p?.rig&&K?.bones){
+   COMBAT740.pose(r,K,p);
+   MOTION675.pose(r,K,p);
+  }
   return out;
  };
 }

@@ -6,7 +6,7 @@
    • Durum: donmuş düşmanda kırağı, şoklu düşmanda şimşek, tutuşmuşta kor; donmuşken ölen düşman kırılır (çatlak cam)
    Sprite sayısı sınırlı (eşzamanlı en çok 70), malzemeler havuzlu, doku paylaşımlı. Ayarlar → "Efekt dokuları". ================= */
 const FX13={on:SET.fx13!==false,b:'assets/fx13/',n:{smoke:3,ember:3,blood:4,frost:3,dsmoke:3,shatter:2,bolt:3,rune:3,poison:2},T:{},live:0,dec:[],max:70};
-function fxt13(k,i){const n=FX13.n[k]||1;i=i==null?RI(0,n-1):i%n;const key=k+i;if(FX13.T[key])return FX13.T[key];const t=new THREE.TextureLoader().load(FX13.b+k+'_'+i+'.webp');t.encoding=THREE.sRGBEncoding;return FX13.T[key]=t;}
+function fxt13(k,i){const n=FX13.n[k]||1;i=i==null?RI(0,n-1):i%n;const key=k+i;if(FX13.T[key])return FX13.T[key];const t=GORSEL744.doku(FX13.b+k+'_'+i+'.webp');t.encoding=THREE.sRGBEncoding;return FX13.T[key]=t;}
 const ADD13={ember:1,bolt:1,frost:1,rune:1,shatter:1};
 function spr13(k,x,y,z,sc,life,o){if(!FX13.on||FX13.live>=FX13.max||typeof scene==='undefined')return null;o=o||{};FX13.live++;
  const m=new THREE.SpriteMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,blending:ADD13[k]?THREE.AdditiveBlending:THREE.NormalBlending,opacity:o.op||1,color:o.col!=null?o.col:0xffffff,rotation:R(0,6.28)});

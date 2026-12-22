@@ -1,39 +1,21 @@
 /* 550 · Exact source crops for stock jewelry and left-over UI icons; no world models or drop changes. */
 const KMDETAIL550=(()=>{
  const manifest={"version":1,"pages":[{"src":"assets/equip547/gear-detail-00.png","width":640,"height":640}],"icons":{"currency:wis":{"page":0,"x":0,"y":0,"w":64,"h":64},"currency:trans":{"page":0,"x":64,"y":0,"w":64,"h":64},"currency:aug":{"page":0,"x":128,"y":0,"w":64,"h":64},"currency:alch":{"page":0,"x":192,"y":0,"w":64,"h":64},"currency:regal":{"page":0,"x":256,"y":0,"w":64,"h":64},"currency:chaos":{"page":0,"x":320,"y":0,"w":64,"h":64},"currency:exalt":{"page":0,"x":384,"y":0,"w":64,"h":64},"currency:divine":{"page":0,"x":448,"y":0,"w":64,"h":64},"currency:vaal":{"page":0,"x":512,"y":0,"w":64,"h":64},"currency:whet":{"page":0,"x":576,"y":0,"w":64,"h":64},"currency:scrap":{"page":0,"x":0,"y":64,"w":64,"h":64},"currency:splinter":{"page":0,"x":64,"y":64,"w":64,"h":64},"material:demir":{"page":0,"x":128,"y":64,"w":64,"h":64},"material:ruh":{"page":0,"x":192,"y":64,"w":64,"h":64},"material:kor":{"page":0,"x":256,"y":64,"w":64,"h":64},"material:sir":{"page":0,"x":320,"y":64,"w":64,"h":64},"material:keh":{"page":0,"x":384,"y":64,"w":64,"h":64},"material:odun":{"page":0,"x":448,"y":64,"w":64,"h":64},"material:tas":{"page":0,"x":512,"y":64,"w":64,"h":64},"flask:life":{"page":0,"x":576,"y":64,"w":64,"h":64},"flask:mana":{"page":0,"x":0,"y":128,"w":64,"h":64},"icon:a:14":{"page":0,"x":64,"y":128,"w":64,"h":64},"icon:a:15":{"page":0,"x":128,"y":128,"w":64,"h":64},"icon:acc:18":{"page":0,"x":192,"y":128,"w":64,"h":64},"icon:acc:19":{"page":0,"x":256,"y":128,"w":64,"h":64},"icon:acc:20":{"page":0,"x":320,"y":128,"w":64,"h":64},"icon:acc:21":{"page":0,"x":384,"y":128,"w":64,"h":64},"icon:acc:22":{"page":0,"x":448,"y":128,"w":64,"h":64},"icon:acc:23":{"page":0,"x":512,"y":128,"w":64,"h":64},"icon:u1:1":{"page":0,"x":576,"y":128,"w":64,"h":64},"icon:u2:15":{"page":0,"x":0,"y":192,"w":64,"h":64},"icon:a:13":{"page":0,"x":64,"y":192,"w":64,"h":64},"icon:acc:24":{"page":0,"x":128,"y":192,"w":64,"h":64},"icon:acc:25":{"page":0,"x":192,"y":192,"w":64,"h":64},"icon:acc:26":{"page":0,"x":256,"y":192,"w":64,"h":64},"icon:acc:27":{"page":0,"x":320,"y":192,"w":64,"h":64},"icon:acc:28":{"page":0,"x":384,"y":192,"w":64,"h":64},"icon:acc:29":{"page":0,"x":448,"y":192,"w":64,"h":64},"icon:u1:0":{"page":0,"x":512,"y":192,"w":64,"h":64},"icon:u1:7":{"page":0,"x":576,"y":192,"w":64,"h":64},"icon:u2:16":{"page":0,"x":0,"y":256,"w":64,"h":64},"icon:u2:20":{"page":0,"x":64,"y":256,"w":64,"h":64},"icon:u2:21":{"page":0,"x":128,"y":256,"w":64,"h":64},"icon:u2:23":{"page":0,"x":192,"y":256,"w":64,"h":64}}},p=manifest.pages[0],icons=manifest.icons;
- let started=false;
- function prepare(){
-  if(started)return;
-  started=true;
-  const image=new Image();image.onload=()=>{
-   if(image.naturalWidth===p.width&&image.naturalHeight===p.height)
-    document.documentElement.classList.add('km550-ready');
-  };
-  image.src=p.src;
- }
+ const page=GORSEL744.sayfa(p.src,p.width,p.height);
  function crop(key){
   if(!Object.hasOwn(icons,key))return '';
-  prepare();
-  const k=icons[key],pos=(at,total,cell)=>100*at/(total-cell);
-  return 'background-image:url('+p.src+');background-size:'+(100*p.width/k.w)+'% '+(100*p.height/k.h)+'%;background-position:'+pos(k.x,p.width,k.w)+'% '+pos(k.y,p.height,k.h)+'%';
+  GORSEL744.indir(page);
+  return GORSEL744.kesit(page,icons[key]);
  }
  function div(key,filter=''){
   const css=crop(key);
-  return css?'<span class="km550-crop" data-km550-crop="'+key+'" style="'+css+(filter?';filter:'+esc(filter):'')+'" aria-hidden="true"></span>':'';
+  return css?'<span class="km550-crop g744-s'+page.i+'" data-km550-crop="'+key+'" aria-hidden="true"><span class="g744-r" style="'+css+(filter?';filter:'+esc(filter):'')+'"></span></span>':'';
  }
  function chip(el,key){
   if(!el||el.querySelector(':scope > .km550-crop'))return;
   const h=div(key);if(!h)return;
   el.insertAdjacentHTML('afterbegin',h);
  }
- const before=iconSVG;
- iconSVG=function(it){
-  const old=before.apply(this,arguments);
-  if((PANEL!=='inv'&&!(PANEL==='npc'&&NPCK==='smith'))||it?.kind!=='gear'||it.unid||
-   !['ring','ring1','ring2','amulet'].includes(it.slot))return old;
-  const m=itemIc12(it),h=m&&div('icon:'+m.s+':'+m.i,m.f);
-  return h?'<span class="km550-jewel" aria-hidden="true">'+old+h+'</span>':old;
- };
  const draw=renderPanel;
  renderPanel=function(){
   const r=draw.apply(this,arguments),b=document.querySelector('#pBody');

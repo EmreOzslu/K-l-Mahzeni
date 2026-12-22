@@ -2,7 +2,7 @@
 PERSIST.push('midDone');
 function realFloor(z){return z&&z.kind==='dungeon'&&!z.world&&!z.kuyu&&!z.sea&&!z.heart&&!z.pvp&&!z.train&&!z.rift&&z.atlasN==null;}
 /* 25. kattan sonra her kat +%10 (50'de 3.5 kat) */
-{const _zm2=zoneMul;zoneMul=function(z){const m=_zm2(z);if(realFloor(z)&&z.ff>25&&m&&typeof m==='object'){const k=1+.1*(z.ff-25);m.hp*=k;m.dmg*=k;}return m;};}
+{const _zm2=zoneMul;zoneMul=function(z){const m=_zm2(z);/* denge-15 · 14: yalnız patron katı; sıradan katlarda 99zzz_bal12 bunu zaten siliyordu */if(realFloor(z)&&z.boss&&z.ff>25&&m&&typeof m==='object'){const k=1+.1*(z.ff-25);m.hp*=k;m.dmg*=k;}return m;};}
 /* final patron %50 güçlü */
 {const _se3=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se3(z,t,x,y,rar,o);if(e&&o&&o.boss&&realFloor(z)&&z.ff===50&&!e.mid){e.max*=1.5;e.hp=e.max;e.dmg*=1.5;}return e;};}
 /* 25. kat: özel arena + patronun ilk fazı (%50 güçsüz) */
@@ -24,6 +24,6 @@ XTICK.push(dt=>{const M2=Z&&Z.mid;if(!M2||M2.dead||guestNet())return;
  if(first){const r=Math.random();let it;if(r<.02)it=makeDivine(Z.alvl+3,'armor');else if(r<.22)it=makeMythic(Z.alvl+3,'armor');else{it=makeGear(Z.alvl+4,chance(.5)?4:3,'armor');if(it.rar===4&&it.slot!=='armor')it=makeGear(Z.alvl+4,3,'armor');it.q=20;}CAD418.fixed(it,e.x,e.z+1,true);}save();};}
 {const _dm2=descend;descend=function(){if(Z&&Z.mid&&!Z.mid.dead){msg('<b style="color:#ff5a3a">Önce Bölüm Muhafızını yen</b>');sfx('ui_err');return;}_dm2();};}
 /* görünür bilgi */
-{const _xh3=xhud;xhud=function(dt){_xh3(dt);const el=$('#xhud');if(!el||!inDungeon()||!realFloor(Z))return;const k=Z.ff>25?1+.1*(Z.ff-25):1;const t=(Z.mid&&!Z.mid.dead?'☠ Muhafız bekliyor':'')+(k>1?' ⇧ Zorluk ×'+k.toFixed(1):'');const ex=el.querySelector('.xmid');if(!t){if(ex)ex.remove();return;}if(!ex)el.insertAdjacentHTML('beforeend',`<span class="xc x2 xmid" style="color:#ff8a6a">${t}</span>`);else if(ex.textContent!==t)ex.textContent=t;};}
+{const _xh3=xhud;xhud=function(dt){_xh3(dt);const el=$('#xhud');if(!el||!inDungeon()||!realFloor(Z))return;const k=Z.boss?(Z.ff>25?1+.1*(Z.ff-25):1):(typeof newDepth12==='function'&&Z.floor>0?newDepth12(Z.floor)/Math.pow(1.6,floorAct(Z.floor)):1);const t=(Z.mid&&!Z.mid.dead?'☠ Muhafız bekliyor':'')+(k>1.05?' ⇧ Derinlik ×'+k.toFixed(1):'');/* denge-15 · 14: ekranda gerçek derinlik */const ex=el.querySelector('.xmid');if(!t){if(ex)ex.remove();return;}if(!ex)el.insertAdjacentHTML('beforeend',`<span class="xc x2 xmid" style="color:#ff8a6a">${t}</span>`);else if(ex.textContent!==t)ex.textContent=t;};}
 SYSL.push(['☠','Bölüm Muhafızı','Her bölümün 25. katında, patronun %50 güçsüz ilk fazı. İlk zaferde zırh: %20 mitik, %2 ilahi. 25. kattan sonra her kat +%10 zorluk; final patron %50 güçlü.',null]);
 window.__mid={enter:f=>enterFloor(f),get Z(){return Z}};

@@ -172,7 +172,7 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
  for(const e of ELS){pk[e]*=(1+(ST.inc[e]+typeInc)/100)*ST.more[e]*s.more;}
  if(P.buff.golge)for(const e of ELS)pk[e]*=1+ST.rollDmg/100;if(P.buff.kanayin)for(const e of ELS)pk[e]*=1+ST.asp.kanayin/100;if(P.dismountBonus)for(const e of ELS)pk[e]*=1.5;
  s.pk=pk;s.crit=(atk?5:6)+(sk.crit||0)+ST.crit;if(s.critHalf)s.crit/=2;if(typeof skPost==='function')skPost(s,sk);s.total=pk.phys+pk.fire+pk.cold+pk.light;
- const castT=sk.anim==='slam'?.6:sk.anim==='shoot'?.4:.42;
+ const castT=sk.anim==='slam'?.6:sk.anim==='shoot'?.4:.5;/* denge-15 · 3: önce .42 */
  s.rate=atk?ST.aspd*(sk.rate||1)*s.speed:ST.cspd*s.speed/castT;
  return s;}
 function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all*(ST.minMore164||1);

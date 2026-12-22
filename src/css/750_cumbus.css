@@ -1,0 +1,14 @@
+/* 750 · Cümbüş 21: katliam kenarı ve eşsiz anı karartması. Yalnız opacity canlanır. */
+#kat750,#kar752{position:fixed;inset:0;pointer-events:none;opacity:0}
+#kat750{z-index:2;transition:opacity .45s ease-out;background:radial-gradient(ellipse at center,transparent 56%,rgba(150,22,8,.34) 84%,rgba(190,34,10,.62) 100%)}
+#kat750.k2{background:radial-gradient(ellipse at center,transparent 50%,rgba(170,26,8,.42) 82%,rgba(214,44,12,.74) 100%)}
+#kat750.k3{background:radial-gradient(ellipse at center,transparent 44%,rgba(190,34,8,.48) 78%,rgba(240,72,18,.84) 100%)}
+#kat750.on{opacity:.8;animation:kat750 1.05s ease-in-out infinite alternate}
+#kat750.sakin.on{animation:none;opacity:.45}
+@keyframes kat750{from{opacity:.55}to{opacity:.95}}
+#kar752{z-index:2;background:radial-gradient(ellipse 11vmax 34vmax at var(--x,50%) calc(var(--y,50%) - 14vmax),transparent 30%,rgba(5,4,3,.9) 100%)}
+#kar752.on{animation:kar752 .85s ease-out both}
+@keyframes kar752{0%{opacity:0}12%{opacity:1}62%{opacity:1}100%{opacity:0}}
+#bb .sb{background-image:linear-gradient(90deg,#b8641a,#ffb030);background-size:var(--d750,0%) 100%;background-repeat:no-repeat}
+#bb .sb.k750{background-image:linear-gradient(90deg,#ffe060,#fff6c8)}
+@media (prefers-reduced-motion:reduce){#kat750.on{animation:none;opacity:.4}#kar752{display:none}}

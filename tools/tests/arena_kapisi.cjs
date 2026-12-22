@@ -93,3 +93,51 @@ function wf(){const z=fresh();z.p499={gd:0};j.S={};j.failSpawn=false;rec.length=
  wf();j.NET.on=true;j.NET.host=true;j.NET.peers=[{}];j.startWave(o,'kapan');assert.equal(j.S.wv.closed,false);assert.equal(j.S.seal,undefined);
 }
 console.log('Arena gate:',count,'fixtures passed (doors, targets, party, death, waves and victory).');
+
+
+// Test-only optional property lane. Install fast-check@4.3.0 outside the game bundle;
+// pass FAST_CHECK_MODULE=/absolute/path/to/node_modules/fast-check/lib/cjs/fast-check.js.
+if(process.env.FAST_CHECK_MODULE){
+ const path=require('node:path');assert.ok(path.isAbsolute(process.env.FAST_CHECK_MODULE));
+ const fc=require(process.env.FAST_CHECK_MODULE);
+ const standard={seed:0xA5B010,numRuns:600};
+ const interior=fc.record({px:fc.integer({min:13,max:15}),pz:fc.integer({min:13,max:17}),
+  bx:fc.integer({min:17,max:18}),bz:fc.integer({min:13,max:17})});
+ const set=(z,a)=>{p1.x=a.px+.5;p1.z=a.pz+.5;z.bossE.x=a.bx+.5;z.bossE.z=a.bz+.5;};
+ const emptyCounters=()=>[spawns,exits,loot];
+ fc.assert(fc.property(interior,fc.constantFrom('player','boss','totem','path','party','guest'),(a,blocker)=>{
+  const z=fresh();set(z,a);
+  if(blocker==='player')p1.x=4.5;
+  if(blocker==='boss')z.bossE.x=4.5;
+  if(blocker==='totem')z.bossE.ltot=[{x:4.5,z:15.5,dead:false}];
+  if(blocker==='path')for(let y=0;y<z.H;y++)z.grid[y*z.W+16]=1;
+  if(blocker==='party'){j.NET.on=true;j.NET.peers=[{}];}
+  if(blocker==='guest'){j.NET.on=true;j.NET.host=false;}
+  const old=Uint8Array.from(z.grid), counters=emptyCounters();
+  assert.equal(j.bossSeal(z),false,blocker);
+  assert.deepEqual(z.grid,old);
+  assert.deepEqual(emptyCounters(),counters);
+  assert.equal(z.bossE.dead,false);
+ }),standard);
+ fc.assert(fc.property(interior,fc.constantFrom('player','boss','totem','death','peer'),fc.integer({min:300,max:1250}),(a,disruption,elapsed)=>{
+  const z=fresh();set(z,a);
+  const old=Uint8Array.from(z.grid), counters=emptyCounters();
+  tick();assert.ok(z.sealed?.length,'open arena should seal');
+  if(disruption==='player')p1.x=4.5;
+  if(disruption==='boss')z.bossE.x=4.5;
+  if(disruption==='totem')z.bossE.ltot=[{x:4.5,z:15.5,dead:false}];
+  if(disruption==='death')p1.dead=true;
+  if(disruption==='peer'){j.NET.on=true;j.NET.peers=[{}];}
+  const before=[p1.x,p1.z,z.bossE.x,z.bossE.z];
+  tick(elapsed);
+  assert.deepEqual([p1.x,p1.z,z.bossE.x,z.bossE.z],before,'rescue does not move either character');
+  assert.equal(z.sealed,null,disruption);
+  assert.deepEqual(z.grid,old);
+  assert.deepEqual(emptyCounters(),counters);
+  assert.equal(z.bossE.dead,false);
+  assert.equal(z.sealRecover57,1);
+  set(z,a);p1.dead=false;delete z.bossE.ltot;j.NET.on=false;j.NET.peers=[];
+  tick(375);assert.equal(z.sealed,null,'no second seal after recovering');
+ }),{...standard,seed:standard.seed+1});
+ console.log('Arena property probes: 1200 seeded cases, no teleport or automatic victory assumptions.');
+}
