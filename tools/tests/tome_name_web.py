@@ -105,13 +105,13 @@ def exercise(browser, lang):
         cell=p.locator("#pBody button[data-i='0']").first
         assert cell.get_attribute("aria-label") == "★ "+expected
         assert cell.get_attribute("title") == "★ "+expected
-        portrait = cell.locator(".km548-model")
-        p.wait_for_function("()=>document.documentElement.classList.contains('km548-ready-1')")
+        portrait = cell.locator(".g744-r")
+        p.wait_for_function("()=>[...document.querySelectorAll('.g744-r')].some(e=>getComputedStyle(e).backgroundImage.includes('gear-model-01.png'))")
         assert portrait.is_visible()
         bg = portrait.evaluate("(n)=>[getComputedStyle(n).backgroundImage,n.style.backgroundPosition]")
         assert "gear-model-01.png" in bg[0] and all(
             abs(float(x.rstrip("%"))-66.6667)<0.1 for x in bg[1].split()) and len(bg[1].split())==2, bg
-        assert cell.locator("[data-km548-role='family']").count()==1
+        assert cell.locator("[data-g744^='model:']").count()==1
         cell.dispatch_event("click")
         assert p.locator("#tip .tih h3").first.inner_text()==expected
 

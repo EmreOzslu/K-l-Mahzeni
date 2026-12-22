@@ -1,3 +1,0 @@
-dal: main
-tarih: 2026-12-22
-modül: src/js/x/741_ikon.js

@@ -11,8 +11,8 @@ def ok(ad,v,ek=''):
     if not v: hata.append(ad)
 # Her eşya resmi: kutudan taşma, iki katmanın birden görünmesi, merkezden kayma
 OLC="""()=>{const v=e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>2&&r.height>2&&r.bottom>0&&r.top<innerHeight},O=[];
-for(const w of document.querySelectorAll('.km548,.km550-jewel,.km552,.km554,.km556')){if(w.parentElement.closest('.km548,.km550-jewel,.km552,.km554,.km556'))continue;const h=w.parentElement;if(!v(h))continue;const H=h.getBoundingClientRect();
- const L=[...w.querySelectorAll('svg,[class*=portrait],[class*=picture],[class*=model],.km550-crop,.gear541')].filter(e=>v(e)&&!e.parentElement.closest('svg'));const R=L.map(e=>e.getBoundingClientRect());const d=(h.id||h.className||h.tagName)+'<'+(h.parentElement.id||h.parentElement.className);
+for(const w of document.querySelectorAll('.g744')){if(w.parentElement.closest('.g744'))continue;const h=w.parentElement;if(!v(h))continue;const H=h.getBoundingClientRect();
+ const L=[...w.querySelectorAll('svg,.g744-r')].filter(e=>v(e)&&!e.parentElement.closest('svg'));const R=L.map(e=>e.getBoundingClientRect());const d=(h.id||h.className||h.tagName)+'<'+(h.parentElement.id||h.parentElement.className);
  if(L.length!==1)O.push(d+' katman '+L.length+' '+L.map(e=>e.getAttribute('class')||e.tagName));
  for(const r of R){if(r.left<H.left-1||r.right>H.right+1||r.top<H.top-1||r.bottom>H.bottom+1)O.push(d+' tasma '+[r.width|0,r.height|0,H.width|0,H.height|0]);
   else if(H.width<90&&h.children.length===1&&!h.textContent.trim()&&(Math.abs(r.left+r.width/2-H.left-H.width/2)>2.5||Math.abs(r.top+r.height/2-H.top-H.height/2)>2.5))O.push(d+' kaymis')}}

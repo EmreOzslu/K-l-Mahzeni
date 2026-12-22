@@ -20,6 +20,6 @@ const RIGT13={hum:['ni_cloth_0','nc_skin_0'],robe:['ni_cloth_1','nc_skin_1'],ske
 /* ---- su ---- */
 const WTR13={t:null,L:[]};
 function water13(z){if(!TX12.on||!z||!z.group||typeof TEX==='undefined'||!TEX.water)return;z.group.traverse(o=>{const m=o.material;if(!o.isMesh||!m||!m.map||m.userData.w13)return;if(m.map.image!==TEX.water.image)return;
- m.userData.w13=1;const t=new THREE.TextureLoader().load('assets/tex/fx_water_0_diff.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.copy(m.map.repeat).multiplyScalar(.5);t.encoding=THREE.sRGBEncoding;m.map=t;m.color.setHex(0x9cc4c0);m.needsUpdate=true;WTR13.L.push(t);});}
+ m.userData.w13=1;const t=GORSEL744.doku('assets/tex/fx_water_0_diff.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.copy(m.map.repeat).multiplyScalar(.5);t.encoding=THREE.sRGBEncoding;m.map=t;m.color.setHex(0x9cc4c0);m.needsUpdate=true;WTR13.L.push(t);});}
 {const _sz=switchZone;switchZone=function(z,p){const r=_sz.apply(this,arguments);try{water13(z);}catch(e){}return r;};}
 XTICK.push(dt=>{for(const t of WTR13.L){t.offset.x+=dt*.012;t.offset.y+=dt*.007;}if(WTR13.L.length>40)WTR13.L.splice(0,WTR13.L.length-40);});

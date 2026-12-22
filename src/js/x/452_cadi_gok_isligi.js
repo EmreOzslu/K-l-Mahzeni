@@ -98,31 +98,12 @@ const CADI452=(()=>{
   return it;
  };
  // The rolled and crafted names remain on the item. The design has its own readable catalogue line.
- const oldTip=tip424,icon=iconSVG;
+ const oldTip=tip424;
  tip424=function(it){
   const html=oldTip.apply(this,arguments),q=read(it);
   if(!q)return html;
   const s=schools[q.f];
   return html+'<div class="bs"><b>'+esc(q.name)+'</b> · '+T16(s[1],s[2])+'</div>';
- };
- const signs=['M-5 -1Q0 -8 5 -1Q2 -2 0 5Q-2 -2 -5 -1Z','M0 -6L3 0L0 5L-3 0Z',
-  'M0 5L-4 1L-2 -5L0 -1L3 -4L4 2Z','M-4 4L-1 -3L6 -5L2 -1L5 -1L0 2Z','M3 -6L-1 0H3L-4 6L-1 2H-4Z'];
- const outlines={armor:'M1 6L8 3L12 6L16 3L23 6L21 12L18 10L17 20L12 22L7 20L6 10L3 12Z',
-  helm:'M3 18L4 8L8 5L12 3L16 5L20 8L21 18L17 21L16 14L12 17L8 14L7 21Z',
-  wand:'M9 17L5 13L9 13L17 3L21 7L11 15L11 19L4 22Z',
-  staff:'M3 22L14 8L11 4L16 6L20 2L22 7L17 10L5 22Z',
-  orb:'M4 12A8 8 0 1 1 20 12A8 8 0 1 1 4 12Z'};
- iconSVG=function(it){
-  const q=read(it);if(!q)return icon.apply(this,arguments);
-  const c=schools[q.f][4],key=q.m||q.slot,focus=q.m&&q.m!=='orb';
-  const d=focus?'16 8':key==='helm'?'12 10':'12 12';
-  const cuts=q.il/10;let marks='';
-  for(let j=0;j<cuts;j++){
-   const x=j<5?3+j*2:21-(j-5)*2;marks+='M'+x+' 2v1.6';
-  }
-  return '<svg viewBox="0 0 24 24"><path d="'+outlines[key]+'" fill="#'+c[1].toString(16)+'" stroke="#'+c[2].toString(16)+'" />'+
-   '<path transform="translate('+d+')" d="'+signs[q.f]+'" fill="#'+c[4].toString(16)+'" stroke="#'+c[0].toString(16)+'" stroke-width=".7"/>'+
-   '<path d="'+marks+'" stroke="currentColor" stroke-width="1.2"/></svg>';
  };
  // Local-space geometry. A line is a continuous four-sided raised seam, not a glow sprite.
  // Normalized byte colors and two-weight binds keep the cache small on phones.
