@@ -1,3 +1,3 @@
 dal: codex/ash-combat-lab
 tarih: 2026-12-22
-modül: src/js/x/740_--help.js
+modül: src/js/x/740_combat.js
