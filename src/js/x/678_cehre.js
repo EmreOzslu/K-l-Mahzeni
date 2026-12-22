@@ -168,7 +168,7 @@ void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
    if(S.z!==Z){S.z=Z;S.scan=.12;S.pr=null;D[12]=0;}
    if(!S.pr){S.scan-=dt;if(S.scan>0)return;gir(Z);S.scan=0;}
    S.g.visible=true;S.hava.visible=!(Z.kind==='town'&&typeof INTER!=='undefined'&&INTER&&INTER.on);
-   if(S.ent&&!yuk()){S.ent=0;if(!SET.nf12&&!KOR182.reduce.matches)cam.zoom=.62;dalga(P.x,P.z,S.pr.b,1.5,24,2.2);}
+   if(S.ent&&!yuk()){S.ent=0;if(!SET.nf12&&!KOR182.reduce.matches)cam.zoom=.62;dalga(P.x,P.z,S.pr.b,.6,18,1.6);}
    S.t+=dt;S.scan-=dt;if(S.scan<=0){S.scan=.25;tara(Z);}
    const y=typeof gY10==='function'?gY10(P.x,P.z):0;
    v4(3,S.imp.some(dal)?2:1,S.t,P.x,P.z);D[30]=y;

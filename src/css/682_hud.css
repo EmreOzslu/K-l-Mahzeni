@@ -1,0 +1,28 @@
+/* 682 · Üst orta bant: hedef çubuğu sol üst panele ve mini haritaya girmez; rehber tek satır, çubuğun altında. */
+@layer km218{
+ @media (orientation:landscape){
+  html body.hud-mob #hud #bb,html body.hud-mob #hud #bb.boss{width:min(40vw,380px)!important;max-width:min(40vw,380px)!important;left:50%!important}
+  html body.hud-mob #hud #bb.boss .hb{height:6px!important;border-radius:1px}
+  html body.hud-mob #hud #bb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body.hud-pc #hud #bb.boss{width:min(38vw,560px)!important}
+  /* evre çentikleri: %66 ve %33 */
+  html body.evre682 #hud #bb .hb{position:relative}
+  html body.evre682 #hud #bb .hb::after{content:'';position:absolute;inset:-1px 0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33% - 1px),#ffe6b0 calc(33% - 1px) calc(33% + 1px),transparent calc(33% + 1px) calc(66% - 1px),#ffe6b0 calc(66% - 1px) calc(66% + 1px),transparent calc(66% + 1px))}
+  html body.ofke682 #hud #bb .nm{color:#ff6a4a!important}
+  /* Thyra: tek satır; hedef çubuğu varsa altına iner; dövüşte solar */
+  html body:is(.mob,.hud-mob).mz682 #reh96#reh96{max-width:min(54vw,480px)!important;padding:0 2px 0 9px!important;min-height:0;border-width:0 0 0 2px!important;border-radius:2px!important;background:linear-gradient(90deg,#18130fe6 70%,#18130f66)!important;box-shadow:none!important}
+  html body:is(.mob,.hud-mob).mz682 #reh96#reh96 b{display:none}
+  html body:is(.mob,.hud-mob).mz682 #reh96#reh96 .line96{font:600 11.5px/1.25 system-ui,sans-serif!important;padding:4px 0}
+  html body:is(.mob,.hud-mob).mz682 #reh96#reh96 button{min-height:30px!important;min-width:40px!important;font-size:11px!important;position:relative}
+  html body:is(.mob,.hud-mob).mz682 #reh96#reh96 button::after{content:'';position:absolute;inset:-8px -4px}
+  html body:is(.mob,.hud-mob).mz682.bb682 #reh96#reh96{top:calc(56px + env(safe-area-inset-top))!important}
+  html body:is(.mob,.hud-mob).mz682.dv682 #reh96#reh96{opacity:.72}
+ }
+}
+@layer km218{
+ @media (orientation:landscape){
+  html body:is(.mob,.hud-mob).mz682 #reh96#reh96 img{display:none!important}
+  /* patron konuşurken rehber susar: ikisi aynı satırı istemez */
+  html body:is(.mob,.hud-mob).evre682 #reh96#reh96{display:none!important}
+ }
+}

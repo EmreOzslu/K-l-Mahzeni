@@ -234,7 +234,7 @@ function drawMap(){if(!Z)return;const W=Z.W,H=Z.H,cw=200,s=Math.min(cw/30,4.2)*(
  let lastTile=-1;const accent=Z.act===2?'rgba(255,90,20,.7)':'rgba(40,160,150,.7)';
  for(let y=y0;y<y1;y++){const row=y*W,py=oy+y*s;for(let x=x0;x<x1;x++){
   const k=row+x;if(!Z.seen[k])continue;const c=Z.grid[k];if(c!==0&&c!==2)continue;
-  if(c!==lastTile){lastTile=c;mmc.fillStyle=c===0?'rgba(150,132,108,.62)':accent;}
+  if(c!==lastTile){lastTile=c;mmc.fillStyle=c===0?'rgba(190,172,142,.82)':accent;}
   mmc.fillRect(ox+x*s,py,s+.6,s+.6);
  }}
  mmc.strokeStyle='rgba(20,12,6,.9)';mmc.lineWidth=1;
