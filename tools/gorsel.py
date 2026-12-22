@@ -49,7 +49,14 @@ async def main():
             await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1200)
             await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
             await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(4500); await ev(clean)
-            await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1800); await ev(clean)
+            # açılış (gemi 176, giriş 27) bitmeden çekilen kare paneli değil perdeyi ölçer: ikisi de iki yoklama üst üste kapalı olana dek bekle
+            kapali=0
+            for _ in range(60):
+                on=await ev("(()=>{let a=0;try{if(SHIP176.active){a=1;shipFinish176()}}catch(e){}try{if(IN27.on){a=1;end27()}}catch(e){}return a||[...document.querySelectorAll('button')].some(b=>/^(Skip opening|Açılışı geç)/.test(b.textContent)&&b.offsetParent)?1:0})()")
+                kapali=0 if on else kapali+1
+                if kapali>=2: break
+                await pg.wait_for_timeout(700)
+            await pg.wait_for_timeout(1800); await ev(clean)
             rows=[]
             async def shot(tag):
                 await ev(HIDE); await pg.wait_for_timeout(500)
