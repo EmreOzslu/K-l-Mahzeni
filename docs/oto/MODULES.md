@@ -717,7 +717,7 @@
 | `x/726_oynayis_esyasi.js` | 726 · V9-B17 · Oynayışı değiştiren eşyalar. Yüzde değil davranış; her birinin bedeli var. | 12 |
 | `x/727_fotograf.js` | 727 · V9-B29 · Fotoğraf modu ve koşu kartı. | 14 |
 | `x/728_okunur_para.js` | 728 · V9-B18 · Okunur para, gerçek gider, enflasyon raporu. | 5 |
-| `x/729_zorluk_egrisi.js` | 729 · V9-B19 · Birinci bölümün zorluk eğrisi. tools/tests/ad729.py ile ölçüldü (beklenen seviye, 4 sınıf × 3 takım). | 0 |
+| `x/729_zorluk_egrisi.js` | 729 · V9-B19 · Birinci bölümün zorluk eğrisi. tools/tests/ad729.py ile ölçüldü (beklenen seviye, 4 sınıf × 3 takım). | 2 |
 | `x/730_sonsuz_inis.js` | 730 · V9-B20 · Sonsuz iniş: 50. kat bitince mahzen dibe doğru sürer. Her 5 katta üç lanetten biri seçilir, koşu bitene kadar kalır. | 13 |
 | `x/731_hiz_kosusu.js` | 731 · V9-B21 · Hız koşusu: beş katlık parkur, günün tohumu herkeste aynı. Yanında kendi en iyi koşunun hayaleti koşar. | 6 |
 | `x/732_haftalik_yasa.js` | 732 · V9-B22 · Haftalık yasa: hafta boyunca herkes için aynı üç kat, aynı iki lanet, tek deneme, tek ödül. | 9 |
@@ -726,5 +726,5 @@
 | `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 11 |
 | `x/736_diyar_muzigi.js` | 736 · V9-B26 · Diyar müziği: beş diyarın kendi tonu ve temposu, her birinde üç katman (sakin, gerilim, dövüş); Vorh, bölüm muhafızı ve lordlar için ayrı tema. | 4 |
 | `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 7 |
-| `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 175 |
-| `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 10 |
+| `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 463 |
+| `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 12 |
