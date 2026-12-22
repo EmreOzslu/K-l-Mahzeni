@@ -3,7 +3,7 @@
 {
  const fresh=new WeakSet(),plainMats=new WeakMap(),hemCuts=new WeakMap(),plainSet=new WeakSet();
  const colors={
-  sovalye:[0x744a37,.48,1.15],bekci:[0x6d6657,-.24,1.16],avci:[0x58624d,-.50,1.07],
+  sovalye:[0x474c55,.48,1.15],bekci:[0x6d6657,-.24,1.16],avci:[0x58624d,-.50,1.07],
   arbalet:[0x62584c,.48,1.22],rahibe:[0x706556,-.38,1.08],dansci:[0x665766,.32,1.13],
   cadi:[0x52606b,-.34,1.17],rahip:[0x67514d,.28,1.07]
  };

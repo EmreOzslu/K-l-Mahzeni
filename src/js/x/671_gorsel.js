@@ -16,7 +16,7 @@ float l671(vec3 c){return dot(c,vec3(.3,.59,.11));}
 /* oda alanı: 1 = odanın içi, 0 = duvarın derini. Tek küçük doku, bölge başına bir kez üretilir */
 float al671(vec2 p){return uAo671.z>.5?texture2D(uAl671,p*uAo671.xy).r:1.;}
 /* kaya yüzü: üç yönden damar, çatlak ve katman; doku görüntüsü gerekmez */
-float ky671(vec3 p,vec3 n){n=abs(n);n/=n.x+n.y+n.z;return n671(p.zy)*n.x+n671(p.xz)*n.y+n671(p.xy)*n.z;}
+float ky671(vec3 p,vec3 n){n=abs(n);return n671(n.y>.62?p.xz:n.x>n.z?p.zy:p.xy);}
 vec3 yn671(){return normalize(cross(dFdx(vW671),dFdy(vW671)));}
 `,
  zemin:`{float a=n671(vW671.xz*.16),b=n671(vW671.xz*.55+7.);wet671=smoothstep(.55,.72,a*.65+b*.35);vec3 c=diffuseColor.rgb*mix(.7,1.1,a)*mix(.86,1.06,b);
@@ -31,12 +31,12 @@ vec3 yn671(){return normalize(cross(dFdx(vW671),dFdy(vW671)));}
  /* yontma duvarda üst yüz ayrı parça değil: yüzey eğiminden bulunur, üst taşla aynı koyuluğa iner */
  float u=smoothstep(.55,.85,abs(normalize(cross(dFdx(vW671),dFdy(vW671))).y));c*=mix(1.,.66*mix(.8,1.1,n671(vW671.xz*3.1)),u);diffuseColor.rgb=mix(c,l671(c)*uTon671,mix(.28,.45,u));dt671=mix(1.,mix(.17,1.,smoothstep(.2,.64,al671(vW671.xz)))*mix(.55,1.3,n671(vW671.xz*2.7))*mix(.7,1.15,n671(vW671.xz*8.3)),u);}`,
  ust_tas:`{float b=n671(vW671.xz*.8),d=n671(vW671.xz*3.1);vec3 c=diffuseColor.rgb*mix(.62,.9,b)*mix(.8,1.1,d);diffuseColor.rgb=mix(c,l671(c)*uTon671,.45);dt671=mix(.17,1.,smoothstep(.2,.64,al671(vW671.xz)))*mix(.55,1.3,n671(vW671.xz*2.7))*mix(.7,1.15,n671(vW671.xz*8.3));}`,
- kaya:`{vec3 c=diffuseColor.rgb;float g=max(0.,c.g-max(c.r,c.b));c.g-=g*.6;vec3 N=yn671();
+ kaya:`{float al=al671(vW671.xz);if(al<.1){diffuseColor.rgb*=.5;dt671=.09;}else{vec3 c=diffuseColor.rgb;float g=max(0.,c.g-max(c.r,c.b));c.g-=g*.6;vec3 N=yn671();
  float a=ky671(vW671*1.3,N),b=ky671(vW671*4.1+3.,N),k=ky671(vW671*9.7,N),y=abs(sin(vW671.y*5.2+a*5.)),ct=1.-smoothstep(.0,.075,abs(a-.5));
  c=l671(c)*mix(vec3(1.),uTon671,.7);dt671=mix(.5,1.2,smoothstep(.25,.75,a))*mix(.55,1.2,smoothstep(.2,.8,b))*mix(.7,1.2,k)*mix(.65,1.05,y)*(1.-.7*ct);
  /* üst yüzlerde yosun ve toz, içeriye uzak kaya karanlığa iner */
  float u=smoothstep(.45,.9,N.y);c=mix(c,l671(c)*vec3(.62,.86,.6)*1.15,u*smoothstep(.45,.7,b)*.6);
- diffuseColor.rgb=c;dt671*=mix(.35,1.1,smoothstep(-.1,1.3,vW671.y))*mix(.09,1.05,smoothstep(.16,.62,al671(vW671.xz)))*mix(1.12,.8,u);}`,
+ diffuseColor.rgb=c;dt671*=mix(.35,1.1,smoothstep(-.1,1.3,vW671.y))*mix(.09,1.05,smoothstep(.16,.62,al))*mix(1.12,.8,u);}}`,
  bitki:`{vec3 c=diffuseColor.rgb;c=mix(c,l671(c)*vec3(.72,.92,.7),.6);diffuseColor.rgb=c*mix(.3,.78,smoothstep(0.,2.6,vW671.y))*mix(.65,1.1,n671(vW671.xz*1.3+vW671.y));}`,
  ahsap:`{diffuseColor.rgb*=mix(.62,1.02,n671(vW671.xz*2.3+vW671.y*3.));}`,
  solgun:`{diffuseColor.rgb*=vec3(1.,.94,.82)*mix(.6,1.,n671(vW671.xz*4.+vW671.y*6.));}`,

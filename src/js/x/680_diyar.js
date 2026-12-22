@@ -17,15 +17,21 @@ const DIYAR680=(()=>{
  function kayaMat(M){let m=KM.get(1);if(!m){m=new THREE.MeshStandardMaterial({color:0x8b8a84,roughness:.96,metalness:0,flatShading:true});KM.set(1,m);yama671(m,'kaya');}return m;}
  /* harita kıyısı: yukarıdan kırık çokgen gibi görünen koniler tek parça kaya kütlesine döner; gövde ve ikinci koni çizimi kalkar */
  let KG=null;
- function kayaGeo(){if(KG)return KG;const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position,h=(x,y,z)=>{const s=Math.sin(x*12.9+y*78.2+z*37.7)*43758.5;return s-Math.floor(s);};
+ function kayaGeo(){if(KG)return KG;const g=new THREE.IcosahedronGeometry(1,1);{const q=g.attributes.position.array,A=[];for(let i=0;i<q.length;i+=9)if(q[i+1]+q[i+4]+q[i+7]>-1.5)for(let k=0;k<9;k++)A.push(q[i+k]);g.setAttribute('position',new THREE.Float32BufferAttribute(A,3));g.deleteAttribute('uv');g.deleteAttribute('normal');g.setIndex(null);}/* yere bakan yüzler hiç görünmez */
+  const p=g.attributes.position,h=(x,y,z)=>{const s=Math.sin(x*12.9+y*78.2+z*37.7)*43758.5;return s-Math.floor(s);};
   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.82+.42*h(Math.round(x*50),Math.round(y*50),Math.round(z*50));p.setXYZ(i,x*k*1.12,y>0?Math.min(.62,y*k*.75):y*1.25,z*k*1.12);}
   g.computeVertexNormals();g.computeBoundingSphere();return KG=g;}
+ /* açık hücreye iki kareden uzak kayalar zaten karanlıkta: çizilmez */
+ function seyrelt(z,m){const a=m.instanceMatrix.array,c=m.instanceColor&&m.instanceColor.array;let n=0;
+  for(let i=0;i<m.count;i++){const x=Math.floor(a[i*16+12]),y=Math.floor(a[i*16+14]);let yakin=0;for(let j=-2;j<3&&!yakin;j++)for(let k=-2;k<3;k++){const v=cellAt(z,x+k,y+j);if(v===0||v===2){yakin=1;break;}}
+   if(!yakin)continue;if(n!==i){a.copyWithin(n*16,i*16,i*16+16);if(c)c.copyWithin(n*3,i*3,i*3+3);}n++;}
+  S.n.atlanan=(S.n.atlanan||0)+m.count-n;m.count=n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}
  function kur(z){
   const T=CEHRE678.profil(z)===CEHRE678.PR.bahce?0x6f8f45:0x5b6648;
   z.group.traverse(m=>{if(!m.isMesh)return;const M=Array.isArray(m.material)?m.material[0]:m.material;if(!M)return;const p=m.geometry.parameters;
    if(m.isInstancedMesh&&m.geometry.type==='ConeGeometry'&&p.radius<.12&&p.height<.6){m.geometry=otGeo();m.material=otMat(T);m.castShadow=false;S.n.ot++;return;}
    if(z.kind==='dungeon'&&m.isInstancedMesh&&!LOW&&on671()&&M.isMeshStandardMaterial){const c=m.geometry.type;
-    if(c==='ConeGeometry'&&p.radius===1&&p.height===1&&p.radialSegments===7){if(M.color.g<.32){m.geometry=kayaGeo();m.material=kayaMat(M);S.n.kiyi=(S.n.kiyi||0)+m.count;}else m.count=0;return;}
+    if(c==='ConeGeometry'&&p.radius===1&&p.height===1&&p.radialSegments===7){if(M.color.g<.32){seyrelt(z,m);m.geometry=kayaGeo();m.material=kayaMat(M);S.n.kiyi=(S.n.kiyi||0)+m.count;}else m.count=0;return;}
     if(c==='CylinderGeometry'&&p.radiusTop===.12&&p.radiusBottom===.2&&p.height===1&&m.count>7){m.count=0;return;}}
    if(!LOW&&on671()&&m.isInstancedMesh&&/^Dodeca/.test(m.geometry.type)&&M.isMeshStandardMaterial&&M.map&&(M.map.image?.width||0)>=512){m.material=kayaMat(M);S.n.kaya=(S.n.kaya||0)+m.count;return;}
    if(m.geometry===RG.oct&&M.emissive&&M.emissiveIntensity>1&&!M.userData.p680){M.userData.p680=1;M.emissiveIntensity=.45;S.n.parla++;}});
