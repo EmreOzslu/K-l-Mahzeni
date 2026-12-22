@@ -218,7 +218,7 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
  }
  let tg=columns?lord:Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
  if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',columns?'<span style="display:inline-block;padding:0 5px;border-radius:2px;background:#171412ed;color:#f6e6c7;font:700 11px/14px var(--fb76),sans-serif">'+T16('Mühür sütunlarını yık','Break the seal pillars')+' · '+(lord.bm.pil.length-columns)+'/'+lord.bm.pil.length+'</span>':hud09BossAff(tg));
-  const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.stun>0?tg.stun/3:Math.max(tg.ail.stunB,(tg.stag||0)/100))*100).toFixed(1)+'%');}else setS('#bb','display','none');
+  const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');}else setS('#bb','display','none');
  const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');
 }
 /* flask / orb feedback */

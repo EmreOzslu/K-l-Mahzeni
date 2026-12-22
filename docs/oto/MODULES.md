@@ -728,7 +728,7 @@
 | `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 7 |
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 463 |
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 12 |
-| `x/740_cumbus.js` | 740 · Cümbüş 21 · çekirdek ve vuruş (Emre, 22 Ara: 21 öneri, "en güzel halde yap") | 8 |
+| `x/740_cumbus.js` | 740 · Cümbüş 21 · çekirdek ve vuruş (Emre, 22 Ara: 21 öneri, "en güzel halde yap") | 9 |
 | `x/741_cumbus_olum.js` | 741 · Cümbüş 21 · ölüm ve kalabalık | 12 |
 | `x/742_cumbus_patron.js` | 742 · Cümbüş 21 · patron, ganimet, uyarı ve çevre | 21 |
 | `x/743_cumbus_ses.js` | 743 · Cümbüş 21 · ses ve müzik | 11 |

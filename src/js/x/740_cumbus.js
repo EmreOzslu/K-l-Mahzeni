@@ -94,6 +94,11 @@ const CMB740=(()=>{
   }
  },-5,'cmb740e');
 
+ /* denge çubuğu: üst barın sersemletme şeridinin zemini; dolarken turuncu, savunmasızken sönen altın. Yalnız yüzde değişince yazılır. */
+ let sb=null,sbV=-1,sbA=-1;
+ XTICK.push(()=>{const e=lv()&&zindan()&&typeof HC!=='undefined'?HC.bbt:null,a=e&&!e.dead&&e.stun>0?1:0,v=e&&!e.dead?Math.round(Math.min(1,a?e.stun/3:(e.stag||0)/100)*100):0;
+  if(v===sbV&&a===sbA)return;if(!sb){sb=document.querySelector('#bb .sb');if(!sb)return;}sbV=v;if(a!==sbA){sbA=a;sb.classList.toggle('k740',!!a);}sb.style.setProperty('--d740',v+'%');});
+
  /* ---- 16 · kıl payı kaçış: 0,3 sn ağır çekim, ses, 3 sn %20 hasar ----  17_gfx'in kusursuz kaçışı PDC'yi 1,2'ye kurar */
  ON.add('preHit',(e,s,C)=>{if(S.kp>0&&lv()&&!s.call)C.m*=1.2;},-30,'cmb740p');
  XTICK.push(dt=>{

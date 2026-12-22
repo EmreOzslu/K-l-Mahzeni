@@ -5,14 +5,14 @@
    Hasar yalnız 21'de var; çok oyunculuda misafir hasar vermez. Kapatma: ?c741=0 ya da SET.cumbus740=0 */
 const OLM741=(()=>{
  const C=CMB740,AK=acik710(741),{rr,rnd,vb,mob}=C,on=()=>AK&&C.lv()>0,S={z:null,uc:[],ol:[],n:0,duvar:0,kat:0,katT:0,bir:{},birT:0,birN:0,savur:0,scan:0,isin:0};
- const GRI=[[.36,.35,.34],[.27,.26,.255],[.46,.445,.43]];
+ const GRI=[[.46,.435,.4],[.33,.31,.285],[.6,.57,.53]];
 
  /* ---------- 6 · kül yığınları ---------- */
  const N=LOW?24:mob()?48:90,px=new Float32Array(N),pz=new Float32Array(N),ps=new Float32Array(N),pt=new Float32Array(N),pr=new Float32Array(N),ph=new Float32Array(N);
  let im=null,im4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v1=new THREE.Vector3(),v2=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0),sira=0,canli=0;
  function doku(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
-  for(let i=0;i<460;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.62)*54,g=70+rnd()*95|0,s=2+rnd()*9*(1-r/70);x.globalAlpha=(1-r/62)*.42+.03;x.fillStyle=`rgb(${g},${g-3},${g-7})`;x.beginPath();x.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,s,0,7);x.fill();}
-  for(let i=0;i<42;i++){const a=rnd()*6.283,r=rnd()*44,g=rnd()<.5?28:215;x.globalAlpha=.5;x.fillStyle=`rgb(${g},${g},${g-6})`;x.fillRect(64+Math.cos(a)*r,64+Math.sin(a)*r,1.6,1.6);}
+  for(let i=0;i<460;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.62)*54,g=132+rnd()*100|0,s=2+rnd()*9*(1-r/70);x.globalAlpha=(1-r/62)*.5+.04;x.fillStyle=`rgb(${g},${g-9},${g-22})`;x.beginPath();x.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,s,0,7);x.fill();}
+  for(let i=0;i<42;i++){const a=rnd()*6.283,r=rnd()*44,g=rnd()<.6?34:240;x.globalAlpha=.6;x.fillStyle=`rgb(${g},${g-4},${g-12})`;x.fillRect(64+Math.cos(a)*r,64+Math.sin(a)*r,1.6,1.6);}
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
  function kur(){if(im)return;vb(()=>{
   const g=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),p=g.attributes.position;
@@ -33,7 +33,7 @@ const OLM741=(()=>{
   if(!on()||!e||!e.dead||!s||s.cosm||e.uc741||e.gone||e.boss||e.lord||e.ash||e.shock277||!e.rig||C.calm()||e.pvp!=null)return;
   const over=(dmg-(e.h740||dmg))/Math.max(1,e.max);if(!(over>.5))return;e.uc741=1;
   const fx=o&&o.fx!=null?o.fx:P.x,fz=o&&o.fz!=null?o.fz:P.z;let dx=e.x-fx,dz=e.z-fz,l=Math.hypot(dx,dz);if(l<.05){dx=Math.sin(P.face||0);dz=Math.cos(P.face||0);l=1;}
-  const k=Math.min(1.6,over),f=(11+9*k)*(e.rar>=2?.75:1);e.fling=1;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fy=e.fy||0;e.fvy=Math.max(e.fvy||0,3.6+2.1*k);e.fspin=e.fspin||(rnd()<.5?-1:1)*2.4;e.bounces277=0;
+  const k=Math.min(1.6,over),f=(14+11*k)*(e.rar>=2?.75:1);e.fling=1;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fy=e.fy||0;e.fvy=Math.max(e.fvy||0,3.6+2.1*k);e.fspin=e.fspin||(rnd()<.5?-1:1)*2.4;e.bounces277=0;
   if(S.uc.length<(LOW?3:8))S.uc.push(e);
   if(C.fxOk())for(let i=0;i<(mob()?5:10);i++)PN.emit(e.x,rr(.3,1.1),e.z,dx/l*rr(1,5),rr(.2,1),dz/l*rr(1,5),rr(.35,.7),rr(.12,.24),GRI[i%3],0,2,2,.4);
  },-30,'olm741u');
@@ -61,7 +61,7 @@ const OLM741=(()=>{
   if(!on())return;
   /* uçan bedenler */
   for(let i=S.uc.length-1;i>=0;i--){const e=S.uc[i],sp=Math.hypot(e.dvx||0,e.dvz||0);
-   if(!e.dead||e.gone||e.dead>1.2||sp<3){S.uc.splice(i,1);continue;}
+   if(!e.dead||e.gone||e.dead>1.2||sp<2.2){S.uc.splice(i,1);continue;}
    if(blocked(e.x+e.dvx/sp*(e.r+.3),e.z+e.dvz/sp*(e.r+.3),.05)){S.uc.splice(i,1);carpti(e,sp);}}
   const fx=C.fxOk();
   for(let i=S.ol.length-1;i>=0;i--){const o=S.ol[i],e=o.e,r=e.rig;o.t+=dt;if(!e.gone){o.x=e.x;o.z=e.z;}
@@ -71,11 +71,11 @@ const OLM741=(()=>{
     if(!r.gm&&r.body){const d=e.dead,k=Math.max(0,Math.min(1,(d-.4)/.46));r.body.rotation.x=d<.4?Math.sin(d*70)*.05:-1.5*k*k;if(k>=1&&!e.kd741){e.kd741=1;if(fx)smoke(e.x,.12,e.z,mob()?3:6,[.05,.05,.055],.6,1,.6);if(typeof SES743!=='undefined')SES743.devril();}}
     if(o.t>.5&&!o.em&&r.mats){o.em=1;for(const m of r.mats)if(m.emissive)m.emissive.setHex(0x000000);}
     if(fx&&rnd()<dt*(mob()?6:12))PN.emit(e.x+rr(-.3,.3),rr(.3,1)*sc,e.z+rr(-.3,.3),0,rr(.5,1.1),0,1.1,.16,[.05,.05,.055],-.2,.5,1.8,.5);
-   }else if(gor&&e.ash&&o.t>.3&&fx){/* 5 · ateş: beden kül pulları hâlinde savrulur */
-    o.a+=dt*(LOW?10:mob()?20:38);const y=Math.max(.25,(r.body?.scale?.y||1)*1.2)*sc;
+   }else if(gor&&e.ash&&!e.boss&&o.t>.3){/* 5 · ateş: beden kül pulları hâlinde savrulur */
+    o.a+=fx?dt*(LOW?10:mob()?20:38):0;const y=Math.max(.25,(r.body?.scale?.y||1)*1.2)*sc;
     while(o.a>1){o.a--;PN.emit(e.x+rr(-.35,.35)*sc,rr(.1,y),e.z+rr(-.35,.35)*sc,.9+rr(-.4,.6),rr(.5,1.5),-.5+rr(-.4,.4),rr(.8,1.6),rr(.05,.12),GRI[rnd()*3|0],-.25,.5,.6,.8);
      if(rnd()<.22)PA.emit(e.x+rr(-.3,.3)*sc,rr(.1,y),e.z+rr(-.3,.3)*sc,.8,rr(.7,1.6),-.4,rr(.5,1),.055,[1,.5,.14],-.3,.4,0);}
-    if(o.t>1.55){r.root.visible=false;o.t=9;}
+    if(o.t>1.5){e.gone=1;o.t=9;if(fx)smoke(e.x,.25,e.z,mob()?3:6,[.42,.4,.37],.6,1.1,.5);}/* beden bitti: kalan külü yığın devralır (görünürlüğü 32 her kare yazar) */
    }
    if(o.t>=(e.gone?.45:e.ash?1.55:1.75)){S.ol.splice(i,1);
     if(e.boss||e.lord){for(let k=0;k<5;k++)ekle(o.x+Math.cos(k*1.26)*.9*(k?1:0),o.z+Math.sin(k*1.26)*.9*(k?1:0),1.9);}

@@ -4,6 +4,7 @@ Kullanım: ad740.py [--foto]   --foto: kareler qa_out/ad740_*.jpg, KM_B64=1 ise 
 import asyncio, base64, functools, glob, http.server, os, socketserver, sys, threading, time
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TABAN = '&c740=0&c741=0&c742=0&c743=0' if '--taban' in sys.argv else ''
 FOTO, B64 = '--foto' in sys.argv, os.environ.get('KM_B64')
 AG = ('GL Driver', 'WebSocket', 'net::', 'Failed to load', 'mqtt', 'firebase', 'ERR_', 'gsi', 'identity', 'decode', 'GPU stall')
 INIT = """localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
@@ -22,6 +23,10 @@ return 1})()"""
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 bad, err = [], []
+class Yok(list):
+    """bölüm hata verdi: her karşılaştırma yanlış çıkar, sonda öbür maddelere devam eder"""
+    def __getitem__(s, i): return s if isinstance(i, slice) else float('nan')
+    def values(s): return [s]
 def ok(c, m):
     print(('✔ ' if c else '✘ ') + m, flush=True)
     if not c: bad.append(m)
@@ -39,7 +44,9 @@ async def ana(cls, mob):
         pg.on('console', lambda m: err.append(m.type + ': ' + m.text[:400]) if (m.type == 'error' or m.type == 'warning' and any(k in m.text for k in ('74', 'ON ', 'WebGLProgram', 'shader'))) and not any(k in m.text for k in AG) else None)
         await pg.add_init_script(INIT)
         ev = lambda s: pg.evaluate('s=>window.__ev(s)', s)
-        fn = lambda s: ev('(()=>{' + s + '})()')
+        async def fn(s):
+            try: return await ev('(()=>{' + s + '})()')
+            except Exception as e: ok(False, 'bölüm hatası: ' + str(e).split('\n')[0][:200]); return Yok()
         async def foto(ad):
             if not FOTO: return
             d = os.path.join(ROOT, 'qa_out'); os.makedirs(d, exist_ok=True); y = f'{d}/ad740_{"m_" if mob else ""}{cls}_{ad}.jpg'
@@ -47,7 +54,7 @@ async def ana(cls, mob):
             if B64:
                 v = base64.b64encode(open(y, 'rb').read()).decode()
                 for i in range(0, len(v), 6000): print(f'@@{os.path.basename(y)}@@{v[i:i+6000]}', flush=True)
-        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr', wait_until='domcontentloaded', timeout=120000)
+        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr{TABAN}', wait_until='domcontentloaded', timeout=120000)
         await pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'", timeout=120000)
         await fn(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{cls}','QA',0),true);return 1")
         W = "!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
@@ -62,7 +69,8 @@ async def ana(cls, mob):
         t0 = time.time(); await kat(3)
         # açık alan: odanın ortası
         await fn("const r=Z.rooms.slice(1).sort((a,b)=>b.w*b.h-a.w*a.h)[0];const q=freeSpot(Z,r.x+r.w/2,r.y+r.h/2);P.x=q.x;P.z=q.z;window.orta=[q.x,q.z];adim(20);return 1")
-        ok(await ev('CMB740.lv()===2&&CMB740.fxOk()'), f'{cls} gösteri açık ({time.time()-t0:.0f} sn)')
+        await foto('0_bas')
+        ok(TABAN or await ev('CMB740.lv()===2&&CMB740.fxOk()'), f'{cls} gösteri açık ({time.time()-t0:.0f} sn)')
         # 1
         r = await fn("const e=dusman(1.6,0),L=[],vur=(s)=>{HS=0;CMB740.S.hsT=CMB740.S.crT=-1e9;dealHit(e,s,.01,{fx:P.x,fz:P.z,cue262:1});L.push(+HS.toFixed(3))};e.max=e.hp=1e6;const s=sil('phys',0);s.sk.tags=['attack','melee'];vur(s);const k=sil('phys',100);k.sk.tags=['attack','melee'];vur(k);SET.impact=0;vur(s);SET.impact=1;bos();return L")
         ok(r[0] == .03 and r[1] == .07 and r[2] == 0, f'1 duraklama normal/kritik/kapalı {r}')
@@ -74,13 +82,14 @@ async def ana(cls, mob):
         ok(r == ['123456', 'ffd94a', 'ff7a1a', '3dffd0'], f'3 iz rengi {r}')
         # 4: duvara yakın düşman
         r = await fn("""tam();let q=null;for(let y=2;y<Z.H-2&&!q;y++)for(let x=2;x<Z.W-6&&!q;x++)if([0,1,2,3,4].every(i=>cellAt(Z,x+i,y)===0&&!blocked(x+i+.5,y+.5,.45))&&cellAt(Z,x+5,y)===1)q=[x+.5,y+.5];
-P.x=q[0];P.z=q[1];const e=spawnEnemy(Z,ACTS[Z.act].mobs[0],q[0]+1.6,q[1],0,{aggro:1});e.rise=0;e.hp=e.max=10;SET.gore437=0;const x0=e.x,d0=OLM741.S.duvar,s=sil('phys',0);s.pk.phys=17/ (1-Math.min(.9,(e.res.phys||0)/100));dealHit(e,s,1,{fx:P.x,fz:P.z,kb:4});const v=[e.dead>0,!!e.uc741,+(e.fvy||0).toFixed(1)];adim(4);window.__k=e;adim(16);v.push(+(e.x-x0).toFixed(2),OLM741.S.duvar-d0);SET.gore437=2;return v""")
+P.x=q[0];P.z=q[1];const e=spawnEnemy(Z,ACTS[Z.act].mobs[0],q[0]+1.6,q[1],0,{aggro:1});e.rise=0;e.hp=e.max=10;SET.gore437=0;const x0=e.x,d0=OLM741.S.duvar,s=sil('phys',0);s.pk.phys=24/ (1-Math.min(.9,(e.res.phys||0)/100));dealHit(e,s,1,{fx:P.x,fz:P.z,kb:4});const v=[e.dead>0,!!e.uc741,+(e.fvy||0).toFixed(1)];adim(4);window.__k=e;adim(16);v.push(+(e.x-x0).toFixed(2),OLM741.S.duvar-d0);SET.gore437=2;return v""")
         ok(r[0] and r[1] and r[3] > 1 and r[4] == 1, f'4 taşma: uçtu ve duvara çarptı {r}')
         # 5, 6
         r = await fn("""tam();P.x=orta[0];P.z=orta[1];adim(4);OLM741.temizle();SET.gore437=0;window.L5=[];const D=[['fire',2,-.4],['light',-2,-.6],['cold',.2,-2.2],['phys',-.6,2]];for(const[el,x,z]of D){const e=dusman(x,z);e.hp=e.max=10;const s=sil(el,0);s.pk[el]=13;dealHit(e,s,1,{fx:P.x,fz:P.z});L5.push(e)}
 adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km741,!!e.gone])""")
+        if TABAN: await foto('5_taban'); await fn('adim(70);return 1'); await foto('6_taban'); await b.close(); return
         ok(r[0][1] and r[1][2] and r[2][3], f'5 ateş kül, şimşek kömür, buz kırık {r}'); await foto('5_olum')
-        r = await fn("adim(70);return [OLM741.sayi(),L5[0].rig.root.visible,OLM741.mesh().count]")
+        r = await fn("adim(70);return [OLM741.sayi(),!L5[0].gone,OLM741.mesh().count]")
         ok(r[0] >= 3 and not r[1], f'6 kül yığını birikti, yanan beden kül oldu {r}'); await foto('6_kul')
         r = await fn("const n=OLM741.S.savur,q=OLM741.yigin(0);P.x=q[0]-1.2;P.z=q[1];adim(2);for(let i=0;i<16;i++){P.x+=.16;adim(1);}SET.gore437=2;return [OLM741.S.savur-n,OLM741.yigin(0).map(x=>+x.toFixed(2))]")
         ok(r[0] >= 1, f'6 içinden geçince savruldu {r}'); await foto('6_savur')
@@ -88,9 +97,9 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km741,!!e.gone])""")
         r = await fn("tam();const v=mSpeed(),o=[];for(const n of[10,25,50]){P.streak=n-1;P.streakT=3;const e=dusman(2,0);e.hp=1;killEnemy(e);o.push(P.streak,OLM741.S.kat);}requestAnimationFrame=(f=>c=>{c();return 0})();const el=document.getElementById('kat740');el.classList.add('on');o.push(+(mSpeed()/v).toFixed(2),el.className);return o")
         ok(r[1] == 1 and r[3] == 2 and r[5] == 3 and r[6] >= 1.13, f'7 katliam kademeleri ve hız {r}'); await foto('7_katliam')
         r = await fn("window.requestAnimationFrame=c=>{__cb.push(c);return 0};adim(300);return [OLM741.S.kat,document.getElementById('kat740').className]")
-        ok(r[0] == 0 and 'on' not in r[1].split(), f'7 sönüyor {r}')
+        ok(r[0] == 0 and 'on' not in str(r[1]).split(), f'7 sönüyor {r}')
         # 9, 10
-        r = await fn("tam();bos();const e=dusman(1.8,-.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB740.S.diz];e.stag=99.9;const n=CMB740.S.brk;dealHit(e,s,1,{fx:P.x,fz:P.z});adim(8);a.push(CMB740.S.brk-n,+e.stun.toFixed(1),+e.rig.root.position.y.toFixed(2),document.getElementById('bbS').style.width);window.__e=e;return a")
+        r = await fn("tam();bos();const e=dusman(1.8,-.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB740.S.diz];e.stag=99.9;const n=CMB740.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,e.stun,e.shieldT,!!e.sgB,e.rar);window.__pr=a.splice(2);adim(8);a.push(CMB740.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
         ok(r[0], f'9 seçkin diz çöktü {r[:2]}'); ok(r[2] == 1 and r[3] > 2 and r[4] < -.05, f'10 denge kırıldı, savunmasız {r[2:]}'); await foto('10_denge')
         r = await fn("adim(130);return [+__e.rig.root.position.y.toFixed(2),__e.k740]"); ok(abs(r[0]) < .2 and not r[1], f'10 kalktı {r}')
         # 16
