@@ -1,0 +1,24 @@
+name: Cümbüş 740 sonda
+on:
+  push:
+    branches: ['claude/gece-cumbus740']
+concurrency:
+  group: cumbus740-${{ github.ref }}-${{ github.sha }}
+jobs:
+  sonda:
+    strategy:
+      fail-fast: false
+      matrix:
+        kip: ['sovalye', 'cadi --mob']
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null 2>&1
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - run: timeout 900 python3 -u tools/tests/ad740.py ${{ matrix.kip }} --foto
+        env: { KM_B64: '1' }
