@@ -203,6 +203,17 @@
         "ops/cloudflare/account/warm-walk.mjs"
       ]
     },
+    "DOT-P45-INTEGRATION": {
+      "agent": "codex",
+      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
+      "branch": "dot/p45-package-01",
+      "id": "dot-p45-integration-20261223",
+      "paths": [
+        "ops/cloudflare/account/patch-game.mjs",
+        "src/js/x/120_arama.js",
+        "docs/qa/P45-PACKAGE-01.md"
+      ]
+    },
     "DOT-TARGET-HUD": {
       "agent": "codex",
       "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
