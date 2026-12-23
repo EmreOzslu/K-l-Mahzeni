@@ -7,6 +7,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `01_a_zaman700.js` | 700 · Zaman orkestrası: oyundaki 120'den fazla zamanlayıcı (setInterval) artık kare ortasına düşmez. | 2 |
+| `01_b_stil703.js` | 703 · Ucuz stil: arayüzde tek sayı değişince bütün sayfanın stili yeniden hesaplanmasın. | 5 |
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
 | `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
 | `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 22 |
@@ -100,7 +101,7 @@
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
-| `60_final.js` | v1.4 · ON YÖNERGE | 17 |
+| `60_final.js` | v1.4 · ON YÖNERGE | 18 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 9 |
@@ -108,7 +109,7 @@
 | `65_combat2.js` | v1.6 · combat derinliği: duvara çarptırma, aşırı öldürme, arkadan vuruş, kritik zinciri, ruh emme, Öfke Kalbi, nefes anı | 10 |
 | `66_combat3.js` | v1.7 · kalan 10 öneri | 10 |
 | `67_balance.js` | DENGE: 50. seviyeye kadar %40 daha az ama %40 daha güçlü düşman; sonrasında yavaşça normale | 3 |
-| `68_guard.js` | İSTEMSİZ TIKLAMA KORUMASI | 3 |
+| `68_guard.js` | İSTEMSİZ TIKLAMA KORUMASI | 4 |
 
 ## 69–99 · Alfa dönemi: performans, hesap, ön yüz, biyomlar, mobil, online, 1.0 modülleri
 
@@ -201,7 +202,7 @@
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 14 |
 | `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 15 |
-| `99zzzzzz_on.js` | ON · Alfa 1.4 · Öncelikli olay sistemi (sarmalama zincirinin yerini alır) | 4 |
+| `99zzzzzz_on.js` | ON · Alfa 1.4 · Öncelikli olay sistemi (sarmalama zincirinin yerini alır) | 5 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
 | `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |
 | `99zzzzzz_r4a.js` | R4 ön iş · Kullanılmayan CC0 modelleri oda süslemesine bağla | 0 |
@@ -801,7 +802,7 @@
 | `x/841_et.js` | 841 · Et ve kumaş: düşman gövdeleri alçı gibi soluk durmasın. Dokunun açık grisi koyulaşır, köşe renginin kendi tonu (kan, küf, kor, is) öne çıkar; | 5 |
 | `x/842_okunur.js` | 842 · Patron dövüşü okunur: dört şey tek bakışta ayrılır. | 5 |
 | `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 7 |
-| `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 10 |
+| `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 12 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
 | `x/900_sinema.js` | 900 · Sinematik görüntü (gece 1/10): mevcut tek son işlem geçişine (138 keskinlik/netlik) eklenen renk derecelendirmesi. | 3 |
@@ -815,8 +816,23 @@
 | `x/916_gok_olay.js` | 916 · V4-05'in eksik iki parçası (gece 9/10). | 6 |
 | `x/918_gece_gunduz.js` | 918 · Kasabada gece ve gündüz (gece 10/10): halkın günlük programını süren saat (clk29, 24 dk'lık gün) artık gökte de görünür. | 2 |
 | `x/920_yenilik.js` | 920 · Gece paketinin yenilikler notu: sürüm rozetine dokununca açılan listeye en üste "Gök ve Kor" bölümü eklenir (27_v103'e dokunmadan). | 2 |
+| `x/930_adli_silah.js` | 930 · Adlı Silahlar: efsanevi ve üstü her silahın içinde bir ruh yaşar. Kor, Ayaz, Yıldırım, Kan, Gölge, Yıldız, Fısıltı, Güneş: | 17 |
+| `x/931_yucelme.js` | 931 · Yücelme: kahraman güçlendikçe görünüşü yücelir. Beş kademe: 10, 25, 50, 75, 100. seviye. | 12 |
+| `x/932_konfor.js` | Konfor: local presentation only. Preserve combat callbacks and existing player settings. | 7 |
+| `x/950_mobil_savas_hudu.js` | 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez. | 1 |
 | `x/950a_ortak.js` | 950 · Keşif paketi ortağı (12 kanarya, 13 büyük av, 14 külden önceki kat, 15 feneri kıs): ayar satırı, kat uygunluğu, yürüme uzaklığı alanı | 6 |
 | `x/950b_kanarya.js` | 950 · Kanarya (Emre'nin 12. seçimi). Eski madencinin kafesli kuşu omuzdaki sırıkta taşınır. | 19 |
+| `x/951_savas_renk_dili.js` | 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır. | 2 |
+| `x/952_akilli_etkilesim.js` | 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç. | 2 |
 | `x/952_fener_kis.js` | 952 · Feneri kıs (Emre'nin 15. seçimi). Işığını kısarsın; mahzen seni görmez, sen uyuyanların ensesine yürürsün. | 10 |
 | `x/954_buyuk_av.js` | 954 · Büyük av (Emre'nin 13. seçimi). Dev bir yaratık üç kat boyunca kovalanır. | 18 |
 | `x/955_eski_kat.js` | 955 · Külden önceki kat (Emre'nin 14. seçimi). Taşın içinde tertemiz bir kapı: mahzenin yandığı günden önceki, ışıklı hâline açılır. | 20 |
+| `x/956_gizemli_isaret.js` | 956 · Gizemli İşaretler. 916'nın zaten oluşturduğu tek çatlak üzerindeki | 4 |
+| `x/957_yasayan_kalintilar.js` | 957 · Yaşayan Kalıntılar: keşfedilmiş, halen var olan dünya nesnelerinin | 10 |
+| `x/958_ekipman_setleri.js` | 958 · Ekipman setleri. İki yerel şablon; yalnız eldeki tanımlı native eşya, | 14 |
+| `x/959_gelisim_gunlugu.js` | 959 · Gerçek karakter gelişim günlüğü: yalnız ölçülmüş native stat ve kuşanılan | 7 |
+| `x/960_demirci_onizleme.js` | 960 · Gerçek güçlendirme önizlemesi. Native 160 bedeli/şansı ve gerçek | 6 |
+| `x/962_sefer_hazirligi.js` | 962 · Sefer Hazırlığı: mevcut Kül Kuyusu kat seçiminin salt okunur hazırlık levhası. | 7 |
+| `x/963_kale_rehberi.js` | 963 · Kale Rehberi: sık kullanılan gerçek kale hizmetlerini bul. Menü kartı, | 8 |
+| `x/964_ozellik_avcisi.js` | 964 · Özellik Avcısı. Sınıfa göre üç kesin özellik hedefi, bilinen eşyaya | 9 |
+| `x/965_ses_yonu.js` | 965 · Sesin yönü. Gerçek düşman telegraph alanı oyuncuya artık temas | 4 |

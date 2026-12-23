@@ -79,7 +79,7 @@ const KAN950=(()=>{
   const p=Z.p499;if(p){const kut=(r,k)=>{const x=clamp(P.x,r.x,r.x+r.w),y=clamp(P.z,r.y,r.y+r.h);if(dist(x,y,P.x,P.z)<4.5&&losClear(P.x,P.z,x,y))dene(x,y,k,6);};for(const o of p.amb||[])if(!o.done&&!o.r.w1k)kut(o.r,'oda');if(p.wave&&!p.wave.done)kut(p.wave.r,'oda');if(p.col&&!p.col.on)dene(p.col.x,p.col.y,'zemin',6);}
   if(typeof LAW712!=='undefined'&&LAW712.S.k==='bahce'&&LAW712.S.z===Z)for(const o of LAW712.S.pods)if(!o.dead)dene(o.x,o.z,'spor',o.cr+1.2);
   return TK.k?TK:null;}
- const kavga=()=>{for(const e of Z.enemies)if(!e.dead&&e.aggro&&!e.ally&&Math.abs(e.x-P.x)<12&&Math.abs(e.z-P.z)<12)return true;return false;};
+ const kavga=()=>{for(const e of Z.enemies)if(!e.dead&&e.aggro&&!e.ally&&!e.amb623&&Math.abs(e.x-P.x)<12&&Math.abs(e.z-P.z)<12)return true;return false;};
  /* ---------- ses: kısa, ince, gerçek ötüş gibi iki yana kayan ıslıklar ---------- */
  function sakI(n,k,v){if(!KSF950.ses())return;let t=0;for(let i=0;i<n;i++){const f=(2900+k*1300)*(1+((i*7)%5-2)*.07),d=.05+((i*3)%4)*.022;tone(f,d,'sine',v,f*(i%2?1.22:.82),t);if(i%3===2){tone(f*1.18,.035,'sine',v*.8,f*1.3,t+d+.012);t+=.04;}t+=d+.035+((i*5)%3)*.018;}}
  function cirp(){if(KSF950.ses()){nz(.16,2600,.05,.9,900);nz(.12,3000,.04,.9,1200,'bandpass',.12);tone(2600,.09,'sine',.03,1300);}}
@@ -121,7 +121,7 @@ const KAN950=(()=>{
    if((S.nt-=dt)<=0){S.nt=.55;/* gömülünün üstünden incecik kül kalkar: susan kuş sana yeri de söyler */if(TK.k==='gomulu'&&TK.d<8)smoke(TK.x+R(-.4,.4),.12,TK.z+R(-.4,.4),LOW?1:2,[.55,.2,.12],.55,.9);else if(TK.k==='zemin')smoke(TK.x+R(-.8,.8),.1,TK.z+R(-.8,.8),1,[.5,.3,.15],.5,.9);}}
   else if(ot){const y=clamp(1-S.d/menzil(),0,1);if((S.nt-=dt)<=0){S.nt=lerp(1.15,.3,y);S.n=(S.n||0)+1;const h=1.6+y*1.5;KSF950.isaret(S.n&1,V.x+S.ox*.25,V.y-.1,V.z+S.oz*.25,.62+y*.16,y>.8?0xfff0a0:0xffd23a,1.35,S.ox*h,.32,S.oz*h,.07);
     if(S.n%(y>.7?4:3)===1)sakI(3+Math.round(y*4),y,.035+y*.03);
-    if(S.d<5&&!LOW)PN.emit(S.h.x+R(-.5,.5),R(.4,1.5),S.h.z+R(-.5,.5),0,R(.2,.6),0,.8,.05,GOLD,0,.1,0);}}
+    if(S.h&&S.d<5&&!LOW)PN.emit(S.h.x+R(-.5,.5),R(.4,1.5),S.h.z+R(-.5,.5),0,R(.2,.6),0,.8,.05,GOLD,0,.1,0);}}
   else if(S.hal==='bos'&&(S.nt-=dt)<=0){S.nt=R(11,19);S.hop=.5;sakI(2,.1,.02);}}
  const V=new THREE.Vector3(),GOLD=[1,.85,.35],T10=()=>S.st;
  XTICK.push(dt=>{if(!P||!Z||MODE!=='play'||!(dt>0)){return;}

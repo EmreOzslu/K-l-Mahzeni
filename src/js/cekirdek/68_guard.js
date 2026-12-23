@@ -5,9 +5,12 @@ const GSHOW=new WeakMap();
 function gVisible(el){if(!el||!el.isConnected)return false;if(el.classList.contains('hide'))return false;const cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden';}
 const GST=new WeakMap();
 function gScan(){for(const el of document.querySelectorAll(GSEL)){const v=gVisible(el);const was=GST.get(el);if(v&&!was){GSHOW.set(el,performance.now());el.classList.add('gwait');setTimeout(()=>el.classList.remove('gwait'),GUARD_MS);}GST.set(el,v);}}
-new MutationObserver(()=>gScan()).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style'],});
-for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gScan).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
-setInterval(gScan,100);
+/* gövde her değiştiğinde bütün pencerelerin stili okunuyordu (telefonda karenin üçte biri): artık işaret konur, tarama 100 ms'lik turda ya da dokunuştan hemen önce */
+let gKir=true;const gIste=()=>{gKir=true;};
+new MutationObserver(gIste).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style'],});
+for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gIste).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
+{let n=0;setInterval(()=>{if(gKir||++n>=5){n=0;gKir=false;gScan();}},100);}
+for(const ev of['pointerdown','touchstart','mousedown','keydown'])addEventListener(ev,()=>{if(gKir){gKir=false;gScan();}},true);
 function gBlocked(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;const s=GSHOW.get(el);if(s==null){gScan();return false;}return performance.now()-s<GUARD_MS;}
 for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mousedown'])addEventListener(ev,e=>{
  // Trusted keyboard/AT activation of a focused inventory filter is explicit, never a stray tap.
