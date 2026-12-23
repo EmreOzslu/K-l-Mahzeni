@@ -30,7 +30,7 @@ const SB830=(()=>{
  const _e=new THREE.Euler(),_q=new THREE.Quaternion(),_p=new THREE.Vector3(),_s=new THREE.Vector3();
  const mat=(x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(_p.set(x,y,z).clone(),_q.setFromEuler(_e.set(rx,ry,rz)).clone(),_s.set(sx,sy,sz).clone());
  const rasgele=t=>{let s=(t|0)||1;return()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296;};};
- {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="grup138"><div class="li"><span>${T16('Derin mahzen (gölge, uçurum, canlı ateş)','Deep cellar (shadows, abyss, living fire)')}</span><button type="button" class="btn sm" data-sb830="1" aria-pressed="${on()}">${on()?T16('Açık','On'):T16('Kapalı','Off')}</button></div></div>`;};}
+ {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="grup138"><div class="li"><span>${T16('Derin mahzen (gölge, uçurum, canlı ateş)','Deep crypt (shadows, abyss, living fire)')}</span><button type="button" class="btn sm" data-sb830="1" aria-pressed="${on()}">${on()?T16('Açık','On'):T16('Kapalı','Off')}</button></div></div>`;};}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sb830]');if(!b)return;SET.sabah830=!on();saveSet();b.textContent=on()?T16('Açık','On'):T16('Kapalı','Off');b.setAttribute('aria-pressed',String(on()));msg(T16('Yeni katta geçerli olur.','Takes effect on the next floor.'));});
  /* 671 taraması her saydamsız malzemede color bekler */
  const boya=m=>{m.color=new THREE.Color(0);return m;};
