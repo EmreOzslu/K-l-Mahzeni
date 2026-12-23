@@ -338,6 +338,20 @@
         "docs/plan/not",
         "docs/plan/sonek"
       ]
+    },
+    "P45-05-DIALOGUE": {
+      "agent": "codex",
+      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
+      "branch": "dot/p45-05-dialogue",
+      "id": "dot-p45-05-dialogue-20261224",
+      "paths": [
+        "src/js/arayuz/99zzz_i18n12.js",
+        "src/js/x/111_ceviri.js",
+        "src/js/x/233_npc_diyalog.js",
+        "tools/tests/p45_05_dialogue.cjs",
+        "tools/tests/p45_05_dialogue_web.py",
+        "docs/qa/p45-05-dialogue.md"
+      ]
     }
   },
   "version": 1
