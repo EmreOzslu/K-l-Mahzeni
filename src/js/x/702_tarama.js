@@ -15,7 +15,7 @@ if(!/[?&]c702=0\b/.test(location.search)&&typeof dec17==='function'){
   for(const L0 of by.values()){if(L0.length<2)continue;/* arada değişmiş olabilir: yeniden bakılır */const k0=decKey17(L0[0].material),L=L0.filter(m=>m.layers.mask===1&&!m.userData.dec17&&decOk17(m,root)&&decKey17(m.material)===k0);if(L.length<2)continue;
    for(const m of L)m.updateWorldMatrix(true,false);
    const c={root,mesh:null,z,L:L.map(m=>({m,p:m.parent,g:m.geometry,t:m.material,k:decKey17(m.material),cl:m.material.color?m.material.color.getHex():0,v:m.geometry.attributes.position.version,e:Float32Array.from(m.matrixWorld.elements)}))};
-   decBuild17(c);for(const s of c.L){s.m.layers.set(FPS17.L);s.c=c;if(z===Z)DEC17.S.push(s);}z.dec17.push(c);DEC17.st.parts+=c.L.length;DEC17.st.meshes++;D.kur++;yield;}}
+   decBuild17(c);for(const s of c.L){s.c=c;s.m.layers.set(FPS17.L);if(typeof ashMerged!=='undefined')ashMerged.add(s.m);/* web paketinin işareti (frame-pacing.mjs) */if(z===Z)DEC17.S.push(s);}z.dec17.push(c);DEC17.st.parts+=c.L.length;DEC17.st.meshes++;D.kur++;yield;}}
  XTICK.push(()=>{if(!D.is)return;const z=D.is.z;if(z!==Z||z.group!==D.is.g){D.is=null;return;}const son=performance.now()+D.ms;D.ek++;
   try{let r;do r=D.is.t.next();while(!r.done&&performance.now()<son);if(r.done){D.is=null;if(D.yine===z){D.yine=null;D.is={z,g:z.group,t:tara(z)};}}}catch(e){D.is=null;D.hata=String(e);console.warn('702',e);}});
  const tam=dec17,_d=function(z){/* ilk birleştirme (bölgeye giriş, yükleme) tek seferde; sonrakiler dilimli */
