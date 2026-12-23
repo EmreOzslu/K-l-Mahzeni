@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [1, 2, 3, 4]
+        test: [1, 2, 3, 4, 5, 6, 7, 8]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -56,6 +56,6 @@ jobs:
           C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROMIUM=$C" >> $GITHUB_ENV; echo "KM_CHROME=$C" >> $GITHUB_ENV
       - name: Dalda dene, kırılırsa main ile karşılaştır
         run: |
-          T=tools/tests/game_cadi_agirlik466.py; python3 -u $T 2>&1 | tail -3 && echo "YAN dal bitti ${PIPESTATUS[0]}"
-          git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
-          python3 -u $T 2>&1 | tail -3 && echo "YAN main bitti ${PIPESTATUS[0]}"
+          T=tools/tests/game_cadi_agirlik466.py; K=$PWD; git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
+          python3 -u $T 2>&1 | tail -2 && echo "YAN main bitti ${PIPESTATUS[0]}"; cd $K
+          python3 -u $T 2>&1 | tail -2 && echo "YAN dal bitti ${PIPESTATUS[0]}"
