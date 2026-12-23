@@ -9,7 +9,8 @@ import atexit;atexit.register(lambda:print('JSH',json.dumps(js[:6],ensure_ascii=
 HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(MAH865.yeni(),{n:86,c:{[P.load[1]]:41,[P.load[2]]:17,[P.load[3]]:6},t:{archer:[31,'fire'],zombie:[22,'phys'],caster:[14,'cold'],hound:[9,'fire']},e:{phys:26,fire:48,cold:12,light:0},uz:58,yk:12,pu:3,ik:7,ta:2,ya:23,zn:6,mn:.12,y:{t:'brute',n:'Kabuklu Velda',f:5,g:210,e:'fire'}}),ara:9,no:%d};calcStats();return 1})()"""
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
 SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf)SAH866.kare(.033);}};"
-def bas(s): return fn("const b=document.querySelector('#rcO %s');if(!b)return 0;b.click();return 1"%s)
+def bas(s):
+    v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);b.click();return 'ok → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
 def oda():
     """yakını boşalt, üç ölü say, odadan odaya gezip mahkemenin kurulduğu yeri bul"""
@@ -21,7 +22,7 @@ def bekle_kur():
         if d['haz'] or not d['sah']: return d
         fn(SK+"sk(20);return 1")
     return dur()
-def tikla_it(): fn("const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1")
+def tikla_it(): fn("const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1");print('ACT',fn("return [MAH865.S.J.haz,BOON_OPEN,(document.querySelector('#rcO')?.innerText||'').slice(0,60)]"),flush=True)
 if MOD=='kare':
     kat=katlar[0];hazirla();ev(f"enterFloor({kat},{A('tohum','11')});1")
     pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=120000);pg.wait_for_timeout(600);dondur();ev("tam();1")
@@ -46,7 +47,9 @@ if MOD=='kural':
         return d
     def gec():
         tikla_it()
-        for i in range(4): bas('[data-n]')
+        for i in range(6):
+            if fn("return !!document.querySelector('#rcO [data-s]')"): break
+            bas('[data-n]')
     LV0=int(A('sv','30'));K1=LOAD[1];K2=LOAD[2]
     # 1 kayıt: gerçek beceri ve öldürme sayılıyor
     kat_git(4,3);fn("P.mah865=null;P.load=%s;tam();genis();git(orta[0],orta[1]);return 1"%json.dumps(LOAD))
@@ -63,12 +66,12 @@ if MOD=='kural':
     ok('düğmede kemik',fn("return !!document.querySelector('#s1.muh865 .mu865')&&!document.querySelector('#s2.muh865')"))
     coz();ev("enterFloor(6,22);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.seed===22\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();fn(SK+"sk(20);return 1");d=dur();ok('aynı kata dönünce sürüyor',bool(d['ban']) and d['cds'].get(K1,0)>50,str(d['ban']))
     coz();ev("enterFloor(7,23);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===7\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();fn(SK+"sk(90);return 1");d=dur();ok('sonraki katta kalktı, ödül var',not d['ban'] and d['ar'] and d['ar']['k']==K1 and d['cds'].get(K1,0)<1,str([d['ban'],d['ar'],d['cds']]))
-    ok('%30 sert',fn("tam();const s=skillInst(P.load[1]);const C={m:1};ON.emit('preHit',{dead:0,p865:0},s,C);return C.m")>=1.29);coz()
+    ok('%30 sert',fn("tam();const s=skillInst(P.load[1]);const C={m:1};const e=dogur('zombie',2,0,{don:1});ON.emit('preHit',e,s,C);return C.m")>=1.29);coz()
     # 3 yanlış ad
     d=tur(8,31);ok('kuruldu 8',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if not x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('yanlış: iki mühür',d['ban'] and d['ban']['k']==[K1,K2],str(d['ban']));bas('[data-n]');coz()
     # 4 doğru ad: yarıda biter
     d=tur(9,41);ok('kuruldu 9',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('doğru: yarım ceza',d['ban'] and d['ban'].get('yari',0)>=6,str(d['ban']));y0=fn("return Z.ground.length");bas('[data-n]');fn(SK+"sk(30);return 1");ok('yalancı eşya bıraktı',fn("return Z.ground.length")>y0)
-    fn(SK+"const n=P.mah865.ban.yari;let i=0;for(const e of Z.enemies.slice()){if(i>=n)break;if(e.dead||e.ally)continue;e.hp=1;e.shieldT=0;killEnemy(e);i++;}sk(20);return 1");d=dur();ok('yarıda kalktı',not d['ban'],str(d['ban']));coz()
+    fn(SK+"const n=(P.mah865.ban||{}).yari||0;let i=0;for(const e of Z.enemies.slice()){if(i>=n)break;if(e.dead||e.ally)continue;e.hp=1;e.shieldT=0;killEnemy(e);i++;}sk(20);return 1");d=dur();ok('yarıda kalktı',not d['ban'],str(d['ban']));coz()
     # 5 yargıçla dövüş
     d=tur(11,51);ok('kuruldu 11',bool(d['haz']));gec();bas('[data-s="2"]');bas('[data-n]');fn(SK+"sk(20);return 1");ok('yargıç indi',fn("return !!Z.enemies.find(e=>e.yar865&&!e.dead)"),str(fn("const e=Z.enemies.find(e=>e.yar865);return e&&[e.name,Math.round(e.hp)]")));tek('yargic_dovus')
     fn(SK+"const e=Z.enemies.find(e=>e.yar865);e.shieldT=0;e.hp=1;killEnemy(e);sk(40);return 1");d=dur();ok('yargıç düşünce mühür kırıldı',not d['ban'],str(d['ban']));coz()
