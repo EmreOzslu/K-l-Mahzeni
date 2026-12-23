@@ -34,7 +34,7 @@ SAHNE_=r'''
                 ok(f'{t}: hamleler havuzdan çıktı',all(p not in d['pat'] for p in (d['bit'] or [])) and len(d['pat'])>=1,f"{p0} -> {d['pat']}")
                 ok(f'{t}: kapı kapalı',fn("return !doPattern(B,B.bit860[0],2,0,1)"))
                 n=fn("return[B.rig.y760.geometry.index.count/3,B.rig.y760.geometry===B.uz860.K.G,B.ail.stunned>0]");ok(f'{t}: gövde üçgeni eksildi, sersem',not n[1] and n[2],str(n))
-                ev(f"adim(80,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});1");d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
+                print('  uçuş izi',fn(f"const L=[],T0=T;let ip=0;for(let i=0;i<16;i++){{adim(6,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});if(!ip)L.push([+(T-T0).toFixed(2),+SLOW.toFixed(2),+HS.toFixed(2)]);if(UZSIL861.H||UZUV860.S.L[0]&&UZUV860.S.L[0].yer)ip=1;}}return L"),flush=True);d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
                 if not d['el']: ev(f"const o=UZUV860.S.L[0];o.t=1;git(o.x1,o.z1);adim(6,()=>{{{SAKLA}}});1")
                 d=durum();ok(f'{t}: ele alındı',bool(d['el']) and d['el'][0]==8,str(d['el']))
                 g=fn("const H=UZSIL861.H,v=new THREE.Vector3(),w=new THREE.Vector3();H.g.updateWorldMatrix(true,true);v.set(0,0,0).applyMatrix4(H.g.matrixWorld);w.set(0,0,H.q.uz).applyMatrix4(H.g.matrixWorld);return[+v.distanceTo(w).toFixed(2),+Math.hypot(v.x-P.x,v.z-P.z).toFixed(2),+v.y.toFixed(2),H.w===P.rig.weapon]");ok(f'{t}: eldeki boy ve yer doğru',1.1<g[0]<2.7 and g[1]<1.2 and g[3],str(g))
@@ -90,7 +90,7 @@ SAHNE_=r'''
         levha('poz',K,5,384,74)
     if SAHNE=='bekci':
         for kat in (1,2):
-            kat_ac(kat);ev(ORT);fn("P.load=%s;const G=Z.g557;window.B=G.e;B.max*=60;B.hp=B.max;git(Z.arena.x,Z.arena.z+2.6);return 1"%json.dumps(LOAD));ev("for(let i=0;i<12&&!B.uz860;i++)adim(20,()=>{temiz();tam();});1");d=durum();print(kat,fn("return[B.name,B.aggro,B.rig.p760,!!B.rig.y760,B.uz860===null,Z.g557.st,+dist(P.x,P.z,B.x,B.z).toFixed(1)]"),json.dumps(d,ensure_ascii=False),flush=True);ok(f'kat {kat}: iki uzuv',bool(d['uz']) and len(d['uz'])==2,str(d['uz']))
+            kat_ac(kat);ev(ORT);fn("P.load=%s;const G=Z.g557;window.B=G.e;B.max*=60;B.hp=B.max;git(Z.arena.x,Z.arena.z+2.6);return 1"%json.dumps(LOAD));ev("for(let i=0;i<12&&!B.uz860;i++){yanas();adim(20,()=>{temiz();tam();});}1");d=durum();print(kat,fn("return[B.name,B.aggro,B.rig.p760,!!B.rig.y760,B.uz860===null,Z.g557.st,+dist(P.x,P.z,B.x,B.z).toFixed(1)]"),json.dumps(d,ensure_ascii=False),flush=True);ok(f'kat {kat}: iki uzuv',bool(d['uz']) and len(d['uz'])==2,str(d['uz']))
             K=[]
             for kez in (1,2):
                 for i in range(7):
@@ -110,7 +110,7 @@ SAHNE_=r'''
               const ux=x-P.x,uz=z-P.z,l=Math.hypot(ux,uz);if(l>.05&&P.busy<=0){const k=Math.min(l,.18)/l,nx=P.x+ux*k,nz=P.z+uz*k;if(!blocked(nx,nz,.3))git(nx,nz);}P.face=Math.atan2(b.x-P.x,b.z-P.z);if(P.busy<=0&&!P.pend)useSkill(0);
               const n=b.uz860?b.uz860.n:0;if(n>ilk.length)ilk.push([+(b.hp/b.max).toFixed(2),window.kn]);};window.kn=0;window.syc=[0,0,0];ON.add('hit',e=>{if(e===B){syc[0]++;if(e.stun>0)syc[2]++;}},-41,'t860');ON.add('preHit',e=>{if(e===B&&e.wp>0)syc[1]++;},-999,'t860p');b0=B.max;1""")
             # canı oyuncunun gücüne göre ayarla: dövüş ~70 sn sürsün
-            r=fn("const s=skillInst(P.load[0]);const dps=(s.pk.phys+s.pk.fire+s.pk.cold+s.pk.light)*1.6;B.max=B.hp=dps*70;let i=0;for(;i<3600&&!B.dead;i++){kn=+(i*.033).toFixed(0);adim(1,ak);}return[ilk,B.dead?'öldü':'yaşıyor',+(i*.033).toFixed(0),+(B.hp/B.max).toFixed(2),UZSIL861.S.vur,UZSIL861.S.kir,syc,B.uz860&&B.uz860.L.map(u=>[u.d.k,+u.p.toFixed(0),u.st]),[+dist(B.x,B.z,P.x,P.z).toFixed(1),B.wp,+(B.wpT||0).toFixed(1),B.act,P.busy],[UZUV860.S.err,UZSIL861.S.err]]");print('AKIŞ',t,json.dumps(r,ensure_ascii=False),flush=True)
+            r=fn("const s=skillInst(P.load[0]);const dps=(s.pk.phys+s.pk.fire+s.pk.cold+s.pk.light)*1.6;B.max=B.hp=dps*45;let i=0;for(;i<3600&&!B.dead;i++){kn=+(i*.033).toFixed(0);adim(1,ak);}return[ilk,B.dead?'öldü':'yaşıyor',+(i*.033).toFixed(0),+(B.hp/B.max).toFixed(2),UZSIL861.S.vur,UZSIL861.S.kir,syc,B.uz860&&B.uz860.L.map(u=>[u.d.k,+u.p.toFixed(0),u.st]),[+dist(B.x,B.z,P.x,P.z).toFixed(1),B.wp,+(B.wpT||0).toFixed(1),B.act,P.busy],[UZUV860.S.err,UZSIL861.S.err]]");print('AKIŞ',t,json.dumps(r,ensure_ascii=False),flush=True)
             ok(f'{t}: olağan dövüşte en az bir uzuv koptu',len(r[0])>=1,str(r[0]));ok(f'{t}: kopan uzuv kullanıldı',r[4]>0,str(r))
             fn("B.dead||(B.hp=0,killEnemy(B,null,{dx:0,dz:1,over:0,el:'phys'}));return 1");ev("adim(80,()=>{temiz();tam();});1")
     if SAHNE=='hiz':
