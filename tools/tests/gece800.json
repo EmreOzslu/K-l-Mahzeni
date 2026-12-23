@@ -1,284 +1,5 @@
 {
-"f1": {
-"ekran": "tel",
-"ilk": 1,
-"dil": "tr",
-"adimlar": [
-[
-"bekle",
-3000
-],
-[
-"tikla",
-"#bNew"
-],
-[
-"bekle",
-2500
-],
-[
-"kare",
-"1kur"
-],
-[
-"ev",
-"const b=[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length).map(x=>x.id+':'+x.textContent.trim().slice(0,24));return b.slice(0,24)"
-],
-[
-"ev",
-"const i=document.querySelector('input[type=text],input:not([type])');if(i&&i.getClientRects().length){i.value='Emre';i.dispatchEvent(new Event('input',{bubbles:true}));}"
-],
-[
-"ev",
-"const L=[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length);const b=L.find(x=>/^(cGo|bGo|crGo|bStart|cOk)$/.test(x.id))||L.find(x=>/BAŞLA|Başla|Begin|Start|MAHZENE|Yola|Set out|Enter/i.test(x.textContent));b&&b.click();return b&&(b.id+b.textContent.slice(0,40))"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s0"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s1"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s2"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s3"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s4"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s5"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s6"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s7"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s8"
-],
-[
-"ev",
-"return [MODE,Z&&Z.kind,Z&&Z.floor,FPS|0]"
-]
-]
-},
-"f2": {
-"ekran": "ipad",
-"ilk": 1,
-"dil": "en",
-"adimlar": [
-[
-"bekle",
-3000
-],
-[
-"tikla",
-"#bNew"
-],
-[
-"bekle",
-2500
-],
-[
-"kare",
-"1kur"
-],
-[
-"ev",
-"const b=[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length).map(x=>x.id+':'+x.textContent.trim().slice(0,24));return b.slice(0,24)"
-],
-[
-"ev",
-"const i=document.querySelector('input[type=text],input:not([type])');if(i&&i.getClientRects().length){i.value='Emre';i.dispatchEvent(new Event('input',{bubbles:true}));}"
-],
-[
-"ev",
-"const L=[...document.querySelectorAll('button')].filter(x=>x.getClientRects().length);const b=L.find(x=>/^(cGo|bGo|crGo|bStart|cOk)$/.test(x.id))||L.find(x=>/BAŞLA|Başla|Begin|Start|MAHZENE|Yola|Set out|Enter/i.test(x.textContent));b&&b.click();return b&&(b.id+b.textContent.slice(0,40))"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s0"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s1"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s2"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s3"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s4"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s5"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s6"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s7"
-],
-[
-"bekle",
-7000
-],
-[
-"kare",
-"2s8"
-],
-[
-"ev",
-"return [MODE,Z&&Z.kind,Z&&Z.floor,FPS|0]"
-]
-]
-},
-"eh": {
-"ekran": "tel",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-1,
-7
-],
-[
-"sanal"
-],
-[
-"adim",
-10
-],
-[
-"ev",
-"window.dd=()=>{temiz();P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&!e.k9){e.act=null;if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.x=3;e.z=3;e.aggro=false;}}};"
-],
-[
-"adim",
-6,
-"dd()"
-],
-[
-"ev",
-"window.YY=null;const g=(x,y)=>Z.grid[y*Z.W+x]===0;for(let y=8;y<Z.H-8&&!YY;y+=2)for(let x=6;x<Z.W-6&&!YY;x+=2){if(!g(x,y))continue;P.x=x+.5;P.z=y+.5;YY=HATIRA811.yer();}HATIRA811.S.ok=1;"
-],
-[
-"adim",
-40,
-"dd()"
-],
-[
-"ev",
-"render();window.R8=HATIRA811.basla(HATIRA811.SAH[0],HATIRA811.yer())"
-],
-[
-"adim",
-150,
-"dd()"
-],
-[
-"kare",
-"k0"
-],
-[
-"olc",
-"s",
-"return [YY,R8,HATIRA811.S.t,KG800.S.err,HATIRA811.S.F.length,BOCEK812.S.n]"
-]
-],
-"dil": "en"
-},
-"em": {
+"i2": {
 "ekran": "ipad",
 "adimlar": [
 [
@@ -294,69 +15,46 @@
 ],
 [
 "adim",
-10
-],
-[
-"ev",
-"window.dd=()=>{temiz();P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&!e.k9){e.act=null;if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.x=3;e.z=3;e.aggro=false;}}};P.name='Emre';const q=freeSpot(Z,P.x+.5,P.z-4);P.grave={f:Z.floor,x:q.x,z:q.z,g:120};placeGrave();P.x=q.x-1.6;P.z=q.z+2.4;HATIRA811.S.ok=1;"
-],
-[
-"adim",
-70,
-"dd()"
-],
-[
-"ev",
-"render()"
-],
-[
-"adim",
-20,
-"dd()"
+40,
+"temiz();P.hp=ST.maxHp"
 ],
 [
 "kare",
-"m0"
+"a"
 ],
 [
 "ev",
-"P.x+=.8;P.z-=1.2;Z.inter.find(i=>i.kind==='grave').act()"
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
 ],
 [
 "adim",
-26,
-"dd()"
+60,
+"dv()"
 ],
 [
 "kare",
-"m1"
+"b"
 ],
 [
 "adim",
-30,
-"dd()"
+40,
+"dv()"
 ],
 [
 "kare",
-"m2"
-],
-[
-"olc",
-"s",
-"return [KULUN816.S.t,KG800.S.err]"
+"c"
 ]
-],
-"dil": "en"
+]
 },
-"en": {
-"ekran": "masa",
+"t2": {
+"ekran": "tel",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-3,
+2,
 7
 ],
 [
@@ -364,54 +62,35 @@
 ],
 [
 "adim",
-10
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"kare",
+"a"
 ],
 [
 "ev",
-"window.dd=()=>{P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(e.k9){e.act=null;e.cd=9;e.x=e.k9[0];e.z=e.k9[1];}else if(!e.dead){e.x=3;e.z=3;e.aggro=false}};window.G9=Z.enemies.find(e=>e.guard);G9.hidden=false;G9.aggro=1;G9.k9=[G9.x,G9.z];P.x=G9.x-2;P.z=G9.z+2.6;HATIRA811.S.ok=1;"
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
 ],
 [
 "adim",
-22,
-"dd()"
-],
-[
-"ev",
-"render()"
-],
-[
-"adim",
-50,
-"dd()"
+60,
+"dv()"
 ],
 [
 "kare",
-"n0"
+"b"
 ],
 [
 "adim",
-45,
-"dd()"
+40,
+"dv()"
 ],
 [
 "kare",
-"n1"
-],
-[
-"adim",
-150,
-"dd()"
-],
-[
-"kare",
-"n2"
-],
-[
-"olc",
-"s",
-"return [ADI815.S.ad,ADI815.S.t,ADI815.S.w,KG800.S.err]"
+"c"
 ]
-],
-"dil": "en"
+]
 }
 }
