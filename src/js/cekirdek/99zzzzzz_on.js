@@ -28,12 +28,13 @@ const ON={_:{},err:{},cf:0,
  reduce(ev,v,a,b,c){const L=this._[ev];if(!L)return v;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(v,a,b,c);if(r!==undefined)v=r;}catch(x){this._e(ev,h,x);}if(!(v>0))return v;}return v;},
  first(ev,a,b){/* undefined dönmeyen ilk sonuç */const L=this._[ev];if(!L)return undefined;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(a,b);if(r!==undefined)return r;}catch(x){this._e(ev,h,x);}}return undefined;},
  list(){const o={};for(const k in this._)o[k]=this._[k].map(h=>(h.id||'?')+':'+h.p);return o;}};
+ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];
 /* ---------- tek sarmalayıcılı tetikleyiciler ---------- */
 {const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))||!e||e.dead||!s)return _dh.apply(this,arguments);
   const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
   let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
   let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  ON.mz=mult==null?1:mult;ON.me=e;ON.ms=s;/* 994: ilk çarpan */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
+  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
   if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}

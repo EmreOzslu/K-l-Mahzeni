@@ -8,7 +8,7 @@
    • YUM994: patron, seçkin ve bekçide bütün fırsat çarpanlarının (karşı vuruş ×2, zayıf nokta ×3, sersem, infaz ×4…) çarpımı ×4'e kadar aynen,
      üstünün onda biri, en çok ×8. 729'un aynı işi yalnız ON kancasındakileri görüyordu; eski dealHit katmanları dışarıda kalıyor ve ×100'ü aşıyordu
      (Vorh'un canının iki, üç katı tek vuruş). Tek başına her fırsat yazdığı kadar vurur.
-   Hasar dışında oynanış ve kayıt değişmez. Kapatma: ?c994=0 */
+   Bunların dışında oynanış ve kayıt değişmez. Kapatma: ?c994=0 */
 const AKIS994=(()=>{
  const AK=acik710(994),K={yav:.34,yavD:.09,dur:.15,durD:.085,buyuk:.55,ara:5000,son:1,tam:4,ust:8},S={k:K.yav,h:K.dur,sl:0,hs:0,b:-1e9,bh:-1e9,t:0,n:0,kis:0};
  if(AK){
@@ -26,6 +26,9 @@ const AKIS994=(()=>{
   {const _s=shake;shake=function(a){if(a<.45&&SET.shake!==false&&cam.shake+a>.5)a=Math.max(0,.5-cam.shake);return a>0?_s.call(this,a):undefined;};}
  }
  return{AK,K,S};})();
-/* 14_more (en içteki dealHit katmanı) çağırır; ilk çarpanı ON (99zzzzzz_on) bırakır */
-function YUM994(e,s,m){if(!AKIS994.AK||!e||!s||!s.key||ON.me!==e||ON.ms!==s)return m;ON.me=null;if(!(e.boss||e.lord||e.mid||e.guard||e.rar>=2)||e.pvp!=null||!e.ail||!(ON.mz>0)||!(m>0))return m;
- const K=AKIS994.K,k=m/ON.mz*EGRI729.durum(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
+/* 14_more (en içteki dealHit katmanı) çağırır; ilk çarpanı ON (99zzzzzz_on) yığına bırakır */
+function YUM994(e,s,m){if(!AKIS994.AK||!e||!s||!s.key||!(e.boss||e.lord||e.mid||e.guard||e.rar>=2)||e.pvp!=null||!e.ail||!(m>0))return m;
+ let i=ON.yd-1;while(i>=0&&!(ON.yE[i]===e&&ON.yS[i]===s))i--;if(i<0)return m;const m0=ON.yM[i];ON.yE[i]=null;if(!(m0>0))return m;
+ const K=AKIS994.K,k=m/m0*EGRI729.durum(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
+/* Kritik Fırtınası (65_combat2, Sv 35) "+%60 kritik hasarı" yerine çarpana 60 ekliyordu: 4 sn boyunca kritikler ×61 vuruyor, Vorh tek darbede ölüyordu. critM birimi çarpandır (1,5 = %150) */
+if(AKIS994.AK){const _c=calcStats;calcStats=function(){const r=_c.apply(this,arguments);if(ST&&P&&P.buff&&P.buff.kfirtina>0&&ST.critM>=60)ST.critM-=59.4;return r;};}
