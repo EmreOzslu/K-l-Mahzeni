@@ -232,7 +232,8 @@
         "src/js/oynanis/99zzzzzzzzzzz_rk18.js",
         "src/js/cekirdek/70_perf.js",
         "src/js/x/633_motor_dayanim.js",
-        "tools/tests/polish_lifecycle.cjs"
+        "tools/tests/polish_lifecycle.cjs",
+        "ops/cloudflare/account/steady-render.mjs"
       ]
     },
     "DOT-POLISH-QA": {
