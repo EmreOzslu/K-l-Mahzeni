@@ -750,7 +750,7 @@
 | `x/763_portre_patron.js` | 763 · Yedi patronun bestiyar portresinden yontulan gövdesi (760). Ölçü ve yön kuralları 761 ile aynı; patronlar daha sık örgülü. | 24 |
 | `x/764_tepkime.js` | 764 · Tepkime: elementler mahzenle konuşur (82'nin birikintileri yerine; Emre, 23 Ara: "4'ü yap, ilk 25 kat kusursuz"). | 18 |
 | `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 5 |
-| `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 3 |
+| `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 4 |
 | `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 7 |
 | `x/773_beceri_dili.js` | 773 · Beceri dili (Emre, 23 Ara 2026: "skillerin anlamı ve etkisi tarzı daha büyük olmalı buna iyi çalış") | 23 |
 | `x/774_dovus_ses.js` | 774 · Cadının temel saldırısı için ağır ses (Emre, 23 Ara 2026: "büyücünün temel saldırsının sesi oyuncak gibi geliyor daha güçlü bir ses seçer misin?") | 3 |

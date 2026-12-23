@@ -133,8 +133,8 @@ const DIL773=(()=>{
   for(const a in IMZA)if(ARCH[a]){const o=ARCH[a];ARCH[a]=function(s,t){const b=benim(s),x0=P.x,z0=P.z,once=KIM,n0=fxl.length;if(b){KIM=s;SON=T;}let r,X=null;
     try{if(b)X=s.p?.self?[P.x,P.z]:tpos(t,a==='wall'||a==='curse'?5:6);r=o.apply(this,arguments);if(b){if(s.p?.meteor)kureGizle(n0);IMZA[a](s,t,X,x0,z0);}}catch(e){if(!b)throw e;console.warn('beceri773',a,e);}finally{KIM=once;}return r;};}
   /* mermi: kuyruklu gövde, hızına ve gücüne göre boy; çarpınca element patlaması */
-  {const _s=spawnProj;spawnProj=function(o){const p=_s.apply(this,arguments);try{if(p&&p.m&&p.own==='p'&&p.s&&p.s.sk&&!p.s.cosm&&on()&&CANLI.length<EN-3&&!/^arrow|spear/.test(p.kind)){const el=p.s.sk.el,b=(p.s.sk.cost>0?1.15:.72)*(p.s.big?1.45:1)*(el==='fire'?1.15:1);
-    p.d773=koy({tip:'mermi',el,ana:p.m,x:0,y:.02,z:-b*.95,sx:b*.5,sz:b*(el==='cold'?1.5:1.35),omur:9,kal:1});}}catch(e){}return p;};}
+  {const _s=SPELL282.track;SPELL282.track=function(p){const y=_s.apply(this,arguments);if(p&&p.d773===undefined){p.d773=null;try{if(p.m&&p.own==='p'&&p.s&&p.s.sk&&!p.s.cosm&&on()&&CANLI.length<EN-3&&!/^arrow|spear/.test(p.kind)){const el=p.s.sk.el,b=(p.s.sk.cost>0?1.15:.72)*(p.s.big?1.45:1)*(el==='fire'?1.15:1);
+    p.d773=koy({tip:'mermi',el,ana:p.m,x:0,y:.02,z:-b*.95,sx:b*.5,sz:b*(el==='cold'?1.5:1.35),omur:9,kal:1});}}catch(e){}}return y;};}
   {const _k=killProj;killProj=function(i){const p=PROJ[i],q=p&&p.d773;if(q){p.d773=null;if(!q.bitti)birak(q);const g=p.expl||p.s.p?.expl;if(on())g?halka(p.x,p.z,g*alan(p.s)*1.12,p.s.sk.el,{boy:1.15,omur:.62}):koy({tip:'patla',el:p.s.sk.el,x:p.x,z:p.z,y:.7,r:p.s.big?1.25:.8,omur:.3});}return _k.apply(this,arguments);};}
   /* şimşek: ince çizgi kalın gövdeye döner; renk becerinin elementi */
   {const _b=boltFx;boltFx=function(pts,col){const r=_b.apply(this,arguments);try{if(on()&&Array.isArray(pts)&&pts.length>1&&Z?.kind!=='town'&&CANLI.length<EN-2){const c=col==null?0xffffff:col,R0=c>>16&255,B0=c&255,el=KIM?KIM.sk.el:R0>B0+40?'fire':'light',dik=pts[0][1]>5;serit(pts,el==='phys'?'light':el,KIM&&KIM.sk.a==='chain'?.23:dik?.30:.11,KIM&&KIM.sk.a==='chain'?.36:dik?.26:.18,dik?.30:.20);

@@ -20,7 +20,8 @@ const UC771=(()=>{
  if(DVS770.acik){
   {const _r=render;render=function(){const r=_r.apply(this,arguments);if(MODE==='play'&&P&&(P.act||P.pend||P.whirl)&&P.rig?.weapon)try{olc();}catch(e){}return r;};}
   const yakin=o=>o&&o.own==='p'&&!o.s?.cosm&&P&&Math.hypot(o.x-P.x,o.z-P.z)<1.1;
-  {const _s=spawnProj;spawnProj=function(o){const benim=yakin(o)&&!o.uc771,p=_s.apply(this,arguments);if(benim&&p&&p.m){const u=al();if(u){p.uc771={x:u.x-p.x,y:u.y-(p.y||1),z:u.z-p.z,k:1,ux:u.x,uy:u.y,uz:u.z};S.n++;S.sapma=Math.hypot(p.uc771.x,p.uc771.y,p.uc771.z);p.m.position.set(u.x,u.y,u.z);}}return p;};}
+  /* mermi doğarken 07 bu kancayı çağırır; sıcak spawnProj sarılmaz */
+  {const _s=SPELL282.trail;SPELL282.trail=function(p){const y=_s.apply(this,arguments);if(p&&p.m&&yakin(p)&&!p.uc771){const u=al();if(u){p.uc771={x:u.x-p.x,y:u.y-(p.y||1),z:u.z-p.z,k:1,ux:u.x,uy:u.y,uz:u.z};S.n++;S.sapma=Math.hypot(p.uc771.x,p.uc771.y,p.uc771.z);p.m.position.set(u.x,u.y,u.z);}}return y;};}
   {const _t=SPELL282.track;SPELL282.track=function(p,dt){const r=_t.apply(this,arguments),u=p&&p.uc771;if(u&&p.m){if(u.ux!=null){/* ilk çizilen kare tam uçta: fark, merminin o anki gerçek yerinden alınır */u.x=u.ux-p.m.position.x;u.y=u.uy-p.m.position.y;u.z=u.uz-p.m.position.z;u.ux=null;}else u.k=Math.max(0,u.k-dt*(p.spd||14)/2.4);const k=u.k*u.k;p.m.position.x+=u.x*k;p.m.position.y+=u.y*k;p.m.position.z+=u.z*k;if(!u.k)p.uc771=null;}return r;};}
   /* zincir, damla ve göğüsten (P.x,1.2,P.z) başlayan bütün yıldırımlar */
   const gogus=a=>a&&P&&Math.abs(a[0]-P.x)<.02&&Math.abs(a[2]-P.z)<.02&&a[1]>.9&&a[1]<1.5;
