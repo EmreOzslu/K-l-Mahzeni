@@ -37,14 +37,13 @@ const ARA940=(()=>{
  /* olay bitti: asıl kata in */
  function bitir(z){if(!z||z.bit940||Z!==z||P.dead)return;z.bit940=1;hud('');sfx('door');const g=z.git940;S.gec=1;try{g();}finally{S.gec=0;}
   /* kart açılamadıysa oyuncu burada kalmasın */setTimeout(()=>{if(Z===z&&!P.dead&&!(HAZIR297.is&&HAZIR297.is()))z.bit940=0;},1500);}
- {const _ef=enterFloor;enterFloor=function(f,seed){if(S.gec||!on())return _ef.apply(this,arguments);
-   if(HAZIR297.is&&HAZIR297.is())return _ef.apply(this,arguments);let k='';const g=clamp(f,1,MAXFLOOR);try{k=secim(g);}catch(e){k='';}if(!k)return _ef.apply(this,arguments);
-   const s=this;basla(k,g,seed,()=>{const e=S.gec;S.gec=1;try{return _ef.call(s,g,seed);}finally{S.gec=e;}});};}
+ ON.add('katYerine',(f,seed)=>{if(S.gec||!on()||HAZIR297.is&&HAZIR297.is())return;let k='';const g=clamp(f,1,MAXFLOOR);try{k=secim(g);}catch(e){k='';}if(!k)return;
+  basla(k,g,seed,()=>{const e=S.gec;S.gec=1;try{return enterFloor(g,seed);}finally{S.gec=e;}});return true;},0,'ara940');
  /* bu bölge "gerçek kat" değildir: kat görevleri, bekçi ve derinlik sayaçları işlemez; ölümde kontrol noktası yine o katınkidir */
  {const _rf=realFloor;realFloor=function(z){return z&&z.ara940&&!S.ger?false:_rf(z);};}
  {const _dc=deathCheckpoint470;deathCheckpoint470=function(z,p){if(!(z&&z.ara940))return _dc.apply(this,arguments);S.ger=1;try{return _dc.apply(this,arguments);}finally{S.ger=0;}};}
- {const _sz=switchZone;switchZone=function(z){const o=Z;if(o&&o.ara940&&z!==o){hud('');if(z===TOWN&&P.ret){const d=o.don940;P.ret=d&&d.z===DZ?{x:d.x,z:d.z0}:null;}}const r=_sz.apply(this,arguments);
-   if(o&&o.ara940&&Z!==o){const t=TUR[o.ara940];try{t.sil&&t.sil(o);disposeZone(o);}catch(e){}}return r;};}
+ ON.add('bolgeOnce',(z,o)=>{if(o&&o.ara940&&z!==o){hud('');if(z===TOWN&&P.ret){const d=o.don940;P.ret=d&&d.z===DZ?{x:d.x,z:d.z0}:null;}}},0,'ara940');
+ ON.add('bolge',(z,o)=>{if(o&&o.ara940&&z!==o){const t=TUR[o.ara940];try{t.sil&&t.sil(o);disposeZone(o);}catch(e){}}},0,'ara940');
  {const _wt=w1Title;w1Title=function(n){if(Z&&Z.ara940&&n==='KAT TEMİZLENDİ')return;return _wt.apply(this,arguments);};}
  /* ---------- kare ---------- */
  let dis=0;

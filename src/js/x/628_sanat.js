@@ -86,7 +86,7 @@ const D628=(()=>{const M={};for(const m of MOODS)if(m)M[m.n]=m;
  return {a:[null,M['Sisli'],M['Buz Nefesi'],M['Zifiri'],mor,M['Altın Toz'],M['Buz Nefesi'],mor],
   b:[mor,kuk,kem,M['Buz Nefesi'],mor,kuk,kem,M['Sisli']]};})();
 function derinSet628(f){const d=((((f|0)||1)-1)%50)+1;if(d<=30)return null;const L=d<=40?D628.a:D628.b,k=d>>2;return L.map((_,i)=>L[(i+k)%L.length]);}
-{const base=enterFloor;enterFloor=function(f,s){const L=on628('derin')?derinSet628(f):null;let eski=null;
+{const base=enterFloor;enterFloor=function(f,s){if(ON.first('katYerine',f,s)!==undefined)return;const L=on628('derin')?derinSet628(f):null;let eski=null;
  if(L&&L.length===MOODS.length){eski=MOODS.slice();for(let i=0;i<L.length;i++)MOODS[i]=L[i];}
  try{return base.apply(this,arguments);}finally{if(eski)for(let i=0;i<eski.length;i++)MOODS[i]=eski[i];}};}
 /* kanıt hattı için: aynı sahnede iki seçimi karşılaştırmak (oyun akışı kullanmaz) */

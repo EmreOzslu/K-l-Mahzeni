@@ -28080,6 +28080,9 @@ try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(e){}
    kill(e)                düşman bu çağrıda öldüyse (e.owner/summon filtrelemesi dinleyicide)
    cost(c)                beceri bedeli; undefined dışı (true/false) dönen ilk dinleyici sonucu payCost sonucudur
    die()                  oyuncu ölmeden; true dönen ilk dinleyici ölümü iptal eder (iptal etmiyorsan undefined döndür)
+   skillYerine(idx)       beceriden önce; undefined dışı dönen ilk sonuç useSkill'in sonucudur, beceri hiç çalışmaz (583)
+   katYerine(f,tohum)     enterFloor'dan önce; undefined dışı dönerse kata bu çağrıyla inilmez (628)
+   bolgeOnce(yeni,eski) / bolge(yeni,eski)  switchZone öncesi ve sonrası (690)
    enemies(dt)            updateEnemies sonrası (oyun modunda)
  Hata yalıtımı: dinleyici hatası yutulur, konsola bir kez yazılır; diğerleri çalışmaya devam eder. */
 const ON={_:{},err:{},cf:0,
@@ -70692,6 +70695,7 @@ const LIVE583=(()=>{
  },true);
  const skill=useSkill,payment=pay;
  useSkill=function(i){
+  const yer=ON.first('skillYerine',i);if(yer!==undefined)return yer;
   const liveNow=live(true),p=liveNow?P:null,old=p?.noMana||0;
   const r=skill.apply(this,arguments);
   if(!r&&p===P&&p&&(P.noMana||0)>Math.max(old,.99)&&
@@ -76749,7 +76753,7 @@ const D628=(()=>{const M={};for(const m of MOODS)if(m)M[m.n]=m;
  return {a:[null,M['Sisli'],M['Buz Nefesi'],M['Zifiri'],mor,M['Altın Toz'],M['Buz Nefesi'],mor],
   b:[mor,kuk,kem,M['Buz Nefesi'],mor,kuk,kem,M['Sisli']]};})();
 function derinSet628(f){const d=((((f|0)||1)-1)%50)+1;if(d<=30)return null;const L=d<=40?D628.a:D628.b,k=d>>2;return L.map((_,i)=>L[(i+k)%L.length]);}
-{const base=enterFloor;enterFloor=function(f,s){const L=on628('derin')?derinSet628(f):null;let eski=null;
+{const base=enterFloor;enterFloor=function(f,s){if(ON.first('katYerine',f,s)!==undefined)return;const L=on628('derin')?derinSet628(f):null;let eski=null;
  if(L&&L.length===MOODS.length){eski=MOODS.slice();for(let i=0;i<L.length;i++)MOODS[i]=L[i];}
  try{return base.apply(this,arguments);}finally{if(eski)for(let i=0;i<eski.length;i++)MOODS[i]=eski[i];}};}
 /* kanıt hattı için: aynı sahnede iki seçimi karşılaştırmak (oyun akışı kullanmaz) */
@@ -80258,7 +80262,7 @@ const NET690={halka:null,kabuk:null,k:{value:new THREE.Vector3(0,1,0)},n:0};
  let zz=null,cn=0,t=0;
  const tara=()=>{if(!Z||!Z.group)return;const c=Z.group.children;if(zz===Z&&cn===c.length)return;zz=Z;cn=c.length;
   for(const o of c)if(o.name==='isik678'){for(const i of o.children)if(i.material.opacity!==.09)yama(i.material);}else if(hacim(o))yama(o.material);};
- {const s0=switchZone;switchZone=function(){const r=s0.apply(this,arguments);try{tara();}catch(e){console.warn('690',e);}return r;};}
+ {const s0=switchZone;switchZone=function(z){const o=Z;ON.emit('bolgeOnce',z,o);const r=s0.apply(this,arguments);try{tara();}catch(e){console.warn('690',e);}ON.emit('bolge',Z,o);return r;};}
  {const a0=addFx;addFx=function(o){try{if(o&&o.isMesh&&hacim(o))yama(o.material);}catch(e){}return a0.apply(this,arguments);};}
  XTICK.push(dt=>{const r=P&&P.rig;if(!r)return;const p=r.root.position;N.k.value.set(p.x,p.y+1,p.z);t-=dt;if(t<0){t=.25;tara();}});
  /* hayalet halleri malzemeye dokunmaz */
@@ -90594,14 +90598,13 @@ const ARA940=(()=>{
  /* olay bitti: asıl kata in */
  function bitir(z){if(!z||z.bit940||Z!==z||P.dead)return;z.bit940=1;hud('');sfx('door');const g=z.git940;S.gec=1;try{g();}finally{S.gec=0;}
   /* kart açılamadıysa oyuncu burada kalmasın */setTimeout(()=>{if(Z===z&&!P.dead&&!(HAZIR297.is&&HAZIR297.is()))z.bit940=0;},1500);}
- {const _ef=enterFloor;enterFloor=function(f,seed){if(S.gec||!on())return _ef.apply(this,arguments);
-   if(HAZIR297.is&&HAZIR297.is())return _ef.apply(this,arguments);let k='';const g=clamp(f,1,MAXFLOOR);try{k=secim(g);}catch(e){k='';}if(!k)return _ef.apply(this,arguments);
-   const s=this;basla(k,g,seed,()=>{const e=S.gec;S.gec=1;try{return _ef.call(s,g,seed);}finally{S.gec=e;}});};}
+ ON.add('katYerine',(f,seed)=>{if(S.gec||!on()||HAZIR297.is&&HAZIR297.is())return;let k='';const g=clamp(f,1,MAXFLOOR);try{k=secim(g);}catch(e){k='';}if(!k)return;
+  basla(k,g,seed,()=>{const e=S.gec;S.gec=1;try{return enterFloor(g,seed);}finally{S.gec=e;}});return true;},0,'ara940');
  /* bu bölge "gerçek kat" değildir: kat görevleri, bekçi ve derinlik sayaçları işlemez; ölümde kontrol noktası yine o katınkidir */
  {const _rf=realFloor;realFloor=function(z){return z&&z.ara940&&!S.ger?false:_rf(z);};}
  {const _dc=deathCheckpoint470;deathCheckpoint470=function(z,p){if(!(z&&z.ara940))return _dc.apply(this,arguments);S.ger=1;try{return _dc.apply(this,arguments);}finally{S.ger=0;}};}
- {const _sz=switchZone;switchZone=function(z){const o=Z;if(o&&o.ara940&&z!==o){hud('');if(z===TOWN&&P.ret){const d=o.don940;P.ret=d&&d.z===DZ?{x:d.x,z:d.z0}:null;}}const r=_sz.apply(this,arguments);
-   if(o&&o.ara940&&Z!==o){const t=TUR[o.ara940];try{t.sil&&t.sil(o);disposeZone(o);}catch(e){}}return r;};}
+ ON.add('bolgeOnce',(z,o)=>{if(o&&o.ara940&&z!==o){hud('');if(z===TOWN&&P.ret){const d=o.don940;P.ret=d&&d.z===DZ?{x:d.x,z:d.z0}:null;}}},0,'ara940');
+ ON.add('bolge',(z,o)=>{if(o&&o.ara940&&z!==o){const t=TUR[o.ara940];try{t.sil&&t.sil(o);disposeZone(o);}catch(e){}}},0,'ara940');
  {const _wt=w1Title;w1Title=function(n){if(Z&&Z.ara940&&n==='KAT TEMİZLENDİ')return;return _wt.apply(this,arguments);};}
  /* ---------- kare ---------- */
  let dis=0;
@@ -91469,7 +91472,7 @@ const AV954=(()=>{
   for(const r of z.rooms){if(r===z.rooms[0]||r===z.exitRoom||r.w<6||r.h<6||r.k713==='v')continue;for(let t=0;t<12;t++){const x=r.x+2.5+(r.w-5)*((t*7%12)/11),y=r.y+2.5+(r.h-5)*((t*5%12)/11),k=d[(y|0)*W+(x|0)];if(!(k>14))continue;let o=1;for(let a=-2;a<=2&&o;a++)for(let c=-2;c<=2;c++)if(z.grid[((y|0)+a)*W+(x|0)+c]!==0){o=0;break;}if(!o)continue;const p=Math.min(k,75)+Math.min(30,Math.sqrt(r.w*r.h))+(ex&&dist(ex.x,ex.z,x,y)<12?-25:0);if(p>bp){bp=p;b={x,z:y,r,k};}}}return b;}
  let MZ=null;function mizrak(){if(MZ)return MZ;const c=new THREE.CylinderGeometry(1,1,1,5),k=new THREE.ConeGeometry(1,1,5),L=[];[[-.1,.2,-.5,.28,.95],[.14,.05,-.75,-.35,1.15],[-.2,-.22,-.2,.5,.8],[.08,-.42,-.95,.1,1.05],[.22,.3,-.35,-.55,.7]].forEach(([x,z,rx,rz,h],i)=>{L.push([c,x-Math.sin(rz)*h*.42,.42+h*.3,z+Math.sin(rx)*h*.42,.022,h,.022,i%2?0x6a4a2c:0x54402c,rx,rz]);L.push([c,x-Math.sin(rz)*h*.1,.14,z+Math.sin(rx)*h*.1,.05,.09,.05,0xa03a20,rx,rz]);if(i%2)L.push([k,x-Math.sin(rz)*h*.86,.42+h*.62,z+Math.sin(rx)*h*.86,.06,.2,.03,0x9a2c18,rx,rz]);});return MZ=KIR718.paint(L);}
  function dogur(z,Y,ev){const D=DEV[z.act]||DEV[0],r=rec(),e=spawnEnemy(z,D.t,Y.x,Y.z,2,{hpMul:5.4+(z.ff||1)*.06,aff:[],paceGuard07:true});if(!e)return null;
-  e.name=T(D.n[0],D.n[1]);e.av954=ev;e.aff=[];e.shieldT=0;e.guard=0;e.xpm=(e.xpm||1)*(ev===3?7:2);e.dmg*=1.05+ev*.07;e.rig.root.scale.multiplyScalar(D.s);e.r*=1.35;e.tm.w=1e9;e.tm.wa=null;e.face=Math.atan2(z.start.x-Y.x,z.start.z-Y.z)+2.4;
+  e.name=T(D.n[0],D.n[1]);e.av954=ev;/* seçkinlere rastgele verilen ekler deve işlemez: hızı, boyu ve kalkanı hep aynı kalsın */if(e.afx){if(e.afx.includes('hiz'))e.spd/=1.45;if(e.afx.includes('dev'))e.rig.root.scale.multiplyScalar(.8);e.afx=null;}e.spd=Math.min(e.spd,(e.d.spd||e.spd)*1.12);e.aff=[];e.shieldT=0;e.guard=0;e.xpm=(e.xpm||1)*(ev===3?7:2);e.dmg*=1.05+ev*.07;e.rig.root.scale.multiplyScalar(D.s);e.r*=1.35;e.tm.w=1e9;e.tm.wa=null;e.face=Math.atan2(z.start.x-Y.x,z.start.z-Y.z)+2.4;
   const M=e.max;let hp=M*ESIK[ev-1];const taban=ev<3?M*ESIK[ev]:-1e9;Object.defineProperty(e,'hp',{configurable:true,enumerable:true,get:()=>hp,set:v=>{if(e.kac954)return;if(v<=taban){hp=taban;if(!e.don954)e.don954=1;}else hp=v;}});
   const m=new THREE.Mesh(mizrak(),KIR718.mt());m.position.y=.62*(e.d.sc||1);m.scale.setScalar(.92*(e.d.sc||1));m.userData.keep12=1;e.rig.yaw.add(m);S.e=e;return e;}
  /* ---------- kat ---------- */
@@ -93453,7 +93456,7 @@ const SILAH981=(()=>{
   after(ap?.15:.09,()=>{if(P.dead||!S.d)return;const fx=Math.sin(P.face),fz=Math.cos(P.face);let n=0;for(const e of Z.enemies.slice()){if(!H.uygun(e))continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d>1.75+e.r||d>.5&&(dx*fx+dz*fz)/d<.45)continue;n++;dealHit(e,s,ap?1.35:.62,{fx:P.x,fz:P.z,kb:ap?8:2.4,noLuck:n>1});if(!e.dead&&!e.boss)e.ail.stunB=(e.ail.stunB||0)+(ap?.7:.22);}
    if(n){const x=P.x+fx*1.1,z=P.z+fz*1.1;sfx(ap?'slam':'flesh');hitstop(ap?.07:.035);shake(ap?.3:.1);ringFx(x,z,0xf0d8b0,.1,ap?1.7:.8,.18,ap?1.3:1.1,.7);sparks(x,1.15,z,[[1,.85,.6]],ap?12:5,ap?5:3,.25,.07);}breakAt(P.x+fx,P.z+fz,.9);});
   if(P.mp<ST.maxMp)P.mp=Math.min(ST.maxMp,P.mp+(s.sk.gen||0));return true;}
- {const _us=useSkill;useSkill=function(i){if(S.d&&P&&!P.dead&&Z===S.zn){if(S.d!==2)return false;if(i===0)return yumruk();if(P.busy<=0)cagir();return false;}return _us.apply(this,arguments);};}
+ ON.add('skillYerine',i=>{if(S.d&&P&&!P.dead&&Z===S.zn){if(S.d!==2)return false;if(i===0)return yumruk();if(P.busy<=0)cagir();return false;}},1,'silah981');
  const M=H.ekle({k:'silah',no:981,cd:5,ad:['Silahını çağır','Recall your weapon'],ad2:['Silahı çağır','Call it back'],d:['Silahını yere sapla, yumrukla dövüş. Çağırınca yolundaki herkesi keser.','Plant your weapon and fight with your fists. Called back, it cuts everyone in its path.'],
   ikon:'<path d="M22 3h4v7h5v4h-5v18l-2 5-2-5V14h-5v-4h5z"/><path d="M8 39c5-4 10-3 16 0 6-3 11-4 16 0l-3 4c-5-3-8-2-13 1-5-3-8-4-13-1z"/>',ikon2:'<path d="M41 6 25 26l-4-3L36 4zM20 24l5 5-5 6-7-6z"/><path d="M5 26c1 10 8 17 18 17l-2-5 11 6-11 4 1-3C10 45 2 38 5 26z"/>',
   hazir:()=>!!(P.eq&&P.eq.weapon&&el()),neden:()=>T16('Önce bir silah kuşan','Equip a weapon first'),aktif:()=>S.d===2,kullan(){return S.d===2?cagir():S.d?false:sapla();},
@@ -93501,7 +93504,7 @@ const SIPER982=(()=>{
  /* ok ve vuruş */
  ON.add('hurt',(d,src,el,kind)=>{if(S.d!==1||!S.e)return;const sx=src?src.x:null;if(src===S.e)return 0;const on=sx==null?kind==='proj':Math.abs(angDiff(Math.atan2(sx-P.x,src.z-P.z),P.face))<1.25;if(!on)return;ye(d*(kind==='aoe'?.5:1));return kind==='aoe'?d*.4:0;},30,'siper982');
  ON.add('roll',()=>{if(S.d===1)firlat();},0,'siper982');
- {const _us=useSkill;useSkill=function(i){if(S.d&&P&&!P.dead){if(S.d===1&&S.ac&&S.t>.3)firlat();return false;}return _us.apply(this,arguments);};}
+ ON.add('skillYerine',()=>{if(S.d&&P&&!P.dead){if(S.d===1&&S.ac&&S.t>.3)firlat();return false;}},2,'siper982');
  const M=H.ekle({k:'siper',no:982,cd:7,ad:['Canlı siper','Living shield'],ad2:['Üstlerine fırlat','Hurl it'],d:['Zayıf bir düşmanı yakala, önünde tut, sonra sürüye fırlat.','Grab a weak enemy, hold it in front of you, then hurl it into the pack.'],
   ikon:'<path d="M24 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM13 19h22l5 9-4 3-4-6v8l4 12h-5l-7-11-7 11h-5l4-12v-8l-4 6-4-3z"/>',ikon2:'<path d="M31 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM14 17l13-1 8 7 9-1v5H33l-5-4-4 8 7 5-2 9h-5l1-7-9-6-7 9-4-3 8-12 4-7-5 1-4 6-4-3z"/>',
   hazir:()=>!!bul(),neden:()=>T16('Tutacak kadar yakında zayıf bir düşman yok','No weak enemy within reach'),aktif:()=>S.d===1,kullan(){return S.d===1?firlat():S.d?false:yakala();},
@@ -93714,7 +93717,7 @@ const RUH987=(()=>{
    ringFx(P.x,P.z,0xffa050,.4,6,.7);flashFx(P.x,1.2,P.z,0xffd8a0,2.4,.35);sfx('lvl');sfx('myth');shake(.5);slowmo(.6);hitArea(P.x,P.z,3.6,H.vs(),1.4,{kb:9,noLuck:1});banner(T16('Kendi bedenine döndün','Back in your own body'),T16('Katilin öldü, yarım canla ayaktasın','Your killer is dead, you stand at half health'));}
   else P.rig.root.visible=true;}
  if(!off){ON.add('kill',e=>{if(S.d===2&&e===S.kat)son(1);},-20,'ruh987');
-  {const _us=useSkill;useSkill=function(i){if(S.d)return S.d===2&&!P.dead?vur(i>0):false;return _us.apply(this,arguments);};}
+  ON.add('skillYerine',i=>{if(S.d)return S.d===2&&!P.dead?!!vur(i>0):false;},3,'ruh987');
   {const _dr=doRoll;doRoll=function(){if(S.d===1)return;return _dr.apply(this,arguments);};}
   H.tik('987',(dt,y)=>{if(SR)SR.tik(dt);if(!S.d)return;if(Z!==S.zn||NET.on){const e=S.e;temiz();P.rig.root.visible=true;S.e=null;return;}
    S.t+=dt;P.rig.root.visible=false;if(S.kat&&S.kat.dead&&S.d===1){S.kat=null;let m=99;for(const e of Z.enemies)if(H.uygun(e)&&!e.guard){const d=dist(e.x,e.z,S.e.x,S.e.z);if(d<m){m=d;S.kat=e;}}if(!S.kat){S.d=2;P.x=S.e.x;P.z=S.e.z;son(1);return;}S.h0=S.kat.hp;S.gor.add(S.kat);}

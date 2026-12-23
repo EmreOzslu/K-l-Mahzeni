@@ -32,7 +32,7 @@ const RUH987=(()=>{
    ringFx(P.x,P.z,0xffa050,.4,6,.7);flashFx(P.x,1.2,P.z,0xffd8a0,2.4,.35);sfx('lvl');sfx('myth');shake(.5);slowmo(.6);hitArea(P.x,P.z,3.6,H.vs(),1.4,{kb:9,noLuck:1});banner(T16('Kendi bedenine döndün','Back in your own body'),T16('Katilin öldü, yarım canla ayaktasın','Your killer is dead, you stand at half health'));}
   else P.rig.root.visible=true;}
  if(!off){ON.add('kill',e=>{if(S.d===2&&e===S.kat)son(1);},-20,'ruh987');
-  {const _us=useSkill;useSkill=function(i){if(S.d)return S.d===2&&!P.dead?vur(i>0):false;return _us.apply(this,arguments);};}
+  ON.add('skillYerine',i=>{if(S.d)return S.d===2&&!P.dead?!!vur(i>0):false;},3,'ruh987');
   {const _dr=doRoll;doRoll=function(){if(S.d===1)return;return _dr.apply(this,arguments);};}
   H.tik('987',(dt,y)=>{if(SR)SR.tik(dt);if(!S.d)return;if(Z!==S.zn||NET.on){const e=S.e;temiz();P.rig.root.visible=true;S.e=null;return;}
    S.t+=dt;P.rig.root.visible=false;if(S.kat&&S.kat.dead&&S.d===1){S.kat=null;let m=99;for(const e of Z.enemies)if(H.uygun(e)&&!e.guard){const d=dist(e.x,e.z,S.e.x,S.e.z);if(d<m){m=d;S.kat=e;}}if(!S.kat){S.d=2;P.x=S.e.x;P.z=S.e.z;son(1);return;}S.h0=S.kat.hp;S.gor.add(S.kat);}

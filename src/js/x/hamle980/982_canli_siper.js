@@ -23,7 +23,7 @@ const SIPER982=(()=>{
  /* ok ve vuruş */
  ON.add('hurt',(d,src,el,kind)=>{if(S.d!==1||!S.e)return;const sx=src?src.x:null;if(src===S.e)return 0;const on=sx==null?kind==='proj':Math.abs(angDiff(Math.atan2(sx-P.x,src.z-P.z),P.face))<1.25;if(!on)return;ye(d*(kind==='aoe'?.5:1));return kind==='aoe'?d*.4:0;},30,'siper982');
  ON.add('roll',()=>{if(S.d===1)firlat();},0,'siper982');
- {const _us=useSkill;useSkill=function(i){if(S.d&&P&&!P.dead){if(S.d===1&&S.ac&&S.t>.3)firlat();return false;}return _us.apply(this,arguments);};}
+ ON.add('skillYerine',()=>{if(S.d&&P&&!P.dead){if(S.d===1&&S.ac&&S.t>.3)firlat();return false;}},2,'siper982');
  const M=H.ekle({k:'siper',no:982,cd:7,ad:['Canlı siper','Living shield'],ad2:['Üstlerine fırlat','Hurl it'],d:['Zayıf bir düşmanı yakala, önünde tut, sonra sürüye fırlat.','Grab a weak enemy, hold it in front of you, then hurl it into the pack.'],
   ikon:'<path d="M24 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM13 19h22l5 9-4 3-4-6v8l4 12h-5l-7-11-7 11h-5l4-12v-8l-4 6-4-3z"/>',ikon2:'<path d="M31 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM14 17l13-1 8 7 9-1v5H33l-5-4-4 8 7 5-2 9h-5l1-7-9-6-7 9-4-3 8-12 4-7-5 1-4 6-4-3z"/>',
   hazir:()=>!!bul(),neden:()=>T16('Tutacak kadar yakında zayıf bir düşman yok','No weak enemy within reach'),aktif:()=>S.d===1,kullan(){return S.d===1?firlat():S.d?false:yakala();},
