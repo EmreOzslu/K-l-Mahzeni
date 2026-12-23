@@ -406,7 +406,9 @@
       "paths": [
         "src/js/x/787_combat_atlas.js",
         "tools/tests/combat_atlas787.cjs",
-        "tools/tests/pol46_panels_web.py"
+        "tools/tests/pol46_panels_web.py",
+        "src/js/x/786_forge_appraisal.js",
+        "tools/tests/forge_appraisal786.cjs"
       ]
     },
     "DOT-POL46-SESSION": {
