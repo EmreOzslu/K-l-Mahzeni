@@ -21901,7 +21901,7 @@ function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FS
    const it={kind:'cchest5',x:p.x,z:p.z,r:1.6,label:'Lanetli Sandık · 20 sn hayatta kal',g,act(){z.inter.splice(z.inter.indexOf(it),1);cchestRun(z,p,g);}};z.inter.push(it);z.labels.push({x:p.x,y:1.8,z:p.z,t:'Lanetli Sandık',sub:'dalga etkinliği'});}}
  },1800);}
 {const _ef=enterFloor;enterFloor=function(){const pz=Z;try{if(pz&&pz.kind==='dungeon'&&FST.f===pz.floor&&!P.dead)recordFloor5();}catch(e){}const r=_ef.apply(this,arguments);try{if(Z!==pz)v5Floor(Z);}catch(e){console.warn(e);}return r;};}
-XTICK.push(dt=>{if(!Z||!Z.enemies||!P)return;const now=performance.now();for(const e of Z.enemies){if(!e.gob||e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<10){if(!e.seen)e.seen=now;const ax=(e.x-P.x)/d,az=(e.z-P.z)/d;moveEnt(e,ax*e.spd*1.25*dt,az*e.spd*1.25*dt,e.r);e.rig.root.position.set(e.x,0,e.z);e.face=Math.atan2(ax,az);if(chance(dt*3))dropGold(R(3,8),e.x,e.z);}
+XTICK.push(dt=>{if(!Z||!Z.enemies||!P)return;const now=performance.now();for(const e of Z.enemies){if(!e.gob||e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<10){if(!e.seen)e.seen=now;const ax=d>.001?(e.x-P.x)/d:1,az=d>.001?(e.z-P.z)/d:0;moveEnt(e,ax*e.spd*1.25*dt,az*e.spd*1.25*dt,e.r);e.rig.root.position.set(e.x,0,e.z);e.face=Math.atan2(ax,az);if(chance(dt*3))dropGold(R(3,8),e.x,e.z);}
  if(e.seen&&now-e.seen>14000){e.dead=.001;e.gone=true;e.gob=0;smoke(e.x,.4,e.z,20,null,1.4,1.2);sfx('tele');msg('Kül Hırsızı kaçtı…');}}});
 {const _pd=playerDie;playerDie=function(){const was=P.dead;const r=_pd.apply(this,arguments);try{if(!was&&P.dead&&P.lastKT&&Z&&Z.kind==='dungeon'){P.nem={t:P.lastKT.t,n:P.lastKT.n,f:Z.floor};if(typeof HASIM677!=='undefined')HASIM677.died();}}catch(e){}return r;};}
 function cchestRun(z,p,g){let t=20,k0=FST.kills,dead=false;v5c('chest');sfx('b_seal');banner('Lanetli Sandık','20 saniye hayatta kal');const hud=document.createElement('div');hud.id='cch5';document.body.appendChild(hud);
@@ -86588,6 +86588,20 @@ const KULUN816=(()=>{
  });
  return {S,on,coz};
 })();
+
+/* 817 · Sağlam konum: tek bir geçersiz sayı (0/0) oyuncunun ya da bir düşmanın konumuna girerse kamera ona kilitlenip bütün sahneyi boş bırakıyordu
+   (altın kaçağın tam üstüne basmak gibi). Geçersiz adım yutulur, konum son sağlam yerine döner. Görüntü ve oynanış değişmez. Kapatma: ?c817=0 */
+const KONUM817=(()=>{const off=/[?&]c817=0/.test(location.search),S={n:0,z:null,x:0,y:0,f:0,ne:''},iyi=Number.isFinite;
+ const say=ne=>{S.n++;S.ne=ne;if(S.n<4)console.warn('817 geçersiz konum: '+ne);};
+ function onar(){if(!P||!Z)return;
+  if(iyi(P.x)&&iyi(P.z)){S.z=Z;S.x=P.x;S.y=P.z;}else if(S.z===Z){say('oyuncu');P.x=S.x;P.z=S.y;P.act=null;P.busy=0;}else if(Z.start){say('oyuncu');P.x=Z.start.x??Z.start[0];P.z=Z.start.z??Z.start[1];}
+  if(iyi(P.face))S.f=P.face;else{say('yön');P.face=S.f;}
+  for(const e of Z.enemies){if(iyi(e.x)&&iyi(e.z)){if(!iyi(e.face))e.face=0;continue;}say('düşman '+(e.type||(e.gob?'kaçak':'')));const q=freeSpot(Z,P.x+3,P.z);e.x=q.x;e.z=q.z;e.face=0;if(e.kb)e.kb[0]=e.kb[1]=0;}
+  const c=camera.position;if(!iyi(c.x+c.y+c.z)){say('kamera');c.set(P.x,13,P.z+14);camera.lookAt(P.x,0,P.z);}
+  for(const k in cam)if(typeof cam[k]==='number'&&cam[k]!==cam[k]){say('cam.'+k);cam[k]=k==='x'?P.x:k==='z'||k==='y'?P.z:k==='zoom'||k==='zoomT'?1:0;}}
+ if(!off){{const _m=moveEnt;moveEnt=function(o,dx,dz,r){if(!iyi(dx)||!iyi(dz)){say('adım');return false;}return _m.apply(this,arguments);};}
+  {const _c=updateCamera;updateCamera=function(){try{if(MODE==='play')onar();}catch(e){}return _c.apply(this,arguments);};}}
+ return {S,onar};})();
 
 /* 830 · Sabah paketi ortak çekirdeği (23 Ara 2026): Mahzen artık bir uçurumun üstünde asılı.
    830 ortak · 831 gölge ve göz · 832 uçurum · 833 canlı ateş · 834 mimari · 835 ezilen kül · 836 uçuruma atma · 837 kuyu · 838 çöken arena · 839 dipteki · 840 küle dönüş
