@@ -21795,7 +21795,8 @@ function addWeighted(it,tag,force){let L=craftPool(it,tag);if(force)L=L.filter(x
 let TZ={id:null,tag:'savunma'};
 function tzItems(){const L=[];for(const s of EQS)if(P.eq[s])L.push({it:P.eq[s],eq:s});for(const it of P.inv)if(it.kind==='gear')L.push({it});return L.filter(x=>x.it.rar>=1&&x.it.rar<=3&&!x.it.chase&&!x.it.unid);}
 function tzCur(){const L=tzItems();return(L.find(x=>x.it.id===TZ.id)||L[0]||{}).it;}
-function pay(c){for(const k in c){if(k==='g'){if(P.gold<c.g)return false;}else if((P.mats[k]||0)<c[k])return false;}for(const k in c){if(k==='g')P.gold-=c.g;else P.mats[k]-=c[k];}return true;}
+/* 09_ui'deki pay bu tanımın altında kalıyor: demircinin {gold:…} istekleri hep reddediliyordu */
+function pay(c){for(const k in c){if(k==='g'||k==='gold'){if(P.gold<c[k])return false;}else if((P.mats[k]||0)<c[k])return false;}for(const k in c){if(k==='g'||k==='gold')P.gold-=c[k];else P.mats[k]-=c[k];}return true;}
 const costTxt=c=>Object.entries(c).map(([k,v])=>v+' '+({g:'altın',demir:'demir',ruh:'ruh',kor:'kor',sir:'sır',keh:'kehanet'}[k]||k)).join(' + ');
 function tzDone(t){UPC.sig='';try{CMP.c={};}catch(e){}calcStats();sfx(t&&/Tutmadı|Kırıldı/.test(t)?'craft_fail':'craft_ok');if(t)llPush(t);save();renderPanel();}
 const TZA={
