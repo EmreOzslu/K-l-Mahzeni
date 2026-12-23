@@ -47,6 +47,9 @@ if SAHNE=='hizd':
         print('HIZ',CLS,ad,json.dumps(r),flush=True)
 '''
 D=os.path.dirname(os.path.abspath(__file__));s=open(os.path.join(D,'sabah830_web.py')).read();i=s.index("    exec(compile(open(");j=s.index('\n',i)
-s=s[:i]+"    exec(SAHNELER)"+s[j:];s=s.replace("print('sabah830:'","print('dikis870:'").replace('&s830=0','&c870=0')
+s=s[:i]+"    exec(SAHNELER)"+s[j:];
+# Sahte saat kurulmadan önce istenen gerçek bir kare yavaş makinede geç gelip oyunun kare sayacını sahte saatin ilerisine atıyordu; sayaç o ana dek her kareyi atlıyor, sahne donuyordu.
+K0="window.__dur?(window.__cb.push(c),0):r(c)";assert s.count(K0)==1;s=s.replace(K0,"window.__dur?(window.__cb.push(c),0):r(t=>window.__dur?void window.__cb.push(c):c(t))")
+s=s.replace("print('sabah830:'","print('dikis870:'").replace('&s830=0','&c870=0')
 if '--en' in sys.argv: s=s.replace("lang=tr","lang=en").replace("lang:'tr'","lang:'en'")
 exec(compile(s,os.path.join(D,'dikis870_web.py'),'exec'))
