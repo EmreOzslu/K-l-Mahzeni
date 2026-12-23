@@ -12,9 +12,12 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
   const iz=V.n.map(n=>K.bones.find(e=>e.n===n)?.b);if(iz.some(b=>!b))return null;
   const t0=performance.now(),kat=2,W=300*kat,H=440*kat,s=new T.Scene(),sira=par.children.indexOf(root),gz=[],mt=[],rar=this.kademe();
   // geri konacak durum
-  const kq=iz.map(b=>b.quaternion.clone()),kp=K.s.position.clone(),kk=K.s.quaternion.clone(),yol=[];
-  for(let o=K.s.parent;o&&o!==root.parent;o=o.parent)yol.push([o,o.position.clone(),o.quaternion.clone()]);
-  const sil=r.weapon&&r.weapon.parent?{o:r.weapon,u:r.weapon.parent,i:r.weapon.parent.children.indexOf(r.weapon),p:r.weapon.position.clone(),q:r.weapon.quaternion.clone(),s:r.weapon.scale.clone(),v:r.weapon.visible}:null;
+  /* Dönüş, Euler'iyle birlikte saklanır: yalnız quaternion geri konursa three.js Euler'i yeniden türetir; karakter kameraya sırtı dönükken (|y|>90°)
+     bu (π, π−y, π) olur, oyun sonra yalnız rotation.y yazdığı için karakter baş aşağı zeminin altına geçiyordu. */
+  const dn=o=>[o.rotation.clone(),o.quaternion.clone()],geri=(o,d)=>{o.rotation.copy(d[0]);const q=o.quaternion,k=d[1];q._x=k._x;q._y=k._y;q._z=k._z;q._w=k._w;};
+  const kq=iz.map(dn),kp=K.s.position.clone(),kk=dn(K.s),yol=[];
+  for(let o=K.s.parent;o&&o!==root.parent;o=o.parent)yol.push([o,o.position.clone(),dn(o)]);
+  const sil=r.weapon&&r.weapon.parent?{o:r.weapon,u:r.weapon.parent,i:r.weapon.parent.children.indexOf(r.weapon),p:r.weapon.position.clone(),q:dn(r.weapon),s:r.weapon.scale.clone(),v:r.weapon.visible}:null;
   const dis=[],o=renderer.getRenderTarget(),vp=renderer.getViewport(new T.Vector4()),sc=renderer.getScissor(new T.Vector4()),st=renderer.getScissorTest(),ac=renderer.autoClear,cc=renderer.getClearColor(new T.Color()),ca=renderer.getClearAlpha(),sh=renderer.shadowMap.autoUpdate,vis=root.visible;
   const rt=new T.WebGLRenderTarget(W,H);if(kat>1)rt.samples=4;rt.texture.encoding=T.sRGBEncoding;
   /* 678 zindan loşluğu portreye uygulanmaz */
@@ -53,8 +56,8 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
    const d=cv.parentElement;if(d){d.style.setProperty('--nadir',rar?RARC[rar]:'#c99a62');d.dataset.kademe=rar;}
   }finally{
    if(D6)D6[12]=d6x;for(const[x,b]of mt)x.material=b;
-   if(sil){const w=sil.o;sil.u.add(w);const z=sil.u.children;z.splice(z.indexOf(w),1);z.splice(sil.i,0,w);w.position.copy(sil.p);w.quaternion.copy(sil.q);w.scale.copy(sil.s);w.visible=sil.v;}
-   for(let i=gz.length;i--;)gz[i][0].layers.mask=gz[i][1];for(const[g,p,q]of yol){g.position.copy(p);g.quaternion.copy(q);}K.s.position.copy(kp);K.s.quaternion.copy(kk);iz.forEach((b,i)=>b.quaternion.copy(kq[i]));
+   if(sil){const w=sil.o;sil.u.add(w);const z=sil.u.children;z.splice(z.indexOf(w),1);z.splice(sil.i,0,w);w.position.copy(sil.p);geri(w,sil.q);w.scale.copy(sil.s);w.visible=sil.v;}
+   for(let i=gz.length;i--;)gz[i][0].layers.mask=gz[i][1];for(const[g,p,q]of yol){g.position.copy(p);geri(g,q);}K.s.position.copy(kp);geri(K.s,kk);iz.forEach((b,i)=>geri(b,kq[i]));
    root.visible=vis;par.add(root);const z=par.children;z.splice(z.indexOf(root),1);z.splice(sira,0,root);root.updateMatrixWorld(true);
    renderer.shadowMap.autoUpdate=sh;renderer.setRenderTarget(o);renderer.setViewport(vp);renderer.setScissor(sc);renderer.setScissorTest(st);renderer.autoClear=ac;renderer.setClearColor(cc,ca);rt.dispose();for(const g of dis)g.dispose();
   }

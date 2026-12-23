@@ -79,3 +79,37 @@ if(!P674.off){
   try{if(P674.z!==Z){P674.z=Z;P674.gor.clear();P674.bekle=3;P674.yeni=90;P674.t=t+500;return;}
    if(P674.bekle>0){if(--P674.bekle===0){tut674();efekt674();isit674(24);tut674();}return;}/* yükleme perdesi arkasında, girişten 3 kare sonra */
    if(t<P674.t)return;P674.t=t+500;tut674();isit674(1);}catch(e){P674.err=String(e);}});}
+/* 6 · 63 tabanı (Emre: oyun 63'ün altına düşmesin). Ekran 63 Hz'den hızlıysa kare hızı asla 60'a sabitlenmez; düşen şey 3B tamponun çözünürlüğüdür (arayüz tam çözünürlükte kalır).
+   Eskiden: 90/120/144 Hz ekranda ilk zorlanmada hedef 60'a iniyordu; Ultra'da çözünürlük kilidi (138) GPU yetişmese de hiç inmiyordu; yönetici ancak 56,5 altında uyanıyordu.
+   60 Hz ekranda fiziksel sınır 60'tır: orada taban 58,5. Pil tasarrufu, TV ve SET.taban63=false dışarıda. */
+const T63={s:1,adim:[1,.9,.8,.71,.63,.56],i:0,bad:0,good:0,hold:0,need:32,up:0,t0:0,kayit:0,ac:false};
+if(!P674.off&&typeof fgApply==='function'&&typeof hzPick64==='function'&&typeof lock138==='function'){
+ const acik=()=>SET.taban63!==false&&!SET.bat&&!SET.bat14&&!TV10&&!renderSafe03,hizli=()=>HZ64.disp>63;
+ T63.taban=()=>hizli()&&(SET.hz64||'oto')!=='60'?65.5:58.5;/* uyanma eşiği: 63'e değmeden davranır */
+ try{const v=+localStorage.getItem('km_t63');if(v>0&&v<T63.adim.length&&acik()){T63.i=Math.max(0,v-1);T63.s=T63.adim[T63.i];}}catch(e){}/* geçen oturumda öğrenilen yerin bir üstünden başla */
+ {const l0=hzLadder64;hzLadder64=function(){if(!acik()||!hizli())return l0.apply(this,arguments);const L=[];for(let k=1;k<4;k++){const t=Math.round(HZ64.disp/k*10)/10;if(t<63)break;L.push(t);}return L;};}
+ {const d0=hzDown64;hzDown64=function(){if(acik()&&hizli()&&HZ64.r+1>=hzLadder64().length){HZ64.low=0;return;}return d0.apply(this,arguments);};}
+ {const b0=dprBase10;dprBase10=function(){const v=b0.apply(this,arguments);return acik()&&T63.s<1&&!lock138()?Math.max(Math.min(v,.8),v*T63.s):v;};}
+ /* Ultra kilidi yerel DPR dışını reddeder: ölçek yalnız buradan geçer */
+ {const l0=lock138;lock138=function(){return !T63.ac&&l0.apply(this,arguments);};
+  const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){if(acik()&&T63.s<1&&l0()){const n=Math.min(devicePixelRatio||1,3);T63.ac=true;try{return p0.call(this,Math.max(Math.min(n,.8),n*T63.s));}finally{T63.ac=false;}}return p0.apply(this,arguments);};
+  /* birleştirici de aynı oranı alsın */
+  const f0=fgApply;fgApply=function(){const r=f0.apply(this,arguments);if(T63.s<1&&composer&&l0()&&acik()){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}return r;};}
+ T63.tik=(now,fps)=>{
+  if(!acik()){if(T63.i){T63.i=0;T63.s=1;fgApply();}return;}
+  if(now<FGOV.grace||now<T63.hold)return;
+  if(auto474()&&AND474.step<AND474.budget.length-1&&!T63.i)return;/* Android otomatiği önce kendi basamaklarını kullanır */
+  const t=T63.taban(),son=T63.adim.length-1;
+  if(fps<t){T63.good=0;if(++T63.bad<(fps<t*.85?1:2))return;T63.bad=0;
+   if(T63.i<son){/* gereken alan oranını hesapla, tek hamlede in: art arda tampon kurmak da takılmadır */
+    const ist=T63.s*Math.sqrt(fps/(t+4));let i=T63.i+1;while(i<son&&T63.adim[i]>ist)i++;
+    if(now-T63.up<20000)T63.need=Math.min(480,T63.need*2);T63.i=i;T63.s=T63.adim[i];}
+   else if(FGOV.lv<FG_PR.length-1)FGOV.lv++;else return;
+   T63.hold=now+1600;FGOV.lockUp=now+6000;queueQuality69();}
+  else{T63.bad=0;const bol=hizli()?Math.min(FGOV.hz*.97,t*1.22):59.2;
+   if(T63.i&&FGOV.lv===0&&fps>=bol){if(++T63.good>=T63.need){T63.good=0;T63.i--;T63.s=T63.adim[T63.i];T63.up=now;T63.hold=now+1600;queueQuality69();}}else T63.good=0;
+   if(now-T63.up>180000)T63.need=32;}
+  if(now-T63.kayit>20000){T63.kayit=now;try{T63.i?localStorage.setItem('km_t63',String(T63.i)):localStorage.removeItem('km_t63');}catch(e){}}};
+ setInterval(()=>{if(MODE!=='play'||document.hidden||PANEL||wake10.native||GFX69.lost)return;T63.tik(performance.now(),1000/FGOV.ema);},300);
+ if(T63.i)setTimeout(fgApply,0);
+}
