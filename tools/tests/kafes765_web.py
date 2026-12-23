@@ -40,6 +40,12 @@ async def main():
         else:
             await ses('kuyu0'); await ev("openNpc('wp');1"); await pg.wait_for_timeout(1500); await ses('panel0')
             print('durum', await ev("JSON.stringify({PANEL,NPCK,cls:document.getElementById('panel').className,son:!!KAFES765.U.son,k:document.querySelectorAll('#panel [data-k765]').length,mod:MODE,kat:Z.kind,g:guestNet()})"))
+            await ev("window.__iz=[];(()=>{const c=closePanel;closePanel=function(){__iz.push('kapat '+(new Error().stack||'').split('\\n').slice(2,5).map(x=>x.trim().slice(0,70)).join(' < '));return c.apply(this,arguments);};const n=openNpc;openNpc=function(k){__iz.push('aç '+k+' '+(new Error().stack||'').split('\\n').slice(2,4).map(x=>x.trim().slice(0,70)).join(' < '));return n.apply(this,arguments);};})();1")
+            for i in range(12 if EK == 'masa' else 2):
+                o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');e.click();return [!!a,!!__ev('KAFES765.U.sec')]}"); await pg.wait_for_timeout(350)
+                n = await pg.evaluate("()=>[!!__ev('KAFES765.U.sec'),document.querySelectorAll('#panel .k765l').length]")
+                if o[0] == o[1] or n[0] != o[1] or n[1] != int(o[1]): bad.append(f'taş listesi {i}: {o} {n}')
+            print('iz', await ev('JSON.stringify(__iz)'))
             for k in ('t:1', 'm:kapak', 'n:1', 'l:ac', 'c:tas', 'c:av'):
                 
                 if not await pg.evaluate("k=>{const e=document.querySelector(`#panel [data-k765=\"${k}\"]`);if(e)e.click();return !!e}", k): bad.append('düğme yok ' + k + ' ' + await ev("JSON.stringify([PANEL,NPCK,document.getElementById('panel').className,document.getElementById('pBody').innerText.slice(0,200)])"))
