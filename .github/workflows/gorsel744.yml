@@ -1,34 +1,27 @@
 name: Görsel 744 kabul
 on:
-  workflow_dispatch:
+  push:
+    branches: [gecici/hiz]
 permissions:
   contents: read
 jobs:
-  kabul:
+  hiz:
     strategy:
       fail-fast: false
       matrix:
-        is: [gelmeyen, ikon]
+        t: [town, dun1, dun2]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Kurulum
-        run: |
+      - run: |
           pip install -q playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Dene
-        run: |
-          mkdir -p qa_out
-          case "${{ matrix.is }}" in
-            gelmeyen) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
-            ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
-          esac
-      - uses: actions/upload-artifact@v4
-        if: always()
-        continue-on-error: true
-        with: { name: 'gorsel744-${{ matrix.is }}', path: 'qa_out/', retention-days: 3 }
+      - run: |
+          export KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); T=${{ matrix.t }}; T=${T%[12]}
+          grep -n "TCPServer\|goto(\|for f in" tools/perf.py | cut -c1-200
+          sed -i 's/socketserver.TCPServer/socketserver.ThreadingTCPServer/;s#/index.html.)#/index.html'"'"',wait_until="domcontentloaded")#;s/for f in (.town.,.dun.)+/for f in ("'$T'",)+/' tools/perf.py
+          cp index.html /tmp/yeni.html; cp tools/geri_gecici.html /tmp/eski.html
+          for v in eski yeni yeni eski; do cp /tmp/$v.html index.html; echo "## $v"; timeout 170 python3 tools/perf.py > /tmp/o.txt 2>&1 || true; grep -E "✔|✘|Error" /tmp/o.txt | cut -c1-300; done
