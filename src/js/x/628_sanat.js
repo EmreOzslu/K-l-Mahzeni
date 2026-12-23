@@ -53,7 +53,7 @@ XTICK.push(dt=>{
  const z=Z;if(!z||!z.arena||!z.group||!P)return;
  if(!on628('esik')){if(z.s628esik){z.s628esik.ring.visible=z.s628esik.ban.visible=false;}return;}
  if(!z.s628esik){try{esikKur628(z);}catch(e){z.s628esik={ring:{visible:0,material:{}},ban:{},hum:1,fade:0,bad:1};}}
- const E=z.s628esik;if(E.bad)return;E.ban.visible=true;
+ const E=z.s628esik;if(!E||E.bad)return;E.ban.visible=true;
  const want=z.sealed||(z.bossE&&z.bossE.dead)||(z.lord&&z.lord.dead)?0:1;
  E.fade+=(want-E.fade)*Math.min(1,dt*4);E.ring.material.opacity=.5*E.fade;E.ring.visible=E.fade>.02;
  if(want&&!E.hum){const r=Math.hypot(P.x-z.arena.x,P.z-z.arena.z)-(z.arena.r-2.2);

@@ -295,12 +295,12 @@
     "sanal"
    ],
    [
-    "ev",
-    "const p=freeSpot(Z,P.x+1.6,P.z-1);for(let i=0;i<7;i++)spawnEnemy(Z,'zombie',p.x+(i%3)*.8,p.z-(i/3|0)*.8,0,{aggro:1,hpMul:3});"
-   ],
-   [
     "adim",
     20
+   ],
+   [
+    "ev",
+    "const p=freeSpot(Z,P.x+1.6,P.z-1);for(let i=0;i<7;i++)spawnEnemy(Z,'zombie',p.x+(i%3)*.8,p.z-(i/3|0)*.8,0,{aggro:1,hpMul:3});"
    ],
    [
     "ev",

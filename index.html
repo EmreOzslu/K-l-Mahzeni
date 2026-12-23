@@ -76459,7 +76459,7 @@ XTICK.push(dt=>{
  const z=Z;if(!z||!z.arena||!z.group||!P)return;
  if(!on628('esik')){if(z.s628esik){z.s628esik.ring.visible=z.s628esik.ban.visible=false;}return;}
  if(!z.s628esik){try{esikKur628(z);}catch(e){z.s628esik={ring:{visible:0,material:{}},ban:{},hum:1,fade:0,bad:1};}}
- const E=z.s628esik;if(E.bad)return;E.ban.visible=true;
+ const E=z.s628esik;if(!E||E.bad)return;E.ban.visible=true;
  const want=z.sealed||(z.bossE&&z.bossE.dead)||(z.lord&&z.lord.dead)?0:1;
  E.fade+=(want-E.fade)*Math.min(1,dt*4);E.ring.material.opacity=.5*E.fade;E.ring.visible=E.fade>.02;
  if(want&&!E.hum){const r=Math.hypot(P.x-z.arena.x,P.z-z.arena.z)-(z.arena.r-2.2);
@@ -91258,6 +91258,16 @@ const SIRT972=(()=>{
   XTICK.push(dt=>{if(S.err||!Z||!P)return;try{if(Z.sirt972){if(S.z!==Z)basla(Z);if(MODE==='play')tik(dt);}else{if(S.z){S.z=null;S.e=0;}if(S.kapi){if(S.kapi.z!==Z)S.kapi=null;else{U.t.value=(U.t.value+dt)%2000;const k=S.kapi;if(Math.abs(k.x-P.x)<14&&Math.abs(k.y-P.z)<12&&Math.random()<dt*8){const a=Math.random()*6.283;PA.emit(k.x+Math.cos(a),.05,k.y+Math.sin(a),0,1.4+Math.random()*1.8,0,1.2,.07,[.25,1,.85],-.2,.4,0);}}}}}catch(e){S.err=1;console.warn('972',e);}});}
  return{S,on,gir,yat,KAT,vur,U};
 })();
+
+/* 979 · Yirmi beşlik paketin yenilikler notu: sürüm rozetinden açılan listeye en üste "Kuyunun Dibinden" bölümü eklenir.
+   Her satır yalnız kendi modülü yüklüyse yazılır; yayına girmeyen özellik nota da girmez. */
+{const _kn=kmNews;kmNews=function(){const r=_kn.apply(this,arguments);try{const d=document.getElementById('kmnew');if(d&&!d.querySelector('.yen979')){const s=d.querySelector('.in .s'),T=(a,b)=>typeof T16==='function'?T16(a,b):a,L=[];
+ const y=(var_,tr,en,atr,aen)=>{if(var_)L.push(`<li><b>${T(tr,en)}</b>: ${T(atr,aen)}</li>`);};
+ y(typeof SIRT972!=='undefined','Derindekinin sırtı','On the back of the Deep One','6, 14, 22 ve 38. katlarda turkuaz yarıktan devin sırtına atla; çivileri sök, yatınca tutun, düşmanı kenardan düşür.','on floors 6, 14, 22 and 38 leap through the turquoise rift onto the giant; pull the nails, hold on as it tilts, throw foes off the edge.');
+ y(typeof GUC970!=='undefined','Patronu yolda zayıflat','Weaken the boss on the way','patrondan önceki üç katta yerdeki damarı izle, kalbi kır; patron o gücü olmadan gelir. Sağlam kalan kalp daha iyi ganimet verir.','on the three floors before a boss follow the vein in the ground and break the heart; the boss arrives without that power. A heart left whole gives better loot.');
+ y(typeof BAG971!=='undefined','Bağışla ya da bitir','Spare or finish','can biten patron diz çöker. Bağışlarsan ganimeti gider, ama bir gün ölmek üzereyken borcunu ödemeye iner.','a beaten boss kneels. Spare it and its loot is gone, but one day, when you are about to die, it comes to repay the debt.');
+ y(typeof OLTA962!=='undefined','Kuyu oltası','Fishing in the well','3. kattan sonra kaledeki kuyunun çıkrığından ip salla; eser, mektup ya da yukarı çekmek istemeyeceğin bir şey gelir.','after floor 3 lower a rope from the winch at the castle well; up comes a relic, a letter, or something you would rather not pull up.');
+ if(s&&L.length)s.insertAdjacentHTML('beforebegin',`<div class="s yen979">${T('Kuyunun Dibinden','From the Bottom of the Well')}</div><ul class="yen979">${L.join('')}</ul>`);}}catch(e){}return r;};}
 
 })();
 </script>
