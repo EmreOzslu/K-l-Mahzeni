@@ -28,7 +28,7 @@ G.gz=0;G.hud=v=>{G.gz=!v;const cv=renderer.domElement;let e=cv;while(e.parentEle
 /* oyunun kendi fotoğraf kamerası (727), oyunu durdurmadan */
 G.KM=null;G.kam=(yaw,pit,d,dx,y,dz)=>{G.KM=yaw==null?null:{yaw,pit,d,dx:dx||0,y:y==null?1:y,dz:dz||0,ox:P.x,oz:P.z,sabit:0};FOTO727.S.on=G.KM?1:0;G.kamT(0);return 1;};
 G.kamT=()=>{if(!G.KM)return;const S=FOTO727.S,k=G.KM;S.yaw=k.yaw;S.pit=k.pit;S.d=k.d;S.y=k.y;const X=k.sabit?k.ox:P.x,Zz=k.sabit?k.oz:P.z;S.x=X+k.dx;S.z=Zz+k.dz;};
-G.ada=(n,f)=>adim(n,i=>{temiz();P.ifr=1e6;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.hp=ST.maxHp;f&&f(i);kamT();});if(G.gz)hud(0);
+G.ada=(n,f)=>{const r=adim(n,i=>{temiz();P.ifr=1e6;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.hp=ST.maxHp;f&&f(i);kamT();});temiz();if(G.gz)hud(0);return r;};
 G.giy=(rar,il)=>{for(const s of ['armor','helm','gloves','boots','belt','weapon']){let g=null;for(let i=0;i<60&&!g;i++){const q=makeGear(il||60,rar,s);if(q&&q.slot===s&&(s!=='weapon'||!q.cls||q.cls===P.cls))g=q;}if(g){g.unid=false;P.eq[s]=g;}}calcStats();P.hp=ST.maxHp;try{setAppearance&&setAppearance(P);}catch(e){}return Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].name);};
 G.genisyer=()=>{let q=null,en=-1;for(let y=4;y<Z.H-4;y++)for(let x=7;x<Z.W-7;x++){let n=0;for(let i=-6;i<=6;i++)for(let j=-5;j<=5;j++)if(cellAt(Z,x+i,y+j)===0&&!blocked(x+i+.5,y+j+.5,.45))n+=Math.abs(i)<5?2:1;if(n>en){en=n;q=[x+.5,y+.5];}}P.x=q[0];P.z=q[1];return [q,en];};
 G.suru=(n,r0,o)=>{const M=[...new Set(ACTS[Z.act].mobs)];const L=[];for(let i=0;i<n;i++){const a=i*2.399+.3,r=(r0||2.4)+Math.sqrt(i)*.8;const e=dogur(M[i%M.length],Math.sin(a)*r,Math.cos(a)*r,Object.assign({ag:1,can:2},o||{}));if(e)L.push(e);}return L;};
