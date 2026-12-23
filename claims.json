@@ -368,7 +368,8 @@
       "id": "dot-pol49-session-20261223",
       "paths": [
         "src/js/x/674_perf_akis.js",
-        "tools/tests/pol49_shader_scan.cjs"
+        "tools/tests/pol49_shader_scan.cjs",
+        "src/js/x/671_gorsel.js"
       ]
     },
     "DOT-POL49-WORLD": {
