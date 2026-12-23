@@ -10,7 +10,8 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  return compact;
 }
 {
- const avatars=Object.create(null), roster=new Map(), names={sovalye:'Kül Şövalyesi',cadi:'Fırtına Cadısı'};
+ const avatars=Object.create(null), roster=new Map();
+ const classLabel=c=>Object.hasOwn(CLASSES,c)?CLASSES[c].n||'':'';
  let socket=null, myId='', connected=false, last=0, next=0, delay=800, pending=null, pendingAt=0, timer=0, prev='', renew=0, heard=0, sentZone='';
  const tr=(a,b)=>T16(a,b), life=()=>navigator.onLine===false?'offline':connected?'live':last||myId?'retry':'initial';
  const release=document.querySelector('meta[name=km-release]')?.content||'';
@@ -85,7 +86,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   const q=fold(query.value.trim()), choice=scope.value;
   const myName=self==='menu'?'':P?.name||'';
   const rows=live?[{n:myName,c:P?.cls,l:P?.lvl,zone:self,me:true},...roster.values()]
-   .filter(r=>(choice==='all'||choice===r.zone)&&(!q||fold((r.n||'')+' '+(names[r.c]||'')+' '+(r.me?tr('Sen','You'):'')).includes(q)))
+   .filter(r=>(choice==='all'||choice===r.zone)&&(!q||fold((r.n||'')+' '+classLabel(r.c)+' '+(r.me?tr('Sen','You'):'')).includes(q)))
    .sort((a,b)=>rank[a.zone]-rank[b.zone]||Number(!!b.me)-Number(!!a.me)||(a.n||'').localeCompare(b.n||'','tr')):[];
   const note=!live?tr('Durum doğrulanana kadar oyuncu listesi gösterilmez.','Roster appears after the connection is verified.'):
    rows.length?rows.length+tr(' oyuncu gösteriliyor',' players shown'):tr('Bu aramada oyuncu yok.','No players match.');
@@ -98,7 +99,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
    const row=make('div','padding:3px 0;overflow-wrap:anywhere'),n=make('b');
    n.textContent=r.me?(r.n?r.n+' · ':'')+tr('Sen','You'):r.n||tr('Gezgin','Traveler');row.append(n);
    const info=make('div','opacity:.78');
-   info.textContent=[names[r.c]||CLASSES[r.c]?.n,Number.isInteger(r.l)?tr('Sv ','Lv ')+r.l:''].filter(Boolean).join(' · ');
+   info.textContent=[classLabel(r.c),Number.isInteger(r.l)?tr('Sv ','Lv ')+r.l:''].filter(Boolean).join(' · ');
    if(info.textContent)row.append(info);frag.append(row);
   }
   results.replaceChildren(frag);
@@ -158,6 +159,12 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  }
  function clear(){
   connected=false;ghostUntil=0;myId='';roster.clear();prev='';sentZone='';last=0;for(const i in avatars)remove(i);queueDraw();
+ }
+ // Detach before close: native WebSocket close events are asynchronous. An
+ // old event must not reset backoff or clear a newer verified connection.
+ function detach(reason){
+  const old=socket,opening=pending;socket=null;pending=null;pendingAt=0;renew=0;
+  for(const s of [old,opening])if(s&&s.readyState<2)try{s.close(1000,reason);}catch{}
  }
  function fail(){
   next=performance.now()+delay+Math.floor(Math.random()*250);delay=Math.min(16000,delay*2);
@@ -220,8 +227,8 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  XTICK.push(dt=>{if(P&&(NET.peers.some(p=>p.open)||town()&&connected&&Object.keys(avatars).length))AshSync.localFx(P,zoneKey());});
  XTICK.push(paint);timer=setInterval(send,120);send();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){next=0;send();queueDraw();}});
- window.addEventListener('offline',()=>{holdRemote();try{socket?.close(1000,'stale');pending?.close();}catch{}queueDraw();});
+ window.addEventListener('offline',()=>{holdRemote();detach('stale');queueDraw();});
  window.addEventListener('online',()=>{next=0;delay=800;send();queueDraw();});
- window.addEventListener('pagehide',()=>{clearInterval(timer);pending?.close(1000,'left');socket?.close(1000,'left');clear();});
- window.addEventListener('pageshow',e=>{if(e.persisted){timer=setInterval(send,120);next=0;send();}});
+ window.addEventListener('pagehide',()=>{if(timer)clearInterval(timer);timer=0;detach('left');clear();next=0;delay=800;});
+ window.addEventListener('pageshow',e=>{if(e.persisted){if(!timer)timer=setInterval(send,120);next=0;delay=800;send();queueDraw();}});
 }

@@ -2,7 +2,9 @@
 queueMicrotask(()=>{
  const body=document.getElementById('pBody'),touch=matchMedia('(pointer:coarse)');
  if(!body)return;
- const prev=renderPanel, tr=T16;let previousItem=null;
+ const prev=renderPanel,close=closePanel,tr=T16;let previousItem=null,previousOwner=null,previousTab=null;
+ function reset(){previousItem=previousOwner=previousTab=null;delete body.dataset.lastTab637;}
+ closePanel=function(){try{return close.apply(this,arguments);}finally{reset();}};
  const make=(name,cls,text)=>{const n=document.createElement(name);n.className=cls;if(text)n.textContent=text;return n;};
  const bagMode=()=>PANEL==='inv'&&touch.matches&&SET.duzen593!==false&&!!P;
  function summary(tip){
@@ -58,24 +60,33 @@ queueMicrotask(()=>{
   if(old?.item===it){
    const f=read.querySelector('.fold637');if(f&&old.fold)f.open=true;
    read.scrollTop=old.read;
+   if(old.focus&&document.activeElement===document.body)(old.focus==='fold'?f?.querySelector('summary'):read)?.focus({preventScroll:true});
   }
  }
  renderPanel=function(){
-  const yes=bagMode(),old=(!yes?null:{
-   owner:P,filter:ITAB,item:previousItem,
-   list:body.querySelector('.bagw')?.scrollTop||0,body:body.scrollTop,
-   read:body.querySelector('.read637')?.scrollTop||0,fold:!!body.querySelector('details.fold637[open]')
-  });
+  const yes=bagMode(),same=yes&&previousOwner===P&&previousTab===ITAB&&!body.closest('#panel')?.classList.contains('hide');
+  const read=body.querySelector('.read637'),fold=read?.querySelector('details.fold637'),focused=document.activeElement;
+  const old=same?{owner:P,filter:ITAB,item:previousItem,
+   list:body.querySelector('.bagw')?.scrollTop||0,grid:body.querySelector('.bag5')?.scrollTop||0,body:body.scrollTop,
+   read:read?.scrollTop||0,fold:!!fold?.open,
+   focus:focused===read?'read':focused===fold?.querySelector('summary')?'fold':''
+  }:null;
   const result=prev.apply(this,arguments);
   if(yes&&bagMode()){
    decorate(body.querySelector('.inv5>.tipw #tip'),old);
-   // Preserve bag position while examining or equipping within the same filter.
-   if(old.owner===P&&old.filter===ITAB&&body.dataset.lastTab637===ITAB){
-    const list=body.querySelector('.bagw');if(list)list.scrollTop=old.list;
+   // Preserve only the same hero and filter; a hidden old owner's DOM is not a fresh bag.
+   const list=body.querySelector('.bagw'),grid=body.querySelector('.bag5');
+   if(old&&old.owner===P&&old.filter===ITAB){
+    if(list)list.scrollTop=old.list;
+    if(grid)grid.scrollTop=old.grid;
     if(body.scrollTop!==old.body)body.scrollTop=old.body;
+   }else{
+    if(list)list.scrollTop=0;
+    if(grid)grid.scrollTop=0;
+    if(body.scrollTop)body.scrollTop=0;
    }
-   body.dataset.lastTab637=ITAB;previousItem=SEL?.it||null;
-  }else {delete body.dataset.lastTab637;previousItem=null;}
+   body.dataset.lastTab637=ITAB;previousItem=SEL?.it||null;previousOwner=P;previousTab=ITAB;
+  }else reset();
   return result;
  };
 });

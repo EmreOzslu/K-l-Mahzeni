@@ -10,7 +10,7 @@ const LOADCARD297=(()=>{
  ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
- let prep=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
+ let prep=null,prepFlight=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
  function register(id,data){
   if(!/^(town|dungeon|(?:act|boss|floor)-\d+)$/.test(id)||!data||typeof data!=='object')return false;
@@ -85,9 +85,15 @@ const LOADCARD297=(()=>{
   const remain=(!prep&&!q.cut&&!q.start?enAz:duration(q))-gecen;
   q.timer=setTimeout(()=>uncover(q,ticket),Math.max(0,remain));
  }
+ function waitPrep(q,ticket){
+  if(!prepFlight)return false;
+  if(q.prepWait!==ticket){q.prepWait=ticket;prepFlight.then(()=>{if(job===q&&ticket===q.ticket){q.prepWait=null;finish(q);}});}
+  return true;
+ }
  function finish(q){
   if(job!==q||!visible()){if(job===q)schedule(q);return;}
   if(!q.commit){
+   if(waitPrep(q,q.ticket))return;
    if(!valid(q)){retire(q,false);return;}
    q.commit=true;
    try{q.work();}
@@ -104,8 +110,13 @@ const LOADCARD297=(()=>{
    if(job!==q||ticket!==q.ticket||!visible())return;
    if(GFX69.lost){retire(q,false);return;}
    if(prep&&!q.cut&&!q.hazir){/* gerçek hazırlık (754); bitince aynı akış ilk örtülü kareyle sürer */
+    // Visibility / orientation can invalidate a preparation ticket while its
+    // asynchronous cleanup is still running. Do not overlap global warmups.
+    if(waitPrep(q,ticket))return;
     const son=e=>{if(e)console.warn('Zone prepare',e);if(job===q&&ticket===q.ticket){q.hazir=true;finish(q);}};
-    prep.isle(q,()=>job===q&&ticket===q.ticket&&visible()&&!GFX69.lost).then(()=>son(),son);return;
+    const active=()=>job===q&&ticket===q.ticket&&visible()&&!GFX69.lost;
+    const flight=Promise.resolve().then(()=>{if(active())return prep.isle(q,active);});
+    prepFlight=flight.then(()=>null,e=>e).then(e=>{prepFlight=null;son(e);});return;
    }
    try{if(MODE==='play'||MODE==='ship176')render();}
    catch(e){
