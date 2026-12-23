@@ -1053,5 +1053,469 @@
 "return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
 ]
 ]
+},
+"y4": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+4,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y8": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+8,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y12": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+12,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y14": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+14,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y16": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+16,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y18": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+18,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y22": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+22,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
+},
+"y24": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+24,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+-6,y+5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y0",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+6,y+2);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y1",
+820
+],
+[
+"ev",
+"const [x,y]=Z.ds767.o.kalp;const q=freeSpot(Z,x+0,y+9);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"y2",
+820
+]
+]
 }
 }
