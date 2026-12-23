@@ -1,0 +1,39 @@
+name: Gece 800 gözü
+on:
+  push:
+    branches: ['claude/gece-800', 'claude/gece-800-*']
+concurrency:
+  group: gece800-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: { ad: '${{ steps.a.outputs.ad }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: a
+        run: echo "ad=$(jq -c '[to_entries[]|select(.value.kapali|not)|.key]' tools/tests/gece800.json)" >> "$GITHUB_OUTPUT"
+  goz:
+    needs: liste
+    if: needs.liste.outputs.ad != '[]'
+    strategy:
+      fail-fast: false
+      matrix: { ad: '${{ fromJSON(needs.liste.outputs.ad) }}' }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Dene
+        env: { AD: '${{ matrix.ad }}' }
+        run: timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/gece800.json "$AD" qa_out
