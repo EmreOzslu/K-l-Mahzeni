@@ -3,6 +3,8 @@ from pathlib import Path
 import os
 from playwright.sync_api import sync_playwright
 root=Path(os.getenv('KM_CREATOR_ROOT',Path(__file__).resolve().parents[2]))
+# Current explicit release roster includes x710 Shadow Hunter and x711 Blood Priest.
+PLAYABLE=('sovalye','cadi','avci','rahip')
 html=(root/'index.html').read_text()
 d=os.getenv('KM_CREATOR_PATCH')
 if d:
@@ -31,7 +33,7 @@ with sync_playwright() as w,w.chromium.launch(executable_path=os.getenv('KM_CHRO
    p.wait_for_function("""!creatorQA("gBlocked(document.querySelector('#clsCards button'))")""")
    assert p.locator('#clsCards button:visible').count()==8
    assert not p.locator('#soon489').count()
-   assert p.locator('#clsCards .soon406').count()==6
+   assert p.locator('#clsCards .soon406').count()==8-len(PLAYABLE)
    assert p.locator('#clsCards .soon406:disabled').count()==0
    cards=p.locator('#clsCards button')
    keys=cards.evaluate_all('es=>es.map(e=>e.dataset.cls)')
@@ -46,7 +48,7 @@ with sync_playwright() as w,w.chromium.launch(executable_path=os.getenv('KM_CHRO
     if native: card.tap()
     else: card.click()
     assert card.get_attribute('aria-pressed')=='true',k
-    assert (not p.locator('#cGo').is_disabled())==(k in ('sovalye','cadi')),k
+    assert (not p.locator('#cGo').is_disabled())==(k in PLAYABLE),k
     pane=p.locator('#createO .cr')
     pane.evaluate('e=>e.scrollTop=0')
     assert pane.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
@@ -63,9 +65,9 @@ with sync_playwright() as w,w.chromium.launch(executable_path=os.getenv('KM_CHRO
     detail.locator('.skill523').last.scroll_into_view_if_needed()
     q=detail.locator('.skill523').last.bounding_box()
     assert q['y']+q['height']<=height+1,q
-    if k not in ('sovalye','cadi'):
+    if k not in PLAYABLE:
      p.locator('#cGo').evaluate('e=>e.onclick()')
      assert ev("MODE==='create'") and ev("classPlayable406(P?.cls)")
    assert p.locator('#cName').input_value()=='Kül Provası'
    assert not err,err
-   print(profile,language,(width,height),'8 previews, 6 locked, all skill cards reachable, creator bounds',m,flush=True)
+   print(profile,language,(width,height),'8 previews, 4 locked, all skill cards reachable, creator bounds',m,flush=True)

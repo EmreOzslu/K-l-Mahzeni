@@ -21,7 +21,7 @@ const OKU772=(()=>{
  /* --- ayak izi --- */
  const N=64,o4=new THREE.Matrix4(),RENK={gor:[.93,.27,.13],uyku:[.62,.56,.47],secki:[1,.74,.2],buz:[.2,.7,1],ates:[1,.42,.06],simsek:[.66,.38,1],sersem:[.95,.86,.42]};
  let im,aR,aP;
- function kur(){const g=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);aR=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);aP=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);aR.setUsage(THREE.DynamicDrawUsage);aP.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aR',aR);g.setAttribute('aP',aP);
+ function kur(){const g=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);aR=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);aP=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);aR.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);aP.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);g.setAttribute('aR',aR);g.setAttribute('aP',aP);
   const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{t:{value:0}},
    vertexShader:'attribute vec4 aR,aP;varying vec4 vR,vP;varying vec2 q;void main(){vR=aR;vP=aP;q=position.xz;gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}',
    /* vR: renk, güç · vP: saldırı dolumu, desen (0 yok 1 buz 2 ateş 3 şimşek 4 sersem), kalınlık, tohum */
@@ -39,14 +39,18 @@ const OKU772=(()=>{
     vec3 c=mix(vec3(.02,.012,.01),vR.rgb,clamp(cizgi+d*.9,0.,1.));float al=max(golge*vR.a,max(dis*.75,max(cizgi*.95,d*.8))*vR.a);
     if(dol>0.){c=mix(c,vec3(1.,.16+.5*vP.x*vP.x,.06),dol*.8);al=max(al,dol*(.28+.5*vP.x));}
     gl_FragColor=vec4(c,al);}`});
-  im=new THREE.InstancedMesh(g,m,N);im.name='iz772';im.frustumCulled=false;im.renderOrder=1;im.count=0;scene.add(im);}
+  im=new THREE.InstancedMesh(g,m,N);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);im.name='iz772';im.frustumCulled=false;im.renderOrder=1;im.count=0;scene.add(im);}
+ // Yalnız değişen nitelik yuvaları; çizilmeyen karelerde de PSys aralığı biriktirir.
+ function iz4(a,n,x,y,z,w){const i=n*4,b=a.array;
+  if(Object.is(b[i],Math.fround(x))&&Object.is(b[i+1],Math.fround(y))&&Object.is(b[i+2],Math.fround(z))&&Object.is(b[i+3],Math.fround(w)))return;
+  a.setXYZW(n,x,y,z,w);PSys.dirty(a,i,i+4);}
  function iz(dt){
   const ac=on('iz772')&&Z.kind!=='town';if(!ac){if(im)im.visible=false;S.iz=0;return;}if(!im)kur();if(im.parent!==scene)scene.add(im);im.material.uniforms.t.value=T;let n=0;
   for(const e of Z.enemies){if(n>=N)break;if(e.dead||e.gone||e.ally||e.pvp!=null||!e.rig?.root.visible||e.rise>0||e.rise35>0)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz>300)continue;
    const A=e.ail||{},des=A.frozen>0?1:A.stunned>0?4:A.shock>0?3:A.ign>0?2:0,C=des?RENK[['','buz','ates','simsek','sersem'][des]]:e.rar>=2||e.boss?RENK.secki:e.aggro?RENK.gor:RENK.uyku;
    const vurus=!e.boss&&e.aggro&&e.act&&!e.hitDone&&e.actDur>0?clamp(e.actT/(e.actDur*(e.hitAt||.55)),.05,1):0,r=(e.r||.35)*(e.boss?1.5:1.75)+.12,y=typeof gY10==='function'?gY10(e.x,e.z):0;
-   o4.makeScale(r,1,r);o4.setPosition(e.x,(y||0)+.055,e.z);im.setMatrixAt(n,o4);aR.setXYZW(n,C[0],C[1],C[2],des||e.aggro||e.rar>=2?1:.55);aP.setXYZW(n,vurus,des,e.rar>=2||e.boss?.11:.055,(e.x*7+e.z*3)%6);n++;}
-  im.count=S.iz=n;im.visible=n>0;if(n){im.instanceMatrix.needsUpdate=true;aR.needsUpdate=true;aP.needsUpdate=true;}}
+   o4.makeScale(r,1,r);o4.setPosition(e.x,(y||0)+.055,e.z);im.setMatrixAt(n,o4);iz4(aR,n,C[0],C[1],C[2],des||e.aggro||e.rar>=2?1:.55);iz4(aP,n,vurus,des,e.rar>=2||e.boss?.11:.055,(e.x*7+e.z*3)%6);n++;}
+  im.count=S.iz=n;im.visible=n>0;if(n)PSys.dirty(im.instanceMatrix,0,n*16);}
  /* --- söz --- */
  const DURUM=/^(dondu|çarpıldı|sersemledi|iletim|buhar|plazma|plazma zinciri|aşırı yük|kristal kırılma|kibir cezası|çarpma|çarpışma!?|zırh yarıldı|kırılgan!?|frozen|shocked|stunned|steam burst|plasma arc|overload|collision!?|pride punished|conducted)/i;
  let son=-9,sonK='';

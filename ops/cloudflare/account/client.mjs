@@ -9,7 +9,7 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  const user=await request('/api/account'), snapshots=new Map();
  if(typeof user.accountId!=='string')throw new Error('Account unavailable');
  const pocket=(slot)=>'km-cf-v1:'+encodeURIComponent(user.accountId)+':'+slot;
- async function checkUser(){const now=await request('/api/account');if(now.accountId!==user.accountId)throw new Error('Account changed; switch from the title screen');}
+ async function checkUser(){const now=await request('/api/account');if(now.accountId!==user.accountId)throw Object.assign(new Error('Account changed; switch from the title screen'),{status:409});}
  // Use the same compare-and-swap endpoint on final unload. Never replay a
  // local draft into a newly loaded revision, account or restored bfcache tab.
  const game=globalThis.window?.__kmCloudSaveGame;
@@ -28,11 +28,14 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  }
  const send=(slot,body,keepalive=false)=>request('/api/saves/'+slot,{
   method:'PUT',keepalive,headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body
- });
+ },user.accountId);
  const readSlot=slot=>request('/api/saves/'+slot,{headers:{'X-KM-Save-Account':user.accountId}},user.accountId);
  if(game&&globalThis.window?.addEventListener){
   window.addEventListener('pagehide',event=>{
    if(event.persisted||!game.inPlay())return;
+   // The canonical game refuses startup-normalization and conflicted writes.
+   // Honor the same rule on pagehide; legacy downloadable saves have no gate.
+   if(typeof window.__kmCloudCheckpoint145==='function'&&!window.__kmCloudCheckpoint145())return;
    const slot=game.playingId(),base=snapshots.get(slot),data=game.working();
    if(!base?.data||!data||data===base.data||!Number.isSafeInteger(base.rev)||!sameHero(base.data,data))return;
    const body=JSON.stringify({rev:base.rev,data}),bytes=new TextEncoder().encode(body).length;
@@ -66,12 +69,22 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  }
  return Object.freeze({
   email:user.email, isAdmin:user.isAdmin, accountId:user.accountId,load,
-  async push(slot,revision,data){
+  async push(slot,revision,data,{intent}={}){
+   if(data===null&&intent!=='delete')throw Error('Use explicit character deletion');
    await checkUser();
-   const r=await send(slot,JSON.stringify({rev:revision,data}));
+   const r=await send(slot,JSON.stringify({rev:revision,data,...(intent?{intent}:{})}));
    if(r.rev!==revision+1)throw Error('Invalid save acknowledgement');
    snapshots.set(slot,{rev:r.rev,data});
    try{if(data===null)storage.removeItem(pocket(slot));else storage.setItem(pocket(slot),data);}catch{}
+   return r;
+  },
+  async createSlot(slot,revision,data){return this.push(slot,revision,data,{intent:'create'});},
+  async deleteSlot(slot,revision,expectedData){
+   if(typeof expectedData!=='string')throw Error('Character identity required');
+   const r=await this.push(slot,revision,null,{intent:'delete'});
+   // Clear only the outbox for this exact character, after the server ACK.
+   const raw=readPending(slot);let draft;try{draft=JSON.parse(raw);}catch{}
+   if(draft&&draft.rev<=revision&&(draft.data===expectedData||sameHero(draft.data,expectedData)))clearPending(slot,raw);
    return r;
   },
   async pullToGame(slot,{overwrite=false,expectedRevision,expectedLocal}={}){

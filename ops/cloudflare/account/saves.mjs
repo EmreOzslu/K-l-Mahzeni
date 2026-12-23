@@ -36,9 +36,34 @@ async function boundedJson(request){
  return JSON.parse(td.decode(data.subarray(0,total)));}catch{return;}
 }
 // Same authenticated slot, same immediate successor, byte-identical snapshot.
-// Never turn an old tab, a delete or a different inventory into an ACK.
+// A delete receipt must be the immediate same explicit tombstone action.
 export function sameReceipt(row,body){
- return body.data!==null&&row?.rev===body.rev+1&&row.data===body.data;
+ return row?.rev===body.rev+1&&row.data===body.data&&(body.data!==null||body.intent==='delete');
+}
+// Validate the persisted character envelope, not item values or game balance.
+// Preserve older readable records without newer metadata. Never replace the
+// known identity or a structurally intact inventory with a damaged payload.
+const record=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function validSnapshot(old,next){
+ if(!record(next)||!Number.isSafeInteger(next.lvl)||next.lvl<1||next.lvl>100)return false;
+ for(const k of ['cls','name'])if(next[k]!==undefined&&(typeof next[k]!=='string'||(!next[k].trim()&&!(k==='name'&&old?.name===next[k]))))return false;
+ // Historical records may have no creation date. Keep an existing null marker;
+ // newly created characters must have a real positive timestamp.
+ if(next.createdAt!==undefined&&!(next.createdAt===null&&old&&old.createdAt==null)&&(!Number.isSafeInteger(next.createdAt)||next.createdAt<0))return false;
+ for(const k of ['inv','stash'])if((next[k]!==undefined||Array.isArray(old?.[k]))&&!Array.isArray(next[k]))return false;
+ if((next.eq!==undefined||record(old?.eq))&&!record(next.eq))return false;
+ if(old){
+  for(const k of ['cls','name'])if(typeof old[k]==='string'&&old[k].trim()&&next[k]!==old[k])return false;
+  if(Number.isSafeInteger(old.createdAt)&&old.createdAt>0&&next.createdAt!==old.createdAt)return false;
+  if(Number.isSafeInteger(old.lvl)&&old.lvl<=100&&next.lvl<old.lvl)return false;
+ }
+ return true;
+}
+function freshCharacter(next){
+ return validSnapshot(null,next)&&['sovalye','cadi','avci','rahip'].includes(next.cls)&&
+  typeof next.name==='string'&&next.name.trim().length>=2&&next.name.length<=16&&
+  Number.isSafeInteger(next.createdAt)&&next.createdAt>0&&next.lvl===1&&
+  next.xp===0&&next.maxFloor===1&&Array.isArray(next.inv)&&Array.isArray(next.stash)&&record(next.eq);
 }
 export function validSeals(old,next){
  const keys=next.nineSeals??[];
@@ -80,23 +105,34 @@ export function createSavesWorker(identify=identity){return {async fetch(req,env
   if(req.headers.get('x-km-save-account')!==user.sub)return response({error:'account_changed'},409);
   if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||''))return response({error:'type'},415);
   const data=await boundedJson(req);
-  if(!data||!Number.isSafeInteger(data.rev)||data.rev<0||!(data.data===null||typeof data.data==='string'))return response({error:'invalid_save'},400);
-  if(data.data!==null){
-   let save;try{save=JSON.parse(data.data);}catch{return response({error:'invalid_save'},400);}
-   if(!save||Array.isArray(save)||typeof save!=='object')return response({error:'invalid_save'},400);
-   const old=await db.prepare('SELECT rev,data FROM save_slots WHERE account_id=? AND slot=?').bind(user.sub,slot).first();
-   if(sameReceipt(old,data))return response({rev:old.rev});
-   if((old?.rev||0)!==data.rev)return response({error:'conflict'},409);
-   if(!validSeals(old?.data?JSON.parse(old.data):null,save))return response({error:'invalid_seals'},409);
+  if(!data||!Number.isSafeInteger(data.rev)||data.rev<0||!(data.data===null||typeof data.data==='string')||
+     ![undefined,'create','delete'].includes(data.intent))return response({error:'invalid_save'},400);
+  if((data.data===null)!==(data.intent==='delete'))return response({error:'explicit_delete_required'},400);
+  const ack=rev=>response({rev},200,{'X-KM-Save-Account':user.sub});
+  const old=await db.prepare('SELECT rev,data FROM save_slots WHERE account_id=? AND slot=?').bind(user.sub,slot).first();
+  if(sameReceipt(old,data))return ack(old.rev);
+  if((old?.rev||0)!==data.rev)return response({error:'conflict'},409);
+  if(data.intent==='delete'){
+   // Deletion must be a separate, revision-bound action on an occupied slot.
+   // A tombstone retains the revision; stale updates can never re-open it.
+   if(!old||old.data===null)return response({error:'empty_slot'},409);
+  }else{
+   let save,prior;
+   try{save=JSON.parse(data.data);prior=old?.data?JSON.parse(old.data):null;}catch{return response({error:'invalid_save'},400);}
+   if(!validSnapshot(prior,save))return response({error:'invalid_save'},400);
+   if(data.intent==='create'){
+    if(old?.data!=null||!freshCharacter(save))return response({error:'fresh_character_required'},409);
+   }else if(old&&old.data===null)return response({error:'fresh_character_required'},409);
+   if(!validSeals(prior,save))return response({error:'invalid_seals'},409);
   }
   const r=data.rev===0?await db.prepare('INSERT INTO save_slots(account_id,slot,rev,data) VALUES(?,?,1,?) ON CONFLICT DO NOTHING').bind(user.sub,slot,data.data).run():await db.prepare('UPDATE save_slots SET rev=rev+1,data=?,updated_at=unixepoch() WHERE account_id=? AND slot=? AND rev=?').bind(data.data,user.sub,slot,data.rev).run();
   if(!r.success)return response({error:'unavailable'},503);
   if(r.meta.changes!==1){
    const winner=await db.prepare('SELECT rev,data FROM save_slots WHERE account_id=? AND slot=?').bind(user.sub,slot).first();
-   if(sameReceipt(winner,data))return response({rev:winner.rev});
+   if(sameReceipt(winner,data))return ack(winner.rev);
    return response({error:'conflict'},409);
   }
-  return response({rev:data.rev+1});
+  return ack(data.rev+1);
  }catch{return response({error:'unavailable'},503);}
 }};;}
 export default createSavesWorker();

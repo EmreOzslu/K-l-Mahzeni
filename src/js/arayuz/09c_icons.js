@@ -29,9 +29,9 @@ function itemCol(it){return it.kind==='support'?'#5fe0c8':it.kind==='charm'?'#9f
 function iconSVG(it){return esyaIkon744(it);}/* tek karar yeri: x/744_gorsel_ikon.js */
 const SLOTICON={weapon:'sword',helm:'helm',amulet:'amulet',gloves:'gloves',armor:'armor',ring1:'ring',ring2:'ring',boots:'boots',belt:'belt'};
 /* quick "is this an upgrade?" check, cached per item id for the current equipment */
-const UPC={sig:'',m:{}};
+const UPC={owners:new WeakMap(),nextOwner:0,owner:0,sig:'',m:{}};
 function upScore(s){return s.maxHp*.6+s.maxEs*.6+s.maxMp*.15+s.armor*.15+s.eva*.15+s.atk*2+s.spell*2+(s.fire+s.cold+s.light)*.8+s.move*20;}
-function isUpgrade(it){if(it.kind!=='gear'||it.unid||(it.cls&&it.cls!==P.cls))return 0;const sig=DOLL.map(s=>P.eq[s]?P.eq[s].id:'-').join(',')+P.lvl;if(UPC.sig!==sig){UPC.sig=sig;UPC.m={};}
+function isUpgrade(it){if(it.kind!=='gear'||it.unid||(it.cls&&it.cls!==P.cls))return 0;let owner=UPC.owners.get(P);if(!owner){owner=++UPC.nextOwner;UPC.owners.set(P,owner);}const sig=DOLL.map(s=>P.eq[s]?P.eq[s].id:'-').join(',')+P.lvl;if(UPC.owner!==owner||UPC.sig!==sig){UPC.owner=owner;UPC.sig=sig;UPC.m={};}
  if(UPC.m[it.id]!==undefined)return UPC.m[it.id];const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;const a=statSnap(),b=previewStats09(it,sl,statSnap);
  const d=upScore(b)-upScore(a);return UPC.m[it.id]=d>2?1:d<-2?-1:0;}
 
@@ -40,12 +40,14 @@ function smartEquip(){let n=0;for(let pass=0;pass<2;pass++){const ups=P.inv.filt
   const best={};for(const it of ups){const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;const a=statSnap(),b=previewStats09(it,sl,statSnap);const d=upScore(b)-upScore(a);if(!best[sl]||d>best[sl].d)best[sl]={it,d};}
   for(const sl in best){const it=best[sl].it;const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);if(old)P.inv.push(old);n++;}UPC.sig='';}
  calcStats();if(n){sfx('smart');msg(`<b style="color:#5fef6a">▲ ${n} eşya kuşanıldı</b>`);rumble(.4,.3,120);}else msg('Daha iyi eşya yok');SEL=null;if(PANEL)renderPanel();}
+/* Exact sale gain: the economy layer shortens the HUD, not receipts. */
+function saleValue09c(v){if(!Number.isFinite(v))return '—';const k=typeof ECO11!=='undefined'?ECO11.k:100,n=Math.abs(v);let a=Math.floor(n/k),g=Math.round((n-a*k)*100)/100;if(g>=k){a++;g=0;}return (v<0?'-':'')+(a?a+' '+T16('A','G'):'')+(g||!a?(a?' ':'')+String(g).replace('.',T16(',','.'))+' '+T16('G','S'):'');}
 function sellJunk(){let g=0,n=0;P.inv=P.inv.filter(it=>{if(it.kind==='gear'&&!it.unid&&it.rar<3&&!it.bound&&!it.lock&&isUpgrade(it)<=0){g+=itemValue(it);n++;return false;}return true;});P.gold+=g;
- if(n){sfx('gold');msg(`${n} gereksiz eşya satıldı · +${g} altın`);}else msg('Satılacak gereksiz eşya yok');SEL=null;if(PANEL)renderPanel();}
+ if(n){sfx('gold');msg(`${n} gereksiz eşya satıldı · +${saleValue09c(g)}`);}else msg('Satılacak gereksiz eşya yok');SEL=null;if(PANEL)renderPanel();}
 
-function quickAct(it){if(it.kind==='gear'&&!it.unid&&(!it.cls||it.cls===P.cls)){const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);if(old)P.inv.push(old);sfx(/weapon/.test(sl)?'eq_w':'eq_a');UPC.sig='';calcStats();msg(`<span class="${rarCls(it)}">${esc(it.name)}</span> kuşanıldı`);}
- else if(it.kind==='charm'){let i=P.charms.findIndex((c,k)=>!c&&k<ST.charm);if(i<0)i=0;if(ST.charm<1){msg('Tılsım yuvası yok');return;}const o=P.charms[i];P.charms[i]=it;P.charmCh[i]=1;P.inv.splice(P.inv.indexOf(it),1);if(o)P.inv.push(o);sfx('eq_a');}
- else if(it.unid&&P.cur.wis>0){P.cur.wis--;it.unid=false;sfx('craft');}
+function quickAct(it){if(it.kind==='gear'&&!it.unid&&(!it.cls||it.cls===P.cls)){const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;const idx=P.inv.indexOf(it);if(idx<0||!EQS.includes(sl))return;const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(idx,1);if(old)P.inv.push(old);sfx(/weapon/.test(sl)?'eq_w':'eq_a');UPC.sig='';calcStats();msg(`<span class="${rarCls(it)}">${esc(it.name)}</span> kuşanıldı`);}
+ else if(it.kind==='charm'){const idx=P.inv.indexOf(it);if(idx<0)return;let i=P.charms.findIndex((c,k)=>!c&&k<ST.charm);if(i<0)i=0;if(ST.charm<1){msg('Tılsım yuvası yok');return;}const o=P.charms[i];P.charms[i]=it;P.charmCh[i]=1;P.inv.splice(idx,1);if(o)P.inv.push(o);sfx('eq_a');}
+ else if(it.unid&&P.inv.includes(it)&&Number.isFinite(P.cur.wis)&&P.cur.wis>=1){P.cur.wis--;it.unid=false;UPC.sig='';sfx('craft');}
  SEL=null;if(PANEL)renderPanel();}
 let UPT=null;function upToast(it){const el=$('#upq');if(!el)return;el.innerHTML=`<i style="--rc:${itemCol(it)}">${iconSVG(it)}</i><span><b>▲ Daha iyi eşya</b><small>${esc(it.name)}</small></span><u>${PAD.glyph?'☰ □':MOBILE?'Dokun':'G'}</u>`;el.classList.add('on');clearTimeout(UPT);UPT=setTimeout(()=>el.classList.remove('on'),7000);sfx('drop2');}
 function pickAll(){if(!Z)return;let n=0;for(const o of Z.ground.slice()){if(dist(o.x,o.z,P.x,P.z)<7){pickup(o,true);n++;}}if(n)sfx('coins');else msg('Yakında eşya yok');}
