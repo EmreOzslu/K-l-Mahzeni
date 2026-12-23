@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>Türkçe</strong></p>
 
-<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/kapak-tr.jpg" width="100%" alt="Kül Mahzeni. Elinde feneriyle yalnız bir şövalye, uçurumun üstünde yıkık bir salonda duruyor."></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/kapak-tr.jpg" width="100%" alt="Kül Mahzeni. Baltasını kaldırmış bir şövalye, meşale ışığında düşmanların arasında duruyor."></a></p>
 
 <p align="center"><strong>Otuz yıl önce bu kalenin altına su bulmak için bir kuyu açtılar.<br>Matkabın ucu geri gelmedi. Yerine başka bir şey geldi.</strong></p>
 
@@ -23,11 +23,11 @@ Her savuruş ardında kor bir yay bırakır, her ağır darbe göründüğü yer
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/hamle-fener.webp" width="100%" alt="Şövalye fenerini fırlatıyor, ışık da onunla gidiyor."><br><strong>Fenerini fırlat</strong><br>Işığın bir silah. O, düşmanın ortasında yanarken karanlıkta kalan sensin.</td>
-<td width="50%" valign="top"><img src="docs/readme/hamle-silah.webp" width="100%" alt="Yere saplanan kılıç düşmanların içinden geçerek geri dönüyor."><br><strong>Silahını geri çağır</strong><br>Yere sapla, yumruklarınla dövüş, sonra aradaki herkesin içinden geçirerek çağır.</td>
+<td width="50%" valign="top"><img src="docs/readme/hamle-kul.webp" width="100%" alt="Şövalye düşmanların üstüne bir kül dalgası gönderiyor."><br><strong>Külü savur</strong><br>Öldürdüklerinin külü avcunda birikir. Savur; dalga kalanları kör eder, havadaki okları söndürür.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/hamle-siper.webp" width="100%" alt="Şövalye bir düşmanı önünde siper ediyor, oklar uçuşuyor."><br><strong>Canlı siper al</strong><br>Zayıf bir düşmanı yakala, okları o yesin, sonra arkadaşlarının üstüne fırlat.</td>
-<td width="50%" valign="top"><img src="docs/readme/hamle-ruh.webp" width="100%" alt="Düşen kahramanın üstünde soluk bir ruh kalkıp katiline dönüyor."><br><strong>Öl, sonra itiraz et</strong><br>Her katta bir kez ruhun ayağa kalkar. Seni öldüreni öldür, bedenine dön.</td>
+<td width="50%" valign="top"><img src="docs/readme/hamle-ruh.webp" width="100%" alt="Soluk bir ruh düşen kahramandan ayrılıp başka bir bedene giriyor."><br><strong>Öl, sonra itiraz et</strong><br>Her katta bir kez ruhun yakındaki bir düşmanın bedenine girer. Katilini onunla öldür, kendi bedenine dön.</td>
 </tr>
 </table>
 
@@ -35,10 +35,12 @@ Her savuruş ardında kor bir yay bırakır, her ağır darbe göründüğü yer
 
 <table>
 <tr>
-<td width="25%" valign="top"><img src="docs/readme/sinif-sovalye.jpg" width="100%" alt="Tam zırhıyla Kül Şövalyesi."><br><strong>Kül Şövalyesi</strong><br>Ağır zırh, daha ağır darbe. Öfkeyle beslenir; ezer, yakar, sarsar.</td>
-<td width="25%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="Büyü yapan Fırtına Cadısı."><br><strong>Fırtına Cadısı</strong><br>Şimşek, buz ve ateş. Kırılgandır ama odayı ilk o temizler.</td>
-<td width="25%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="Yay geren Gölge Avcısı."><br><strong>Gölge Avcısı</strong><br>Oklar, zincirleme tuzaklar ve gölgede biten bir takla.</td>
-<td width="25%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="Ölülerin arasında Kan Rahibi."><br><strong>Kan Rahibi</strong><br>Büyünün bedelini kanıyla öder, sonra yaşayanlardan geri biçer.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-sovalye.jpg" width="100%" alt="Tam zırhıyla Kül Şövalyesi."><br><strong>Kül Şövalyesi</strong><br>Ağır zırh, daha ağır darbe. Öfkeyle beslenir; ezer, yakar, sarsar.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="Büyü yapan Fırtına Cadısı."><br><strong>Fırtına Cadısı</strong><br>Şimşek, buz ve ateş. Kırılgandır ama odayı ilk o temizler.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="Yay geren Gölge Avcısı."><br><strong>Gölge Avcısı</strong><br>Oklar, zincirleme tuzaklar ve gölgede biten bir takla.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="Ölülerin arasında Kan Rahibi."><br><strong>Kan Rahibi</strong><br>Büyünün bedelini kanıyla öder, sonra yaşayanlardan geri biçer.</td>
 </tr>
 </table>
 
@@ -63,12 +65,12 @@ Mahzen dipsiz bir uçurumun üstünde asılı durur ve nefes alır. Lambalar kı
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-patron-tr-koyu.svg"><img src="docs/readme/baslik-patron-tr-acik.svg" width="640" alt="SENİ UNUTMAYAN PATRONLAR"></picture></h2>
 
-<p align="center"><img src="docs/readme/patron-genis.webp" width="100%" alt="Mezar Kralı Vorh arenasında, adı yere kazınmış."></p>
+<p align="center"><img src="docs/readme/patron-genis.webp" width="100%" alt="Mezar Kralı Vorh arenasında şövalyenin üstünde yükseliyor."></p>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/patron-uzuv.jpg" width="100%" alt="Patronun kolu kopuyor."><br><strong>Kolunu kopar</strong><br>Parlayan uzva üç çatlak aç, kopsun. O saldırı biter, kol artık senin silahın.</td>
-<td width="50%" valign="top"><img src="docs/readme/patron-bagis.jpg" width="100%" alt="Yenilen patron diz çöküyor."><br><strong>Bitir ya da bağışla</strong><br>Yenilen patron diz çöker. Ganimetini al ya da bağışla; ölümün eşiğine geldiğin gün gökten iner.</td>
+<td width="50%" valign="top"><img src="docs/readme/patron-uzuv.webp" width="100%" alt="Patronun kolu kopuyor."><br><strong>Kolunu kopar</strong><br>Parlayan uzva üç çatlak aç, kopsun. O saldırı biter, kol artık senin silahın.</td>
+<td width="50%" valign="top"><img src="docs/readme/patron-bagis-tr.jpg" width="100%" alt="Yenilen patron diz çöküyor."><br><strong>Bitir ya da bağışla</strong><br>Yenilen patron diz çöker. Ganimetini al ya da bağışla; ölümün eşiğine geldiğin gün gökten iner.</td>
 </tr>
 </table>
 
@@ -76,18 +78,18 @@ Mahzen dipsiz bir uçurumun üstünde asılı durur ve nefes alır. Lambalar kı
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/esya-ors.jpg" width="100%" alt="Örste ritim oyunu."><br><strong>Ritimle döv</strong><br>Çekici vuruşa denk getir. Bıraktığın izler eşyada kalır.</td>
-<td width="50%" valign="top"><img src="docs/readme/esya-huysuz.jpg" width="100%" alt="Silah sahibiyle konuşuyor."><br><strong>Bir şeyler isteyen silahlar</strong><br>Aynı silahla yeterince düşman devir; uyanır, adını söyler ve istemeye başlar.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-ors-tr.jpg" width="100%" alt="Örste ritim oyunu."><br><strong>Ritimle döv</strong><br>Çekici vuruşa denk getir. Bıraktığın izler eşyada kalır.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-huysuz-tr.jpg" width="100%" alt="Silah sahibiyle konuşuyor."><br><strong>Bir şeyler isteyen silahlar</strong><br>Aynı silahla yeterince düşman devir; uyanır, adını söyler ve istemeye başlar.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/esya-canta.jpg" width="100%" alt="Çanta ekranı ve kuşanmış kahraman."><br><strong>Bulduğunu giy</strong><br>Yedi nadirlik var ve kahramanının üstündeki zırh, yerden aldığın zırhtır.</td>
-<td width="50%" valign="top"><img src="docs/readme/esya-tezgah.jpg" width="100%" alt="Oyuncu kendi tezgâhında pazarlık ediyor."><br><strong>Kendin sat</strong><br>Tezgâhını kur, pazarlığa otur. Kimi alıcının acelesi var, kiminin parası sahte.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-zirh.jpg" width="100%" alt="Aynı şövalye, düz çelikten yaldızlı karaya beş ayrı zırhla."><br><strong>Bulduğunu giy</strong><br>Yedi nadirlik var ve kahramanının üstündeki zırh, yerden aldığın zırhtır.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-tezgah-tr.jpg" width="100%" alt="Oyuncu kendi tezgâhında pazarlık ediyor."><br><strong>Kendin sat</strong><br>Tezgâhını kur, pazarlığa otur. Kimi alıcının acelesi var, kiminin parası sahte.</td>
 </tr>
 </table>
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-kale-tr-koyu.svg"><img src="docs/readme/baslik-kale-tr-acik.svg" width="640" alt="YAŞAYAN BİR KALE"></picture></h2>
 
-<p align="center"><img src="docs/readme/kale-genis.jpg" width="100%" alt="Gece, kuyunun çevresinde Kül Kalesi."></p>
+<p align="center"><img src="docs/readme/kale-genis.jpg" width="100%" alt="Akşam ışığında Kül Kalesi’nin meydanı ve kuyusu."></p>
 
 Kül Kalesi’nde yetmiş bir kişi yaşar. Her birinin evi, işi ve kendi günü var: hamallar rıhtımdan sandık taşır, derin işçileri sabah kafesle iner, gece olunca han dolar. Kuyuya olta sal, bak ne vuracak. Bir dilek fısılda; yanlış duyabilir.
 
@@ -124,7 +126,7 @@ Telefonu yan çevir. iPhone ve iPad’de Safari’nin **Paylaş → Ana Ekrana E
 - **Android:** sürüm sayfasından `KulMahzeni.apk` dosyasını kur. Web ve Android sürümleri farklı zamanlarda güncellenebilir.
 - **Ekipmanı mı merak ettin?** 1.200 tasarımın hepsi [ekipman kataloğunda](https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/).
 
-> **Beta 1, açıkçası.** 1. Bölüm açık: Mezar Kralı’na kadar ilk 50 kat. Toplam 250 katlık kuyunun geri kalanı hâlâ kazılıyor. Denge, ses ve performansın ayarı sürüyor; bazı şeyler ayağının altında değişecek. Bu sayfadaki bütün görüntüler oyun çalışırken çekildi.
+> **Beta 1, açıkçası.** 1. Bölüm açık: Mezar Kralı’na kadar ilk 50 kat. Toplam 250 katlık kuyunun geri kalanı hâlâ kazılıyor. Denge, ses ve performansın ayarı sürüyor; bazı şeyler ayağının altında değişecek. Bu sayfadaki bütün oyun sahneleri oyun çalışırken çekildi.
 
 <br>
 

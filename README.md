@@ -1,6 +1,6 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/kapak-en.jpg" width="100%" alt="Ashbelow. A lone knight with a lantern stands in a ruined hall above the abyss."></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/kapak-en.jpg" width="100%" alt="Ashbelow. A knight raises his axe by torchlight, enemies closing in on both sides."></a></p>
 
 <p align="center"><strong>Thirty years ago they sank a well under this fortress to find water.<br>The drill never came back up. Something else did.</strong></p>
 
@@ -23,11 +23,11 @@ Every swing leaves a burning arc, and every heavy blow lands where it looks like
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/hamle-fener.webp" width="100%" alt="The knight hurls his lantern and the light goes with it."><br><strong>Throw your lantern</strong><br>Your light is a weapon. While it lies burning among them, you are the one in the dark.</td>
-<td width="50%" valign="top"><img src="docs/readme/hamle-silah.webp" width="100%" alt="A blade stuck in the floor flies back through a line of enemies."><br><strong>Call your blade home</strong><br>Bury it in the floor, fight on with your fists, then call it back through everything in between.</td>
+<td width="50%" valign="top"><img src="docs/readme/hamle-kul.webp" width="100%" alt="The knight sends a wave of ash through a group of enemies."><br><strong>Throw the ash</strong><br>Your kills leave ash in your palm. Throw it as a wave that blinds whoever is left and snuffs out arrows mid-flight.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/hamle-siper.webp" width="100%" alt="The knight holds an enemy in front of him as arrows fly."><br><strong>Take a living shield</strong><br>Grab a weak enemy, let it soak up the arrows, then throw it at its friends.</td>
-<td width="50%" valign="top"><img src="docs/readme/hamle-ruh.webp" width="100%" alt="A pale soul rises over the fallen hero and turns on the killer."><br><strong>Die, then disagree</strong><br>Once per floor your soul gets up. Kill what killed you and you are back in your body.</td>
+<td width="50%" valign="top"><img src="docs/readme/hamle-ruh.webp" width="100%" alt="A pale soul leaves the fallen hero and slips into another body."><br><strong>Die, then disagree</strong><br>Once per floor your soul slips into the body of a nearby enemy. Kill your killer with it and you get your own back.</td>
 </tr>
 </table>
 
@@ -35,10 +35,12 @@ Every swing leaves a burning arc, and every heavy blow lands where it looks like
 
 <table>
 <tr>
-<td width="25%" valign="top"><img src="docs/readme/sinif-sovalye.jpg" width="100%" alt="The Ash Knight in full plate."><br><strong>Ash Knight</strong><br>Heavy plate and heavier swings. Rage feeds every crushing blow.</td>
-<td width="25%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="The Storm Witch casting."><br><strong>Storm Witch</strong><br>Lightning, ice and fire. Breaks before anyone does, and clears the room first.</td>
-<td width="25%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="The Shadow Hunter drawing a bow."><br><strong>Shadow Hunter</strong><br>Arrows, chained traps, and a roll that ends in the shadows.</td>
-<td width="25%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="The Blood Priest among the dead."><br><strong>Blood Priest</strong><br>Pays for spells with blood, then reaps it back from the living.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-sovalye.jpg" width="100%" alt="The Ash Knight in full plate."><br><strong>Ash Knight</strong><br>Heavy plate and heavier swings. Rage feeds every crushing blow.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="The Storm Witch casting."><br><strong>Storm Witch</strong><br>Lightning, ice and fire. Breaks before anyone does, and clears the room first.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="The Shadow Hunter drawing a bow."><br><strong>Shadow Hunter</strong><br>Arrows, chained traps, and a roll that ends in the shadows.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="The Blood Priest among the dead."><br><strong>Blood Priest</strong><br>Pays for spells with blood, then reaps it back from the living.</td>
 </tr>
 </table>
 
@@ -63,12 +65,12 @@ The cellar hangs over a bottomless drop, and it breathes. Lamps sink, ash drifts
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-patron-en-koyu.svg"><img src="docs/readme/baslik-patron-en-acik.svg" width="640" alt="BOSSES THAT REMEMBER"></picture></h2>
 
-<p align="center"><img src="docs/readme/patron-genis.webp" width="100%" alt="The Grave King Vorh in his arena, his name burned into the floor."></p>
+<p align="center"><img src="docs/readme/patron-genis.webp" width="100%" alt="The Grave King Vorh towers over the knight in his arena."></p>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/patron-uzuv.jpg" width="100%" alt="A boss loses an arm."><br><strong>Take an arm</strong><br>Crack the glowing limb three times and it comes off. That attack is gone, and the arm is now your weapon.</td>
-<td width="50%" valign="top"><img src="docs/readme/patron-bagis.jpg" width="100%" alt="A defeated boss kneels."><br><strong>Finish it, or let it go</strong><br>A beaten boss kneels. Take the loot, or spare it and it will come down from above the day you are about to die.</td>
+<td width="50%" valign="top"><img src="docs/readme/patron-uzuv.webp" width="100%" alt="A boss loses an arm to a heavy blow."><br><strong>Take an arm</strong><br>Crack the glowing limb three times and it comes off. That attack is gone, and the arm is now your weapon.</td>
+<td width="50%" valign="top"><img src="docs/readme/patron-bagis-en.jpg" width="100%" alt="A defeated boss kneels."><br><strong>Finish it, or let it go</strong><br>A beaten boss kneels. Take the loot, or spare it and it will come down from above the day you are about to die.</td>
 </tr>
 </table>
 
@@ -76,18 +78,18 @@ The cellar hangs over a bottomless drop, and it breathes. Lamps sink, ash drifts
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/esya-ors.jpg" width="100%" alt="The anvil minigame."><br><strong>Forge in rhythm</strong><br>Strike on the beat. The marks you leave stay on the item for good.</td>
-<td width="50%" valign="top"><img src="docs/readme/esya-huysuz.jpg" width="100%" alt="A weapon speaks to its owner."><br><strong>Weapons that want things</strong><br>Kill enough with one blade and it wakes up, tells you its name, and starts making demands.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-ors-en.jpg" width="100%" alt="The anvil minigame."><br><strong>Forge in rhythm</strong><br>Strike on the beat. The marks you leave stay on the item for good.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-huysuz-en.jpg" width="100%" alt="A weapon speaks to its owner."><br><strong>Weapons that want things</strong><br>Kill enough with one blade and it wakes up, tells you its name, and starts making demands.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/esya-canta.jpg" width="100%" alt="The inventory with the hero in worn armour."><br><strong>Wear what you find</strong><br>Seven rarities, and the armour on your hero is the armour you picked up.</td>
-<td width="50%" valign="top"><img src="docs/readme/esya-tezgah.jpg" width="100%" alt="The player runs a market stall."><br><strong>Sell it yourself</strong><br>Set up a stall and haggle. Some buyers are in a hurry. Some pay in false coin.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-zirh.jpg" width="100%" alt="The same knight in five sets of armour, plain steel to gilded black."><br><strong>Wear what you find</strong><br>Seven rarities, and the armour on your hero is the armour you picked up.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-tezgah-en.jpg" width="100%" alt="The player runs a market stall."><br><strong>Sell it yourself</strong><br>Set up a stall and haggle. Some buyers are in a hurry. Some pay in false coin.</td>
 </tr>
 </table>
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-kale-en-koyu.svg"><img src="docs/readme/baslik-kale-en-acik.svg" width="640" alt="A FORTRESS WITH A LIFE"></picture></h2>
 
-<p align="center"><img src="docs/readme/kale-genis.jpg" width="100%" alt="Ash Fortress at night around the well."></p>
+<p align="center"><img src="docs/readme/kale-genis.jpg" width="100%" alt="The square of Ash Fortress and its well at dusk."></p>
 
 Seventy-one people live in Ash Fortress. Each has a home, a trade and a day of their own: porters haul crates up from the docks, the deep crews ride the cage at dawn, and by night the inn is full. Drop a line into the well and see what bites. Whisper it a wish, and it may hear you wrong.
 
@@ -124,7 +126,7 @@ On a phone, turn it sideways. On iPhone and iPad, Safari's **Share → Add to Ho
 - **Android:** install `KulMahzeni.apk` from the release page. The web and Android builds may update at different times.
 - **Curious about the gear?** Leaf through all 1,200 designs in the [equipment catalogue](https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/).
 
-> **Beta 1, honestly.** Chapter 1 is open: the first 50 floors, down to the Grave King. The rest of the well, 250 floors in all, is still being dug. Balance, sound and performance are being tuned, and things will change under your feet. Every picture on this page was taken in the running game.
+> **Beta 1, honestly.** Chapter 1 is open: the first 50 floors, down to the Grave King. The rest of the well, 250 floors in all, is still being dug. Balance, sound and performance are being tuned, and things will change under your feet. Every scene on this page was taken in the running game.
 
 <br>
 
