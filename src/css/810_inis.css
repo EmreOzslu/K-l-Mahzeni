@@ -1,12 +1,12 @@
 /* 810 · İniş: yükleme kartı artık kafesten görülen kuyu. Bütün hareket transform ve opacity ile akar; oyun katı kurarken donmaz. */
 .inis810{position:absolute;inset:0;overflow:hidden;background:#050607;pointer-events:none;contain:strict}
 #kmWellLoad297.v810 .loadArt297{display:none}
-.inis810 .oda810{position:absolute;inset:0;perspective:var(--p810,900px);perspective-origin:62% 46%;transform-style:preserve-3d;animation:sal810 5.2s ease-in-out infinite alternate}
+.inis810 .oda810{position:absolute;inset:0;perspective:var(--p810,900px);perspective-origin:62% 46%;animation:sal810 5.2s ease-in-out infinite alternate}
 .inis810 .du810{position:absolute;overflow:hidden;top:-45%;height:190%;will-change:transform}
 .inis810 .du810>i{position:absolute;left:0;top:0;width:100%;height:calc(100% + var(--t810));background:url("assets/ui/inis_duvar.webp") 0 0/var(--w810) var(--t810) repeat;will-change:transform;animation:in810 var(--s810,5.2s) linear infinite}
-.inis810 .ark810{left:calc(62% - var(--w810)/2);width:var(--w810);transform:translateZ(calc(var(--w810)*-.62))}
-.inis810 .sol810{left:calc(62% - var(--w810)/2);width:calc(var(--w810)*1.1);transform-origin:0 50%;transform:translateZ(calc(var(--w810)*-.62)) rotateY(-82deg)}
-.inis810 .sag810{left:calc(62% + var(--w810)/2 - var(--w810)*1.1);width:calc(var(--w810)*1.1);transform-origin:100% 50%;transform:translateZ(calc(var(--w810)*-.62)) rotateY(82deg)}
+.inis810 .ark810{left:calc(62% - var(--g810)/2);width:var(--g810);transform:translateZ(calc(var(--g810)*-.62))}
+.inis810 .sol810{left:calc(62% - var(--g810)/2);width:calc(var(--g810)*1.1);transform-origin:0 50%;transform:translateZ(calc(var(--g810)*-.62)) rotateY(-82deg)}
+.inis810 .sag810{left:calc(62% + var(--g810)/2 - var(--g810)*1.1);width:calc(var(--g810)*1.1);transform-origin:100% 50%;transform:translateZ(calc(var(--g810)*-.62)) rotateY(82deg)}
 .inis810 .sol810::after,.inis810 .sag810::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05060770,#050607d0 85%)}
 .inis810 .sag810::after{transform:scaleX(-1)}
 .inis810 .ark810::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 50%,transparent 30%,#05060766)}
@@ -36,3 +36,16 @@
 @keyframes ti810{from{opacity:.78}to{opacity:1}}
 @keyframes go810{0%{opacity:0;transform:translate3d(0,95vh,0) scale(.8)}18%{opacity:1}46%,62%{transform:translate3d(0,24vh,0) scale(1)}84%{opacity:1}100%{opacity:0;transform:translate3d(0,-60vh,0) scale(.86)}}
 @media (prefers-reduced-motion:reduce){.inis810 *{animation:none!important}}
+/* 2. kattan sonra: pencere yok, taş var. İz katmanı duvarla aynı parçada akar, yalnız saydamlığı nefes alır */
+.inis810.tas810 .du810>i{background-image:url("assets/ui/inis_tas1.webp")}
+.inis810.k2_810 .du810>i{background-image:url("assets/ui/inis_tas2.webp")}
+.inis810.k3_810 .du810>i{background-image:url("assets/ui/inis_tas3.webp")}
+.inis810.tas810 .ark810>i,.inis810.tas810 .sag810>i{background-position:calc(var(--w810)*-.34) 0}
+.inis810.k2_810 .du810>i::after,.inis810.k3_810 .du810>i::after{content:"";position:absolute;inset:0;background:url("assets/ui/inis_iz2.webp") 0 0/var(--w810) var(--t810) repeat;background-position:inherit;will-change:opacity;animation:iz810 2.9s ease-in-out infinite alternate}
+.inis810.k3_810 .du810>i::after{background-image:url("assets/ui/inis_iz3.webp")}
+.inis810.tas810 .isi810{background:radial-gradient(ellipse 80% 62% at 62% 112%,#ff6a1c66,#c23a0a30 45%,transparent 72%),linear-gradient(180deg,#040506b8,transparent 30%)}
+.inis810.k3_810 .isi810{background:radial-gradient(ellipse 80% 58% at 62% 114%,#2fd6b04a,#0f6a5c2e 45%,transparent 72%),linear-gradient(180deg,#040506c8,transparent 34%)}
+.inis810 .ark810>i>span{position:absolute;left:19%;width:39%;text-align:center;font:600 calc(var(--g810)*.034)/1.25 'KMCinzel','Cinzel',serif;letter-spacing:.16em;color:#0a0705;text-shadow:0 2px 0 #d8b48a70,0 -2px 2px #000,0 0 18px #c9a47826}
+.inis810.k3_810 .ark810>i>span{color:#8fe6cca8;text-shadow:0 -2px 1px #000c,0 0 16px #2fd6b0a0}
+.inis810.sade810 .pus810,.inis810.sade810 .goz810,.inis810.sade810 .du810>i::after{display:none}
+@keyframes iz810{from{opacity:calc(var(--iz810,.6)*.5)}to{opacity:var(--iz810,.6)}}

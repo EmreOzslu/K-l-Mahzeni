@@ -42,6 +42,8 @@ const EFFORT276=(()=>{
   }catch(_){}
  }
  return {
+  /* yükleme kartında: sınıfın üç nefesi önceden üretilir (dövüşte 8 ms'lik takılmaydı) */
+  hazir(j){const c=AU.ctx;if(!c||!P)return;if(c!==owner){owner=c;clips.clear();num=0;last=-Infinity;}const rg=P.rig,model=rg?.kg170||rg?.kgc;synth(c,model?female.has(P.cls):rg?.bd99?.fem??female.has(P.cls),j);},
   accept(s,idx){
    if(MODE!=='play'||Z?.kind!=='dungeon'||NET.cosm||P.dead||P.act==='rollstrike'||
     (!s.atk&&!s.sk.tags?.includes('spell'))||!['arc','line','circle','ground','cone','leap','proj','chain'].includes(s.sk.a))return;

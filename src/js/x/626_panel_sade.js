@@ -30,13 +30,16 @@ queueMicrotask(()=>{
  /* telefonda panel zoom:.75 içinde 9-11 px yazılar ~7-8 px görünüyor: en az bu boya çek */
  const MIN=13,ATLA='svg,canvas,i,.kgw,.cell,.slot,.it,.sk,.gem,.rune,.badge,.bdg,sup,sub,kbd,input,select,textarea,#treeWrap';
  const mob=()=>document.body.classList.contains('mob');
+ const OLC=new Map();
  function okunur(){
   const B=document.getElementById('pBody');if(!B||!mob())return;
   const P0=document.getElementById('panel');if(!P0||P0.classList.contains('hide'))return;
   const w=document.createTreeWalker(B,NodeFilter.SHOW_TEXT),els=new Set();let n,k=0;
   while((n=w.nextNode())&&k<2500){k++;if(!n.nodeValue.trim())continue;const e=n.parentElement;if(!e||e.dataset.r626||e.closest(ATLA))continue;els.add(e);}
   const al=[];
-  for(const e of els){const cs=getComputedStyle(e);if(cs.position==='absolute'||cs.position==='fixed')continue;const f=parseFloat(cs.fontSize);if(f&&f<MIN)al.push(e);}
+  /* aynı sınıf zinciri bir kez ölçülür (995): çantada yüzlerce yazının stili tek tek okunuyordu */
+  for(const e of els){let a=PANEL+(PTAB||'')+innerWidth,q=e;for(let i=0;i<4&&q&&q!==B;i++,q=q.parentElement)a+='|'+q.tagName+q.className+(q.getAttribute('style')||'');
+   let kucuk=OLC.get(a);if(kucuk===undefined){const cs=getComputedStyle(e),f=parseFloat(cs.fontSize);kucuk=cs.position!=='absolute'&&cs.position!=='fixed'&&!!f&&f<MIN;if(OLC.size>4000)OLC.clear();OLC.set(a,kucuk);}if(kucuk)al.push(e);}
   for(const e of al){e.dataset.r626='1';e.style.setProperty('font-size',MIN+'px','important');e.style.setProperty('line-height','1.3');}
  }
  function sekme(){
