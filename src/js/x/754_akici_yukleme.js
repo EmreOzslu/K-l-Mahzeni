@@ -69,17 +69,23 @@ const AKICI754=(()=>{
  const YENI=[],BEKM=[];
  const imza=(o,m)=>m.type+(m.isShaderMaterial?m.fragmentShader.length+'.'+m.vertexShader.length+'.'+m.fragmentShader.slice(0,120)+m.fragmentShader.slice(-90)+(m.defines?JSON.stringify(m.defines):''):'')+[m.transparent,m.side,!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.alphaMap,!!m.roughnessMap,!!m.envMap,m.vertexColors,m.fog,m.flatShading,m.blending===0,m.alphaTest>0,m.toneMapped,!!o.isInstancedMesh,!!o.instanceColor,!!o.receiveShadow,o.type,m.onBeforeCompile.length?m.customProgramCacheKey().length:0];
  function turleriYaz(){scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))GORT.add(imza(o,m));});}
+ /* kare başına en çok BİR yeni program başlar: aynı anda beliren efektler karelere yayılır; sırasını bekleyen malzeme çizilmez */
+ const KUY=[],BKI=new Map(),birak=(m,a)=>{m.visible=true;const n=(BKI.get(a)||1)-1;if(n>0)BKI.set(a,n);else BKI.delete(a);};
+ function sahnede(o){while(o.parent)o=o.parent;return o===scene;}
  function gecTik(){const PP=renderer.properties;
-  if(YENI.length){const L=YENI.splice(0);if(!S.on&&MODE==='play'&&PSC)for(const k of L){let q=k;while(q.parent)q=q.parent;if(q!==scene)continue;
-    k.traverse(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isSkinnedMesh||m.visible===false||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;const a=imza(o,m);if(GORT.has(a))return;GORT.add(a);
-     const pq=PP.get(m);if(pq.currentProgram)return;const c=o.children;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;const u=o.parent;TS.children=(FPS17.lights||lights17()).concat([o]);FZ=1;
-     try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;}
-     const ps=BK.splice(0);if(ps.length||pq.uniformsList&&!pq.uniformsList.length){BEKM.push({m,ps,t:simdi()});m.visible=false;S.arka=(S.arka||0)+1;}});}}
+  if(YENI.length){const L=YENI.splice(0);if(!S.on&&MODE==='play'&&PSC)for(const k of L){if(!sahnede(k))continue;
+    k.traverse(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isSkinnedMesh||m.visible===false||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;const a=imza(o,m);if(GORT.has(a)&&!BKI.has(a))return;
+     GORT.add(a);if(PP.get(m).currentProgram)return;m.visible=false;BKI.set(a,(BKI.get(a)||0)+1);KUY.push({o,m,a});});}}
+  const n0=PR.length;while(KUY.length&&PR.length===n0){const {o,m,a}=KUY.shift(),pq=PP.get(m);if(pq.currentProgram){birak(m,a);continue;}if(!sahnede(o)){birak(m,a);if(!BKI.has(a))GORT.delete(a);continue;}
+   const c=o.children;o.children=[];m.visible=true;TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);FZ=1;
+   try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;}
+   const ps=BK.splice(0);if(!ps.length&&pq.currentProgram)ps.push(pq.currentProgram);
+   if(ps.length){BEKM.push({m,a,ps,t:simdi()});m.visible=false;S.arka=(S.arka||0)+1;}else birak(m,a);}
   for(let i=BEKM.length;i--;){const g=BEKM[i];if(simdi()-g.t<3000&&!g.ps.every(bitti))continue;BEKM.splice(i,1);const q=PP.get(g.m),p=q.currentProgram;
-   if(p&&q.uniforms)q.uniformsList=p.getUniforms().seq.filter(u=>u.id in q.uniforms);g.m.visible=true;}}
+   if(p&&q.uniforms)q.uniformsList=p.getUniforms().seq.filter(u=>u.id in q.uniforms);birak(g.m,g.a);}}
  if(AK&&!/[?&]c754p=0\b/.test(location.search)){
   const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.length<400)YENI.push(o);return a0.apply(this,arguments);};
-  const _r=render;render=function(){if(YENI.length||BEKM.length)try{gecTik();}catch(e){YENI.length=0;S.hata=String(e);}return _r.apply(this,arguments);};}
+  const _r=render;render=function(){if(YENI.length||KUY.length||BEKM.length)try{gecTik();}catch(e){YENI.length=0;for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);S.hata=String(e);}return _r.apply(this,arguments);};}
  /* --- ekran kartı gerçekten bitirdi mi --- */
  async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
   while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
@@ -99,7 +105,7 @@ const AKICI754=(()=>{
   if(z.boss){/* patron sahneye sonradan iner: bedeni o anda derlenmesin */const k='P'+z.act;if(TUR.has(k)||z.enemies.some(e=>e.boss)||!BOSS[A.boss])return;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,A.boss,P.x,P.z,0,{boss:true});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();return;}for(const e of z.enemies)GORT.add(z.act+e.t);
   for(const t of A.mobs){if(!canli()||Z!==z)return;const k=z.act+t;if(TUR.has(k)||!ENEMY[t])continue;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,t,P.x,P.z,0,{});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();}}
  function turSil(){for(const [z,e] of GEC){const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);const r=e.rig&&e.rig.root;if(r&&r.parent)r.parent.remove(r);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}GEC.length=0;}
- async function isle(q,canli){try{await isle0(q,canli);}finally{turSil();}}
+ async function isle(q,canli){/* kart açıkken bölge değişirse hazırlık yeni bölge için baştan yapılır (yoksa orası hazırlıksız ve ölçümsüz açılıyordu) */for(let n=0,z;n<3;n++){z=Z;try{await isle0(q,canli);}finally{turSil();}if(Z===z||!canli())return;}}
  async function isle0(q,canli){
   S.on=1;S.pct=0;S.asama=[];S.kat=Z&&Z.kind==='dungeon';let t=simdi();const z=Z,bas=t;
   yaz(6,T('Yol açılıyor','Clearing the way'));

@@ -41,3 +41,5 @@
 **995_panel** · `PANEL995.oku` PBO+çit okuma (688, 992); `isit` portre ve panellerin ilk kuruluşu kart altında; tek oyunculuda panel açıkken donmuş dünya çizilmez. `?p995=0`, `__p995()`.
 **810 taş kuyu** · 3+ `tas1`, 11+ `tas2`+`iz2`, 26+ `tas3`+`iz3`, 5+ kazınmış söz. Dokular hesapla üretildi. `preserve-3d` kalktı (sağ duvar sıralamada kayboluyordu).
 **99zzz_tex12** · ağırlığı <.004 olan hücre okunmaz, sinüssüz karma: yazılımsal çizimde kat 3 / YÜKSEK 3940 → 2107 ms.
+
+**754 ek** · arka plan derleyicisi kare başına en çok bir yeni program başlatır; kart açıkken bölge değişirse hazırlık yeni bölge için baştan yapılır (`isle`). `perf.py` kasabayı kart kapanmadan ölçtüğü için >16 ms sayısı kart altı hazırlığı da içerir; kart beklenince 0.

@@ -37,5 +37,11 @@ with sync_playwright() as p:
         ev("(()=>{const k=document.getElementById('kmWellLoad297');k.hidden=true;return 1})()");pg.wait_for_timeout(60);ev("(()=>{const k=document.getElementById('kmWellLoad297');k.dataset.start='0';k.dataset.destination='floor-%d';k.hidden=false;return 1})()"%f);pg.wait_for_timeout(120)
         r[f]=pg.evaluate("()=>{const e=document.querySelector('.inis810 .ark810>i');return [getComputedStyle(e).backgroundImage.match(/inis_\\w+/)[0],getComputedStyle(e,'::after').backgroundImage.match(/inis_\\w+/)?.[0]||'',e.querySelectorAll('span').length]}")
     ok('kuyu: 2. kata dek pencereli, sonra taş; derinde mühür ve söz',r[2][0]=='inis_duvar' and r[3]==['inis_tas1','',0] and r[15]==['inis_tas2','inis_iz2',4] and r[40]==['inis_tas3','inis_iz3',4],r)
-    ev("document.getElementById('kmWellLoad297').hidden=true;1");ok('sayfa hatası yok',not js,js[:3]);b.close()
+    ev("document.getElementById('kmWellLoad297').hidden=true;1");
+    # kart açıkken bölge değişirse hazırlık ve ölçüm yeni bölge için baştan yapılır
+    pg.reload(wait_until='commit');pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=60000)
+    ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};startGame(newPlayer('sovalye','QB',1),true);1");pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'&&AKICI754.S.on===1\")",timeout=60000)
+    ev("enterFloor(3);1");pg.wait_for_function("()=>__ev(\"AKICI754.S.on===0&&Z?.kind==='dungeon'\")",timeout=60000);pg.wait_for_function(KART,timeout=30000)
+    r=J("{kat:AKICI754.S.kat,asama:AKICI754.S.asama.map(x=>x[0]),olcum:KAL995.S.n,basamak:KAL995.S.i}");ok('kart altında bölge değişince yeni bölge hazırlanır ve ölçülür',r['kat'] and 'ayar' in r['asama'] and r['olcum']>=1 and r['basamak']>=0,r)
+    ok('sayfa hatası yok',not js,js[:3]);b.close()
 print('SONUÇ:','GEÇTİ' if not kal else 'KALDI '+', '.join(kal));sys.exit(bool(kal))

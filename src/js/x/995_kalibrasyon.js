@@ -4,11 +4,11 @@
    En alt basamak da 60'a yetmiyorsa hedef 45'e sabitlenir (ekran 90/144 Hz ise tam böleni) ve aynı merdivende 45'i tutan en yüksek basamak seçilir.
    Sonuç cihaz + çözünürlük başına saklanır; sonraki kartta oradan başlar, bol pay varsa bir basamak çıkmayı dener. Kapatma: ?c995=0 · durum: __km995() */
 const KAL995=(()=>{
- const off=/[?&]c995=0\b/.test(location.search)||typeof AKICI706==='undefined'||typeof HZ64==='undefined',zor=/[?&]c995=1\b/.test(location.search);
+ const off=/[?&]c995=0\b/.test(location.search)||typeof AKICI706==='undefined'||typeof HZ64==='undefined';
  const KEY='km_kal995',S={hz:60,i:-1,m:0,c:0,log:[],n:0,ms:0,yt:0,ay:0};
  const B60=11.8,B45=17;/* ms: durağan sahnenin payı; gerisi dövüş efektleri ve oyun mantığı içindir */
  const oto=()=>(SET.hz64||'oto')==='oto'&&!SET.bat&&!SET.bat14;
- const acik=()=>!off&&AKICI706.on()&&!SET.bat&&!SET.bat14&&!renderSafe03&&(zor||!(HZ64.soft&&navigator.webdriver));
+ const acik=()=>!off&&AKICI706.on()&&!SET.bat&&!SET.bat14&&!renderSafe03;
  const anahtar=()=>['1',String(HZ64.gpu||'').slice(0,70),Math.round(innerWidth*innerHeight/2e4),(devicePixelRatio||1).toFixed(1),HIGH?3:MID?2:1].join('|');
  const oku=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.k===anahtar()?o:null;}catch(e){return null;}};
  const yaz=()=>{try{localStorage.setItem(KEY,JSON.stringify({k:anahtar(),i:S.i,hz:S.hz}));}catch(e){}};
@@ -26,7 +26,7 @@ const KAL995=(()=>{
   const son=M.length-1,k=oku(),dene=async i=>{S.i=i;uygula(i);await kare();if(FGOV.lv!==M[i][0])uygula(i);return olcum();};
   let i=S.i>=0?S.i:k?Math.min(son,k.i):0,m=await dene(i),i45=m<=B45?i:-1;
   if(m<=B60){/* pay bolsa yukarı */while(i>0&&m<B60*.62&&canli()&&!dolu()){const y=await dene(i-1);if(y>B60*.94){await dene(i);break;}i--;m=y;}S.hz=60;}
-  else{if(m>140&&i<5)i=4;/* çok ağır: ara basamaklarla vakit kaybetme */
+  else{if(m>140&&i<5)i=m>260?son-1:4;/* çok ağır: ara basamaklarla vakit kaybetme */
    while(m>B60&&i<son&&canli()){if(dolu()){i=son-1;}m=await dene(++i);if(i45<0&&m<=B45)i45=i;}
    if(m<=B60)S.hz=60;else{S.hz=45;if(i45>=0&&i45!==i){i=i45;await dene(i);}}}
   S.i=i;S.ms=Math.round(performance.now()-t0);sabitle();yaz();
