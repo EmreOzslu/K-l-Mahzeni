@@ -680,7 +680,7 @@
 | `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
 | `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 60 |
 | `x/626_panel_sade.js` | 626 · Panel sadeliği: sekme şeridi taşmaz, telefonda okunur yazı, düzgün ayar satırları, | 5 |
-| `x/627_fps_kokten.js` | 627 · FPS kökten: yerinden oynamayan nesnenin matrisi her kare yeniden kurulmaz. | 1 |
+| `x/627_fps_kokten.js` | 627 · FPS kökten: yerinden oynamayan nesnenin matrisi her kare yeniden kurulmaz. | 2 |
 | `x/628_sanat.js` | 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087, P084, P077, P064, P053) | 33 |
 | `x/629_mahzen_adim.js` | Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. | 1 |
 | `x/632_kare_olcum.js` | 632 · Kare süresi tezgâhı (P101, P103, P108, P113, P119, P123, P124, P144) | 16 |
@@ -723,7 +723,8 @@
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 0 |
 | `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
 | `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
-| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 7 |
+| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 10 |
+| `x/708_murekkep.js` | 708 · Mürekkep çizgisi ve karakter önceliği. Karakterin dışındaki renkli kenar parıltısının yerini, çizgi film dış hattının hafif hali aldı: | 6 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
@@ -868,3 +869,4 @@
 | `x/985_kul_ikizi.js` | 985 · Kül ikizi: yerden külden bir kopyan kalkar, son dört saniyede yaptıklarını yanında baştan tekrarlar: aynı adımlar, aynı takla, aynı beceriler. | 8 |
 | `x/986_olunun_yuzu.js` | 986 · Ölünün yüzü: ölen seçkinin (sarı isimli, bekçi) miğferi düştüğü yerde kalır. Takınca düşman seni kendinden sanır, ilk vuruşuna kadar. | 6 |
 | `x/987_ruhunla_don.js` | 987 · Ruhunla dön: ölünce ruhun yakındaki bir düşmanın bedenine girer. 14 saniyen var: katilini o bedenle öldürürsen kendi bedeninde dirilirsin (%50 can). | 9 |
+| `x/993_sahne.js` | 993 · Sahne tasarrufu: görüntü aynı, işlemci işi az. Yavaş telefonda kare süresinin yarısı, ekranda olmayan ya da hiç kımıldamayan | 6 |
