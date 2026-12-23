@@ -10,8 +10,11 @@ SAHNE_=r'''
     ORT="""window.dur0=()=>{temiz();tam();for(const e of Z.enemies)if(e!==window.B&&!e.dead&&(e.boss||e.k557?false:true)){e.cd=9;}};
       window.vur=(m,wp)=>{const b=B,s=skillInst(P.load[0]);if(wp){b.wp=3;}else b.wp=0;const t=s.pk.phys+s.pk.fire+s.pk.cold+s.pk.light;b.inv11=0;b.shieldT=0;b.phT=0;const h=b.hp;dealHit(b,s,b.max*m/Math.max(1,t),{});b.hp=Math.max(b.hp,h-b.max*m);return b.uz860&&b.uz860.L.map(u=>[u.d.ad[0],+u.p.toFixed(0),u.st,u.kop]);};
       window.yanas=(q)=>{const b=B,a=q==null?.6:q;git(b.x+Math.sin(a)*2.2,b.z+Math.cos(a)*2.2);P.face=Math.atan2(b.x-P.x,b.z-P.z);};1"""
+    def kat_ac(kat):
+        if fn('return !!window.__dur'): coz()
+        kat_git(kat)
     def patron(t,kat):
-        ev(f"for(const a of ACTS)a.boss='{t}';1");kat_git(kat);ev(ORT);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+4);return 1"%json.dumps(LOAD))
+        ev(f"for(const a of ACTS)a.boss='{t}';1");kat_ac(kat);ev(ORT);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+4);return 1"%json.dumps(LOAD))
         ev("adim(70,()=>{temiz();tam();if(Z.bossE&&!Z.bossE.aggro)Z.bossE.aggro=1;});window.B=Z.bossE;1")
         ev("adim(20,()=>{temiz();tam();B.act=null;B.tm.pat=3;});1")
     def durum(): return fn("const b=B;return{hp:+(b.hp/b.max).toFixed(2),pat:b.d.pat,bit:b.bit860,uz:b.uz860&&b.uz860.L.map(u=>[u.d.ad[0],+u.p.toFixed(0),u.st,u.kop]),yer:UZUV860.S.L.map(o=>[o.yer,+o.t.toFixed(1),+dist(o.x1,o.z1,P.x,P.z).toFixed(1)]),el:UZSIL861.H&&[UZSIL861.H.n,+UZSIL861.H.t.toFixed(0)],err:[UZUV860.S.err,UZSIL861.S.err]}")
@@ -32,7 +35,7 @@ SAHNE_=r'''
                 ok(f'{t}: kapı kapalı',fn("return !doPattern(B,B.bit860[0],2,0,1)"))
                 n=fn("return[B.rig.y760.geometry.index.count/3,B.rig.y760.geometry===B.uz860.K.G,B.ail.stunned>0]");ok(f'{t}: gövde üçgeni eksildi, sersem',not n[1] and n[2],str(n))
                 ev(f"adim(80,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});1");d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
-                if not d['el']: ev(f"const o=UZUV860.S.L[0];git(o.x1,o.z1);adim(6,()=>{{{SAKLA}}});1")
+                if not d['el']: ev(f"const o=UZUV860.S.L[0];o.t=1;git(o.x1,o.z1);adim(6,()=>{{{SAKLA}}});1")
                 d=durum();ok(f'{t}: ele alındı',bool(d['el']) and d['el'][0]==8,str(d['el']))
                 g=fn("const H=UZSIL861.H,v=new THREE.Vector3(),w=new THREE.Vector3();H.g.updateWorldMatrix(true,true);v.set(0,0,0).applyMatrix4(H.g.matrixWorld);w.set(0,0,H.q.uz).applyMatrix4(H.g.matrixWorld);return[+v.distanceTo(w).toFixed(2),+Math.hypot(v.x-P.x,v.z-P.z).toFixed(2),+v.y.toFixed(2),H.w===P.rig.weapon]");ok(f'{t}: eldeki boy ve yer doğru',1.1<g[0]<2.7 and g[1]<1.2 and g[3],str(g))
                 L=[]
@@ -62,7 +65,7 @@ SAHNE_=r'''
                 if kez==1: tek(f'{t}_elde')
                 for n in range(2):
                     ev("yanas(%s);useSkill(0);1"%q)
-                    for a in (3,3,3): ev(f"adim({a},()=>{{temiz();P.hp=ST.maxHp;B.act=null;B.tm.pat=3;}});1");K.append((f'{t} {kez} savur{n+1}',kare()))
+                    for a in (3,3,3): ev(f"adim({a},()=>{{temiz();P.hp=ST.maxHp;B.act=null;B.tm.pat=3;}});1");K.append((f'{t} {kez} savur{n+1}',kare()));a_=len(K)%3==0 and n==0 and tek(f'{t}_vur{kez}')
                     ev("adim(16,()=>{temiz();P.hp=ST.maxHp;B.act=null;B.tm.pat=3;});1")
                 ev("UZSIL861.H&&(UZSIL861.H.n=1);yanas(%s);useSkill(0);1"%q)
                 for a in (5,4,3,5): ev(f"adim({a},()=>{{temiz();P.hp=ST.maxHp;B.act=null;B.tm.pat=3;}});1");K.append((f'{t} {kez} son',kare()))
@@ -71,14 +74,14 @@ SAHNE_=r'''
             levha(t+'_a',K[:len(K)//2],4,480,66);levha(t+'_b',K[len(K)//2:],4,480,66)
     if SAHNE=='bekci':
         for kat in (1,2):
-            kat_git(kat);ev(ORT);fn("P.load=%s;const G=Z.g557;window.B=G.e;git(Z.arena.x,Z.arena.z+2.6);return 1"%json.dumps(LOAD));ev("adim(60,()=>{temiz();tam();});1");d=durum();print(kat,fn("return B.name"),json.dumps(d,ensure_ascii=False),flush=True);ok(f'kat {kat}: iki uzuv',bool(d['uz']) and len(d['uz'])==2,str(d['uz']))
+            kat_ac(kat);ev(ORT);fn("P.load=%s;const G=Z.g557;window.B=G.e;B.max*=60;B.hp=B.max;git(Z.arena.x,Z.arena.z+2.6);return 1"%json.dumps(LOAD));ev("adim(60,()=>{temiz();tam();});1");d=durum();print(kat,fn("return B.name"),json.dumps(d,ensure_ascii=False),flush=True);ok(f'kat {kat}: iki uzuv',bool(d['uz']) and len(d['uz'])==2,str(d['uz']))
             K=[]
             for kez in (1,2):
                 for i in range(7):
                     ev("yanas();1");r=ev("vur(.012,1)");ev("adim(4,()=>{temiz();tam();});1")
                     if sum(u[3] for u in r)>=kez: break
                 K.append((f'{kat} kopus {kez}',kare()));ok(f'kat {kat}: {kez}. uzuv koptu',sum(u[3] for u in r)==kez,str(r))
-                ev("adim(75,()=>{temiz();tam();const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);});1");K.append((f'{kat} yerde {kez}',kare()));ev("const o=UZUV860.S.L[0];if(o)git(o.x1,o.z1);adim(8,()=>{temiz();tam();});1");ok(f'kat {kat}: ele alındı',bool(durum()['el']),str(durum()));K.append((f'{kat} elde {kez}',kare()))
+                ev("adim(75,()=>{temiz();tam();const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);});1");K.append((f'{kat} yerde {kez}',kare()));ev("const o=UZUV860.S.L[0];if(o){o.t=1;git(o.x1,o.z1);}adim(8,()=>{temiz();tam();});1");ok(f'kat {kat}: ele alındı',bool(durum()['el']),str(durum()));K.append((f'{kat} elde {kez}',kare()))
                 for a in range(3): ev("yanas();useSkill(0);adim(9,()=>{temiz();P.hp=ST.maxHp;});1");K.append((f'{kat} savur {kez}',kare()));ev("adim(14,()=>{temiz();P.hp=ST.maxHp;});1")
                 ev("UZSIL861.birak();1")
             # kalan dövüş 40 sn sürer: biten hamle bir daha gelmemeli

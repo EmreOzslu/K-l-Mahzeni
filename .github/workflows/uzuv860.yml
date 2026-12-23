@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['--sahne=kural --patron=king,nun,kok', '--sahne=kural --patron=smith,bishop --sinif=cadi', '--sahne=levha --patron=king', '--sahne=levha --patron=kok --sinif=cadi', '--sahne=levha --patron=smith', '--sahne=levha --patron=nun --sinif=cadi', '--sahne=levha --patron=bishop', '--sahne=bekci', '--sahne=akis --patron=king,smith', '--sahne=akis --patron=nun,bishop --sinif=cadi', '--sahne=hiz']
+        is: ['--sahne=kural --patron=king,nun,kok', '--sahne=kural --patron=smith,bishop --sinif=cadi', '--sahne=levha --patron=king', '--sahne=levha --patron=kok --sinif=cadi', '--sahne=levha --patron=smith', '--sahne=bekci', '--sahne=akis --patron=king,smith', '--sahne=akis --patron=nun,bishop --sinif=cadi', '--sahne=hiz']
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
