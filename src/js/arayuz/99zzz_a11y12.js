@@ -1,7 +1,13 @@
 /* ================= Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü ================= */
 /* ---- ayarlar ---- */
 const A12={fs:[.9,1,1.15,1.3],tb:[.85,1,1.15,1.3]};
-function a11yApply12(){const b=document.body;if(!b)return;const fs=SET.fs12||1,tb=SET.tb12||1;b.style.setProperty('--fs12',fs);b.style.setProperty('--tb12',tb);
+// Keep valid presets (including 590's 125% touch size); reject broken legacy storage.
+function a11yScale12(a,v){const n=typeof v==='number'||typeof v==='string'&&v.trim()?Number(v):NaN;return Number.isFinite(n)&&n>=a[0]&&n<=a[a.length-1]?n:1;}
+function a11yNext12(a,v){const n=a11yScale12(a,v);return a.find(x=>x>n)||a[0];}
+if(SET.fs12!=null)SET.fs12=a11yScale12(A12.fs,SET.fs12);
+if(SET.tb12!=null)SET.tb12=a11yScale12(A12.tb,SET.tb12);
+if(SET.nf12!=null)SET.nf12=SET.nf12===true||SET.nf12===1||SET.nf12==='true'||SET.nf12==='1';
+function a11yApply12(){const b=document.body;if(!b)return;const fs=a11yScale12(A12.fs,SET.fs12),tb=a11yScale12(A12.tb,SET.tb12);b.style.setProperty('--fs12',fs);b.style.setProperty('--tb12',tb);
  b.classList.toggle('fs12',fs!==1);b.classList.toggle('tb12',tb!==1);b.classList.toggle('cb12',!!(SET.cb12||(typeof P!=='undefined'&&P&&P.opt&&P.opt.cb)));b.classList.toggle('nf12',!!SET.nf12);}
 (function(){const st=document.createElement('style');st.textContent=`
 body.fs12 #panel,body.fs12 #rcO>div,body.fs12 #msgs,body.fs12 #banner,body.fs12 #deadO>div,body.fs12 .lbl,body.fs12 #tsk,body.fs12 #ntm10,body.fs12 #ntc10{zoom:var(--fs12)}
@@ -34,14 +40,14 @@ function kbOpen12(){const m=SET.kb12||{};modal(`<div class="rcw" style="max-widt
  <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-kb12r>Varsayılana dön</button><button class="btn sm" data-kb12x>Kapat</button></div><small style="opacity:.7">Yön okları ve kumanda her zaman çalışır.</small></div>`,o=>{
  o.querySelectorAll('[data-kb12]').forEach(b=>b.onclick=()=>{KBCAP12=b.dataset.kb12;kbOpen12();});o.querySelector('[data-kb12r]').onclick=()=>{SET.kb12={};saveSet();KBM12=kbMap12();kbOpen12();};o.querySelector('[data-kb12x]').onclick=modalClose;});}
 /* ---- ayarlar paneli satırları ---- */
-{const _sh=setHTML;setHTML=function(){const cyc=(a,v)=>a[(a.indexOf(v)+1)%a.length];const pct=v=>Math.round((v||1)*100)+'%';
+{const _sh=setHTML;setHTML=function(){const pct=(a,v)=>Math.round(a11yScale12(a,v)*100)+'%';
  return _sh.apply(this,arguments)+`<div class="clw"><div class="sub">Erişilebilirlik</div>
- <div class="row">Yazı boyutu <button class="btn sm" data-a1="fs">${pct(SET.fs12)}</button></div>
- <div class="row">Dokunmatik düğme boyutu <button class="btn sm" data-a1="tb">${pct(SET.tb12)}</button></div>
+ <div class="row">Yazı boyutu <button class="btn sm" data-a1="fs">${pct(A12.fs,SET.fs12)}</button></div>
+ <div class="row">Dokunmatik düğme boyutu <button class="btn sm" data-a1="tb">${pct(A12.tb,SET.tb12)}</button></div>
  <div class="row">Parlama/flaş azalt <button class="btn sm" data-a1="nf">${SET.nf12?'Açık':'Kapalı'}</button></div>
  <div class="row">Tuş atamaları <button class="btn sm" data-a1="kb">Düzenle</button></div></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a1]');if(!b)return;const k=b.dataset.a1;const cyc=(a,v)=>a[(a.indexOf(v||1)+1)%a.length];
- if(k==='fs'){SET.fs12=cyc(A12.fs,SET.fs12);b.textContent=Math.round(SET.fs12*100)+'%';}else if(k==='tb'){SET.tb12=cyc(A12.tb,SET.tb12);b.textContent=Math.round(SET.tb12*100)+'%';}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a1]');if(!b)return;const k=b.dataset.a1;
+ if(k==='fs'){SET.fs12=a11yNext12(A12.fs,SET.fs12);b.textContent=Math.round(SET.fs12*100)+'%';}else if(k==='tb'){SET.tb12=a11yNext12(A12.tb,SET.tb12);b.textContent=Math.round(SET.tb12*100)+'%';}
  else if(k==='cb'){SET.cb12=!SET.cb12;b.textContent=SET.cb12?'Açık':'Kapalı';}else if(k==='nf'){SET.nf12=!SET.nf12;b.textContent=SET.nf12?'Açık':'Kapalı';}else if(k==='kb'){kbOpen12();return;}saveSet();a11yApply12();});
 /* ---- devasa katlarda bölüm kontrol noktası: geçilen son bölüm geçidinde, aynı katta diril (cezası: altının %3'ü) ---- */
 XTICK.push(()=>{if(!Z||!Z.gates9||!Z.gates9.length||P.dead)return;for(const g of Z.gates9){if(Math.hypot(P.x-(g.x+.5),P.z-(g.y+.5))<2.6&&Z.cp12!==g){Z.cp12=g;try{ntfMid10('⚑ Bölüm kontrol noktası','#ffd080');}catch(e){}}}});
