@@ -274,7 +274,8 @@
     "s",
     "return [BAG971.S.err,P.bag971,Z.ground.length]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "b6": {
   "ekran": "masa",
@@ -338,7 +339,8 @@
     "s",
     "return [BAG971.S.err,P.hp/ST.maxHp,!!BAG971.S.a]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "s6": {
   "ekran": "tel",

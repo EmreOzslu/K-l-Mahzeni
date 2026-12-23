@@ -41,7 +41,7 @@ jobs:
   denet: # tools/ship.sh'in tarayıcı isteyen iki kapısı (yerelde tarayıcı yok)
     strategy:
       fail-fast: false
-      matrix: { kapi: ['qa.py --quick', 'hud.py'] }
+      matrix: { kapi: ['qa.py --quick', 'hud.py android-yatay', 'hud.py kucuk-android', 'hud.py iphone-yatay', 'hud.py dikey-mobil', 'hud.py ipad-yatay', 'hud.py masaustu', 'hud.py fullhd', 'hud.py dikey-kucuk', 'hud.py iphone-dikey', 'hud.py donus'] }
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

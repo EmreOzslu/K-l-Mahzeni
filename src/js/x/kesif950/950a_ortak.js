@@ -2,7 +2,8 @@
    ve işaret çizeri (nota, ünlem, hançer, zzz: tek InstancedMesh, kameraya dönük, ışıksız). Kapatma: ?c950=0 (kanarya) ?c952=0 ?c954=0 ?c955=0 */
 const KSF950=(()=>{
  const T=(a,b)=>T16(a,b),AY={};
- const acik=n=>acik710(n)&&!(typeof SET!=='undefined'&&SET['k'+n]===false);
+ /* yayında bekleyenler: yalnız ?c952=1 ile açılır */const BEKLE={952:new URLSearchParams(location.search).get('c952')!=='1'},bek=n=>BEKLE[n];
+ const acik=n=>!bek(n)&&acik710(n)&&!(typeof SET!=='undefined'&&SET['k'+n]===false);
  /* özel iş konabilir mi: elle kurulu 1-2 (557), 5'li dönüm katları (713), patron, bölüm bekçisi (25), eğitim, giriş ve arena katları hariç */
  const donum=z=>!!(z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.eski955||z.kuyu||(z.el713&&!z.ds767)||(z.ff||z.floor)%5===0);
  const uygun=z=>!!(z&&z.kind==='dungeon'&&realFloor(z)&&!donum(z));
@@ -42,7 +43,7 @@ const KSF950=(()=>{
   for(let i=0;i<sn&&n<N;i++)yaz(SB[i],SB[i].x,SB[i].y,SB[i].al);sn=0;
   M.visible=n>0;M.geometry.instanceCount=n;if(n){A.needsUpdate=B.needsUpdate=true;if(M.parent!==scene)scene.add(M);}}
  /* ---------- ayar satırları ---------- */
- const ayar=(n,ad,ac)=>{AY[n]=[ad,ac];};
+ const ayar=(n,ad,ac)=>{if(bek(n))return;AY[n]=[ad,ac];};
  {const _sh=setHTML;setHTML=function(){let h=_sh.apply(this,arguments);for(const n in AY){const a=SET['k'+n]!==false,[ad,ac]=AY[n];h+=`<div class="li"><span>${T(ad[0],ad[1])}<br><small style="opacity:.7">${T(ac[0],ac[1])}</small></span><button class="btn sm${a?' pri':''}" data-b950="${n}">${a?T('Açık','On'):T('Kapalı','Off')}</button></div>`;}return h;};}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-b950]');if(b){const k='k'+b.dataset.b950;SET[k]=SET[k]===false;saveSet();renderPanel();}});
  /* ekran yönü oku: dünyadaki yön → ↑ ↗ → … */
@@ -52,5 +53,5 @@ const KSF950=(()=>{
  /* söz verilmiş ödül: eleğe (53, 415) takılmaz. Eşsiz ve İlahi yine oyunun ganimet saatine (418) bağlı; sabit verilen tek parça hariç */
  const odul=(it,x,z,sabit)=>{if(it){it._k=1;sabit?CAD418.fixed(it,x,z):dropItem(it,x,z);}};
  const nadir=(r,yedek)=>CAD418.ready(r)?r:yedek;
- return{odul,nadir,T,acik,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
+ return{BEKLE,odul,nadir,T,acik,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
 })();
