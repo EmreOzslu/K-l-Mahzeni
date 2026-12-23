@@ -5,7 +5,11 @@
       (açık dünyada da aynı: görünürlük parça yönetimi).
    3) Statik dekor örnekleme: aynı geometri+malzemeyi paylaşan ≥6 statik süs tek InstancedMesh'e toplanır (etkileşimli/animasyonlu olanlar hariç). ================= */
 const PF12={chunk:24,stats:{}};
-function resOf12(root,S){root.traverse(o=>{if(o.geometry)S.g.add(o.geometry);const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const m of ms){S.m.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture)S.t.add(v);}}});return S;}
+/* One ownership walk: keep first-seen order while deduplicating overlapping roots. */
+function resOf12(root,S){if(!root?.traverse)return S;const seen=S.roots12||(S.roots12=new Set());
+ for(let p=root;p;p=p.parent)if(seen.has(p))return S;seen.add(root);
+ function scan(m){if(!m||S.m.has(m))return;S.m.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture)S.t.add(v);}}
+ root.traverse(o=>{if(o.geometry)S.g.add(o.geometry);const m=o.material;if(Array.isArray(m)){for(const v of m)scan(v);}else scan(m);});return S;}
 /* Bone textures are Skeleton-owned, not material maps. Only release a mesh's skeleton
    when its complete bone hierarchy belongs to the retired tree and no live tree references it. */
 function ownSk12(root,S){
@@ -22,7 +26,7 @@ function freeSk12(S,roots){
 }
 function freeZoneSk12(z){
  const S=ownSk12(z.group,new Set());
- for(const e of z.enemies||[])if(e?.rig?.root)ownSk12(e.rig.root,S);
+ for(const e of z.enemies||[]){const r=e?.rig?.root;if(!r)continue;let p=r;while(p&&p!==z.group)p=p.parent;if(!p)ownSk12(r,S);}
  // Town and the currently parked dungeon remain playable.
  const n=freeSk12(S,new Set([scene,TOWN?.group,DZ?.group,Z?.group,P?.rig?.root]));
  PF12.stats.boneFreed=(PF12.stats.boneFreed||0)+n;
@@ -30,14 +34,20 @@ function freeZoneSk12(z){
  // A parked or current zone still owns it; the new live uniform cannot be disposed.
  const ao=z.gao13;if(ao&&typeof TX12!=='undefined'&&TX12.gao.value!==ao&&TOWN?.gao13!==ao&&DZ?.gao13!==ao&&Z?.gao13!==ao){ao.dispose();z.gao13=null;PF12.stats.aoFreed=(PF12.stats.aoFreed||0)+1;}
 }
-function freeZone12(z){if(!z||z===TOWN||z===Z)return;try{const keep=resOf12(TOWN.group,{g:new Set(),m:new Set(),t:new Set()});if(Z&&Z.group)resOf12(Z.group,keep);if(P&&P.rig)resOf12(P.rig.root,keep);
-  const RGs=new Set(Object.values(typeof RG!=='undefined'?RG:{}));const S=resOf12(z.group,{g:new Set(),m:new Set(),t:new Set()});for(const e of z.enemies||[])if(e&&e.rig&&e.rig.root)resOf12(e.rig.root,S);for(const o of z.ground||[])if(o&&o.g&&o.g.isObject3D)resOf12(o.g,S);let n=0;
-  for(const g of S.g)if(!keep.g.has(g)&&!RGs.has(g)){g.dispose();n++;}for(const m of S.m)if(!keep.m.has(m)){m.dispose();n++;}for(const t of S.t)if(!keep.t.has(t)&&!(t.userData&&t.userData.cache12)&&!(t.image&&(t.image.src||t.image instanceof (window.ImageBitmap||Object)))){t.dispose();n++;}PF12.stats.freed=(PF12.stats.freed||0)+n;}catch(e){console.warn('free12',e);}}
-{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN){
- CUL12.L=CUL12.L.filter(im=>im.parent&&im.parent!==z.group);
+function freeZone12(z){if(!z||z===TOWN||z===Z||(typeof DZ!=='undefined'&&z===DZ))return;
+ try{const keep={g:new Set(),m:new Set(),t:new Set()};if(typeof scene!=='undefined')resOf12(scene,keep);resOf12(TOWN?.group,keep);resOf12(Z?.group,keep);if(typeof DZ!=='undefined')resOf12(DZ?.group,keep);resOf12(P?.rig?.root,keep);
+ const RGs=new Set(Object.values(typeof RG!=='undefined'?RG:{}));const S=resOf12(z.group,{g:new Set(),m:new Set(),t:new Set()});for(const e of z.enemies||[])if(e?.rig?.root)resOf12(e.rig.root,S);for(const o of z.ground||[])if(o?.g?.isObject3D)resOf12(o.g,S);
+ let n=0;const free=r=>{try{r.dispose();n++;}catch(e){console.warn('free12',e);}};
+ for(const g of S.g)if(!keep.g.has(g)&&!RGs.has(g))free(g);
+ for(const m of S.m)if(!keep.m.has(m))free(m);
+ for(const t of S.t)if(!keep.t.has(t)&&!t.userData?.cache12&&!(t.image&&(t.image.src||(typeof window.ImageBitmap==='function'&&t.image instanceof window.ImageBitmap))))free(t);
+ PF12.stats.freed=(PF12.stats.freed||0)+n;}catch(e){console.warn('free12',e);}}
+{const _dz=disposeZone;const pending12=new WeakMap();disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN){
+ const L=CUL12.L;let w=0;for(const im of L){let p=im.parent;if(!p)continue;while(p&&p!==z.group)p=p.parent;if(!p)L[w++]=im;}L.length=w;
  z.group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
  z.fine12=null;
- setTimeout(()=>{freeZone12(z);if(z!==Z&&z!==DZ)freeZoneSk12(z);},1200);
+ const previous=pending12.get(z);if(previous!==undefined)clearTimeout(previous);
+ const timer=setTimeout(()=>{if(pending12.get(z)!==timer)return;pending12.delete(z);if(z!==Z&&z!==DZ){freeZone12(z);freeZoneSk12(z);}},1200);pending12.set(z,timer);
 }return r;};}
 /* --- r128'de InstancedMesh sınır küresi yok: örnek konumlarından küre hesapla, kare başına elle kamera elemesi --- */
 const CUL12={L:[],fr:new THREE.Frustum(),pm:new THREE.Matrix4(),s:new THREE.Sphere()};

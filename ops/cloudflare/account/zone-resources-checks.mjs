@@ -1,12 +1,15 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {resourcesBefore,resourcesAfter,patchZoneResources} from './zone-resources.mjs';
+import {resourcesBefore,resourcesAfter,resourcesNative,patchZoneResources} from './zone-resources.mjs';
 const html=fs.readFileSync(process.argv[2]||new URL('../../../index.html',import.meta.url),'utf8');
 const start=html.indexOf('function freeZone12('),end=html.indexOf('\n{const _dz=disposeZone;',start);
 assert.ok(start>=0&&end>start);
 const cleanup=html.slice(start,end);
-assert.equal(patchZoneResources(html).replace(resourcesAfter,()=>resourcesBefore),html);
+assert.equal(patchZoneResources(html),html);
+assert.equal(patchZoneResources(resourcesBefore),resourcesAfter);
+assert.throws(()=>patchZoneResources(resourcesNative+resourcesNative),/exactly one/);
+assert.throws(()=>patchZoneResources(resourcesNative+resourcesBefore),/exactly one/);
 assert.throws(()=>patchZoneResources(resourcesBefore+resourcesBefore),/exactly one/);
 function run(src,hold,n){
  let reads=0;const log=[],warn=[];
@@ -34,5 +37,5 @@ for(const hold of [null,'town','dungeon'])for(const n of [1,37,500]){
  assert.deepEqual(b.log,a.log);assert.deepEqual(b.warn,[]);assert.deepEqual(b.warn,a.warn);assert.equal(b.freed,a.freed);
  if(hold)assert.deepEqual(b.log,[]);else assert.deepEqual(b.log,['oldG','extra','spill','gone','ground','corpse','unique','leave']);
 }
-const a=run(resourcesBefore,null,1600),b=run(resourcesAfter,null,1600);
+const a=run(resourcesBefore,null,1600),b=run(resourcesNative,null,1600);assert.deepEqual(a.log,b.log);
 console.log(JSON.stringify({reads:[a.reads,b.reads],sameDisposalOrder:true,disposed:a.log.length,scope:'synthetic zone cleanup, not FPS or reclaimed Mb'}));
