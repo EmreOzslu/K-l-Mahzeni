@@ -1,0 +1,45 @@
+/* Kâşif defteri · pirinç çerçeve, pusula ve dar ekran eylem şeridi */
+html body #map114.on{background:rgba(4,7,9,.72);z-index:180}
+html body #map114>.m114.atlas782{
+ --sz:min(610px,calc(100dvh - 44px - var(--m114-top) - var(--m114-bottom)),calc(100dvw - 258px - var(--m114-left) - var(--m114-right)));
+ display:grid;grid-template-columns:var(--sz) 216px;grid-template-rows:44px minmax(0,1fr) auto;
+ gap:6px 12px;grid-template-areas:"c h" "c a" "c f";align-items:stretch;
+ box-sizing:border-box;height:calc(var(--sz) + 18px);padding:8px;
+ background:linear-gradient(115deg,#292821,#171919 57%,#211c17);border:1px solid #a68757;
+ box-shadow:0 10px 36px #000c,inset 0 0 0 3px #161511,inset 0 0 0 4px #725835;
+ color:#f0dfbd;font:15px/1.25 system-ui,sans-serif
+}
+#map114 .atlas782 .m114h{grid-area:h;display:flex;margin:0;gap:4px}
+#map114 .atlas782 .m114h b{flex:1;font:bold 19px Georgia,serif;letter-spacing:.025em;color:#f8d699}
+#map114 .atlas782 .m114h small{display:none}
+html body #map114>.m114.atlas782>canvas{grid-area:c;width:var(--sz);height:var(--sz);outline:1px solid #836842;border:0;justify-self:center}
+#map114 .side782{grid-area:a;display:flex;flex-direction:column;min-height:0;gap:5px}
+#map114 .side782 strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#abe2d5;font-size:14px;min-height:19px}
+#map114 .scroll782{overflow:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#9d8057 #181513}
+#map114 .atlas782 .m114t{display:block;max-height:none;overflow:visible}
+#map114 .atlas782 .m114t:empty{display:none}
+#map114 .atlas782 .m114t>div{min-height:44px;align-items:center;box-sizing:border-box}
+#map114 .atlas782 .m114f{grid-area:f;flex-wrap:wrap;margin:0;gap:3px;justify-content:stretch}
+#map114 .tools782{display:flex;gap:3px}
+html body #map114 .atlas782 button{
+ min-width:44px;min-height:44px;flex:auto;box-sizing:border-box;padding:4px 6px;touch-action:manipulation;
+ border:1px solid #806344;border-radius:2px;background:linear-gradient(#372f25,#211c17);color:#efddb8;
+ font:600 14px/1.12 system-ui,sans-serif;cursor:pointer
+}
+#map114 .atlas782 button[hidden]{display:none!important}
+html body #map114 .atlas782 nav button{display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;border:0;border-bottom:1px solid #554633;background:#13151580}
+html body #map114 .atlas782 button[aria-pressed=true]{color:#baf3df;border-color:#65988a;background:#203b36}
+html body #map114 .atlas782 button.go782{color:#201813;background:linear-gradient(#f3d59b,#c69861);font-weight:bold}
+html body #map114 .atlas782 button:disabled{opacity:.46;cursor:default}
+html body #map114 .atlas782 button:is(:focus-visible,:hover):enabled{outline:1px solid #ffd58c;outline-offset:-2px}
+#map114 .atlas782 [data-m114=x]{flex:0 0 44px}
+#map114 .atlas782 [data-soon221]{order:-1;flex-basis:100%}
+@media(max-height:500px){
+ html body #map114>.m114.atlas782{--sz:min(calc(100dvh - 24px - var(--m114-top) - var(--m114-bottom)),calc(100dvw - 244px - var(--m114-left) - var(--m114-right)));grid-template-columns:var(--sz) 206px;gap:3px 9px}
+ #map114 .atlas782 [data-soon221]{order:0;flex-basis:auto;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(orientation:portrait){
+ html body #map114>.m114.atlas782{--sz:min(60dvh,calc(100dvw - 32px));grid-template-areas:"h" "c" "a" "f";grid-template-columns:var(--sz);grid-template-rows:44px var(--sz) minmax(0,1fr) auto;height:calc(100dvh - 16px - var(--m114-top) - var(--m114-bottom))}
+ #map114 .atlas782 [data-soon221]{order:0;flex-basis:auto}
+}
+html body #map114 .atlas782 .tools782 button{font-size:13px;padding-inline:3px;flex:1 1 auto}
