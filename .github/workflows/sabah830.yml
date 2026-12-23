@@ -1,9 +1,9 @@
-name: Gece 800 kabul
+name: Sabah 830 kabul
 on:
   push:
-    branches: ['claude/gece-800']
+    branches: ['claude/sabah-830']
 concurrency:
-  group: gece800-${{ github.sha }}
+  group: sabah830-${{ github.sha }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          echo "tur=$(jq -c .tur tools/tests/gece800.json)" >> $GITHUB_OUTPUT
-          echo "yan=$(jq -c .yan tools/tests/gece800.json)" >> $GITHUB_OUTPUT
+          echo "tur=$(jq -c .tur tools/tests/sabah830.json)" >> $GITHUB_OUTPUT
+          echo "yan=$(jq -c .yan tools/tests/sabah830.json)" >> $GITHUB_OUTPUT
   tur:
     needs: plan
     if: needs.plan.outputs.tur != '[]'
@@ -38,7 +38,7 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Dene
-        run: mkdir -p qa_out; timeout 1200 python3 -u tools/tests/gece800_web.py index.html qa_out --log ${{ matrix.is }}
+        run: mkdir -p qa_out; timeout 1200 python3 -u tools/tests/sabah830_web.py index.html qa_out --log ${{ matrix.is }}
   yan:
     needs: plan
     if: needs.plan.outputs.yan != '[]'

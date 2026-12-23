@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""800 · Gece paketi: gerçek oyunda sahne turu. Kullanım: gece800_web.py oyun.html çıktı --sahne=AD [--sinif=] [--kat=] [--eski] [--log]
+"""800 · Gece paketi: gerçek oyunda sahne turu. Kullanım: sabah830_web.py oyun.html çıktı --sahne=AD [--sinif=] [--kat=] [--eski] [--log]
 Sahne: baslik, sehir, kat, savas, patron, olum, panel, hiz. Telefon kimliğiyle açılır (oyunun gerçek mobil çizim yolu). Saat sanaldır (33 ms)."""
 import base64,functools,http.server,io,json,os,sys,threading
 from playwright.sync_api import sync_playwright
@@ -33,8 +33,8 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
     c=b.new_context(viewport={'width':915,'height':412},user_agent=UA,device_scale_factor=DSF,is_mobile=True,has_touch=True,service_workers='block')
     c.route('**/*',lambda r:r.abort() if '127.0.0.1' not in r.request.url else (r.fulfill(body=HTML,content_type='text/html; charset=utf-8') if r.request.url.split('?')[0].endswith('/index.html') else r.continue_()))
-    pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:400]));pg.on('console',lambda m:js.append(m.type+': '+m.text[:600]) if (m.type=='error' and 'net::' not in m.text and '404' not in m.text) or (m.type=='warning' and any(k in m.text for k in ('800','gece','WebGLProgram','shader','ON '))) else None)
-    pg.add_init_script(INIT);pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang=tr{'&g800=0' if ESKI else ''}{'&'+PRM if PRM else ''}",wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
+    pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:400]));pg.on('console',lambda m:js.append(m.type+': '+m.text[:600]) if (m.type=='error' and 'net::' not in m.text and '404' not in m.text) or (m.type=='warning' and any(k in m.text for k in ('83','84','WebGLProgram','shader','ON '))) else None)
+    pg.add_init_script(INIT);pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang=tr{'&s830=0' if ESKI else ''}{'&'+PRM if PRM else ''}",wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
     fn=lambda s:ev('(()=>{'+s+'})()')
     AD=f"{'eski' if ESKI else 'yeni'}_{SAHNE}_{CLS}";no=[0]
     def yolla(ad,im,kal=72):
@@ -69,6 +69,6 @@ with sync_playwright() as p:
         pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=120000);pg.wait_for_timeout(int(A('bekle','2500')));dondur()
     LOAD={'cadi':['c_kivilcim','c_atestopu','c_buzhalka','c_zincir','c_kar'],'sovalye':['s_yarma','s_ezici','s_alev','s_kasirga','s_deprem']}[CLS]
     katlar=[int(x) for x in A('kat','3').split(',')]
-    exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'gece800_sahne.py')).read(),'gece800_sahne.py','exec'))
+    exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sabah830_sahne.py')).read(),'sabah830_sahne.py','exec'))
     ok('JS hatası yok',not js,str(js[:5]));b.close()
-print('gece800:','SORUN '+', '.join(hata) if hata else 'temiz');sys.exit(1 if hata else 0)
+print('sabah830:','SORUN '+', '.join(hata) if hata else 'temiz');sys.exit(1 if hata else 0)

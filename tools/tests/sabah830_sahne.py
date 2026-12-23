@@ -1,4 +1,4 @@
-"""gece800_web.py içinden çalışır: sahneler."""
+"""sabah830_web.py içinden çalışır: sahneler."""
 if SAHNE=='sehir':
     pg.wait_for_timeout(3000);dondur()
     for i,(x,z) in enumerate([(None,None),(30,26),(22,30),(40,30)]):
