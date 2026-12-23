@@ -1,3 +1,0 @@
-dal: claude/esya-kale-960
-tarih: 2026-12-23
-modül: eşya ve kale, 7 yenilik (960–969 bu oturuma ayrıldı)
