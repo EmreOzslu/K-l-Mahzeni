@@ -805,6 +805,8 @@
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 12 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
+| `x/870_dikis.js` | 870 · Dikişli Beceri (Emre, 23 Ara 2026: "iki beceriyi ocakta dikip tek yeni beceri yaparsın") | 26 |
+| `x/871_dikis_ocak.js` | 871 · Dikiş ocağı: demircide iki beceriyi tek beceriye diken tezgâh (kural 870'te). | 9 |
 | `x/875_kivilcim.js` | 875 · Kıvılcım Oku: çatırtılı, yankılı, epik (Emre, 23 Ara 2026: "cadının temel saldırısı daha elemental çıtırtı yankılı ve epik gerekli") | 12 |
 | `x/900_sinema.js` | 900 · Sinematik görüntü (gece 1/10): mevcut tek son işlem geçişine (138 keskinlik/netlik) eklenen renk derecelendirmesi. | 3 |
 | `x/902_gok.js` | 902 · Gök ve hava 2.0 (gece 2/10): yağmur, kar ve kül/kor yağışı tek çizim çağrısında, tamamen köşe gölgelendiricide. | 7 |
