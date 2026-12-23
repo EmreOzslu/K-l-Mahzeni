@@ -68,7 +68,7 @@ const NEFES804=(()=>{
  KG800.kare('804',dt=>{
   const D=KG800.D;if(!on()||!KG800.mahzen(Z)){S.k=1;D[2]=D[6]=0;if(S.ev){S.ev=0;kis(0);KG800.dip(1);KG800.isik(1);}if(M)M.visible=false;return;}
   if(!M)kur();if(S.z!==Z){S.z=Z;S.t=(Z.floor|0)<=1?17:26;S.ev=0;S.n=0;Q.length=0;S.yol=null;S.k=1;kis(0);}
-  if(!S.ev){D[2]=D[6]=0;S.k=1;KG800.dip(1);KG800.isik(1);if(uygun()&&(S.t-=dt)<=0)basla();akit(dt);return;}
+  if(!S.ev){D[2]=0;/* 815 patron girişinde lambaları kendi süresince kısar */if(S.d815>0&&performance.now()-S.d815t<220){S.k=1-.88*S.d815;D[6]=S.d815*.9;KG800.isik(S.k);const C=CEHRE678.D;for(let i=0;i<8;i++)C[(i<4?16+i:26+i)*4+3]*=S.k;akit(dt);return;}D[6]=0;S.k=1;KG800.dip(1);KG800.isik(1);if(uygun()&&(S.t-=dt)<=0)basla();akit(dt);return;}
   S.e+=dt;const ti=.86+.14*Math.sin(S.e*23+Math.sin(S.e*7)*3);
   if(S.ev===1){const f=yum(S.e/3.3);S.k=1+(.10-1)*f*(1-.0)*(f<.9?ti:1);D[2]=f*1.7;D[6]=f*(f<.9?.94+.06*ti:1);if(S.e>=3.3){S.ev=2;S.e=0;}}
   else if(S.ev===2){S.k=.10;D[2]=1.7+.2*Math.sin(S.e*2);D[6]=1;if(S.e>=S.tut)ver();}
@@ -86,5 +86,5 @@ const NEFES804=(()=>{
  if(!off){const _u=updateLights;updateLights=function(){const r=_u.apply(this,arguments);if(S.k!==1&&on()&&Z===S.z)for(const l of LP)l.intensity*=S.k;return r;};}
  /* 904'ün zemin ışık havuzları da nefesle kısılır */
  if(!off){const _r=render;render=function(){const q=S.k!==1&&typeof HAVUZ904!=='undefined'?HAVUZ904.S.nt:null;if(!q)return _r.apply(this,arguments);const v=q.value;q.value=v*S.k;try{return _r.apply(this,arguments);}finally{q.value=v;}};}
- return {S,on,isit(){if(!on())return;if(!M)kur();if(M.parent!==scene)scene.add(M);M.visible=true;},basla(){if(!S.ev)basla();},/* patron düşünce kuyu kendiliğinden verir */ver807(){if(S.ev||!on()||S.z!==Z||!M)return;S.dip=0;S.k=1;S.n++;S.yu=1;ver();},bogaz,hava,yol,k:()=>S.k};
+ return {S,on,dis815(k){S.d815=k;S.d815t=performance.now();},isit(){if(!on())return;if(!M)kur();if(M.parent!==scene)scene.add(M);M.visible=true;},basla(){if(!S.ev)basla();},/* patron düşünce kuyu kendiliğinden verir */ver807(){if(S.ev||!on()||S.z!==Z||!M)return;S.dip=0;S.k=1;S.n++;S.yu=1;ver();},bogaz,hava,yol,k:()=>S.k};
 })();

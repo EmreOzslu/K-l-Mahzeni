@@ -9,12 +9,13 @@ const HATIRA811=(()=>{
  function mat(){const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0}),U={k:{value:0},c:{value:0},y:{value:0},b:{value:1.9},t:{value:0},g:{value:0}};m.userData.u811=U;
   m.onBeforeCompile=h=>{for(const q in U)h.uniforms[q+'811']=U[q];
    h.vertexShader='varying vec3 v811;\n'+h.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nv811=(modelMatrix*vec4(transformed,1.)).xyz;');
-   h.fragmentShader=`varying vec3 v811;uniform float k811,c811,y811,b811,t811,g811;float e811=0.;
+   h.fragmentShader=`varying vec3 v811;uniform float k811,c811,y811,b811,t811,g811;float e811=0.,s811=0.;
 float r811(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 n=vec4(0.,57.,113.,170.)+dot(i,vec3(1.,57.,113.));vec4 a=fract(sin(n)*43758.5453),b=fract(sin(n+1.)*43758.5453);vec4 x=mix(a,b,f.x);vec2 y=mix(x.xz,x.yw,f.y);return mix(y.x,y.y,f.z);}
 `+h.fragmentShader.replace('float b678=0.;','float b678=.35;').replace('#include <color_fragment>',`#include <color_fragment>
  {float h8=clamp((v811.y-y811)/b811,0.,1.15),n8=r811(v811*7.+vec3(0.,-t811*.35,0.)),m8=r811(v811*19.);float a8=k811*1.75-h8*1.05-n8*.55,d8=1.32-c811*1.95-h8*.62+n8*.42;float q8=min(a8,d8);if(q8<0.)discard;
- e811=(1.-smoothstep(0.,.13,q8))*.95+(1.-smoothstep(.0,.030,abs(n8-.5)))*smoothstep(.35,.7,m8)*.62*g811;diffuseColor.rgb=vec3(.088,.083,.080)*(.40+.85*m8)*(.6+.7*n8);}`)
-    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=vec3(1.,.36,.07)*e811*2.1+vec3(.010,.009,.009);');};
+ e811=1.-smoothstep(0.,.13,q8);/* kor damarlar: iki gürültünün kesiştiği ince çizgiler */s811=(1.-smoothstep(0.,.055,abs(r811(v811*4.3+3.)-.5)*(1.+.8*m8)))*smoothstep(.30,.62,n8+.14*sin(t811*2.3+v811.y*3.))*(.45+.55*g811);diffuseColor.rgb=vec3(.088,.083,.080)*(.40+.85*m8)*(.6+.7*n8);}`)
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n ');
+   /* 678'in son satırında: gövde kömür, damarlar ve kenar kor kalır, kalabalık zeminde okunur */h.fragmentShader=h.fragmentShader.replace(' gl_FragColor.rgb=max(c6,vec3(0.));\n}',' {float f8=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));c6=c6*vec3(.42,.42,.45)+vec3(1.3,.40,.07)*(e811*1.5+s811*1.15)+vec3(.62,.30,.12)*pow(f8,2.6)*(.55+.25*g811);}gl_FragColor.rgb=max(c6,vec3(0.));\n}');};
   m.customProgramCacheKey=()=>'k811';return m;}
  /* ---- figür ---- */
  function figur(o){const g=o.g,C=CLASSES[g.cls]||CLASSES.sovalye,L=C.look;/* oyunun kendi maceracı bedenleri: sekiz sınıf, kendi silahıyla */
@@ -62,19 +63,23 @@ float r811(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 n=vec4(0.,57.
  function vurus(f){ses(1);const x=f.x+Math.sin(f.f)*.9,z=f.z+Math.cos(f.f)*.9;after(.5,()=>{if(S.t>=0){PA.emit(x,.15,z,0,1.6,0,.5,.07,[1,.6,.2],5,1,0);}});}
  /* ---- yere yazılan söz ---- */
  let YZ=null;
- function yazi(L,w,x,z){if(!YZ){const c=document.createElement('canvas');c.width=1024;c.height=256;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;
-   YZ=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,uniforms:{m:{value:t},k:{value:0},c:{value:0},t:{value:0}},
+ /* L satırlar, w genişlik; ey varsa aynı örgü yeniden yazılır. 815 patron adını da bununla yazar */
+ function yaziYap(ey,L,w,x,z,fp){let YZ=ey;const tr=typeof LANG12==='undefined'||LANG12!=='en';L=L.map(q=>q.toLocaleUpperCase(tr?'tr':'en'));if(!YZ){const c=document.createElement('canvas');c.width=1024;c.height=256;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;
+   YZ=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,uniforms:{m:{value:t},k:{value:0},c:{value:0},t:{value:0},s:{value:-1}},
     vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform sampler2D m;uniform float k,c,t;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(a,n(q*31.+9.))-.5)*.05*c*c;vec4 s=texture2D(m,u+d*vec2(1.,4.));float g=k*1.9-u.x*.75-a*.45;float al=smoothstep(0.,.10,g)*(1.-smoothstep(0.,.45,c*1.5-a*.5));float ko=1.-smoothstep(.05,.75,g);
- vec3 r=mix(vec3(.92,.80,.62),vec3(1.8,.62,.13),clamp(ko*.9+.22+.22*b+c*.8,0.,1.));float go=s.g*.80*al;float f=s.r*al;gl_FragColor=vec4(mix(vec3(.02,.015,.012),r,f),max(f,go));
+    fragmentShader:`uniform sampler2D m;uniform float k,c,t,s;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(a,n(q*31.+9.))-.5)*.05*c*c;vec4 q9=texture2D(m,u+d*vec2(1.,4.));float g=k*1.9-u.x*.75-a*.45;float al=smoothstep(0.,.10,g)*(1.-smoothstep(0.,.45,c*1.5-a*.5));float ko=1.-smoothstep(.05,.75,g);
+ vec3 r=mix(vec3(.92,.80,.62),vec3(1.8,.62,.13),clamp(ko*.9+.22+.22*b+c*.8,0.,1.));float go=q9.g*.80*al;float f=q9.r*al;if(s>=0.){float w=smoothstep(.35,.75,b*.5+a*.6);r=mix(vec3(.010,.008,.007),mix(vec3(1.5,.34,.05),vec3(2.4,1.25,.45),s*s)*(.55+.6*w),clamp(s*1.25-.18*(1.-w),0.,1.));go*=.55+.45*s;}gl_FragColor=vec4(mix(vec3(.02,.015,.012),r,f),max(f*(s>=0.?.72+.28*s:1.),go));
 #include <encodings_fragment>
 }`}));YZ.rotation.x=-Math.PI/2;YZ.renderOrder=6;YZ.name='yazi811';YZ.userData.keep12=1;YZ.frustumCulled=false;}
-  const t=YZ.material.uniforms.m.value,c=t.image,x9=c.getContext('2d');x9.setTransform(1,0,0,1,0,0);x9.globalCompositeOperation='source-over';x9.fillStyle='#000';x9.fillRect(0,0,1024,256);let f=112;const FN9=q=>`600 ${q}px Cinzel,Georgia,serif`;x9.textAlign='center';x9.textBaseline='middle';
+  const t=YZ.material.uniforms.m.value,c=t.image,x9=c.getContext('2d');x9.setTransform(1,0,0,1,0,0);x9.globalCompositeOperation='source-over';x9.fillStyle='#000';x9.fillRect(0,0,1024,256);let f=fp||112;const FN9=q=>`600 ${q}px Cinzel,Georgia,serif`;x9.textAlign='center';x9.textBaseline='middle';
   for(;f>34;f-=2){x9.font=FN9(f);if(Math.max(...L.map(s=>x9.measureText(s).width))<960)break;}
   x9.filter='none';L.forEach((s,i)=>{const y=128+(i-(L.length-1)/2)*f*1.12;x9.lineWidth=22;x9.lineJoin='round';x9.strokeStyle='rgba(0,150,0,.35)';x9.strokeText(s,512,y);x9.lineWidth=11;x9.strokeStyle='rgb(0,215,0)';x9.strokeText(s,512,y);});
   L.forEach((s,i)=>{const y=128+(i-(L.length-1)/2)*f*1.12;x9.fillStyle='rgb(255,255,0)';x9.fillText(s,512,y);});t.needsUpdate=true;
-  YZ.scale.set(w,w*.25*1.42,1);YZ.position.set(x,(gY10(x,z)||0)+.05,z);scene.add(YZ);}
+  YZ.scale.set(w,w*.25*1.42,1);YZ.position.set(x,(gY10(x,z)||0)+.05,z);scene.add(YZ);return YZ;}
+ /* söz üç dört kısa satıra bölünür: telefonda da okunur */
+ const bol=L=>{const O=[];for(const s of L){let c='';for(const w of s.split(' ')){if(c&&(c+' '+w).length>19){O.push(c);c=w;}else c=c?c+' '+w:w;}if(c)O.push(c);}return O;};
+ const yazi=(L,w,x,z)=>{const B=bol(L);YZ=yaziYap(YZ,B,w,x,z,B.length>3?88:B.length>2?108:120);};
  /* ---- ses: kül yükselir (fısıltı), taşın altından vuruş ---- */
  function ses(k){try{const c=AU.ctx;if(!c||!SET.sound)return;if(k===1){nz(.10,900,.10,2.2,null,null,.5);tone(170,.12,'triangle',.05,120);}else if(k===2){tone(52,.5,'sine',.34,34);nz(.25,190,.28,.8,60,'lowpass');}
    else if(typeof NEFES804!=='undefined'){NEFES804.hava(k===3?3.2:2.6,k===3?300:900,k===3?1500:180,.22,k===3);if(k===3){tone(110,4,'sine',.030,108);tone(164.8,4.4,'sine',.022,163);}}}catch(e){}}
@@ -112,8 +117,8 @@ void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(
    if(f.geri)r.chest.rotation.x-=.22*f.geri;if(f.hd)r.head.rotation.x+=f.hd;
    }/* yükselirken ve dökülürken kül taneleri */
    const c=f.uu.c.value,a=t-ge;if((a>0&&a<1.5||c>.02&&c<.98)&&Math.random()<dt*(MOBILE?16:34)){const u=c>.02,hy=S.h+(u?(1.75*(1-c)+.1)*(f.o.g.sc||1):Math.min(1.7,a*1.3));PN.emit(f.x+(Math.random()-.5)*.6,hy,f.z+(Math.random()-.5)*.5,(Math.random()-.5)*.5+.25,u?-.2:.7,(Math.random()-.5)*.4,.9+Math.random()*.6,.10+Math.random()*.10,[.34,.32,.30],u?.8:-.2,1,.8,.6);if(Math.random()<.5)PA.emit(f.x+(Math.random()-.5)*.5,hy,f.z+(Math.random()-.5)*.4,.2,.5+Math.random(),0,.8,.05,[1,.5,.15],-.2,1,0);}}
-  if(YZ){const u=YZ.material.uniforms;u.k.value=Math.min(1.4,Math.max(0,(t-1.5)/1.9));u.c.value=Math.max(0,Math.min(1,(t-son)/1.5));u.t.value=t;}
+  if(YZ){const u=YZ.material.uniforms;u.s.value=-1;u.k.value=Math.min(1.4,Math.max(0,(t-1.5)/1.9));u.c.value=Math.max(0,Math.min(1,(t-son)/1.5));u.t.value=t;}
   if(t>son+1.8)bitir();
  });
- return {S,on,isit(){if(on()&&KG800.mahzen(Z)&&!Z.boss)hazirla();},basla,bitir,yer,SAH};
+ return {S,on,yaziYap,figur,isit(){if(on()&&KG800.mahzen(Z)&&!Z.boss)hazirla();},basla,bitir,yer,SAH};
 })();
