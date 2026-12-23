@@ -147,5 +147,32 @@ gl_FragColor=vec4(c,k*al*w.x);
   if(!LOW)for(const e of Z.enemies)if(e.islak764>S.t&&canli(e)&&chance(.5)&&d2(e.x,e.z,P.x,P.z)<140)PN.emit(e.x+R(-.25,.25),R(.6,1.3),e.z+R(-.25,.25),0,-.3,0,.4,.07,[.25,.5,.55],7,1,0);
   /* ilk karşılaşma: bir kez, tek satır */
   if(!P.ipu764)for(const b of Z.brk)if(b.kind==='testi764'&&!b.dead&&d2(b.x,b.z,P.x,P.z)<30){P.ipu764=1;msg(`<b style="color:#e8c890">${T('Testiye vur.','Strike the jar.')}</b> ${b.k==='ayaz'?T('Ayaz suyu ve içindekini dondurur.','Frost freezes the water and whoever stands in it.'):T('Kıvılcım yağı tutuşturur, suyu çarptırır.','Sparks ignite oil and electrify water.')}`);break;}});
- return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf};
+ /* Party initial layout is host-authored. No host RNG, reaction, damage or
+    reward change. Reconnect never recreates an already used guest object. */
+ function partyLayout(z){if(!NET.host||S.z!==z||!S.m||!z?.tepL)return null;
+  return {pools:z.tepL.filter(h=>h.omur>=1e8&&(h.k===YAG||h.k===SU)).map(h=>[h.x,h.z,h.r,h.k,h.tohum]),
+   jars:z.brk.filter(b=>b.kind==='testi764'&&!b.dead).map(b=>[b.x,b.z,b.k])};
+ }
+ function partyLayoutValid(z,m){
+  if(!m||!Array.isArray(m.pools)||m.pools.length>24||!Array.isArray(m.jars)||m.jars.length>48)return false;
+  const point=a=>Number.isFinite(a[0])&&Number.isFinite(a[1])&&a[0]>=0&&a[1]>=0&&(!z||a[0]<z.W&&a[1]<z.H&&cellAt(z,Math.floor(a[0]),Math.floor(a[1]))===0);
+  if(!m.pools.every(a=>Array.isArray(a)&&a.length===5&&point(a)&&Number.isFinite(a[2])&&a[2]>=1&&a[2]<=2.3&&[YAG,SU].includes(a[3])&&Number.isFinite(a[4])&&a[4]>=0&&a[4]<1)||
+     !m.jars.every(a=>Array.isArray(a)&&a.length===3&&point(a)&&['su','yag','ayaz','kivilcim'].includes(a[2])))return false;
+  const unique=a=>new Set(a.map(b=>b[0]+','+b[1])).size===a.length;
+  return unique(m.pools)&&unique(m.jars);
+ }
+ function partyApply(z,m){
+  if(!guestNet()||S.z!==z||!S.m||z.partySync764||!partyLayoutValid(z,m))return false;
+  // Fail closed rather than undo a reaction or recreate a jar consumed before receipt.
+  if(S.L.some(h=>h.omur<1e8||h.yan||h.buz||h.zt||h.bt)||z.brk.some(b=>b.kind==='testi764'&&b.dead))return false;
+  seeded(z.seed^0x764,()=>{
+   for(let i=z.brk.length-1;i>=0;i--){const b=z.brk[i];if(b.kind==='testi764'){b.g?.parent?.remove(b.g);z.brk.splice(i,1);}}
+   S.L.length=0;S.m.count=0;
+   for(const [x,y,r,k,seed] of m.pools){const h=ekle(k,x,y,r);h.tohum=seed;yer(S.L.length-1,h);}
+   for(const [x,y,k] of m.jars)testi(z,k,x,y);
+   boya();
+  });
+  z.partySync764=true;return true;
+ }
+ return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf,partyLayout,partyLayoutValid,partyApply};
 })();

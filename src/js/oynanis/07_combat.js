@@ -391,8 +391,15 @@ function prjMesh(kind){const g=new THREE.Group();
  else{const col={cold:0x80e0ff,fire:0xff8a30,light:0xd090ff,orbcold:0x80e0ff,orbfire:0xff7a20,orblight:0xd070ff,orbphys:0xff4040}[kind]||0xffffff;mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xffffff}),g,0,0,0,.09);mesh(FXG.sph,fadeMat(col,.6),g,0,0,0,.22);g.userData.c=hexArr(col);}
  return g;}
 function spawnProj(o){netEmitFX('proj',o);o.m=prjMesh(o.kind);if(o.big)o.m.scale.setScalar(1.4);o.m.position.set(o.x,o.y||1,o.z);o.m.rotation.y=o.ang;o.vx=Math.sin(o.ang)*o.spd;o.vz=Math.cos(o.ang)*o.spd;o.hit=o.hit||new Set();o.tr=0;scene.add(o.m);SPELL282.trail(o);PROJ.push(o);return o;}
-function killProj(i){const p=PROJ[i];scene.remove(p.m);p.m.traverse(m=>m.material&&m.material.dispose());PROJ.splice(i,1);}
-function updateProj(dt){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i];p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;p.m.position.set(p.x,p.y||1,p.z);SPELL282.track(p,dt);p.tr-=dt;
+function killProj(i){const p=PROJ[i];if(!p)return;scene.remove(p.m);p.m.traverse(m=>m.material&&m.material.dispose());PROJ.splice(i,1);}
+/* Bir vuruş patronu öldürünce 90_flow10 eski düşman mermilerini anında
+   siliyor. Sabit kimlik sırası + yalnız değişen indekste arama: komşu mermi
+   silinmez, yeni doğan mermi sonraki kareye kalır. Normal sıra aynı. */
+function updateProj(dt){
+ const zone=Z,hero=P,n=PROJ.length;if(!n)return;
+ // Nested calls (if a hook ever makes one) must not reuse the active buffer.
+ const step=PROJSTEP07.length?[]:PROJSTEP07;for(let j=0;j<n;j++)step[j]=PROJ[j];
+ try{for(let j=n-1;j>=0;j--){if(Z!==zone||P!==hero)break;const p=step[j];if(!p)continue;const i=projIndex07(p,j);if(i<0)continue;p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;p.m.position.set(p.x,p.y||1,p.z);SPELL282.track(p,dt);if(Z!==zone||P!==hero)break;if(projIndex07(p,i)<0)continue;p.tr-=dt;
   if(p.tr<=0){p.tr=.03/QF;if(p.kind==='fireball'||p.kind==='ember'){PA.emit(p.x,p.y,p.z,R(-.3,.3),R(0,.5),R(-.3,.3),R(.2,.4),p.kind==='ember'?.12:p.fire282?.085:.3,pick(C_FIRE),-.5,2,-.3);}
    else if(p.kind==='spear'||p.kind==='arrowbig'||p.kind==='bone')PA.emit(p.x,p.y,p.z,0,0,0,.2,.12,[.9,.88,.8],0,0,0);
    else if(p.kind==='sword'){p.m.rotation.x+=.6;PA.emit(p.x,p.y,p.z,0,.3,0,.3,.25,pick(C_FIRE),0,0,0);}
@@ -400,20 +407,23 @@ function updateProj(dt){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i];p.x+=p
    else if(p.kind==='bolt')PA.emit(p.x+R(-.1,.1),p.y+R(-.1,.1),p.z+R(-.1,.1),0,0,0,.18,.16,pick(C_LIT),0,0,0);else if(p.m.userData.c)PA.emit(p.x,p.y,p.z,R(-.2,.2),R(-.2,.2),R(-.2,.2),.3,.15,p.m.userData.c,0,1,0);}
   if(p.own==='p'){if(p.light)DL.length<4&&0;
    let hitE=null;for(const e of Z.enemies){if(e.dead||p.hit.has(e))continue;const rr=e.r+p.r,dx=e.x-p.x,dz=e.z-p.z;if(rr>0&&Math.abs(dx)<rr&&Math.abs(dz)<rr&&dx*dx+dz*dz<rr*rr){hitE=e;break;}}
-   if(hitE){p.hit.add(hitE);if(p.expl||p.kind==='ember'){explode(p,hitE);if(p.bounce>0)bounceProj(p,hitE);else{killProj(i);}continue;}
-    dealHit(hitE,p.s,p.mult||1,{fx:p.x-p.vx,fz:p.z-p.vz,kb:3,cue262:true,arrow281:p.kind});sparks(p.x,p.y,p.z,[[1,1,.9]],5,3,.3,.08);
-    if(p.own==='p'&&ST.explAll&&!p.expl&&p.s){fireBurst(p.x,.8,p.z,.7);for(const o of Z.enemies)if(!o.dead&&o!==hitE&&dist(o.x,o.z,p.x,p.z)<1.6)dealHit(o,p.s,.35*(p.mult||1),{fx:p.x,fz:p.z,kb:2});}
-    if(p.pierce>0){p.pierce--;continue;}if(p.bounce>0){bounceProj(p,hitE);continue;}killProj(i);continue;}
-   if(hitBreakable(p.x,p.z,.4)&&!p.pierce){FOLEY281.wall(p);if(p.expl)explode(p,null);killProj(i);continue;}
-   const wall=projWall(p.x,p.z);if(wall||p.life<=0){if(wall)FOLEY281.wall(p);if(p.expl||p.kind==='ember')explode(p,null);else sparks(p.x,p.y,p.z,[[.9,.85,.7]],5,2,.3,.06);killProj(i);continue;}}
-  else{if(dist(P.x,P.z,p.x,p.z)<.42+p.r){enemyHitPlayer(p.src,p.dmg,p.el,'proj');sparks(p.x,p.y,p.z,p.m.userData.c?[p.m.userData.c]:[[1,.9,.7]],8,3,.3,.1);killProj(i);continue;}
-   if(projWall(p.x,p.z)||p.life<=0){killProj(i);continue;}}}}
+   if(hitE){p.hit.add(hitE);if(p.expl||p.kind==='ember'){explode(p,hitE);if(Z!==zone||P!==hero)break;if(projIndex07(p,i)<0)continue;if(p.bounce>0)bounceProj(p,hitE);else{killProjRef07(p,i);}continue;}
+    dealHit(hitE,p.s,p.mult||1,{fx:p.x-p.vx,fz:p.z-p.vz,kb:3,cue262:true,arrow281:p.kind});if(Z!==zone||P!==hero)break;if(projIndex07(p,i)<0)continue;sparks(p.x,p.y,p.z,[[1,1,.9]],5,3,.3,.08);
+    if(p.own==='p'&&ST.explAll&&!p.expl&&p.s){fireBurst(p.x,.8,p.z,.7);for(const o of Z.enemies)if(!o.dead&&o!==hitE&&dist(o.x,o.z,p.x,p.z)<1.6){dealHit(o,p.s,.35*(p.mult||1),{fx:p.x,fz:p.z,kb:2});if(Z!==zone||P!==hero)break;}if(Z!==zone||P!==hero)break;if(projIndex07(p,i)<0)continue;}
+    if(p.pierce>0){p.pierce--;continue;}if(p.bounce>0){bounceProj(p,hitE);continue;}killProjRef07(p,i);continue;}
+   const hitProp=hitBreakable(p.x,p.z,.4);if(Z!==zone||P!==hero)break;if(projIndex07(p,i)<0)continue;if(hitProp&&!p.pierce){FOLEY281.wall(p);if(p.expl)explode(p,null);if(Z!==zone||P!==hero)break;killProjRef07(p,i);continue;}
+   const wall=projWall(p.x,p.z);if(wall||p.life<=0){if(wall)FOLEY281.wall(p);if(p.expl||p.kind==='ember')explode(p,null);else sparks(p.x,p.y,p.z,[[.9,.85,.7]],5,2,.3,.06);if(Z!==zone||P!==hero)break;killProjRef07(p,i);continue;}}
+  else{if(dist(P.x,P.z,p.x,p.z)<.42+p.r){enemyHitPlayer(p.src,p.dmg,p.el,'proj');if(Z!==zone||P!==hero)break;if(projIndex07(p,i)<0)continue;sparks(p.x,p.y,p.z,p.m.userData.c?[p.m.userData.c]:[[1,.9,.7]],8,3,.3,.1);killProjRef07(p,i);continue;}
+   if(projWall(p.x,p.z)||p.life<=0){killProjRef07(p,i);continue;}}}}finally{step.length=0;}}
+const PROJSTEP07=[];
+function projIndex07(p,i){return PROJ[i]===p?i:PROJ.indexOf(p);}
+function killProjRef07(p,i){const j=projIndex07(p,i);if(j>=0)killProj(j);}
 function bounceProj(p,from){let best=null,bd=7;for(const e of Z.enemies){if(e.dead||p.hit.has(e))continue;const d=dist(e.x,e.z,from.x,from.z);if(d<bd){bd=d;best=e;}}
  if(!best){p.bounce=0;return;}p.bounce--;const a=Math.atan2(best.x-p.x,best.z-p.z);p.ang=a;p.vx=Math.sin(a)*p.spd;p.vz=Math.cos(a)*p.spd;p.life=Math.max(p.life,1);}
-function explode(p,direct){const ex=p.expl||p.s.p&&p.s.p.expl||1.55;const r=(p.kind==='ember'?.8:ex)*Math.sqrt(p.s.area);fireBurst(p.x,.7,p.z,p.kind==='ember'?.4:r/1.55);if(!FOLEY281.blast(p,p.s.sk.el))sfx(p.kind==='ember'?'fire':'boom');
+function explode(p,direct){const zone=Z,ex=p.expl||p.s.p&&p.s.p.expl||1.55;const r=(p.kind==='ember'?.8:ex)*Math.sqrt(p.s.area);fireBurst(p.x,.7,p.z,p.kind==='ember'?.4:r/1.55);if(!FOLEY281.blast(p,p.s.sk.el))sfx(p.kind==='ember'?'fire':'boom');
  if(p.kind!=='ember'){impactDecal(TEX.scorch,p.x,p.z,r*1.6,0xffffff,.8,18);addLight(p.x,1.2,p.z,0xff8030,3,.25);shake(.08);}
- for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,p.x,p.z)<r+e.r)dealHit(e,p.s,(p.mult||1)*(p.kind==='ember'?.4:1),{fx:p.x,fz:p.z,kb:3,noLuck:e!==direct,cue262:e===direct,arrow281:e===direct?p.kind:null});
- breakAt(p.x,p.z,r);
+ for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,p.x,p.z)<r+e.r){dealHit(e,p.s,(p.mult||1)*(p.kind==='ember'?.4:1),{fx:p.x,fz:p.z,kb:3,noLuck:e!==direct,cue262:e===direct,arrow281:e===direct?p.kind:null});if(Z!==zone)return;}
+ breakAt(p.x,p.z,r);if(Z!==zone)return;
  if(p.kind==='fireball'&&ST.asp.kivilcim){for(let k=0;k<ST.asp.kivilcim;k++)spawnProj({kind:'ember',x:p.x,z:p.z,y:.8,ang:R(0,6.28),spd:R(6,9),life:.5,own:'p',s:p.s,r:.2,pierce:0,bounce:0});}}
 /* ---------- player skills ---------- */
 function aimTarget(range){if(INP.lockE&&!INP.lockE.dead)return{x:INP.lockE.x,z:INP.lockE.z,e:INP.lockE};if(INP.mouse&&INP.mAim){const m=INP.mw;let best=null,bd=1.8;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,m.x,m.z);if(d<bd){bd=d;best=e;}}return best?{x:best.x,z:best.z,e:best}:{x:m.x,z:m.z};}

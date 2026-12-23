@@ -58,6 +58,13 @@ const suites = [
   game + 'pol49_shader_scan.cjs',
   game + 'pol49_enemy.cjs',
   game + 'pol49_affixperf.cjs',
+  game + 'v10_c1_device_report.cjs',
+  game + 'v10_projectile1053.cjs',
+  account + 'v10-c4-save-conflict-checks.mjs',
+  account + 'economy1054.test.mjs',
+  account + 'weekly1055.test.mjs',
+  account + 'v10-c5-routes.test.mjs',
+  game + 'v10_c9_switches.cjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };
