@@ -162,6 +162,11 @@ class PSys{
   this.geo.setDrawRange(0,0);
  }
 }
+/* çağrıların bir kısmı renk listesi, onaltılık renk ya da eksik boy/ömür veriyor: NaN renk siyah kare çiziyor, NaN ömür parçacığı hiç göstermiyordu.
+   emit'in kendi metni web paketleyicisinin (patch-game.mjs) çapası olduğundan süzgeç dışarıda. */
+{const _em=PSys.prototype.emit;PSys.prototype.emit=function(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity,spark){
+ if(typeof col==='number')col=[(col>>16&255)/255,(col>>8&255)/255,(col&255)/255];else if(col&&typeof col[0]!=='number'&&Array.isArray(col[0]))col=pick(col);
+ return _em.call(this,x,y,z,vx,vy,vz,life===life?life:1,size===0||size>0?size:.6,col,grav,drag,grow,opacity,spark);};}
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;
 const QF=LOW?.45:MID?.7:1,qn=n=>Math.max(1,Math.round(n*QF));
 const C_FIRE=[[1,.55,.15],[1,.75,.3],[1,.35,.08]],C_ICE=[[.6,.9,1],[.85,.97,1],[.4,.75,1]],C_LIT=[[1,.95,.5],[.8,.8,1],[1,1,.8]],C_BLOOD=[.45,.02,.02];

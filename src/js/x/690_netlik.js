@@ -16,6 +16,8 @@ const NET690={halka:null,kabuk:null,k:{value:new THREE.Vector3(0,1,0)},n:0};
   if(k){if(!k.userData.n690){k.userData.n690=1;k.userData.own=1;k.material.dispose();k.material=kabuk();k.scale.set(.82,1.2,.82);scene.add(k);}
    k.position.set(r.root.position.x,r.root.position.y+1,r.root.position.z);
    if(k.userData.c690!==P.shieldC){k.userData.c690=P.shieldC;kabuk().uniforms.c.value.copy(renk(P.shieldC));}}
+  /* düşmanın kalkanı da krem küre olarak gövdeyi örtüyordu: aynı ince kenar, amber */
+  if(Z&&Z.enemies)for(const e of Z.enemies){const q=e.shieldM;if(q&&q.parent&&!q.userData.n690){q.userData.n690=1;q.material.dispose();q.material=N.kabukE||(N.kabukE=kabuk().clone());N.kabukE.uniforms.c.value.set(0xe0a050);}}
   const h=!P.dead&&((typeof GHZ5!=='undefined'&&!!GHZ5)||P.uinv>0);if(!h&&!N.halka)return;
   const m=halka();if(m.parent!==scene)scene.add(m);m.visible=h;m.position.set(r.root.position.x,r.root.position.y+.05,r.root.position.z);if(h)m.material.opacity=.5+Math.sin(performance.now()*.008)*.2;});
  /* hüzmede kahraman boşluğu: ek çizim yok, köşe başına bir çarpım */
