@@ -1,0 +1,13 @@
+/* 704 · patron çubuğunun altında kırılabilir parçalar */
+#bb704{display:flex;gap:10px;justify-content:center;margin-top:4px}
+#bb704:empty{display:none}
+#bb704 span{flex:0 1 44%;min-width:0;opacity:.72;transition:opacity .15s}
+#bb704 b{display:block;font:700 11px/13px var(--fb76),sans-serif;color:#d9c7a3;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bb704 i{display:block;height:3px;margin-top:2px;background:#140b06;box-shadow:0 0 0 1px #000a}
+#bb704 u{display:block;height:100%;background:#c9853a}
+#bb704 .ac{opacity:1}
+#bb704 .ac b{color:#ffe2ae}
+#bb704 .ac u{background:#ffb04a}
+#bb704 .kr{opacity:.55}
+#bb704 .kr b{text-decoration:line-through;text-decoration-color:#ff6a2a;color:#a58d72}
+#bb704 .kr i{background:#5a1c0a}

@@ -1,0 +1,20 @@
+#panel .kl963{max-width:1100px;margin:0 auto;padding:12px 8px;color:#e4d3b8;font:400 14px/1.4 var(--ui,Inter),sans-serif}
+#panel .kl963 header{padding:13px 14px;border:1px solid #594730;border-radius:3px;background:radial-gradient(ellipse at 85% 20%,#35281a,#1a1613 75%);margin-bottom:14px}
+#panel .kl963 header small{font-size:10px;letter-spacing:.13em;color:#b89b6a}
+#panel .kl963 h3{font:700 24px/1.2 var(--ft76,Cinzel),Georgia,serif;margin:4px 0;color:#d4ba8a}
+#panel .kl963 header p{max-width:720px;margin:6px 0 10px;color:#c9b99d}
+#panel .kl963 h4{font:700 15px/1.3 var(--ft76,Cinzel),Georgia,serif;margin:14px 0 6px;color:#d4ba8a;padding-bottom:5px;border-bottom:1px solid #493b2d}
+#panel .kl963grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#panel .kl963row{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:linear-gradient(150deg,#241c15,#171412);border:1px solid #3d3731;border-radius:3px}
+#panel .kl963text{min-width:0;display:grid;gap:3px}
+#panel .kl963text b{font:700 14px/1.25 var(--ft76,Cinzel),Georgia,serif;color:#e0c18f}
+#panel .kl963text small{font-size:11px;color:#ab9881;overflow-wrap:anywhere}
+#panel .kl963text p{margin:0;font-size:12px;color:#d3be9c}
+#panel .kl963action{flex:0 0 auto;min-width:70px;display:grid;gap:4px;text-align:right}
+#panel .kl963action>span{font-size:11px;color:#b6a38b;max-width:100px;overflow-wrap:anywhere}
+#panel .kl963 button{min-height:44px;padding:5px 12px;touch-action:manipulation}
+#panel .kl963 button:focus-visible{outline:2px solid #b89b6a;outline-offset:2px}
+#panel .kl963empty{padding:20px;color:#c9b99d}
+@media(max-width:700px){#panel .kl963grid{grid-template-columns:1fr}#panel .kl963{padding:6px}#panel .kl963 header{padding:9px}#panel .kl963 h3{font-size:19px}}
+/* Preserve a full 44px touch target despite the native panel scale. */
+html :is(body.mob,body.tch68) #panel#panel #pBody .home617 button[data-k963-home]{min-height:calc(45px / var(--pz,1))!important;min-width:calc(45px / var(--pz,1))!important}
