@@ -410,7 +410,8 @@
         "src/js/oynanis/08_events.js",
         "src/js/cekirdek/99zz_perf11.js",
         "tools/tests/polish48_labels.cjs",
-        "ops/cloudflare/account/mobile-loot-rows.mjs"
+        "ops/cloudflare/account/mobile-loot-rows.mjs",
+        "src/js/arayuz/31_padnav.js"
       ]
     },
     "DOT-POL48-PANELS": {
