@@ -61,6 +61,13 @@ def apply_demo_poster(page, output):
     src=Path(__file__).resolve().parents[2]/"src"
     css+="\n"+(src/"css/932_konfor.css").read_text(encoding="utf-8")
     controls=(src/"js/x/932_konfor.js").read_text(encoding="utf-8")
+    css+="\n"+(src/"css/994_ipek.css").read_text(encoding="utf-8")
+    controls+="\n"+(src/"js/x/994_ipek.js").read_text(encoding="utf-8")
+    # Share only the trail renderer. Never replace demo combat or contact sampling.
+    blade=(src/"js/x/258_silah_izi.js").read_text(encoding="utf-8")
+    a,b=" function rail(i){"," function reset(a){a.head=0;"
+    assert page.count(a)==page.count(b)==blade.count(a)==blade.count(b)==1
+    page=page[:page.index(a)]+blade[blade.index(a):blade.index(b)]+page[page.index(b):]
     boundary="\n})();\n</script>\n</body>"
     assert page.count(boundary)==1 and "</script" not in controls.lower() and "</style" not in css.lower()
     page=page.replace(boundary,"\n"+controls+boundary,1)
