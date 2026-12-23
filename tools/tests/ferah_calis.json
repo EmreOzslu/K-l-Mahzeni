@@ -1,10 +1,6 @@
 [
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y4",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y8",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y12",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y14",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y16",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y18",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y22",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json y24"
+"KM_KISA=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 7; KM_KISA=1 KM_SIRA=1 python3 -u tools/tests/ferah_profil.py 7; KM_KISA=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 7; KM_KISA=1  python3 -u tools/tests/ferah_profil.py 7",
+"KM_KISA=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 3; KM_KISA=1 KM_SIRA=1 python3 -u tools/tests/ferah_profil.py 3; KM_KISA=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 3; KM_KISA=1  python3 -u tools/tests/ferah_profil.py 3",
+"KM_KISA=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 1; KM_KISA=1 KM_SIRA=1 python3 -u tools/tests/ferah_profil.py 1; KM_KISA=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 1; KM_KISA=1  python3 -u tools/tests/ferah_profil.py 1",
+"KM_KISA=1 KM_SIRA=1 python3 -u tools/tests/ferah_profil.py 4"
 ]
