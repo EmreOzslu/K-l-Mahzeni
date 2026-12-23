@@ -1,0 +1,3 @@
+dal: dot/night-combat-804
+tarih: 2026-12-23
+modül: src/js/x/850_hamle_ongorusu.js

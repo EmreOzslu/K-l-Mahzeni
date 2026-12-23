@@ -74,7 +74,7 @@ const IKI719=(()=>{
  ON.add('floor',()=>{const z=Z;if(!AK||!z||z.kind!=='dungeon'||!realFloor(z)||z.train||z.pvp||z.hand557||z.prolog10)return;const r=R7(),f=P.floor;
   if(z.floor!==r.son){r.son=z.floor;for(const i of r.iz)i.kat--;const n=r.iz.length;r.iz=r.iz.filter(i=>i.kat>0);if(n!==r.iz.length)calcStats();}
   if(!z.boss){const k=r.kuyruk.findIndex(q=>f>=q.kat);if(k>=0){const q=r.kuyruk.splice(k,1)[0],e=BY[q.id];if(e){const o=e[3+q.s];after(3.5,()=>{if(Z!==z||P.dead){r.kuyruk.push(q);return;}banner(e[1],T('Verdiğin karar döndü','Your choice returns'));say(e[1],[o[3]],'#d8c0a0');after(2.6,()=>{if(Z===z&&!P.dead){o[4]();save();}else r.kuyruk.push(q);});});}return;}}
-  if(z.boss||guestNet()||(z.ff||0)<3||z.el713)return;const h=Math.imul((z.seed||1)^(f*7193),2654435761)>>>0;if(h%100>=40)return;let L=E.filter(e=>!r.gor.includes(e[0])&&!r.kuyruk.some(q=>q.id===e[0]));if(!L.length){r.gor=[];L=E;}place(z,L[(h>>>8)%L.length][0]);},-90,'iki719');
+  if(z.boss||guestNet()||(z.ff||0)<3||(z.el713&&!z.ds767))return;const h=Math.imul((z.seed||1)^(f*7193),2654435761)>>>0;if(h%100>=40)return;let L=E.filter(e=>!r.gor.includes(e[0])&&!r.kuyruk.some(q=>q.id===e[0]));if(!L.length){r.gor=[];L=E;}place(z,L[(h>>>8)%L.length][0]);},-90,'iki719');
  XSTAT.push(add=>{const h=has('hiz')-has('agir');if(h)add('move',Math.round(h*100));});
  ON.add('preHit',(e,s,C)=>{const g=has('guc')-has('zayif');if(g)C.m*=1+g;},0,'iki719');
  ON.add('hurt',d=>{const k=has('kir')-has('kalin');return k?d*(1+k):undefined;},0,'iki719');

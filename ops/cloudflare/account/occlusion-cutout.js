@@ -9,7 +9,7 @@ const ashCut=(()=>{
   if(!m||clones.has(m)||m.transparent||!m.depthWrite||
      !(m.isMeshBasicMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshStandardMaterial))return m;
   if(patched.has(m))return patched.get(m);
-  const n=m.clone(),prev=m.onBeforeCompile,key=m.customProgramCacheKey.call(m);
+  const n=m.clone(),prev=m.onBeforeCompile,key=m.customProgramCacheKey,base=key===THREE.Material.prototype.customProgramCacheKey,ot=base?prev.toString():null;
   n.onBeforeCompile=function(s,r){
    prev.call(this,s,r);
    if(!s.vertexShader.includes('#include <project_vertex>')||!s.fragmentShader.includes('#include <clipping_planes_fragment>'))return;
@@ -35,8 +35,9 @@ if(ashCutZY.y>0.10 && ashCutZY.z>0.18 && ashCutZY.x<ashCutDepth){
  }
 }`);
   };
-  n.customProgramCacheKey=()=>key+'|ash-cut-v2';
-  patched.set(m,n);clones.add(n);return n;
+  n.customProgramCacheKey=function(){return (base?ot:key.call(this))+'|ash-cut-v2';};
+  if(prev.y671)n.onBeforeCompile.y671=prev.y671;if(prev.kr628)n.onBeforeCompile.kr628=prev.kr628;
+  patched.set(m,n);clones.add(n);if(typeof G671!=='undefined'&&G671.seen.has(m))G671.seen.set(n,G671.seen.get(m));return n;
  }
  function prepare(z){
   const excluded=keepSet21(z);
