@@ -82,7 +82,7 @@ const VIT964=(()=>{
   let t=1.4;XTICK.push(dt=>{if(G.par>0&&G.cam){G.par=Math.max(0,G.par-(dt||.016));G.cam.material.color.setScalar(.8+Math.sin(G.par*7)*.25*Math.min(1,G.par)+G.par*.35);G.yer.material.opacity=.75+G.par*.12;}
    if((t-=dt||.016)>0)return;t=1.1;if(!P||Z!==TOWN)return;try{kur();}catch(e){t=1e9;console.warn('964',e);return;}
    const r=R0(),L=acik();if(!r.g){r.g=L;return;}const y=L.filter(i=>!r.g.includes(i));if(!y.length)return;if(!G.hab){G.hab=1;msg(`<b style="color:#ffd9a0">${T('Şapelde yeni bir cam yanıyor','A new pane is lit in the chapel')}</b> · ${esc(ad(y[y.length-1])||'')}`);}
-   if(Math.hypot(P.x-Y.x,P.z-Y.z-2.5)<5.5){r.g=L;G.hab=0;G.par=2.2;sfx('unique');shake(.12);ringFx(Y.x,Y.z+2.4,4.5,0xffd9a0,.9);banner(T('Yeni cam','A new pane'),y.map(ad).filter(Boolean).slice(-3).join(' · '));}});}
+   if(Math.hypot(P.x-Y.x,P.z-Y.z-2.5)<5.5){r.g=L;G.hab=0;G.par=2.2;sfx('unique');shake(.12);ringFx(Y.x,Y.z+2.4,0xffd9a0,.3,4.5,.9);banner(T('Yeni cam','A new pane'),y.map(ad).filter(Boolean).slice(-3).join(' · '));}});}
  /* ---------- panel ---------- */
  let sec=null;
  const tarih=ms=>{try{return new Date(ms).toLocaleDateString(LANG12==='en'?'en-GB':'tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}};
@@ -93,7 +93,7 @@ const VIT964=(()=>{
     <div class="v964g">${[0,1,2,3,4].map(i=>`<div><button type="button" class="xwo v964b${sec==='b'+i?' on':''}${patron(i)?'':' yok'}" data-vit="b${i}"><b>${patron(i)?esc(bossAd(i)):T((i+1)*50+'. kat','Floor '+(i+1)*50)}</b></button><span class="v964l">${LD_LORDS.filter(l=>l.a===i).map(l=>`<button type="button" class="xwo${sec==='l'+l.id?' on':''}${lord(l)?'':' yok'}" data-vit="l${l.id}" style="--c:${hx(l.c)}" aria-label="${lord(l)?esc(l.n):T(l.a*50+l.ff+'. kat','Floor '+(l.a*50+l.ff))}"><i></i></button>`).join('')}</span></div>`).join('')}</div><small>${A.filter(i=>i[0]==='b').length}/5 ${T('patron','bosses')} · ${A.filter(i=>i[0]==='l').length}/${LD_LORDS.length} ${T('lord','lords')}</small></div></div>`;},
   bind(B){const c=B.querySelector('.v964 canvas');if(c){const X=c.getContext('2d'),on=acik().includes(sec);X.save();const w=c.width,h=c.height;if(sec[0]==='b'){X.beginPath();X.moveTo(0,h);X.lineTo(0,w*.62);X.quadraticCurveTo(w*.04,w*.2,w/2,0);X.quadraticCurveTo(w*.96,w*.2,w,w*.62);X.lineTo(w,h);X.closePath();X.clip();sahne(X,w,h,+sec[1],on);}else lordCam(X,w,h,LD_LORDS.find(l=>l.id===sec.slice(1)),on);if(on)isilti(X,0,0,w,h);X.restore();}
    B.querySelectorAll('[data-vit]').forEach(b=>b.onclick=()=>{sec=b.dataset.vit;sfx('ui_tab');renderPanel();});const v=B.querySelector('[data-vis]');if(v)v.onclick=()=>{al(+v.dataset.vis);renderPanel();};}};
- function al(a){if(!patron(a)||(NET.on&&!NET.host&&Z!==TOWN))return false;R0().isik={a,n:3,f:null};calcStats();save();sfx('buff');if(P)ringFx(P.x,P.z,1.6,[0xffa050,0x70e0ff,0xa8ff70,0xff7030,0xe080ff][a],.6);return true;}
+ function al(a){if(!patron(a)||(NET.on&&!NET.host&&Z!==TOWN))return false;R0().isik={a,n:3,f:null};calcStats();save();sfx('buff');if(P)ringFx(P.x,P.z,[0xffa050,0x70e0ff,0xa8ff70,0xff7030,0xe080ff][a],.3,1.6,.6);return true;}
  try{MUHUR780.PAN['x:vit964']='gunluk';MUHUR780.TUR.vit964='gunluk';}catch(e){}
  return{G,acik,al,kur,doku,kayit,sahne,lordCam,R0,ISIK,Y,ac(id){sec=id;openX('vit964');}};
 })();

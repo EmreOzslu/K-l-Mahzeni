@@ -820,3 +820,5 @@
 | `x/963_orste_ritim.js` | 963 · Örste ritim: Demirhane'deki örste eşyanı kendin döversin. Notalar soldaki kor çizgiye gelince vur; çekiç de vuruştan önce kalkar, yani ses kapalıyken de gözle çalınır. | 15 |
 | `x/964_vitray_gunlugu.js` | 964 · Vitray günlüğü: kuyunun doğusundaki yıkık şapel duvarında beş sivri kemerli pencere. Devrilen her bölüm patronu kendi cam sahnesini, her Kat Lordu kendi küçük camını yakar. | 21 |
 | `x/965_huysuz_silah.js` | 965 · Huysuz silah: elindeki silahla yeterince düşman devirince uyanır, adını söyler ve bir şeyler istemeye başlar. | 19 |
+| `x/966_yanlis_kuyu.js` | 966 · Yanlış duyan kuyu: Kuyu Başı'nda bir dilek fısılda. Üç kat sonra kabul olur, ama kuyu yanlış duymuştur. | 15 |
+| `x/967_duyu_takasi.js` | 967 · Duyunu takas et: kuyuya bir duyunu bırak, beş kat büyük güç al; beş kat sonra duyun geri gelir. | 5 |

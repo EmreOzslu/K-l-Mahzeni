@@ -37,5 +37,18 @@ const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname
   assert.deepEqual([r.a,r.b],[false,true],'30 düşmanda uyanır');assert.deepEqual(r.c,[9,0]);assert.deepEqual(r.d,[null,1,1],'dilek yapılınca bağ artar');assert.deepEqual(r.k,[20,0],'küsünce bağ düşer');assert.equal(r.f,0,'20 düşman sonra affeder');for(const k in r.son)assert.ok(r.son[k],k+' dileği kurulur');assert.deepEqual([r.t0,r.t1,r.x],[4,0,0],'hasar ve iksir baştan saydırır');assert.ok(r.ip);
   j("const h=P.eq.weapon.hz965;h.h='obu';h.w=null;h.kus=0;h.y=3;HUY965.dile('tabak')");await S.kat(8,9);assert.equal(j("return P.eq.weapon.hz965.w.k"),1);await S.kat(9,9);assert.deepEqual(j("const h=P.eq.weapon.hz965;return [h.w,h.kus,h.y]"),[null,20,2],'iki katta yapılmazsa küser');
   assert.equal(j("const h=P.eq.weapon.hz965;h.kus=0;h.y=5;calcStats();const f=XSTAT.length;let s=0;for(const g of XSTAT)try{g((k,v)=>{if(k==='allMore'&&v===10)s=1;});}catch(e){}return s"),1,'beş bağ %10');await S.kasaba();});
+ await bol('dilek',async()=>{
+  assert.deepEqual(j("return [YDK966.fisilda('altin'),YDK966.fisilda('hiz'),P.dilek966.w.n]"),[true,false,3],'tek dilek');
+  await S.kat(3,9);await S.kat(4,9);assert.equal(j("return P.dilek966.w.n"),1);await S.kat(5,9);assert.equal(j("return P.dilek966.w.n"),0);const n=S.ev('Z.enemies.length');j("window.pAc=0");await S.kos(9500);
+  assert.deepEqual(j("return [P.dilek966.w,P.dilek966.g.altin,YDK966.S.ne,Z.enemies.filter(e=>e.wk966).length>=5]"),[null,1,'altin',true],'üç kat sonra yanlış duyar');
+  const sum=j("return [Z.enemies.reduce((a,e)=>a+(e.wk966||0),0),PARA728.gelir(5)]");assert.ok(sum[0]<=sum[1]*.34,'alttan gelen para sınırlı');
+  for(const k of ['kilic','guc','isik','dost','sifa','hiz','ev']){j(`P.hp=ST.maxHp;YDK966.gercek('${k}',true)`);await S.kos(2800);assert.equal(j('return YDK966.S.ne'),k,k+' çalışır');}
+  assert.equal(j("return Z.enemies.some(e=>e.dev966)"),true,'dev gelir');j("P.dilek966.g.guc=1;YDK966.gercek('guc')");assert.equal(j("return P.dilek966.iz.id"),'guc','ikinci kez doğru duyar');
+  assert.equal(j("YDK966.temiz();return YDK966.S.L.length"),0);await S.kasaba();});
+ await bol('duyu',async()=>{
+  assert.equal(j("SET.sound=false;return DUYU967.ver('ses')"),false,'kapalı ses takas edilmez');
+  const r=j("const a=ST.cdr;const ok=DUYU967.ver('harita');const b=document.body.classList.contains('duyu-harita');DUYU967.geri(false);const c=document.body.classList.contains('duyu-harita');SET.sound=true;SET.sfxVol=.8;const s=DUYU967.ver('ses'),d=ON.reduce('hurt',100,{});DUYU967.geri(false);const e=ON.reduce('hurt',100,{});const k=DUYU967.ver('renk');return{ok,b,c,s,d,e,k,pal:UYR265.pal.fire,iki:DUYU967.ver('harita')}");
+  assert.deepEqual([r.ok,r.b,r.c,r.s,r.k,r.iki],[true,true,false,true,true,false]);assert.ok(Math.abs(r.d-r.e*.75)<.01,'sessizken az yara');assert.equal(r.pal,0xffffff,'uyarılar bembeyaz');
+  for(let f=3;f<8;f++)await S.kat(f,9);assert.equal(j("return P.duyu967.n"),1);await S.kat(8,9);assert.deepEqual(j("return [P.duyu967,document.body.classList.contains('duyu-renk'),UYR265.pal.fire!==0xffffff]"),[null,false,true],'beş kat sonra duyu döner');await S.kasaba();});
  assert.deepEqual([...new Set(S.err.slice(h0))],[],'sayfa hatası yok');console.log('961 kale paketi geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
