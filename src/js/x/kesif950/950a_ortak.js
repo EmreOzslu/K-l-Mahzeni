@@ -6,7 +6,8 @@ const KSF950=(()=>{
  /* özel iş konabilir mi: elle kurulu 1-2 (557), 5'li dönüm katları (713), patron, bölüm bekçisi (25), eğitim, giriş ve arena katları hariç */
  const donum=z=>!!(z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.eski955||z.kuyu||(z.el713&&!z.ds767)||(z.ff||z.floor)%5===0);
  const uygun=z=>!!(z&&z.kind==='dungeon'&&realFloor(z)&&!donum(z));
- const katUygun=f=>{const ff=floorFF(f);return ff>2&&ff%5!==0&&f<MAXFLOOR;};
+ /* sade kat: ayrıca 268'in dönüm (Diyar Bekçisi) ve güvenli oda katı değil. Av ve eski kat yalnız buralarda başlar */
+ const sade=z=>{if(!uygun(z))return false;const p=plan268(z.floor);return !p.donum&&!p.safe;};
  const tohum=(a,b)=>{let h=Math.imul((a|0)^Math.imul((b|0)+1,0x9e3779b1),0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^(h>>>16))>>>0;};
  const RNG=a=>{a=a>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
  /* hedefe yürüme uzaklığı: her açık hücrede adım sayısı (dört yön) */
@@ -48,5 +49,8 @@ const KSF950=(()=>{
  const OK=['↑','↗','→','↘','↓','↙','←','↖'];
  const ok=(dx,dz)=>{const m=camera.matrixWorld.elements,l=Math.hypot(m[0],m[2])||1,kx=m[0]/l,kz=m[2]/l,s=dx*kx+dz*kz,y=dx*kz-dz*kx;return OK[Math.round(Math.atan2(s,y)/.7854+8)%8];};
  const ses=()=>AU.ctx&&AU.ctx.state==='running'&&SET.sound&&SET.sfxVol!==0;
- return{T,acik,donum,uygun,katUygun,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
+ /* söz verilmiş ödül: eleğe (53, 415) takılmaz. Eşsiz ve İlahi yine oyunun ganimet saatine (418) bağlı; sabit verilen tek parça hariç */
+ const odul=(it,x,z,sabit)=>{if(it){it._k=1;sabit?CAD418.fixed(it,x,z):dropItem(it,x,z);}};
+ const nadir=(r,yedek)=>CAD418.ready(r)?r:yedek;
+ return{odul,nadir,T,acik,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
 })();

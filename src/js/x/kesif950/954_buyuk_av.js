@@ -3,7 +3,8 @@
       İz yatağa çıkar; dev uyuyordur, ilk vuruş iki kat değer.
    2  Canının üçte biri gidince kaçar: önüne çıkanı devirir, çıkışa koşar, aşağı atlar. Alt katta izler kanlıdır. İki kat boyunca kaçar.
    3  Üçüncü yatakta sıkışır: sırtındaki mızrakları silker, tavanı indirir. Öldüğü yerde ölür. Kupası kalıcıdır (her bölgenin devi ayrı, tüm hasar +%2).
-   Yalnız uygun katlarda (KSF950.uygun) ve tek başına oynarken; kat kurulumuna dokunmaz, kat açılınca yerleşir. Dönüm katları atlanır, iz bekler.
+   Yalnız sade katlarda (KSF950.sade) ve tek başına oynarken; kat kurulumuna dokunmaz, kat açılınca yerleşir. Aradaki dönüm ve güvenli katlarda dev durmaz,
+   kanlı izi çıkışa götürür.
    Can sınırı: kaçacağı evrede can, eşiğin altına inmez; tek vuruşta ölüp avı bitirmez. Kaçış yolu bulunamazsa 14 sn'de yine gider, kimse takılmaz.
    Kayıt: P.av954={ev,f,g,b,k,s}, P.avk954 (kupalar), P.avs954 (son av katı). Kapatma: Ayarlar ya da ?c954=0 */
 const AV954=(()=>{
@@ -20,9 +21,9 @@ const AV954=(()=>{
  function izKur(z,Y,kan){/* Y: [x,z,yön] */const n=Y.length,g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1);q.rotateX(-Math.PI/2);g.index=q.index;g.setAttribute('position',q.attributes.position);g.setAttribute('uv',q.attributes.uv);const a=new Float32Array(n*4),b=new Float32Array(n);
   Y.forEach((p,i)=>{const s=i&1?1:-1;a[i*4]=p[0]+Math.cos(p[2])*.42*s;a[i*4+1]=(typeof gY10==='function'?gY10(p[0],p[1],z)||0:0)+.045;a[i*4+2]=p[1]-Math.sin(p[2])*.42*s;a[i*4+3]=p[2]+s*.1;b[i]=i;});
   g.setAttribute('a1',new THREE.InstancedBufferAttribute(a,4));g.setAttribute('a2',new THREE.InstancedBufferAttribute(b,1));g.instanceCount=n;
-  S.U.c.value.setHex(kan?0xff3a22:0xffc476);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:Object.assign({t:{value:doku()},k:{value:kan?1:0}},S.U),transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,
+  S.U.c.value.setHex(kan?0xff3a22:0xf0a850);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:Object.assign({t:{value:doku()},k:{value:kan?1:0}},S.U),transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,
    vertexShader:'attribute vec4 a1;attribute float a2;uniform vec2 p;uniform float T;varying vec2 u;varying vec2 w;void main(){u=uv;float s=sin(a1.w),c=cos(a1.w);vec2 q=vec2(-position.x,-position.z)*1.24;vec2 r=vec2(q.x*c+q.y*s,-q.x*s+q.y*c);float d=distance(p,a1.xz);w=vec2(1.-smoothstep(5.5,10.5,d),pow(max(0.,1.-abs(fract(a2/9.-T*.42)-.5)*5.),2.));gl_Position=projectionMatrix*viewMatrix*vec4(a1.x+r.x,a1.y,a1.z+r.y,1.);}',
-   fragmentShader:'uniform sampler2D t;uniform vec3 c;uniform float k;varying vec2 u;varying vec2 w;void main(){float a=texture2D(t,u).a;if(a<.03)discard;vec3 e=mix(vec3(.035,.025,.02),vec3(.26,.015,.01),k);float i=w.y;gl_FragColor=vec4(mix(e,c*1.35,i*.85),a*mix(.30,.92,w.x)*mix(.86,1.,i));}'}));
+   fragmentShader:'uniform sampler2D t;uniform vec3 c;uniform float k;varying vec2 u;varying vec2 w;void main(){float a=texture2D(t,u).a;if(a<.03)discard;vec3 e=mix(vec3(.035,.025,.02),vec3(.26,.015,.01),k);float i=w.y;gl_FragColor=vec4(mix(e,c*.95,i*.8),a*mix(.26,.86,w.x)*mix(.86,1.,i));}'}));
   m.frustumCulled=false;m.renderOrder=3;m.name='iz954';m.userData.keep12=1;z.group.add(m);S.m=m;return m;}
  /* alan boyunca yumuşatılmış yol, aralık adımlı */
  function yolCiz(z,d,x,y,ar){const W=z.W,O=[[x,y]];let c=(y|0)*W+(x|0),v=d[c],son=-1;if(!(v>0))return null;while(v>0&&O.length<900){let b=c,u=v;const L=[c-1,c+1,c-W,c+W];/* düz gitmeyi yeğle */if(son>=0&&d[c+son]>=0&&d[c+son]<v){b=c+son;u=d[b];}else for(const n of L)if(d[n]>=0&&d[n]<u){u=d[n];b=n;}if(b===c)break;son=b-c;c=b;v=u;O.push([c%W+.5,(c/W|0)+.5]);}
@@ -33,16 +34,17 @@ const AV954=(()=>{
   for(const r of z.rooms){if(r===z.rooms[0]||r===z.exitRoom||r.w<6||r.h<6||r.k713==='v')continue;for(let t=0;t<12;t++){const x=r.x+2.5+(r.w-5)*((t*7%12)/11),y=r.y+2.5+(r.h-5)*((t*5%12)/11),k=d[(y|0)*W+(x|0)];if(!(k>14))continue;let o=1;for(let a=-2;a<=2&&o;a++)for(let c=-2;c<=2;c++)if(z.grid[((y|0)+a)*W+(x|0)+c]!==0){o=0;break;}if(!o)continue;const p=Math.min(k,75)+Math.min(30,Math.sqrt(r.w*r.h))+(ex&&dist(ex.x,ex.z,x,y)<12?-25:0);if(p>bp){bp=p;b={x,z:y,r,k};}}}return b;}
  let MZ=null;function mizrak(){if(MZ)return MZ;const c=new THREE.CylinderGeometry(1,1,1,5),k=new THREE.ConeGeometry(1,1,5),L=[];[[-.1,.2,-.5,.28,.95],[.14,.05,-.75,-.35,1.15],[-.2,-.22,-.2,.5,.8],[.08,-.42,-.95,.1,1.05],[.22,.3,-.35,-.55,.7]].forEach(([x,z,rx,rz,h],i)=>{L.push([c,x-Math.sin(rz)*h*.42,.42+h*.3,z+Math.sin(rx)*h*.42,.022,h,.022,i%2?0x6a4a2c:0x54402c,rx,rz]);L.push([c,x-Math.sin(rz)*h*.1,.14,z+Math.sin(rx)*h*.1,.05,.09,.05,0xa03a20,rx,rz]);if(i%2)L.push([k,x-Math.sin(rz)*h*.86,.42+h*.62,z+Math.sin(rx)*h*.86,.06,.2,.03,0x9a2c18,rx,rz]);});return MZ=KIR718.paint(L);}
  function dogur(z,Y,ev){const D=DEV[z.act]||DEV[0],r=rec(),e=spawnEnemy(z,D.t,Y.x,Y.z,2,{hpMul:5.4+(z.ff||1)*.06,aff:[],paceGuard07:true});if(!e)return null;
-  e.name=T(D.n[0],D.n[1]);e.av954=ev;e.aff=e.aff||[];e.guard=0;e.xpm=(e.xpm||1)*(ev===3?7:2);e.dmg*=1.05+ev*.07;e.rig.root.scale.multiplyScalar(D.s);e.r*=1.35;e.tm.w=1e9;e.tm.wa=null;e.face=Math.atan2(z.start.x-Y.x,z.start.z-Y.z)+2.4;
+  e.name=T(D.n[0],D.n[1]);e.av954=ev;e.aff=[];e.shieldT=0;e.guard=0;e.xpm=(e.xpm||1)*(ev===3?7:2);e.dmg*=1.05+ev*.07;e.rig.root.scale.multiplyScalar(D.s);e.r*=1.35;e.tm.w=1e9;e.tm.wa=null;e.face=Math.atan2(z.start.x-Y.x,z.start.z-Y.z)+2.4;
   const M=e.max;let hp=M*ESIK[ev-1];const taban=ev<3?M*ESIK[ev]:-1e9;Object.defineProperty(e,'hp',{configurable:true,enumerable:true,get:()=>hp,set:v=>{if(e.kac954)return;if(v<=taban){hp=taban;if(!e.don954)e.don954=1;}else hp=v;}});
   const m=new THREE.Mesh(mizrak(),KIR718.mt());m.position.y=.62*(e.d.sc||1);m.scale.setScalar(.92*(e.d.sc||1));m.userData.keep12=1;e.rig.yaw.add(m);S.e=e;return e;}
  /* ---------- kat ---------- */
- function kosul(z){if(!on()||!KSF950.uygun(z)||!z.seed)return 0;const r=rec(),f=z.floor;
+ function kosul(z){if(!on()||!KSF950.sade(z)||!z.seed)return 0;const r=rec(),f=z.floor;
   /* g: devin en son atladığı kat. Ölüp geri gelen aynı katta onu yine bulur; altı kattan çok geçilirse iz soğur */
-  if(r){if(r.ev===1&&f===r.f)return 1;if(r.ev>1&&f<=r.g)return 0;if(r.ev===1&&f<r.f)return 0;if(r.ev===1||f-r.g>6){P.av954=null;msg(T('Devin izi soğudu.','The beast\'s trail has gone cold.'));if(r.ev>1)return 0;}else return r.ev;}
-  if((z.ff||f)<6||z.mid)return 0;/* kovalamaca bölge patronundan önce bitsin */if(floorAct(f+4)!==z.act||(z.ff||f)>FLOORS_PER_ACT-5)return 0;const son=P.avs954;if(son!=null&&Math.abs(f-son)<5)return 0;return son==null||KSF950.tohum(z.seed,954)%100<30?1:0;}
+  if(r){if(r.ev===1&&f===r.f)return 1;if(r.ev>1&&f<=r.g)return 0;if(r.ev===1&&f<r.f)return 0;if(r.ev===1||f-r.g>9){P.av954=null;msg(T('Devin izi soğudu.','The beast\'s trail has gone cold.'));if(r.ev>1)return 0;}else return r.ev;}
+  if((z.ff||f)<6||z.mid)return 0;/* kovalamaca bölge patronundan önce bitsin */if((z.ff||f)>FLOORS_PER_ACT-9)return 0;const son=P.avs954;if(son!=null&&Math.abs(f-son)<5)return 0;return son==null||KSF950.tohum(z.seed,954)%100<30?1:0;}
  function kat(){S.z=Z;S.e=null;S.m=null;S.yol=null;S.yat=null;S.nf=0;const z=Z,r0=rec();if(!z||z.kind!=='dungeon'||!P||P.dead)return;
-  if(on()&&r0&&r0.ev>1&&realFloor(z)&&z.floor>r0.g&&!KSF950.uygun(z)){after(3,()=>{if(Z===z)msg(`<b style="color:#ff9070">${T('Kan daha aşağı iniyor.','The blood leads farther down.')}</b> ${T('Dev bu katta durmamış.','The beast did not stop here.')}`);});return;}
+  if(on()&&r0&&r0.ev>1&&realFloor(z)&&!z.boss&&!z.hand557&&z.floor>r0.g&&z.floor-r0.g<=9&&!KSF950.sade(z)){/* yatağa uygun olmayan kat: dev durmadan geçmiş, kanlı iz çıkışa götürür */const h=z.exitIt||z.exitRoom&&{x:z.exitRoom.cx+.5,z:z.exitRoom.cy+.5},yl=h&&yolCiz(z,KSF950.alan(z,h.x,h.z),z.start.x,z.start.z,1.18);if(yl&&yl.length>8)izKur(z,yl.slice(2,-1).slice(0,170),true);S.gecen=1;
+   after(3,()=>{if(Z===z)msg(`<b style="color:#ff9070">${T('Kan daha aşağı iniyor.','The blood leads farther down.')}</b> ${T('Dev bu katta durmamış, izi çıkışa gidiyor.','The beast did not stop here. Its trail runs to the way down.')}`);});return;}
   const ev=kosul(z);if(!ev)return;const Y=yatak(z);if(!Y)return;const d=KSF950.alan(z,Y.x,Y.z);let yol=yolCiz(z,d,z.start.x,z.start.z,1.18);if(!yol||yol.length<10)return;yol=yol.slice(2,-2);if(yol.length>170)yol=yol.slice(yol.length-170);
   /* yatağın çevresi boş: küçükler bu yaratığın yanında durmaz */
   for(const e of z.enemies.slice())if(!e.dead&&!e.boss&&!e.guard&&e.rar<2&&dist(e.x,e.z,Y.x,Y.z)<7.5){const q=z.rooms.find(o=>o!==Y.r&&o!==z.rooms[0]&&o.w>=5&&o.h>=5&&e.mng766==null),p=q&&randIn(z,q,1.2);if(p){e.x=p.x;e.z=p.z;e.rig.root.position.x=p.x;e.rig.root.position.z=p.z;}else{e.x+=(e.x-Y.x)*.01;}}
@@ -77,7 +79,7 @@ const AV954=(()=>{
  /* ---------- son ---------- */
  ON.add('kill',e=>{if(!e.av954)return;const z=Z,x=e.x,y=e.z,k=z.act;S.e=null;P.av954=null;P.avs954=z.floor;P.avk954=P.avk954||{};const yeni=!P.avk954[k];P.avk954[k]=(P.avk954[k]||0)+1;bigMsg(T('AV BİTTİ','THE HUNT IS OVER'),'#ffd070');
   banner(e.name,yeni?T('Kupası senin · tüm hasar +%2','Its trophy is yours · all damage +2%'):T('Bir kez daha devrildi','Brought down once more'));sfx('myth');
-  for(let i=0;i<4;i++)after(.18*i+.2,()=>{if(Z===z)dropItem(makeGear(z.alvl+2,i===0?4:i===1?3:Math.max(2,rollRarity(1.5))),x+R(-1.4,1.4),y+R(-1.4,1.4));});dropGold(Math.round(R(160,240)*(1+z.alvl*.5)),x,y);calcStats();save();},0,'av954');
+  for(let i=0;i<4;i++)after(.18*i+.2,()=>{if(Z===z)KSF950.odul(makeGear(z.alvl+3,i===0?KSF950.nadir(4,3):2),x+R(-1.4,1.4),y+R(-1.4,1.4),i===0);});dropGold(Math.round(R(160,240)*(1+z.alvl*.5)),x,y);calcStats();save();},0,'av954');
  XSTAT.push(add=>{if(P&&P.avk954&&on()){const n=Object.keys(P.avk954).length;if(n)add('allMore',2*n);}});
  ON.add('floor',()=>{try{kat();}catch(e){console.warn('954',e);}},-90,'av954');
  /* ---------- kare ---------- */

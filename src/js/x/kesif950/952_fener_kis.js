@@ -11,7 +11,7 @@ const FEN952=(()=>{
  KSF950.ayar(952,['Feneri kısma','Dim the lantern'],['Işığını kısıp uyuyanlara arkadan yaklaşırsın.','Dim your light and slip up behind sleepers.']);
  const S={on:false,k:0,t:0,cd:0,hd:null,n:0,z:null,yel:null,al:0,tt:0,err:0,ip:0,b:null,vur:0,par:0};
  /* d800'ün 22. dörtlüsü: x kısıklık, y parlama */
- if(!KG800.off)KG800.ekle('son',`if(d800[22].x>.001){float q9=smoothstep(1.7,6.6,hd+n678(w6.xz*.8)*.9),l9=dot(c6,vec3(.3,.59,.11));vec3 s9=mix(c6,vec3(l9)*vec3(.50,.68,1.),.62);c6=mix(c6,s9*mix(.95,.20,q9),d800[22].x);c6+=vec3(1.,.55,.2)*(d800[22].y*smoothstep(5.5,0.,hd)*.55);}`);
+ if(!KG800.off)KG800.ekle('son',`if(d800[22].x>.001){float q9=smoothstep(1.5,5.4,hd+n678(w6.xz*.8)*.9),l9=dot(c6,vec3(.3,.59,.11));vec3 s9=mix(c6,vec3(l9)*vec3(.48,.70,1.12),.74);c6=mix(c6,s9*mix(.92,.09,q9),d800[22].x);c6+=vec3(1.,.55,.2)*(d800[22].y*smoothstep(5.5,0.,hd)*.55);}`);
  const izin=()=>on()&&P&&!P.dead&&Z&&Z.kind==='dungeon'&&!Z.pvp&&!Z.train&&MODE==='play';
  /* habersiz mi, arkasından inebilir miyim */
  const uygunE=e=>!!e&&!e.dead&&!e.aggro&&!e.boss&&!e.guard&&!e.ally&&!e.neutral&&!e.summon&&!e.amb623&&!e.mapBoss&&!e.lord&&!e.av954&&!e.rise&&e.rig&&!(e.ledge>0);

@@ -17,7 +17,7 @@ const KAN950=(()=>{
  function geo(){if(G)return G;const c=new THREE.CylinderGeometry(1,1,1,6),r=new THREE.TorusGeometry(1,.075,5,18),s=new THREE.SphereGeometry(1,10,8),k=new THREE.ConeGeometry(1,1,6),b=new THREE.BoxGeometry(1,1,1),P0=[];
   const kf=[[c,0,-.62,0,.215,.045,.215,0x6a4a28],[r,0,-.59,0,.215,.215,.3,0xb08a4a,1.5708],[r,0,-.36,0,.212,.212,.18,0x9a7a42,1.5708],[r,0,-.2,0,.2,.2,.2,0xb08a4a,1.5708],[s,0,-.015,0,.035,.035,.035,0xd0a860],[c,0,-.46,0,.008,.012,.008,0x6a4a28],[c,0,-.47,0,.012,.36,.012,0x7a5a34,0,1.5708]];
   for(let i=0;i<9;i++){const a=i/9*6.2832;kf.push([c,Math.sin(a)*.208,-.4,Math.cos(a)*.208,.0085,.4,.0085,0xb8945a]);const m=.55;kf.push([c,Math.sin(a)*.115,-.105,Math.cos(a)*.115,.008,.255,.008,0xb8945a,Math.cos(a)*m*1.15*-1,Math.sin(a)*m*1.15]);}
-  const ks=[[s,0,0,0,.082,.078,.105,0xffd21e],[s,0,.082,.062,.056,.054,.056,0xffe050],[k,0,.078,.13,.018,.05,.018,0xff8a20,1.5708],[b,0,-.02,-.135,.05,.016,.14,0xe0a010,.35],[b,.075,.005,-.02,.016,.07,.12,0xf0b414],[b,-.075,.005,-.02,.016,.07,.12,0xf0b414],[s,.036,.095,.1,.011,.011,.011,0x100804],[s,-.036,.095,.1,.011,.011,.011,0x100804]];
+  const ks=[[s,0,0,0,.082,.078,.105,0xff9604],[s,0,.082,.062,.056,.054,.056,0xffb010],[k,0,.078,.13,.018,.05,.018,0xf04804,1.5708],[b,0,-.02,-.135,.05,.016,.14,0xc86402,.35],[b,.075,.005,-.02,.016,.07,.12,0xe07a02],[b,-.075,.005,-.02,.016,.07,.12,0xe07a02],[s,.036,.095,.1,.011,.011,.011,0x100804],[s,-.036,.095,.1,.011,.011,.011,0x100804]];
   const sr=[[c,0,0,0,.024,1.5,.024,0x5a3f26,0,.42],[c,.33,.67,0,.018,.3,.018,0x5a3f26,0,1.45],[r,.47,.665,0,.03,.03,.3,0xb08a4a]];
   return G={kf:KIR718.paint(kf),ks:KIR718.paint(ks),sr:KIR718.paint(sr)};}
  let KM=null;
@@ -56,7 +56,7 @@ const KAN950=(()=>{
  function ac(z,o){if(o.acik||Z!==z)return;o.acik=1;o.it.used=true;o.br.dead=1;for(const k of o.K)z.grid[k]=0;if(typeof FLOW!=='undefined'){FLOW=null;flowT=0;}
   z.group.remove(o.dv);const[x,y]=o.kapi;sfx('break');sfx('slam');shake(.4);smoke(x,.6,y,LOW?6:16,[.26,.22,.18],1.1,1.6);KIR718.ob(z,KIR718.geo().tas,x-o.n[0]*.5,0,y-o.n[1]*.5).scale.setScalar(.7);
   o.cok=1.05;const[a,b]=o.orta;z.lights.push({x:a,y:1.7,z:b,c:0xffb858,i:1.7,r:6});lightSort=0;
-  addChest(z,o.kose[0],o.kose[1],false);const gr=.35*(z.ff||1)/50;dropItem(makeGear(z.alvl+1,chance(.12+gr)?4:chance(.55)?3:2),a,b);dropGold(Math.round(R(50,95)*(1+z.alvl*.5)),a+o.n[0]*.8,b+o.n[1]*.8);
+  addChest(z,o.kose[0],o.kose[1],false);const gr=.35*(z.ff||1)/50;KSF950.odul(makeGear(z.alvl+2,chance(.3+gr)?KSF950.nadir(3,2):2),a,b);dropGold(Math.round(R(50,95)*(1+z.alvl*.5)),a+o.n[0]*.8,b+o.n[1]*.8);
   /* madencinin kalıntısı ve yem kesesi */
   const gk=new THREE.Group(),M=propMats(),[kx,kz]=o.kemik;gk.position.set(kx,0,kz);gk.rotation.y=Math.atan2(-o.n[0],-o.n[1])+.5;mesh(RG.sph,M.bone,gk,0,.62,-.12,.13,.15,.14);mesh(RG.box,M.bone,gk,0,.36,-.16,.26,.34,.13);mesh(RG.box,M.bone,gk,-.1,.06,.2,.08,.08,.55);mesh(RG.box,M.bone,gk,.12,.06,.16,.08,.08,.5).rotation.y=.4;mesh(RG.box,M.stoneD,gk,0,.1,-.3,.8,.2,.25);z.group.add(gk);
   inter(z,o.yem[0],o.yem[1],'yem950',T('Yem kesesi · al','Seed pouch · take'),0xffd23a,function(){if(this.used)return;this.used=true;this.g.visible=false;const k=P.kan950;if(!k)return;k.y=Math.min(6,(k.y||0)+1);sfx('unlock');S.hop=1.4;

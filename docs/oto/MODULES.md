@@ -819,3 +819,4 @@
 | `x/950b_kanarya.js` | 950 · Kanarya (Emre'nin 12. seçimi). Eski madencinin kafesli kuşu omuzdaki sırıkta taşınır. | 19 |
 | `x/952_fener_kis.js` | 952 · Feneri kıs (Emre'nin 15. seçimi). Işığını kısarsın; mahzen seni görmez, sen uyuyanların ensesine yürürsün. | 10 |
 | `x/954_buyuk_av.js` | 954 · Büyük av (Emre'nin 13. seçimi). Dev bir yaratık üç kat boyunca kovalanır. | 18 |
+| `x/955_eski_kat.js` | 955 · Külden önceki kat (Emre'nin 14. seçimi). Taşın içinde tertemiz bir kapı: mahzenin yandığı günden önceki, ışıklı hâline açılır. | 20 |
