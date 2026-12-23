@@ -816,3 +816,6 @@
 | `x/916_gok_olay.js` | 916 · V4-05'in eksik iki parçası (gece 9/10). | 6 |
 | `x/918_gece_gunduz.js` | 918 · Kasabada gece ve gündüz (gece 10/10): halkın günlük programını süren saat (clk29, 24 dk'lık gün) artık gökte de görünür. | 2 |
 | `x/920_yenilik.js` | 920 · Gece paketinin yenilikler notu: sürüm rozetine dokununca açılan listeye en üste "Gök ve Kor" bölümü eklenir (27_v103'e dokunmadan). | 2 |
+| `x/930_hamle.js` | 930 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 20 |
+| `x/931_silah_cagir.js` | 931 · Silahını çağır: silahını yere saplar, yumrukla dövüşürsün. Çağırınca silah sana döner ve yolundaki herkesi keser. | 10 |
+| `x/934_fener_firlat.js` | 934 · Feneri fırlat: fener elinden uçar, düştüğü yer yanar. Kahramanın ışığı fenerle gider: düşman ışığa koşar, sen karanlıkta kalırsın. | 7 |
