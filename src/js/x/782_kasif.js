@@ -2,7 +2,7 @@
 const KASIF782=(()=>{
  const M=MAP114, tr=t18, gold='#f4cc83', mint='#8ce1cf', ember='#ff9367', ink='#151413';
  const tiles=['#8c7356','#94795c','#907657','#897254'];
- const books=new WeakMap(), disabled=new URLSearchParams(location.search).get('kasif782')==='0';
+ const books=new WeakMap(), disabled=/(?:^|[?&])(?:c782|kasif782)=0(?:&|$)/.test(location.search);
  let book,zone,owner,ui,choice,path=[],target,active,guard=true,pinning=false,zoom=1,center,drag,points=[],replay=0,frame;
  const cell=(x,z)=>Math.floor(z)*Z.W+Math.floor(x);
  const pos=k=>({x:k%Z.W+.5,z:Math.floor(k/Z.W)+.5});
@@ -251,9 +251,22 @@ const KASIF782=(()=>{
   if(!record())return;
   const s=4.2*(cam.zoom>1.1?.8:1),x=100-P.x*s,z=100-P.z*s;
   mmc.save();mmc.beginPath();mmc.arc(100,100,91,0,Math.PI*2);mmc.clip();
+  // Gümüş yön çentikleri, canavar ve etkileşim simgelerinin dışında kalır.
+  mmc.strokeStyle='#e6bd7790';mmc.lineWidth=1.2;mmc.beginPath();
+  for(let j=0;j<24;j++){
+   const u=j*Math.PI/12,a=Math.sin(u),b=Math.cos(u),r=j%6?88:83;
+   mmc.moveTo(100+r*a,100+r*b);mmc.lineTo(100+91*a,100+91*b);
+  }
+  mmc.stroke();
   const a=book.trail;
   if(a.length>2)line(mmc,a,Math.max(0,a.length-28),s,x,z,'#ffe1a697',1.6);
   for(const p of book.pins)circle(mmc,x+p.x*s,z+p.z*s,4,mint,ink);
+  if(Z!==TOWN)for(const e of Z.enemies){
+   if(!(e.boss||e.lord||e.rar>=2)||!visible(e))continue;
+   const X=x+e.x*s,Y=z+e.z*s;
+   mmc.strokeStyle=e.boss||e.lord?ember:gold;mmc.beginPath();
+   mmc.moveTo(X,Y-7);mmc.lineTo(X+7,Y);mmc.lineTo(X,Y+7);mmc.lineTo(X-7,Y);mmc.closePath();mmc.stroke();
+  }
   if(active){
    route(mmc,active,CLK.pi,s,x,z,1.3);
    let p=active[CLK.pi];if(p){
@@ -267,11 +280,8 @@ const KASIF782=(()=>{
   }
   mmc.restore();
  }
- function draw(){
-  const c=M.cx,w=M.cv.width,W=Z.W,H=Z.H;
-  const d=w/Math.max(1,M.cv.clientWidth),s=M.s=w*.91*zoom/frame.size;
-  const ox=M.ox=w/2-(zoom>1?center.x:frame.x)*s,oy=M.oy=w/2-(zoom>1?center.z:frame.z)*s;
-  c.save();c.lineWidth=d;
+ let paper=null;
+ function terrain(c,w,W,H,s,ox,oy,d){
   const bg=c.createRadialGradient(w*.48,w*.43,w*.08,w*.5,w*.5,w*.7);
   bg.addColorStop(0,'#243339');bg.addColorStop(1,'#0c1013');c.fillStyle=bg;c.fillRect(0,0,w,w);
   const unit=s*8;
@@ -284,8 +294,27 @@ const KASIF782=(()=>{
    c.rotate(Math.PI/32);c.beginPath();c.moveTo(0,w*.467);c.lineTo(0,w*(i%4?.46:.445));c.strokeStyle='#dbba7540';c.stroke();
   }
   c.restore();
+  // Gravür taraması yalnız duvarların çevresinde görünür.
+  c.save();c.translate(w/2,w/2);
+  for(let j=0;j<8;j++){
+   c.rotate(Math.PI/4);const r=w*(j%2?.28:.41);
+   c.beginPath();c.moveTo(0,0);c.lineTo(w*.055,-w*.085);c.lineTo(0,-r);c.closePath();
+   c.fillStyle='#c8ac7609';c.fill();c.strokeStyle='#c8ac761b';c.stroke();
+  }
+  c.restore();
   const x0=Math.max(0,Math.floor(-ox/s)),x1=Math.min(W,Math.ceil((w-ox)/s));
   const z0=Math.max(0,Math.floor(-oy/s)),z1=Math.min(H,Math.ceil((w-oy)/s));
+  c.beginPath();
+  for(let z=z0;z<z1;z++)for(let x=x0;x<x1;x++){
+   const k=z*W+x;
+   if(floor(k)||!(x>0&&floor(k-1)||x+1<W&&floor(k+1)||z>0&&floor(k-W)||z+1<H&&floor(k+W)))continue;
+   const X=ox+x*s,Y=oy+z*s;
+   for(let a=0;a<s;a+=4*d){
+    c.moveTo(X+a,Y);c.lineTo(X,Y+a);
+    c.moveTo(X+s,Y+a);c.lineTo(X+a,Y+s);
+   }
+  }
+  c.strokeStyle='#d3b7864a';c.lineWidth=.75*d;c.stroke();
   for(let pass=0;pass<2;pass++){
    for(let z=z0;z<z1;z++)for(let x=x0;x<x1;x++){
     const k=z*W+x;if(!floor(k))continue;
@@ -297,10 +326,27 @@ const KASIF782=(()=>{
      c.fillStyle='#241d1833';c.fillRect(X,Y+s-d*.5,s,d*.5);c.fillRect(X+s-d*.5,Y,d*.5,s);
      c.fillStyle='#efd69b';
     }
+    if(s>10*d&&(k*11%19)<4){
+     c.beginPath();c.moveTo(X+s*.19,Y+s*.28);c.lineTo(X+s*.39,Y+s*.19);c.lineTo(X+s*.57,Y+s*.23);
+     c.strokeStyle='#443b2e52';c.stroke();
+    }
     if(!z||!floor(k-W))c.fillRect(X,Y,s+.5,d);
     if(!x||!floor(k-1))c.fillRect(X,Y,d,s+.5);
    }
   }
+ }
+ function draw(){
+  const c=M.cx,w=M.cv.width,W=Z.W,H=Z.H;
+  const d=w/Math.max(1,M.cv.clientWidth),s=M.s=w*.91*zoom/frame.size;
+  const ox=M.ox=w/2-(zoom>1?center.x:frame.x)*s,oy=M.oy=w/2-(zoom>1?center.z:frame.z)*s;
+  c.save();c.lineWidth=d;
+  // Önbellek yalnız panel açıkken yaşar. Gezinti sırasında görünür alan değişirse yenilenir.
+  if(!paper||paper.width!==w||paper.ox!==ox||paper.oy!==oy||paper.unit!==s||paper.d!==d||paper.steps!==book.distance){
+   if(!paper)paper=document.createElement('canvas');
+   paper.width=paper.height=w;paper.unit=s;paper.ox=ox;paper.oy=oy;paper.d=d;paper.steps=book.distance;
+   terrain(paper.getContext('2d'),w,W,H,s,ox,oy,d);
+  }
+  c.drawImage(paper,0,0);
   c.lineCap='round';c.lineJoin='round';
   c.setLineDash([2*d,4*d]);line(c,book.trail,0,s,ox,oy,'#fff1ca',2*d);c.setLineDash([]);
   for(const e of Z.enemies)if(visible(e)){
@@ -323,7 +369,7 @@ const KASIF782=(()=>{
    const index=Math.floor(phase*(sample.length-1)),p=sample[index];
    if(p){
     line(c,sample.slice(0,index+1),0,s,ox,oy,gold,3*d);
-    for(const e of book.events)if(e.at<=p.at&&e.at>=sample[0].at){
+    for(const e of book.events)if((phase===1||e.at<=p.at)&&e.at>=sample[0].at){
      const x=ox+e.x*s,y=oy+e.z*s;
      c.beginPath();c.moveTo(x-3*d,y-3*d);c.lineTo(x+3*d,y+3*d);c.moveTo(x+3*d,y-3*d);c.lineTo(x-3*d,y+3*d);
      c.strokeStyle=ember;c.lineWidth=2*d;c.stroke();
@@ -361,6 +407,11 @@ const KASIF782=(()=>{
   XTICK.push(()=>{if(active||runes?.visible)guide();});
   const oldMini=drawMap,oldOpen=mapOpen114,oldDraw=mapDraw114;
   drawMap=function(){const r=oldMini.apply(this,arguments);mini();return r;};
+  const close=mapClose114;
+  mapClose114=function(){
+   paper=null;drag=null;replay=0;
+   return close.apply(this,arguments);
+  };
   mapDraw114=function(){
    if(!ui||!M.on)return oldDraw.apply(this,arguments);
    if(!record()||!M.on){mapClose114();return;}
@@ -385,7 +436,9 @@ const KASIF782=(()=>{
    book.kills++;book.events.push({x:e.x,z:e.z,at:performance.now()});
    if(book.events.length>64)book.events.shift();
   },-40,'av782');
-  ON.add('hurt',n=>{if(n>0&&active)stop();},-40,'rota782');
+  ON.add('hurt',n=>{
+   if(n>0){if(active)stop();if(M.on&&Z!==TOWN)mapClose114();}
+  },-40,'rota782');
  }
  return {search,record,get book(){return book},get path(){return path},get active(){return active},get points(){return points},plan,walk,stop};
 })();
