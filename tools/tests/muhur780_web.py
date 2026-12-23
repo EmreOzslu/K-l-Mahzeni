@@ -55,8 +55,9 @@ with sync_playwright() as pw:
     # etkileşim düğmesi
     r=json.loads(p.evaluate("""s=>Q(s)""","""new Promise(async ok=>{const g=ms=>new Promise(r=>setTimeout(r,ms)),el=document.querySelector('#ctx');const far=()=>{const w=Z.inter.find(i=>/^npc/.test(i.kind));P.x=w.x;P.z=w.z+9;};
       for(const i of Z.inter)i.__h=i.hidden;const D=Z.inter.find(q=>q.kind==='npc');for(const i of Z.inter)i.hidden=i!==D;P.x=D.x;P.z=D.z+20;await g(900);const gizli=el.style.display!=='block';
-      let A=[];const ob=new MutationObserver(()=>{if(el.style.display==='block')requestAnimationFrame(()=>{if(!A.length)A=el.getAnimations({subtree:false}).filter(a=>!(a instanceof CSSAnimation)&&!(a instanceof CSSTransition)).map(a=>a.effect.getTiming().duration)})});ob.observe(el,{attributes:true,attributeFilter:['style']});
-      P.x=D.x;P.z=D.z+1.2;for(let i=0;i<60&&el.style.display!=='block';i++)await g(50);await g(700);ob.disconnect();
+      const oku=()=>el.getAnimations().filter(a=>!(a instanceof CSSAnimation)&&!(a instanceof CSSTransition));let A=[];
+      const ob=new MutationObserver(()=>{if(el.style.display==='block'&&!A.length)setTimeout(()=>{const L=oku();if(!A.length&&L.length)A=L.map(a=>a.effect.getTiming().duration)},0)});ob.observe(el,{attributes:true,attributeFilter:['style']});
+      P.x=D.x;P.z=D.z+1.2;for(let i=0;i<200&&el.style.display!=='block';i++)await g(50);await g(300);await Promise.race([Promise.all(oku().map(a=>a.finished.catch(()=>0))),g(8000)]);await g(200);ob.disconnect();
       const R=e=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom}},c=R(el),a=el.querySelector('.an780'),ar=a&&R(a),bin=[];
       for(const id of ['s0','s1','s2','s3','s4','sR','sT','f0','f1','mmw','drwb10']){const e=document.getElementById(id);if(!e||!e.offsetParent&&getComputedStyle(e).position!=='fixed')continue;const q=R(e);if(q.r-q.l<4)continue;for(const [n,k] of [['düğme',c],['ad',ar]])if(k&&Math.min(k.r,q.r)-Math.max(k.l,q.l)>3&&Math.min(k.b,q.b)-Math.max(k.t,q.t)>3)bin.push(n+' × '+id);}
       for(const i of Z.inter)i.hidden=i.__h;ok(JSON.stringify({gizli,A,c,ar,bin,ad:a&&a.textContent,ik:el.querySelector('.dm781')?.dataset.dm,W:innerWidth}))})"""))
