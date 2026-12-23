@@ -432,7 +432,9 @@
       "paths": [
         "src/js/x/772_dovus_okunur.js",
         "src/js/x/908_islak.js",
-        "tools/tests/perf45_gpu_ranges.cjs"
+        "tools/tests/perf45_gpu_ranges.cjs",
+        "src/js/x/674_perf_akis.js",
+        "tools/tests/perf45_warm_targets.cjs"
       ]
     },
     "DOT-PERF45-SIM": {
