@@ -809,7 +809,7 @@
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 12 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
-| `x/860_kopan_uzuv.js` | 860 · Kopan Uzuv: patronun kolunu koparırsın, o kolun saldırısı dövüşten çıkar, kol birkaç vuruşluk silahın olur (silah yarısı 861). | 26 |
+| `x/860_kopan_uzuv.js` | 860 · Kopan Uzuv: patronun kolunu koparırsın, o kolun saldırısı dövüşten çıkar, kol birkaç vuruşluk silahın olur (silah yarısı 861). | 28 |
 | `x/861_uzuv_silah.js` | 861 · Kopan Uzuv, silah yarısı: yerdeki uzva yürüyünce kendi silahının yerine onu tutarsın. Temel saldırı ağır, geniş bir savuruşa döner. | 8 |
 | `x/870_dikis.js` | 870 · Dikişli Beceri (Emre, 23 Ara 2026: "iki beceriyi ocakta dikip tek yeni beceri yaparsın") | 26 |
 | `x/871_dikis_ocak.js` | 871 · Dikiş ocağı: demircide iki beceriyi tek beceriye diken tezgâh (kural 870'te). | 9 |

@@ -28,7 +28,9 @@ SAHNE_=r'''
             ok(f'{t}: iki uzuv tanındı',bool(d['uz']) and len(d['uz'])==2,str(d['uz']));p0=list(d['pat'] or [])
             print('  üçgen',fn("const U=B.uz860,K=U.K;return U.L.map(u=>{const q=UZUV860.silah(K,u.d);return[u.d.k,q.say,q.tri,+q.uz.toFixed(2),K.G.index.count/3]})"),flush=True)
             if not d['uz']: continue
+            print('  704',fn("return[B.uz860.L.map(u=>[u.d.k,u.nis||0]),B.p704&&B.p704.L.map(x=>x.p.id+(x.kirik?'x':''))]"),flush=True)
             for kez in (1,2):
+                if kez==2: u0=fn("const R=B.p704,x=R&&R.L.find(x=>!x.kirik),a=B.rig.y760.geometry.index.count/3;if(!x)return null;x.hp=0;vur(.012,0);return[x.p.id,x.kirik,a,B.rig.y760.geometry.index.count/3,B.uz860.K.G.index.count/3,x.q.I.length/3,B.d.pat]");print('  parça da kırıldı',u0,flush=True);ok(f'{t}: 704 parçası kırılınca kol geri gelmedi',u0 is None or (u0[1]==1 and u0[3]<=u0[2] and u0[3]<u0[4]-u0[5]),str(u0))
                 for i in range(6):
                     ev("yanas();1");r=ev("vur(.012,1)");ev(f"adim(3,()=>{{{SAKLA}}});1")
                     if sum(u[3] for u in r)>=kez: break
@@ -42,7 +44,7 @@ SAHNE_=r'''
                     pg.wait_for_timeout(700);ev(f"adim(60,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});1")
                 d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
                 if not d['el']: ev(f"const o=UZUV860.S.L[0];o.t=1;git(o.x1,o.z1);adim(6,()=>{{{SAKLA}}});1")
-                d=durum();ok(f'{t}: ele alındı',bool(d['el']) and d['el'][0]==8,str(d['el']))
+                d=durum();ok(f'{t}: ele alındı',bool(d['el']) and d['el'][0]==8,str(d['el']));print('  nişan',fn("return P.ns705&&P.ns705.own"),flush=True)
                 g=fn("const H=UZSIL861.H,v=new THREE.Vector3(),w=new THREE.Vector3();H.g.updateWorldMatrix(true,true);v.set(0,0,0).applyMatrix4(H.g.matrixWorld);w.set(0,0,H.q.uz).applyMatrix4(H.g.matrixWorld);return[+v.distanceTo(w).toFixed(2),+Math.hypot(v.x-P.x,v.z-P.z).toFixed(2),+v.y.toFixed(2),H.w===P.rig.weapon]");ok(f'{t}: eldeki boy ve yer doğru',1.1<g[0]<2.7 and g[1]<1.2 and g[3],str(g))
                 L=[]
                 for i in range(60):
