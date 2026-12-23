@@ -13,6 +13,8 @@ SAHNE_=r'''
       window.vur=(m,wp)=>{const b=B,s=skillInst(P.load[0]);if(wp){b.wp=3;}else b.wp=0;const t=s.pk.phys+s.pk.fire+s.pk.cold+s.pk.light;b.inv11=0;b.shieldT=0;b.phT=0;const h=b.hp;dealHit(b,s,b.max*m/Math.max(1,t),{});b.hp=Math.max(b.hp,h-b.max*m);return b.uz860&&b.uz860.L.map(u=>[u.d.ad[0],+u.p.toFixed(0),u.st,u.kop]);};
       window.yanas=(q)=>{const b=B,a=q==null?.6:q;git(b.x+Math.sin(a)*2.2,b.z+Math.cos(a)*2.2);P.face=Math.atan2(b.x-P.x,b.z-P.z);};1"""
     def kat_ac(kat):
+        kat_ac0(kat);ev("__vt=Math.max(__vt,performance.now0())+50;last=__vt;FGOV.next=0;FGOV.vr=0;HS=0;SLOW=0;1")  # son gerçek kare sanal saatin önündeyse oyun donmasın
+    def kat_ac0(kat):
         if not fn('return !!window.__dur'): return kat_git(kat)
         ev("Z._e860=1;1");coz();ev(f"enterFloor({kat},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}&&!Z._e860\")&&"+W,timeout=120000);pg.wait_for_timeout(2500);dondur()
     def patron(t,kat):
