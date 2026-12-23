@@ -1,0 +1,37 @@
+name: Dövüş 770 kabul
+on:
+  push:
+    branches: ['claude/dovus-770']
+concurrency:
+  group: dovus770-${{ github.sha }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kabul:
+    strategy:
+      fail-fast: false
+      matrix:
+        is: [k-cadi, k-sovalye, b-cadi-1, b-cadi-2, b-sovalye-1, b-sovalye-2, g-cadi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Dene
+        run: |
+          mkdir -p qa_out; T="timeout 1100 python3 -u tools/tests/dovus770_web.py index.html qa_out --log"
+          case "${{ matrix.is }}" in
+            k-*) I="${{ matrix.is }}"; $T --mod=kalabalik --sinif=${I#k-} ;;
+            b-cadi-1) $T --mod=beceri --sinif=cadi --parca=1/2 ;;
+            b-cadi-2) $T --mod=beceri --sinif=cadi --parca=2/2 ;;
+            b-sovalye-1) $T --mod=beceri --sinif=sovalye --parca=1/2 ;;
+            b-sovalye-2) $T --mod=beceri --sinif=sovalye --parca=2/2 ;;
+            g-cadi) $T --mod=gorunur --sinif=cadi ;;
+          esac
