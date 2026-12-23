@@ -186,6 +186,156 @@
     "s",
     "return [GUC970.S.err,P.guc970,Z.ground.length]"
    ]
+  ],
+  "kapali": 1
+ },
+ "b5": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    5,
+    9
+   ],
+   [
+    "ev",
+    "P.guc970=null;bossRoomEnter(Z);"
+   ],
+   [
+    "bekle",
+    6000
+   ],
+   [
+    "ev",
+    "P.x=Z.arena.x;P.z=Z.arena.z+4;"
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    110
+   ],
+   [
+    "ev",
+    "const e=Z.lord.e;P.x=e.x+.6;P.z=e.z+3.4;P.face=Math.PI;e.inv11=0;e.shieldT=0;e.hp=-5;"
+   ],
+   [
+    "adim",
+    60
+   ],
+   [
+    "kare",
+    "diz"
+   ],
+   [
+    "adim",
+    40
+   ],
+   [
+    "kare",
+    "secim"
+   ],
+   [
+    "ev",
+    "Z.inter.find(i=>i.kind==='bag971').act();"
+   ],
+   [
+    "adim",
+    30
+   ],
+   [
+    "kare",
+    "bagis"
+   ],
+   [
+    "adim",
+    38
+   ],
+   [
+    "kare",
+    "selam"
+   ],
+   [
+    "adim",
+    30
+   ],
+   [
+    "kare",
+    "gidis"
+   ],
+   [
+    "olc",
+    "s",
+    "return [BAG971.S.err,P.bag971,Z.ground.length]"
+   ]
+  ]
+ },
+ "b6": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    6,
+    4
+   ],
+   [
+    "ev",
+    "P.bag971={t:'king',n:'Tırnakçı Vesta',c:0xff6a20};"
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "ev",
+    "const p=freeSpot(Z,P.x+1.6,P.z-1);for(let i=0;i<7;i++)spawnEnemy(Z,'zombie',p.x+(i%3)*.8,p.z-(i/3|0)*.8,0,{aggro:1,hpMul:3});"
+   ],
+   [
+    "adim",
+    20
+   ],
+   [
+    "ev",
+    "P.hp=ST.maxHp*.15;"
+   ],
+   [
+    "adim",
+    9,
+    "BOON_OPEN=false"
+   ],
+   [
+    "kare",
+    "inis"
+   ],
+   [
+    "adim",
+    10,
+    "BOON_OPEN=false"
+   ],
+   [
+    "kare",
+    "carpma"
+   ],
+   [
+    "adim",
+    40,
+    "BOON_OPEN=false"
+   ],
+   [
+    "kare",
+    "dovus"
+   ],
+   [
+    "olc",
+    "s",
+    "return [BAG971.S.err,P.hp/ST.maxHp,!!BAG971.S.a]"
+   ]
   ]
  }
 }
