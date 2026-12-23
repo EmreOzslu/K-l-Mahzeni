@@ -445,8 +445,8 @@ const KASIF782=(()=>{
   circle(c,0,0,10*d,'#102729',mint);
   c.beginPath();c.moveTo(0,-8*d);c.lineTo(6*d,6*d);c.lineTo(0,3*d);c.lineTo(-6*d,6*d);c.closePath();c.fillStyle='#fff8dc';c.fill();c.restore();
   if(M.pad&&M.cur)circle(c,ox+M.cur.x*s,oy+M.cur.z*s,10*d,'transparent',gold);
-  if(Z!==TOWN){
-   const label=tr('KEŞİF','EXPLORED')+'  '+frame.pct+'%';
+  {
+   const label=Z===TOWN?tr('KÜL KALESİ','ASH KEEP'):tr('KAT ','FLOOR ')+(Z.floor||1)+'   ·   '+tr('KEŞİF','EXPLORED')+'  '+frame.pct+'%';
    c.save();c.scale(d,d);c.font='bold 12px Georgia,serif';c.textAlign='left';
    const size=c.measureText(label).width+22;
    c.fillStyle='#111719ee';c.fillRect(7,7,size,27);c.fillStyle=gold;c.fillText(label,17,25);

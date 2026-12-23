@@ -56,6 +56,6 @@ html body #map114:not(.cart854) .atlas782 .tools782 button{font-size:13px;paddin
 /* Filtreli Haritacı kendi düzenini ve rota onayını kullanır. */
 #map114.cart854 .atlas782 :is(.side782,.go782,.del782){display:none!important}
 #map114:not(.cart854) .atlas782 .m114h:has(.cartToggle854:not([hidden])) b{
- min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+ display:none
 }
-#map114:not(.cart854) .atlas782 .m114h .cartToggle854{flex:0 1 auto;font-size:13px}
+#map114:not(.cart854) .atlas782 .m114h .cartToggle854{flex:1 1 auto;font-size:13px;white-space:normal}
