@@ -80815,9 +80815,9 @@ const NISAN705=(()=>{
  const kd=id=>{if(!P||!on())return 0;const d=P.ns705;return d&&d.on&&d.on[N[id].y]===id?Math.min(3,d.own[id]||1):0;};
  /* ---- parça geometrisi: patron sahnede hiç doğmadıysa gövdesi bir kez üretilir, yalnız parça saklanır ---- */
  function geom(id){
-  if(S.g[id]!==undefined)return S.g[id];const[t,p]=GOV[id],Y=YONTU760;let K=null;for(const[k,v]of Y.GEO)if(k.startsWith(t+'|')){K=v;break;}
+  if(S.g[id]!==undefined)return S.g[id];const[t,p]=GOV[id],Y=YONTU760,hd=/hale|_tac/.test(id);let K=null;/* halka biçimler telefonda da yüksek ayrıntıdan: düşükte köşeli */for(const[k,v]of Y.GEO)if(k.startsWith(t+(hd?'|1':'|'))){K=v;break;}
   if(!K){const t0=performance.now(),R0=Math.random;let h=0x51ed270b;Math.random=()=>(h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296;
-   try{const c=()=>new T.Group(),r={root:c(),body:c(),hips:c(),chest:c(),head:c(),armL:c(),armR:c(),handL:c(),handR:c(),legL:c(),legR:c(),base:{}},A=Y.TAR.get(t),B=A.iskelet(r,A),J={};for(const n in B.J)J[n]=B.J[n];const q=MOBILE||LOW?0:1,y=new Y.Yontu(J,q,A.no*31+7);A.yap(y,false);K=y.bitir(A);K.J=J;}
+   try{const c=()=>new T.Group(),r={root:c(),body:c(),hips:c(),chest:c(),head:c(),armL:c(),armR:c(),handL:c(),handR:c(),legL:c(),legR:c(),base:{}},A=Y.TAR.get(t),B=A.iskelet(r,A),J={};for(const n in B.J)J[n]=B.J[n];const q=!hd&&(MOBILE||LOW)?0:1,y=new Y.Yontu(J,q,A.no*31+7);A.yap(y,false);K=y.bitir(A);K.J=J;}
    finally{Math.random=R0;}S.ms=Math.max(S.ms,performance.now()-t0);}
   const q=PARCA704.parca(K,p);return S.g[id]=q?{g:q.g,b:Math.max(q.b[0],q.b[1],q.b[2])}:null;}
  let MT=null;let MU=null;/* 760'ın kendi malzemesi: aynı program, ek derleme yok */function mat(tul){if(tul){if(!MU){MU=YONTU760.malzeme(true);MU.emissive.setHex(0);MU.color.setRGB(.30,.36,.35);MU.opacity=.82;}return MU;}if(!MT){MT=YONTU760.malzeme(false);MT.emissive.setHex(0);}return MT;}
