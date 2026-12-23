@@ -30,7 +30,7 @@ const UZSIL861=(()=>{
  const SK={};const beceri=d=>SK[d.el]||(SK[d.el]={key:'uzuv860',n:'Kopan Uzuv',a:'arc',tags:['attack','melee'],el:d.el,anim:'uzuv860_0',cost:0,gen:0,mult:1,cd:0,p:{r:d.r,arc:d.arc,hits:1}});
  function vurus(son){const d=H.d,b=skillInst(P.load[0]);let t=0;for(const k of ELS)t+=b.pk[k]||0;const pk={};for(const k of ELS)pk[k]=0;const m=d.m*(son?4.6:2.5);if(d.el==='phys')pk.phys=t*m;else{pk.phys=t*m*.4;pk[d.el]=t*m*.6;}
   return Object.assign({},b,{sk:beceri(d),a:'arc',p:{r:d.r,arc:d.arc,hits:1},atk:true,pk,total:t*m,crit:(b.crit||0)+8,ign:d.el==='fire'?.7:b.ign,frz:(b.frz||1)*(d.el==='cold'?1.8:1),shk:d.el==='light'?.6:b.shk,stun:(b.stun||1)*(son?3:2),combo:son?2:0,uz861:1});}
- function savur(){if(P.dead||P.roll>0||P.ail.frozen>0||!Z||Z.kind==='town'||P.leap||P.dashS||P.busy>0||P.whirl||P.pend)return false;if(P.riding)dismount(true);
+ function savur(){if(P.dead||P.roll>0||P.ail.frozen>0||P.ail.stunned>0||!Z||Z.kind==='town'||P.leap||P.dashS||P.busy>0||P.whirl||P.pend)return false;if(P.riding)dismount(true);
   const son=H.n===1,t=aimTarget(son?4.5:5.5),hz=Math.max(.85,Math.min(1.35,(ST.aspd||1)));if(t)P.face=Math.atan2(t.x-P.x,t.z-P.z);
   P.act='uzuv860_'+(son?2:H.c++%2);P.actSk=beceri(H.d);P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=(son?.92:.64)/hz;P.busy=P.actDur*(son?1.02:.96);
   const dl=P.actDur*(son?.52:.43);P.actContact07=dl;P.actContactStamp07=P.actStamp;P.pend={t:dl,fn:()=>temas(son)};sfx('swing');try{nz(.26/hz,420,.16,.7,1100,'bandpass',dl*.45);}catch(x){}return true;}
