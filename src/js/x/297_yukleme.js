@@ -10,6 +10,21 @@ const LOADCARD297=(()=>{
  ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
+ const artCache297=new Map();let artFlight297=null;
+ // Two ready pictures, at most 4 MiB nominal RGBA each. An abandoned request has no job/DOM callbacks.
+ function closeArt297(){
+  const f=artFlight297;artFlight297=null;if(f){f.image.onload=f.image.onerror=null;f.image.removeAttribute('src');}
+ }
+ function requestArt297(url,q,show,fail){
+  closeArt297();const prior=artCache297.get(url);
+  if(prior){artCache297.delete(url);if(prior.complete&&prior.naturalWidth>0){artCache297.set(url,prior);show(prior);return;}}
+  const image=new Image(),f={image};artFlight297=f;image.decoding='async';image.fetchPriority='low';
+  const finish=ok=>{if(artFlight297!==f)return;artFlight297=null;image.onload=image.onerror=null;
+   if(job!==q)return;if(!ok||!image.naturalWidth){fail();return;}
+   if(image.naturalWidth*image.naturalHeight<=1048576){artCache297.set(url,image);while(artCache297.size>2)artCache297.delete(artCache297.keys().next().value);}show(image);};
+  image.onload=()=>finish(true);image.onerror=()=>finish(false);image.src=url;
+ }
+
  let prep=null,prepFlight=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
  function register(id,data){
@@ -43,10 +58,8 @@ const LOADCARD297=(()=>{
   if(prep)prep.metin(q,d,n);
   n.style.removeProperty('--load-art297');
   if(!m.art)return;
-  // Only one destination image, and never leave the player waiting for it.
-  const image=new Image();image.decoding='async';image.fetchPriority='low';
-  image.onload=()=>{if(job===q)n.style.setProperty('--load-art297','url("'+m.art+'")');};
-  image.src=m.art;
+  // Preserve the gradient and reuse the two most recent ready pictures.
+  requestArt297(m.art,q,()=>n.style.setProperty('--load-art297','url("'+m.art+'")'),()=>{credit.hidden=true;});
  }
  function release(){releaseGfx69();if(typeof IBUF!=='undefined')IBUF.i=-1;INP.lockE=null;INP.padAim=false;}
  const eligible=()=>MODE==='play'&&P&&!P.dead&&Z&&!NET.on&&!Z.pvp&&!GFX69.lost;
@@ -61,8 +74,8 @@ const LOADCARD297=(()=>{
  }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
-  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;if(prep)prep.bitti(q);
-  release();resumeFrame=true;
+  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;closeArt297();if(card)card.style.removeProperty('--load-art297');
+  try{if(prep)prep.bitti(q);}catch(e){console.warn('Zone cleanup',e);}finally{release();resumeFrame=true;}
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
  function duration(q){return q.cut?0:prep?(q.start?4200:2200):q.start?startMs:holdMs;}
