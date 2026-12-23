@@ -83153,12 +83153,15 @@ const KAFES765=(()=>{
   return h;}
  function bas(k,v){if(k==='t')kademe(+v);else if(k==='m')muhur(v);else if(k==='n')kabus();else if(k==='c')lanet(v);else if(k==='l'){U.sec=!U.sec;sfx('ui_tab');}else if(k==='r'){U.k=U.k===v?'':v;sfx('ui_tab');}
   else if(k==='g'){in_(U.k,v);return;}else if(k==='b'){const q=KOSU[U.k];if(q&&q.tablo){closePanel();after(.05,q.tablo);}return;}
-  const B=document.getElementById('pBody'),y=B?B.scrollTop:0;renderPanel();if(B)B.scrollTop=y;}
+  U.y=document.getElementById('pBody')?.scrollTop||0;renderPanel();}
  function ekle(B,panel){const core=B.querySelector('.w626core'),deck=B.querySelector('.w626deck');if(!core||!deck)return false;const eskiT=B.querySelector('.w626tier'),eskiR=B.querySelector('.w626race');if(!eskiT||!eskiR)return false;
   const a=document.createElement('section'),b=document.createElement('section');a.className='k765as';b.className='k765in';a.innerHTML=asHTML();b.innerHTML=koHTML();
   /* haftalık derinlik tablosu en altta, katlı durur */eskiR.classList.add('k765tb');eskiT.remove();deck.insertBefore(a,eskiR);deck.insertBefore(b,eskiR);panel.classList.add('kafes765');U.son=[a,b];const ar=B.querySelector('.w626art');if(ar)ar.insertAdjacentHTML('beforeend',resim());
   for(const s of [a,b])s.querySelectorAll('[data-k765]').forEach(d=>d.onclick=()=>{const i=d.dataset.k765.indexOf(':');bas(d.dataset.k765.slice(0,i),d.dataset.k765.slice(i+1));});return true;}
- {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const p=document.getElementById('panel');if(!p)return r;const kuyu=PANEL==='npc'&&NPCK==='wp'&&p.classList.contains('well626')&&on()&&acikP()&&!guestNet();if(!kuyu)p.classList.remove('kafes765');else ekle(document.getElementById('pBody'),p);}catch(e){console.warn('765 panel',e);}return r;};}
+ /* sıcak renderPanel sarılmaz: kuyu paneli çizilirken npcHTML çağrılır, ek bölüm aynı görevin sonunda (boyamadan önce) takılır */
+ let bek=0;function tak(){bek=0;try{const p=document.getElementById('panel'),B=document.getElementById('pBody');if(!p||!B)return;if(!(PANEL==='npc'&&NPCK==='wp'&&p.classList.contains('well626')&&on()&&acikP()&&!guestNet())){p.classList.remove('kafes765');return;}
+   if(B.querySelectorAll('.k765as').length)return;ekle(B,p);if(U.y!=null){B.scrollTop=U.y;U.y=null;}}catch(e){console.warn('765 panel',e);}}
+ {const _nh=npcHTML;npcHTML=function(){if(NPCK==='wp'&&!bek){bek=1;queueMicrotask(tak);}return _nh.apply(this,arguments);};}
  {const _cp=closePanel;closePanel=function(){U.sec=false;U.yk=null;document.getElementById('panel')?.classList.remove('kafes765');return _cp.apply(this,arguments);};}
  function ac(k){if(k&&KOSU[k])U.k=k;openNpc('wp');}
  /* ---------- eski kapılar ---------- */
@@ -83187,7 +83190,7 @@ const KAFES765=(()=>{
   if(U.sf){const f=U.sf;U.sf=null;if(z.floor===sfFloor(f.w)){SFR=Object.assign(f,{z,t0:performance.now(),dmg:0,kills:0,deaths:0,tot:Math.max(1,z.enemies.filter(e=>!e.dead&&!e.summon).length),fin:0});z.sefer=1;sfHud();}}
   if(U.cuk){const k=U.cuk;U.cuk=0;RUN25.pit={z,t:240,k:0,need:60+k*12,tier:k};if(k>=5){z.nm25=1;kabusKur(z);}after(.6,()=>{if(Z===z)banner(T('Çukur · Kademe ','The Pit · Rank ')+k,T('4 dk içinde ','')+RUN25.pit?.need+T(' öldürme',' kills in 4 minutes'));});}
   U.yar=0;},-5000,'kafes765b');
- {const _ef=enterFloor;enterFloor=function(){try{if(on()&&P&&Z===TOWN){const l=lanetOk()?R0().l:[];P.ktr765=l.length?{l:l.slice(),inD:0}:null;}}catch(e){}return _ef.apply(this,arguments);};}
+ ON.add('preFloor',()=>{try{if(on()&&P&&Z===TOWN){const l=lanetOk()?R0().l:[];P.ktr765=l.length?{l:l.slice(),inD:0}:null;}}catch(e){}return undefined;},5000,'kafes765i');
  ON.add('floor',()=>{const z=Z,k=P&&P.ktr765;if(!on()||!k||!Array.isArray(k.l)||!k.l.length||!realFloor(z)||yarisMi()||z.prolog10||NET.on)return;
   if(z.ktz765)return;z.ktz765=1;LANET730.kat(z,k.l);z.wq=(z.wq||0)+LANET730.yuk(k.l)*PAY;if(!k.inD){k.inD=1;after(1.6,()=>{if(Z===z)banner(T('Lanet taşları','Curse stones'),LANET730.ad(k.l));});}},-119,'kafes765');
  /* ---------- kuyudaki kafes ---------- */
