@@ -5,14 +5,15 @@ import os,sys
 B=os.path.dirname(os.path.abspath(__file__));K=open(B+'/sabah830_web.py').read();i=K.index('    exec(compile(open(');j=K.index('\n',i)
 SAHNE_KOD=r'''
 MOD=A('mod','kare')
+import atexit;atexit.register(lambda:print('JSH',json.dumps(js[:6],ensure_ascii=False)[:3000],flush=True))
 HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(MAH865.yeni(),{n:86,c:{[P.load[1]]:41,[P.load[2]]:17,[P.load[3]]:6},t:{archer:[31,'fire'],zombie:[22,'phys'],caster:[14,'cold'],hound:[9,'fire']},e:{phys:26,fire:48,cold:12,light:0},uz:58,yk:12,pu:3,ik:7,ta:2,ya:23,zn:6,mn:.12,y:{t:'brute',n:'Kabuklu Velda',f:5,g:210,e:'fire'}}),ara:9,no:%d};calcStats();return 1})()"""
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
 SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf)SAH866.kare(.033);}};"
 def bas(s): return fn("const b=document.querySelector('#rcO %s');if(!b)return 0;b.click();return 1"%s)
-def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban,ar:m.ar,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz,bit:MAH865.S.J&&MAH865.S.J.bit,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
+def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
 def oda():
     """yakını boşalt, üç ölü say, odadan odaya gezip mahkemenin kurulduğu yeri bul"""
-    return fn(SK+"__tohum(5);sk(3);MAH865.S.kk=3;MAH865.S.tot=60;for(const r of Z.rooms.slice(1)){if(r===Z.exitRoom)continue;const q=freeSpot(Z,(r.cx??(r.x+r.w/2|0))+.5,(r.cy??(r.y+r.h/2|0))+1.5);git(q.x,q.z);for(const e of Z.enemies.slice())if(Math.hypot(e.x-q.x,e.z-q.z)<17){e.dead=9;e.rig.root.visible=false;}document.querySelectorAll('.xdoor').forEach(x=>x.remove());modalClose();BOON_OPEN=false;sk(14);if(SAH866.S.J)return [Z.rooms.indexOf(r),r.w,r.h];}return null")
+    return fn(SK+"__tohum(5);sk(3);MAH865.S.kk=3;MAH865.S.tot=60;for(const r of Z.rooms.slice(1)){if(r===Z.exitRoom)continue;const q=freeSpot(Z,(r.cx??(r.x+r.w/2|0))+.5,(r.cy??(r.y+r.h/2|0))+1.5);git(q.x,q.z);for(const e of Z.enemies.slice())if(Math.hypot(e.x-q.x,e.z-q.z)<17){e.dead=9;e.rig.root.visible=false;}document.querySelectorAll('.xdoor').forEach(x=>x.remove());modalClose();BOON_OPEN=false;sk(2);MAH865.S.sus=1.7;sk(14);if(SAH866.S.J)return [Z.rooms.indexOf(r),r.w,r.h];}return null")
 def bekle_kur():
     print('ODA',oda(),flush=True)
     for _ in range(7):
