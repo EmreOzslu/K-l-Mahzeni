@@ -18,7 +18,7 @@
 | `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
 | `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 25 |
 | `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
-| `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 12 |
+| `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 13 |
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
 | `04c_glb.js` | GLB karakter modeli yuvası (GLB64 şu an boş: prosedürel rig kullanılıyor) | 0 |
 | `04d_models.js` | KayKit (CC0, Kay Lousberg) animated character models | 6 |
@@ -30,13 +30,13 @@
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 32 |
 | `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 55 |
-| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 24 |
+| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 25 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
-| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 24 |
+| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 26 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` |  | 24 |
@@ -189,7 +189,7 @@
 | `99zzz_i18n12.js` | Alfa 1.2+ · English / İngilizce (Ayarlar → Dil · başlık ekranında TR/EN) | 39 |
 | `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 15 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
-| `99zzz_perf12.js` | Alfa 1.2 · Performans | 16 |
+| `99zzz_perf12.js` | Alfa 1.2 · Performans | 18 |
 | `99zzz_rk17.js` | RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi | 9 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
 | `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 22 |
@@ -216,7 +216,7 @@
 | `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
 | `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 19 |
 | `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
-| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 28 |
+| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 29 |
 | `99zzzzzzz_hud16.js` | V7-35: HUD16 yerleşim iticisi (hudLay16, inline translate) kaldırıldı; HUD tek sabit düzen. Aşağıda yalnız Hata 9 (odak işareti). | 1 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Tek atlas: Hud, kasaba etiketleri ve mini haritada yazı tipinden bağımsız çizgi simgeleri. | 4 |
 | `99zzzzzzzz_en21.js` | EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) | 4 |
@@ -422,7 +422,7 @@
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
 | `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 15 |
 | `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 20 |
-| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 33 |
+| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 34 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 9 |
 | `x/217_tehlike_isareti.js` | 217 · Düşman yer uyarıları. Sabit sınır = tehlike alanı, dolan bölüm = süre. | 5 |
 | `x/219_darbe_sesi.js` | 219 · Teyitli temasta 8 silah ailesi × 3 ses yüzeyi. | 4 |
@@ -448,7 +448,7 @@
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 5 |
 | `x/261_dogal_postur.js` | 261 · Ağırlık taşıyan kol da yürür. Kök, kemik uzunluğu, oyun saati | 8 |
 | `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 3 |
-| `x/262_beceri_poz_baglari.js` | 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır. | 10 |
+| `x/262_beceri_poz_baglari.js` | 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır. | 11 |
 | `x/262_hasar.js` | HASAR262 · V8-03 · Gerçek hasar dökümü | 4 |
 | `x/263_kayit.js` | KAYIT263 · V8-04 · Üç kuşak kayıt yedeği ve elle geri yükleme | 4 |
 | `x/263_menzilli_beceri_pozlari.js` | 263 · Dört sınıfın ikincil becerileri. Yalnız yüklenirken poz verisi kurar. | 9 |
@@ -664,7 +664,7 @@
 | `x/608_touch_sprint.js` | 608 · Mobil Takla: kısa dokunma eski kaçış, tutunca joystick ile koşu. | 2 |
 | `x/609_social_top.js` | 609 · Üst şeritte küçük Sosyal; yazısız Menü ve görülmemiş bildirim noktası. | 6 |
 | `x/611_mobile_combat_read.js` | Mobile only: visual combat grammar. No changes to target selection or hit geometry. | 5 |
-| `x/612_mobile_selection.js` | 612 · Dokunmatik oyun alanında ganimet ve dünya isimleri. Savaş ve toplama kuralları değişmez. | 4 |
+| `x/612_mobile_selection.js` | 612 · Dokunmatik oyun alanında ganimet ve dünya isimleri. Savaş ve toplama kuralları değişmez. | 5 |
 | `x/613_mobile_skill_shades.js` | 613 · Mobile skill states and optional in-scene stone-shadow comparison. | 5 |
 | `x/614_desktop_workspace.js` | 614 · Masaüstü çalışma alanı: sabit başlık, görünür sekmeler, tek ana kaydırma. | 3 |
 | `x/615_inventory_clarity.js` | 615 · Envanter: kuşanılanlar, çanta ve karşılaştırma; seyrek işlemler tek açılır bölümde. | 3 |
@@ -756,7 +756,7 @@
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 464 |
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 12 |
 | `x/740_combat.js` | AshEngine · combat direction. Visual poses only, before equipment sampling. | 17 |
-| `x/744_gorsel_ikon.js` | 744 · Eşya resmi, tek karar yeri. Aynı eşya çanta, tezgah, yer bildirimi ve HUD'da aynı resmi alır. | 1 |
+| `x/744_gorsel_ikon.js` | 744 · Eşya resmi, tek karar yeri. Aynı eşya çanta, tezgah, yer bildirimi ve HUD'da aynı resmi alır. | 2 |
 | `x/750_cumbus.js` | 750 · Cümbüş 21 · çekirdek ve vuruş (Emre, 22 Ara: 21 öneri, "en güzel halde yap") | 11 |
 | `x/751_cumbus_olum.js` | 751 · Cümbüş 21 · ölüm ve kalabalık | 12 |
 | `x/752_cumbus_patron.js` | 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre | 22 |

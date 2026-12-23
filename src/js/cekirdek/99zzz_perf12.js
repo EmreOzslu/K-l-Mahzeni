@@ -71,12 +71,41 @@ function fineInit12(b){
   box.copy(g.boundingBox).applyMatrix4(m).getBoundingSphere(s);
   s.center.toArray(b.bounds,i*4);b.bounds[i*4+3]=s.radius+.04;
  }
+ // Contiguous instance chunks usually share a small world region. Build conservative
+ // local-space bounds once from the very same Float32 spheres used by the old test.
+ const A=b.bounds,B=b.blocks=new Float64Array(Math.ceil(n/32)*6);
+ for(let i=0,k=0;i<n;i+=32,k+=6){
+  let lx=Infinity,ly=Infinity,lz=Infinity,hx=-Infinity,hy=-Infinity,hz=-Infinity;
+  for(let j=i*4;j<Math.min(n,i+32)*4;j+=4){const x=A[j],y=A[j+1],z=A[j+2],r=A[j+3];
+   lx=Math.min(lx,x-r);ly=Math.min(ly,y-r);lz=Math.min(lz,z-r);hx=Math.max(hx,x+r);hy=Math.max(hy,y+r);hz=Math.max(hz,z+r);}
+  B[k]=lx;B[k+1]=ly;B[k+2]=lz;B[k+3]=hx;B[k+4]=hy;B[k+5]=hz;
+ }
+ // Randomly scattered source order has little block coherence. In that case
+ // keep the old scan itself instead of paying extra broad tests every frame.
+ b.blockN=32;if(B.length>6){let lx=Infinity,ly=Infinity,lz=Infinity,hx=-Infinity,hy=-Infinity,hz=-Infinity,sx=0,sz=0;
+  for(let k=0;k<B.length;k+=6){lx=Math.min(lx,B[k]);ly=Math.min(ly,B[k+1]);lz=Math.min(lz,B[k+2]);hx=Math.max(hx,B[k+3]);hy=Math.max(hy,B[k+4]);hz=Math.max(hz,B[k+5]);sx+=B[k+3]-B[k];sz+=B[k+5]-B[k+2];}
+  const spread=(sx/Math.max(1e-9,hx-lx)+sz/Math.max(1e-9,hz-lz))/(B.length/6);
+  if(!Number.isFinite(spread)||spread>1.5){b.blockN=0;b.blocks=null;}
+ }
  b.ids=new Int32Array(n).fill(-1);
  b.matrix=o.instanceMatrix.array;b.color=o.instanceColor.array;
  b.drawM=new Float32Array(b.matrix.length);b.drawC=new Float32Array(b.color.length);
  b.mv=o.instanceMatrix.version;b.cv=o.instanceColor.version;b.used=0;
 }
 const FINE12={local:new THREE.Matrix4(),fr:new THREE.Frustum()};
+// Whole-block accept/reject is only an early out. Borderline or invalid blocks
+// take the original per-sphere path, preserving the precise visible index list.
+function fineBlock12(B,k,planes){let all=true;
+ const lx=B[k],ly=B[k+1],lz=B[k+2],hx=B[k+3],hy=B[k+4],hz=B[k+5];
+ for(let p=0;p<6;p++){const f=planes[p],v=f.normal,x=v.x,y=v.y,z=v.z;
+  const lo=x*(x>=0?lx:hx)+y*(y>=0?ly:hy)+z*(z>=0?lz:hz)+f.constant;
+  const hi=x*(x>=0?hx:lx)+y*(y>=0?hy:ly)+z*(z>=0?hz:lz)+f.constant;
+  if(!Number.isFinite(lo)||!Number.isFinite(hi))return 0;
+  const e=1e-7*(1+Math.abs(x)*Math.max(Math.abs(lx),Math.abs(hx))+Math.abs(y)*Math.max(Math.abs(ly),Math.abs(hy))+Math.abs(z)*Math.max(Math.abs(lz),Math.abs(hz))+Math.abs(f.constant));
+  if(hi < -e)return -1;if(lo<e)all=false;
+ }
+ return all?1:0;
+}
 function fineDraw12(b,pm){
  const o=b.o;
  if(!o.visible||!o.parent)return;
@@ -94,6 +123,7 @@ function fineDraw12(b,pm){
  const planes=FINE12.fr.setFromProjectionMatrix(FINE12.local.multiplyMatrices(pm,o.matrixWorld)).planes;
  const A=b.bounds,ids=b.ids;
  let n=0,lo=b.n,hi=-1;
+ if(!b.blockN){
  outer:for(let i=0,j=0;i<b.n;i++,j+=4){
   const x=A[j],y=A[j+1],z=A[j+2],r=-A[j+3];
   for(let p=0;p<6;p++){
@@ -106,6 +136,20 @@ function fineDraw12(b,pm){
    for(let l=0;l<3;l++)b.drawC[3*n+l]=b.color[3*i+l];
   }
   n++;
+ }
+ }else for(let base=0,k=0;base<b.n;base+=b.blockN,k+=6){
+  const inside=fineBlock12(b.blocks,k,planes);if(inside<0)continue;
+  const end=Math.min(b.n,base+b.blockN);
+  outer:for(let i=base,j=base*4;i<end;i++,j+=4){
+   if(!inside){const x=A[j],y=A[j+1],z=A[j+2],r=-A[j+3];
+    for(let p=0;p<6;p++){const f=planes[p],v=f.normal;if(v.x*x+v.y*y+v.z*z+f.constant<r)continue outer;}}
+   if(n>=b.used||ids[n]!==i){
+    ids[n]=i;if(n<lo)lo=n;hi=n;
+    for(let l=0;l<16;l++)b.drawM[16*n+l]=b.matrix[16*i+l];
+    for(let l=0;l<3;l++)b.drawC[3*n+l]=b.color[3*i+l];
+   }
+   n++;
+  }
  }
  b.used=n;b.active=true;o.count=n;
  if(!n){o.visible=false;return;}

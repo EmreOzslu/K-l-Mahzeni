@@ -12,14 +12,18 @@ function esyaSiluet744(it){
 function esyaIkon744(it){
  const sil=esyaSiluet744(it);
  if(it?.kind==='gear'&&!it.unid){
-  const tam=KMI548.exact(it);if(tam)return KMI548.draw(tam,it,sil);
-  const secili=KMI548.selected(it);
+  // A single synchronous icon resolution: no cross-item/cache lifetime.
+  const secili=KMI548.selected(it),tam=KMI548.exact(it,secili);if(tam)return KMI548.draw(tam,it,sil);
   const ozel=it.uid||it.rar>=4||(typeof kmEmanetActive520==='function'&&kmEmanetActive520(it))||KMLOWER546.currentId?.(it,it.slot);
+  let base,baseKnown=false;
   if(!ozel){
-   const a=secili?null:KMART556.find(it);if(a)return KMART556.draw(a,it,sil);
-   const b=KMART554.find(it);if(b)return KMART554.draw(b,it,sil);
+   // 556 → 554 → 548 family share the same base lookup, but exact or
+   // unique paths still do no unnecessary catalogue scan.
+   base=baseOf(it.base)??null;baseKnown=true;
+   const a=secili?null:KMART556.find(it,base);if(a)return KMART556.draw(a,it,sil);
+   const b=KMART554.find(it,base);if(b)return KMART554.draw(b,it,sil);
   }
-  const aile=secili?null:KMI548.family(it);if(aile)return KMI548.draw(aile,it,sil);
+  const aile=secili?null:baseKnown?KMI548.family(it,base):KMI548.family(it);if(aile)return KMI548.draw(aile,it,sil);
  }
  const k=KMCATEGORY552.from(it);
  return k&&KMCATEGORY552.has(k[0])?KMCATEGORY552.draw(k[0],k[1],sil):'<span class="g744" aria-hidden="true"><span class="g744-b">'+sil+'</span></span>';

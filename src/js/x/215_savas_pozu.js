@@ -6,18 +6,23 @@
  // genuine reversal, not at every intermediate key. Keep the old clips as-is.
  const oldPose253=poseAt;
  function tangent253(a,b){return a*b>0?2*a*b/(a+b):0;}
- poseAt=function(keys,t){
+ function field253(f,p,n,prev,next,s,da,db,h0,h1,h2,h3){
+  const x=p[f]||0,y=n[f]||0,m=(y-x)/s;
+  const v=prev?tangent253((x-(prev[1][f]||0))/da,m):0;
+  const w=next?tangent253(m,((next[1][f]||0)-y)/db):0;
+  return h0*x+h1*v+h2*y+h3*w;
+ }
+ poseAt=function(keys,t,target){
   if(!keys.cont253)return oldPose253.apply(this,arguments);
   let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;
   const [a,p]=keys[i],[b,n]=keys[i+1],s=b-a,k=clamp((t-a)/s,0,1),q=k*k,c=q*k;
-  const prev=keys[i-1],next=keys[i+2],out={};
-  for(const f of AF){
-   const x=p[f]||0,y=n[f]||0,m=(y-x)/s;
-   const v=prev?tangent253((x-(prev[1][f]||0))/(a-prev[0]),m):0;
-   const w=next?tangent253(m,((next[1][f]||0)-y)/(next[0]-b)):0;
-   out[f]=(2*c-3*q+1)*x+(c-2*q+k)*s*v+(-2*c+3*q)*y+(c-q)*s*w;
-  }
-  for(const f of ['aL','aR','aLz','aRz'])if(p[f]===undefined&&n[f]===undefined)out[f]=undefined;
+  const prev=keys[i-1],next=keys[i+2],da=prev?a-prev[0]:0,db=next?next[0]-b:0;
+  // Aynı kübik katsayılar tüm alanlara ortak; çarpım ve toplama sırası aynı.
+  const h0=2*c-3*q+1,h1=(c-2*q+k)*s,h2=-2*c+3*q,h3=(c-q)*s;
+  if(target==='chY')return field253('chY',p,n,prev,next,s,da,db,h0,h1,h2,h3);
+  const out=target&&typeof target==='object'?target:{};
+  for(const f of AF)out[f]=field253(f,p,n,prev,next,s,da,db,h0,h1,h2,h3);
+  for(let j=0;j<4;j++){const f=AF[j];if(p[f]===undefined&&n[f]===undefined)out[f]=undefined;}
   return out;
  };
  const basic={sovalye:'s_yarma',bekci:'z_savur',dansci:'y_kesik',rahibe:'m_durtus',

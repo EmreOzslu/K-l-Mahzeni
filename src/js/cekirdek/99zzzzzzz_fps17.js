@@ -111,7 +111,13 @@ function cat17(L){let n=0;for(const g of L)n+=g.attributes.position.count;const 
 /* ---- warm17: program + doku ön yükleme ---- */
 function lights17(){const L=[];scene.traverseVisible(o=>{if(o.isLight)L.push(o);});return FPS17.lights=L;}
 function tex17(o,set){o.traverse(x=>{const ms=x.material?(Array.isArray(x.material)?x.material:[x.material]):null;if(!ms)return;for(const m of ms)for(const k in m){const v=m[k];if(v&&v.isTexture&&v.image)set.add(v);}});}
-function upTex17(set){for(const t of set){try{renderer.initTexture(t);}catch(e){}}}
+function upTex17(set){for(const t of set){let same=false;
+ // initTexture in r147 binds and unbinds even an unchanged uploaded 2D texture.
+ // Consult this renderer's own resource record; new versions/contexts/disposed
+ // textures and dynamic or special targets still follow its native upload path.
+ if(String(THREE.REVISION)==='147'&&t?.isTexture&&!t.isVideoTexture&&!t.isCubeTexture&&!t.isRenderTargetTexture&&!t.isDepthTexture&&!t.isData3DTexture&&!t.isDataArrayTexture&&!t.isCompressedTexture){try{const p=renderer.properties.get(t);same=p.__webglInit===true&&!!p.__webglTexture&&p.__version===t.version;}catch(e){}}
+ if(!same)try{renderer.initTexture(t);}catch(e){}
+}}
 function warmRig17(r){/* yalnız bu iskelet: sahnenin ışıklarıyla geçici sahne (ebeveyn değişmez) */
  try{if(!renderer||!scene||!camera||!r||!r.root)return;const ts=FPS17.ts||(FPS17.ts=new THREE.Scene());ts.fog=scene.fog;ts.environment=scene.environment;ts.background=null;
   ts.children=(FPS17.lights||lights17()).concat([r.root]);renderer.compile(ts,camera);ts.children=[];const s=new Set();tex17(r.root,s);upTex17(s);}catch(e){if(FPS17.ts)FPS17.ts.children=[];}}

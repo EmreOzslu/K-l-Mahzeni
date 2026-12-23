@@ -6,9 +6,13 @@ const AF=['aL','aR','aLz','aRz','chX','chY','chZ','y','sp','fw','lg','lk','hd'];
 const ANIMS={};
 const N0={};
 const smooth=t=>t*t*(3-2*t);
-function poseAt(keys,t){let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const[a,pa]=keys[i],[b,pb]=keys[i+1];let k=b>a?clamp((t-a)/(b-a),0,1):1;
- k=pb.e==='out'?1-Math.pow(1-k,3):pb.e==='in'?k*k*k:pb.e==='snap'?1-Math.pow(1-k,5):smooth(k);const o={};for(const f of AF){const va=pa[f]||0,vb=pb[f]||0;o[f]=va+(vb-va)*k;}
- for(const f of ['aL','aR','aLz','aRz'])if(pa[f]===undefined&&pb[f]===undefined)o[f]=undefined;return o;}
+// Üçüncü argüman yalnız dahili, anlık tüketilen poz veya göğüs dönüşü içindir.
+// İki argümanlı çağrılar önceki gibi bağımsız bir nesne döndürür.
+function poseAt(keys,t,target){let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const[a,pa]=keys[i],[b,pb]=keys[i+1];let k=b>a?clamp((t-a)/(b-a),0,1):1;
+ k=pb.e==='out'?1-Math.pow(1-k,3):pb.e==='in'?k*k*k:pb.e==='snap'?1-Math.pow(1-k,5):smooth(k);
+ if(target==='chY'){const va=pa.chY||0,vb=pb.chY||0;return va+(vb-va)*k;}
+ const o=target&&typeof target==='object'?target:{};for(const f of AF){const va=pa[f]||0,vb=pb[f]||0;o[f]=va+(vb-va)*k;}
+ for(let j=0;j<4;j++){const f=AF[j];if(pa[f]===undefined&&pb[f]===undefined)o[f]=undefined;}return o;}
 const G={
  slash:(sd=1,hi=1,lg=.25,spin=0,two=0)=>[[0,{}],[.22,{aR:-2.1*hi-.3,aRz:-.55*sd,chY:.7*sd,chX:-.12,fw:-.06,aL:two?-2*hi:-.35,hd:-.1,e:'out'}],
   [.34,{aR:.75,aRz:-.2,chY:-.8*sd,chX:.32,fw:lg,sp:spin*.55,aL:two?.55:.25,lg:.15,e:'snap'}],[.68,{aR:.85,aRz:-.15,chY:-.88*sd,chX:.24,fw:lg*.85,sp:spin*.95,aL:two?.6:.3,lg:.12}],[1,{sp:spin}]],

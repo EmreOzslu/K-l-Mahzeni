@@ -51,6 +51,10 @@ const suites = [
   game + 'pol47_perf952.cjs',
   game + 'hud_memo498.cjs',
   account + 'rank-forecast.test.mjs',
+  game + 'pol48_pose_sampling.cjs',
+  game + 'pol48_asset_fps.cjs',
+  game + 'pol48_world.cjs',
+  game + 'pol48_iconperf.cjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };

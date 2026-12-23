@@ -93,6 +93,8 @@ function buildRig(o){
 }
 const buildNativeRig545=buildRig; // isolated creature paint must not warm the stock spawn caches
 function setWeapon(r,m,col){if(r.weapon){r.weapon.parent&&r.weapon.parent.remove(r.weapon);r.weapon.traverse(o=>o.material&&o.material.dispose());}r.weapon=weaponMesh(m,col);(m==='bow'||m==='orb'?r.handL:r.handR).add(r.weapon);r.bowHand=m==='bow';r.xbow=m==='xbow';}
+// Anlık tüketilen üst/alt örnekler birbirinden ayrı; iskelete nesne tutulmaz.
+const poseFull04={},poseFeet04={};
 function animRig(r,dt,s){
  r.ph+=dt*Math.max(s.spd,0)*2.5;const a=clamp(s.spd/2.4,0,1),sw=Math.sin(r.ph),cw=Math.cos(r.ph);
  if(r.kind==='beast'){r.legs4.forEach((l,i)=>{l.rotation.x=Math.sin(r.ph+(i<2?0:Math.PI)+(i%2)*.4)*.8*a;});r.hips.position.y=Math.abs(cw)*.07*a;r.tail.rotation.y=Math.sin(s.T*6)*.4;
@@ -107,8 +109,8 @@ function animRig(r,dt,s){
   else if(s.act==='cast'){const k=Math.sin(t*Math.PI);aL=aR=-1.25-k*.7;aLz=.3;aRz=-.3;chX-=.12*k;}
   else if(s.act==='slam'){if(t<.45){const e=easeOut(t/.45);aL=aR=lerp(0,-3,e);chX=lerp(chX,-.25,e);}else{const k=easeOut((t-.45)/.55);aL=aR=lerp(-3,.5,k);chX=lerp(-.25,.55,k);}}
   else if(s.act==='shoot'){aL=-1.55;aR=-1.45+t*.25;aRz=.35;aLz=-.05;}
-  else if(ANIMS[s.act]){const keys=ANIMS[s.act],p=poseAt(keys,t),f=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
-   const lower=Math.abs(t-f)>.0001?poseAt(keys,f):p;if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
+  else if(ANIMS[s.act]){const keys=ANIMS[s.act],p=poseAt(keys,t,poseFull04),f=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
+   const lower=Math.abs(t-f)>.0001?poseAt(keys,f,poseFeet04):p;if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
    chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=lower.y;bSp=lower.sp;bFw=lower.fw;kn=lower.lg;kk=lower.lk;hdX=p.hd;}
  }
  chX-=s.hurt*.55;
