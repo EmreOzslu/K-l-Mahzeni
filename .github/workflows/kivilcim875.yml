@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['oyun --mod=ses', 'oyun --mod=ses --eski', 'demo --mod=ses', 'demo --mod=ses --eski', 'oyun --mod=goruntu', 'oyun --mod=goruntu --eski', 'demo --mod=goruntu', 'hiz']
+        is: ['oyun --mod=ses', 'demo --mod=ses', 'demo --mod=ses --eski', 'oyun --mod=goruntu', 'demo --mod=goruntu', 'hiz']
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

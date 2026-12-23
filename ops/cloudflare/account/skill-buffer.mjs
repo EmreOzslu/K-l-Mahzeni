@@ -28,10 +28,11 @@ function skillClear631(){TQ26.i=-1;AIMO.queue=null;}
  edit('performance.now()-TQ26.t>450','performance.now()-TQ26.t>(skillScope631()?120:450)');
  edit("if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}",
       "if(PANEL||Z.kind==='town'||(skillScope631()&&!skillValid631())){TQ26.i=-1;return;}const i=TQ26.i;try{if(skillScope631()){if(!skillReady631(TQ26.key))return;TQ26.i=-1;}if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}");
- edit('AIMO.queue=null;\n  const r=b.getBoundingClientRect()', 'AIMO.queue=null;if(skillScope631())TQ26.i=-1;\n  const r=b.getBoundingClientRect()');
- edit('if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+ttl};runTap();}',
-      'if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+(skillScope631()?120:ttl)};runTap();}');
- edit('if(!ready(q))return;\n  AIMO.queue=null;cast(q,q.aim);',
-      'if(skillScope631()&&!skillValid631()){AIMO.queue=null;return;}\n  if(!ready(q)||(skillScope631()&&!skillReady631(q.key)))return;\n  AIMO.queue=null;cast(q,q.aim);');
+ // 954 (60_final): tek dokunuş kuyruğu clearQueue ile boşalır; bekleme çerçevesi pencere bitince her durumda kalkar.
+ edit('clearQueue();\n  const r=b.getBoundingClientRect()', 'clearQueue();if(skillScope631())TQ26.i=-1;\n  const r=b.getBoundingClientRect()');
+ edit("roll:P.roll||0,until:performance.now()+ttl};\n   q.b.classList.add('aimWait954');runTap();",
+      "roll:P.roll||0,until:performance.now()+(skillScope631()?120:ttl)};\n   q.b.classList.add('aimWait954');setTimeout(()=>q.b.classList.remove('aimWait954'),ttl);runTap();");
+ edit('if(!ready(q))return;\n  clearQueue();cast(q,q.aim);',
+      'if(skillScope631()&&!skillValid631()){clearQueue();return;}\n  if(!ready(q)||(skillScope631()&&!skillReady631(q.key)))return;\n  clearQueue();cast(q,q.aim);');
  return html;
 }

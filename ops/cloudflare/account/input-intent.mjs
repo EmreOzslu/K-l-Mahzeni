@@ -48,9 +48,8 @@ function clearHeldSkills008(){
 `);
  once("if(skillScope631()){if(!skillValid631())return;AIMO.queue=null;}\n TQ26.i=i;", "if(skillLocal008()){queueIntent008(i);return;}\n if(skillScope631()){if(!skillValid631())return;AIMO.queue=null;}\n TQ26.i=i;");
  once("XTICK.push(()=>{if(TQ26.i<0)return;if(!P||P.dead||TQ26.p!==P","XTICK.push(()=>{if(TQ26.i<0||skillLocal008())return;if(TQ26.local){clearIntent008();return;}if(!P||P.dead||TQ26.p!==P");
- once("AIMO.queue=null;if(skillScope631())TQ26.i=-1;", "AIMO.queue=null;if(skillScope631()&&!skillLocal008())TQ26.i=-1;");
- once("if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+(skillScope631()?120:ttl)};runTap();}",
- "if(!q.repeating){if(skillLocal008()){q.aim=aim;queueIntent008(q.i,q,cast);}else{AIMO.queue={...q,aim,until:performance.now()+(skillScope631()?120:ttl)};runTap();}}");
+ once("clearQueue();if(skillScope631())TQ26.i=-1;", "clearQueue();if(skillScope631()&&!skillLocal008())TQ26.i=-1;");
+ once("if(!q.repeating&&!q.attempted){\n   AIMO.queue={...q,aim,", "if(!q.repeating&&!q.attempted&&skillLocal008()){q.aim=aim;queueIntent008(q.i,q,cast);}\n  else if(!q.repeating&&!q.attempted){\n   AIMO.queue={...q,aim,");
  once("else{if(q.preview)draw(q);repeat(q,performance.now());}","else{if(q.preview)draw(q);if(!(skillLocal008()&&q.i===0&&TQ26.i>0))repeat(q,performance.now());}");
  once("if(staff&&i===0&&ready(q)){","if(staff&&i===0&&ready(q)&&!(skillLocal008()&&TQ26.i>0)){");
  once("for(let i=0;i<5;i++)if(want[i]&&useSkill(i))break;",
