@@ -22,11 +22,11 @@ body.ferah994:has(#boonO:not(.hide)) #banner{visibility:hidden!important}
 @layer km218{
  @media (orientation:landscape){
   /* duyuru çıkınca rehber satırı iki saniye yer açar; üstte yükseltme kartı varsa duyuru onun altına iner */
-  html:root body.hud-mob.ferah994:has(#banner.show) #reh96#reh96{visibility:hidden!important}
+  html:root body.hud-mob.ferah994.dyr994 #reh96#reh96{visibility:hidden!important}
   html:root body.hud-mob.ferah994:has(#upq.on) #banner#banner.show{top:calc(var(--st,0px) + 60px)!important}
   /* duyuru: hedef çubuğu varsa altına iner, o sırada rehber satırı susar */
   html:root body.hud-mob.ferah994.bb682 #banner#banner.show{top:calc(var(--st,0px) + 60px)!important}
-  html:root body.hud-mob.ferah994.bb682:has(#banner.show) :is(#reh96#reh96,#ash522#ash522){visibility:hidden!important}
+  html:root body.hud-mob.ferah994.bb682.dyr994 :is(#reh96#reh96,#ash522#ash522){visibility:hidden!important}
   html:root body.hud-mob.ferah994.bb682 #ash522#ash522{top:calc(var(--st,0px) + 58px)!important}
   /* dövüşte yalnız en yeni satır */
   html:root body.hud-mob.ferah994.dv682 #lootlog :is(.ll,.ll9):nth-last-child(n+2){opacity:0!important}

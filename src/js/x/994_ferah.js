@@ -30,6 +30,8 @@ const FERAH994=(()=>{
   const f=on()?1:0;if(f!==S.f){S.f=f;document.body.classList.toggle('ferah994',!!f);}}
  XTICK.push(dt=>{if((S.t-=dt)>0)return;S.t=.4;try{sinif();if(MODE!=='play'||!P||!Z)return;if(S.sus>0){S.sus-=.4;return;}if(PANEL||BOON_OPEN)return;
   if(dovus()){S.sus=1.2;return;}bosalt();if(Z.kind==='town'&&GQ27.length&&!GB27)gateShow27();}catch(e){if(++S.err<3)console.warn('994',e);}});
+ /* duyuru gerçekten ekrandayken (sınıfı sonra da üstünde kalır) body.dyr994: rehber satırı yalnız o iki saniye yer açar */
+ {const b=document.getElementById('banner'),c=v=>document.body.classList.toggle('dyr994',v);if(b){b.addEventListener('animationstart',e=>{if(e.target===b)c(true);});for(const k of ['animationend','animationcancel'])b.addEventListener(k,e=>{if(e.target===b)c(false);});}}
  /* kumanda: L3 kısa basış tek iş yapar */
  {const _v=vcurStep;vcurStep=function(){const r=_v.apply(this,arguments);if(PAD.rel10&&!PANEL&&on()&&typeof FEN952!=='undefined'&&FEN952.izin()){PAD.rel10=false;FEN952.gec(!FEN952.S.on);}return r;};}
  return{S,on,dovus,bilgi,bosalt};

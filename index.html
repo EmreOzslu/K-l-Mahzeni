@@ -5788,11 +5788,11 @@ body.ferah994:has(#boonO:not(.hide)) #banner{visibility:hidden!important}
 @layer km218{
  @media (orientation:landscape){
   /* duyuru çıkınca rehber satırı iki saniye yer açar; üstte yükseltme kartı varsa duyuru onun altına iner */
-  html:root body.hud-mob.ferah994:has(#banner.show) #reh96#reh96{visibility:hidden!important}
+  html:root body.hud-mob.ferah994.dyr994 #reh96#reh96{visibility:hidden!important}
   html:root body.hud-mob.ferah994:has(#upq.on) #banner#banner.show{top:calc(var(--st,0px) + 60px)!important}
   /* duyuru: hedef çubuğu varsa altına iner, o sırada rehber satırı susar */
   html:root body.hud-mob.ferah994.bb682 #banner#banner.show{top:calc(var(--st,0px) + 60px)!important}
-  html:root body.hud-mob.ferah994.bb682:has(#banner.show) :is(#reh96#reh96,#ash522#ash522){visibility:hidden!important}
+  html:root body.hud-mob.ferah994.bb682.dyr994 :is(#reh96#reh96,#ash522#ash522){visibility:hidden!important}
   html:root body.hud-mob.ferah994.bb682 #ash522#ash522{top:calc(var(--st,0px) + 58px)!important}
   /* dövüşte yalnız en yeni satır */
   html:root body.hud-mob.ferah994.dv682 #lootlog :is(.ll,.ll9):nth-last-child(n+2){opacity:0!important}
@@ -94937,6 +94937,8 @@ const FERAH994=(()=>{
   const f=on()?1:0;if(f!==S.f){S.f=f;document.body.classList.toggle('ferah994',!!f);}}
  XTICK.push(dt=>{if((S.t-=dt)>0)return;S.t=.4;try{sinif();if(MODE!=='play'||!P||!Z)return;if(S.sus>0){S.sus-=.4;return;}if(PANEL||BOON_OPEN)return;
   if(dovus()){S.sus=1.2;return;}bosalt();if(Z.kind==='town'&&GQ27.length&&!GB27)gateShow27();}catch(e){if(++S.err<3)console.warn('994',e);}});
+ /* duyuru gerçekten ekrandayken (sınıfı sonra da üstünde kalır) body.dyr994: rehber satırı yalnız o iki saniye yer açar */
+ {const b=document.getElementById('banner'),c=v=>document.body.classList.toggle('dyr994',v);if(b){b.addEventListener('animationstart',e=>{if(e.target===b)c(true);});for(const k of ['animationend','animationcancel'])b.addEventListener(k,e=>{if(e.target===b)c(false);});}}
  /* kumanda: L3 kısa basış tek iş yapar */
  {const _v=vcurStep;vcurStep=function(){const r=_v.apply(this,arguments);if(PAD.rel10&&!PANEL&&on()&&typeof FEN952!=='undefined'&&FEN952.izin()){PAD.rel10=false;FEN952.gec(!FEN952.S.on);}return r;};}
  return{S,on,dovus,bilgi,bosalt};
