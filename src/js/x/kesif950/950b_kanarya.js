@@ -4,7 +4,7 @@
    Susma  Yakında gömülü pusu (623), pusu odası ve dalga (499), çökecek zemin ya da spor (712) varsa susar, büzülür, grileşir; başının üstünde
           kırmızı ünlem yanar, HUD yazısı döner. Ses kapalıyken de okunur. Susmuşken gömülü düşmana ilk sen vurursan pusu bozulur (iki kat, sersemler).
    Oda    Uygun katların çoğunda taşın içinde kapalı bir oda. Kat planında duvardır: ızgarada 1 kalır, yalnız karolar oda varmış gibi örülür,
-          üstünü karanlık örter. Duvar kırılınca hücreler açılır. Bu yüzden düşman, eşya ve yol bulma açılana dek odayı görmez, kimse içeride kalmaz.
+          üstünü göçük kayalar örter. Duvar kırılınca kayalar çöker, hücreler açılır. Bu yüzden düşman, eşya ve yol bulma açılana dek odayı görmez, kimse içeride kalmaz.
           İçindeki yem kesesi kuşu büyütür: menzil 14'ten 26 adıma çıkar.
    Partide yalnız sinyal çalışır (oda kurulmaz); misafirde kural yok. Kayıt: P.kan950={y:yem,o:oda}. Kapatma: Ayarlar ya da ?c950=0 */
 const KAN950=(()=>{
@@ -43,10 +43,11 @@ const KAN950=(()=>{
   return null;}
  {const _bt=buildTiles;buildTiles=function(z){let o=null;try{if(on()&&!NET.on&&KSF950.uygun(z)&&P&&z.seed)o=z.oda950=sec(z);}catch(e){console.warn('950 oda',e);o=null;}
   if(!o)return _bt.apply(this,arguments);const g=z.grid;for(const k of o.K)g[k]=0;try{return _bt.apply(this,arguments);}finally{for(const k of o.K)g[k]=1;}};}
- let OM=null;
- function ortu(z,o){/* karanlık örtü: sis renginde, duvar boyunda; açılınca çöker */
-  OM=OM||new THREE.MeshBasicMaterial({color:0x000000,fog:false,toneMapped:false});OM.color.copy(scene.background&&scene.background.isColor?scene.background:scene.fog.color);
-  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1.02,1,1.02),OM,o.E.length),m=new THREE.Matrix4();o.E.forEach((k,i)=>{m.makeTranslation(k%z.W+.5,.5,(k/z.W|0)+.5);im.setMatrixAt(i,m);});im.scale.y=1.72;im.frustumCulled=false;im.userData.keep12=1;im.name='ortu950';z.group.add(im);o.ort=im;
+ let OG=null;
+ function ortu(z,o){/* göçük: odanın üstü kaya yığınıyla dolu görünür; duvar kırılınca yığın çöker */
+  OG=OG||new THREE.DodecahedronGeometry(1,0);const r=KSF950.RNG((z.seed||1)^0x9501),M=actMats(z.act),n=o.E.length+o.K.length,im=new THREE.InstancedMesh(OG,M.wall,n),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
+  const L=o.E.concat(o.K);L.forEach((k,i)=>{const ust=i>=o.E.length,b=ust?.55+r()*.35:.74+r()*.24;e.set(r()*6,r()*6,r()*6);q.setFromEuler(e);p.set(k%z.W+.5+(r()-.5)*.35,ust?1.25+r()*.35:.62+r()*.3,(k/z.W|0)+.5+(r()-.5)*.35);s.set(b,b*(.75+r()*.35),b);m.compose(p,q,s);im.setMatrixAt(i,m);const v=.34+r()*.2;c.setRGB(v,v*.97,v*.93);im.setColorAt(i,c);});
+  im.frustumCulled=false;im.userData.keep12=1;im.userData.dyn=1;im.name='ortu950';z.group.add(im);o.ort=im;
   const d=KIR718.ob(z,KIR718.geo().duvar,o.kapi[0],-.12,o.kapi[1]);d.rotation.y=Math.atan2(-o.n[0],-o.n[1]);d.scale.set(1.38,.86,1.5);o.dv=d;}
  function odaKur(z){const o=z.oda950;if(!o||o.dv)return;ortu(z,o);
   const g=new THREE.Group();g.position.set(o.on[0],0,o.on[1]);z.group.add(g);
@@ -124,7 +125,7 @@ const KAN950=(()=>{
   else if(S.hal==='bos'&&(S.nt-=dt)<=0){S.nt=R(11,19);S.hop=.5;sakI(2,.1,.02);}}
  const V=new THREE.Vector3(),GOLD=[1,.85,.35],T10=()=>S.st;
  XTICK.push(dt=>{if(!P||!Z||MODE!=='play'||!(dt>0)){return;}
-  try{if(Z.oda950&&Z.oda950.cok>0){const o=Z.oda950;o.cok-=dt;o.ort.scale.y=Math.max(.001,1.72*(o.cok/1.05)*(o.cok/1.05));o.ort.position.y=-.02;if(o.cok<=0)Z.group.remove(o.ort);}
+  try{if(Z.oda950&&Z.oda950.cok>0){const o=Z.oda950;o.cok-=dt;const v=1-o.cok/1.05;o.ort.scale.y=Math.max(.001,1-v*v);o.ort.position.y=-v*v*1.1;if(o.cok<=0)Z.group.remove(o.ort);}
    if(!P.kan950){if(S.yer&&S.z===Z&&!S.yer.used&&on()){const d=dist(S.yer.x,S.yer.z,P.x,P.z);if(d<16&&(S.nt-=dt)<=0){S.nt=.9;S.n=(S.n||0)+1;KSF950.isaret(S.n&1,S.yer.x,1.2,S.yer.z,.46,0xffd23a,1.3,R(-.3,.3),.9,R(-.3,.3),.08);if(S.n%3===1)sakI(4,.4,.04*(1-d/20));}}}
    kare(dt);}catch(e){if(++S.err<3)console.warn('950',e);}KSF950.kare(dt);});
  /* ---------- HUD yazısı ---------- */

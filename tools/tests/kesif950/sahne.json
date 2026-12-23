@@ -89,7 +89,7 @@
    ],
    [
     "ev",
-    "const o=Z.oda950;const q=freeSpot(Z,o.on[0]-o.n[0]*4,o.on[1]-o.n[1]*4);P.x=q.x;P.z=q.z;P.face=Math.atan2(o.n[0],o.n[1]);for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.dead=9;e.rig.root.visible=false;}return Z.oda950&&Z.oda950.on"
+    "if(Z.p499){Z.p499.amb=[];Z.p499.wave=null;Z.p499.col=null;}try{LAW712.S.pods.length=0}catch(e){}const o=Z.oda950;const q=freeSpot(Z,o.on[0]-o.n[0]*4,o.on[1]-o.n[1]*4);P.x=q.x;P.z=q.z;P.face=Math.atan2(o.n[0],o.n[1]);for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.dead=9;e.rig.root.visible=false;}return Z.oda950&&Z.oda950.on"
    ],
    [
     "adim",
@@ -319,5 +319,84 @@
     "return [AV954.S.err,P.av954]"
    ]
   ]
+ },
+ "kn3": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "ev",
+    "P.kan950={y:1,o:0}"
+   ],
+   [
+    "kat",
+    18,
+    1641
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    30,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "ev",
+    "if(Z.p499){Z.p499.amb=[];Z.p499.wave=null;Z.p499.col=null;}try{LAW712.S.pods.length=0}catch(e){}const o=Z.oda950;const q=freeSpot(Z,o.on[0]-o.n[0]*4,o.on[1]-o.n[1]*4);P.x=q.x;P.z=q.z;P.face=Math.atan2(o.n[0],o.n[1]);for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.dead=9;e.rig.root.visible=false;}return Z.oda950&&Z.oda950.on"
+   ],
+   [
+    "adim",
+    70,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "ot"
+   ],
+   [
+    "ev",
+    "KAN950.ac(Z,Z.oda950)"
+   ],
+   [
+    "adim",
+    8,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "kiril"
+   ],
+   [
+    "adim",
+    45,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "acik"
+   ],
+   [
+    "ev",
+    "const o=Z.oda950;P.x=o.orta[0];P.z=o.orta[1]"
+   ],
+   [
+    "adim",
+    40,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "icerde"
+   ],
+   [
+    "olc",
+    "s",
+    "return [KAN950.S.hal,KAN950.S.err]"
+   ]
+  ],
+  "q": "mid"
  }
 }
