@@ -1,89 +1,14 @@
 {
-"q33": {
-"ekran": "masa",
+"r1": {
+"ekran": "tel",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-33,
+13,
 3
-],
-[
-"sanal"
-],
-[
-"adim",
-40,
-"temiz();P.hp=ST.maxHp"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
-],
-[
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"b"
-],
-[
-"adim",
-40,
-"dv()"
-],
-[
-"kare",
-"c"
-],
-[
-"ev",
-"const R=new THREE.Raycaster(),o=[];scene.updateMatrixWorld(true);for(const[x,y]of [[405, 155], [950, 145]]){R.setFromCamera(new THREE.Vector2(x/1100*2-1,1-y/618*2),camera);const L=[];scene.traverse(m=>{if(!m.isMesh||!m.visible||m.isSkinnedMesh)return;let q=m;while(q){if(!q.visible)return;q=q.parent;}try{const h=R.intersectObject(m,false)[0];if(h)L.push([h.distance,m,h]);}catch(e){}});L.sort((a,b)=>a[0]-b[0]);o.push('['+x+','+y+'] '+L.slice(0,7).map(([d,m,h])=>{const n=[];let q=m;while(q){if(q.name)n.push(q.name);q=q.parent;}const M=[].concat(m.material)[0];let s='';if(m.isInstancedMesh){const a=new THREE.Matrix4();m.getMatrixAt(h.instanceId,a);s='i'+m.count+' '+[a.elements[0],a.elements[5],a.elements[10]].map(v=>v.toFixed(2));}else s=m.scale.toArray().map(v=>v.toFixed(2));return d.toFixed(1)+' '+n.slice(0,4).join('<')+'|'+m.geometry.type+' '+JSON.stringify(m.geometry.parameters||m.geometry.attributes.position.count).slice(0,70)+'|'+M.type+' '+(M.map?'map'+(M.map.image&&M.map.image.width):'-')+' '+(M.color&&M.color.getHexString())+' e'+(M.emissive&&M.emissive.getHexString())+' t'+M.transparent+' '+M.opacity+'|'+s+'|'+h.point.toArray().map(v=>v.toFixed(1));}).join(' || '));}for(const x of o)console.log(x);return o;"
-]
-],
-"q": "mid"
-},
-"qk": {
-"ekran": "ipad",
-"adimlar": [
-[
-"basla"
-],
-[
-"kasaba"
-],
-[
-"bekle",
-1500
-],
-[
-"kare",
-"kasaba"
-],
-[
-"ev",
-"const R=new THREE.Raycaster(),o=[];scene.updateMatrixWorld(true);for(const[x,y]of [[225, 320], [250, 430], [875, 320]]){R.setFromCamera(new THREE.Vector2(x/1100*2-1,1-y/764*2),camera);const L=[];scene.traverse(m=>{if(!m.isMesh||!m.visible||m.isSkinnedMesh)return;let q=m;while(q){if(!q.visible)return;q=q.parent;}try{const h=R.intersectObject(m,false)[0];if(h)L.push([h.distance,m,h]);}catch(e){}});L.sort((a,b)=>a[0]-b[0]);o.push('['+x+','+y+'] '+L.slice(0,7).map(([d,m,h])=>{const n=[];let q=m;while(q){if(q.name)n.push(q.name);q=q.parent;}const M=[].concat(m.material)[0];let s='';if(m.isInstancedMesh){const a=new THREE.Matrix4();m.getMatrixAt(h.instanceId,a);s='i'+m.count+' '+[a.elements[0],a.elements[5],a.elements[10]].map(v=>v.toFixed(2));}else s=m.scale.toArray().map(v=>v.toFixed(2));return d.toFixed(1)+' '+n.slice(0,4).join('<')+'|'+m.geometry.type+' '+JSON.stringify(m.geometry.parameters||m.geometry.attributes.position.count).slice(0,70)+'|'+M.type+' '+(M.map?'map'+(M.map.image&&M.map.image.width):'-')+' '+(M.color&&M.color.getHexString())+' e'+(M.emissive&&M.emissive.getHexString())+' t'+M.transparent+' '+M.opacity+'|'+s+'|'+h.point.toArray().map(v=>v.toFixed(1));}).join(' || '));}for(const x of o)console.log(x);return o;"
-]
-]
-},
-"q2": {
-"ekran": "ipad",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-2,
-7
 ],
 [
 "sanal"
@@ -129,9 +54,181 @@
 "d"
 ],
 [
+"olc",
+"s",
+"return [KONUM817.S,P.x,P.z]"
+]
+]
+},
+"r2": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+13,
+3
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"kare",
+"a"
+],
+[
 "ev",
-"const R=new THREE.Raycaster(),o=[];scene.updateMatrixWorld(true);for(const[x,y]of [[546, 338], [418, 373], [418, 340]]){R.setFromCamera(new THREE.Vector2(x/1100*2-1,1-y/764*2),camera);const L=[];scene.traverse(m=>{if(!m.isMesh||!m.visible||m.isSkinnedMesh)return;let q=m;while(q){if(!q.visible)return;q=q.parent;}try{const h=R.intersectObject(m,false)[0];if(h)L.push([h.distance,m,h]);}catch(e){}});L.sort((a,b)=>a[0]-b[0]);o.push('['+x+','+y+'] '+L.slice(0,7).map(([d,m,h])=>{const n=[];let q=m;while(q){if(q.name)n.push(q.name);q=q.parent;}const M=[].concat(m.material)[0];let s='';if(m.isInstancedMesh){const a=new THREE.Matrix4();m.getMatrixAt(h.instanceId,a);s='i'+m.count+' '+[a.elements[0],a.elements[5],a.elements[10]].map(v=>v.toFixed(2));}else s=m.scale.toArray().map(v=>v.toFixed(2));return d.toFixed(1)+' '+n.slice(0,4).join('<')+'|'+m.geometry.type+' '+JSON.stringify(m.geometry.parameters||m.geometry.attributes.position.count).slice(0,70)+'|'+M.type+' '+(M.map?'map'+(M.map.image&&M.map.image.width):'-')+' '+(M.color&&M.color.getHexString())+' e'+(M.emissive&&M.emissive.getHexString())+' t'+M.transparent+' '+M.opacity+'|'+s+'|'+h.point.toArray().map(v=>v.toFixed(1));}).join(' || '));}for(const x of o)console.log(x);return o;"
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
+],
+[
+"adim",
+60,
+"dv()"
+],
+[
+"kare",
+"b"
+],
+[
+"adim",
+40,
+"dv()"
+],
+[
+"kare",
+"c"
+],
+[
+"adim",
+60,
+"dv()"
+],
+[
+"kare",
+"d"
+],
+[
+"olc",
+"s",
+"return [KONUM817.S,P.x,P.z]"
 ]
 ]
+},
+"r3": {
+"ekran": "tel",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+13,
+3
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"kare",
+"a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
+],
+[
+"adim",
+60,
+"dv()"
+],
+[
+"kare",
+"b"
+],
+[
+"adim",
+40,
+"dv()"
+],
+[
+"kare",
+"c"
+],
+[
+"adim",
+60,
+"dv()"
+],
+[
+"kare",
+"d"
+],
+[
+"olc",
+"s",
+"return [KONUM817.S,P.x,P.z]"
+]
+]
+},
+"m33": {
+"ekran": "masa",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+33,
+3
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"kare",
+"a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
+],
+[
+"adim",
+60,
+"dv()"
+],
+[
+"kare",
+"b"
+],
+[
+"adim",
+40,
+"dv()"
+],
+[
+"olc",
+"s",
+"return [KONUM817.S,P.x,P.z]"
+]
+],
+"q": "mid"
 }
 }
