@@ -51,7 +51,7 @@ const ONIZ960=(()=>{
   const grid=el('div','prevGrid960');for(const x of v.costs){const r=el('div'),label=mat[x.k]||[x.k,x.k];r.append(el('small','',tr(...label)),el('strong',x.ok?'':'lack960',amt(x.k,x.have)+' / '+amt(x.k,x.need)),el('small','',tr('Başarıda kalan: ','After success: ')+amt(x.k,x.have-x.need)),el('small','',tr('Başarısızlık net bedeli: ','Net cost on failure: ')+amt(x.k,x.loss)));grid.append(r);}box.append(grid);
   if(v.rows.length){const stats=el('div','prevGrid960');stats.style.marginTop='5px';for(const x of v.rows){const n=el('div');n.append(el('small','',tr(...tags[x.k])),el('strong','',nums(x.from)+' → '+nums(x.to)),el('em','', '+'+nums(x.to-x.from)));stats.append(n);}box.append(stats);}
   else box.append(el('p','',tr('Bu parçada ölçeklenen zırh, kaçınma, enerji kalkanı veya fiziksel silah tabanı bulunmuyor.','This piece has no scalable armor, evasion, energy shield or physical weapon base.')));
-  box.append(el('p','',tr('Başarıda gösterilen eşyanın yerel taban katkısıdır; toplam karakter gücü değildir. Başarısızlıkta native yarım maliyet iadesi uygulanır. Burada hiçbir bedel alınmaz; mevcut Güçlendir düğmesi işlemi başlatır.','Values are the item-local base contributions on success, not total character power. Failure uses the native half-cost refund. This preview spends nothing; the existing Upgrade button performs the attempt.')));
+  box.append(el('p','',tr('Değerler yalnız bu eşyanındır. Başarısız olursa bedelin yarısı geri gelir. Güçlendir’e basana kadar hiçbir şey harcanmaz.','These values are for this item only. If it fails, half the cost comes back. Nothing is spent until you press Upgrade.')));
   wrap.querySelector('.ugh').after(box);
  }
  // Root children may be constructed by native XP tab binding; observe only
