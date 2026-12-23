@@ -4454,7 +4454,9 @@ html[data-can="2"] #can770>i{animation:kritik770 .78s ease-in-out infinite}
 #vur770{left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:1;background:radial-gradient(circle,transparent 27%,rgba(170,16,10,.5) 44%,transparent 52%)}
 #vur770.y{width:78vmin;height:34vmin;margin:-17vmin 0 0 -39vmin;transform:rotate(var(--a)) translateY(var(--r));background:radial-gradient(ellipse 50% 50%,rgba(214,30,16,.95),rgba(150,10,8,.5) 45%,transparent 100%)}
 #vur770.f{animation:vur770 .34s ease-out 1}
+#vur770.g{animation:vur770b .34s ease-out 1}
 @keyframes vur770{0%{opacity:var(--g)}30%{opacity:var(--g)}100%{opacity:0}}
+@keyframes vur770b{0%{opacity:var(--g)}30%{opacity:var(--g)}100%{opacity:0}}
 /* can göstergesi: iki kademe renkle değil biçimle de ayrılır */
 html[data-can="1"] body #hud #hgm #mbH{box-shadow:0 0 0 1px #d9603a,0 0 9px rgba(214,70,36,.75)}
 html[data-can="2"] body #hud #hgm #mbH{box-shadow:0 0 0 2px #ffe3c0,0 0 16px 3px rgba(255,46,20,.95);animation:bar770 .78s ease-in-out infinite}
@@ -27319,10 +27321,12 @@ function fineRestore12(b){
 };}
 /* --- parçalı InstancedMesh --- */
 function chunkInst12(z){if(!z||!z.group)return;const C=PF12.chunk;const m=new THREE.Matrix4(),p=new THREE.Vector3(),c=new THREE.Color();
- for(const o of z.group.children.slice()){if(!o.isInstancedMesh||o.count<300||o.userData.ch12||o.userData.keep12)continue;const B=new Map();
+ for(const o of z.group.children.slice()){if(!o.isInstancedMesh||o.userData.ch12||o.userData.keep12)continue;
+  /* zemin en pahalı yüzey: duvar, eşya ve bedenlerden sonra çizilir, onların örttüğü yer hiç hesaplanmaz (832'nin uçurumu 40+) */if(o.renderOrder===0&&o.geometry.type==='BoxGeometry'&&o.geometry.parameters.height===.6&&!o.material.transparent)o.renderOrder=30;
+  if(o.count<300)continue;const B=new Map();
   for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);p.setFromMatrixPosition(m);const key=Math.floor(p.x/C)+','+Math.floor(p.z/C);let L=B.get(key);if(!L)B.set(key,L=[]);L.push(k);}
   if(B.size<2)continue;for(const L of B.values()){const im=new THREE.InstancedMesh(o.geometry,o.material,L.length);im.castShadow=o.castShadow;im.receiveShadow=o.receiveShadow;im.renderOrder=o.renderOrder;im.userData=Object.assign({},o.userData,{ch12:1});
-   L.forEach((k,i)=>{o.getMatrixAt(k,m);im.setMatrixAt(i,m);if(o.instanceColor){o.getColorAt(k,c);im.setColorAt(i,c);}});im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;sph12(im);z.group.add(im);}
+   L.reverse();/* yakındaki taş önce: arkasında kalan yan yüzler derinlik sınamasında elenir */L.forEach((k,i)=>{o.getMatrixAt(k,m);im.setMatrixAt(i,m);if(o.instanceColor){o.getColorAt(k,c);im.setColorAt(i,c);}});im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;sph12(im);z.group.add(im);}
   z.group.remove(o);PF12.stats.chunks=(PF12.stats.chunks||0)+B.size;}}
 /* --- statik dekor örnekleme --- */
 function refSet12(z){const R=new Set();const add=x=>{if(x&&x.isObject3D)x.traverse(o=>R.add(o));};for(const key in z){const L=z[key];if(!Array.isArray(L)||key==='rooms')continue;for(const it of L){if(!it||typeof it!=='object')continue;if(it.isObject3D){add(it);continue;}for(const f in it){const v=it[f];if(v&&v.isObject3D)add(v);else if(v&&v.root&&v.root.isObject3D)add(v.root);}}}return R;}
@@ -83581,7 +83585,7 @@ const COMBAT740=(()=>{
  geom.setAttribute('position',points.setUsage(THREE.DynamicDrawUsage));
  geom.setAttribute('color',colors.setUsage(THREE.DynamicDrawUsage));
  const ribbons=new THREE.Mesh(geom,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,depthWrite:false}));
- ribbons.visible=false;ribbons.frustumCulled=false;ribbons.castShadow=false;
+ ribbons.visible=false;ribbons.frustumCulled=false;ribbons.castShadow=false;ribbons.renderOrder=31;/* zemin 30'da çizilir */
  const anchor=V(),tint=new THREE.Color();
  let count=0;
  function vertex(x,y,z){
@@ -84458,8 +84462,8 @@ const AKICI754=(()=>{
    t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
-  /* 6 deneme kareleri: üst üste üç kare düzgün akınca (ya da 1,8 sn) perde kalkar */
-  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi();while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi();iyi=n-o<40?iyi+1:0;o=n;}
+  /* 6 deneme kareleri: üst üste üç kare düzgün ya da birbirine eşit akınca (en çok 1,8 sn) perde kalkar */
+  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi(),d0=0;while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi(),d=n-o;/* yavaş telefon 40 ms'ye hiç inmez: kareler eşitlenince de hazır sayılır, 1,8 sn boşuna beklenmez */iyi=d<40||Math.abs(d-d0)<d*.2?iyi+1:0;d0=d;o=n;}
   say('deneme',t);S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
  }
  /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
@@ -86030,7 +86034,7 @@ const DESEN767=(()=>{
    sis=tv(128,(x,n)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,n,n);});
   const kop=t=>{if(!t||!t.image)return null;const u=t.clone();u.needsUpdate=true;u.wrapS=u.wrapT=THREE.RepeatWrapping;return u;},lm=kop(TEX.lava),wm=tv(256,(x,n)=>{x.fillStyle='#0b2a2c';x.fillRect(0,0,n,n);const g=(px,py,r,c)=>{for(const a of[-n,0,n])for(const b of[-n,0,n]){const d=x.createRadialGradient(px+a,py+b,0,px+a,py+b,r);d.addColorStop(0,c);d.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=d;x.fillRect(px+a-r,py+b-r,r*2,r*2);}};for(let i=0;i<14;i++)g(rr(0,n),rr(0,n),rr(30,70),i%2?'rgba(34,98,94,.42)':'rgba(3,12,16,.55)');
     /* ışık ağı: suyun yüzündeki ince kıvrımlar */x.lineCap='round';for(let i=0;i<46;i++){const px=rr(0,n),py=rr(0,n),r=rr(9,26),a=rr(0,6.3);x.strokeStyle=`rgba(150,215,200,${rr(.05,.17)})`;x.lineWidth=rr(.6,1.5);for(const u of[-n,0,n])for(const v of[-n,0,n]){x.beginPath();x.ellipse(px+u,py+v,r,r*.5,a,0,rr(2.4,4.2));x.stroke();}}});
-  X={gok:new THREE.MeshBasicMaterial({map:gok,color:0x8f8aa8,fog:false}),buz:new THREE.MeshLambertMaterial({map:buz,emissive:0x0c2632}),lav:new THREE.MeshBasicMaterial({map:lm,color:0xd88450}),su:new THREE.MeshBasicMaterial({map:wm,color:0x7c8c88}),
+  X={gok:new THREE.MeshBasicMaterial({map:gok,color:0x8f8aa8,fog:false}),buz:new THREE.MeshLambertMaterial({map:buz,emissive:0x0c2632}),lav:new THREE.MeshBasicMaterial({map:lm,color:0xd88450}),su:new THREE.MeshBasicMaterial({map:wm,color:0x56645f}),
    dip:new THREE.MeshBasicMaterial({color:0x020606}),kara:new THREE.MeshBasicMaterial({color:0x04070a}),sis,tas:new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),nur:new THREE.MeshBasicMaterial({vertexColors:true}),
    sisM:{},hale:{},cam:new THREE.MeshStandardMaterial({color:0xbfd8d8,transparent:true,opacity:.24,roughness:.08,metalness:.1,depthWrite:false,side:THREE.DoubleSide})};
   for(const k of['gok','nur','kara','dip','lav','su'])X[k].userData.c678=1;return X;};
@@ -86226,7 +86230,7 @@ const DVS770=(()=>{
  }
  const v=new THREE.Vector3();
  function yon(src,k){dom();let a=null;if(src&&src.x!=null&&(src.x!==P.x||src.z!==P.z)){v.set(P.x,1,P.z).project(camera);const x=v.x,y=v.y;v.set(src.x,1,src.z).project(camera);a=Math.atan2((v.x-x)*innerWidth,-(v.y-y)*innerHeight);}
-  S.vuran=k;vur.className=a===null?'':'y';vur.style.setProperty('--a',a===null?'0rad':(-a).toFixed(3)+'rad');if(a!==null)vur.style.setProperty('--r',Math.min(innerWidth/2/Math.max(.01,Math.abs(Math.sin(a))),innerHeight/2/Math.max(.01,Math.abs(Math.cos(a)))).toFixed(0)+'px');vur.style.setProperty('--g',Math.min(.95,.22+k*2.6).toFixed(2));void vur.offsetWidth;vur.classList.add('f');}
+  S.vuran=k;S.es^=1;const ad=(a===null?'':'y ')+(S.es?'g':'f');vur.style.setProperty('--a',a===null?'0rad':(-a).toFixed(3)+'rad');if(a!==null)vur.style.setProperty('--r',Math.min(innerWidth/2/Math.max(.01,Math.abs(Math.sin(a))),innerHeight/2/Math.max(.01,Math.abs(Math.cos(a)))).toFixed(0)+'px');vur.style.setProperty('--g',Math.min(.95,.22+k*2.6).toFixed(2));vur.className=ad;/* iki eş canlandırma sırayla: her vuruşta sayfayı yeniden ölçtürmeden baştan başlar */}
  return{acik,on,CFG,S,sakin,dovuste:()=>S.dovus};
 })();
 
@@ -92155,7 +92159,7 @@ const ISARET956=(()=>{
  }
  function make(){return seeded(0x956a1,()=>{
   const m=new THREE.Mesh(geometry(),new THREE.MeshBasicMaterial({color:0xc8b18a,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
-  m.name='tasDamgasi956';m.userData.keep12=1;m.renderOrder=2;m.visible=false;return m;});}
+  m.name='tasDamgasi956';m.userData.keep12=1;m.renderOrder=31/* zemin 30'da çizilir */;m.visible=false;return m;});}
  function groundOn(z,c){
   const g=S.mesh.geometry,a=g.attributes.position,w=g.userData.wall956;c.updateWorldMatrix(true,false);
   // Sadece tamamı keşfedilmiş yürünebilir zemin ve gerçek yüzey yüksekliği.
@@ -92273,7 +92277,7 @@ const KALINTI957=(()=>{
  function init(){if(S.mark)return;seeded(0x957b1,()=>{
   const mat=new THREE.MeshBasicMaterial({color:0xbca77e,side:THREE.DoubleSide,toneMapped:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
   for(const i of ['fire','seal','broken','arch'])G[i]=geometry(i);
-  S.mark=new THREE.Mesh(G.seal,mat);S.mark.name='kalintiDamgasi957';S.mark.rotation.x=-Math.PI/2;S.mark.userData.keep12=1;S.mark.visible=false;S.mark.renderOrder=2;
+  S.mark=new THREE.Mesh(G.seal,mat);S.mark.name='kalintiDamgasi957';S.mark.rotation.x=-Math.PI/2;S.mark.userData.keep12=1;S.mark.visible=false;S.mark.renderOrder=31/* zemin 30'da çizilir */;
   const c=document.createElement('canvas');c.width=768;c.height=256;S.canvas=c;S.ctx=c.getContext('2d');
   S.tx=new THREE.CanvasTexture(c);S.tx.minFilter=THREE.LinearFilter;S.tx.generateMipmaps=false;S.tx.encoding=THREE.sRGBEncoding;
   S.card=new THREE.Sprite(new THREE.SpriteMaterial({map:S.tx,transparent:true,depthWrite:false,depthTest:true,toneMapped:false}));
@@ -94839,6 +94843,28 @@ const SAHNE993=(()=>{
  }
  /* aynı değeri yeniden yazan gizle/göster çağrısı bütün sayfanın stilini kirletmesin */
  {const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');if(!S.off&&d&&d.set&&d.configurable)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:d.enumerable,get:d.get,set(v){if(typeof v!=='boolean'||d.get.call(this)!==v)d.set.call(this,v);}});}
+ return S;
+})();
+
+/* 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok).
+   · Sayfa sorgusu: her karede sorulan '.modal' ve '#kimlik' bütün sayfayı taramasın; tek sınıflı sorgu canlı listeden, kimlik doğrudan okunur. Sonuç aynıdır.
+   · Mangal: çukurun ya da suyun ortasına denk gelen mangal en yakın taşa alınır, boşlukta durmaz (tohum sırası değişmez).
+   · Can çubuğu havuzu (fps17): seçkinlerin kendi renkli çubukları her katta yeni havuz açıyor, eskileri sahnede kalıp her karede boşuna işleniyordu.
+     Boş havuz çizim listesine girmez; kat değişince sahibi kalmayan havuzlar bırakılır.
+   Kapatma: ?c998=0 */
+const FERAH998=(()=>{
+ const off=/[?&]c998=0\b/.test(location.search),S={off,mangal:0,havuz:0};if(off)return S;
+ {const D=Document.prototype,q=D.querySelector,L=new Map();
+  D.querySelector=function(s){if(this!==document||typeof s!=='string')return q.apply(this,arguments);let f=L.get(s);
+   if(f===undefined){f=/^\.[A-Za-z_][\w-]*$/.test(s)?document.getElementsByClassName(s.slice(1)):/^#[A-Za-z_][\w-]*$/.test(s)?s.slice(1):null;if(L.size<400)L.set(s,f);}
+   return f===null?q.apply(this,arguments):typeof f==='string'?this.getElementById(f):f[0]||null;};}
+ {const _b=brazier;brazier=function(z,x,y,c){if(z&&z.kind==='dungeon'&&z.grid&&cellAt(z,Math.floor(x),Math.floor(y))===2){let b=1e9,X=x,Y=y;const i=Math.floor(x),j=Math.floor(y);
+   for(let a=-9;a<10;a++)for(let e=-9;e<10;e++){if(cellAt(z,i+a,j+e)!==0||cellAt(z,i+a+1,j+e)===2||cellAt(z,i+a-1,j+e)===2||cellAt(z,i+a,j+e+1)===2||cellAt(z,i+a,j+e-1)===2)continue;const d=a*a+e*e;if(d<b){b=d;X=i+a+.5;Y=j+e+.5;}}
+   if(b<1e9){S.mangal++;x=X;y=Y;}}
+  return _b.call(this,z,x,y,c);};}
+ if(typeof BAR17!=='undefined'){let z=null,t=0,f=0;const _b=bars17;bars17=function(){const r=_b.apply(this,arguments),A=BAR17.A;for(let i=0;i<A.length;i++)A[i].visible=A[i].count>0;
+   if(z!==Z){z=Z;t=2;f=T;}else if(t&&T-f>t){t=0;for(const [k,im] of BAR17.P)if(!im.count&&im.renderOrder>=900){BAR17.P.delete(k);const i=A.indexOf(im);if(i>=0)A.splice(i,1);if(im.parent)im.parent.remove(im);im.dispose();S.havuz++;}}
+   return r;};}
  return S;
 })();
 

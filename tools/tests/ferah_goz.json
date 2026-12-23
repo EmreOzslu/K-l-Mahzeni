@@ -765,5 +765,293 @@
 "gc3"
 ]
 ]
+},
+"b12_7": {
+"ekran": "masa",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+12,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+40
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.100000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o0",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.340000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o1",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.580000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o2",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.820000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o3",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+]
+]
+},
+"b12_31": {
+"ekran": "masa",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+12,
+31
+],
+[
+"sanal"
+],
+[
+"adim",
+40
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.100000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o0",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.340000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o1",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.580000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o2",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.820000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o3",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+]
+]
+},
+"b12_55": {
+"ekran": "masa",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+12,
+55
+],
+[
+"sanal"
+],
+[
+"adim",
+40
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.100000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o0",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.340000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o1",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.580000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o2",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+],
+[
+"ev",
+"window.__D=window.__D||Z.enemies.filter(e=>!e.dead).map(e=>[e.x,e.z]);const D=__D;const d=D[Math.floor(D.length*0.820000)];const q=freeSpot(Z,d[0]+2,d[1]+2.5);P.x=q.x;P.z=q.z;tam();"
+],
+[
+"adim",
+26,
+"temiz();tam()"
+],
+[
+"kare",
+"o3",
+700
+],
+[
+"olc",
+"durum",
+"return [renderer.getContext().isContextLost(),camera.position.x,P.x,P.z,renderer.info.render.calls,MODE,typeof KONUM817!=='undefined'&&KONUM817.S.n]"
+]
+]
 }
 }
