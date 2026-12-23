@@ -1,6 +1,6 @@
 /* 866 · Kemik Mahkemesi'nin sahnesi (kuralları: 865)
    Kürsü, kaburga kemeri, jüri sıraları ve omurgadan terazi tek kemik ağıdır; yerden sırayla, kemik kemik çıkar ve hükümden sonra geri çöker.
-   Jüri kafatasları: her ölü için bir tane (en çok 44), gözleri söz sırasında yanar. Yargıç ve tanıklar oyunun kendi düşman gövdeleridir, yüzeyleri küle dönmüş ruh:
+   Jüri kafatasları: her iki ölüye bir tane (en çok 36), gözleri söz sırasında yanar. Yargıç ve tanıklar oyunun kendi düşman gövdeleridir, yüzeyleri küle dönmüş ruh:
    bel altı dağılır, gövdede onu öldüren öğenin damarı kalır. Terazi her tanıkta suç kefesine eğilir.
    Çizim: yapı 1, kafatasları 1, terazi 3, tokmak 1, gövde başına 1-2. Yeni ışık yok (fener, gölgelendiricide oyuncunun yerinden hesaplanır). Pencere açıkken oyun durur, sahne kendi saatiyle yaşar. */
 const SAH866=(()=>{
@@ -53,8 +53,8 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
  vec3 ba=mix(vec3(.13,.145,.15),vec3(.44,.46,.44),n*.6+n2*.4);
  r=ba*(vec3(.16,.21,.23)*ust+vec3(1.1,.80,.50)*lam*1.5);r+=vec3(.16,.34,.35)*fr*(1.1+1.7*hl)+el*(da*(.30+.65*hl)*(.8+.2*sin(t866*3.+vP.y*4.))+ke*.55);r=r*vK.r*(.85+.45*hl)+el*max(vK.a,0.)*(1.1+hl);
 #else
- float no=smoothstep(.0,1.,vP.y*.55+.35);vec3 ba=vK.rgb*(.72+.42*n)*(.86+.22*n2)*mix(.42,1.,no);
- r=ba*(vec3(.15,.17,.19)*ust+vec3(1.25,.88,.52)*lam*1.75)+vec3(.10,.17,.18)*fr*.6;
+ float no=smoothstep(.0,1.,vP.y*.55+.35);float ki=smoothstep(.38,.72,h1(vP*2.6+3.)),ca=1.-.55*(1.-smoothstep(.0,.055,abs(h1(vP*5.5)-.5)));vec3 ba=vK.rgb*(.50+.70*n)*(.80+.34*n2)*mix(.30,1.,no)*mix(vec3(1.),vec3(.60,.54,.47),ki)*ca;/* kir, çatlak */
+ r=ba*(vec3(.15,.17,.19)*ust+vec3(1.25,.88,.52)*lam*1.55)+vec3(.09,.16,.17)*fr*.55;
  float gz=floor(vK.a+.5)>.5?1.:0.;if(gz>.5){float p=.5+.5*sin(t866*2.2+fract(vK.a*9999.)*6.28);r=mix(vec3(.012,.010,.009),mix(vec3(.35,.75,.72),vec3(1.7,.62,.16),ju),(.18+.82*hl)*(.55+.45*p)*k);}
  if(c>0.&&h1(vP*7.)<c*1.3-.35)discard;
 #endif
@@ -68,10 +68,10 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
    for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(m);this.p.push(v.x,v.y,v.z);v.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();this.n.push(v.x,v.y,v.z);const k=C?[C.getX(i),C.getY(i),C.getZ(i)]:[1,1,1];this.c.push(k[0]*col[0],k[1]*col[1],k[2]*col[2]);this.d.push(dl||0);this.s.push(I?I.getX(i):0);}
    if(g.index)for(let i=0;i<g.index.count;i++)this.i.push(b+g.index.getX(i));else for(let i=0;i<P.count;i++)this.i.push(b+i);return this;}
   geo(){const g=new THREE.BufferGeometry(),f=(a,n)=>new THREE.Float32BufferAttribute(a,n);g.setAttribute('position',f(this.p,3));g.setAttribute('normal',f(this.n,3));g.setAttribute('color',f(this.c,3));g.setAttribute('dl',f(this.d,1));g.setAttribute('isi',f(this.s,1));g.setIndex(this.i);return g;}}
- const KE=[.80,.72,.56],KO=[.58,.49,.36],SI=[.36,.30,.23],KA=[.10,.085,.07];
+ const KE=[.60,.51,.375],KO=[.40,.325,.225],SI=[.235,.19,.14];
  /* boru: noktalar boyunca, kalınlık t'ye bağlı */
  function boru(P,r,n,s){const cv=new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(...p))),g=new THREE.TubeGeometry(cv,s,1,n,false),A=g.attributes.position,c=new THREE.Vector3(),v=new THREE.Vector3();for(let j=0;j<=s;j++){cv.getPointAt(j/s,c);const q=r(j/s);for(let i=0;i<=n;i++){const k=j*(n+1)+i;v.fromBufferAttribute(A,k).sub(c).multiplyScalar(q).add(c);A.setXYZ(k,v.x,v.y,v.z);}}g.computeVertexNormals();return g;}
- const uyluk=()=>{const P=[];for(let i=0;i<=12;i++){const t=i/12,u=Math.abs(t-.5)*2;P.push(new THREE.Vector2(i===0||i===12?0:.052+.062*Math.pow(u,5)+(u>.84?.012:0),t-.5));}return new THREE.LatheGeometry(P,7);};
+ const uyluk=()=>{const P=[];for(let i=0;i<=12;i++){const t=i/12,u=Math.abs(t-.5)*2;P.push(new THREE.Vector2(i===0||i===12?0:.054+.036*Math.pow(u,6)+(u>.84?.008:0),t-.5));}return new THREE.LatheGeometry(P,7);};
  function kafatasi(){const g=new THREE.SphereGeometry(1,MOBILE?16:20,MOBILE?12:15),A=g.attributes.position,C=[],I=[],v=new THREE.Vector3(),ga=(x,y,a,b,w)=>Math.exp(-((x-a)*(x-a)+(y-b)*(y-b))/(w*w));
   for(let i=0;i<A.count;i++){v.fromBufferAttribute(A,i).normalize();const f=v.z>0?1:0,x=v.x,y=v.y;let r=1,s=1,gz=0;const go=f*Math.max(ga(x,y,-.36,-.06,.21),ga(x,y,.36,-.06,.21)),bu=f*ga(x,y,0,-.40,.13);r-=go*.34+bu*.20;s=1-.93*sm((go-.30)*2.4)-.8*sm((bu-.35)*2);if(go>.62)gz=1;
    r+=f*.07*(ga(x,y,-.62,-.32,.2)+ga(x,y,.62,-.32,.2))+f*.05*ga(x,y,0,.16,.4);let X=x*r,Y=y*r,Q=v.z*r;const a=sm((-y-.18)/.5);X*=1-.34*a;Q*=v.z>0?1-.06*a:1-.55*a;Q-=v.z<0?.18*(1-a)*-v.z:0;if(y<-.78){Y=-.92-.10*(-y-.78);}
@@ -104,9 +104,11 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
   const kf=new Ag();kf.ek(KF,mt(0,0,0),KE,0);
   return S.G={yapi:Y.geo(),kol:K.geo(),kefe:Q.geo(),tok:TK.geo(),kafa:kf.geo()};}
  /* ---- yer: oyuncunun hemen kuzeyi, iki ölçekten sığanı; kaburgalar ve arka sıra duvara girebilir ---- */
- function yer(z){const cx=Math.floor(P.x),cy=Math.floor(P.z),dolu=[],d7=z.ds767&&z.ds767.o,K7=d7&&d7.kalp,K7r=K7?(d7.kr||2.4)+5.5:0;/* katın anıtına yanaşmaz */for(const b of z.brk||[])if(!b.dead)dolu.push([b.x,b.z,b.br?.2:.45]);for(const i of z.inter||[])if(!i.used&&!i.hidden)dolu.push([i.x,i.z,.9]);
+ /* katın kendi eşyası (şölen masası, sunak, anıt): merkezi yakında ve boyu diz üstü olan her şey */
+ const BX=new THREE.Box3();function esya(z){const L=[];for(const o of z.group.children){if(o.isInstancedMesh||!o.visible||o.userData.vm14||Math.abs(o.position.x-P.x)>13||Math.abs(o.position.z-P.z)>13||z.enemies.some(e=>e.rig&&e.rig.root===o))continue;try{BX.setFromObject(o);}catch(e){continue;}const w=BX.max.x-BX.min.x,d=BX.max.z-BX.min.z;if(!(BX.max.y>.3)||BX.min.y>2.6||w>9||d>9||w*d<.02)continue;L.push([BX.min.x,BX.max.x,BX.min.z,BX.max.z]);}return L;}
+ function yer(z){const ES=esya(z),cx=Math.floor(P.x),cy=Math.floor(P.z),dolu=[],d7=z.ds767&&z.ds767.o,K7=d7&&d7.kalp,K7r=K7?(d7.kr||2.4)+5.5:0;/* katın anıtına yanaşmaz */for(const b of z.brk||[])if(!b.dead)dolu.push([b.x,b.z,b.br?.2:.45]);for(const i of z.inter||[])if(!i.used&&!i.hidden)dolu.push([i.x,i.z,.9]);
   for(const o of[1,.86]){const w=2.9*o,k=2.85*o,g=1.95*o;let en=null,ep=99;for(let v=-8;v<=5;v++)for(let u=-6;u<=6;u++){const x=cx+u+.5,y=cy+v+.5,p=Math.hypot(x-P.x,y+1.6-P.z);if(p>=ep||p>7||K7&&Math.hypot(x-K7[0],y-K7[1])<K7r)continue;let ok=1;for(let j=Math.floor(y-k);j<=Math.floor(y+g)&&ok;j++)for(let i=Math.floor(x-w);i<=Math.floor(x+w);i++)if(cellAt(z,i,j)!==0){ok=0;break;}
-    if(!ok)continue;const h=gY10(x,y)||0;for(const[a,b]of[[-w,0],[w,0],[0,-k],[0,g]])if(Math.abs((gY10(x+a,y+b)||0)-h)>.14){ok=0;break;}if(!ok)continue;for(const q of dolu)if(Math.abs(q[0]-x)<w+q[2]*.3&&q[1]>y-k-q[2]*.3&&q[1]<y+g){ok=0;break;}if(!ok||!losClear(P.x,P.z,x,y+.9))continue;ep=p;en={x,y,o};}
+    if(!ok)continue;const h=gY10(x,y)||0;for(const[a,b]of[[-w,0],[w,0],[0,-k],[0,g]])if(Math.abs((gY10(x+a,y+b)||0)-h)>.14){ok=0;break;}if(!ok)continue;for(const q of dolu)if(Math.abs(q[0]-x)<w+q[2]*.3&&q[1]>y-k-q[2]*.3&&q[1]<y+g){ok=0;break;}if(ok)for(const q of ES)if(q[1]>x-w&&q[0]<x+w&&q[3]>y-k&&q[2]<y+g){ok=0;break;}if(!ok||!losClear(P.x,P.z,x,y+.9))continue;ep=p;en={x,y,o};}
    if(en)return en;}
   return null;}
  /* ---- ruh gövdesi: oyunun kendi düşmanı, sayımdan hemen çıkar ---- */
@@ -120,9 +122,9 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
  function kur(J){sil();const G=geo(),o=J.ol,h=gY10(J.x,J.zz)||0,g=S.g=new THREE.Group();S.J=J;S.h=h;S.k=0;S.c=-1;S.hl=-1;S.ta=S.tb=0;S.vu=9;S.L=[];S.ag=0;S.t0=0;g.position.set(J.x,h,J.zz);g.scale.setScalar(o);
   const mk=S.m=mat(0),ek=(ge,x,y,z)=>{const q=new THREE.Mesh(ge,mk);q.position.set(x||0,y||0,z||0);q.frustumCulled=false;g.add(q);return q;};
   ek(G.yapi);S.kol=ek(G.kol,0,1.72,-1.12);S.ke=[ek(G.kefe),ek(G.kefe)];S.tok=ek(G.tok,.72,1.36,-2.0);
-  /* jüri: her ölüye bir kafatası */
-  const n=Math.min(LOW?24:44,Math.max(10,J.n)),I=S.ju=new THREE.InstancedMesh(G.kafa,mat(0),n);I.material.uniforms.hl.value=.15;I.frustumCulled=false;const D=new THREE.Object3D();let i=0;
-  for(let q=0;i<n&&q<48;q++){const e=q%2?1:-1,j=Math.floor(q/2)%3,s=Math.floor(q/6),v=s<8?s:7,x=e*(1.68+v*.30+(j%2)*.13),z=-2.22-j*.40+(v*.30-.1)*.30;D.position.set(x,.29+j*.27+.03*Math.sin(q*7),z);D.rotation.set(.16+.10*Math.sin(q*3),Math.atan2(-x,1.6-z)*.9+.22*Math.sin(q*5),.10*Math.sin(q*11));D.scale.setScalar(.155+.022*Math.sin(q*13));D.updateMatrix();I.setMatrixAt(i++,D.matrix);}
+  /* jüri: iki ölüye bir kafatası */
+  const n=Math.min(LOW?24:36,Math.max(12,Math.round(J.n/2))),I=S.ju=new THREE.InstancedMesh(G.kafa,mat(0),n);I.material.uniforms.hl.value=.15;I.frustumCulled=false;const D=new THREE.Object3D();let i=0;
+  for(let q=0;i<n&&q<36;q++){const e=q%2?1:-1,j=Math.floor(q/2)%3,s=Math.floor(q/6),v=s,x=e*(1.72+v*.38+(j%2)*.17),z=-2.22-j*.40+(v*.38-.1)*.30;D.position.set(x,.33+j*.27+.03*Math.sin(q*7),z);D.rotation.set(.16+.10*Math.sin(q*3),Math.atan2(-x,1.6-z)*.9+.22*Math.sin(q*5),.10*Math.sin(q*11));D.scale.setScalar(.195+.026*Math.sin(q*13));D.updateMatrix();I.setMatrixAt(i++,D.matrix);}
   I.count=i;g.add(I);g.userData.keep12=g.userData.dyn=g.userData.dyn17=1;g.traverse(q=>{q.userData.keep12=q.userData.dyn=q.userData.dyn17=1;});scene.add(g);try{S.de=decal(TEX.scorch,J.x,J.zz-.6*o,7.4*o,0xffffff,.55,1e9,false,Z);}catch(e){}
   /* gövdeler teker teker doğar: kare başına bir */
   S.kuy=[()=>S.yg=koy(J.j.t,0,-2.72,1.18,J.j.e,0,3)];J.W.forEach((w,q)=>S.kuy.push(()=>koy(w.t,YER[q][0],YER[q][1],.94,w.el,YER[q][2],q)));S.bk=.55;ses('yuksel');shake(.22);}
@@ -139,7 +141,8 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
   S.vu+=dt;{const v=S.vu,q=v<.16?v/.16:v<.22?1:v<.5?1-(v-.22)/.28:0,w=v>.42&&v<.9?Math.sin((v-.42)/.48*PI):0;S.tok.rotation.x=v<9?-.5+1.95*Math.max(q,w*.98):0;}
   S.ka=((S.ka||0)+1)%Math.max(1,S.L.length);
   S.L.forEach((f,i)=>{const u=f.m.uniforms;f.k=Math.min(1,f.k+dt/1.5);u.k.value=f.k;if(f.dg!=null){f.dg+=dt/1.5;u.c.value=Math.min(1,f.dg);if(f.dg>=1)f.g.visible=false;}else u.c.value=c;const h=S.hl===f.no?1:0;u.hl.value+=(h-u.hl.value)*Math.min(1,dt*5);f.an+=dt;
-   if(i===S.ka){const a=Math.min(.15,f.an);f.an=0;try{animRig(f.r,a,{spd:0,act:h?'cast':null,actT:(S.t*.6)%1.2,actDur:2.6,hurt:0,T:S.t+f.f});}catch(e){}f.r.root.position.set(0,0,0);}});
+   if(i===S.ka){const a=Math.min(.15,f.an);f.an=0;try{animRig(f.r,a,{spd:0,act:h?'cast':null,actT:(S.t*.6)%1.2,actDur:2.6,hurt:0,T:S.t+f.f});}catch(e){}f.r.root.position.set(0,0,0);}
+   f.r.root.visible=f.r.yaw.visible=true;if(f.r.body)f.r.body.visible=true;});
  }
  function dongu(){if(!S.raf)return;const n=performance.now(),d=Math.min(.05,(n-S.son)/1e3);S.son=n;try{kare(d);}catch(e){console.warn('866',e);}requestAnimationFrame(dongu);}
  XTICK.push(dt=>{if(S.J&&!S.raf)kare(dt);const J=S.J;if(J&&S.c<0&&S.k>.3){/* kürsü ve terazi katıdır */const o=J.ol,x=(P.x-J.x)/o,z=(P.z-J.zz)/o;if(z<-1.75&&z>-3.4&&Math.abs(x)<3.3&&!blocked(P.x,J.zz-1.7*o,.3))P.z=J.zz-1.75*o;}});

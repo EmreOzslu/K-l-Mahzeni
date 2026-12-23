@@ -10,7 +10,7 @@ HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(M
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
 SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf)SAH866.kare(.033);}};"
 def bas(s):
-    v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);b.click();return 'ok → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
+    v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);const a0=MAH865.S.J&&MAH865.S.J.adim;b.click();return 'ok '+a0+'>'+(MAH865.S.J&&MAH865.S.J.adim)+' → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
 def oda():
     """yakını boşalt, üç ölü say, odadan odaya gezip mahkemenin kurulduğu yeri bul"""
@@ -35,7 +35,10 @@ if MOD=='kare':
     print('BİLGİ',fn("render();const i=renderer.info;const a=i.render.calls,b=i.render.triangles;SAH866.S.g.visible=false;render();const c=i.render.calls,e=i.render.triangles;SAH866.S.g.visible=true;return JSON.stringify({cagri:a,mahkeme:a-c,ucgen:b-e,L:SAH866.S.L.map(f=>[f.e.t,f.bo,f.boy])})"),flush=True)
     tikla_it();fn(SK+"sk(20);return 1");tek('1_yargic')
     for i in range(3): bas('[data-n]');fn(SK+"sk(30);return 1");tek(f'2_tanik{i+1}')
-    bas('[data-n]');fn(SK+"sk(20);return 1");tek('3_savunma')
+    for _ in range(3):
+        if fn("return !!document.querySelector('#rcO [data-s]')"): break
+        bas('[data-n]')
+    fn(SK+"sk(20);return 1");tek('3_savunma')
     bas('[data-s="1"]');fn(SK+"sk(10);return 1");tek('4_yalanci')
     y=[i for i,w in enumerate(dur()['W']) if w[2]][0];bas(f'[data-w="{y}"]');G=[]
     for i in range(6): fn(SK+"sk(6);return 1");G.append((f'huk {i}',kare()))

@@ -91,13 +91,13 @@ const MAH865=(()=>{
  function kurul(z,zorla){if(typeof SAH866==='undefined')return null;const m=K(),y=SAH866.yer(z);if(!y)return null;const W=tanikSec(m.r);if(!W)return null;const L=sirali();if(!L.length)return null;
   const j=m.r.y&&ENEMY[m.r.y.t]?m.r.y:{t:W[0].t,n:ENEMY[W[0].t].n,f:Math.max(1,z.floor-1),e:W[0].el};
   const J=S.J={z,x:y.x,zz:y.y,ol:y.o,j,W,k:L[0],k2:L.find(k=>k!==L[0]&&!kapsar([L[0]],k))||null,c:m.r.c[L[0]]||0,n:m.r.n,top:Object.values(m.r.c).reduce((a,b)=>a+b,0),bit:0,yar:null,uz:0};
-  SAH866.kur(J);const it={kind:'mah865',x:y.x,z:y.y+.95*y.o,r:1.7,label:T('Sanık taşı','The accused’s stone'),act(){if(!this.used&&!J.bit&&J.haz)ac(J);}};J.it=it;z.inter.push(it);J.lb={x:it.x,y:1.1,z:it.z,t:T('Sanık taşı','The accused’s stone'),sub:T('duruşman var','you are on trial')};z.labels.push(J.lb);
+  SAH866.kur(J);const it={kind:'mah865',x:y.x,z:y.y+.95*y.o,r:1.7,label:T('Sanık taşı','The accused’s stone'),act(){if(J.acik||J.bit||!J.haz)return;if(Z.enemies.some(e=>!e.dead&&!e.ally&&!e.hidden&&e.aggro&&Math.hypot(e.x-P.x,e.z-P.z)<10)){msg(T('Mahkeme, dövüşün bitmesini bekliyor.','The court waits for the fight to end.'));return;}J.acik=1;ac(J);}};J.it=it;z.inter.push(it);J.lb={x:it.x,y:1.1,z:it.z,t:T('Sanık taşı','The accused’s stone'),sub:T('duruşman var','you are on trial')};z.labels.push(J.lb);
   banner(T('Kemik Mahkemesi','The Bone Court'),T(`${J.n} ölü davacı`,`${J.n} dead press charges`));return J;}
  const kapat=()=>{const o=document.getElementById('rcO');if(o)o.classList.remove('m865o');BOON_OPEN=false;modalClose();SAH866.durdu(0);};
  const ac_=(h,f)=>{BOON_OPEN=true;SAH866.durdu(1);modal(h,o=>{o.classList.add('m865o');f(o);});};
  const satir=(kim,soz,alt)=>`<div class="rcw m865 ince" data-dur><small>${esc(kim)}</small><p>${soz}</p><button class="m865i" data-n>${alt}</button></div>`;
  function ac(J){J.it.used=true;J.lb.t='';J.lb.sub='';let i=-1;const L=J.W,b=esc(ad(J.k));
-  const ile=()=>{i++;if(i===0){SAH866.konus(3);SAH866.ses('tokmak');return ac_(satir(J.j.n+' · '+T('yargıç','the judge'),T(`Beni ${J.j.f}. katta öldürdün, kürsü bana düştü. Suç aleti belli: <b>${b}</b>, ${J.c} kez.`,`You killed me on floor ${J.j.f}, so the bench fell to me. The weapon is known: <b>${b}</b>, ${J.c} times.`),T('Tanıkları dinle','Hear the witnesses')),o=>o.querySelector('[data-n]').onclick=ile);}
+  const ile=()=>{J.adim=++i;if(i===0){SAH866.konus(3);SAH866.ses('tokmak');return ac_(satir(J.j.n+' · '+T('yargıç','the judge'),T(`Beni ${J.j.f}. katta öldürdün, kürsü bana düştü. Suç aleti belli: <b>${b}</b>, ${J.c} kez.`,`You killed me on floor ${J.j.f}, so the bench fell to me. The weapon is known: <b>${b}</b>, ${J.c} times.`),T('Tanıkları dinle','Hear the witnesses')),o=>o.querySelector('[data-n]').onclick=ile);}
    if(i<=3){const w=L[i-1];SAH866.konus(i-1);SAH866.tart(i/3*Math.min(1,.35+J.c/Math.max(1,J.top)));return ac_(satir(w.n+' · '+T(`${i}. tanık`,`witness ${i}`),w.s,i<3?T('Sıradaki','Next'):T('Savunmaya geç','To your defence')),o=>o.querySelector('[data-n]').onclick=ile);}
    savun(J);};
   ile();}
@@ -116,14 +116,14 @@ const MAH865=(()=>{
    else{muhurle(J.k2?{k:[J.k,J.k2]}:{k:[J.k],kat:Z.floor+1});soz=T(`Doğruyu yalan saydın. Yalancı ${esc(J.W[y].n)} idi. ${J.k2?`<b>${esc(ad(J.k2))}</b> de susacak.`:'Ceza bir kat uzadı.'}`,`You called the truth a lie. The liar was ${esc(J.W[y].n)}. ${J.k2?`<b>${esc(ad(J.k2))}</b> is silenced too.`:'One more floor.'}`);}}
   else{muhurle({k:[J.k],yargic:1});soz=T('Cübbemi tutun.','Somebody hold my robe.');}
   ac_(satir(J.j.n+' · '+T('hüküm','verdict'),soz,s===2?T('Silahını çek','Draw your weapon'):T('Mahkemeden çık','Leave the court')),o=>o.querySelector('[data-n]').onclick=()=>{kapat();son(J);});}
- function son(J){const x=J.x,z=J.zz;if(J.s===1&&J.ok){const p=SAH866.tanik(J.W.findIndex(q=>q.yalan));CAD418.fixed(makeGear(Z.alvl+1,2),p.x,p.z,true);}
+ function son(J){if(J.sn)return;J.sn=1;const x=J.x,z=J.zz;if(J.s===1&&J.ok){const p=SAH866.tanik(J.W.findIndex(q=>q.yalan));CAD418.fixed(makeGear(Z.alvl+1,2),p.x,p.z,true);}
   if(J.s===2){const p=freeSpot(Z,x,z-1.2*J.ol),e=spawnEnemy(Z,J.j.t,p.x,p.z,2,{aggro:1,hpMul:1.5,summon:1});if(e){e.name=T('Yargıç ','Judge ')+J.j.n;e.champ=e.name;e.dmg*=1.1;J.yar=e;e.yar865=1;sfx('summon');shake(.3);}else kaldir();}
   SAH866.coz(J.s===2?1.6:.5);save();}
  function yargicDustu(e){const J=S.J;J.yar=null;const m=K();if(m.ban&&m.ban.yargic)kaldir();CAD418.fixed(makeGear(Z.alvl+2,3),e.x,e.z,true);dropGold(Math.round(140*(1+Z.alvl*.5)),e.x+.6,e.z+.4);after(.8,()=>msg(`<i style="color:#cbbf9f">${T('Kürsü boş kaldı. Bir sonraki ölü oturacak.','The bench stands empty. The next to die will sit.')}</i>`));}
- function giyap(){const J=S.J;if(!J||J.bit)return;J.bit=1;J.s=3;if(J.it)J.it.used=true;if(J.lb)J.lb.t=J.lb.sub='';muhurle({k:[J.k]});banner(T('Gıyabında hüküm','Judged in absence'),T(`${ad(J.k)} bu kat yasak`,`${ad(J.k)} is forbidden on this floor`));if(typeof SAH866!=='undefined'){SAH866.ses('hukum');SAH866.coz(0);}}
+ function giyap(){const J=S.J;if(!J||J.bit)return;J.bit=1;J.s=3;J.sn=1;if(J.it)J.it.used=true;if(J.lb)J.lb.t=J.lb.sub='';muhurle({k:[J.k]});banner(T('Gıyabında hüküm','Judged in absence'),T(`${ad(J.k)} bu kat yasak`,`${ad(J.k)} is forbidden on this floor`));if(typeof SAH866!=='undefined'){SAH866.ses('hukum');SAH866.coz(0);}}
  /* ilk kan döküldükten sonra, çevre susunca ve katın yarısı dolmadan kurulur; yer yoksa oyuncu yürüdükçe yeniden bakılır */
  function bekle(){if(!S.tot)S.tot=Math.max(1,Z.enemies.filter(e=>!e.dead&&!e.ally).length+S.kk);if(S.kk>S.tot*.45){S.t=0;return;}if(S.kk<3||P.dead||NET.on||BOON_OPEN||PANEL||P.roll>0)return;
-  if(Z.enemies.some(e=>{if(e.dead||e.ally||e.hidden)return false;const d=Math.hypot(e.x-P.x,e.z-P.z);return d<(e.aggro?14:8.5);})){S.sus=0;return;}if((S.sus+=.2)<1.6)return;S.sus=1;if(kurul(Z))S.t=0;}
+  if(Z.enemies.some(e=>{if(e.dead||e.ally||e.hidden)return false;const d=Math.hypot(e.x-P.x,e.z-P.z);return d<(e.aggro?14:8.5);})){S.sus=0;return;}if((S.sus+=.2)<1.6)return;S.sus=0;if(kurul(Z))S.t=0;}
  let ac7=0;XTICK.push(dt=>{
   if(!AK||!P)return;
   if((ac7+=dt)<.2)return;ac7=0;
@@ -132,7 +132,9 @@ const MAH865=(()=>{
   if(b||S.mh.size)for(const k of new Set([...S.mh,...P.load.filter(k=>k&&uyar(k))])){if(uyar(k)){if((P.cds[k]||0)<60){P.cds[k]=99;P.cdMax[k]=99;if(!S.mh.has(k)){S.mh.add(k);boya();}}}else if(S.mh.has(k)){S.mh.delete(k);P.cds[k]=0;boya();}}
   if(P.fl){const f=P.fl[0]|0;if(S.ik!=null&&f<S.ik&&say())K().r.ik+=S.ik-f;S.ik=f;}
   if((S.uy=(S.uy+1)%5)===0)boya();
-  const J=S.J;if(J&&!J.bit&&Z===J.z&&J.haz){const d=Math.hypot(P.x-J.x,P.z-J.zz);if(d>13)giyap();else if(d>8&&!J.uz){J.uz=1;msg(`<b style="color:#e0d2b4">${T('Duruşma bitmedi.','The trial is not over.')}</b> ${T('Gidersen gıyabında hüküm verilir.','Leave, and you are judged in absence.')}`);}}
+  /* telefonun geri tuşu pencereyi kapatırsa: karar verilmediyse taş yeniden açılır, verildiyse sonucu işler */
+  const J=S.J;if(J&&J.acik&&!BOON_OPEN&&Z===J.z){if(J.bit){if(!J.sn){SAH866.durdu(0);son(J);}}else{J.acik=0;J.it.used=false;SAH866.durdu(0);SAH866.konus(-1);SAH866.tart(0);}}
+  if(J&&!J.bit&&Z===J.z&&J.haz){const d=Math.hypot(P.x-J.x,P.z-J.zz);if(d>13)giyap();else if(d>8&&!J.uz){J.uz=1;msg(`<b style="color:#e0d2b4">${T('Duruşma bitmedi.','The trial is not over.')}</b> ${T('Gidersen gıyabında hüküm verilir.','Leave, and you are judged in absence.')}`);}}
  });
  return{S,K,yeni,sozler,tanikSec,sirali,kurul,ac,hukum,giyap,kaldir,muhurle,uygun,sirasi,uyar,boya};
 })();
