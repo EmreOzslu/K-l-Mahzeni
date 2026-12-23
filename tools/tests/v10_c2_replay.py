@@ -14,6 +14,8 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 VERSION = 1
+CLOCKED_VERSION = 2
+STARTUP_EPOCH = 1760000000000
 LIMIT = 524288
 HEX = re.compile(r"^[a-f0-9]{64}$")
 STATUS = {"OK", "QA_ENEMY_LIMIT", "ENGINE_EXCEPTION"}
@@ -69,11 +71,13 @@ def keys(obj, expected):
     return isinstance(obj, dict) and set(obj) == set(expected.split())
 
 def validate(trace, expect=True):
-    require(keys(trace, "schema build seed hero floor actions checkpoints"), "trace shape")
-    require(type(trace["schema"]) is int and trace["schema"] == VERSION, "schema")
+    require(isinstance(trace,dict) and type(trace.get("schema")) is int and trace["schema"] in (VERSION,CLOCKED_VERSION), "schema")
+    clocked=trace["schema"]==CLOCKED_VERSION
+    require(keys(trace, "schema build seed hero floor actions checkpoints"+(" startup_epoch_ms" if clocked else "")), "trace shape")
+    if clocked:require(type(trace["startup_epoch_ms"]) is int and trace["startup_epoch_ms"]==STARTUP_EPOCH,"startup epoch")
     require(isinstance(trace["build"], str) and HEX.fullmatch(trace["build"]), "build digest")
     require(integer(trace["seed"], 0, 2**32-1), "seed")
-    require(isinstance(trace["hero"],str) and trace["hero"] == "sovalye", "hero")
+    require(isinstance(trace["hero"],str) and trace["hero"] in (("cadi",) if clocked else ("sovalye",)), "hero")
     require(integer(trace["floor"],1,1), "floor")
     actions=trace["actions"]
     require(isinstance(actions,list) and 1 <= len(actions) <= 64, "action count")
@@ -133,7 +137,17 @@ def first_divergence(expected,actual):
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*_): pass
 
-def run(browser, root, trace):
+DECOR_PREP = r"""
+const brief=()=>JSON.stringify({P:PERSIST.map(k=>P[k]),hero:[P.x,P.z,P.hp,P.mp,P.es,P.dead],enemy:Z.enemies.map(e=>[e.x,e.z,e.hp,e.dead,e.atk]),ground:Z.ground.map(o=>[o.kind,o.n,o.ck,o.mk,o.it?.id]),time:[T,HS,SLOW]});
+const before=brief(),q0=typeof __km702==='function'?__km702():null;
+c2Freeze();
+const job=XTICK.find(f=>String(f).includes('D.is.t.next()'));
+for(let i=0;i<8&&typeof __km702==='function'&&__km702().is;i++){if(!job)throw Error('702 tick unavailable');job();}
+const q1=typeof __km702==='function'?__km702():null;
+if(q1&&(q1.is||q1.hata))throw Error('702 work remains or failed');
+if(before!==brief())throw Error('decor preparation changed gameplay');
+"""
+def run(browser, root, trace, delay=0):
     validate(trace,expect=bool(trace["checkpoints"]))
     with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=root)) as srv:
         threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -144,7 +158,8 @@ def run(browser, root, trace):
             ctx.route_web_socket("**/*",lambda _:None)
             pg=ctx.new_page(); pg.set_default_timeout(90000)
             errors=[];pg.on("pageerror",lambda _:errors.append("PAGE_ERROR"))
-            pg.add_init_script(START)
+            clocked=trace["schema"]==CLOCKED_VERSION
+            pg.add_init_script(f"Date.now=()=>{trace['startup_epoch_ms']};\n"+START if clocked else START)
             pg.goto(origin+"index.html",wait_until="domcontentloaded",timeout=180000)
             pg.wait_for_function("()=>typeof __ev==='function'")
             ev=lambda s:pg.evaluate("s=>__ev(s)",s)
@@ -155,8 +170,14 @@ def run(browser, root, trace):
             ev(FLOOR % ((seed+1)&0xffffffff,seed));print("local seeded floor",flush=True)
             pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===1\")")
             pg.wait_for_function("()=>{const e=document.querySelector('#kmWellLoad297');return !e||e.hidden}")
+            if delay:pg.wait_for_timeout(delay)
             js=(HERE/"v10_c2_replay.cjs").read_text()
-            result=ev("(function(){"+PREP % ((seed+2)&0xffffffff)+";"+js+";return replayC2("+json.dumps(trace["actions"])+");})()")
+            if clocked:
+                out=ev("(function(){"+DECOR_PREP+";"+PREP % ((seed+2)&0xffffffff)+";"+js+";return {states:replayC2("+json.dumps(trace["actions"])+",true),q0,q1};})()")
+                print("decor preparation",out["q0"],out["q1"],flush=True)
+                result=out["states"]
+            else:
+                result=ev("(function(){"+PREP % ((seed+2)&0xffffffff)+";"+js+";return replayC2("+json.dumps(trace["actions"])+");})()")
             require(not errors,"unexpected browser page error")
             return checkpoints(result)
         finally:
@@ -166,10 +187,12 @@ def run(browser, root, trace):
 def build_digest(root):
     return hashlib.sha256((root/"index.html").read_bytes()).hexdigest()
 
-def fixture(root,seed=85401,hero="sovalye",fault=False):
+def fixture(root,seed=85401,hero="sovalye",fault=False,clocked=False):
     actions=[dict(a) for a in ACTIONS]
     if fault: actions.insert(4,{"op":"check-enemies","max":0})
-    return {"schema":VERSION,"build":build_digest(root),"seed":seed,"hero":hero,"floor":1,"actions":actions,"checkpoints":[]}
+    t={"schema":CLOCKED_VERSION if clocked else VERSION,"build":build_digest(root),"seed":seed,"hero":hero,"floor":1,"actions":actions,"checkpoints":[]}
+    if clocked:t["startup_epoch_ms"]=STARTUP_EPOCH
+    return t
 
 def read_trace(path):
     with path.open("rb") as f:
@@ -203,6 +226,12 @@ def host_tests(root):
     b=[dict(a[0],rng=1)]
     assert first_divergence(a,a) is None and first_divergence(a,b)["action"]==-1
     assert first_divergence(a,a+b)["checkpoint"]==1
+    clocked=fixture(root,hero="cadi",clocked=True)
+    validate(clocked,False)
+    for bad in (dict(clocked,startup_epoch_ms=STARTUP_EPOCH+1),dict(clocked,startup_epoch_ms=True),dict(clocked,hero="other"),dict(clocked,hero="sovalye"),dict(clocked,schema=VERSION)):
+        try:validate(bad,False)
+        except ValueError:continue
+        raise AssertionError("malformed clocked trace accepted")
     print("host replay validation PASS",flush=True)
 
 def main():
@@ -212,15 +241,18 @@ def main():
     ap.add_argument("--replay",type=Path)
     ap.add_argument("--fault",action="store_true",help="intentional QA assertion, not an observed game bug")
     ap.add_argument("--seed",type=int,default=85401)
-    ap.add_argument("--hero",choices=["sovalye"],default="sovalye")
+    ap.add_argument("--hero",choices=["sovalye","cadi"],default="sovalye")
+    ap.add_argument("--clocked",action="store_true",help="schema 2 synthetic startup clock, exact native decor preparation and reward checks")
     ap.add_argument("--host-only",action="store_true")
     args=ap.parse_args();root=args.root.resolve()
+    if args.clocked and args.hero!="cadi" and not args.replay:ap.error("clocked QA is verified only for cadi; use legacy for sovalye")
     if args.record and args.replay:ap.error("choose record or replay")
     if args.record and args.record.exists():ap.error("record output already exists")
     host_tests(root)
     if args.host_only:return
-    trace=read_trace(args.replay) if args.replay else fixture(root,args.seed,args.hero,args.fault)
+    trace=read_trace(args.replay) if args.replay else fixture(root,args.seed,args.hero,args.fault,args.clocked)
     require(trace["build"]==build_digest(root),"trace build mismatch")
+    validate(trace,expect=bool(trace["checkpoints"]))
     chrome=os.getenv("KM_CHROMIUM") or os.getenv("KM_CHROME") or "/usr/bin/chromium"
     with sync_playwright() as pw,pw.chromium.launch(executable_path=chrome,args=["--no-sandbox","--no-zygote","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as b:
         actual=run(b,root,trace)
@@ -230,8 +262,12 @@ def main():
             if delta or actual[-1]["status"]=="ENGINE_EXCEPTION":raise SystemExit(1)
         else:
             trace["checkpoints"]=actual;validate(trace)
-            again=run(b,root,trace)
-            delta=first_divergence(actual,again)
+            delays=(3000,1000,6000) if trace["schema"]==CLOCKED_VERSION else (0,)
+            delta=None
+            for delay in delays:
+                again=run(b,root,trace,delay)
+                delta=first_divergence(actual,again)
+                if delta:break
             print(json.dumps({"first_divergence":delta,"checkpoints":len(actual),"terminal":actual[-1]["status"],"last":actual[-1]}),flush=True)
             if delta:raise SystemExit(1)
             if args.record:
