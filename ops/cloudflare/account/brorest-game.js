@@ -23,7 +23,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  const round=n=>Math.round((Number.isFinite(n)?n:0)*100)/100;
  const cinematic=()=>document.body.classList.contains('cin27')||document.body.classList.contains('shipTake176');
  const town=()=>MODE==='play'&&P&&Z?.kind==='town'&&!cinematic();
- const partyHas=i=>Object.values(NET.remote).some(r=>r.brorestId===i&&r.zk==='town'&&r.rig?.root.parent&&performance.now()-r.t<2000);
+ const partyHas=i=>{for(const k in NET.remote)if(Object.hasOwn(NET.remote,k)){const r=NET.remote[k];if(r?.brorestId===i&&r.zk==='town'&&r.rig?.root?.parent&&performance.now()-r.t<2000)return true;}return false;};
  const ident=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
  const ui=document.createElement('section');ui.id='kmBrorestRoster';
  ui.style.cssText='position:fixed;top:max(0px,calc(env(safe-area-inset-top) - 16.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 38.7px);z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
@@ -57,7 +57,9 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  const statusLine=make('div','min-height:16px;color:#d6c6a9'),results=make('div');
  statusLine.setAttribute('role','status');statusLine.setAttribute('aria-live','polite');
  list.append(header,desc,controls,statusLine,results);ui.append(list);document.body.append(ui);
- let drawn='',uiFrame=0,compactSocial=null;
+ let drawn='',uiFrame=0,compactSocial=null,paintedState=null;
+ const setText=(e,v)=>{if(e.textContent!==v)e.textContent=v;};
+ const setAria=(e,v)=>{if(e.getAttribute('aria-label')!==v)e.setAttribute('aria-label',v);};
  const shouldCompact=()=>MODE==='play'&&!!P&&Z?.kind==='dungeon'&&(typeof SET==='undefined'||SET.detailedHUDAsh!==true)&&!cinematic();
  function updateSocialShape(){
   const compact=shouldCompact();if(compact===compactSocial)return false;
@@ -65,24 +67,24 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  }
  function redraw(){
   updateSocialShape();
-  const state=life(),live=state==='live', counts={town:0,instance:0,menu:0};
-  const self=MODE==='play'&&P?(town()?'town':'instance'):'menu';
-  counts[self]++;
-  for(const r of roster.values())counts[r.zone]++;
+  const state=life(),live=state==='live';
   const total=roster.size+1;
   const status=live?total+tr(' çevrimiçi',' online'):state==='offline'?tr('İnternet yok','Offline'):state==='retry'?tr('Yeniden bağlanıyor','Reconnecting'):tr('Bağlanıyor','Connecting');
   const buttonText=compactSocial?(live?String(total):''):live?tr('Sosyal ','Social ')+total:tr('Sosyal','Social');
   if(word.textContent!==buttonText)word.textContent=buttonText;
-  summary.setAttribute('aria-label',tr('Sosyal','Social')+' · Brorest · '+status);summary.title='Brorest · '+status;
-  dot.style.backgroundColor=live?'#6ed58b':state==='offline'?'#cb8870':'#a69c88';
-  dot.style.boxShadow=live?'0 0 6px #6ed58b66':'none';dot.dataset.online=live?'1':'0';
+  if(summary.getAttribute('aria-label')!==tr('Sosyal','Social')+' · Brorest · '+status)summary.setAttribute('aria-label',tr('Sosyal','Social')+' · Brorest · '+status);
+  if(summary.title!=='Brorest · '+status)summary.title='Brorest · '+status;
+  const online=live?'1':'0';
+  if(paintedState!==state){dot.style.backgroundColor=live?'#6ed58b':state==='offline'?'#cb8870':'#a69c88';dot.style.boxShadow=live?'0 0 6px #6ed58b66':'none';dot.dataset.online=online;paintedState=state;}
   if(list.hidden)return;
-  header.textContent='Brorest · '+status;
-  desc.textContent=tr('Kasaba ortak. Mahzenler parti kurana kadar özeldir.','Town is shared. Dungeons stay private until you join a party.');
-  query.placeholder=tr('Oyuncu veya sınıf ara','Find a player or class');query.setAttribute('aria-label',query.placeholder);
-  scope.setAttribute('aria-label',tr('Bölgeye göre filtrele','Filter by area'));any.textContent=tr('Tüm bölgeler','All areas');
-  for(const o of scope.options)if(o!==any)o.textContent=tr(...zones[o.value])+(live?' · '+counts[o.value]:'');
-  party.textContent=tr('Parti','Party');party.disabled=MODE!=='play';
+  const counts={town:0,instance:0,menu:0},self=MODE==='play'&&P?(town()?'town':'instance'):'menu';
+  counts[self]++;for(const r of roster.values())counts[r.zone]++;
+  setText(header,'Brorest · '+status);
+  setText(desc,tr('Kasaba ortak. Mahzenler parti kurana kadar özeldir.','Town is shared. Dungeons stay private until you join a party.'));
+  const place=tr('Oyuncu veya sınıf ara','Find a player or class');if(query.placeholder!==place)query.placeholder=place;setAria(query,place);
+  setAria(scope,tr('Bölgeye göre filtrele','Filter by area'));setText(any,tr('Tüm bölgeler','All areas'));
+  for(const o of scope.options)if(o!==any)setText(o,tr(...zones[o.value])+(live?' · '+counts[o.value]:''));
+  setText(party,tr('Parti','Party'));if(party.disabled!==(MODE!=='play'))party.disabled=MODE!=='play';
   const q=fold(query.value.trim()), choice=scope.value;
   const myName=self==='menu'?'':P?.name||'';
   const rows=live?[{n:myName,c:P?.cls,l:P?.lvl,zone:self,me:true},...roster.values()]
@@ -118,8 +120,9 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  function expireRemote(now){if(ghostUntil&&now>=ghostUntil){ghostUntil=0;if(!connected)for(const i in avatars)remove(i);}}
  function setRow(q){
   if(!q||!ident(q.i)||q.i===myId||!validZone(q.zone))return false;
-  const prior=roster.get(q.i);if(prior&&['n','c','l','zone'].every(k=>prior[k]===q[k]))return false;
-  roster.set(q.i,{i:q.i,n:typeof q.n==='string'?q.n.slice(0,64):'',c:typeof q.c==='string'&&Object.hasOwn(CLASSES,q.c)?q.c:'',l:Number.isInteger(q.l)&&q.l>=1&&q.l<=999?q.l:null,zone:q.zone});
+  const n=typeof q.n==='string'?q.n.slice(0,64):'',c=typeof q.c==='string'&&Object.hasOwn(CLASSES,q.c)?q.c:'',l=Number.isInteger(q.l)&&q.l>=1&&q.l<=999?q.l:null;
+  const prior=roster.get(q.i);if(prior&&prior.n===n&&prior.c===c&&prior.l===l&&prior.zone===q.zone)return false;
+  roster.set(q.i,{i:q.i,n,c,l,zone:q.zone});
   if(q.zone!=='town')remove(q.i);return true;
  }
  function usePose(q){
@@ -128,8 +131,8 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   if(partyHas(q.i)){remove(q.i);return;}
   if(!AshSync.within(Math.hypot(q.x-P.x,q.z-P.z),!!avatars[q.i])){remove(q.i);return;}
   if(!avatars[q.i]&&Object.keys(avatars).length>=18){
-   const far=Object.values(avatars).sort((a,b)=>Math.hypot(b.x-P.x,b.z-P.z)-Math.hypot(a.x-P.x,a.z-P.z))[0];
-   if(Math.hypot(q.x-P.x,q.z-P.z)+2>=Math.hypot(far.x-P.x,far.z-P.z))return;
+   let far=null,dist=-Infinity;for(const i in avatars){const a=avatars[i],d=Math.hypot(a.x-P.x,a.z-P.z);if(!far||d>dist){far=a;dist=d;}}
+   if(Math.hypot(q.x-P.x,q.z-P.z)+2>=dist)return;
    remove(far.i);
   }
   const current=avatars[q.i];if(current&&(q.s<=current.s))return;
@@ -146,7 +149,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
     if(old&&old!==source&&old.readyState===1)old.close(1000,'renew');
    }
    heard=performance.now();myId=m.i;connected=true;ghostUntil=0;delay=800;next=0;
-   const keep=new Set(m.rows.filter(q=>q&&ident(q.i)&&validZone(q.zone)).map(q=>q.i));
+   const keep=new Set();for(const q of m.rows)if(q&&ident(q.i)&&q.i!==myId&&validZone(q.zone))keep.add(q.i);
    for(const k of roster.keys())if(!keep.has(k)){roster.delete(k);remove(k);}
    for(const q of m.rows)setRow(q);
    for(const q of m.poses)if(q&&roster.get(q.i)?.zone==='town')usePose(q);
@@ -186,14 +189,16 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
 
  function send(){
   const now=performance.now();if(document.hidden||navigator.onLine===false)return;
-  if(pending&&pendingAt&&now-pendingAt>10000){const old=pending;pending=null;pendingAt=0;if(!socket){holdRemote();queueDraw();}try{old.close();}catch{}fail();renew=now+16000;}
+  if(pending&&now-pendingAt>10000){const old=pending;pending=null;pendingAt=0;if(!socket){holdRemote();queueDraw();}try{old.close();}catch{}fail();renew=now+16000;}
   if(!socket&&now>=next)connect();
   if(socket?.readyState!==1)return;
-  if(connected&&heard&&now-heard>9000){socket.close(1000,'stale');return;}
+  if(connected&&now-heard>9000){socket.close(1000,'stale');return;}
   if(renew&&now>=renew&&now>=next)connect(true);
   const play=MODE==='play'&&P&&CLASSES[P.cls]&&!cinematic();
-  const state=!play?{zone:'menu'}:{zone:town()?'town':'instance',n:P.name,c:P.cls,l:P.lvl};
-  if(state.zone!=='town')for(const i in avatars)remove(i);
+  const zone=play?(town()?'town':'instance'):'menu',zoneChanged=zone!==sentZone;
+  if(zone!=='town')for(const i in avatars)remove(i);
+  if(!zoneChanged&&now-last<(zone==='town'?120:350)){/* source(false) advances action stamps even if wire throttles; preserve the transition. */if(zone==='town')AshSync.source(P,'town',false);return;}
+  const state=!play?{zone}:{zone,n:P.name,c:P.cls,l:P.lvl};
   if(state.zone==='town'){
    const v=P.rig?.vA;
    Object.assign(state,{release,x:round(P.x),z:round(P.z),f:round(face(P.rig?.yaw?.rotation.y??P.face)),y:round(Math.max(0,P.rig?.root.position.y||0)),
@@ -202,9 +207,9 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
     lk:netLook(),gear:['armor','helm','gloves','boots','weapon','belt','amulet'].reduce((n,k,i)=>n+(P.eq?.[k]?1<<i:0),0)+(P.eq?.armor?.il===1&&P.eq.armor.rar===0?128:0)});
   }
   if(state.zone==='town'){state.mt=AshSync.source(P,'town',false).mt;}
-  const sig=JSON.stringify(state), others=state.zone==='town'&&[...roster.values()].some(r=>r.zone==='town');
-  const zoneChanged=state.zone!==sentZone;
-  if(!zoneChanged&&(now-last<(state.zone==='town'?120:350)||sig===prev&&now-last<(others?420:state.zone==='town'?850:2600)))return;
+  const sig=JSON.stringify(state);
+  if(!zoneChanged&&sig===prev){let others=false;if(zone==='town')for(const r of roster.values())if(r.zone==='town'){others=true;break;}
+   if(now-last<(others?420:zone==='town'?850:2600))return;}
   if(socket.bufferedAmount>(zoneChanged?48000:18000)){if(zoneChanged&&now-last>1600)try{socket.close(1000,'stale');}catch{}return;}
   if(state.zone==='town'){Object.assign(state,AshSync.source(P,'town'));state.ts=Math.round(now*10)/10;}
   try{socket.send(JSON.stringify(state));}catch{try{socket.close(1000,'stale');}catch{}return;}
