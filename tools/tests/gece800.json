@@ -76,11 +76,6 @@
 "y0"
 ],
 [
-"olc",
-"iz",
-"const gl=renderer.getContext();let say=0,top=0;for(const p of renderer.info.programs){const s=gl.getShaderSource(p.fragmentShader)||'';top++;if(s.includes('uT835'))say++;}const rt=new THREE.WebGLRenderTarget(64,64),sc=new THREE.Scene(),cm=new THREE.Camera(),m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{t:IZ835.U.t},depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 u;void main(){gl_FragColor=texture2D(t,u);}'}));m.frustumCulled=false;sc.add(m);renderer.setRenderTarget(rt);renderer.render(sc,cm);const b=new Uint8Array(64*64*4);renderer.readRenderTargetPixels(rt,0,0,64,64,b);renderer.setRenderTarget(null);const o=[0,0,0];for(let i=0;i<b.length;i+=4)for(let k=0;k<3;k++)o[k]=Math.max(o[k],b[i+k]);const M=actMats(Z.act);return [say,top,o,Z.act,M.floor.length,Z.group.children.filter(o=>o.isInstancedMesh&&M.floor.includes(o.material)).length]"
-],
-[
 "adim",
 60,
 "dd()"
@@ -97,7 +92,7 @@
 ]
 },
 "y3": {
-"ekran": "tel",
+"ekran": "masa",
 "adimlar": [
 [
 "basla"
@@ -171,11 +166,6 @@
 [
 "kare",
 "y0"
-],
-[
-"olc",
-"iz",
-"const gl=renderer.getContext();let say=0,top=0;for(const p of renderer.info.programs){const s=gl.getShaderSource(p.fragmentShader)||'';top++;if(s.includes('uT835'))say++;}const rt=new THREE.WebGLRenderTarget(64,64),sc=new THREE.Scene(),cm=new THREE.Camera(),m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{t:IZ835.U.t},depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 u;void main(){gl_FragColor=texture2D(t,u);}'}));m.frustumCulled=false;sc.add(m);renderer.setRenderTarget(rt);renderer.render(sc,cm);const b=new Uint8Array(64*64*4);renderer.readRenderTargetPixels(rt,0,0,64,64,b);renderer.setRenderTarget(null);const o=[0,0,0];for(let i=0;i<b.length;i+=4)for(let k=0;k<3;k++)o[k]=Math.max(o[k],b[i+k]);const M=actMats(Z.act);return [say,top,o,Z.act,M.floor.length,Z.group.children.filter(o=>o.isInstancedMesh&&M.floor.includes(o.material)).length]"
 ],
 [
 "adim",
