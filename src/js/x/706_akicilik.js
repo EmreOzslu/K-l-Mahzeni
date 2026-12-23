@@ -69,7 +69,7 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
   else{S.dene=0;if(E<H*1.045){S.iyi+=200;if(S.iyi>=S.bek&&S.h<1){S.h=Math.min(1,S.h+.03);S.iyi=0;S.yuk=now;}}}}
  if(!off){const _r=render;render=function(){const n=performance.now(),d=n-S.son;S.son=n;
    if(!on()&&!zorla){S.h=S.s=1;return _r.apply(this,arguments);}
-   if(MODE==='play'&&!document.hidden&&d<400&&n>FGOV.grace&&FGOV.grace!==Infinity&&!PANEL){S.ema=S.ema?S.ema+(Math.min(d,100)-S.ema)*.1:d;if(n-S.t>200){S.t=n;if(S.kul)karar(n);else S.h=1;S.kul=0;}}else if(zorla)S.h=zorla;
+   if(MODE==='play'&&!document.hidden&&d<1500&&n>FGOV.grace&&FGOV.grace!==Infinity&&!PANEL){S.ema=S.ema?S.ema+(Math.min(d,100)-S.ema)*.1:d;if(n-S.t>200){S.t=n;if(S.kul)karar(n);else S.h=1;S.kul=0;}}else if(zorla)S.h=zorla;
    if(S.s!==S.h){const k=S.h-S.s;S.s=Math.abs(k)<.012?S.h:S.s+Math.sign(k)*Math.max(.01,Math.abs(k)*.2);}
    birlestir();
    const o=_r.apply(this,arguments),b=document.timeline&&document.timeline.currentTime;if(b){const c=performance.now()-b;if(c>0&&c<400)S.cpu+=(c-S.cpu)*.1;}return o;};
@@ -79,11 +79,14 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
 /* öteki yöneticiler aynı tabana uyar: piksel oranı tabanın altına kurulmaz; işlemci sınırında çözünürlük basamağı atlanır, sıra doğrudan
    görüntüyü bozmayan yüke (efekt, zemin karmaşıklığı) geçer. Geçen oturumdan kalan düşük çözünürlük de taşınmaz */
 if(!/[?&]c706=0/.test(location.search)){
+ window.sabit706=()=>AKICI706.on()&&AKICI706.taban()>0;
  const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){const t=AKICI706.taban();if(!t||v>=t)return p0.call(this,v);if(Math.abs(this.getPixelRatio()-t)>.004)p0.call(this,t);};
  const f0=fgApply;fgApply=function(){const t=AKICI706.taban(),o=t?FG_PR.slice():null;if(o)for(let i=1;i<o.length;i++)FG_PR[i]=Math.max(o[i],.94);let r;try{r=f0.apply(this,arguments);}finally{if(o)for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}
   if(t&&composer&&composer._pixelRatio<t-.004){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}return r;};
  if(typeof T63!=='undefined'&&T63.tik){const t0=T63.tik;T63.tik=function(now,fps){
-   if(!AKICI706.taban()||fps>=T63.taban()||!AKICI706.islemci())return t0.apply(this,arguments);
+   if(!AKICI706.taban()||fps>=T63.taban()||!sabit706()&&!AKICI706.islemci())return t0.apply(this,arguments);
+   /* küçülmeyi 706 tuvale dokunmadan yapar: o daha inebiliyorsa beklenir; indiyse ya da boşunaysa sıra efektlere gelir */
+   if(sabit706()&&!AKICI706.islemci()&&!(AKICI706.S.uyku>now)&&AKICI706.S.h>AKICI706.alt()+.005){FGOV.bad=0;return;}
    const i=T63.i;T63.i=T63.adim.length-1;T63.kayit=now;try{return t0.apply(this,arguments);}finally{T63.i=i;}};
   setTimeout(()=>{if(AKICI706.taban()&&T63.i){T63.i=0;T63.s=1;try{localStorage.removeItem('km_t63');}catch(e){}fgApply();}},0);}
  if(typeof AND474!=='undefined')setInterval(()=>{if(AKICI706.taban()&&AKICI706.islemci())AND474.bad=0;},180);

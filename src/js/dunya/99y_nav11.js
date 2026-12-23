@@ -46,6 +46,11 @@ function wellMark11(x,y){
  mmc.strokeStyle='#e6c58e';mmc.lineWidth=1.7;mmc.lineCap='round';
  mmc.beginPath();mmc.moveTo(x,y-3.5);mmc.lineTo(x,y+3);mmc.moveTo(x-3,y+.3);mmc.lineTo(x,y+3.3);mmc.lineTo(x+3,y+.3);mmc.stroke();
 }
+/* yazı bir kez boyanır (kontur çizimi her harita karesinde pahalıydı); yazı tipi sonradan gelirse yenilenir */
+const ETK11={c:null,k:''};
+function etiket11(t,col){const f='700 13px KMCinzel, Cinzel, serif',h=ETK11.h||(ETK11.h=!document.fonts||document.fonts.check(f)),k=t+col+h;if(ETK11.k===k)return ETK11.c;
+ const c=document.createElement('canvas'),g=c.getContext('2d');g.font=f;c.width=Math.ceil((g.measureText(t).width+10)*3);c.height=72;g.scale(3,3);g.font=f;g.textAlign='center';g.textBaseline='middle';
+ g.strokeStyle='#241a13';g.lineWidth=3.3;g.strokeText(t,c.width/6,12);g.fillStyle=col;g.fillText(t,c.width/6,12);ETK11.k=k;return ETK11.c=c;}
 {const _dm=drawMap;drawMap=function(){const out=_dm.apply(this,arguments);try{
  const town=Z?.kind==='town',g=town?Z.wellEntry21:navGoal11(Z);if(!g||!P)return out;
  const s=4.2*(cam.zoom>1.1?.8:1),X=100+((town?K21.cx:g.x)-P.x)*s,Y=100+((town?K21.cz:g.z)-P.z)*s,d=Math.hypot(X-100,Y-100);
@@ -56,8 +61,7 @@ function wellMark11(x,y){
 
   wellMark11(x,y);
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
-  if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
-   mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
+  if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17,c=etiket11(label,col);mmc.drawImage(c,x-c.width/6,ty-c.height/6,c.width/3,c.height/3);}
  }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,g.marker||'down',X,Y,11,col);}
 
  mmc.restore();}catch(e){}return out;};}

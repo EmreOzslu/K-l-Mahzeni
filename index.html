@@ -23082,10 +23082,10 @@ const FG_PR=[1,.9,.85,.75,.65,.55];/* lv2+: bloom kapalı (en pahalı GPU işi) 
 /* taban DPR her zaman profilin hedefi: renderer'dan okunursa (zaten düşürülmüş değer) her resize/sekme dönüşünde üst üste küçülüyordu */
 function dprBase10(){if(renderSafe03)return Math.min(devicePixelRatio||1,1);let m=HIGH?1.75:MID?1.5:1.15;try{if(typeof AND_WEB!=='undefined'&&AND_WEB)m=Math.min(m,1.5);}catch(e){}if(TV10)return Math.min(devicePixelRatio||1,1280/Math.max(1,innerWidth));/* TV: iç tampon en çok 1280 px genişlik */
  return Math.min(devicePixelRatio||1,m);}
-function fgApply(){try{FGOV.base=renderSafe03?Math.min(dprBase10(),1):dprBase10();const factor=FG_PR[FGOV.lv];
+function fgApply(){try{FGOV.base=renderSafe03?Math.min(dprBase10(),1):dprBase10();const sabit=!!(window.sabit706&&window.sabit706()),factor=sabit?1:FG_PR[FGOV.lv];/* 706 açıksa tuval sabit kalır: kademe geçişi tuvali yeniden kurup takılmaz, küçülmeyi 706 yapar */
  // En pahalı iki ara kademede yalnızca 3B tamponu küçült. HUD CSS pikselinde kalır.
  const balanced=autoMobile03&&typeof mode132==='function'&&mode132()==='dengeli';
- const pr=FGOV.base*(balanced&&FGOV.lv===1?.90:balanced&&FGOV.lv===2?.82:factor);
+ const pr=FGOV.base*(sabit?1:balanced&&FGOV.lv===1?.90:balanced&&FGOV.lv===2?.82:factor);
  if(FGOV.lv>=2){if(composer){FGOV.comp=composer;composer=null;}}else if(FGOV.comp&&!composer){composer=FGOV.comp;FGOV.comp=null;}
  /* 60 FPS şiarı: kademe düştükçe zemin shader'ı da hafifler (tex12: 1 tam · .5 hafif · 0 tek örnek) ve efekt sprite tavanı yarıya iner */
   try{if(typeof TX12!=='undefined'&&TX12.qb!=null)TX12.q.value=Math.min(TX12.qb,[1,1,.5,0,0,0][FGOV.lv]);if(typeof FX13!=='undefined'){if(FX13.max0==null)FX13.max0=FX13.max;FX13.max=FGOV.lv>=3?Math.min(FX13.max0,35):FX13.max0;}}catch(e){}
@@ -25649,6 +25649,11 @@ function wellMark11(x,y){
  mmc.strokeStyle='#e6c58e';mmc.lineWidth=1.7;mmc.lineCap='round';
  mmc.beginPath();mmc.moveTo(x,y-3.5);mmc.lineTo(x,y+3);mmc.moveTo(x-3,y+.3);mmc.lineTo(x,y+3.3);mmc.lineTo(x+3,y+.3);mmc.stroke();
 }
+/* yazı bir kez boyanır (kontur çizimi her harita karesinde pahalıydı); yazı tipi sonradan gelirse yenilenir */
+const ETK11={c:null,k:''};
+function etiket11(t,col){const f='700 13px KMCinzel, Cinzel, serif',h=ETK11.h||(ETK11.h=!document.fonts||document.fonts.check(f)),k=t+col+h;if(ETK11.k===k)return ETK11.c;
+ const c=document.createElement('canvas'),g=c.getContext('2d');g.font=f;c.width=Math.ceil((g.measureText(t).width+10)*3);c.height=72;g.scale(3,3);g.font=f;g.textAlign='center';g.textBaseline='middle';
+ g.strokeStyle='#241a13';g.lineWidth=3.3;g.strokeText(t,c.width/6,12);g.fillStyle=col;g.fillText(t,c.width/6,12);ETK11.k=k;return ETK11.c=c;}
 {const _dm=drawMap;drawMap=function(){const out=_dm.apply(this,arguments);try{
  const town=Z?.kind==='town',g=town?Z.wellEntry21:navGoal11(Z);if(!g||!P)return out;
  const s=4.2*(cam.zoom>1.1?.8:1),X=100+((town?K21.cx:g.x)-P.x)*s,Y=100+((town?K21.cz:g.z)-P.z)*s,d=Math.hypot(X-100,Y-100);
@@ -25659,8 +25664,7 @@ function wellMark11(x,y){
 
   wellMark11(x,y);
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
-  if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
-   mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
+  if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17,c=etiket11(label,col);mmc.drawImage(c,x-c.width/6,ty-c.height/6,c.width/3,c.height/3);}
  }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,g.marker||'down',X,Y,11,col);}
 
  mmc.restore();}catch(e){}return out;};}
@@ -74681,10 +74685,12 @@ const BTN606=(()=>{
 const WATER607=(()=>{
  let zone=null,goal=null,owner=null,last=0,px=0,pz=0,points=[],halo=null;
  const gold=0xffdc91,teal=0x87e9dc;
+ let katT=-1e9,kat=false;/* belge taraması 120 ms'de bir: hem halka hem harita sorar */
+ function katman(){const n=performance.now();if(n-katT>120){katT=n;kat=!!document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');}return kat;}
  function active(){
   return MODE==='play'&&!!Z&&!!P&&!P.dead&&!PANEL&&!BOON_OPEN&&!document.hidden&&
    !PRO10.on&&!PRO10.intro&&!IN27.on&&!(DLG.on&&!dlgPassive146())&&
-   !document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');
+   !katman();
  }
  function objective(){
   if(Z!==TOWN)return navGoal11(Z);
@@ -81363,7 +81369,7 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
   else{S.dene=0;if(E<H*1.045){S.iyi+=200;if(S.iyi>=S.bek&&S.h<1){S.h=Math.min(1,S.h+.03);S.iyi=0;S.yuk=now;}}}}
  if(!off){const _r=render;render=function(){const n=performance.now(),d=n-S.son;S.son=n;
    if(!on()&&!zorla){S.h=S.s=1;return _r.apply(this,arguments);}
-   if(MODE==='play'&&!document.hidden&&d<400&&n>FGOV.grace&&FGOV.grace!==Infinity&&!PANEL){S.ema=S.ema?S.ema+(Math.min(d,100)-S.ema)*.1:d;if(n-S.t>200){S.t=n;if(S.kul)karar(n);else S.h=1;S.kul=0;}}else if(zorla)S.h=zorla;
+   if(MODE==='play'&&!document.hidden&&d<1500&&n>FGOV.grace&&FGOV.grace!==Infinity&&!PANEL){S.ema=S.ema?S.ema+(Math.min(d,100)-S.ema)*.1:d;if(n-S.t>200){S.t=n;if(S.kul)karar(n);else S.h=1;S.kul=0;}}else if(zorla)S.h=zorla;
    if(S.s!==S.h){const k=S.h-S.s;S.s=Math.abs(k)<.012?S.h:S.s+Math.sign(k)*Math.max(.01,Math.abs(k)*.2);}
    birlestir();
    const o=_r.apply(this,arguments),b=document.timeline&&document.timeline.currentTime;if(b){const c=performance.now()-b;if(c>0&&c<400)S.cpu+=(c-S.cpu)*.1;}return o;};
@@ -81373,11 +81379,14 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
 /* öteki yöneticiler aynı tabana uyar: piksel oranı tabanın altına kurulmaz; işlemci sınırında çözünürlük basamağı atlanır, sıra doğrudan
    görüntüyü bozmayan yüke (efekt, zemin karmaşıklığı) geçer. Geçen oturumdan kalan düşük çözünürlük de taşınmaz */
 if(!/[?&]c706=0/.test(location.search)){
+ window.sabit706=()=>AKICI706.on()&&AKICI706.taban()>0;
  const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){const t=AKICI706.taban();if(!t||v>=t)return p0.call(this,v);if(Math.abs(this.getPixelRatio()-t)>.004)p0.call(this,t);};
  const f0=fgApply;fgApply=function(){const t=AKICI706.taban(),o=t?FG_PR.slice():null;if(o)for(let i=1;i<o.length;i++)FG_PR[i]=Math.max(o[i],.94);let r;try{r=f0.apply(this,arguments);}finally{if(o)for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}
   if(t&&composer&&composer._pixelRatio<t-.004){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}return r;};
  if(typeof T63!=='undefined'&&T63.tik){const t0=T63.tik;T63.tik=function(now,fps){
-   if(!AKICI706.taban()||fps>=T63.taban()||!AKICI706.islemci())return t0.apply(this,arguments);
+   if(!AKICI706.taban()||fps>=T63.taban()||!sabit706()&&!AKICI706.islemci())return t0.apply(this,arguments);
+   /* küçülmeyi 706 tuvale dokunmadan yapar: o daha inebiliyorsa beklenir; indiyse ya da boşunaysa sıra efektlere gelir */
+   if(sabit706()&&!AKICI706.islemci()&&!(AKICI706.S.uyku>now)&&AKICI706.S.h>AKICI706.alt()+.005){FGOV.bad=0;return;}
    const i=T63.i;T63.i=T63.adim.length-1;T63.kayit=now;try{return t0.apply(this,arguments);}finally{T63.i=i;}};
   setTimeout(()=>{if(AKICI706.taban()&&T63.i){T63.i=0;T63.s=1;try{localStorage.removeItem('km_t63');}catch(e){}fgApply();}},0);}
  if(typeof AND474!=='undefined')setInterval(()=>{if(AKICI706.taban()&&AKICI706.islemci())AND474.bad=0;},180);
