@@ -5033,8 +5033,9 @@ html body.shipTake176 #shipIntro176 .shipCaption176 p{font:500 clamp(.92rem,2.35
 @keyframes dk870ip{0%{stroke-dashoffset:23}100%{stroke-dashoffset:0}}
 @keyframes dk870sol{0%,55%{transform:none}100%{transform:translateX(26px)}}
 @keyframes dk870sag{0%,55%{transform:none}100%{transform:translateX(-26px)}}
-#panel .dkD{position:relative;z-index:1;appearance:none;width:44px;height:44px;display:grid;place-items:center;border:0;color:#f0dfbb;background:#2b2019;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:pointer}
-#panel .dkD svg{width:18px;height:18px}
+#panel .dkD{position:relative;z-index:1;appearance:none;width:56px;height:56px;padding:0;display:grid;place-items:center;border:0;color:#f0dfbb;background:none;cursor:pointer}
+#panel .dkD::before{content:'';position:absolute;inset:5px;background:#2b2019;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#panel .dkD svg{position:relative;width:18px;height:18px}
 #panel .dkD:disabled{opacity:0;pointer-events:none}
 #panel .dkSon{margin-top:10px;padding:11px 12px;background:linear-gradient(#ffe7c414,#ffe7c400 40%),#1a1410}
 #panel .dkAd{display:flex;gap:10px;align-items:center}
