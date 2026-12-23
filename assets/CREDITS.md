@@ -29,8 +29,12 @@ Yazı tipi:
 
 Kül Şövalyesi ve Fırtına Cadısı yeni gövdeleri (assets/hero/sovalye_yeni.glb, cadi_yeni.glb, 2026-12-22): beden MakeHuman/MPFB2 (CC0), deri dokusu MakeHuman sistem varlıkları (CC0); kıyafet, saç ve diğer dokular tools/blender/taban/referans ile Blender'da proje içinde üretildi.
 
+Zırh takımları (assets/hero/sovalye_zirh.glb, cadi_zirh.glb, zirh_doku.webp, 2026-12-23): bu projenin kendi üretimi, tools/blender/taban/zirh (NumPy). Şövalyenin kasaba yürüyüşü (687): ACCAD / The Ohio State University Open Motion Project, Male1_B3_Walk ve Male2_C3_Run, CC BY 3.0.
+
 ## Eşleme (tools/lisans.py)
 - `hero/*_yeni.glb` · MakeHuman/MPFB2 beden ve deri (CC0) + proje içi Blender üretimi (tools/blender/taban/referans)
+- `hero/*_zirh.glb` · Proje içi üretim (tools/blender/taban/zirh, NumPy); dış örnek yok
+- `hero/zirh_doku.webp` · Proje içi prosedürel işleme dokusu (tools/blender/taban/zirh/doku.py)
 - `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
 - `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
 - `muzik/han457.mp3` · Proje için özgün, tools/han_muzik457.py ile prosedürel; dış örnek yok

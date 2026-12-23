@@ -49,3 +49,9 @@
 - Zırh, eldiven, çizme, başlık giyilince karşılık gelen yeni parça gizlenir; cadıda başlıkla yalnız topuz ve örgü gizlenir.
 - 177: Thyra cadının eski tabanını giydiği için katmanı geri açılır.
 - Test `tools/blender/taban/oyun_test.py [ön ek] [sınıf] [dur,arka,yuz,kos,vur,zirh,kask]`. Cihazda ölçülmedi.
+
+## Yürüyüş, zırh takımları, çanta portresi (2026-12-23)
+- `687_sovalye_yuruyus.js`: kasabada, silah sırttayken şövalye mocap yürüyüş/hafif koşu kullanır (`SET.yuruyus687=false`). Üretim `tools/mocap_sovalye687.py`.
+- `689_zirh_ihtisam.js`: iki sınıf için kendi üretimimiz zırh, miğfer, eldiven, çizme, kemer; nadirlik 0–6 arttıkça parça ve işleme eklenir. Yuva başına tek çizim. Eski 424/223/553/672 kaplamaları bu yuvalarda katmandan çıkar. Koleksiyon görünümleri (183, 520, elle seçilen 540) korunur; 628'in cadıya otomatik başlık seçmesi kapandı. LOW'da kabartma yok. Geri dönüş `SET.zirh689=false` ya da `?zirh689=0`.
+- `688_canta_poz.js`: portre oyundaki andan değil sabit vitrin duruşundan çizilir; iskelete bağlı olmayan ağlar o karede gizlenir (üst üste ikinci figür buydu), her şey geri konur. 678 loşluğu portrede kapalı.
+- Kalan: silah ağları hâlâ az çokgenli, bu işte değişmedi. Cihazda ölçülmedi.
