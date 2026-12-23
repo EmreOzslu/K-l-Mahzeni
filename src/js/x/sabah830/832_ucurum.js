@@ -12,7 +12,7 @@ const UCR832=(()=>{
     float r=texture2D(n,k*.021+vec2(-t*.0032,t*.0021)).b,r2=texture2D(n,k*.058+vec2(t*.005,t*.003)).b;
     float d=pow(clamp(r*1.06,0.,1.),7.)*1.25+pow(clamp(r2,0.,1.),9.)*.55*smoothstep(.25,.75,a);
     float nab=.8+.2*sin(t*.5+a*9.);float alan=smoothstep(.22,.72,a);
-    vec3 c=koyu*(1.1+1.5*a)+dip*d*nab*(.9+2.1*alan)+dip*(.05+.30*alan);c+=vec3(1.,.72,.36)*pow(d*alan,2.)*.9;
+    vec3 c=koyu*(.8+1.1*a)+dip*d*nab*(.22+1.15*alan)+dip*alan*alan*.10;c+=vec3(1.,.72,.36)*pow(d*alan,2.)*.45;
     float u=length(q-pl);c*=mix(1.,.4,smoothstep(20.,50.,u));gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
@@ -69,6 +69,6 @@ const UCR832=(()=>{
  if(AK){const _bt=buildTiles;buildTiles=function(z){const x=_bt.apply(this,arguments);try{kur(z);}catch(e){console.warn('832',e);}return x;};
   const _sz=switchZone;switchZone=function(z){const x=_sz.apply(this,arguments);try{if(z&&z.uc832)renk(z);}catch(e){console.warn('832',e);}return x;};
   /* 34'ün y −2,4 düzlemi ve 671'in çizgi sütunları uçurumun üstünü örter: ilk saniyelerde sonradan eklenirler, bulununca gizlenir */
-  let tz=null,tn=0,tt=0;XTICK.push(dt=>{if(!Z||!Z.uc832)return;U.pl.value.set(cam.x,cam.z);if(tz!==Z){tz=Z;tn=14;tt=0;}if(tn>0&&(tt-=dt)<=0){tt=.25;tn--;for(const o of Z.group.children)if(o.visible&&(o.userData.vd34||o.userData.vm14||o.name==='bosluk671'))o.visible=false;}});}
+  let tz=null,tn=0,tt=0;XTICK.push(dt=>{if(!Z||!Z.uc832)return;U.pl.value.set(cam.x,cam.z);if(tz!==Z){tz=Z;tn=14;tt=0;}if(tn>0&&(tt-=dt)<=0){tt=.25;tn--;for(const o of Z.group.children)if(o.visible&&(o.userData.vd34||o.userData.vm14||o.userData.terFixed285&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.position.y<-2||o.name==='bosluk671'))o.visible=false;}});}
  return{U,DIP,kur,etek:etekGeo};
 })();

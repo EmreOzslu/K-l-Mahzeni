@@ -761,7 +761,7 @@
 | `x/781_damga.js` | 781 · Damga seti: oyunun tek ikon dili. Kural: eldeki şey boyalıdır (assets/ic12), eylem ve sayı damgadır. | 16 |
 | `x/830_ortak.js` | 830 · Sabah paketi ortak çekirdeği (23 Ara 2026): Mahzen artık bir uçurumun üstünde asılı. | 4 |
 | `x/831_golge.js` | 831 · Gerçek gölge: elindeki meşale ve yanındaki ateşler duvarları, sütunları, düşmanları ve seni aydınlatır; arkaları karanlık kalır, gölgeler sen yürüdükçe döner. | 9 |
-| `x/832_ucurum.js` | 832 · Uçurum: mahzen boşlukta asılı durur. Duvarların dışı aşağı iner, kırık kayaya dönüşür; dipte bölgenin rengiyle akan kor/su/kül denizi, | 10 |
+| `x/832_ucurum.js` | 832 · Uçurum: mahzen boşlukta asılı durur. Duvarların dışı aşağı iner, kırık kayaya dönüşür; dipte bölgenin rengiyle akan kor/su/kül denizi, | 11 |
 | `x/833_ates.js` | 833 · Canlı ateş: koni ve top alevlerin yerine kıvrılan, dili kopan alev; çevresinde ısı halesi, yerde titreyen ışık gölü. | 5 |
 | `x/834_mimari.js` | 834 · Mahzen mimarisi: boşluğa bakan kuzey ve yan duvarlar 5 metrelik gotik cepheye döner. Payanda, sivri kemerli kurşunlu cam, kör nişte kukuletalı nöbetçi, uzun duvarda gül pencere, kırık tepe. | 11 |
 | `x/835_iz.js` | 835 · Zemin hatırlar: yerdeki kül örtüsü ayağının altında ezilir, takla ve devrilen beden kürer, patlama yerinde kızgın çatlaklı krater bırakıp soğur. | 8 |

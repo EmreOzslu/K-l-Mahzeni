@@ -75,3 +75,11 @@ if SAHNE=='arena':
     fn("const e=Z.bossE;e.hp=0;killEnemy(e,null,{dx:0,dz:1,over:0,el:'phys'});return 1");K=[]
     for i in range(6): ev("adim(14,()=>{temiz();tam();});1");K.append((f'{(i+1)*.46:.1f}',kare()))
     levha('son',K);print('SON',fn("return[Z.arena.r,ARN838.S.katman.length,Z.grid[Math.floor(Z.arena.z)*Z.W+Math.floor(Z.arena.x+Z.arena.r-1.5)],Z.inter.map(i=>[i.kind,i.pk,i.x|0,i.z|0])]"),flush=True)
+if SAHNE=='kirilim':
+    # aynı işte katman katman: kapatılan parçanın çizim süresine etkisi
+    kat_git(katlar[0]);fn("bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,5);for(let i=0;i<20;i++){const a=i*.7,d=3+(i%5)*1.1,q=freeSpot(Z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);dogur(M[i%M.length],q.x-P.x,q.z-P.z,{ag:1,can:60});}adim(10,()=>temiz());window.OL=(n)=>{const gl=renderer.getContext(),b=new Uint8Array(4),T=[];for(let i=0;i<n;i++){const t=performance.now0();render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);T.push(performance.now0()-t);}T.sort((x,y)=>x-y);return +T[n>>1].toFixed(0);};window.GIZ=(re,v)=>{for(const o of Z.group.children)if(re.test(o.name||''))o.visible=v;};OL(3);return 1")
+    R={}
+    R['tam']=fn("return OL(5)")
+    for ad,a,b in(('831 gölge',"GLG831.dur=1","GLG831.dur=0"),('832 uçurum',"GIZ(/832/,false)","GIZ(/832/,true)"),('833 ateş',"GIZ(/833/,false)","GIZ(/833/,true)"),('834 mimari',"GIZ(/834/,false)","GIZ(/834/,true)"),('835 iz',"IZ835.dur=1","IZ835.dur=0")):
+        R[ad+' yok']=fn(a+";OL(1);const r=OL(5);"+b+";return r")
+    R['tam2']=fn("return OL(5)");R['hepsi yok']=fn("GLG831.dur=IZ835.dur=1;GIZ(/83[234]/,false);OL(1);return OL(5)");print('KIRILIM',json.dumps(R,ensure_ascii=False),flush=True)

@@ -10,10 +10,10 @@ const KUY837=(()=>{
    void main(){float d=-p.y;/* sıra yüksekliği aşağı indikçe büyür: göz derinliği uzun okur */
     float s=d/.62,sr=floor(s),x=u.x*26.+mod(sr,2.)*.5+fract(sin(sr*7.1)*43.)*.3;vec2 f=vec2(fract(x),fract(s));vec2 id=vec2(floor(x),sr);float k=fract(sin(dot(id,vec2(12.9,78.2)))*43758.5);
     float dz=min(min(f.x,1.-f.x)*1.7,min(f.y,1.-f.y));float tas=smoothstep(.02,.13,dz);float b=texture2D(n,vec2(u.x*5.,d*.13)).r,c=texture2D(n,vec2(u.x*17.,d*.51)).g;
-    float ust=smoothstep(.13,.0,f.y)*tas;vec3 r=mix(vec3(.34,.30,.26),vec3(.22,.19,.17),k)*(.45+.75*b)*(.6+.6*c)*(.22+.78*tas)+ust*.05;
+    float ust=smoothstep(.13,.0,f.y)*tas;vec3 r=mix(vec3(.34,.30,.26),vec3(.22,.19,.17),k)*(.45+.75*b)*(.6+.6*c)*(.22+.78*tas)*.42+ust*.02;
     float isik=exp(-d*.17);/* ağızdan inen gün ışığı */float kor=exp(-max(0.,34.-d)*.115)*nefes(t-d*.03);
     float dal=smoothstep(.5,1.,texture2D(n,vec2(u.x*3.+.1*sin(t*.2),d*.035+t*.035)).r);
-    vec3 o=r*(isik*.85+.035)+r*vec3(1.,.42,.14)*(kor*3.2+dal*.55*smoothstep(1.,9.,d))+vec3(1.,.30,.05)*(1.-tas)*pow(kor,1.4)*.8;
+    vec3 o=r*vec3(1.,.88,.74)*(isik*.55+.03)+r*vec3(1.,.42,.14)*(kor*6.+dal*1.1*smoothstep(1.,9.,d))+vec3(1.,.30,.05)*(1.-tas)*pow(kor,1.4)*.8;
     /* kızgın çatlaklar: derinlerde */float ct=smoothstep(.72,.96,texture2D(n,vec2(u.x*4.,d*.09+.3)).b)*smoothstep(4.,16.,d);o+=vec3(1.,.33,.06)*ct*(.35+.65*nefes(t-d*.05));
     gl_FragColor=vec4(o,1.);
 #include <tonemapping_fragment>
@@ -28,11 +28,11 @@ const KUY837=(()=>{
 }`}));SB830.boya(dip.material);dip.position.y=-21.5;g.add(dip);
   /* sarmal basamak + demir konsol + fener */
   const Y=new SB830.Yigin(),kb=new THREE.BoxGeometry(1,1,1),c=new THREE.Color(),r=SB830.rasgele(837),F=[];const NB=66;
-  for(let i=0;i<NB;i++){const a=1.15+i*.19,y=-.35-i*.235,x=Math.sin(a),zz=Math.cos(a),is=Math.exp(y*.115);if(i===23||i===24||i===47)continue;const w=.80+r()*.12;c.setRGB(.50*is+.05,.43*is+.026,.36*is+.016).multiplyScalar(.75+r()*.4);Y.ekle(kb,mat(x*2.98,y,zz*2.98,.62,.17,w,0,a+Math.PI/2,(r()-.5)*.05),c);
+  for(let i=0;i<NB;i++){const a=1.15+i*.19,y=-.35-i*.235,x=Math.sin(a),zz=Math.cos(a),is=Math.exp(y*.115);if(i===23||i===24||i===47)continue;const w=.80+r()*.12;c.setRGB(.20*is+.035,.165*is+.016,.13*is+.009).multiplyScalar(.75+r()*.4);Y.ekle(kb,mat(x*2.98,y,zz*2.98,.62,.17,w,0,a+Math.PI/2,(r()-.5)*.05),c);
    if(i%3===0){c.multiplyScalar(.5);Y.ekle(kb,mat(x*3.06,y-.26,zz*3.06,.12,.38,.62,0,a+Math.PI/2,0),c);}
    if(i%9===4){F.push([x*3.12,y+1.1,zz*3.12]);c.setRGB(.10,.075,.05);Y.ekle(kb,mat(x*3.3,y+1.22,zz*3.3,.05,.05,.4,0,a,0),c);Y.ekle(kb,mat(x*3.12,y+1.3,zz*3.12,.2,.05,.2,0,a,0),c);Y.ekle(kb,mat(x*3.12,y+.98,zz*3.12,.2,.05,.2,0,a,0),c);c.setRGB(1.5,.82,.32);Y.ekle(kb,mat(x*3.12,y+1.14,zz*3.12,.13,.24,.13,0,a,0),c);}}
   /* ağzın içindeki kanca ve kopuk zincirler */
-  const tr=new THREE.TorusGeometry(.12,.035,4,7);for(const[a,L]of[[2.6,14],[3.5,22],[4.3,9]])for(let j=0;j<L;j++){const s=Math.exp(-j*.045);c.setRGB(.30*s+.03,.25*s+.015,.20*s);Y.ekle(tr,mat(Math.sin(a)*3.2,-.1-j*.19,Math.cos(a)*3.2,.8,1.15,1,0,a+(j%2)*1.57,0),c);}
+  const tr=new THREE.TorusGeometry(.12,.035,4,7);for(const[a,L]of[[2.6,14],[3.5,22],[4.3,9]])for(let j=0;j<L;j++){const s=Math.exp(-j*.045);c.setRGB(.10*s+.015,.08*s+.008,.06*s);Y.ekle(tr,mat(Math.sin(a)*3.2,-.1-j*.19,Math.cos(a)*3.2,.8,1.15,1,0,a+(j%2)*1.57,0),c);}
   const bs=new THREE.Mesh(Y.geo(),new THREE.MeshBasicMaterial({vertexColors:true,fog:false}));g.add(bs);
   /* ısı sütunu: iki iç içe açılan koni, yukarı akan gürültü */
   const kg=new THREE.CylinderGeometry(2.5,3.3,8.4,28,1,true);kg.translate(0,4.0,0);const kol=new THREE.Mesh(kg,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,vertexShader:'varying vec2 u;varying float f;void main(){u=uv;vec3 nn=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);f=abs(dot(nn,normalize(m.xyz)));gl_Position=projectionMatrix*m;}',

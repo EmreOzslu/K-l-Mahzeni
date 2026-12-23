@@ -1,7 +1,7 @@
 /* 835 · Zemin hatırlar: yerdeki kül örtüsü ayağının altında ezilir, takla ve devrilen beden kürer, patlama yerinde kızgın çatlaklı krater bırakıp soğur.
    Yöntem: oyuncuyu izleyen 28 m'lik halka doku (512², R ezik · G ısı · B is). Kare başına tek küçük geçiş, en çok 1 örnekli çizim; zemin gölgelendiricisi onu dünya konumundan okur.
    Kül ~70 sn'de geri dolar, köz ~4 sn'de söner. WebGL2 yoksa ya da LOW'da kurulmaz. Kapatma: ?d835=0 */
-const IZ835=(()=>{
+const IZ835=(()=>{const API={dur:0};
  const AK=SB830.acik(835)&&!LOW&&renderer.capabilities.isWebGL2,B=28,N=512,CAP=64;
  const U={t:{value:null},n:{value:null},p:{value:new Float32Array(4)}},H=new WeakSet(),L=[],S={z:null,cx:0,cz:0,ar:0,ag:0,ab:0,sol:0,n:0};
  let rt=null,sc=null,cm=null,dam=null,sol=null,a0=null,a1=null;const ay={x:0,z:0,yan:1};
@@ -30,7 +30,7 @@ const IZ835=(()=>{
  function sil(x,w,y,h){if(w<=0||h<=0)return;rt.scissorTest=true;rt.scissor.set(x,y,w,h);renderer.setRenderTarget(rt);renderer.clear(true,false,false);}
  function serit(a,b,yatay){/* dünya aralığı [a,b) yeni girdi: halkada sil */const px=N/B;let i=Math.floor(a*px),j=Math.ceil(b*px);if(j-i>=N){sil(0,N,0,N);return;}i=((i%N)+N)%N;const w=Math.ceil((b-a)*px)+1,k=Math.min(w,N-i);if(yatay){sil(i,k,0,N);sil(0,w-k,0,N);}else{sil(0,N,i,k);sil(0,N,0,w-k);}}
  function gecis(){const z=Z;if(!rt)kur();if(z!==S.z){S.z=z;zemin(z);S.cx=1e6;L.length=0;ay.x=P.x;ay.z=P.z;}
-  U.p.value[0]=P.x;U.p.value[1]=P.z;U.p.value[2]=1;
+  U.p.value[0]=P.x;U.p.value[1]=P.z;U.p.value[2]=API.dur?0:1;
   const eski=renderer.getRenderTarget(),ac=renderer.autoClear;let deg=0;const cc=renderer.getClearColor(_c),ca=renderer.getClearAlpha();
   const dx=P.x-S.cx,dz=P.z-S.cz;if(Math.abs(dx)>1||Math.abs(dz)>1){renderer.setClearColor(0,0);if(Math.abs(dx)>B/2||Math.abs(dz)>B/2)sil(0,N,0,N);else{if(dx)dx>0?serit(S.cx+B/2,P.x+B/2,1):serit(P.x-B/2,S.cx-B/2,1);if(dz)dz>0?serit(S.cz+B/2,P.z+B/2,0):serit(P.z-B/2,S.cz-B/2,0);}S.cx=P.x;S.cz=P.z;renderer.setClearColor(cc,ca);deg=1;}
   const fr=Math.floor(S.ar),fg=Math.floor(S.ag),fb=Math.floor(S.ab),n=L.length;if(n||fr||fg>=6||fb){S.ar-=fr;S.ag-=fg;S.ab-=fb;sol.material.uniforms.c.value.set(fr/255,fg/255,fb/255);sol.visible=!!(fr||fg||fb);
@@ -49,5 +49,5 @@ const IZ835=(()=>{
   {const _f=flashFx;flashFx=function(x,y,z,c,r){const v=_f.apply(this,arguments);if(S.z&&r>.9&&y<1.7){_c.set(c||0xffffff);const s=_c.r>.6&&_c.b<.45?Math.min(.7,.25+r*.2):0;damga(x,z,Math.min(1.9,r*.62),.85,s,s*.7,0,-1-Math.random());}return v;};}
   ON.add('kill',(e,s,i)=>{if(e&&S.z){const k=e.d&&e.d.sc||1;damga(e.x,e.z,(e.boss?1.8:.62)*k,1,0,0,Math.random()*6,.7);}},-60,'iz835');
  }
- return{S,damga,U,get rt(){return rt;}};
+ return Object.assign(API,{S,damga,U});
 })();

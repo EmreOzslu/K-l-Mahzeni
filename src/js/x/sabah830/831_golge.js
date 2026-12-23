@@ -2,13 +2,14 @@
    Yöntem: ışık başına 512 yönlük tek boyutlu uzaklık haritası (ızgarada ışın yürüyüşü + gövde yayları), hepsi 512×8'lik TEK dokuda. Gölge geçişi, ek çizim ve ek ışık yok;
    yerleşik malzemeler nokta ışığını bu haritaya sorar (READ620 gibi ShaderLib üstünden, bütün onBeforeCompile ekleri korunur).
    Karanlıkta kalan düşmanın yalnız gözleri görünür (tek Points). Kapatma: ?d831=0 */
-const GLG831=(()=>{
+const GLG831=(()=>{const API={dur:0};
  const AK=SB830.acik(831),N=512,ROW=8,MENZIL=16,W4=new Float32Array(4),CW=new Float32Array(16),OR=new Float32Array(16),UC=new Float32Array(4);
  const data=new Uint8Array(N*ROW*4).fill(255),tex=new THREE.DataTexture(data,N,ROW,THREE.RGBAFormat);
  tex.wrapS=THREE.RepeatWrapping;tex.wrapT=THREE.ClampToEdgeWrapping;tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;tex.isTexture=false;tex.needsUpdate=true;/* isTexture=false: UniformsUtils.clone kopyalamasın, tek doku paylaşılsın */
  const S={L:[],rows:[],t:0,z:null,on:0,dx:new Float32Array(N),dz:new Float32Array(N)};
  for(let i=0;i<N;i++){const p=(i+.5)/N*4,x=p<2?1-p:p-3,z=p<2?1-Math.abs(x):-(1-Math.abs(x)),l=Math.hypot(x,z)||1;S.dx[i]=x/l;S.dz[i]=z/l;}
  if(AK){
+  const FEN=1+LP.length;/* sahne sırası: meşale, havuz ışıkları, oyuncu feneri. Fener meşaleyle aynı yerde: gölgesi yeniden sorulmaz */
   const PAR=`
 #define GOLGE831 1
 uniform sampler2D uG831;uniform vec4 uP831;uniform mat4 uC831;uniform float uO831[16];uniform vec4 uU831;
@@ -17,12 +18,12 @@ float golge831(vec3 w,float ox,float oz,float row){
  vec4 t=texture2D(uG831,vec2(p*.25,(row+.5)*.125));float D=t.r*16.,B=t.g*16.;
  float duvar=1.-smoothstep(D+.2,D+.62+.05*r,r);
  float ust=clamp((w.y-.72)*1.5,0.,.8);
- float govde=t.b*smoothstep(B,B+.22,r)*(1.-smoothstep(B+t.a*3.5,B+.4+t.a*8.,r))*(1.-clamp((w.y-.5)*.8,0.,.8));
+ float govde=t.b<.01?0.:t.b*smoothstep(B,B+.22,r)*(1.-smoothstep(B+t.a*3.5,B+.4+t.a*8.,r))*(1.-clamp((w.y-.5)*.8,0.,.8));
  return mix(1.,max(duvar,ust)*(1.-.86*govde),uP831.x);}
 `;
   THREE.ShaderChunk.lights_fragment_begin=THREE.ShaderChunk.lights_fragment_begin
-   .replace('IncidentLight directLight;','IncidentLight directLight;\n#ifdef GOLGE831\n vec3 w831=(uC831*vec4(geometry.position,1.)).xyz;\n#endif')
-   .replace('getPointLightInfo( pointLight, geometry, directLight );','getPointLightInfo( pointLight, geometry, directLight );\n#if defined( GOLGE831 ) && ( UNROLLED_LOOP_INDEX < 8 )\n if(uP831.x>0.&&directLight.color.r>.0015)directLight.color*=golge831(w831,uO831[UNROLLED_LOOP_INDEX*2],uO831[UNROLLED_LOOP_INDEX*2+1],float(UNROLLED_LOOP_INDEX));\n#endif');
+   .replace('IncidentLight directLight;','IncidentLight directLight;\n#ifdef GOLGE831\n vec3 w831=(uC831*vec4(geometry.position,1.)).xyz;float o831=1.,p831=1.;\n#endif')
+   .replace('getPointLightInfo( pointLight, geometry, directLight );','getPointLightInfo( pointLight, geometry, directLight );\n#if defined( GOLGE831 ) && ( UNROLLED_LOOP_INDEX < 8 )\n if(uP831.x>0.&&directLight.color.r>.0025){\n#if UNROLLED_LOOP_INDEX == '+FEN+'\n directLight.color*=p831;\n#else\n o831=golge831(w831,uO831[UNROLLED_LOOP_INDEX*2],uO831[UNROLLED_LOOP_INDEX*2+1],float(UNROLLED_LOOP_INDEX));directLight.color*=o831;\n#if UNROLLED_LOOP_INDEX == 0\n p831=o831;\n#endif\n#endif\n}\n#endif');
   /* sıfırın altı: uçurumun ışığı aşağıdan vurur, derinlik sise karışır */
   THREE.ShaderChunk.output_fragment='#ifdef GOLGE831\n if(uU831.w>0.&&w831.y<-.12){float k831=clamp((-w831.y-.1)/12.,0.,1.);outgoingLight=outgoingLight*(1.-.55*k831)+diffuseColor.rgb*uU831.rgb*(k831*k831*1.9+.05);}\n#endif\n'+THREE.ShaderChunk.output_fragment;
   for(const k of['lambert','phong','standard','physical','toon']){const l=THREE.ShaderLib[k];if(!l||!l.fragmentShader.includes('#include <lights_fragment_begin>'))continue;
@@ -66,11 +67,11 @@ float golge831(vec3 w,float ox,float oz,float row){
    const f=e.rig.yaw?e.rig.yaw.rotation.y:0,s=.075*(e.d.sc||1),fx=Math.sin(f)*.13,fz=Math.cos(f)*.13,rx=Math.cos(f)*s,rz=-Math.sin(f)*s;ec.setHex(e.d.eye);const kp=(Math.sin(T*.9+e.x*7)>.985)?0:1,o=n*6,c=n*8;
    gp[o]=x+fx+rx;gp[o+1]=y;gp[o+2]=z+fz+rz;gp[o+3]=x+fx-rx;gp[o+4]=y;gp[o+5]=z+fz-rz;for(let i=0;i<2;i++){gc[c+i*4]=ec.r;gc[c+i*4+1]=ec.g;gc[c+i*4+2]=ec.b;gc[c+i*4+3]=k*kp;}n++;}
   goz.geometry.setDrawRange(0,n*2);goz.visible=n>0;if(n){goz.geometry.attributes.position.needsUpdate=true;goz.geometry.attributes.renk.needsUpdate=true;}}
- const gec=()=>AK&&SB830.on()&&!LOW&&MODE==='play'&&!!Z&&!!P&&!!Z.grid&&!Z.pvp&&!IN27.on&&!SHIP176.active;
+ const gec=()=>AK&&!API.dur&&SB830.on()&&!LOW&&MODE==='play'&&!!Z&&!!P&&!!Z.grid&&!Z.pvp&&!IN27.on&&!SHIP176.active;
  if(AK){const _rn=render;render=function(){const g=gec();try{if(g){const L=guncelle();if(Z.kind==='dungeon')gozler(L);else if(goz)goz.visible=false;}else if(goz)goz.visible=false;}catch(e){if(!S.err){S.err=1;console.warn('831',e);}}return _rn.apply(this,arguments);};
   const _rr=renderer.render;renderer.render=function(sc,cm){if(sc!==scene||cm!==camera||W4[0]||!gec())return _rr.apply(this,arguments);
    const hi=hemi.intensity,ti=torch.intensity,td=torch.distance,zn=Z.kind==='dungeon';camera.updateMatrixWorld();CW.set(camera.matrixWorld.elements);W4[0]=zn?.94:.62;
    if(zn){hemi.intensity=hi*.66;torch.intensity=ti*1.42;torch.distance=td*1.22;const u=Z.uc832;if(u){UC[0]=u.r;UC[1]=u.g;UC[2]=u.b;UC[3]=1;}else UC[3]=0;}else UC[3]=0;
    try{return _rr.apply(this,arguments);}finally{W4[0]=0;UC[3]=0;hemi.intensity=hi;torch.intensity=ti;torch.distance=td;}};}
- return{S,gorur,tex,yenile:z=>{z.sur831=(z.sur831||0)+1;},get acik(){return AK&&SB830.on()&&!LOW;}};
+ Object.assign(API,{S,gorur,tex,yenile:z=>{z.sur831=(z.sur831||0)+1;},acik:()=>AK&&SB830.on()&&!LOW});return API;
 })();

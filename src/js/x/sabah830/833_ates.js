@@ -29,6 +29,8 @@ const ATS833=(()=>{
  function kur(z){if(!AK||!SB830.on()||LOW||!z||!z.group)return;malz();if(z.at833){for(const o of z.at833){z.group.remove(o);o.geometry.dispose();}z.at833=null;}const L=topla(z);z.at833n=z.anim.length+z.emit.length;if(!L.length)return;
   const n=L.length,Y=new Float32Array(n*4),R=new Float32Array(n*4);L.forEach((o,i)=>{Y.set(o.slice(0,4),i*4);R.set(o.slice(4),i*4);});
   z.at833=[[mY,2,1,'yer833'],[mA,5,0,'alev833'],[mH,6,0,'hale833']].map(([m,ro,x,ad])=>{const g=G(x);g.instanceCount=n;g.setAttribute('yer',new THREE.InstancedBufferAttribute(Y,4));g.setAttribute('rk',new THREE.InstancedBufferAttribute(R,4));const o=new THREE.Mesh(g,m);o.name=ad;o.frustumCulled=false;o.renderOrder=ro;o.userData.dyn=1;z.group.add(o);return o;});}
+ /* ruh yoldaşı: bembeyaz top yerine çekirdekli hale */
+ if(AK)XTICK.push(()=>{const m=typeof PET!=='undefined'&&PET.m;if(!m||m.userData.a833)return;m.userData.a833=1;if(m.userData.core)m.userData.core.scale.setScalar(.055);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex(),color:0x3fd0e0,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.setScalar(.62);m.add(s);});
  if(AK){let son=null,ne=0;XTICK.push(dt=>{const z=Z;if(!z||!z.group)return;if(z!==son){son=z;ne=.3;}ne-=dt;if(ne>0)return;ne=1.2;if(z.at833n!==z.anim.length+z.emit.length)try{kur(z);}catch(e){z.at833n=z.anim.length+z.emit.length;console.warn('833',e);}});}
  return{kur};
 })();
