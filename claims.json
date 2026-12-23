@@ -450,7 +450,8 @@
       "branch": "dot/pol45-report",
       "id": "dot-pol45-report-20261223",
       "paths": [
-        "docs/qa/polish45-2026-12-23.md"
+        "docs/qa/polish45-2026-12-23.md",
+        "tools/tests/critical_regression.cjs"
       ]
     }
   },
