@@ -387,6 +387,18 @@
         "tools/tests/p45_04_resume_texture.cjs",
         "docs/qa/p45-04-resume-texture.md"
       ]
+    },
+    "P45-04-MOBILE": {
+      "agent": "codex",
+      "base": "b512585f8d8863bfd924a645886d96d63821fcc1",
+      "branch": "dot/p45-04-mobile",
+      "id": "dot-p45-04-mobile-20261223",
+      "paths": [
+        "src/js/cekirdek/69_fps.js",
+        "src/js/x/474_android_netlik.js",
+        "tools/tests/p45_04_mobile.cjs",
+        "docs/qa/p45-04-mobile.md"
+      ]
     }
   },
   "version": 1
