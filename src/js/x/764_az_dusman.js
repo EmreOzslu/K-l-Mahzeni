@@ -45,18 +45,20 @@ const MNG764=(()=>{
   /* devasa katın uyuyan yedeği de aynı oranda paya katılır; katı yeniden doldurmasın */
   if(z.res10&&z.res10.length){bas+=z.res10.length;z.res10.length=0;}
   if(kalan&&bas>kalan){const pay=Math.min(CFG.maxPay,bas/kalan),can=Math.min(CFG.maxCan,Math.pow(pay,CFG.usCan)),h=Math.min(CFG.maxHasar,1+CFG.hasar*(pay-1));S.pay=pay;S.can=can;for(const e of son){e.max*=can;e.hp=e.max;e.dmg*=h;e.xpm=(e.xpm==null?1:e.xpm)*pay;e.pay764=pay;}}
+  let hb=S.manga.length>2?Math.max(1,Math.min(5,Math.round(S.manga.length/3))):0;/* habercili manga sayısı */
   S.manga.forEach((M,k)=>{const f=M.find(e=>rol(e)==='on')||M.find(e=>rol(e)==='orta');if(f){f.kal764=1;giydir(f,'kalkan');}
-   for(const e of M)e.mng764=k;if(k%2===0&&S.manga.length>2){const c=M.find(e=>rol(e)==='cevik');if(c&&M.length>2){c.hab764=1;c.aw622=1;c.name=T('Haberci','Herald')+' · '+c.name;giydir(c,'flama');}}});
+   for(const e of M)e.mng764=k;if(hb>0&&(k+hash(sd,k))%2===0||hb>S.manga.length-k-1){const c=M.length>2&&M.find(e=>rol(e)==='cevik');if(c){hb--;c.hab764=1;c.aw622=1;c.name=T('Haberci','Herald')+' · '+c.name;giydir(c,'flama');}}});
   S.sonra=z.enemies.length;return z.mng764=S;}
  {const _sz=spawnZone;spawnZone=function(z){const r=_sz.apply(this,arguments);if(uygun(z))try{kur(z);}catch(e){console.warn('764',e);}return r;};}
  /* ---------- haberci ---------- */
- const HB={e:null,p:null,i:0,t:0,hd:-1,cd:0,son:null};
- function hedef(e){const S=Z.mng764;if(!S)return null;let b=null,bd=CFG.yol;S.manga.forEach((M,k)=>{if(k===e.mng764)return;let n=0,x=0,q=0;for(const o of M)if(!o.dead&&!o.aggro){n++;x+=o.x;q+=o.z;}if(!n)return;x/=n;q/=n;
+ const HB={e:null,p:null,i:0,t:0,w:0,hd:-1,cd:0,son:null};
+ function hedef(e){const S=Z.mng764;if(!S)return null;let b=null,bd=CFG.yol;S.manga.forEach((M,k)=>{if(k===e.mng764)return;let n=0,x=0,q=0;for(const o of M)if(!o.dead&&!o.aggro){n++;x+=o.x;q+=o.z;}if(!n)return;x/=n;q/=n;if(dist(x,q,e.x,e.z)<7)return;
    const d=dist(x,q,e.x,e.z);/* oyuncunun arkasındaki mangaya koşmaz */if(d<bd&&d<dist(x,q,P.x,P.z)+2){bd=d;b={k,x,z:q};}});return b;}
- function basla(e){if(HB.e||HB.cd>0||guestNet())return false;const h=hedef(e);if(!h)return false;let p=null;try{p=astar(e.x,e.z,h.x,h.z);}catch(_){}if(!p||p.length<4)return false;
-  HB.e=e;HB.p=p;HB.i=1;HB.t=CFG.sure;HB.hd=h.k;e.act=null;sfx('roar');try{ringFx(e.x,e.z,0xffc040,.3,2,.5);}catch(_){}msg(`<b style="color:#ffd070">${T('Haberci kaçıyor.','The herald is running.')}</b> ${T('Yetişirse uyuyanları kaldırır.','If it gets through, it wakes the sleepers.')}`);return true;}
+ function basla(e){if(HB.e||HB.cd>0||guestNet())return false;const h=hedef(e);if(!h)return false;let p=null;try{p=astar(e.x,e.z,h.x,h.z);}catch(_){}if(!p||!p.length)return false;
+  HB.e=e;HB.p=p;HB.i=0;HB.t=CFG.sure;HB.w=.7;HB.hd=h.k;e.act=null;sfx('roar');try{ringFx(e.x,e.z,0xffc040,.3,2,.5);}catch(_){}msg(`<b style="color:#ffd070">${T('Haberci kaçıyor.','The herald is running.')}</b> ${T('Yetişirse uyuyanları kaldırır.','If it gets through, it wakes the sleepers.')}`);return true;}
  function bitir(){HB.e=null;HB.p=null;HB.cd=18;}
  function kos(e,dt,slow){HB.t-=dt;const p=HB.p;if(HB.t<=0||!p){bitir();return 0;}
+  /* önce bağırır: oyuncuya tepki payı */if(HB.w>0){HB.w-=dt;e.face=Math.atan2(P.x-e.x,P.z-e.z);return 0;}
   while(HB.i<p.length&&dist(e.x,e.z,p[HB.i].x,p[HB.i].z)<.45)HB.i++;
   const M=Z.mng764&&Z.mng764.manga[HB.hd];let yak=HB.i>=p.length;if(!yak&&M)for(const o of M)if(!o.dead&&dist(o.x,o.z,e.x,e.z)<2.6){yak=true;break;}
   if(yak){let n=0;if(M)for(const o of M)if(!o.dead&&!o.aggro){o.aggro=true;o.aw622=1;o.tm.w=0;n++;try{ringFx(o.x,o.z,0xffc040,.3,1.6,.5);}catch(_){}}sfx('roar');if(n)msg(`<b style="color:#ff9070">${T('Haberci ulaştı.','The herald got through.')}</b> ${T('Uyandılar, geliyorlar.','They are awake and coming.')}`);bitir();return 0;}
@@ -73,6 +75,7 @@ const MNG764=(()=>{
  {const _el=enemyLoot08;enemyLoot08=function(e){const r=_el.apply(this,arguments);if(e&&e.pay764>1){const x=e.pay764-1;let n=Math.floor(x)+(chance(x%1)?1:0);while(n-->0)_el.call(this,e);}return r;};}
  ON.add('kill',e=>{if(!e||!(e.pay764>1)||!P)return;const x=e.pay764-1;if(P.flp)for(let f=0;f<2;f++){P.flp[f]=(P.flp[f]||0)+(e.rar===1?.4:.2)*x;while(P.flp[f]>=1){P.flp[f]-=1;if(P.fl[f]<P.flMax)P.fl[f]++;}}
   if(P.streakT>0)P.streakT=Math.max(P.streakT,4.6);
+  /* öldürme sayan işler (günlük görev, Çukur) de payı görür: aynı oda aynı ilerleme */{const n=Math.floor(x)+(chance(x%1)?1:0);if(n>0){qProg('kill',n,e);if(RUN25.pit&&Z===RUN25.pit.z)RUN25.pit.k+=n;}}
   /* Altın Yağmuru Haftası öldürme sayısına bakar: çekilenlerin şansı da kalana geçer */if(SEAS===SEASON[1]&&!guestNet()&&chance(.03*x)){for(let k=0;k<5;k++)dropGold(Math.round(R(4,10)*(1+Z.alvl*.3)),e.x+R(-1.5,1.5),e.z+R(-1.5,1.5));sfx('coins');}
   if(HB.e===e){HB.e=null;HB.p=null;HB.cd=8;msg(`<b style="color:#b8e0a0">${T('Haberci sustu.','The herald is silent.')}</b>`);sfx('coin');dropGold(Math.round(6+(Z.ff||16)*1.5),e.x,e.z);}},0,'manga764');
  /* kalkan: ezicide engelleme 624'ün işi, burada yalnız kırıkken gizlenir */
