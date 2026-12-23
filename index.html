@@ -77969,7 +77969,7 @@ function yama671(m,k){if(!m||G671.seen.has(m)||!(m.isMeshStandardMaterial||m.isM
  const o=m.onBeforeCompile;
  /* kopyalanan malzeme (birleşik gövde, fps17 vekili) yamayı zaten taşıyabilir: ikinci kez eklenirse gölgelendirici derlenmez ve parça hiç çizilmez */
  if(o.y671){G671.seen.set(m,o.y671);return;}
- G671.seen.set(m,k);G671.n.mat++;const ok=ozet671(o.toString());
+ G671.seen.set(m,k);G671.n.mat++;const ot=o.toString(),ok=ozet671(ot),pk=m.customProgramCacheKey,base=pk===THREE.Material.prototype.customProgramCacheKey;
  if(k==='ahsap'&&m.map){m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;m.map.needsUpdate=true;}
  m.onBeforeCompile=function(s,r){o.call(this,s,r);s.uniforms.uTon671=G671.ton;s.uniforms.uAl671=G671.al;s.uniforms.uAo671=G671.ao;if(s.vertexShader.includes('vec3 vW671;'))return;
   const L6=MEMO671.get(k)||[],h6=L6.find(q=>q[0]===s.vertexShader&&q[1]===s.fragmentShader);if(h6){s.vertexShader=h6[2];s.fragmentShader=h6[3];return;}const v0=s.vertexShader,f0=s.fragmentShader;
@@ -77982,7 +77982,7 @@ function yama671(m,k){if(!m||G671.seen.has(m)||!(m.isMeshStandardMaterial||m.isM
   s.fragmentShader=GL671.ust+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+GL671[k]).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(k==='zemin'?'roughnessFactor=mix(roughnessFactor,.24,wet671*.85);':'')).replace('#include <output_fragment>',(TAVAN671[k]?`{outgoingLight*=${TAVAN671[k][0].toFixed(2)};float L6=l671(outgoingLight);if(L6>${TAVAN671[k][1]})outgoingLight*=(${TAVAN671[k][1]}+(L6-${TAVAN671[k][1]})*${TAVAN671[k][2]})/L6;outgoingLight*=dt671;}\n`:'')+'#include <output_fragment>');
   if(L6.length>5)L6.shift();L6.push([v0,f0,s.vertexShader,s.fragmentShader]);MEMO671.set(k,L6);};
  m.onBeforeCompile.y671=k;if(o.kr628)m.onBeforeCompile.kr628=1;
- m.customProgramCacheKey=function(){return '671'+k+'|'+ok;};m.needsUpdate=true;}
+ m.customProgramCacheKey=function(){return '671'+k+'|'+ok+'|'+ozet671(base?ot:pk.call(this));};m.needsUpdate=true;}
 const YM671=new THREE.Matrix4();
 function tur671(m,M){const g=m.geometry.type;if(!M||M.transparent||M.isMeshBasicMaterial)return null;
  if(typeof PM!=='undefined'&&PM&&(M===PM.wood||M===PM.woodD))return m.geometry===RG.box?'ahsap':null;
