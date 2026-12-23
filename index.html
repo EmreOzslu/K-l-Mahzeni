@@ -4834,6 +4834,52 @@ body.mob.port #dlg *{font-size:11.5px!important}
 .ba83r b{font:600 12px var(--ft76);color:var(--brs2)}.ba83b{color:var(--dim)}.ba83r i{color:var(--brs0);font-style:normal}.ba83a{color:var(--ink)}
 .ba83m{font:500 12px var(--fb76);font-variant-numeric:tabular-nums}.ba83m .ok{color:#9fb08a}.ba83m .no{color:#c47d75}
 
+/* Optional route atlas, preserving the original map's layout and quick walk. */
+#map114 .cartToggle854,#map114 .cartGo854{min-height:44px;min-width:44px;border-color:#8c734b;color:#e0c28e;white-space:nowrap}
+#map114 .cartToggle854[aria-pressed=true]{background:#342719;border-color:#d4ba8a}
+#map114 [hidden].cartPanel854,#map114 [hidden].cartGo854,#map114 [hidden].cartToggle854{display:none!important}
+html body #map114.cart854>.m114{display:grid;--cartSide854:min(58vw,66dvh,550px,calc(100dvh - var(--m114-top) - var(--m114-bottom) - 124px),calc(100dvw - 194px - var(--m114-left) - var(--m114-right)));grid-template-columns:minmax(160px,246px) auto;grid-template-rows:auto var(--cartSide854) auto;grid-template-areas:"h h" "a c" "f f";gap:8px;align-items:stretch;width:auto;max-width:100%;box-sizing:border-box}
+#map114.cart854>.m114>.m114h{grid-area:h;margin:0}
+#map114.cart854>.m114>.m114t{display:none!important}
+#map114.cart854>.m114>canvas{grid-area:c;width:var(--cartSide854);justify-self:center;align-self:center}
+#map114.cart854>.m114>.m114f{grid-area:f;justify-content:space-between;margin:0}
+#map114.cart854 [data-m114=go]{display:none!important}
+#map114.cart854 [data-soon221]{display:none!important}
+#map114 .cartPanel854{grid-area:a;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#171412;border:1px solid #3d3731;border-radius:3px;padding:7px;box-sizing:border-box}
+#map114 .cartHead854{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+#map114 .cartHead854>b{font:600 13px Cinzel,Georgia,serif;color:#d4ba8a;white-space:nowrap}
+#map114 .cartHead854 select{font:inherit;min-height:44px;min-width:60px;max-width:105px;color:#efe2cb;background:#211b16;border:1px solid #5c4933;border-radius:2px;padding:3px}
+#map114 .cartStatus854{font:500 12px/1.38 var(--fb76),sans-serif;color:#dfc398;border-bottom:1px solid #554532;padding:5px 0 7px;margin:0 0 5px;min-height:29px;overflow-wrap:anywhere}
+#map114 .cartList854{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#836b49 #1e1914}
+#map114 .cartCount854,#map114 .cartList854>p{display:block;font-size:11px;color:#a99b83;padding:4px;margin:0}
+#map114 .cartList854>button{width:100%;border:1px solid #47392b;background:#201a15;border-radius:2px;color:#e8d9bd;text-align:left;display:flex;align-items:center;gap:8px;padding:5px 6px;margin:0 0 4px;min-height:44px;cursor:pointer;box-sizing:border-box;touch-action:pan-y}
+#map114 .cartList854>button:hover,#map114 .cartList854>button[aria-pressed=true]{background:#392b1c;border-color:#b89b6a}
+#map114 .cartList854>button:focus-visible,#map114 .cartToggle854:focus-visible,#map114 .cartGo854:focus-visible{outline:2px solid #d4ba8a;outline-offset:1px}
+#map114 .cartList854>button:disabled{opacity:.62;cursor:default}
+#map114 .cartList854>button>span{min-width:0;display:block;overflow-wrap:anywhere}
+#map114 .cartList854>button b,#map114 .cartList854>button small{display:block}
+#map114 .cartList854>button b{font:600 12px/1.22 var(--fb76),sans-serif}
+#map114 .cartList854>button small{font-size:10px;color:#b3a48c;margin-top:3px}
+#map114 .cartGlyph854{width:13px;height:13px;flex:0 0 13px;box-sizing:border-box;border:1.5px solid #d8c9b4;transform:rotate(45deg)}
+#map114 .cartGlyph854.gate{transform:none;border-radius:7px 7px 0 0;border-color:#78bcb4}
+#map114 .cartGlyph854.chest{transform:none;height:10px;border-color:#d6b578;box-shadow:inset 0 3px #d6b57835}
+#map114 .cartGlyph854.shrine{border-color:#bc99c8}
+#map114 .cartGlyph854.service{transform:none;border-radius:50%;border-color:#c1c7d8}
+@media(max-width:620px) and (orientation:portrait){
+ html body #map114.cart854>.m114{--cartSide854:min(88vw,39dvh,calc(100dvh - var(--m114-top) - var(--m114-bottom) - 278px));grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--cartSide854) min(31dvh,245px) auto;grid-template-areas:"h" "c" "a" "f";gap:6px;width:min(96vw,480px)}
+ #map114.cart854>.m114>canvas{width:var(--cartSide854)}
+ #map114.cart854>.m114>.cartPanel854{height:min(31dvh,245px)}
+ #map114.cart854 .m114h{gap:4px;flex-wrap:wrap}
+ #map114.cart854 .m114h small{font-size:10px;line-height:1.2}
+}
+@media(max-height:500px) and (orientation:landscape){
+ html body #map114.cart854>.m114{--cartSide854:min(56vw,calc(100dvh - var(--m114-top) - var(--m114-bottom) - 132px));grid-template-columns:minmax(145px,min(29vw,224px)) auto;gap:4px}
+ #map114.cart854>.m114>canvas{width:var(--cartSide854)}
+ #map114 .cartPanel854{padding:4px}
+ #map114 .cartStatus854{font-size:10px;min-height:20px;padding:2px 0 4px}
+ #map114 .cartHead854>b{font-size:11px}
+}
+
 /* Opening card, captions and edge treatments; 3D uses the main canvas. */
 body.shipTake176 #wrap{visibility:visible!important}
 body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#joy,#hud,#overlay,#cine,#banner,#lang12,#alfa,#kmver,#drwb10,#lootlog,.fr5ver){visibility:hidden!important}
@@ -84968,6 +85014,521 @@ const KASIF782=(()=>{
  }
  return {search,record,get book(){return book},get path(){return path},get active(){return active},get points(){return points},plan,walk,stop};
 })();
+
+/* 786 · Demirci gözü: yalnız tanımlanan eşyanın ÖZELLİKLERİNİ taban işçilik aralığına karşı gösterir.
+   Zar çekmez, güç puanı uydurmaz, eşyayı/istatistikleri/kaydı değiştirmez. */
+const FORGE786=(()=>{
+ const n=v=>String(Number(v.toFixed(2)));
+ // The native rollAff bounds BEFORE any rarity multiplier, crafting, encounter bonus, etc.
+ // Magic's best-of-two multiplier may round integer outcomes differently, so show its upper
+ // envelope separately; this is a reference band, never claimed to be a provenance or percentile.
+ function range(it,m){
+  const a=AFFK[m?.k],v=m?.v;
+  if(!a||!Number.isFinite(v)||!Number.isFinite(it?.il)||it.il<1||!Number.isFinite(a.a)||!Number.isFinite(a.b)||(a.sl&&it.slot&&!a.sl.includes(it.slot))||m.fx||it.rar>=4)return null;
+  const scale=tierM(it.il,a.p),round=x=>a.f?Math.round(x*10)/10:Math.max(1,Math.round(x));
+  const lo=round(a.a*scale),hi=round(a.b*scale);
+  if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi)return null;
+  const boost=x=>Number.isInteger(x)?Math.round(x*1.3):Math.round(x*1.3*10)/10;
+  // If a decimal roll immediately below an integer ceiling rounds to a decimal,
+  // its boosted value can exceed the boosted integer. Include that endpoint too.
+  const previous=Number((hi-.1).toFixed(1)),boostHigh=a.f&&Number.isInteger(hi)&&previous>=lo?Math.max(boost(hi),boost(previous)):boost(hi);
+  const high=it.rar===1?Math.max(hi,boostHigh):hi;
+  return {lo,hi,high,p:high>lo?Math.max(0,Math.min(1,(v-lo)/(high-lo))):null,where:v<lo?'below':v>high?'above':v>hi?'boost':'within'};
+ }
+ function report(it){
+  if(!it||it.kind!=='gear'||it.unid||!Array.isArray(it.mods))return [];
+  return it.mods.filter(m=>m&&typeof m.k==='string'&&Number.isFinite(m.v)).map(m=>({m,r:range(it,m)}));
+ }
+ function markup(it){
+  const rows=report(it);if(!rows.length)return '';
+  const labels={below:T16('Taban altı','Below base'),above:T16('Taban üstü','Above base'),boost:T16('Büyülü bant','Magic band'),within:T16('Taban bant','Base band')};
+  const known=rows.filter(x=>x.r),special=rows.length-known.length;
+  const header=T16('DEMİRCİ GÖZÜ','FORGE APPRAISAL');
+  let h='<details class="forge786" aria-label="'+esc(header)+'"><summary class="forgeHd786"><span>'+header+'</span><small>'+rows.length+' '+T16('özellik','affixes')+' · '+known.length+' '+T16('referans','references')+'</small></summary>';
+  h+='<div class="forgeSummary786"><strong>'+rows.length+'</strong> '+T16('özellik','affixes')+' <span>·</span> <strong>'+known.length+'</strong> '+T16('taban referansı','base references');
+  if(special)h+=' <span>·</span> <strong>'+special+'</strong> '+T16('özel','special');
+  h+='</div><div class="forgeRows786">';
+  for(const {m,r} of rows){
+   h+='<div class="forgeRow786"><div class="forgeName786"><span>'+esc(modText(m.k,m.v))+'</span><strong>'+esc(n(m.v))+'</strong></div>';
+   if(!r){h+='<div class="forgeSpecial786">'+esc(T16('Özel/sabit özellik · standart zarla kıyaslanamaz.','Special/fixed modifier · not comparable to a standard roll.'))+'</div></div>';continue;}
+   const title=T16('Taban','Base')+' '+n(r.lo)+' – '+n(r.hi)+(r.high>r.hi?' · '+T16('büyülü tavan','magic ceiling')+' '+n(r.high):'');
+   if(r.p!==null){
+    const pct=(r.p*100).toFixed(2),base=(100*(r.hi-r.lo)/(r.high-r.lo)).toFixed(2);
+    h+='<div class="forgeTrack786" aria-hidden="true"><i style="--base786:'+base+'%"></i><b class="'+r.where+'" style="--pos786:'+pct+'%"></b></div>';
+   }
+   h+='<div class="forgeBounds786"><span>'+esc(title)+'</span><em class="'+r.where+'">'+esc(labels[r.where])+'</em></div></div>';
+  }
+  return h+'</div><p class="forgeNote786">'+esc(T16('Cetvel standart üretim sınırlarını gösterir; işlenmiş ve özel eşyalarda zar geçmişi bilinmez. Yüzdelik şans veya toplam güç puanı değildir. Kuşanma kararını gerçek stat farklarıyla ver.','The scale shows standard generation bounds; crafted and special item roll history is unknown. Not a probability percentile or power score. Use the actual stat comparison to equip.'))+'</p></details>';
+ }
+ const style=document.createElement('style');style.textContent=`
+ #panel .forge786{margin:10px 0;padding:0 9px;background:radial-gradient(ellipse at top left,#34291b 0,#191613 65%);border:1px solid #806742;border-radius:3px;color:#dec7a6;min-width:0}
+ #panel .forgeHd786{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;min-height:44px;font:600 12px/1.2 Cinzel,serif;letter-spacing:.08em;color:#e2bf7d}
+ #panel .forgeHd786::-webkit-details-marker{display:none}
+ #panel .forgeHd786:after{content:"";width:6px;height:6px;border-right:1px solid #c8ac79;border-bottom:1px solid #c8ac79;transform:rotate(45deg);margin-right:3px;flex:none}
+ #panel .forge786[open]>.forgeHd786{border-bottom:1px solid #80674280}#panel .forge786[open]>.forgeHd786:after{transform:rotate(225deg)}
+ #panel .forgeHd786:focus-visible{outline:2px solid #efc591;outline-offset:2px}
+ #panel .forgeHd786 small{font:500 10px/1.2 sans-serif;letter-spacing:.01em;color:#ab9881}
+ #panel .forgeSummary786{font-size:11px;line-height:1.4;margin:6px 0 8px;color:#b4a38b}
+ #panel .forgeSummary786 strong{color:#f3d3a0;font-weight:700}
+ #panel .forgeRow786{margin:0 0 9px;padding:0 0 8px;border-bottom:1px solid #3d342b}
+ #panel .forgeRow786:last-child{padding-bottom:0;border:0;margin-bottom:0}
+ #panel .forgeName786{display:flex;gap:7px;justify-content:space-between;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+ #panel .forgeName786 strong{font:600 14px/1.2 Cinzel,serif;color:#f3d5a5;white-space:nowrap}
+ #panel .forgeTrack786{height:9px;margin:6px 5px 4px;position:relative;background:#28221d;border:1px solid #685a46;border-radius:2px}
+ #panel .forgeTrack786>i{display:block;width:var(--base786);height:100%;background:linear-gradient(90deg,#514639,#997143,#bfa677)}
+ #panel .forgeTrack786>i:after{content:"";position:absolute;left:var(--base786);right:0;height:100%;top:0;background:repeating-linear-gradient(135deg,#75633e70 0 3px,#403a2d70 3px 6px)}
+ #panel .forgeTrack786>b{position:absolute;left:var(--pos786);top:50%;width:9px;height:9px;border:1px solid #f4ddac;background:#3c3021;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 1px #0f0d0c}
+ #panel .forgeTrack786>b.above{background:#a6cc9b}#panel .forgeTrack786>b.below{background:#cc8867}
+ #panel .forgeBounds786{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:10px;color:#af9a80}
+ #panel .forgeBounds786 em{font-style:normal;color:#d4c5a9}#panel .forgeBounds786 em.above{color:#badea8}#panel .forgeBounds786 em.below{color:#e0a68d}
+ #panel .forgeSpecial786{font-size:10px;margin-top:3px;color:#9bc3c1}
+ #panel .forgeNote786{margin:7px 0 8px;font-size:10px;line-height:1.42;color:#b1a294}
+ @media(pointer:coarse){/* The native mobile item sheet pins its close control at the right. */
+ #panel .forgeHd786{display:grid;grid-template-columns:minmax(0,1fr) 8px;align-content:center;gap:3px;padding:2px 42px 2px 0}
+ #panel .forgeHd786>span{grid-column:1;grid-row:1}#panel .forgeHd786>small{grid-column:1;grid-row:2}#panel .forgeHd786:after{grid-column:2;grid-row:1/3;margin:0}
+ }
+ `;document.head.append(style);
+ const old=tipHTML;tipHTML=function(it){
+  const h=old.apply(this,arguments);
+  if(PANEL!=='inv'||SEL?.it!==it||it?.unid||it?.kind!=='gear')return h;
+  return h+markup(it);
+ };
+ return {range,report,markup};
+})();
+
+/* 787 · Savaş Atlası: sınıfa özgü beceri keşfi ve hazırlık. Mevcut native yuvaya bağlanır.
+   Yalnız panelin zaten aldığı skillInst sonuçlarını okur (ek çağrı = ek olası oyun yan etkisi yok).
+   Aday beceriler taban verilerini gösterir; gerçek hasar veya eylem danışmanlığı diye sunulmaz. */
+const ATLAS787=(()=>{
+ const names={phys:['Fiziksel','Physical'],fire:['Ateş','Fire'],cold:['Soğuk','Cold'],light:['Yıldırım','Lightning']};
+ const roleNames={move:['Hareket','Mobility'],guard:['Savunma / destek','Guard / support'],summon:['Çağırma','Summon'],area:['Alan','Area'],ranged:['Uzak','Ranged'],strike:['Yakın','Melee'],other:['Diğer','Other']};
+ const one=(dict,k)=>dict[k]?T16(...dict[k]):k;
+ const num=v=>String(Number(v.toFixed(1)));
+ const finite=v=>typeof v==='number'&&Number.isFinite(v);
+ function role(s){
+  if(['dash','leap','teleport','shadowstep'].includes(s.a))return 'move';
+  if(['buff','heal','guard','shield','aura'].includes(s.a)||s.tags?.includes('warcry'))return 'guard';
+  if(['totem','summon','minion'].includes(s.a)||s.tags?.some(t=>t==='minion'||t==='totem'))return 'summon';
+  if(s.tags?.includes('area')||s.tags?.includes('dot'))return 'area';
+  if(s.tags?.includes('projectile')||s.tags?.includes('chain'))return 'ranged';
+  if(s.tags?.includes('melee')||s.a==='arc')return 'strike';return 'other';
+ }
+ function snapshot(s){
+  const v={};for(const e of Object.keys(names))if(finite(s?.pk?.[e]))v[e]=s.pk[e];
+  const cost=finite(s?.cost)?(ST.bloodMagic&&s.cost>0?s.cost*1.2:s.cost):null;
+  return {damage:v,cost,resource:ST.bloodMagic?T16('Can','Life'):CLASSES[P.cls].res};
+ }
+ function supportCount(sk){
+  if(!Array.isArray(P.inv))return 0;
+  return P.inv.reduce((n,it)=>{
+   const sp=it?.kind==='support'&&SUPP[it.sk];return n+(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t)))?1:0);
+  },0);
+ }
+ function entries(frames){
+  const list=CLASSES[P.cls]?.sk||[];
+  return [...new Set(list)].filter(k=>SKILLS[k]).map(k=>{
+   const s=SKILLS[k],slot=P.load.indexOf(k),ok=P.lvl>=(s.lvl||1),f=ok&&slot>=0?frames.get(k):null;
+   return {k,s,slot,ok,f,role:role(s),supports:ok?supportCount(s):null};
+  });
+ }
+ let lastOwner=null,opened=null,filters={element:'all',role:'all',state:'all'},frames=new Map();
+ const selected=()=>Number.isInteger(SKSEL)&&SKSEL>=0&&SKSEL<P.load.length;
+ const slotName=i=>i===0?T16('Temel','Basic'):T16('Yuva ','Slot ')+i;
+ const read=()=>entries(frames).filter(x=>(filters.element==='all'||x.s.el===filters.element)&&(filters.role==='all'||x.role===filters.role)&&(filters.state==='all'||(filters.state==='available'?x.ok:filters.state==='equipped'?x.slot>=0:!x.ok)));
+ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+ function select(type,title,opts){
+  const label=el('label','filter787'),s=el('select');
+  label.append(el('span','',title),s);s.dataset.filter787=type;s.setAttribute('aria-label',title);
+  for(const [k,n] of opts){const o=el('option','',n);o.value=k;s.append(o);}s.value=filters[type];return label;
+ }
+ function cards(host,summary){
+  host.replaceChildren();const list=read();
+  summary.textContent=list.length+' / '+entries(frames).length+' '+T16('beceri','skills');
+  if(!list.length){host.append(el('p','empty787',T16('Bu filtrelere uyan beceri yok.','No skills match these filters.')));return;}
+  for(const x of list){
+   const {s,k,ok,slot,f}=x,card=el('article','card787'+(!ok?' locked787':'')+(slot>=0?' equipped787':''));
+   card.dataset.atlasSkill787=k;card.style.setProperty('--atlasEl787',ELC[s.el]||'#b89b6a');
+   const head=el('header','head787'),sig=el('span','sig787'),name=el('div','name787');
+   sig.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[s.ic]||ICON.empty)+'</svg>';
+   name.append(el('b','',s.n),el('small','',one(names,s.el)+' · '+one(roleNames,x.role)));
+   head.append(sig,name,el('span','badge787',slot>=0?slotName(slot):ok?T16('AÇIK','OPEN'):T16('SV ','LV ')+(s.lvl||1)));
+   card.append(head,el('p','desc787',s.d));
+   const chips=el('div','chips787'),add=(t,v)=>{const q=el('span');q.append(el('small','',t),el('strong','',v));chips.append(q)};
+   const resource=CLASSES[P.cls].res;
+   if(f&&f.cost!=null)add(T16('Güncel bedel','Current cost'),num(f.cost)+' '+f.resource);
+   else add(T16('Taban bedel','Base cost'),num(finite(s.cost)?s.cost:0)+' '+resource);
+   if(s.gen)add(T16('Taban üretim','Base generation'),'+'+num(s.gen)+' '+resource);
+   add(T16('Taban bekleme','Base cooldown'),s.cd?num(s.cd)+' '+T16('sn','s'):T16('Yok','None'));
+   if(x.supports!=null)add(T16('Uyumlu çanta taşları','Compatible bag gems'),String(x.supports));
+   card.append(chips);
+   // No new skillInst call: exact packet read from existing native panel render, not target DPS.
+   if(f){
+    const total=Object.values(f.damage).reduce((n,v)=>n+v,0);
+    if(total>0){
+     const pack=el('div','pack787'),cap=el('div','packCap787');
+     cap.append(el('span','',T16('Ham hasar paketi','Raw damage packet')),el('strong','',num(total)));
+     const bar=el('div','packBar787'),parts=el('div','packParts787');
+     for(const [key,v] of Object.entries(f.damage))if(v>0){
+      const block=el('i');block.style.background=ELC[key];block.style.flexGrow=String(v);bar.append(block);
+      const p=el('span','',one(names,key)+' '+num(v));p.style.color=ELC[key];parts.append(p);
+     }
+     pack.append(cap,bar,parts);card.append(pack);
+    }
+   }
+   if(ok&&selected()){
+    const pick=el('button','btn sm pick787',T16('Seçili yuvaya al','Use in selected slot'));pick.type='button';
+    pick.addEventListener('click',()=>{
+     if(PANEL!=='skills'||!selected()||P.lvl<(s.lvl||1)||!CLASSES[P.cls]?.sk.includes(k))return;
+     const target=[...document.querySelectorAll('#pBody .skg button[data-pick]')].find(b=>b.dataset.pick===k);
+     if(target&&!target.disabled)target.click();
+    });card.append(pick);
+   }
+   host.append(card);
+  }
+ }
+ function mount(){
+  const body=document.getElementById('pBody'),load=body?.querySelector('.sk5>.ld5');
+  if(!load||body.querySelector('.atlas787')||!P||!CLASSES[P.cls])return;
+  if(lastOwner!==P){lastOwner=P;opened=null;filters={element:'all',role:'all',state:'all'};}
+  const list=entries(frames),known=list.filter(x=>x.ok).length,filled=list.filter(x=>x.slot>=0).length;
+  const root=el('details','atlas787'),head=el('summary','atlasHead787');
+  root.open=opened==null?!matchMedia('(pointer:coarse)').matches:opened;
+  const label=el('div','atlasLabel787');
+  label.append(el('b','',T16('SAVAŞ ATLASI','COMBAT ATLAS')),el('small','',T16('Beceri keşfi ve hazırlık','Skill discovery & preparation')));
+  const counts=el('div','atlasCounts787');counts.append(el('span','',known+'/'+list.length+' '+T16('açık','open')),el('span','',filled+'/5 '+T16('yuva','slots')));head.append(label,counts);root.append(head);
+  root.addEventListener('toggle',()=>{if(root.isConnected)opened=root.open;});
+  const intro=el('p','intro787',selected()?slotName(SKSEL)+T16(' seçili. Uygun bir beceriyi doğrudan bu yuvaya al.',' selected. Use an available skill in this slot.'):T16('Önce yukarıdan yuva seç; aşağıdan sınıfının tüm becerilerini karşılaştır.','Choose a slot above; compare all your class skills below.'));
+  const controls=el('div','atlasFilters787'),all=T16('Tümü','All');
+  controls.append(select('element',T16('Element','Element'),[['all',all],...Object.keys(names).map(k=>[k,one(names,k)])]),
+   select('role',T16('Rol','Role'),[['all',all],...Object.keys(roleNames).map(k=>[k,one(roleNames,k)])]),
+   select('state',T16('Durum','Status'),[['all',all],['available',T16('Açık','Available')],['equipped',T16('Takılı','Equipped')],['locked',T16('Kilitli','Locked')]]));
+  const stat=el('div','atlasStat787'),host=el('div','atlasGrid787');stat.setAttribute('aria-live','polite');
+  controls.addEventListener('change',e=>{const k=e.target.dataset.filter787;if(Object.prototype.hasOwnProperty.call(filters,k)){filters[k]=e.target.value;cards(host,stat);}});
+  root.append(intro,controls,stat,host,el('p','atlasFoot787',T16('Taban verileri destek, donanım, mühür ve geçici etkilerden önceki değerdir. Ham paket anlık native panel ölçümüdür; hedef direnci, temas sayısı veya gerçekleşen hasar değildir.','Base values precede supports, equipment, seals and temporary effects. Raw packet is the native panel snapshot, not target resistance, hit count or actual damage.')));
+  load.after(root);cards(host,stat);
+ }
+ const style=document.createElement('style');style.textContent=`
+ #panel .atlas787{margin:9px 0 13px;padding:0 10px 8px;min-width:0;border:1px solid #907047;border-radius:3px;background:linear-gradient(150deg,#2e241c,#171514 65%);color:#dccbb2}
+ #panel .atlasHead787{min-height:48px;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:center;list-style:none}
+ #panel .atlasHead787::-webkit-details-marker{display:none}#panel .atlasHead787:after{content:"";width:7px;height:7px;border-right:1px solid #c8ac79;border-bottom:1px solid #c8ac79;transform:rotate(45deg);flex:none;margin-right:2px}
+ #panel .atlas787[open]>.atlasHead787:after{transform:rotate(225deg)}#panel .atlasHead787:focus-visible{outline:2px solid #e2c695}
+ #panel .atlasLabel787{min-width:0;display:grid;gap:3px}#panel .atlasLabel787>b{font:600 14px/1.1 Cinzel,serif;letter-spacing:.09em;color:#e8c78e}#panel .atlasLabel787>small{font-size:11px;color:#b7a389}
+ #panel .atlasCounts787{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end;font-size:11px}#panel .atlasCounts787>span{border:1px solid #765e3f;background:#251f1a;padding:4px 6px;white-space:nowrap}
+ #panel .intro787{margin:0 0 7px;font-size:12px;line-height:1.35;color:#dad0bf}
+ #panel .atlasFilters787{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #panel .filter787{display:grid;gap:3px;min-width:0}#panel .filter787>span{color:#ccb58e;font-size:11px}#panel .filter787 select{width:100%;max-width:100%;min-height:38px;background:#1b1815;border:1px solid #806748;border-radius:3px;color:#eadbc1;padding:3px;font-size:12px}
+ #panel .atlasStat787{padding:7px 0 4px;font-size:11px;color:#bfae97}
+ #panel .atlasGrid787{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));align-items:start;gap:7px;max-height:410px;overflow-y:auto;overscroll-behavior:contain;padding:0 3px 4px 0}
+ #panel .card787{min-width:0;overflow:hidden;border:1px solid #66523a;border-left:3px solid var(--atlasEl787);padding:8px;background:linear-gradient(150deg,#2c251e,#191715);border-radius:2px}
+ #panel .card787.equipped787{border-color:#bca16e;border-left-color:var(--atlasEl787)}#panel .card787.locked787{border-left-color:#6f665a;background:#1f1c19}
+ #panel .head787{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}#panel .sig787{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #7c684b;color:var(--atlasEl787);background:#161412;border-radius:2px}#panel .sig787 svg{width:25px;height:25px}
+ #panel .name787{flex:1 1 94px;display:grid;gap:3px;min-width:0}#panel .name787>b{color:#f1dab2;font:600 12px/1.25 Cinzel,serif;overflow-wrap:anywhere}#panel .name787>small{font-size:10px;color:#b9aa92}
+ #panel .badge787{font-size:10px;padding:4px;border:1px solid #7b6547;color:#dfc08c;background:#272117;white-space:nowrap}#panel .locked787 .badge787{color:#c6b6a1;border-color:#524c42}
+ #panel .desc787{margin:6px 0;color:#cfc2ad;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+ #panel .chips787{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#panel .chips787>span{padding:4px;border:1px solid #41372c;background:#171513;display:grid;gap:3px;min-width:0}
+ #panel .chips787 small{font-size:10px;color:#ab9c88;overflow-wrap:anywhere}#panel .chips787 strong{font-size:11px;color:#e8d2b1;overflow-wrap:anywhere}
+ #panel .pack787{padding-top:7px}#panel .packCap787{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:#bcad94}#panel .packCap787 strong{color:#efdab3}
+ #panel .packBar787{display:flex;height:6px;gap:1px;margin:5px 0}#panel .packBar787 i{display:block;min-width:0;flex-basis:0}
+ #panel .packParts787{display:flex;gap:5px;flex-wrap:wrap;font-size:10px}
+ #panel .pick787{display:block;min-height:44px;margin:7px 0 0;width:100%;white-space:normal}
+ #panel .atlasFoot787,#panel .empty787{font-size:10px;margin:7px 0 0;line-height:1.45;color:#b1a498}
+ @media(pointer:coarse){#panel .filter787 select{min-height:44px}#panel .atlasGrid787{max-height:min(410px,58vh)}}
+ `;document.head.append(style);
+ queueMicrotask(()=>{
+  const old=renderPanel;
+  renderPanel=function(){
+   if(PANEL!=='skills')return old.apply(this,arguments);
+   frames=new Map();const original=skillInst;
+   const tap=function(){const s=original.apply(this,arguments);if(s&&typeof arguments[0]==='string')frames.set(arguments[0],snapshot(s));return s;};
+   skillInst=tap;
+   let ans;
+   try{ans=old.apply(this,arguments);}finally{if(skillInst===tap)skillInst=original;}
+   if(PANEL==='skills')mount();return ans;
+  };
+ });
+ return {role,snapshot,entries,supportCount};
+})();
+
+/* x854 · Haritacı: optional surveyed route planning and discovered landmark directory.
+   No new world information, progress, save, or interaction action is created.
+   Native map's quick tap-to-walk is unchanged outside this optional view. */
+const CART854={on:false,zone:null,graph:null,bounds:null,rows:[],selected:null,path:null,travel:null,ui:null};
+const cartDirs854=[[1,0],[-1,0],[0,1],[0,-1]];
+const cartT854=(tr,en)=>typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;
+function cartCell854(z,x,y){return x>=0&&x<z.W&&y>=0&&y<z.H&&!!z.seen[y*z.W+x]&&z.grid[y*z.W+x]===0;}
+function cartPoint854(z,k){return{x:k%z.W+.5,z:Math.floor(k/z.W)+.5};}
+/* Four-connected surveyed cells only; never query unknown tiles for a route. */
+function cartGraph854(z,x,y){
+ if(!z?.grid||!z.seen||!Number.isFinite(x+y)||!cartCell854(z,Math.floor(x),Math.floor(y)))return null;
+ const n=z.W*z.H,st=Math.floor(y)*z.W+Math.floor(x),prev=new Int32Array(n),d=new Int32Array(n),q=new Int32Array(n);
+ prev.fill(-1);d.fill(-1);d[st]=0;let h=0,t=1;q[0]=st;
+ while(h<t){const k=q[h++],cx=k%z.W,cy=Math.floor(k/z.W);
+  for(const [dx,dy] of cartDirs854){const tx=cx+dx,ty=cy+dy;if(!cartCell854(z,tx,ty))continue;const j=ty*z.W+tx;
+   if(d[j]!==-1)continue;d[j]=d[k]+1;prev[j]=k;q[t++]=j;}
+ }
+ return{zone:z,st,d,prev,x,y};
+}
+/* Same quarter-unit spacing and clearance as native walkLine; each corner must
+   also be surveyed. Collinear simplification never shortcuts through fog. */
+function cartLine854(z,ax,az,bx,bz){
+ const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,bz-az)/.25));
+ for(let i=0;i<=n;i++){const x=ax+(bx-ax)*i/n,y=az+(bz-az)*i/n;
+  for(const dx of [-.3,.3])for(const dy of [-.3,.3])if(!cartCell854(z,Math.floor(x+dx),Math.floor(y+dy)))return false;}
+ return true;
+}
+function cartRoute854(g,k,x=g?.x,y=g?.y){
+ if(!g||!Number.isInteger(k)||g.d[k]==null||g.d[k]<0)return null;
+ const z=g.zone,chain=[k];while(chain[chain.length-1]!==g.st){const j=g.prev[chain[chain.length-1]];if(j<0)return null;chain.push(j);}
+ chain.reverse();const out=[],pts=chain.map(c=>cartPoint854(z,c));let ax=x,az=y,i=0,distance=0;
+ // Start within the actual player tile, not at a fictitious tile centre.
+ while(i<pts.length){let j=i;
+  if(!cartLine854(z,ax,az,pts[i].x,pts[i].z))return null;
+  // Check bounded longer segments to keep a large surveyed floor responsive.
+  for(let e=i+1;e<Math.min(pts.length,i+24);e++){if(!cartLine854(z,ax,az,pts[e].x,pts[e].z))break;j=e;}
+  const p=pts[j],d=Math.hypot(p.x-ax,p.z-az);if(d>.02){out.push(p);distance+=d;}ax=p.x;az=p.z;i=j+1;
+ }
+ return{points:out,distance,end:cartPoint854(z,k),key:k};
+}
+// Fit the atlas to surveyed ground instead of shrinking the early route into
+// an almost-black full-level map. The underlying quick map keeps its old scale.
+function cartBounds854(z,x,y){
+ let x0=Math.floor(x),x1=x0,y0=Math.floor(y),y1=y0;
+ for(let j=0;j<z.H;j++)for(let i=0;i<z.W;i++)if(cartCell854(z,i,j)){x0=Math.min(x0,i);x1=Math.max(x1,i);y0=Math.min(y0,j);y1=Math.max(y1,j);}
+ return{x0,x1,y0,y1};
+}
+function cartType854(it){
+ if(it.well21||it.kind==='portal'||it.kind==='bossexit'||it.kind==='wp')return'gate';
+ if(/chest|stash|vault/.test(it.kind||''))return'chest';
+ if(it.kind==='shrine'||it.pactAltar13)return'shrine';
+ if(/^npc[23]?$/.test(it.kind||''))return'service';
+ return'place';
+}
+const cartNames854=()=>({all:cartT854('Tümü','All'),gate:cartT854('Geçit','Gate'),chest:cartT854('Sandık','Cache'),shrine:cartT854('Sunak','Shrine'),service:cartT854('Hizmet','Service'),place:cartT854('Mekân','Site')});
+const cartColors854={gate:'#78bcb4',chest:'#d6b578',shrine:'#bc99c8',service:'#c1c7d8',place:'#d8c9b4'};
+/* For a non-floor landmark, choose a known walkable approach within its native
+   interaction radius. It may be visible yet unreachable on the surveyed grid. */
+function cartApproach854(g,it){
+ if(!g)return -1;const z=g.zone,cx=Math.floor(it.x),cy=Math.floor(it.z),direct=cy*z.W+cx;
+ if(cartCell854(z,cx,cy)&&g.d[direct]>=0)return direct;
+ const radius=Math.min(4,Math.max(.8,Number(it.r)||1.6)),r=Math.ceil(radius+1);let best=-1,score=Infinity;
+ for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){
+  if(!cartCell854(z,x,y))continue;const k=y*z.W+x,offset=Math.hypot(x+.5-it.x,y+.5-it.z);
+  if(g.d[k]<0||offset>radius-.05)continue;const s=offset+g.d[k]*.08;if(s<score){score=s;best=k;}
+ }
+ return best;
+}
+function cartRows854(z,g){
+ const items=z?.inter||[],rows=[];
+ for(let n=0;n<items.length;n++){
+  const it=items[n],x=Math.floor(it.x),y=Math.floor(it.z);
+  if(it.used||it.hidden||!it.label||!Number.isFinite(x+y)||x<0||y<0||x>=z.W||y>=z.H||!z.seen[y*z.W+x])continue;
+  const kind=cartType854(it),k=cartApproach854(g,it),d=k<0?-1:g.d[k];
+  const locked=it.kind==='portal'&&typeof lordExitBlocked46==='function'&&lordExitBlocked46(z,it);
+  rows.push({id:String(n),it,kind,k,d,locked,label:String(it.label)});
+ }
+ rows.sort((a,b)=>(a.d<0)-(b.d<0)||a.d-b.d||a.label.localeCompare(b.label));
+ return rows;
+}
+function cartEligible854(){return MODE==='play'&&P&&!P.dead&&Z?.seen&&Z.grid&&(Z===TOWN||Z.kind==='dungeon');}
+function cartStatus854(s){if(CART854.ui?.status.textContent!==s)CART854.ui.status.textContent=s;}
+function cartRenderRows854(){
+ const ui=CART854.ui;if(!ui)return;const names=cartNames854(),filter=ui.filter.value||'all';
+ const rows=CART854.rows.filter(r=>filter==='all'||r.kind===filter);
+ const sig=JSON.stringify([filter,...rows.map(r=>[r.id,r.label,r.kind,r.d,r.locked])]);
+ if(sig!==ui.sig){ui.sig=sig;const frag=document.createDocumentFragment();
+  const count=document.createElement('small');count.className='cartCount854';count.textContent=cartT854('Haritada bilinen ','Known on map: ')+rows.length;frag.appendChild(count);
+  if(!rows.length){const p=document.createElement('p');p.textContent=cartT854('Bu türde keşfedilmiş bir yer yok.','No discovered sites of this type.');frag.appendChild(p);}
+  for(const row of rows){const b=document.createElement('button'),glyph=document.createElement('i'),words=document.createElement('span'),name=document.createElement('b'),meta=document.createElement('small');b.type='button';b.dataset.cart854=row.id;
+   glyph.className='cartGlyph854 '+row.kind;glyph.setAttribute('aria-hidden','true');name.textContent=row.label;
+   meta.textContent=names[row.kind]+' · '+(row.locked?cartT854('Mühürlü','Sealed')+' · ':'')+(row.d<0?cartT854('Bilinen yol yok','No known route'):'~'+row.d+' m');
+   words.append(name,meta);b.append(glyph,words);b.disabled=row.d<0;frag.appendChild(b);}
+  const scroll=ui.list.scrollTop;ui.list.replaceChildren(frag);ui.list.scrollTop=scroll;
+ }
+ for(const b of ui.list.querySelectorAll('button')){const row=CART854.rows.find(r=>r.id===b.dataset.cart854);const pressed=row?.it===CART854.selected?.it?'true':'false';if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);}
+}
+function cartSelect854(k,it=null){
+ const c=CART854,g=c.graph;c.selected={k,it};c.path=cartRoute854(g,k,P.x,P.z);if(c.ui)c.ui.go.disabled=!c.path||c.path.distance<.2;
+ const label=it?String(it.label):cartT854('İşaretli nokta','Marked point');
+ if(!c.path)cartStatus854(cartT854('Buraya keşfedilmiş bir yol yok.','No surveyed route to this point.'));
+ else if(c.path.distance<.2)cartStatus854(cartT854('Zaten bu noktadasın.','You are already here.'));
+ else cartStatus854(label+' · '+c.path.distance.toFixed(1)+' m · '+cartT854('Bilinen rota','Surveyed route')+(typeof dev131==='function'&&dev131()==='pad'?cartT854(' · A / × ile izle',' · Press A / × to follow'):''));
+ cartRenderRows854();
+}
+function cartRefresh854(){
+ const c=CART854;if(!cartEligible854()||c.zone!==Z){cartToggle854(false);return;}
+ c.graph=cartGraph854(Z,P.x,P.z);c.bounds=cartBounds854(Z,P.x,P.z);c.rows=cartRows854(Z,c.graph);
+ if(c.selected){let {k,it}=c.selected;if(it){const row=c.rows.find(r=>r.it===it);if(!row){c.selected=null;c.path=null;c.ui.go.disabled=true;cartStatus854(cartT854('Bu yer artık etkin değil.','This destination is no longer active.'));}
+  else{k=row.k;cartSelect854(k,it);}}
+  else cartSelect854(k);}
+ cartRenderRows854();
+}
+function cartTap854(x,z){
+ const g=CART854.graph;if(!g||!Number.isFinite(x+z)){cartSelect854(-1);return;}
+ const cx=Math.floor(x),cy=Math.floor(z);
+ if(!cartCell854(Z,cx,cy)){cartSelect854(-1);return;}
+ cartSelect854(cy*Z.W+cx);
+}
+function cartToggle854(on){
+ const c=CART854,ui=c.ui;if(!ui)return;
+ c.on=!!on&&cartEligible854()&&MAP114.on;c.zone=c.on?Z:null;c.path=null;c.selected=null;c.graph=null;c.bounds=null;c.rows=[];
+ MAP114.el.classList.toggle('cart854',c.on);ui.panel.hidden=!c.on;ui.go.hidden=!c.on;ui.go.disabled=true;
+ ui.toggle.setAttribute('aria-pressed',String(c.on));
+ ui.toggle.textContent=(c.on?cartT854('Hızlı harita','Quick map'):cartT854('Haritacı','Cartographer'))+(typeof dev131==='function'&&dev131()==='pad'?' · X / □':'');
+ ui.hint.textContent=c.on?cartT854('Bilinen bir noktayı seç, rotayı incele.','Choose a known point; inspect the route.'):ui.originalHint;
+ ui.sig='';if(c.on){ui.filter.value='all';cartStatus854(cartT854('Haritaya veya listeden bir yere dokun.','Tap the map or select a listed destination.'));cartRefresh854();c.next=performance.now()+1000;}
+ if(MAP114.on){mapSize114();mapDraw114();}
+}
+function cartUI854(){
+ const c=CART854;if(c.ui?.root===MAP114.el)return;
+ const root=MAP114.el,h=root.querySelector('.m114h'),f=root.querySelector('.m114f'),card=root.querySelector('.m114');
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='btn sm cartToggle854';toggle.textContent=cartT854('Haritacı','Cartographer');toggle.setAttribute('aria-pressed','false');
+ h.insertBefore(toggle,h.querySelector('[data-m114="x"]'));
+ const panel=document.createElement('section');panel.className='cartPanel854';panel.hidden=true;panel.setAttribute('aria-label',cartT854('Keşfedilmiş yerler','Discovered landmarks'));
+ const head=document.createElement('div');head.className='cartHead854';
+ const title=document.createElement('b');title.textContent=cartT854('Yol Defteri','Wayfinder');
+ const filter=document.createElement('select');filter.setAttribute('aria-label',cartT854('Yer türü','Landmark type'));
+ for(const [kind,name] of Object.entries(cartNames854())){const o=document.createElement('option');o.value=kind;o.textContent=name;filter.appendChild(o);}
+ head.append(title,filter);
+ const status=document.createElement('p');status.className='cartStatus854';status.setAttribute('role','status');
+ const list=document.createElement('div');list.className='cartList854';list.setAttribute('aria-label',cartT854('Bilinen yerler','Known sites'));
+ panel.append(head,status,list);card.insertBefore(panel,MAP114.cv);
+ const go=document.createElement('button');go.type='button';go.className='btn sm cartGo854';go.hidden=true;go.disabled=true;go.textContent=cartT854('Rotayı izle','Follow route');f.prepend(go);
+ const hint=h.querySelector('small');c.ui={root,toggle,panel,filter,status,list,go,hint,originalHint:hint?.textContent||'',sig:''};
+ toggle.addEventListener('click',()=>cartToggle854(!c.on));filter.addEventListener('change',()=>{cartRenderRows854();if(c.on)mapDraw114();});
+ list.addEventListener('click',ev=>{const b=ev.target.closest('[data-cart854]');if(!b||b.disabled||!c.on)return;
+  // Resolve again on the live zone: a used/vanished target must not survive.
+  const old=c.rows.find(r=>r.id===b.dataset.cart854)?.it;if(!old)return;cartRefresh854();const row=c.rows.find(r=>r.it===old);if(row)cartSelect854(row.k,row.it);mapDraw114();});
+ go.addEventListener('click',cartConfirm854);
+}
+function cartGlyphDraw854(ctx,kind,x,y,r,col){
+ ctx.save();ctx.translate(x,y);ctx.fillStyle='#191512';ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();
+ if(kind==='gate'){ctx.moveTo(-r,r);ctx.lineTo(-r,-r*.1);ctx.quadraticCurveTo(0,-r*1.7,r,-r*.1);ctx.lineTo(r,r);ctx.closePath();}
+ else if(kind==='chest'){ctx.rect(-r,-r*.7,r*2,r*1.4);}
+ else if(kind==='service'){ctx.arc(0,0,r,0,Math.PI*2);}
+ else if(kind==='shrine'){ctx.moveTo(0,-r);ctx.lineTo(r,0);ctx.lineTo(0,r);ctx.lineTo(-r,0);ctx.closePath();}
+ else{ctx.moveTo(0,-r);ctx.lineTo(r,r);ctx.lineTo(-r,r);ctx.closePath();}
+ ctx.fill();ctx.stroke();
+ if(kind==='chest'){ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(r,0);ctx.moveTo(0,-r*.15);ctx.lineTo(0,r*.25);ctx.stroke();}
+ if(kind==='service'){ctx.beginPath();ctx.arc(0,0,r*.3,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();}
+ ctx.restore();
+}
+function cartBase854(){
+ const c=CART854,b=c.bounds;if(!b)return;
+ const cv=MAP114.cv,ctx=MAP114.cx,w=cv.width,s=w/Math.max(16,b.x1-b.x0+7,b.y1-b.y0+7),ox=w/2-(b.x0+b.x1+1)/2*s,oy=w/2-(b.y0+b.y1+1)/2*s;
+ MAP114.s=s;MAP114.ox=ox;MAP114.oy=oy;
+ ctx.save();ctx.fillStyle='#0b0806';ctx.fillRect(0,0,w,w);
+ ctx.fillStyle='#76664c';
+ for(let y=b.y0;y<=b.y1;y++){let run=-1;for(let x=b.x0;x<=b.x1+1;x++){
+  const known=x<=b.x1&&cartCell854(Z,x,y);
+  if(known&&run<0)run=x;else if(!known&&run>=0){ctx.fillRect(ox+run*s,oy+y*s,(x-run)*s+.35,s+.35);run=-1;}
+ }}
+ // Survey contours: unknown and solid borders use the same stroke, so
+ // neither geometry nor a doorway in the fog is telegraphed.
+ ctx.strokeStyle='#b49b72';ctx.lineWidth=Math.max(1,s*.045);ctx.beginPath();
+ for(let y=b.y0;y<=b.y1;y++)for(let x=b.x0;x<=b.x1;x++){
+  if(!cartCell854(Z,x,y))continue;const a=ox+x*s,d=oy+y*s;
+  if(!cartCell854(Z,x-1,y)){ctx.moveTo(a,d);ctx.lineTo(a,d+s);}
+  if(!cartCell854(Z,x+1,y)){ctx.moveTo(a+s,d);ctx.lineTo(a+s,d+s);}
+  if(!cartCell854(Z,x,y-1)){ctx.moveTo(a,d);ctx.lineTo(a+s,d);}
+  if(!cartCell854(Z,x,y+1)){ctx.moveTo(a,d+s);ctx.lineTo(a+s,d+s);}
+ }
+ ctx.stroke();
+ // Honest metres-to-pixel scale, useful even after discovery changes the fit.
+ const m=w/s>30?10:5,bx=Math.max(9,w*.035),by=w-Math.max(11,w*.035);ctx.strokeStyle='#a89470';ctx.fillStyle='#a89470';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(bx,by-4);ctx.lineTo(bx,by);ctx.lineTo(bx+m*s,by);ctx.lineTo(bx+m*s,by-4);ctx.stroke();
+ ctx.font=Math.max(9,Math.min(14,w*.035))+'px sans-serif';ctx.textBaseline='bottom';ctx.fillText(m+' m',bx,by-5);ctx.restore();
+}
+function cartPaint854(){
+ const c=CART854;if(!c.on||c.zone!==Z)return;
+ const ctx=MAP114.cx,s=MAP114.s,ox=MAP114.ox,oy=MAP114.oy,px=x=>ox+x*s,py=y=>oy+y*s;
+ ctx.save();
+ if(c.path?.points.length){ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px(P.x),py(P.z));for(const p of c.path.points)ctx.lineTo(px(p.x),py(p.z));
+  ctx.strokeStyle='#241a13';ctx.lineWidth=5;ctx.stroke();ctx.setLineDash([5,4]);ctx.strokeStyle='#f0c77e';ctx.lineWidth=2.5;ctx.stroke();ctx.setLineDash([]);
+  const p=c.path.end;ctx.strokeStyle='#f9e4b7';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px(p.x),py(p.z),Math.max(5,s*.7),0,Math.PI*2);ctx.stroke();}
+ const filter=c.ui.filter.value;
+ for(const row of c.rows){if(filter!=='all'&&filter!==row.kind)continue;
+  cartGlyphDraw854(ctx,row.kind,px(row.it.x),py(row.it.z),Math.max(3.4,Math.min(8,s*.9)),row.d<0?'#72675a':cartColors854[row.kind]);}
+ // Current position remains prominent above route and landmarks.
+ ctx.translate(px(P.x),py(P.z));ctx.rotate(-P.face+Math.PI);ctx.fillStyle='#fff4d8';ctx.strokeStyle='#211a11';ctx.lineWidth=1.5;
+ const r=Math.max(5,Math.min(10,s*.7));ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r*.75,r*.7);ctx.lineTo(0,r*.35);ctx.lineTo(-r*.75,r*.7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+ if(MAP114.pad&&MAP114.cur&&c.bounds){const b=c.bounds,p=MAP114.cur;p.x=Math.max(b.x0-.5,Math.min(b.x1+1.5,p.x));p.z=Math.max(b.y0-.5,Math.min(b.y1+1.5,p.z));
+  ctx.save();ctx.strokeStyle='#efdba6';ctx.lineWidth=1.5;const a=px(p.x),d=py(p.z);ctx.beginPath();ctx.moveTo(a-8,d);ctx.lineTo(a+8,d);ctx.moveTo(a,d-8);ctx.lineTo(a,d+8);ctx.stroke();ctx.restore();}
+}
+{const b=mapBuild114;mapBuild114=function(){const ret=b.apply(this,arguments);cartUI854();return ret;};}
+{const o=mapOpen114;mapOpen114=function(){const ret=o.apply(this,arguments);if(MAP114.on){cartToggle854(false);CART854.ui.toggle.hidden=!cartEligible854();}return ret;};}
+{const cl=mapClose114;mapClose114=function(){const ret=cl.apply(this,arguments);if(CART854.on)cartToggle854(false);return ret;};}
+{const draw=mapDraw114;mapDraw114=function(){const c=CART854;if(!c.on)return draw.apply(this,arguments);
+ if(c.zone!==Z){cartToggle854(false);return;}
+ if(performance.now()>=c.next){c.next=performance.now()+1000;cartRefresh854();}
+ if(c.on){cartBase854();cartPaint854();}
+};}
+const cartNativeGo854=mapGo114;
+mapGo114=function(x,z){if(CART854.on&&MAP114.on){
+ cartRefresh854();const tile=Math.floor(z)*Z.W+Math.floor(x);
+ if(typeof dev131==='function'&&dev131()==='pad'&&CART854.path&&CART854.selected?.k===tile){cartConfirm854();return;}
+ cartTap854(x,z);mapDraw114();return;}return cartNativeGo854.apply(this,arguments);};
+function cartConfirm854(){
+ const c=CART854;if(!c.on||!MAP114.on||!cartEligible854()||Z!==c.zone||!c.selected)return;
+ cartRefresh854();const path=c.path,zone=Z;
+ if(!path||path.distance<.2)return;
+ cartNativeGo854(path.end.x,path.end.z);
+ if(Z!==zone||CLK.kind!=='move'||!CLK.goal||Math.hypot(CLK.goal.x-path.end.x,CLK.goal.z-path.end.z)>.05)return;
+ // Native mover retains cancellation, collision and arrival behaviour. Only
+ // supply the vetted itinerary in place of its unrestricted minimap shortcut.
+ CLK.path=path.points;CLK.pi=0;CART854.travel={zone,goal:CLK.goal};
+}
+addEventListener('keydown',e=>{if(!CART854.on||!MAP114.on||e.code!=='Enter'||/BUTTON|SELECT|INPUT|TEXTAREA/.test(e.target?.tagName||''))return;
+ e.preventDefault();e.stopImmediatePropagation();cartConfirm854();
+},true);
+// Existing map A/B and cursor remain authoritative. X/□ opens the optional view;
+// the unused shoulders cycle reachable directory entries. A twice confirms.
+{let last=[true,true,true];XTICK.push(()=>{
+ if(!MAP114.on){last[0]=last[1]=last[2]=true;return;}
+ const g=typeof padGet==='function'?padGet():null;if(!g)return;
+ const down=[2,4,5].map(i=>!!g.buttons[i]?.pressed),press=down.map((v,n)=>v&&!last[n]);last=down;
+ if(press[0]&&cartEligible854())cartToggle854(!CART854.on);
+ if(!CART854.on||press[1]===press[2])return;
+ cartRefresh854();const rows=CART854.rows.filter(r=>r.d>=0);if(!rows.length)return;
+ const i=rows.findIndex(r=>r.it===CART854.selected?.it),next=i<0?0:(i+(press[2]?1:-1)+rows.length)%rows.length,row=rows[next];
+ cartSelect854(row.k,row.it);if(CART854.path){MAP114.pad=1;MAP114.cur={...CART854.path.end};MAP114.el.classList.add('pad');}mapDraw114();
+});}
+{const draw=drawMap;drawMap=function(){const ret=draw.apply(this,arguments),c=CART854,t=c.travel;if(!t)return ret;
+ if(Z!==t.zone||CLK.kind!=='move'||CLK.goal!==t.goal||P.dead){c.travel=null;return ret;}
+ const path=CLK.path;if(!path?.length||CLK.pi>=path.length)return ret;
+ const s=4.2*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;
+ mmc.save();mmc.beginPath();mmc.arc(100,100,72,0,Math.PI*2);mmc.clip();mmc.beginPath();mmc.moveTo(100,100);
+ for(let i=CLK.pi;i<path.length;i++)mmc.lineTo(ox+path[i].x*s,oy+path[i].z*s);
+ mmc.strokeStyle='#251b13';mmc.lineWidth=4;mmc.stroke();mmc.setLineDash([3,3]);mmc.strokeStyle='#f0c77e';mmc.lineWidth=2;mmc.stroke();mmc.restore();
+ return ret;};}
+
+/* 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider.
+   r147 her needsUpdate çağrısında kapasitenin tamamını gönderiyordu. Aktif örnekler bit düzeyinde kıyaslanır;
+   veri ancak gerçek onUploadCallback sonrasında eşleşmiş sayılır (çizilmeyen/atlanan geçişte güncel kabul edilmez).
+   Yeni tampon, büyüyen/geri gelen örnek ve bağlam tekrar kurulumu üç.js'in olağan bufferData yolunu korur.
+   Yalnız BAR17 ve SU71: geometri, renk, matris, çizim sayısı, hasar ve kayıt aynı. Kapatma: ?p856=0 */
+const TAM856={off:/[?&]p856=0\b/.test(location.search),durum:new WeakMap(),suru:-1};
+function dilim856(im){const a=im&&im.instanceMatrix;if(!a||!(a.array instanceof Float32Array)||a.itemSize!==16)return;
+ const n=im.count*16;if(!Number.isInteger(n)||n<=0||n>a.array.length)return;
+ let s=TAM856.durum.get(a);
+ if(!s){if(a.updateRange.count!==-1)return;/* başka sistemin yazdığı aralıkla yarışma */
+  s={arr:null,bit:null,gpu:null,bil:0,v:-1,lo:0,hi:0};TAM856.durum.set(a,s);
+  const cb=a.onUploadCallback;a.onUploadCallback=function(){
+   /* r147 bu çağrıyı bufferData ve bufferSubData sonrası yapar. Henüz çizilmemiş değerleri işaretleme. */
+   if(s.arr===a.array&&s.v===a.version){for(let i=s.lo;i<s.hi;i++)s.gpu[i]=s.bit[i];s.bil=Math.max(s.bil,s.hi);}else{s.bil=0;s.v=-1;}
+   return cb.apply(this,arguments);};}
+ if(s.arr!==a.array){s.arr=a.array;s.bit=new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length);s.gpu=new Uint32Array(a.array.length);s.bil=0;s.v=-1;}
+ if(s.v===a.version)return;/* bloom ve diğer geçişler aynı yazımı tekrarlamasın */
+ const k=Math.min(n,s.bil);let lo=0,hi=n;/* tek aralık: ilk/son farkı bul, aradaki sözcükleri tarama */
+ while(lo<k&&s.bit[lo]===s.gpu[lo])lo++;if(n===k)while(hi>lo&&s.bit[hi-1]===s.gpu[hi-1])hi--;
+ /* WebGL2'nin length=0 anlamı "kalan verinin tümü". Sabit pozda bir sözcük gönder (4 B),
+    üç.js'in version ve GL bağlam yönetimine dokunma. */
+ if(hi===lo){lo=0;hi=1;}
+ s.v=a.version;s.lo=lo;s.hi=hi;a.updateRange.offset=lo;a.updateRange.count=hi-lo;}
+if(!TAM856.off&&typeof bars17==='function'){
+ const b=bars17;bars17=function(){const r=b.apply(this,arguments);for(const im of BAR17.A)if(im.count)dilim856(im);return r;};}
+if(!TAM856.off&&typeof SU71!=='undefined'&&scene){const b=scene.onBeforeRender;scene.onBeforeRender=function(){const r=b.apply(this,arguments);
+ if(SU71.on&&SU71.done!==TAM856.suru){TAM856.suru=SU71.done;for(const s of SU71.keys.values())if(s.im.count)dilim856(s.im);}return r;};}
 
 })();
 </script>
