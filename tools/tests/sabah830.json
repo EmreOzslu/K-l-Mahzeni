@@ -1,0 +1,1 @@
+{"tur": ["--sahne=kat --kat=1,3 --hudsuz", "--sahne=savas --kat=9", "--sahne=hiz --kat=4", "--sahne=hiz --kat=4 --eski", "--sahne=sehir", "--sahne=arena --kat=50 --hudsuz", "--sahne=kat --kat=1,3 --hudsuz --prm=c904=0"], "yan": ["qa.py --quick", "tests/ad764.py", "tests/ad767.py ilk 3,9,17"]}

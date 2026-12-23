@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-23
-madde: **Dokunmatik/kumanda nişan modeli:** kilitli hedef halkası, hedef seçim kuralı görünür

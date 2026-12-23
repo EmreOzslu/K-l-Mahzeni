@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-23
-madde: **Ritüel sunağı ve yarık eli:** düşman dalgasını yenince haraç; yarıktan el toplama
