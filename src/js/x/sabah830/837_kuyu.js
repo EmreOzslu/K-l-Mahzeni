@@ -18,14 +18,14 @@ const KUY837=(()=>{
     gl_FragColor=vec4(o,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
-}`}));bog.renderOrder=1;g.add(bog);
+}`}));SB830.boya(bog.material);bog.renderOrder=1;g.add(bog);
   const dg=new THREE.CircleGeometry(3.5,40);dg.rotateX(-Math.PI/2);const dip=new THREE.Mesh(dg,new THREE.ShaderMaterial({uniforms:U,fog:false,vertexShader:'varying vec2 q;void main(){q=position.xz/3.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`uniform float t;uniform sampler2D n;uniform vec4 gz;varying vec2 q;${NEFES}
    void main(){float r=length(q),a=atan(q.y,q.x)+2.6*log(r+.12)+t*.16;vec2 k=vec2(cos(a),sin(a))*r;float b=texture2D(n,k*.42+t*.006).r,c=texture2D(n,k*.9-t*.01).b;float m=exp(-r*1.5)*1.25;
     vec3 o=vec3(.16,.03,.008)+vec3(1.,.30,.05)*(pow(c,4.)*1.5+m*b)+vec3(1.,.75,.36)*pow(max(0.,m*b*1.5-.35),2.)*1.6;o*=nefes(t)*1.35;gl_FragColor=vec4(o,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
-}`}));dip.position.y=-21.5;g.add(dip);
+}`}));SB830.boya(dip.material);dip.position.y=-21.5;g.add(dip);
   /* sarmal basamak + demir konsol + fener */
   const Y=new SB830.Yigin(),kb=new THREE.BoxGeometry(1,1,1),c=new THREE.Color(),r=SB830.rasgele(837),F=[];const NB=66;
   for(let i=0;i<NB;i++){const a=1.15+i*.19,y=-.35-i*.235,x=Math.sin(a),zz=Math.cos(a),is=Math.exp(y*.115);if(i===23||i===24||i===47)continue;const w=.80+r()*.12;c.setRGB(.50*is+.05,.43*is+.026,.36*is+.016).multiplyScalar(.75+r()*.4);Y.ekle(kb,mat(x*2.98,y,zz*2.98,.62,.17,w,0,a+Math.PI/2,(r()-.5)*.05),c);

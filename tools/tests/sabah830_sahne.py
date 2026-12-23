@@ -64,3 +64,14 @@ if SAHNE=='ucurma':
         for i in range(8): ev("adim(3,()=>temiz());1");K.append((f'{(i+1)*.1:.1f}',kare()))
         levha(ad,K);print('SONUÇ',ad,fn("return[UCM836.S.n,UCM836.S.cam,Z.enemies.map(e=>[e.dead,!!e.uc836])]"),flush=True)
         ev("adim(60,()=>temiz());1")
+if SAHNE=='arena':
+    kat_git(katlar[0]);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+3);return 1"%json.dumps(LOAD))
+    ev("adim(110,()=>{temiz();tam();if(Z.bossE&&!Z.bossE.aggro)Z.bossE.aggro=1;});1");tek('0')
+    print('ARENA',fn("return[Z.arena.r,!!Z.bossE,Z.bossE&&Z.bossE.hp/Z.bossE.max,!!ARN838.patron(Z),Z.sealed&&Z.sealed.length]"),flush=True)
+    for ad,k in(('1',.6),('2',.3)):
+        ev(f"Z.bossE.hp=Z.bossE.max*{k};1");K=[]
+        for i in range(9): ev("adim(14,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=2;});1");K.append((f'{(i+1)*.46:.1f}',kare()))
+        levha('c'+ad,K);tek('s'+ad);print('ARENA',fn("return[Z.arena.r,ARN838.S.katman.map(k=>[k.s,k.H.length,k.M.length,k.P.length,+k.t.toFixed(1)]),blocked(P.x,P.z,.3),Z.bossE&&blocked(Z.bossE.x,Z.bossE.z,.3)]"),flush=True)
+    fn("const e=Z.bossE;e.hp=0;killEnemy(e,null,{dx:0,dz:1,over:0,el:'phys'});return 1");K=[]
+    for i in range(6): ev("adim(14,()=>{temiz();tam();});1");K.append((f'{(i+1)*.46:.1f}',kare()))
+    levha('son',K);print('SON',fn("return[Z.arena.r,ARN838.S.katman.length,Z.grid[Math.floor(Z.arena.z)*Z.W+Math.floor(Z.arena.x+Z.arena.r-1.5)],Z.inter.map(i=>[i.kind,i.pk,i.x|0,i.z|0])]"),flush=True)

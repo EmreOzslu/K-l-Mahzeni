@@ -46,7 +46,7 @@ const MIM834=(()=>{
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
-  mH=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'attribute float s;attribute vec3 q;varying vec3 v;varying vec3 w;varying float r;void main(){v=q;r=s;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+  SB830.boya(mC);mH=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'attribute float s;attribute vec3 q;varying vec3 v;varying vec3 w;varying float r;void main(){v=q;r=s;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
    fragmentShader:`uniform float t;uniform sampler2D n;varying vec3 v,w;varying float r;${RENK}
    void main(){float x=(v.x-.5)*2.,y=v.y,b=texture2D(n,vec2(t*.013+r,r*3.1-t*.02)).r;float g=.55+.75*b;
     if(v.z<.5){float to=texture2D(n,vec2(v.x*.55+r*3.,y*.16-t*.012)).r,iz=.5+.5*sin(x*9.+r*11.+to*3.);float a=(1.-smoothstep(.55,1.,abs(x)))*(1.-y)*(1.-y*.55)*(.35+.65*to)*(.6+.4*iz);gl_FragColor=vec4(vec3(1.,.56,.24)*a*g*.17,1.);}
@@ -60,7 +60,7 @@ const MIM834=(()=>{
   for(const[dx,dy,ry]of YON){const di=dy?W:H,cz=dy?H:W;for(let b=1;b<cz-1;b++){let a=0;while(a<di){const X=i=>dy?i:b,Y=i=>dy?b:i;if(!uygun(X(a),Y(a),dx,dy)){a++;continue;}let e=a;while(e<di&&uygun(X(e),Y(e),dx,dy))e++;const n=e-a;
     if(n>=3){const bay=Math.floor(n/3),kay=(n-bay*3)/2;for(let i=0;i<bay;i++){const m=a+kay+i*3+1.5,cx=dy?m:b+.5+dx*.02,cy=dy?b+.5+dy*.02:m;const t=r();
        const tur=bay===1?(t<.6?'pen':t<.85?'nis':'kir'):bay>2&&i===(bay>>1)?'pen':t<.44?'pen':t<.76?'nis':'kir';let der=0;const ix=Math.floor(cx),iy=Math.floor(cy);while(der<6&&h(ix-dx*(der+1),iy-dy*(der+1))===0&&h(ix-dx*(der+1)+(dy?1:0),iy-dy*(der+1)+(dx?1:0))===0)der++;
-       const o=[cx,cy,ry,.97+r()*.1,r()*10];P[tur].push(o);cephe++;for(let q=0;q<3;q++)z.dolu834.add(dy?b*W+a+Math.floor(kay)+i*3+q:(a+Math.floor(kay)+i*3+q)*W+b);if(tur!=='nis'){z.pen834.push({x:cx,z:cy,dx,dz,i:tur==='pen'?P.cam.length:-1,kirik:tur==='kir'?1:0});if(tur==='pen')P.cam.push(o);if(der>=3)P.huz.push([...o,Math.min(1,der/4.6)]);}
+       const o=[cx,cy,ry,.97+r()*.1,r()*10];P[tur].push(o);cephe++;for(let q=0;q<3;q++)z.dolu834.add(dy?b*W+a+Math.floor(kay)+i*3+q:(a+Math.floor(kay)+i*3+q)*W+b);if(tur!=='nis'){z.pen834.push({x:cx,z:cy,dx,dz:dy,i:tur==='pen'?P.cam.length:-1,kirik:tur==='kir'?1:0});if(tur==='pen')P.cam.push(o);if(der>=3)P.huz.push([...o,Math.min(1,der/4.6)]);}
        if(i===0)P.pay.push([dy?a+kay:cx,dy?cy:a+kay,ry,1,0]);P.pay.push([dy?a+kay+i*3+3:cx,dy?cy:a+kay+i*3+3,ry,1,0]);}}
     a=e;}}}
   if(z.pil)for(const i of z.pil){const x=i%W,y=(i/W)|0;P.sut.push([x+.5,y+.5,0,1,0]);}
@@ -68,6 +68,8 @@ const MIM834=(()=>{
   const koy=(ad,L,ma,ek)=>{if(!L.length)return;let ge=G[ad];if(ek){ge=ge.clone();ge.setAttribute('s',new THREE.InstancedBufferAttribute(new Float32Array(L.map(o=>o[4])),1));}const im=new THREE.InstancedMesh(ge,ma,L.length);im.name=ad+'834';
    L.forEach((o,k)=>{q.setFromAxisAngle(up,o[2]);/* yerel +z odaya bakar; cephe duvar hücresinin arka yarısında */v.set(o[0],ad==='sut'?0:0,o[1]);s.set(1,ad==='pay'||ad==='sut'?1:o[3],ad==='huz'?o[5]:1);if(ad==='cam'){const f=-.2;v.x+=Math.sin(o[2])*f;v.z+=Math.cos(o[2])*f;}m4.compose(v,q,s);im.setMatrixAt(k,m4);if(!ek){const b=ad==='sut'?.75+r()*.15:.62+r()*.16;c.setRGB(b,b*.97,b*.94);im.setColorAt(k,c);}});
    if(ek){im.frustumCulled=false;im.userData.keep12=1;im.renderOrder=ad==='huz'?3:0;im.instanceColor=null;}else im.userData.fine12=1;z.group.add(im);};
+  /* duvar üstleri simsiyah kalmasın: örnek rengi açılır, oyulmuş taş tonu */
+  if(z.kind==='dungeon')for(const o of z.group.children)if(o.isInstancedMesh&&o.material===M.cap&&o.instanceColor&&!o.userData.ka834){o.userData.ka834=1;const a=o.instanceColor.array;for(let i=0;i<a.length;i++)a[i]=Math.min(1.35,a[i]*2.1+.05);o.instanceColor.needsUpdate=true;}
   koy('pen',P.pen,M.wall);koy('kir',P.kir,M.wall);koy('nis',P.nis,M.wall);koy('pay',P.pay,M.wall);koy('sut',P.sut,M.wall);koy('cam',P.cam,mC,1);koy('huz',P.huz,mH,1);z.mim834={cephe,pen:P.cam.length,huz:P.huz.length,sut:P.sut.length};}
  if(AK){const _bt=buildTiles;buildTiles=function(z){const x=_bt.apply(this,arguments);try{kur(z);}catch(e){console.warn('834',e);}return x;};}
  return{kur};

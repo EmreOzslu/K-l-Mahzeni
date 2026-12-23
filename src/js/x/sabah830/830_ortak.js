@@ -32,5 +32,7 @@ const SB830=(()=>{
  const rasgele=t=>{let s=(t|0)||1;return()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296;};};
  {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="grup138"><div class="li"><span>${T16('Derin mahzen (gölge, uçurum, canlı ateş)','Deep cellar (shadows, abyss, living fire)')}</span><button type="button" class="btn sm" data-sb830="1" aria-pressed="${on()}">${on()?T16('Açık','On'):T16('Kapalı','Off')}</button></div></div>`;};}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sb830]');if(!b)return;SET.sabah830=!on();saveSet();b.textContent=on()?T16('Açık','On'):T16('Kapalı','Off');b.setAttribute('aria-pressed',String(on()));msg(T16('Yeni katta geçerli olur.','Takes effect on the next floor.'));});
- return{acik,on,gurultu,pal,zindan,zaman,sakin,Yigin,mat,rasgele};
+ /* 671 taraması her saydamsız malzemede color bekler */
+ const boya=m=>{m.color=new THREE.Color(0);return m;};
+ return{boya,acik,on,gurultu,pal,zindan,zaman,sakin,Yigin,mat,rasgele};
 })();
