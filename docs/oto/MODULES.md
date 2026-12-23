@@ -822,3 +822,4 @@
 | `x/951_savas_renk_dili.js` | 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır. | 2 |
 | `x/952_akilli_etkilesim.js` | 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç. | 2 |
 | `x/980_iscilik.js` | 980 · İşçilik: mahzende birim küp, silindir ve küreden kurulu kalan ne varsa taş ustasının elinden geçer. | 14 |
+| `x/981_ganimet_yuz.js` | 981 · Ganimetin yüzü: sandık, yerdeki eşya, kurumaya başlayan kan ve kat sonu özeti. | 10 |
