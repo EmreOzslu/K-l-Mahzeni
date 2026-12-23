@@ -83,4 +83,4 @@ if MOD=='yer':
 '''
 K=K[:i]+'    exec(compile(SAHNE_KOD,"mahkeme865","exec"))'+K[j:]
 sys.argv[0]=os.path.join(B,'sabah830_web.py')
-exec(compile(K.replace("'lang=tr'","'lang=tr'").replace('?lang=tr{','?lang={A("dil","tr")}{').replace("lang:'tr'","lang:'%DIL%'").replace("replace('%Q%',Q)","replace('%Q%',Q).replace('%DIL%',A('dil','tr'))").replace("print('sabah830:'","print('mahkeme865:'"),B+'/sabah830_web.py','exec'),{'__name__':'__main__','__file__':B+'/sabah830_web.py'})
+exec(compile(K.replace("'lang=tr'","'lang=tr'").replace('?lang=tr{','?lang={A("dil","tr")}{').replace("lang:'tr'","lang:'%DIL%'").replace("replace('%Q%',Q)","replace('%Q%',Q).replace('%DIL%',A('dil','tr'))").replace("print('sabah830:'","print('mahkeme865:'"),B+'/sabah830_web.py','exec'),{'SAHNE_KOD':SAHNE_KOD,'__name__':'__main__','__file__':B+'/sabah830_web.py'})
