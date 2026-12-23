@@ -1,3 +1,3 @@
 ^(geri_|ruh_masa|yuz_masa|tek_tel_(2|16)|tek_masa_(8|14)|hud_|panel_tel_1)
 ["qa.py --quick","hud.py android-yatay","hud.py kucuk-android","hud.py ipad-yatay","hud.py masaustu"]
-#8
+#9
