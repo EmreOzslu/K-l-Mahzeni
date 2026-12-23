@@ -20,6 +20,15 @@ bagis:async(S,j)=>{let r;const lord=LORD(S);
 bitir:async(S,j)=>{let r;const lord=LORD(S);
  await lord(0,7);S.ev("const e=Z.lord.e;e.inv11=0;e.shieldT=0;e.hp=-5;1");await S.kos(2200);S.ev("window.s9=skillInst(P.load[0]);dealHit(Z.lord.e,s9,1);1");assert.equal(j("return Z.lord.e.dead"),0,'ilk darbe uyarır');await S.kos(700);S.ev("dealHit(Z.lord.e,s9,50);1");await S.kos(4000);
  r=j("return [Z.lord.dead,Z.ground.length>6,P.guc970,P.bag971,GUC970.S.err,BAG971.S.err]");assert.deepEqual(r,[true,true,null,null,0,0],'bitirince ganimet');},
+sirt:async(S,j)=>{let r;
+ await S.kat(6,4);await S.kos(300);r=j("const k=SIRT972.S.kapi;return [!!k,SIRT972.S.err,k&&Z.grid[(k.y|0)*Z.W+(k.x|0)]]");assert.deepEqual(r,[true,0,0],'6. katta yarık');
+ S.ev("for(const e of Z.enemies)e.aggro=false;window.__h=setInterval(()=>{P.hp=ST.maxHp},100);SIRT972.gir(Z);1");await S.kos(1500);r=j("return [!!Z.sirt972,SIRT972.S.ev,SIRT972.S.err,Z.brk.length,Z.grid[(P.z|0)*Z.W+(P.x|0)],UCURUM692.S.err]");assert.deepEqual(r,[true,1,0,3,0,0],'sırta inilir');
+ await S.kos(5000);S.ev("SIRT972.yat(1,.16,3);1");await S.kos(1500);assert.ok(j("return SIRT972.S.e>.1&&Z.enemies.length>0"),'yatış ve sürü');await S.kos(2500);
+ for(let i=0;i<3;i++){S.ev("{const b=Z.brk.find(b=>b.kind==='civi972');for(let k=0;k<6;k++){b.son=-9;breakProp(b);}}1");await S.kos(900);}
+ for(let i=0;i<20&&!S.ev("!!Z.lord.e");i++)await S.kos(500);r=j("const e=Z.lord.e;return [SIRT972.S.kir,e&&e.t,e&&e.name,SIRT972.S.err,!!Z.sealed,Z.grid[(e.z|0)*Z.W+(e.x|0)]]");assert.deepEqual(r,[3,'smith','Çivici Ulgar',0,false,0],'çivici gelir');
+ S.ev("window.m9=0;{const o=LD_LMECH.sirt972;LD_LMECH.sirt972=(e,L,d)=>{o(e,L,d);if(e.u972.tut>0)m9=1;}};{const e=Z.lord.e,b=SIRT972.S.civ[1];e.x=b.x;e.z=b.z;e.u972={t:9,s:9,tut:0,kay:2};}1");await S.kos(300);assert.equal(j("return m9"),1,'yuvaya sıkışır');
+ S.ev("const e=Z.lord.e;e.inv11=0;e.shieldT=0;killEnemy(e,null,{dx:1,dz:0,over:.1,el:'phys'});1");await S.kos(6000);r=j("return [Z.lord.dead,Z.ground.length,Z.inter.some(i=>i.kind==="portal"),SIRT972.S.err]");assert.deepEqual(r,[true,true,true,0],'ganimet ve çıkış');
+ S.ev("Z.inter.find(i=>i.kind==='portal').act();1");await S.kos(6000);assert.equal(S.ev("Z.floor"),7,'alt kata iner');S.ev("clearInterval(window.__h);1");},
 };
 const LORD=S=>async(b,g)=>{await S.kat(5,9);S.ev("P.bag971=null;P.guc970={k:'0:1',g:"+g+",b:"+b+"};bossRoomEnter(Z);1");await S.kos(1500);S.ev("P.x=Z.arena.x;P.z=Z.arena.z+4;P.hp=ST.maxHp;1");for(let i=0;i<12&&!S.ev("!!(Z.lord&&Z.lord.e)");i++)await S.kos(400);S.ev("window.__h=setInterval(()=>{P.hp=ST.maxHp},100);1");await S.kos(4500);};
 const ad=process.argv[2];

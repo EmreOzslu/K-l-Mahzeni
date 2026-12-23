@@ -818,3 +818,4 @@
 | `x/920_yenilik.js` | 920 · Gece paketinin yenilikler notu: sürüm rozetine dokununca açılan listeye en üste "Gök ve Kor" bölümü eklenir (27_v103'e dokunmadan). | 2 |
 | `x/970_guc_damari.js` | 970 · Güç Damarı: her beşinci kattaki patronun üç gücü, ondan önceki üç kata gömülü birer kalpten beslenir. Kalpten çıkan kor damar taşın üstünde atar ve seni ona götürür. | 17 |
 | `x/971_bagisla.js` | 971 · Bağışla ya da Bitir: bölge patronu, kat lordu ve bölüm muhafızı son darbede düşmez, diz çöker. Dövüş susar, söz senin. | 13 |
+| `x/972_dev_sirti.js` | 972 · Derindekinin Sırtı: uçurumda dolaşan devin (693) sırtına atlar, o yüzerken üstünde dövüşürsün. | 26 |

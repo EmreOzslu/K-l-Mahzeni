@@ -69,7 +69,8 @@
     "kare",
     "giris"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "g4": {
   "ekran": "masa",
@@ -109,7 +110,8 @@
     "kare",
     "damar"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "g5": {
   "ekran": "tel",
@@ -272,7 +274,8 @@
     "s",
     "return [BAG971.S.err,P.bag971,Z.ground.length]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "b6": {
   "ekran": "masa",
@@ -335,6 +338,226 @@
     "olc",
     "s",
     "return [BAG971.S.err,P.hp/ST.maxHp,!!BAG971.S.a]"
+   ]
+  ],
+  "kapali": 1
+ },
+ "s6": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    6,
+    4
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "ev",
+    "const k=SIRT972.S.kapi;const q=freeSpot(Z,k.x+1.5,k.y+2.6);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-k.x,e.z-k.y)<9){e.x=3;e.z=3;e.aggro=false;}"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "yarik"
+   ]
+  ]
+ },
+ "s7": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    6,
+    4
+   ],
+   [
+    "ev",
+    "SIRT972.gir(Z);"
+   ],
+   [
+    "bekle",
+    7000
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "inis"
+   ],
+   [
+    "ev",
+    "P.x=36;P.z=20.6;"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "bas"
+   ],
+   [
+    "ev",
+    "P.x=24.8;P.z=20.8;SIRT972.yat(-1,.16,3);"
+   ],
+   [
+    "adim",
+    40,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "yatis"
+   ],
+   [
+    "ev",
+    "for(let i=0;i<3;i++){const b=Z.brk.find(b=>b.kind==='civi972');for(let k=0;k<6;k++){b.son=-9;breakProp(b);}}P.x=31;P.z=23;"
+   ],
+   [
+    "adim",
+    12,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "sokum"
+   ],
+   [
+    "adim",
+    210,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "civici"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "dovus"
+   ],
+   [
+    "olc",
+    "s",
+    "return [SIRT972.S.err,SIRT972.S.e,!!Z.lord.e,Z.enemies.length,renderer.info.render.calls]"
+   ]
+  ]
+ },
+ "s8": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    6,
+    4
+   ],
+   [
+    "ev",
+    "SIRT972.gir(Z);"
+   ],
+   [
+    "bekle",
+    7000
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "inis"
+   ],
+   [
+    "ev",
+    "P.x=36;P.z=20.6;"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "bas"
+   ],
+   [
+    "ev",
+    "P.x=24.8;P.z=20.8;SIRT972.yat(-1,.16,3);"
+   ],
+   [
+    "adim",
+    40,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "yatis"
+   ],
+   [
+    "ev",
+    "for(let i=0;i<3;i++){const b=Z.brk.find(b=>b.kind==='civi972');for(let k=0;k<6;k++){b.son=-9;breakProp(b);}}P.x=31;P.z=23;"
+   ],
+   [
+    "adim",
+    12,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "sokum"
+   ],
+   [
+    "adim",
+    210,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "civici"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0}"
+   ],
+   [
+    "kare",
+    "dovus"
+   ],
+   [
+    "olc",
+    "s",
+    "return [SIRT972.S.err,SIRT972.S.e,!!Z.lord.e,Z.enemies.length,renderer.info.render.calls]"
    ]
   ]
  }
