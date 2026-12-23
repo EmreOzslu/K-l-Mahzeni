@@ -217,6 +217,19 @@
         "docs/plan/not/V11-DOT-NET.md"
       ]
     },
+    "DOT-P45-SAVE": {
+      "agent": "codex",
+      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
+      "branch": "dot/p45-save",
+      "id": "dot-p45-save-20261223",
+      "paths": [
+        "ops/cloudflare/account/gameplay-save-canonical.mjs",
+        "ops/cloudflare/account/v10-p45-save-runtime.test.mjs",
+        "ops/cloudflare/account/save-scope.js",
+        "ops/cloudflare/account/scope-checks.mjs",
+        "docs/plan/not/P45-C-SAVE.md"
+      ]
+    },
     "DOT-TARGET-HUD": {
       "agent": "codex",
       "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
