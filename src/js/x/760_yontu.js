@@ -119,7 +119,7 @@ const YONTU760=(()=>{
  const KAYA0=ico(0),KAYA1=ico(1);
  /* ---------- malzeme: tek program; aG>0 ışıma, aG<0 metal ---------- */
  let DOKU=null;function doku(){if(DOKU)return DOKU;const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#b6b6b6';x.fillRect(0,0,4,4);DOKU=new THREE.Texture(c);DOKU.encoding=THREE.sRGBEncoding;DOKU.anisotropy=2;DOKU.needsUpdate=true;
-  const im=new Image();im.onload=()=>{DOKU.image=im;DOKU.needsUpdate=true;};im.src='assets/tex/portre760.webp';return DOKU;}
+  const im=new Image();im.onload=()=>{/* r147/WebGL2 immutable storage: retire the 4px placeholder before replacing its dimensions. Keep the shared Texture identity for every material. */if(DOKU.image.width!==im.naturalWidth||DOKU.image.height!==im.naturalHeight)DOKU.dispose();DOKU.image=im;DOKU.needsUpdate=true;};im.src='assets/tex/portre760.webp';return DOKU;}
  /* ton: x ışık tavanı, y koyu bölge eğrisi, z doygunluk, w ışıma gücü. Portreler koyu ve karşıtlıklı; sis ve renk derecesi soldurur, burada geri alınır */
  const U760={value:new THREE.Vector4(.225,1.15,1.12,3)};
  function kanca760(s){s.uniforms.uT760=U760;s.vertexShader='attribute float aG;varying float vG760;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG760=aG;');
