@@ -46,7 +46,7 @@ const HAMLE980=(()=>{
   const a=f('s2'),c=f('s3'),o=f('s0');if(!document.body.classList.contains('hud-mob')||!a||!c||!o){b.style.left=b.style.top=b.style.bottom='';return;}
   const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2,k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
   b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';}
- addEventListener('resize',()=>setTimeout(yerles,300));
+ addEventListener('resize',()=>setTimeout(yerles,300));if(typeof KUY146!=='undefined'&&KUY146.obs)KUY146.obs.push('hm980');/* yakındaki sandık/kişi düğmesi bu düğmeden kaçar */
  /* çark: telefonda düğmenin çevresinde yelpaze, klavye ve kumandada ekranın ortasında tam halka */
  function acCark(){if(S.ac)return;S.ac=1;S.sec=-1;kur();const c=S.cark,f=S.p&&S.p.tip==='dok',n=M.length;c.querySelectorAll('.h').forEach(x=>x.remove());let cx=innerWidth/2,cy=innerHeight/2,R=Math.min(150,innerHeight*.30);
   if(f){cx=S.p.x;cy=S.p.y;R=104;}S.ox=cx;S.oy=cy;S.A=[];
