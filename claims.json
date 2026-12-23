@@ -220,7 +220,7 @@
       "paths": [
         "tools/tests/v10_c2_replay.py",
         "tools/tests/v10_c2_replay.cjs",
-        "docs/plan/not/V10-C2.md"
+        "docs/plan/not/V10-C2-WITCH.md"
       ]
     },
     "FERAH-456": {
