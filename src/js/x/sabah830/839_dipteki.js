@@ -55,7 +55,7 @@ const DIP839=(()=>{
    const a=S.a;S.t+=dt;const uz=Math.hypot(P.x-a[0],P.z-a[1]);let bit=DUR+(S.lutuf||S.el?6:0);if(uz>24&&S.t>D0&&!S.el)S.t=Math.max(S.t,bit);
    const k=S.t<D0?ez(S.t/D0):S.t<bit?1:1-ez(Math.min(1,(S.t-bit)/3.6));if(S.t>bit+3.6&&!S.el){S.a=null;bas.visible=false;S.bek=38+Math.random()*34;return;}
    U.uy.value=lerp(U.uy.value,k>.5?1:.35,1-Math.exp(-dt*2));bas.scale.setScalar(OL);bas.position.set(a[0],lerp(-21.5,YS,k)+Math.sin(T*.8)*.22,a[1]);
-   let yo=Math.atan2(P.x-a[0],P.z-a[1]);yo=Math.max(-1.15,Math.min(1.15,yo));if(Math.abs(Math.atan2(P.x-a[0],P.z-a[1]))>2)yo*=.3;const f=1-Math.exp(-dt*1.6);S.goz+=(yo-S.goz)*f;bas.rotation.set(-.62-.10*Math.sin(T*.5),S.goz,Math.sin(T*.37)*.05);
+   let yo=Math.atan2(P.x-a[0],P.z-a[1]);yo=Math.max(-1.15,Math.min(1.15,yo));if(Math.abs(Math.atan2(P.x-a[0],P.z-a[1]))>2)yo*=.3;const f=1-Math.exp(-dt*1.6);S.goz+=(yo-S.goz)*f;bas.rotation.set(-.80-.10*Math.sin(T*.5),S.goz,Math.sin(T*.37)*.05);
    const ac=k>.35?1:0,kir=Math.sin(T*.7+a[0])>.992?0:1;for(let i=0;i<goz.children.length;i++){const s=goz.children[i],j=i%3;s.material.opacity=lerp(s.material.opacity,ac*kir*(j===2?.45:1)*(.85+.15*Math.sin(T*6)),.16);}
    if(Math.random()<dt*7*k)PA.emit(a[0]+(Math.random()-.5)*10,-8+Math.random()*3,a[1]+(Math.random()-.5)*4,(Math.random()-.5)*.6,1.2+Math.random()*2,(Math.random()-.5)*.6,1.6,.10,[1,.45,.12],-.3,.4,0);
    if(!S.el&&k>=.99&&S.t<bit&&!P.dead){if(S.lutuf&&!NET.on){S.lutuf=0;S.yem=0;const q=freeSpot(z,P.x+(a[0]>P.x?1.6:-1.6),P.z-.6);uzat(1,q.x,q.z);}

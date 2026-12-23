@@ -5,6 +5,8 @@ const ARN838=(()=>{
  const AK=SB830.acik(838),{mat}=SB830,G=13,S={z:null,b:null,ph:0,is:null,katman:[],R0:0,n:0,kz:0,kx:0,kk:0};
  const U={t:SB830.zaman,n:{value:null},k:{value:0}};let mU=null;
  const uygun=z=>AK&&SB830.on()&&z&&SB830.zindan(z)&&z.arena&&(z.arena.r>=9||S.z===z&&S.katman.length)&&!z.k557&&!z.g557&&(z.boss||z.lordArena)&&!NET.on;
+ /* 715'in patron kuralı: 0 salon çöker (burası devralır), 1-4 kendi meydan oyunu var (tek halka çöker, yer kalsın) */
+ const kural=b=>typeof PRD715!=='undefined'&&!/[?&]c715=0/.test(location.search)&&b&&PRD715.M[b.t]!==undefined?PRD715.M[b.t]:-1;
  const patron=z=>z.lordArena?z.lord&&z.lord.e:z.bossE;
  function uyari(z,A,r0,r1){if(!mU){U.n.value=SB830.gurultu();mU=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
     fragmentShader:'uniform float t,k;uniform sampler2D n;uniform vec4 a;varying vec3 w;void main(){vec2 q=w.xz-a.xy;float r=length(q);if(r<a.z||r>a.w)discard;float b=texture2D(n,w.xz*.09).b,c=texture2D(n,w.xz*.021+t*.02).r;float ct=smoothstep(.92-.42*k,.99-.30*k,b);float ic=smoothstep(a.z+.5,a.z,r);float v=.75+.25*sin(t*(9.+22.*k)+c*8.);vec3 o=vec3(1.,.24,.04)*(ct*(.6+1.7*k)+.10*k+ic*(.5+.8*k))*v+vec3(1.,.7,.3)*ct*k*k*.8;gl_FragColor=vec4(o*smoothstep(0.,.12,k),1.);}'});}
@@ -55,7 +57,7 @@ const ARN838=(()=>{
     if(K.u)K.u.material.uniforms.k.value=Math.max(0,Math.min(1,1+K.t/2.3));if(!K.s){if(K.t>-1&&Math.random()<dt*9)shake(.12);if(K.t>=0){cok(K);if(K.u){z.group.remove(K.u);K.u.geometry.dispose();K.u.material.dispose();K.u=null;}}}else if(K.s===1&&ciz(K,K.t,0)){K.s=2;K.im.visible=false;}}
    if(S.katman.length&&S.katman.every(k=>k.s===9)){S.katman=[];S.R0=0;}
    if(!uygun(z))return;const b=patron(z);
-   if(b&&!b.dead){S.b=b;const ph=BOSS11.b===b?BOSS11.ph:0,k=b.max?b.hp/b.max:1,f=Math.max(ph,k<.33?2:k<.66?1:0);if(f>0&&!S.katman.some(q=>!q.s)){const v=S.katman.length+1;if(v<=2&&f>=v)basla(z,b,v);}}
+   if(b&&!b.dead){S.b=b;/* Vorh'un 715'teki boyalı çöküşü burada gerçek: ikisi üst üste binmesin */if(kural(b)===0)z.prd715son=1;const ph=BOSS11.b===b?BOSS11.ph:0,k=b.max?b.hp/b.max:1,f=Math.max(ph,k<.33?2:k<.66?1:0);if(f>0&&!S.katman.some(q=>!q.s)){const v=S.katman.length+1;if(v<=(kural(b)>0?1:2)&&f>=v)basla(z,b,v);}}
    else if(S.katman.length&&!S.katman.some(q=>q.geri)&&(!b||b.dead)){if(S.katman.every(q=>q.s===0))hepsi(true);else{msg(T16('Küller geri yükseliyor.','The ashes rise again.'));hepsi(false);}}});
   {const _dz=disposeZone;disposeZone=function(z){if(S.z===z&&S.katman.length)try{hepsi(true);}catch(e){}return _dz.apply(this,arguments);};}
   /* mühür: 185 ayrı kızıl cam kutu yerine tek çizimlik demir mızrak çiti; uçları kor, dipten yükselir */

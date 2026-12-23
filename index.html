@@ -85649,6 +85649,8 @@ const ARN838=(()=>{
  const AK=SB830.acik(838),{mat}=SB830,G=13,S={z:null,b:null,ph:0,is:null,katman:[],R0:0,n:0,kz:0,kx:0,kk:0};
  const U={t:SB830.zaman,n:{value:null},k:{value:0}};let mU=null;
  const uygun=z=>AK&&SB830.on()&&z&&SB830.zindan(z)&&z.arena&&(z.arena.r>=9||S.z===z&&S.katman.length)&&!z.k557&&!z.g557&&(z.boss||z.lordArena)&&!NET.on;
+ /* 715'in patron kuralı: 0 salon çöker (burası devralır), 1-4 kendi meydan oyunu var (tek halka çöker, yer kalsın) */
+ const kural=b=>typeof PRD715!=='undefined'&&!/[?&]c715=0/.test(location.search)&&b&&PRD715.M[b.t]!==undefined?PRD715.M[b.t]:-1;
  const patron=z=>z.lordArena?z.lord&&z.lord.e:z.bossE;
  function uyari(z,A,r0,r1){if(!mU){U.n.value=SB830.gurultu();mU=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
     fragmentShader:'uniform float t,k;uniform sampler2D n;uniform vec4 a;varying vec3 w;void main(){vec2 q=w.xz-a.xy;float r=length(q);if(r<a.z||r>a.w)discard;float b=texture2D(n,w.xz*.09).b,c=texture2D(n,w.xz*.021+t*.02).r;float ct=smoothstep(.92-.42*k,.99-.30*k,b);float ic=smoothstep(a.z+.5,a.z,r);float v=.75+.25*sin(t*(9.+22.*k)+c*8.);vec3 o=vec3(1.,.24,.04)*(ct*(.6+1.7*k)+.10*k+ic*(.5+.8*k))*v+vec3(1.,.7,.3)*ct*k*k*.8;gl_FragColor=vec4(o*smoothstep(0.,.12,k),1.);}'});}
@@ -85699,7 +85701,7 @@ const ARN838=(()=>{
     if(K.u)K.u.material.uniforms.k.value=Math.max(0,Math.min(1,1+K.t/2.3));if(!K.s){if(K.t>-1&&Math.random()<dt*9)shake(.12);if(K.t>=0){cok(K);if(K.u){z.group.remove(K.u);K.u.geometry.dispose();K.u.material.dispose();K.u=null;}}}else if(K.s===1&&ciz(K,K.t,0)){K.s=2;K.im.visible=false;}}
    if(S.katman.length&&S.katman.every(k=>k.s===9)){S.katman=[];S.R0=0;}
    if(!uygun(z))return;const b=patron(z);
-   if(b&&!b.dead){S.b=b;const ph=BOSS11.b===b?BOSS11.ph:0,k=b.max?b.hp/b.max:1,f=Math.max(ph,k<.33?2:k<.66?1:0);if(f>0&&!S.katman.some(q=>!q.s)){const v=S.katman.length+1;if(v<=2&&f>=v)basla(z,b,v);}}
+   if(b&&!b.dead){S.b=b;/* Vorh'un 715'teki boyalı çöküşü burada gerçek: ikisi üst üste binmesin */if(kural(b)===0)z.prd715son=1;const ph=BOSS11.b===b?BOSS11.ph:0,k=b.max?b.hp/b.max:1,f=Math.max(ph,k<.33?2:k<.66?1:0);if(f>0&&!S.katman.some(q=>!q.s)){const v=S.katman.length+1;if(v<=(kural(b)>0?1:2)&&f>=v)basla(z,b,v);}}
    else if(S.katman.length&&!S.katman.some(q=>q.geri)&&(!b||b.dead)){if(S.katman.every(q=>q.s===0))hepsi(true);else{msg(T16('Küller geri yükseliyor.','The ashes rise again.'));hepsi(false);}}});
   {const _dz=disposeZone;disposeZone=function(z){if(S.z===z&&S.katman.length)try{hepsi(true);}catch(e){}return _dz.apply(this,arguments);};}
   /* mühür: 185 ayrı kızıl cam kutu yerine tek çizimlik demir mızrak çiti; uçları kor, dipten yükselir */
@@ -85769,7 +85771,7 @@ const DIP839=(()=>{
    const a=S.a;S.t+=dt;const uz=Math.hypot(P.x-a[0],P.z-a[1]);let bit=DUR+(S.lutuf||S.el?6:0);if(uz>24&&S.t>D0&&!S.el)S.t=Math.max(S.t,bit);
    const k=S.t<D0?ez(S.t/D0):S.t<bit?1:1-ez(Math.min(1,(S.t-bit)/3.6));if(S.t>bit+3.6&&!S.el){S.a=null;bas.visible=false;S.bek=38+Math.random()*34;return;}
    U.uy.value=lerp(U.uy.value,k>.5?1:.35,1-Math.exp(-dt*2));bas.scale.setScalar(OL);bas.position.set(a[0],lerp(-21.5,YS,k)+Math.sin(T*.8)*.22,a[1]);
-   let yo=Math.atan2(P.x-a[0],P.z-a[1]);yo=Math.max(-1.15,Math.min(1.15,yo));if(Math.abs(Math.atan2(P.x-a[0],P.z-a[1]))>2)yo*=.3;const f=1-Math.exp(-dt*1.6);S.goz+=(yo-S.goz)*f;bas.rotation.set(-.62-.10*Math.sin(T*.5),S.goz,Math.sin(T*.37)*.05);
+   let yo=Math.atan2(P.x-a[0],P.z-a[1]);yo=Math.max(-1.15,Math.min(1.15,yo));if(Math.abs(Math.atan2(P.x-a[0],P.z-a[1]))>2)yo*=.3;const f=1-Math.exp(-dt*1.6);S.goz+=(yo-S.goz)*f;bas.rotation.set(-.80-.10*Math.sin(T*.5),S.goz,Math.sin(T*.37)*.05);
    const ac=k>.35?1:0,kir=Math.sin(T*.7+a[0])>.992?0:1;for(let i=0;i<goz.children.length;i++){const s=goz.children[i],j=i%3;s.material.opacity=lerp(s.material.opacity,ac*kir*(j===2?.45:1)*(.85+.15*Math.sin(T*6)),.16);}
    if(Math.random()<dt*7*k)PA.emit(a[0]+(Math.random()-.5)*10,-8+Math.random()*3,a[1]+(Math.random()-.5)*4,(Math.random()-.5)*.6,1.2+Math.random()*2,(Math.random()-.5)*.6,1.6,.10,[1,.45,.12],-.3,.4,0);
    if(!S.el&&k>=.99&&S.t<bit&&!P.dead){if(S.lutuf&&!NET.on){S.lutuf=0;S.yem=0;const q=freeSpot(z,P.x+(a[0]>P.x?1.6:-1.6),P.z-.6);uzat(1,q.x,q.z);}
