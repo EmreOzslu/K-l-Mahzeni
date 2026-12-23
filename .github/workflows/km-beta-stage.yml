@@ -32,6 +32,7 @@ jobs:
           node ops/cloudflare/account/checks.mjs
           node ops/cloudflare/account/firebase-checks.mjs
           node ops/cloudflare/account/scope-checks.mjs
+          node tools/tests/critical_regression.cjs
           (cd ops/cloudflare && node smoke-version.cjs)
           node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA"
       - name: Preflight the public package before either publishing step

@@ -6,14 +6,14 @@ function upMul160(it){return 1+.04*(it&&it.up?upOf160(it):0);}
 function upCost160(n){const t=UP160[n];if(!t)return null;const c={gold:t.g,demir:t.d};if(t.r)c.ruh=t.r;if(t.k)c.kor=t.k;return c;}
 function upChance160(it){const n=upOf160(it)+1,t=UP160[n];if(!t)return 0;return Math.min(100,t.p+(typeof it.upF==='number'&&isFinite(it.upF)?it.upF:0));}
 function upCan160(it){return !!it&&it.kind==='gear'&&!it.cor&&!it.unid&&upOf160(it)<10;}
-function upHave160(c){for(const k in c){const h=k==='gold'?P.gold:(P.mats[k]||0);if(h<c[k])return false;}return true;}
+function upHave160(c){if(!P||!c)return false;for(const k in c){const h=k==='gold'?P.gold:(P.mats?.[k]??0);if(!Number.isFinite(h)||!Number.isFinite(c[k])||c[k]<0||h<c[k])return false;}return true;}
 function upDo160(it){
- if(!upCan160(it)){return {ok:false,why:'Bu eşya güçlendirilemez'};}
+ if(!P||!it||(!P.inv?.includes(it)&&!EQS.some(sl=>P.eq?.[sl]===it))||!upCan160(it)){return {ok:false,why:'Bu eşya güçlendirilemez'};}
  const n=upOf160(it)+1,c=upCost160(n);
  if(!upHave160(c)){sfx('ui_err');return {ok:false,why:'Yetersiz malzeme ya da altın'};}
  for(const k in c){if(k==='gold')P.gold-=c[k];else P.mats[k]-=c[k];}
  const ch=upChance160(it);
- if(Math.random()*100<ch){it.up=n;it.upF=0;try{calcStats();}catch(e){}return {ok:true,n};}
+ if(Math.random()*100<ch){it.up=n;it.upF=0;if(typeof UPC!=='undefined')UPC.sig='';try{calcStats();}catch(e){}return {ok:true,n};}
  for(const k in c){const h=Math.floor(c[k]/2);if(k==='gold')P.gold+=h;else P.mats[k]=(P.mats[k]||0)+h;}
  it.upF=Math.min(100,(typeof it.upF==='number'&&isFinite(it.upF)?it.upF:0)+10);
  return {ok:false,n,fail:true};
@@ -33,9 +33,12 @@ try{if(typeof XP!=='undefined'&&XP.tezgah){XP.tezgah.tabs=[['t','Tezgâh'],['u',
  const _h=XP.tezgah.html;XP.tezgah.html=function(){if(PTAB==='u')return upHTML160();return _h.apply(this,arguments);};
  const _b=XP.tezgah.bind;XP.tezgah.bind=function(B){if(PTAB==='u'){
   B.querySelectorAll('[data-ug]').forEach(b=>b.onclick=()=>{UG160.id=+b.dataset.ug;renderPanel();});
-  const o=B.querySelector('[data-ugo]');if(o)o.onclick=()=>{const L=upList160(),it=(L.find(x=>x.it.id===UG160.id)||L[0]||{}).it;const r=upDo160(it);
+  const o=B.querySelector('[data-ugo]');if(o){
+   // Bind the displayed item/level, never a later fallback or a stale upgrade action.
+   const owner=P,L=upList160(),selected=(L.find(x=>x.it.id===UG160.id)||L[0]||{}).it,level=upOf160(selected);
+   let attempted=false;o.onclick=()=>{if(attempted||P!==owner||!o.isConnected||!selected||upOf160(selected)!==level)return;attempted=true;const it=selected,r=upDo160(it);
    if(r.ok){sfx('anvil');msg((it.name||it.base)+' +'+r.n+' oldu');}else if(r.fail){sfx('ui_err');msg('Güçlendirme başarısız; eşya sağlam, maliyetin yarısı iade edildi');}else if(r.why)msg(r.why);
-   try{save();}catch(e){}renderPanel();};return;}
+   try{save();}catch(e){}renderPanel();};}return;}
   return _b?_b.apply(this,arguments):undefined;};}}catch(e){}
 (function(){const _t=tipHTML;tipHTML=function(it){let h=_t.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.up&&!it.unid){const u=upOf160(it);if(u){h=h.replace(/(<h3 class="[^"]*">)/,'$1+'+u+' ');h=h.replace(/<div class="bs">/,`<div class="bs" style="color:#d8b86a">Güçlendirme +${u} · taban ×${upMul160(it).toFixed(2)}</div><div class="bs">`);}}}catch(e){}return h;};
  const _c=cellHTML;cellHTML=function(it){let h=_c.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.up){const u=upOf160(it);if(u)h=h.replace(/<\/button>$/,`<b class="up160">+${u}</b></button>`);}}catch(e){}return h;};})();

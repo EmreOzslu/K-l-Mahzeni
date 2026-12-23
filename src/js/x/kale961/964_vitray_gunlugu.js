@@ -61,17 +61,21 @@ const VIT964=(()=>{
   for(const[x,z,s,r]of[[-w-.9,1.3,.5,.4],[w+.7,1.6,.42,1.1],[w+1.2,.7,.6,.2],[-w-.3,2.0,.28,.9],[w-.6,2.1,.22,.5]])L.push([RG.box,x,s*.38,z,s*1.3,s*.8,s,K[1],0,.12,r]);
   /* pencere önündeki mum sırası */for(let i=0;i<11;i++)L.push([RG.cyl,-TOP/2+.3+i*(TOP-.6)/10,TAB+.02+(i%3)*.04,.68,.06,.16+(i%3)*.08,.06,0xe8dcc0]);
   return[g,KB961.boya(L,.62)];}
- function doku(){if(!G.C){G.C=document.createElement('canvas');G.C.width=LOW?640:1200;G.C.height=LOW?384:720;G.tx=new THREE.CanvasTexture(G.C);G.tx.encoding=THREE.sRGBEncoding;G.tx.anisotropy=4;G.k=document.createElement('canvas');G.k.width=160;G.k.height=96;G.kt=new THREE.CanvasTexture(G.k);G.kt.encoding=THREE.sRGBEncoding;}
-  const X=G.C.getContext('2d'),W=G.C.width,H=G.C.height;X.clearRect(0,0,W,H);for(let i=0;i<5;i++){const w=W*EN/TOP;X.save();X.translate(W*(kx(i)+TOP/2-EN/2)/TOP,0);kemer(X,w,H,SIRA[i]);X.restore();}G.tx.needsUpdate=true;
+ /* beş kemer kare başına bir boyanır (hepsi birden ~25 ms); kart altında ya da panelde tek seferde */
+ function* dokuG(){if(!G.C){G.C=document.createElement('canvas');G.C.width=LOW?640:1200;G.C.height=LOW?384:720;G.tx=new THREE.CanvasTexture(G.C);G.tx.encoding=THREE.sRGBEncoding;G.tx.anisotropy=4;G.k=document.createElement('canvas');G.k.width=160;G.k.height=96;G.kt=new THREE.CanvasTexture(G.k);G.kt.encoding=THREE.sRGBEncoding;}
+  const X=G.C.getContext('2d'),W=G.C.width,H=G.C.height;X.clearRect(0,0,W,H);for(let i=0;i<5;i++){const w=W*EN/TOP;X.save();X.translate(W*(kx(i)+TOP/2-EN/2)/TOP,0);kemer(X,w,H,SIRA[i]);X.restore();yield;}G.tx.needsUpdate=true;
   const Q=G.k.getContext('2d');Q.clearRect(0,0,160,96);try{Q.filter='blur(4px)';}catch(e){}Q.save();Q.translate(0,96);Q.scale(1,-1);Q.drawImage(G.C,8,0,144,84);Q.restore();Q.filter='none';Q.globalCompositeOperation='destination-in';const g=Q.createLinearGradient(0,0,0,96);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');Q.fillStyle=g;Q.fillRect(0,0,160,96);Q.globalCompositeOperation='source-over';G.kt.needsUpdate=true;}
+ const doku=()=>{G.is=null;for(const _ of dokuG());};
+ /* dilim: hazır değilse false döner, sonraki karede sürer */
+ function boya(im,dilim){if(!dilim){doku();return true;}if(!G.is||G.is.im!==im)G.is={im,g:dokuG()};if(!G.is.g.next().done)return false;G.is=null;return true;}
  const SIRA=[0,1,4,2,3];/* ortadaki büyük kemer sonuncunun */
- function kur(){const z=TOWN;if(!z||!z.group||!z.k21||!z.inter)return;const im=acik().join();if(G.z===z&&G.g&&G.g.parent){if(im!==G.im){G.im=im;doku();}return;}
-  G.z=z;G.im=im;doku();const g=G.g=new THREE.Group();g.position.set(Y.x,0,Y.z);g.userData.k21=1;g.userData.keep12=1;const[a,b]=duvar();for(const q of[a,b]){const m=new THREE.Mesh(q,KIR718.mt());m.castShadow=q===a;g.add(m);}
+ function kur(dilim){const z=TOWN;if(!z||!z.group||!z.k21||!z.inter)return true;const im=acik().join();if(G.z===z&&G.g&&G.g.parent){if(im!==G.im){if(!boya(im,dilim))return false;G.im=im;}return true;}
+  if(!boya(im,dilim))return false;G.z=z;G.im=im;const g=G.g=new THREE.Group();g.position.set(Y.x,0,Y.z);g.userData.k21=1;g.userData.keep12=1;const[a,b]=duvar();for(const q of[a,b]){const m=new THREE.Mesh(q,KIR718.mt());m.castShadow=q===a;g.add(m);}
   const cg=new THREE.PlaneGeometry(TOP,BOY);G.cam=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({map:G.tx,toneMapped:false,fog:false}));G.cam.position.set(0,TAB+BOY/2,.2);g.add(G.cam);
   G.yer=new THREE.Mesh(new THREE.PlaneGeometry(TOP+1,6.4),new THREE.MeshBasicMaterial({map:G.kt,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.75}));G.yer.rotation.x=-Math.PI/2;G.yer.position.set(0,.05,3.7);G.yer.renderOrder=2;g.add(G.yer);
   z.group.add(g);G.cam.material.color.setScalar(.8);
   z.inter.push({kind:'vit964',x:Y.x,z:Y.z+2.1,r:2.6,g,label:T('Şapel Camı · kim düştü','The Chapel Window · who has fallen'),act(){sfx('ui_open');openX('vit964');}});
-  /* duvarın içinden geçilmez (720 ile aynı yol: hücre dolu, bina sayılır) */if(z.grid)for(let x=45;x<=54;x++){const c=(Y.z|0)*z.W+x;if(z.grid[c]===0){z.grid[c]=1;z.bld&&z.bld.add(c);}}}
+  /* duvarın içinden geçilmez (720 ile aynı yol: hücre dolu, bina sayılır) */if(z.grid)for(let x=45;x<=54;x++){const c=(Y.z|0)*z.W+x;if(z.grid[c]===0){z.grid[c]=1;z.bld&&z.bld.add(c);}}return true;}
  /* ---------- olay: kayıt, yeni cam, ışığın ömrü ---------- */
  const ad=id=>id[0]==='b'?bossAd(+id[1]):(LD_LORDS.find(L=>L.id===id.slice(1))||{}).n;
  const bossAd=a=>T16(BOSS[BK[a]].n,BOSS[BK[a]].n);
@@ -80,7 +84,7 @@ const VIT964=(()=>{
   XSTAT.push(add=>{const i=P&&P.vit964&&P.vit964.isik;if(i&&i.n>0){const s=ISIK[i.a];if(s)add(s[0],s[1]);}});
   ON.add('floor',()=>{const r=P&&P.vit964,i=r&&r.isik;if(!i||!realFloor(Z)||(NET.on&&!NET.host))return;if(i.f===Z.floor)return;if(i.f!=null&&--i.n<=0){r.isik=null;calcStats();msg(`<span style="color:#cdb68c">${T('Camın ışığı söndü.','The light of the glass has faded.')}</span>`);return;}i.f=Z.floor;},5,'vit964');
   let t=1.4;XTICK.push(dt=>{if(G.par>0&&G.cam){G.par=Math.max(0,G.par-(dt||.016));G.cam.material.color.setScalar(.8+Math.sin(G.par*7)*.25*Math.min(1,G.par)+G.par*.35);G.yer.material.opacity=.75+G.par*.12;}
-   if((t-=dt||.016)>0)return;t=1.1;if(!P||Z!==TOWN)return;try{kur();}catch(e){t=1e9;console.warn('964',e);return;}
+   if((t-=dt||.016)>0)return;t=1.1;if(!P||Z!==TOWN)return;try{if(kur(true)===false){t=0;return;}}catch(e){t=1e9;console.warn('964',e);return;}
    const r=R0(),L=acik();if(!r.g){r.g=L;return;}const y=L.filter(i=>!r.g.includes(i));if(!y.length)return;if(!G.hab){G.hab=1;msg(`<b style="color:#ffd9a0">${T('Şapelde yeni bir cam yanıyor','A new pane is lit in the chapel')}</b> · ${esc(ad(y[y.length-1])||'')}`);}
    if(Math.hypot(P.x-Y.x,P.z-Y.z-2.5)<5.5){r.g=L;G.hab=0;G.par=2.2;sfx('unique');shake(.12);ringFx(Y.x,Y.z+2.4,0xffd9a0,.3,4.5,.9);banner(T('Yeni cam','A new pane'),y.map(ad).filter(Boolean).slice(-3).join(' · '));}});}
  /* ---------- panel ---------- */

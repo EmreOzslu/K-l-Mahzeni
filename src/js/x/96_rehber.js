@@ -3,7 +3,7 @@ PERSIST.push('reh96','rehContact96');
 OV_SKIP.add('reh96');
 Q60[Q60.indexOf('#dlg.on')]='#dlg.on:not(.thin146)';
 Q60.push('#reh96');
-const REH96={on:false,owner:null,el:null,pin:null,next:0,key:'',goal:null,voice:null,voiced:new Set(),control:null,tour:-1};
+const REH96={on:false,owner:null,el:null,pin:null,next:0,key:'',words:'',goal:null,voice:null,voiced:new Set(),control:null,tour:-1};
 function L96(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
 const TOUR96=[
  ['talim','Burada kuklaya vurarak alıştırma yaparsın.','Practise your attacks on the dummies here.',5.6],
@@ -38,12 +38,9 @@ function rehBox96(key,label,line,control,action='',actionFn=null){
   const b=e.querySelector('[data-reh96x]');b.textContent=L96('Geç','Skip');b.setAttribute('aria-label',L96('Rehberi geç','Skip tutorial'));b.onclick=rehEnd96;
   document.body.appendChild(e);REH96.el=e;
  }
- if(REH96.key!==key){
-  rehSilence96();
-  const lineEl=REH96.el.querySelector('.line96');
-  lineEl.textContent=label+' '+line;
-  REH96.key=key;
- }
+ const words=label+' '+line;
+ if(REH96.key!==key){rehSilence96();REH96.key=key;}
+ if(REH96.words!==words){REH96.el.querySelector('.line96').textContent=words;REH96.words=words;}
  const extra=REH96.el.querySelector('.tour96');
  if(extra.textContent!==action)extra.textContent=action;
  extra.hidden=!action;extra.onclick=actionFn;
@@ -153,7 +150,7 @@ function rehTick96(){
  }else{
   const en=Z.enemies,guard=en.find(e=>e.guard&&rehLive96(e));
   const chest=Z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden);
-  const door=Z.exitIt&&!Z.exitIt.hidden?Z.exitIt:null;
+  const door=Z.exitIt&&!Z.exitIt.hidden&&!Z.exitIt.used?Z.exitIt:null;
   if(door){
    const name=L96('Açık portal','Open portal');rehGoal96(door,name,2);
    const near=nearestInter()===door;
@@ -162,7 +159,8 @@ function rehTick96(){
    rehBox96('portal:'+dev+':'+near+':'+confirm,name+'.',hint,near&&touch?'ctx':null);
   }else if(chest){
    const name=L96('Bekçi Sandığı','Guard Chest');rehGoal96(chest,name,1.3);
-   rehBox96('chest:'+dev,L96('Sandığı aç.','Open the chest.'),interact,nearestInter()===chest&&touch?'ctx':null);
+   const near=nearestInter()===chest;
+   rehBox96('chest:'+dev+':'+near,L96('Sandığı aç.','Open the chest.'),near?interact:L96('Sarı oku takip et, sandığa yaklaş.','Follow the yellow arrow and approach the chest.'),near&&touch?'ctx':null);
   }else{
    let first=null,d0=Infinity;
    // Keep existing saves with credited kills; a newly chosen target needn't be the one hit.

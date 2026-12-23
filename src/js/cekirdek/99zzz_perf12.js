@@ -6,6 +6,30 @@
    3) Statik dekor örnekleme: aynı geometri+malzemeyi paylaşan ≥6 statik süs tek InstancedMesh'e toplanır (etkileşimli/animasyonlu olanlar hariç). ================= */
 const PF12={chunk:24,stats:{}};
 function resOf12(root,S){root.traverse(o=>{if(o.geometry)S.g.add(o.geometry);const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const m of ms){S.m.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture)S.t.add(v);}}});return S;}
+/* Bone textures are Skeleton-owned, not material maps. Only release a mesh's skeleton
+   when its complete bone hierarchy belongs to the retired tree and no live tree references it. */
+function ownSk12(root,S){
+ if(!root)return S;
+ root.traverse(o=>{const k=o.skeleton;if(!k?.boneTexture||!k.bones?.length||S.has(k))return;
+  if(k.bones.every(b=>{for(let p=b;p;p=p.parent)if(p===root)return true;return false;}))S.add(k);
+ });return S;
+}
+function freeSk12(S,roots){
+ if(!S.size)return 0;
+ const R=new Set(roots);
+ for(const r of R)if(r&&S.size){let covered=false;for(let p=r.parent;p;p=p.parent)if(R.has(p)){covered=true;break;}if(!covered)r.traverse(o=>{if(o.skeleton)S.delete(o.skeleton);});}
+ let n=0;for(const k of S)if(k.boneTexture){k.dispose();n++;}return n;
+}
+function freeZoneSk12(z){
+ const S=ownSk12(z.group,new Set());
+ for(const e of z.enemies||[])if(e?.rig?.root)ownSk12(e.rig.root,S);
+ // Town and the currently parked dungeon remain playable.
+ const n=freeSk12(S,new Set([scene,TOWN?.group,DZ?.group,Z?.group,P?.rig?.root]));
+ PF12.stats.boneFreed=(PF12.stats.boneFreed||0)+n;
+ // The per-zone ambient-occlusion grid is a shader uniform, not a material map.
+ // A parked or current zone still owns it; the new live uniform cannot be disposed.
+ const ao=z.gao13;if(ao&&typeof TX12!=='undefined'&&TX12.gao.value!==ao&&TOWN?.gao13!==ao&&DZ?.gao13!==ao&&Z?.gao13!==ao){ao.dispose();z.gao13=null;PF12.stats.aoFreed=(PF12.stats.aoFreed||0)+1;}
+}
 function freeZone12(z){if(!z||z===TOWN||z===Z)return;try{const keep=resOf12(TOWN.group,{g:new Set(),m:new Set(),t:new Set()});if(Z&&Z.group)resOf12(Z.group,keep);if(P&&P.rig)resOf12(P.rig.root,keep);
   const RGs=new Set(Object.values(typeof RG!=='undefined'?RG:{}));const S=resOf12(z.group,{g:new Set(),m:new Set(),t:new Set()});for(const e of z.enemies||[])if(e&&e.rig&&e.rig.root)resOf12(e.rig.root,S);for(const o of z.ground||[])if(o&&o.g&&o.g.isObject3D)resOf12(o.g,S);let n=0;
   for(const g of S.g)if(!keep.g.has(g)&&!RGs.has(g)){g.dispose();n++;}for(const m of S.m)if(!keep.m.has(m)){m.dispose();n++;}for(const t of S.t)if(!keep.t.has(t)&&!(t.userData&&t.userData.cache12)&&!(t.image&&(t.image.src||t.image instanceof (window.ImageBitmap||Object)))){t.dispose();n++;}PF12.stats.freed=(PF12.stats.freed||0)+n;}catch(e){console.warn('free12',e);}}
@@ -13,7 +37,7 @@ function freeZone12(z){if(!z||z===TOWN||z===Z)return;try{const keep=resOf12(TOWN
  CUL12.L=CUL12.L.filter(im=>im.parent&&im.parent!==z.group);
  z.group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
  z.fine12=null;
- setTimeout(()=>freeZone12(z),1200);
+ setTimeout(()=>{freeZone12(z);if(z!==Z&&z!==DZ)freeZoneSk12(z);},1200);
 }return r;};}
 /* --- r128'de InstancedMesh sınır küresi yok: örnek konumlarından küre hesapla, kare başına elle kamera elemesi --- */
 const CUL12={L:[],fr:new THREE.Frustum(),pm:new THREE.Matrix4(),s:new THREE.Sphere()};

@@ -136,8 +136,8 @@ export function patchSteadyRender(html){
  }
  function warmRig17(r){if(ashPopulating)return;`);
  edit('{let w=0;const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);if(!w){w=1;setTimeout(warm5,400);}return r;};}', '');
- edit('function warm5(){try{const g=new THREE.Group();', 'let ashWarmGroup;function warm5(){if(ashWarmGroup)return ashWarmGroup;try{const g=new THREE.Group();');
- edit('scene.add(g);renderer.compile(scene,camera);scene.remove(g);}catch(e){}}','return ashWarmGroup=g;}catch(e){return null;}}');
+ // Source warm5 owns the persistent five-material group; protected warm17 compiles it together with the scene.
+ edit('scene.add(g);try{renderer.compile(scene,camera);}finally{scene.remove(g);}}catch(e){}}','return g;}catch(e){return null;}}');
  edit('const s=new Set();try{renderer.compile(scene,camera);tex17(scene,s);',`const s=new Set();try{
    const warm=warm5();if(warm)scene.add(warm);
    try{renderer.compile(scene,camera);}finally{if(warm)scene.remove(warm);}

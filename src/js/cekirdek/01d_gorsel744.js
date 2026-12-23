@@ -41,7 +41,7 @@ const GORSEL744=(()=>{
   let p=adres.get(u);if(!p){p={i:sayfalar.length,u,w,h,ok:false};sayfalar.push(p);adres.set(u,p);}
   return p;
  }
- function indir(p){if(!p.ok)resim(p.u,()=>ac(p),p.w,p.h);return p;}
+ function indir(p){if(!p.ok){const ilk=!p.waiting;if(ilk)p.waiting=true;resim(p.u,ilk?()=>{p.waiting=false;ac(p)}:undefined,p.w,p.h);}return p;}
  const konum=(n,tum,hucre)=>tum===hucre?0:100*n/(tum-hucre);
  const kesit=(p,r)=>'background-size:'+(100*p.w/r.w)+'% '+(100*p.h/r.h)+'%;background-position:'+konum(r.x,p.w,r.w)+'% '+konum(r.y,p.h,r.h)+'%';
  /* tek eşya resmi: bir siluet + bir güncel resim; ikisi hiçbir anda birlikte görünmez */
@@ -57,7 +57,7 @@ const GORSEL744=(()=>{
   const say=e=>{const i=e.target&&e.target.getAttribute&&e.target.getAttribute('data-g744s');return i==null?null:sayfalar[+i];};
   document.addEventListener('load',e=>{const p=say(e);if(p)ac(p);},true);
   document.addEventListener('error',e=>{const p=say(e);if(!p||p.ok)return;
-   resim(p.u,()=>{ac(p);for(const x of document.querySelectorAll('[data-g744s="'+p.i+'"]')){const h=x.getAttribute('href');x.removeAttribute('href');x.setAttribute('href',h);}});},true);
+   const ilk=!p.svgWait;if(ilk)p.svgWait=true;resim(p.u,ilk?()=>{p.svgWait=false;ac(p);for(const x of document.querySelectorAll('[data-g744s="'+p.i+'"]')){const h=x.getAttribute('href');x.removeAttribute('href');x.setAttribute('href',h);}}:undefined);},true);
  }
  /* 3B doku: gelene kadar görünmez, düşerse aynı yoldan yeniden istenir */
  function doku(u,kur){const t=new THREE.Texture();if(kur)kur(t);resim(u,i=>{t.image=i;t.needsUpdate=true;});return t;}

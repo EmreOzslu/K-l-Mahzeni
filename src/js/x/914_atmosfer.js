@@ -21,8 +21,8 @@ gl_FragColor=vec4(vec3(1.-sh*k*fade),1.);}`});
   S.m=new THREE.Mesh(g,m);S.m.frustumCulled=false;S.m.renderOrder=1;S.m.visible=false;scene.add(S.m);}
  function outdoor(){const z=Z;if(!z)return false;if(z.kind==='town')return true;try{return z.kind==='dungeon'&&ACTS[z.act]&&ACTS[z.act].outdoor;}catch(e){return false;}}
  /* ---- ses ---- */
- function au(){const c=AU&&AU.ctx;if(!c)return null;if(S.a)return S.a;try{const len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0;
-   for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.6+l*3;}
+ function au(){const c=AU&&AU.ctx;if(!c)return null;if(S.a)return S.a;try{const len=c.sampleRate*2;let g0=S.gur;if(!g0||g0.c!==c){const b=c.createBuffer(1,len,c.sampleRate);g0=S.gur={c,b,d:b.getChannelData(0),i:0,l:0};}
+   /* iki saniyelik gürültü yirmi kareye bölünür */if(g0.i<len){const d=g0.d;let l=g0.l,i=g0.i;for(const n=Math.min(len,i+4410);i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.6+l*3;}g0.i=i;g0.l=l;return null;}const b=g0.b;
    const src=c.createBufferSource();src.buffer=b;src.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=.6;
    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;const g=c.createGain();g.gain.value=0;src.connect(bp);bp.connect(lp);lp.connect(g);g.connect(AU.sfx10||AU.out);src.start();
    S.a={c,src,bp,lp,g};}catch(e){S.a=null;}return S.a;}

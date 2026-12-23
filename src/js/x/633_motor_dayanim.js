@@ -26,3 +26,18 @@ function mdSupur633(){if(typeof FPS17==='undefined'||!FPS17||!FPS17.rigs)return;
  const onbellek=new Set(FPS17.G?FPS17.G.values():[]);
  for(const G of MD633.g17){if(onbellek.has(G)||canli.has(G))continue;try{THREE.BufferGeometry.prototype.dispose.call(G);S.geo++;}catch(e){}MD633.g17.delete(G);}}
 {const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);try{if(z&&(typeof TOWN==='undefined'||z!==TOWN))setTimeout(mdSupur633,1600);}catch(e){}return r;};}
+
+/* Bölge değişiminde silinen geçici efektlerin yalnız fadeMat havuz sahipli malzemelerini geri ver.
+   Doğal süre bitimi aynı dispose yolunu zaten kullanır; paylaşılan doku/geometri veya özel materyale dokunma. */
+if(typeof clearTransient==='function'){const _ct=clearTransient;clearTransient=function(){
+ const owned=new Set(),scan=root=>{if(!root||root.parent!==scene)return;root.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:[o.material])if(m&&m.__in5===0&&Object.prototype.hasOwnProperty.call(m,'dispose'))owned.add(m);});};
+ for(const p of PROJ)scan(p.m);for(const f of fxl)scan(f.mesh);for(const o of P?.orbits||[])for(const m of o.meshes||[])scan(m);
+ // Bölgeye ait bekleyen salım/portal/binek kanalı eski sahneye aittir. Harcanmış bedel ve bekleme süreleri değişmez.
+ const oyuncu=P,ucus=oyuncu?.leap;if(oyuncu){oyuncu.pend=null;oyuncu.tpCast=0;oyuncu.tpBack=0;oyuncu.mountCast=0;
+  if(ucus&&!oyuncu.riding&&oyuncu.rig?.root)oyuncu.rig.root.position.y=0;}
+ const r=_ct.apply(this,arguments);if(owned.size){
+  // Canlı/park edilmiş sahnelerce hâlâ kullanılan malzeme varsa havuza girmez.
+  const keep=new Set([scene,TOWN?.group,DZ?.group,Z?.group]);
+  for(const g of keep)if(g&&owned.size)g.traverse(o=>{if(Array.isArray(o.material)){for(const m of o.material)owned.delete(m);}else owned.delete(o.material);});
+  for(const m of owned)if(m.__in5===0)m.dispose();
+ }return r;};}

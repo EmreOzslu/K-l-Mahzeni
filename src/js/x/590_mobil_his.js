@@ -15,7 +15,7 @@ const HIS590=(()=>{
   kacis:{p:3,s:[['t',.6,40],['c',.9]]},odul:{p:2,s:[['c',.5,70],['c',.7]]},basari:{p:3,s:[['c',.55,80],['c',.75,80],['h',.9]]},
   olum:{p:5,s:[['h',1,140],['c',.6,160],['t',.35]]},nisan:{p:1,s:[['t',.55]]}};
  const CAT={tik:'tus',menu:'menu',tus:'tus',onay:'tus',ret:'tus',nisan:'tus',hafif:'cbt',orta:'cbt',agir:'cbt',agir2:'cbt',kacis:'cbt',uyari:'alrt',kalp:'alrt',olum:'alrt',odul:'odul',basari:'odul'};
- const S={raw:null,prev:null,sup:0,supT:0,inHit:false,hitT:0,ptrT:0,busyT:0,busyP:-1,sec:0,secN:0,hitPlayT:-1e9,critT:-1e9,bat:null,aimP:false,aimC:false,port:null,tel:-1e9,hurtT:-1e9,cdv:[-1,-1,-1,-1,-1],cde:[],plays:0,slot607:[null,null,null,null,null],last:'',caps:null};
+ const S={raw:null,prev:null,sup:0,supT:0,inHit:false,hitT:0,ptrT:0,busyT:0,busyP:-1,sec:0,secN:0,hitPlayT:-1e9,critT:-1e9,bat:null,aimP:false,aimC:false,port:null,tel:-1e9,hurtT:-1e9,cdv:[-1,-1,-1,-1,-1],cde:[],plays:0,pulse:0,slot607:[null,null,null,null,null],last:'',caps:null};
  const touch=()=>{try{return !!((typeof TOUCH68!=='undefined'&&TOUCH68)||(typeof MOBILE!=='undefined'&&MOBILE));}catch(e){return false;}};
  const on=()=>{try{return typeof MR584!=='undefined'?MR584.on():(typeof SET!=='undefined'&&SET.mr584!==false&&touch());}catch(e){return false;}};
  const C=()=>{if(typeof SET==='undefined')return Object.assign({},DEF,{nm:{}});let c=SET.m590;if(!c||typeof c!=='object'){c=SET.m590={};/* 584'ün eski 3 kademesini taşı */const h=SET.m584&&SET.m584.hs;if(h===0)c.lv=2;else if(h===2)c.lv=5;}
@@ -35,16 +35,17 @@ const HIS590=(()=>{
  /* 9–13, 40 · güç: kapalı, arka plan, panel, kumanda, pil */
  function gain(cat){
   if(!on()||typeof SET==='undefined'||SET.hap===false)return 0;const c=C();
-  if(document.hidden||pad())return 0;
+  if(document.hidden||typeof wake10!=='undefined'&&(wake10.page||wake10.native)||pad())return 0;
   if(cat&&c[cat]===0)return 0;
   if(cat==='cbt'&&panel())return 0;
   let g=LV[c.lv]??1;if(S.bat&&S.bat.level<=.15&&!S.bat.charging)g*=.5;
   return g;
  }
  /* 1, 2, 16 · çal: APK'da yerleşik tık, tarayıcıda tek dizi */
- function emit(steps,g){
-  S.plays++;
-  if(native()){let t=0;for(const[k,a,gap]of steps){const s=Math.min(1,a*g);if(t===0){try{KMAndroid.haptic(k,s);}catch(e){}}else setTimeout(()=>{try{KMAndroid.haptic(k,s);}catch(e){}},t);t+=(gap||0)+BASE[k];}return;}
+ function cancelPulse(){S.pulse++;}
+ function emit(steps,g,cat){
+  S.plays++;const token=++S.pulse;
+  if(native()){let t=0;for(const[k,a,gap]of steps){const s=Math.min(1,a*g);if(t===0){try{KMAndroid.haptic(k,s);}catch(e){}}else setTimeout(()=>{const next=token===S.pulse?gain(cat):0;if(next)try{KMAndroid.haptic(k,Math.min(1,a*next));}catch(e){}},t);t+=(gap||0)+BASE[k];}return;}
   const arr=[];for(const[k,a,gap]of steps){arr.push(Math.max(4,Math.min(45,Math.round(BASE[k]*(.45+.55*a)*g))));if(gap)arr.push(gap);}
   if(nativeOld()){try{KMAndroid.vibrate(arr[0]);}catch(e){}return;}
   if(S.raw)try{S.raw(arr.length===1?arr[0]:arr);}catch(e){}
@@ -58,7 +59,7 @@ const HIS590=(()=>{
   if(t<S.busyT&&P0.p<=S.busyP)return false;
   if(P0.p<=1){if(t-S.sec>=1000){S.sec=t;S.secN=0;}if(++S.secN>6)return false;}
   let dur=0;for(const[k,,gap]of P0.s)dur+=BASE[k]+(gap||0);
-  S.busyT=t+dur;S.busyP=P0.p;S.last=kind;emit(P0.s,g);return true;
+  S.busyT=t+dur;S.busyP=P0.p;S.last=kind;emit(P0.s,g,cat);return true;
  }
  /* 15 · görsel eş: uyarılar ekran kenarında da görünür */
  let edge=null;
@@ -81,7 +82,7 @@ const HIS590=(()=>{
   return [kind,tap?'tus':c?'cbt':'odul'];
  }
  function onVibrate(p){
-  if(p===0||(Array.isArray(p)&&!p.length)){try{S.raw&&S.raw(0);}catch(e){}return true;}
+  if(p===0||(Array.isArray(p)&&!p.length)){cancelPulse();try{S.raw&&S.raw(0);}catch(e){}return true;}
   const r=classify(p);if(r)play(r[0],r[1]);return true;
  }
  /* 3, 17 · rumble: kumanda yoksa uzun vızıltı yerine kısa desen, telefon iki kez titremez */
@@ -213,7 +214,7 @@ const HIS590=(()=>{
    try{if(typeof a11yApply12==='function')a11yApply12();}catch(e){}
    try{if(typeof MR584!=='undefined')MR584.apply();}catch(e){}
   }else{const n=Number(v);if(k==='lv')c.lv=LV[n]!=null?n:4;else if(k==='op')c.op=OP[n]!=null?n:0;else if(k in DEF&&k!=='nm')c[k]=n?1:0;}
-  save();apply();try{if(typeof renderPanel==='function')renderPanel();}catch(e){}
+  cancelPulse();save();apply();try{if(typeof renderPanel==='function')renderPanel();}catch(e){}
   if(k==='lv')play('tus','tus');
  }
 
@@ -270,6 +271,9 @@ html.m590 #sT.hold590{scale:.9;filter:brightness(1.4)}
    ON.add('die',()=>{setTimeout(()=>{try{if(on()&&P&&P.dead)play('olum','alrt');}catch(e){}},60);return undefined;},-200,'his590e');
   }}catch(e){}
   try{navigator.getBattery&&navigator.getBattery().then(b=>{S.bat=b;}).catch(()=>{});}catch(e){}
+  // Native multi-pulse timers must never run after a hidden/blurred tab or a new pattern.
+  addEventListener('pagehide',cancelPulse);addEventListener('blur',cancelPulse);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPulse();});
   addEventListener('pointerdown',onDown,{capture:true,passive:false});
   addEventListener('pointerup',onUp,{capture:true,passive:true});
   addEventListener('pointercancel',onUp,{capture:true,passive:true});

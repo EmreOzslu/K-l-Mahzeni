@@ -13,17 +13,64 @@ if(!P674.off)for(const ad of ['innerWidth','innerHeight']){try{
 }catch(e){}}
 /* 2 · Son düşman ölünce program siliniyor, sonraki düşmanda baştan derleniyordu: derlenen program oturum boyunca tutulur */
 function tut674(){const L=renderer.info.programs;if(!L)return;for(const p of L)if(!p.tut674&&P674.tut<420){p.tut674=1;p.usedTimes++;P674.tut++;}}
-/* Ön ısıtma programı ekrana çizim için derliyordu; sahne ise birleştiricinin ara hedefine çiziliyor (başka renk uzayı = başka program).
-   Hazırlanan sürüm hiç kullanılmıyor, asıl sürüm savaşta derleniyordu. Birleştirici açıkken onun hedefine göre derlenir. */
-if(!P674.off&&typeof renderer!=='undefined'&&renderer){const C0=renderer.compile;
- renderer.compile=function(){const h=typeof composer!=='undefined'&&composer&&composer.renderTarget1;if(!h)return C0.apply(this,arguments);
-  const eski=renderer.getRenderTarget();renderer.setRenderTarget(h);try{return C0.apply(this,arguments);}finally{renderer.setRenderTarget(eski);}};}
-/* V9-A29: kata girişteki ısınma çizimi (warm17) ekrana çiziyordu; bütün sahne ikinci kez, hiç kullanılmayan renk uzayıyla derleniyordu.
-   Aynı çizim birleştiricinin renk uzayındaki 4×4 hedefe yapılır (tam boy hedefin çoklu örnekleme çözümü de atlanır). */
+/* Ön ısıtma, gerçek sahne hedefinin renk uzayında yapılmalı. Composer dışında
+   138'in mobil netlik geçişi de doğrusal HalfFloat hedefe çizer; 3001 ekran ve
+   3000 hedef üç.js r147'de farklı shader programlarıdır. Yalnız oyun kamerası
+   için etkin 138 yolunu kullan, başka sahnelerin ön izlemesini değiştirme. */
+/* Dengeli otomatik kalite 138'i açıp kapatabilir. İkinci renk uzayı
+   burada da hazırlanır; yükün arttığı ilk gerçek kareye bırakılmaz. */
+function donus674(){try{return typeof mode132==='function'&&mode132()==='dengeli'&&
+ (typeof autoMobile03!=='undefined'&&autoMobile03||typeof SET!=='undefined'&&SET.q==='auto')&&
+ !(typeof renderSafe03!=='undefined'&&renderSafe03)&&
+ (typeof kv138==='function'&&kv138()>0||typeof cv138==='function'&&cv138()>0);}catch(e){return false;}}
+function hedef674(cam,olasi=false){
+ const h=typeof composer!=='undefined'&&composer&&composer.renderTarget1;if(h)return h;
+ if(typeof camera==='undefined'||cam!==camera||typeof KL138==='undefined'||typeof on138!=='function'||typeof mob138!=='function')return null;
+ try{return (on138()||olasi&&donus674())&&mob138()?KL138.rt:null;}catch(e){return null;}}
+function kucuk674(h){
+ const x=h.texture,t=P674.kucuk,y=t&&t.texture;
+ if(y&&y.encoding===x.encoding&&y.type===x.type&&y.format===x.format)return t;
+ if(t)t.dispose();
+ return P674.kucuk=new THREE.WebGLRenderTarget(4,4,{encoding:x.encoding,type:x.type,format:x.format});}
+const C674=typeof renderer!=='undefined'&&renderer?renderer.compile:null;
+if(!P674.off&&C674){const C0=C674;
+ renderer.compile=function(sc,cam){const eski=renderer.getRenderTarget(),masaustu=typeof composer!=='undefined'&&composer&&composer.renderTarget1;
+  /* Mobilde dış kodun açıkça seçtiği başka hedefi koru. */
+  if(!masaustu&&eski)return C0.apply(this,arguments);
+  const h=hedef674(cam);if(!h)return C0.apply(this,arguments);
+  /* Zaten doğru renk uzayında (ör. 4×4 sahne provası): hedefi tekrar bağlama. */
+  if(eski&&eski.texture.encoding===h.texture.encoding)return C0.apply(this,arguments);
+  const yuz=renderer.getActiveCubeFace(),mip=renderer.getActiveMipmapLevel();
+  renderer.setRenderTarget(masaustu?h:kucuk674(h));try{return C0.apply(this,arguments);}finally{renderer.setRenderTarget(eski,yuz,mip);}};}
+/* Mobil netlik de dahil olmak üzere ısınma sahnesi 4×4 gerçek renk uzayına çizilir.
+   renderer.render'ın 138 yoluna girmesi, tam boy sahne ve ikinci varyantı
+   burada kurması engellenir; asıl oyun render'ı ve gölgelendiricileri değişmez. */
 if(!P674.off&&typeof warm17==='function'&&typeof renderer!=='undefined'&&renderer){const w0=warm17;
- warm17=function(){const h=typeof composer!=='undefined'&&composer&&composer.renderTarget1;if(!h)return w0.apply(this,arguments);
-  const eski=renderer.getRenderTarget(),t=P674.kucuk||(P674.kucuk=new THREE.WebGLRenderTarget(4,4,{encoding:h.texture.encoding,type:h.texture.type}));renderer.setRenderTarget(t);
-  try{return w0.apply(this,arguments);}finally{renderer.setRenderTarget(eski);}};}
+ warm17=function(){const h=hedef674(camera,true);if(!h)return w0.apply(this,arguments);
+  const mobil=!(typeof composer!=='undefined'&&composer);
+  const eski=renderer.getRenderTarget(),yuz=renderer.getActiveCubeFace(),mip=renderer.getActiveMipmapLevel(),t=kucuk674(h);
+  const kes=renderer.getScissor(new THREE.Vector4()),kesAc=renderer.getScissorTest();
+  renderer.setRenderTarget(t);
+  try{return w0.apply(this,arguments);}finally{
+   renderer.setRenderTarget(eski,yuz,mip);
+   if(!eski){renderer.setScissor(kes);renderer.setScissorTest(kesAc);}
+   /* 138'in son ekran programı da kartın altında hazırlansın; tam boy sahne çizme. */
+   if(!eski&&mobil&&typeof KL138!=='undefined'){
+    const mesgul=KL138.busy;
+    try{
+     /* Ekran programının hedefi gerçekten ekran olmalı: r147, sRGB
+        dokulu bir hedefi bile ekranla aynı program saymayabilir. Tek
+        piksellik scissor korunur, 138/706 araya tam boy hedef sokamaz. */
+     KL138.busy=true;renderer.setScissor(0,0,1,1);renderer.setScissorTest(true);
+     if(donus674()&&C674){C674.call(renderer,scene,camera);renderer.render(scene,camera);}
+     if(KL138.qs&&KL138.qc){
+      const u=KL138.mu&&KL138.mu.tDiffuse;
+      if(u){const d=u.value;u.value=t.texture;try{renderer.render(KL138.qs,KL138.qc);}finally{u.value=d;}}
+      else renderer.compile(KL138.qs,KL138.qc);
+     }
+    }catch(e){}finally{KL138.busy=mesgul;renderer.setScissor(kes);renderer.setScissorTest(kesAc);}
+   }
+  }};}
 /* Kare hızı düşünce kademe (69, 145) birleştiriciyi tümden kaldırıyordu: çizim hedefi değişince bütün sahne o anda yeniden derlenir, donma tam yavaşlarken gelirdi.
    Birleştirici kalır, yalnız parlama geçidi kapanır, çoklu örneklemenin yerini FXAA alır. */
 if(!P674.off&&typeof fgApply==='function'){const f0=fgApply;

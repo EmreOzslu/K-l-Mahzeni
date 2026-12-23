@@ -62,16 +62,22 @@ const SX2={buf:{},
   legend:[{w:2,f:1318,vd:.004,vs:6,a:.004,s:.05,d:1.5,v:.2,del:0},{w:2,f:1976,vd:.003,vs:7,a:.004,s:.04,d:1.3,v:.15,del:.11},{w:2,f:2637,vd:.003,vs:7,a:.004,s:.04,d:1.5,v:.13,del:.22},{w:2,f:659,a:.01,s:.1,d:1.2,v:.13,del:0},{w:2,f:3951,a:.002,s:.01,d:.7,v:.06,del:.22}],
   crit:[{w:1,f:1100,r:-3,a:.001,s:.02,d:.16,v:.18,lp:.8},{w:3,f:0,a:.001,s:.005,d:.07,v:.2,lp:.9},{w:0,duty:.3,f:150,r:-1.5,a:.001,s:.03,d:.12,v:.1,lp:.4},{w:2,f:2400,a:.001,s:.01,d:.35,v:.07,del:.02}],
   thud:[{w:2,f:95,r:-1.4,a:.002,s:.04,d:.28,v:.5},{w:3,f:0,a:.001,s:.01,d:.12,v:.22,lp:.92},{w:1,f:60,r:-.8,a:.002,s:.02,d:.2,v:.12,lp:.7}]},
- gen(name){const L=SX2.P[name],sr=AU.ctx.sampleRate;let tot=0;for(const p of L)tot=Math.max(tot,(p.del||0)+p.a+p.s+p.d);
+ /* üretim dilimlenir: 1024 örnekte bir durur, bütün ses tek karede üretilip takılma yapmaz */
+ *uret(name){const L=SX2.P[name],sr=AU.ctx.sampleRate;let tot=0;for(const p of L)tot=Math.max(tot,(p.del||0)+p.a+p.s+p.d);
   const buf=AU.ctx.createBuffer(1,Math.ceil(tot*sr),sr),o=buf.getChannelData(0);
   for(const p of L){const i0=Math.floor((p.del||0)*sr),n=Math.floor((p.a+p.s+p.d)*sr);let ph=0,lp=0;
-   for(let i=0;i<n&&i0+i<o.length;i++){const t=i/sr;let f=(p.f||0)*Math.pow(2,(p.r||0)*t)*(1+(p.vd||0)*Math.sin(6.2832*(p.vs||0)*t));
+   for(let i=0;i<n&&i0+i<o.length;i++){if((i&1023)===1023)yield;const t=i/sr;let f=(p.f||0)*Math.pow(2,(p.r||0)*t)*(1+(p.vd||0)*Math.sin(6.2832*(p.vs||0)*t));
     ph+=f/sr;ph-=Math.floor(ph);let v=p.w===0?(ph<(p.duty||.5)?1:-1):p.w===1?1-2*ph:p.w===2?Math.sin(6.2832*ph):Math.random()*2-1;
     if(p.lp){lp+=(v-lp)*(1-p.lp);v=lp*(1+p.lp);}
     const e=t<p.a?t/p.a:t<p.a+p.s?1:Math.pow(1-(t-p.a-p.s)/p.d,2);o[i0+i]+=v*e*(p.v||.2);}}
   return buf;},
+ sira:[],is:null,
+ hazirla(name,once){if(!SX2.P[name]||SX2.buf[name]||SX2.is&&SX2.is.name===name)return;const i=SX2.sira.indexOf(name);if(i>=0){if(!once)return;SX2.sira.splice(i,1);}if(once)SX2.sira.unshift(name);else SX2.sira.push(name);},
+ /* kare başına en çok `ms`; sırada iş yoksa bedelsiz */
+ tik(ms){if(!SX2.is&&!SX2.sira.length||!AU.ctx)return;const son=performance.now()+ms;try{do{if(!SX2.is){const name=SX2.sira.shift();if(!name)return;SX2.is={name,g:SX2.uret(name)};}const r=SX2.is.g.next();if(r.done){SX2.buf[SX2.is.name]=r.value;SX2.is=null;}}while(performance.now()<son);}catch(e){SX2.is=null;}},
  play(name,vol){if(!AU.ctx||!SET.sound)return;const now=performance.now();if(SX2.last&&SX2.last[name]&&now-SX2.last[name]<120)return;(SX2.last||(SX2.last={}))[name]=now;
-  try{const b=SX2.buf[name]||(SX2.buf[name]=SX2.gen(name)),s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=b;g.gain.value=vol||1;s.connect(g);g.connect(AU.m);if(name==='legend'&&AU.rv)g.connect(AU.rv);s.start();}catch(e){}}};
+  if(!SX2.buf[name]){SX2.hazirla(name,true);return;}/* henüz hazır değil: vuruşta donmaktansa bir kez sessiz geçer */
+  try{const b=SX2.buf[name],s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=b;g.gain.value=vol||1;s.connect(g);g.connect(AU.m);if(name==='legend'&&AU.rv)g.connect(AU.rv);s.start();}catch(e){}}};
 /* Efsanevi (rar 3) ve eşsiz (rar 4) düşüş çınlaması; kritik vuruşta keskin imza */
 {const _sf=sfx;sfx=function(k){const r=_sf.apply(this,arguments);if(k==='drop3'||k==='drop4'||k==='mythdrop')SX2.play('legend',k==='drop4'||k==='mythdrop'?1:.85);else if(k==='crit')SX2.play('crit',.7);else if(k==='slam'&&typeof P!=='undefined'&&P&&P.act==='combo2')SX2.play('thud',.9);/* F9: 3. vuruş bitirici tok ses */return r;};}
 

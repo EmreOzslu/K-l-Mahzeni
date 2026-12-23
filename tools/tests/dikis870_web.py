@@ -34,10 +34,11 @@ if SAHNE=='dovus':
     for n,(a,z) in enumerate(C):
         acik()
         r=fn(f"const k=DIKIS870.ac('{a}','{z}',P.cls);P.dikis870=[['{a}','{z}']];P.skLock=1;P.load=[CLASSES[P.cls].load[0],k,null,null,null];DIKIS870.benim();bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);P.face=Math.PI/2;adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,4);[[3.4,.2],[4.4,1.6],[4.6,-1.5],[6.2,.3],[5.8,2.4],[2.4,-1.9]].forEach((q,i)=>dogur(M[i%M.length],q[0],q[1],{{don:1,can:9}}));adim(6,()=>{{temiz();tut();}});tam();P.face=Math.PI/2;const r=useSkill(1);return[r,SKILLS[k].n]")
-        ok('atıldı',r[0],r[1]);G=[]
+        ok('atıldı',r[0],r[1]);G=[];t0=fn('return T')
         for i in range(9): ev("adim(%d,()=>{temiz();tut();});1"%(3 if i<6 else 5));G.append((f'{r[1]} {i}',kare()))
         levha(f'{n}',G,gen=560)
-        h=HAL();ok('sahne akıyor',not(h[0] or h[1] or h[2]),str(h))
+        h=HAL();dT=fn('return T')-t0;ok('sahne akıyor',dT>.6 and not(h[0] or h[1] or h[2]),f'{dT:.2f} sn '+str(h))
+        if dT<=.6: print('✘ DONMA İZ',fn("return[__vt,FGOV.next,FGOV.vr,FGOV.grace,HZ64&&HZ64.vs,HZ64&&HZ64.last,wake10.native,typeof last==='number'?last:0,typeof HS==='number'?HS:0,P.x,P.z,camera.position.x,camera.position.y,Z.kind,Z.floor,Z.group&&Z.group.visible,!!K21.desc,!!document.querySelector('#kmWellLoad297:not([hidden])')]"),flush=True)
         print('İZ',fn("return[DIKIS870.S.oz,DIKIS870.S.err,DIL773.S.zirve]"),flush=True)
 if SAHNE=='hizd':
     kat_git(katlar[0]);a,z=('c_atestopu','c_buzhalka') if CLS=='cadi' else ('s_ezici','s_alev')
@@ -46,6 +47,9 @@ if SAHNE=='hizd':
         print('HIZ',CLS,ad,json.dumps(r),flush=True)
 '''
 D=os.path.dirname(os.path.abspath(__file__));s=open(os.path.join(D,'sabah830_web.py')).read();i=s.index("    exec(compile(open(");j=s.index('\n',i)
-s=s[:i]+"    exec(SAHNELER)"+s[j:];s=s.replace("print('sabah830:'","print('dikis870:'").replace('&s830=0','&c870=0')
+s=s[:i]+"    exec(SAHNELER)"+s[j:];
+# Sahte saat kurulmadan önce istenen gerçek bir kare yavaş makinede geç gelip oyunun kare sayacını sahte saatin ilerisine atıyordu; sayaç o ana dek her kareyi atlıyor, sahne donuyordu.
+K0="window.__dur?(window.__cb.push(c),0):r(c)";assert s.count(K0)==1;s=s.replace(K0,"window.__dur?(window.__cb.push(c),0):r(t=>window.__dur?void window.__cb.push(c):c(t))")
+s=s.replace("print('sabah830:'","print('dikis870:'").replace('&s830=0','&c870=0')
 if '--en' in sys.argv: s=s.replace("lang=tr","lang=en").replace("lang:'tr'","lang:'en'")
 exec(compile(s,os.path.join(D,'dikis870_web.py'),'exec'))
