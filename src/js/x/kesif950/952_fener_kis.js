@@ -39,6 +39,9 @@ const FEN952=(()=>{
  ON.add('preHit',(e,s,C)=>{if(S.on&&!guestNet()&&uygunE(e)&&arka(e))C.m*=1.5;},14,'fener952');
  ON.add('hurt',()=>{if(S.on)gec(false,'hasar');},-60,'fener952');
  ON.add('floor',()=>{S.n=0;S.hd=null;if(S.on)gec(false,'kat');if(S.y)S.y.visible=false;},-70,'fener952');
+ /* kendiliğinden atılan mızrak ve Tanrı Çağrısı uyuyanı uyandırmasın: kısıkken beklerler */
+ if(typeof castSpear==='function'){const _c=castSpear;castSpear=function(){if(S.on)return;return _c.apply(this,arguments);};}
+ if(typeof godCall==='function'){const _g=godCall;godCall=function(){if(S.on)return;return _g.apply(this,arguments);};}
  XSTAT.push(add=>{if(S.on)add('move',-26);});
  /* ---------- algı: 623'ün görme kuralı kısıkken daralır ---------- */
  const UZ=3.8,YAK=1.2,ACI=.82;
