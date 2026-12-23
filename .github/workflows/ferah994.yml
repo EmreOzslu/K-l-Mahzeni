@@ -41,6 +41,7 @@ jobs:
         run: |
           case "$AD" in
             hud:*) timeout 1000 python3 -u tools/hud.py "${AD#hud:}" ;;
+            tik:*) timeout 1000 python3 -u tools/tik.py "${AD#tik:}" ;;
             qa) timeout 1000 python3 -u tools/qa.py --quick ;;
             *) timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/ferah994.json "$AD" qa_out ;;
           esac
