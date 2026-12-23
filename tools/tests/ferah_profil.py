@@ -107,7 +107,7 @@ with sync_playwright() as p:
     if os.getenv('KM_KISA'):
         for k in AD.split(','):
             k=int(k);ev('window.__lk=0;1');t=time.time();ev(f"enterFloor({k},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={k}\")&&{W}",timeout=170000)
-            print('YUKLEME',os.getenv('KM_HTML','sonra'),k,round(time.time()-t,1),'sn',json.dumps(ev("(()=>{const S=AKICI754.S;return [S.toplam,S.asama]})()")),flush=True)
+            print('YUKLEME',os.getenv('KM_HTML','sonra'),k,round(time.time()-t,1),'sn',json.dumps(ev("(()=>{const S=AKICI754.S;return [S.toplam,S.asama,S.prog||0,renderer.info.programs.length,S.hata||0]})()")),flush=True)
         if os.getenv('KM_SIRA'):
             pg.wait_for_timeout(1500);sanal();ev("adim(20,()=>{temiz();tam()});1");ev(GRUP)
             print('SIRA [eski sıra, yeni sıra] ms',json.dumps(ev("""(()=>{const F=Z.group.children.filter(o=>o.isInstancedMesh&&o.geometry.type==='BoxGeometry'&&o.geometry.parameters.height===.6),C=Z.group.children.filter(o=>o.isInstancedMesh&&o.userData.ch12);

@@ -50,6 +50,16 @@ const AKICI754=(()=>{
  /* --- ekran kartı gerçekten bitirdi mi --- */
  async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
   while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
+ /* --- gölgelendiriciler hep birden: 250 kadar programın hepsi önce sürücüye verilir, hazır olunca çizilir. Eskiden biri bitmeden öteki başlamıyordu ve ekran donuyordu. */
+ async function programlar(canli,p0,p1){const gl=renderer.getContext(),x=gl.getExtension('KHR_parallel_shader_compile');if(!x)return;
+  const giz=[];scene.traverse(o=>{if(o.visible===false&&o!==scene){giz.push(o);o.visible=true;}});/* ışık sayısı warm17'deki sayıyla aynı olsun */
+  const eski=renderer.getRenderTarget();
+  try{const h=typeof hedef674==='function'&&hedef674(camera,true);renderer.compile(scene,camera);
+   if(h&&typeof donus674==='function'&&donus674()&&C674){if(!eski)renderer.setRenderTarget(kucuk674(h));C674.call(renderer,scene,camera);renderer.setRenderTarget(null);C674.call(renderer,scene,camera);}}
+  catch(e){S.hata=String(e);}finally{renderer.setRenderTarget(eski);for(const o of giz)o.visible=false;}
+  let L=renderer.info.programs.filter(p=>!p.hazir754);const n=Math.max(1,L.length),t0=simdi();S.prog=[L.length,0];gl.flush();
+  while(L.length&&canli()&&simdi()-t0<9000){L=L.filter(p=>{if(!p.program||gl.getProgramParameter(p.program,x.COMPLETION_STATUS_KHR))return p.hazir754=1,false;return true;});if(!L.length)break;yaz(p0+(p1-p0)*(1-L.length/n));await kare();}
+  S.prog[1]=Math.round(simdi()-t0);}
  const birlesecek=()=>{let n=0;for(const e of Z.enemies){const r=e.rig;if(r&&!r.sk17&&!r.gm&&!e.dead&&(r.p674|0)<=2&&r.root.parent&&!(typeof e.wound==='object'&&e.wound))n++;}return n;};
  /* bölge değişince oyun döngüsünde malzemeleri yeniden işaretleyen taramalar (671 görsel, 680 dekor): işaret değişince program da değişir, o yüzden derlemeden önce */
  function tara(){const z=Z;try{if(on671()){G671.z=z;G671.scan=0;G671.t=.4;G671.win=null;ton671(z);alan671(z);tara671(z);bosluk671(z);for(const e of z.enemies)if(!e.g671&&!e.dead&&e.rig)dusman671(e);tara671(z);}}catch(e){S.hata=String(e);}
@@ -101,7 +111,7 @@ const AKICI754=(()=>{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
    say('doku',t);if(!canli()||Z!==z)return;
    /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
-   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();await programlar(canli,84,91);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
   /* 6 deneme kareleri: üst üste üç kare düzgün ya da birbirine eşit akınca (en çok 1,8 sn) perde kalkar */

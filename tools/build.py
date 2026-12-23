@@ -142,10 +142,26 @@ def gorsel_surum(name, text):
     return text.replace(GORSEL_IM, json.dumps(surum, separators=(',', ':')))
 
 
+# three r147, her gölgelendiriciyi bağlar bağlamaz sonucunu soruyor: sürücü işi paralel yapabilecekken sıraya giriyor.
+# Sonraki sürümlerdeki gibi soru ilk çizime ertelenir (üretilen piksel aynı). vendor/ dosyası değişmez, yama yalnız derlemede uygulanır.
+UC_YAMA = (
+    ('const p=h.getUniforms(),m=ss.seqWithValue(p.seq,u);return n.currentProgram=h,n.uniformsList=m,h}',
+     'return n.currentProgram=h,n.uniformsList=null,n.uniformsSon=u,h}', 1),
+    ('_.uniformsList,R,$)',
+     '_.uniformsList||(_.uniformsList=ss.seqWithValue(_.currentProgram.getUniforms().seq,_.uniformsSon)),R,$)', 2),
+)
+
+
 def vendor_script(m):
     url = m.group(1)
     rel = 'build/three.min.js' if url.endswith('three.min.js') else re.split(r'three@[\d.]+/', url)[1]
-    return '<script>' + read(os.path.join(VENDOR, rel)).replace('</script', '<\\/script') + '</script>'
+    text = read(os.path.join(VENDOR, rel))
+    if rel == 'build/three.min.js':
+        for eski, yeni, n in UC_YAMA:
+            if text.count(eski) != n:
+                sys.exit('hata: three.min.js yaması yerine oturmadı (sürüm değişti mi?): ' + eski[:60])
+            text = text.replace(eski, yeni)
+    return '<script>' + text.replace('</script', '<\\/script') + '</script>'
 
 
 def build(single=False, *, write_audio=True):
