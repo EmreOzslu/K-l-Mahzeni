@@ -8,7 +8,7 @@ export function ashIntent008(q,c,now){
 export function patchInputIntent008(s){
  function once(a,b){const i=s.indexOf(a);if(i<0||s.indexOf(a,i+1)>=0)throw Error('P008 intent anchor '+a.slice(0,125));s=s.slice(0,i)+b+s.slice(i+a.length);}
  once("const TQ26={i:-1,t:0};","const TQ26={i:-1,t:0,serial:0,action:0,touch:null,fire:null};");
- once("function skillClear631(){TQ26.i=-1;AIMO.queue=null;}",ashIntent008.toString()+`
+ once("function skillClear631(){TQ26.i=-1;aimDrop631();}",ashIntent008.toString()+`
 function skillLocal008(){return skillScope631()&&!NET.on;}
 const intentView008={valid:false,p:null,z:null,key:null,ready:false};
 function inputPlay008(){
@@ -16,7 +16,7 @@ function inputPlay008(){
  return !LAND87.blocked;
 }
 function clearIntent008(){TQ26.i=-1;TQ26.touch=TQ26.fire=null;TQ26.local=false;TQ26.p=TQ26.z=TQ26.key=null;}
-function skillClear631(){clearIntent008();AIMO.queue=null;}
+function skillClear631(){clearIntent008();aimDrop631();}
 function queueIntent008(i,touch,fire){
  if(!inputPlay008()||!P.load[i])return;
  if(i===0&&TQ26.i>0)return; // Do not displace a queued discrete skill with a basic attack.
@@ -46,10 +46,10 @@ function clearHeldSkills008(){
  INP.keys.Space=false;INP.mDown=INP.rDown=INP.forceAtk=INP.auto0=false;
 }
 `);
- once("if(skillScope631()){if(!skillValid631())return;AIMO.queue=null;}\n TQ26.i=i;", "if(skillLocal008()){queueIntent008(i);return;}\n if(skillScope631()){if(!skillValid631())return;AIMO.queue=null;}\n TQ26.i=i;");
+ once("if(skillScope631()){if(!skillValid631())return;aimDrop631();}\n TQ26.i=i;", "if(skillLocal008()){queueIntent008(i);return;}\n if(skillScope631()){if(!skillValid631())return;aimDrop631();}\n TQ26.i=i;");
  once("XTICK.push(()=>{if(TQ26.i<0)return;if(!P||P.dead||TQ26.p!==P","XTICK.push(()=>{if(TQ26.i<0||skillLocal008())return;if(TQ26.local){clearIntent008();return;}if(!P||P.dead||TQ26.p!==P");
  once("clearQueue();if(skillScope631())TQ26.i=-1;", "clearQueue();if(skillScope631()&&!skillLocal008())TQ26.i=-1;");
- once("if(!q.repeating&&!q.attempted){\n   AIMO.queue={...q,aim,", "if(!q.repeating&&!q.attempted&&skillLocal008()){q.aim=aim;queueIntent008(q.i,q,cast);}\n  else if(!q.repeating&&!q.attempted){\n   AIMO.queue={...q,aim,");
+ once("if(!q.repeating&&!q.attempted){\n   AIMO.queue={...q,","if(!q.repeating&&!q.attempted){\n   if(skillLocal008()){q.aim=aim;queueIntent008(q.i,q,cast);return;}\n   AIMO.queue={...q,");
  once("else{if(q.preview)draw(q);repeat(q,performance.now());}","else{if(q.preview)draw(q);if(!(skillLocal008()&&q.i===0&&TQ26.i>0))repeat(q,performance.now());}");
  once("if(staff&&i===0&&ready(q)){","if(staff&&i===0&&ready(q)&&!(skillLocal008()&&TQ26.i>0)){");
  once("for(let i=0;i<5;i++)if(want[i]&&useSkill(i))break;",
