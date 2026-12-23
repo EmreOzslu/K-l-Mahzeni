@@ -763,7 +763,7 @@
 | `x/764_tepkime.js` | 764 · Tepkime: elementler mahzenle konuşur (82'nin birikintileri yerine; Emre, 23 Ara: "4'ü yap, ilk 25 kat kusursuz"). | 18 |
 | `x/765_kafes.js` | 765 · Kafese as (Emre, 23 Ara). Zorluk menüden değil kuyunun başında seçilir: Kademe taşı, Mühür (sözleşme), Kâbus taşı ve Lanet taşları | 22 |
 | `x/766_az_dusman.js` | 766 · Az düşman, gerçek kavga (Emre, 23 Ara). 16–49 arası katlarda oda başına 10 kişilik yığın yerine 3–5 kişilik manga. | 12 |
-| `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 66 |
+| `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 67 |
 | `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 5 |
 | `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 4 |
 | `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 7 |
@@ -784,6 +784,7 @@
 | `x/814_kor_yay.js` | 814 · Kor Yay: silahın geçtiği yer külde kalır. Her savuruş yerde gerçek boyunda bir yay açar: kül kenara süpürülür, taş kararır. | 5 |
 | `x/815_adi_yere.js` | 815 · Adı Yere Yazılır: patron ve kat bekçisi dövüşe girince salonun ışıkları çekilir, adı taşın üstüne harf harf damgalanır. | 3 |
 | `x/816_kendi_kulun.js` | 816 · Kendi Külün: öldüğün yerde artık taş mezar değil, kendi külden heykelin bekler: sınıfının bedeni, başı önde, elleri kabzada, içinde hâlâ kor var. | 3 |
+| `x/817_saglam_konum.js` | 817 · Sağlam konum: tek bir geçersiz sayı (0/0) oyuncunun ya da bir düşmanın konumuna girerse kamera ona kilitlenip bütün sahneyi boş bırakıyordu | 1 |
 | `x/830_ortak.js` | 830 · Sabah paketi ortak çekirdeği (23 Ara 2026): Mahzen artık bir uçurumun üstünde asılı. | 5 |
 | `x/831_golge.js` | 831 · Gerçek gölge: elindeki meşale ve yanındaki ateşler duvarları, sütunları, düşmanları ve seni aydınlatır; arkaları karanlık kalır, gölgeler sen yürüdükçe döner. | 10 |
 | `x/832_ucurum.js` | 832 · Uçurum: mahzen boşlukta asılı durur. Duvarların dışı aşağı iner, kırık kayaya dönüşür; dipte bölgenin rengiyle akan kor/su/kül denizi, | 12 |
