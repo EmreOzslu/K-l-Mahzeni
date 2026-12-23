@@ -1,14 +1,13 @@
 {
-"f_ac": {
+"e2": {
 "ekran": "tel",
-"url": "",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-1,
+2,
 7
 ],
 [
@@ -16,84 +15,206 @@
 ],
 [
 "adim",
-60
+30
 ],
 [
-"olc",
-"fps1",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+"ev",
+"window.dur=()=>{P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&e.k9){e.act=null;e.cd=9;e.x=e.k9[0];e.z=e.k9[1];}};window.koy2=(dx,dz)=>{let i=0;for(const e of Z.enemies){if(e.dead||e.boss||e.guard||e.rar>=3)continue;if(i<5){e.k9=[P.x+dx+(i%3)*.9-.9,P.z+dz+(i/3|0)*.9];}else e.k9=[4,4];i++;e.x=e.k9[0];e.z=e.k9[1];e.aggro=1;}}"
 ],
 [
-"canli"
-],
-[
-"kat",
-8,
-11
-],
-[
-"sanal"
+"ev",
+"koy2(-2.6,-1.2)"
 ],
 [
 "adim",
-60
+40,
+"dur()"
 ],
 [
 "olc",
-"fps8",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+"yer",
+"return [EL809.yer(),[P.x,P.z]]"
+],
+[
+"ev",
+"EL809.basla()"
+],
+[
+"adim",
+22,
+"dur()"
+],
+[
+"kare",
+"a"
+],
+[
+"adim",
+20,
+"dur()"
+],
+[
+"kare",
+"b"
+],
+[
+"adim",
+13,
+"dur()"
+],
+[
+"kare",
+"c"
+],
+[
+"adim",
+14,
+"dur()"
+],
+[
+"kare",
+"d"
+],
+[
+"adim",
+16,
+"dur()"
+],
+[
+"kare",
+"e"
+],
+[
+"olc",
+"s",
+"return [EL809.S.t,EL809.S.k,EL809.S.n,KG800.S.err]"
 ]
 ]
 },
-"f_kap": {
-"ekran": "tel",
-"url": "&c800=0&c801=0&c802=0&c803=0&c804=0&c805=0&c806=0&c807=0",
+"e4": {
+"ekran": "masa",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-1,
-7
+4,
+5
 ],
 [
 "sanal"
 ],
 [
 "adim",
-60
+30
 ],
 [
-"olc",
-"fps1",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+"ev",
+"window.dur=()=>{P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&e.k9){e.act=null;e.cd=9;e.x=e.k9[0];e.z=e.k9[1];}};window.koy2=(dx,dz)=>{let i=0;for(const e of Z.enemies){if(e.dead||e.boss||e.guard||e.rar>=3)continue;if(i<5){e.k9=[P.x+dx+(i%3)*.9-.9,P.z+dz+(i/3|0)*.9];}else e.k9=[4,4];i++;e.x=e.k9[0];e.z=e.k9[1];e.aggro=1;}}"
 ],
 [
-"canli"
-],
-[
-"kat",
-8,
-11
-],
-[
-"sanal"
+"ev",
+"koy2(2.6,-1.5)"
 ],
 [
 "adim",
-60
+40,
+"dur()"
 ],
 [
 "olc",
-"fps8",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+"yer",
+"return [EL809.yer(),[P.x,P.z]]"
+],
+[
+"ev",
+"EL809.basla()"
+],
+[
+"adim",
+22,
+"dur()"
+],
+[
+"kare",
+"a"
+],
+[
+"adim",
+20,
+"dur()"
+],
+[
+"kare",
+"b"
+],
+[
+"adim",
+13,
+"dur()"
+],
+[
+"kare",
+"c"
+],
+[
+"adim",
+14,
+"dur()"
+],
+[
+"kare",
+"d"
+],
+[
+"adim",
+16,
+"dur()"
+],
+[
+"kare",
+"e"
+],
+[
+"olc",
+"s",
+"return [EL809.S.t,EL809.S.k,EL809.S.n,KG800.S.err]"
+]
+],
+"q": "mid"
+},
+"y1": {
+"ekran": "ipad",
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"bekle",
+800
+],
+[
+"ev",
+"setTimeout(()=>enterFloor(2),50)"
+],
+[
+"bekle",
+1300
+],
+[
+"kare",
+"i1"
 ]
 ]
 },
-"f_801": {
-"ekran": "tel",
-"url": "&c801=0",
+"p1": {
+"ekran": "masa",
+"q": "high",
+"dur": 4000,
 "adimlar": [
 [
 "basla"
@@ -104,128 +225,13 @@
 7
 ],
 [
-"sanal"
-],
-[
-"adim",
-60
-],
-[
 "olc",
-"fps1",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+"ornekleyici",
+"const g=renderer.getContext();let mx=0,ad='';for(const p of renderer.info.programs){const n=g.getProgramParameter(p.program,g.ACTIVE_UNIFORMS);let k=0;for(let i=0;i<n;i++){const u=g.getActiveUniform(p.program,i);if(u.type===g.SAMPLER_2D||u.type===g.SAMPLER_CUBE||u.type===36306)k+=u.size;}if(k>mx){mx=k;ad=p.name;}}return [mx,ad,g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS),renderer.info.programs.length]"
 ],
 [
-"canli"
-],
-[
-"kat",
-8,
-11
-],
-[
-"sanal"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"fps8",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-]
-]
-},
-"f_802": {
-"ekran": "tel",
-"url": "&c802=0",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-1,
-7
-],
-[
-"sanal"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"fps1",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-],
-[
-"canli"
-],
-[
-"kat",
-8,
-11
-],
-[
-"sanal"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"fps8",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-]
-]
-},
-"f_803": {
-"ekran": "tel",
-"url": "&c803=0",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-1,
-7
-],
-[
-"sanal"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"fps1",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-],
-[
-"canli"
-],
-[
-"kat",
-8,
-11
-],
-[
-"sanal"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"fps8",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+"kare",
+"high"
 ]
 ]
 }
