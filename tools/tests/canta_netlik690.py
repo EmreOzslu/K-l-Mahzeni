@@ -24,7 +24,7 @@ with sync_playwright() as p:
     if 'netlik' in KIS:
         ev("""window.__cek=()=>{const k=new THREE.PerspectiveCamera(24,1,.1,200),s=Math.sin(P.rig.yaw.rotation.y),z=Math.cos(P.rig.yaw.rotation.y);k.position.set(P.x+s*5.2,2.4,P.z+z*5.2);k.lookAt(P.x,1.1,P.z);k.updateMatrixWorld();const ac=renderer.autoClear;renderer.setRenderTarget(null);renderer.autoClear=true;__ciz=true;renderer.render(scene,k);__ciz=false;renderer.autoClear=ac;return renderer.domElement.toDataURL('image/jpeg',.92)};1""")
         cek=lambda n:on and open(f'{on}{cls}_{n}.jpg','wb').write(base64.b64decode(ev('__cek()').split(',')[1]))
-        ev("window.__dok=()=>{const o=[];P.rig.kg170.s.traverse(m=>{if(m.isMesh&&m.visible)o.push([m.name,m.material.type,m.material.opacity,m.material.transparent,m.material.emissive?m.material.emissive.getHex():0])});return JSON.stringify(o.sort())};1")
+        ev("window.__dok=()=>{const o=[];P.rig.kg170.s.traverse(m=>{if(m.isMesh&&m.visible&&m.name!=='hat708')o.push([m.name,m.material.type,m.material.opacity,m.material.transparent,m.material.emissive?m.material.emissive.getHex():0])});return JSON.stringify(o.sort())};1")
         cek('duz');a=ev('__dok()')
         ev("P.shield=500;P.shieldT=99;P.shieldC=undefined;1");bek('P.shieldM&&P.shieldM.visible&&P.shieldM.userData.n690');ev("visFix16(true);1");pg.wait_for_timeout(700)
         z=J("[P.shieldM.visible,P.shieldM.material.type]");ok('kalkan gövdeyi örtmez',z==[True,'ShaderMaterial'],z);cek('kalkan');ev("P.shield=0;1")

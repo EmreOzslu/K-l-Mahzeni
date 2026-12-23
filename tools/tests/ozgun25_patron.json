@@ -1147,7 +1147,8 @@
     "kare",
     "renksiz"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "hu_masa": {
   "ekran": "masa",
@@ -1211,6 +1212,309 @@
    [
     "kare",
     "renksiz"
+   ]
+  ],
+  "kapali": 1
+ },
+ "du_tel": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kasaba"
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();P.gold=5e5;for(const k in MATS)P.mats[k]=500;P.inv=[];PTAB='craft';openPanel('smith');PTAB='craft';renderPanel();1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "ocak"
+   ],
+   [
+    "ev",
+    "window.g0=P.gold;window.n0=P.inv.length;document.querySelector('[data-craft]').click();1"
+   ],
+   [
+    "bekle",
+    800
+   ],
+   [
+    "kare",
+    "dovuldu"
+   ],
+   [
+    "bak",
+    "uretildi",
+    "const it=P.inv[P.inv.length-1];return P.inv.length===n0+1&&P.gold<g0&&!!it"
+   ],
+   [
+    "olc",
+    "uretim",
+    "return [g0-P.gold,P.inv.length-n0,P.inv.length&&P.inv[P.inv.length-1].name]"
+   ],
+   [
+    "ev",
+    "closePanel();const w=P.eq.weapon;w.rar=Math.max(w.rar||0,2);HUY965.uyan(w);HUY965.S.it=w;HUY965.S.id=w.id;DUYU967.ver('harita');DLG.q.length=0;DLG.on=false;1"
+   ],
+   [
+    "kat",
+    8,
+    9
+   ],
+   [
+    "ev",
+    "HUY965.dile('yakin');BOON_OPEN=false;1"
+   ],
+   [
+    "bekle",
+    7000
+   ],
+   [
+    "ev",
+    "for(let i=0;i<9;i++)if(DLG.on)dlgNext();1"
+   ],
+   [
+    "bekle",
+    900
+   ],
+   [
+    "kare",
+    "satirlar"
+   ],
+   [
+    "olc",
+    "yer",
+    "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect(),c=getComputedStyle(b);return [q.left|0,q.top|0,q.right|0,q.bottom|0,c.display,c.opacity]};return {hc:r('hc965'),du:r('du967'),fk:r('fk952'),dlg:r('dlg')}"
+   ],
+   [
+    "ev",
+    "say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "konusma"
+   ],
+   [
+    "olc",
+    "yer2",
+    "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect(),c=getComputedStyle(b);return [q.left|0,q.top|0,q.right|0,q.bottom|0,c.display,c.opacity]};return {hc:r('hc965'),du:r('du967'),fk:r('fk952'),dlg:r('dlg')}"
+   ]
+  ],
+  "kapali": 1
+ },
+ "du_masa": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kasaba"
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();P.gold=5e5;for(const k in MATS)P.mats[k]=500;P.inv=[];PTAB='craft';openPanel('smith');PTAB='craft';renderPanel();1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "ocak"
+   ],
+   [
+    "ev",
+    "window.g0=P.gold;window.n0=P.inv.length;document.querySelector('[data-craft]').click();1"
+   ],
+   [
+    "bekle",
+    800
+   ],
+   [
+    "kare",
+    "dovuldu"
+   ],
+   [
+    "bak",
+    "uretildi",
+    "const it=P.inv[P.inv.length-1];return P.inv.length===n0+1&&P.gold<g0&&!!it"
+   ],
+   [
+    "olc",
+    "uretim",
+    "return [g0-P.gold,P.inv.length-n0,P.inv.length&&P.inv[P.inv.length-1].name]"
+   ],
+   [
+    "ev",
+    "closePanel();const w=P.eq.weapon;w.rar=Math.max(w.rar||0,2);HUY965.uyan(w);HUY965.S.it=w;HUY965.S.id=w.id;DUYU967.ver('harita');DLG.q.length=0;DLG.on=false;1"
+   ],
+   [
+    "kat",
+    8,
+    9
+   ],
+   [
+    "ev",
+    "HUY965.dile('yakin');BOON_OPEN=false;1"
+   ],
+   [
+    "bekle",
+    7000
+   ],
+   [
+    "ev",
+    "for(let i=0;i<9;i++)if(DLG.on)dlgNext();1"
+   ],
+   [
+    "bekle",
+    900
+   ],
+   [
+    "kare",
+    "satirlar"
+   ],
+   [
+    "olc",
+    "yer",
+    "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect(),c=getComputedStyle(b);return [q.left|0,q.top|0,q.right|0,q.bottom|0,c.display,c.opacity]};return {hc:r('hc965'),du:r('du967'),fk:r('fk952'),dlg:r('dlg')}"
+   ],
+   [
+    "ev",
+    "say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "konusma"
+   ],
+   [
+    "olc",
+    "yer2",
+    "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect(),c=getComputedStyle(b);return [q.left|0,q.top|0,q.right|0,q.bottom|0,c.display,c.opacity]};return {hc:r('hc965'),du:r('du967'),fk:r('fk952'),dlg:r('dlg')}"
+   ]
+  ],
+  "kapali": 1
+ },
+ "oc_tel": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kasaba"
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();P.gold=5e5;for(const k in MATS)P.mats[k]=500;P.inv=[];NPCK='smith';openPanel('npc','craft');if(PTAB!=='craft'){PTAB='craft';renderPanel();}1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "ocak"
+   ],
+   [
+    "olc",
+    "p",
+    "return [PANEL,NPCK,PTAB,!!document.querySelector('[data-craft]')]"
+   ],
+   [
+    "ev",
+    "window.g0=P.gold;window.n0=P.inv.length;1"
+   ],
+   [
+    "tikla",
+    "[data-craft]"
+   ],
+   [
+    "bekle",
+    900
+   ],
+   [
+    "kare",
+    "dovuldu"
+   ],
+   [
+    "olc",
+    "uretim",
+    "return [g0-P.gold,P.inv.length-n0,P.inv.length&&P.inv[P.inv.length-1].name]"
+   ],
+   [
+    "bak",
+    "uretildi",
+    "return P.inv.length===n0+1&&P.gold<g0"
+   ]
+  ]
+ },
+ "oc_masa": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kasaba"
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();P.gold=5e5;for(const k in MATS)P.mats[k]=500;P.inv=[];NPCK='smith';openPanel('npc','craft');if(PTAB!=='craft'){PTAB='craft';renderPanel();}1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "ocak"
+   ],
+   [
+    "olc",
+    "p",
+    "return [PANEL,NPCK,PTAB,!!document.querySelector('[data-craft]')]"
+   ],
+   [
+    "ev",
+    "window.g0=P.gold;window.n0=P.inv.length;1"
+   ],
+   [
+    "tikla",
+    "[data-craft]"
+   ],
+   [
+    "bekle",
+    900
+   ],
+   [
+    "kare",
+    "dovuldu"
+   ],
+   [
+    "olc",
+    "uretim",
+    "return [g0-P.gold,P.inv.length-n0,P.inv.length&&P.inv[P.inv.length-1].name]"
+   ],
+   [
+    "bak",
+    "uretildi",
+    "return P.inv.length===n0+1&&P.gold<g0"
    ]
   ]
  }

@@ -154,7 +154,7 @@ body.duyu-renk #wrap>canvas{filter:grayscale(1) contrast(1.16) brightness(1.06)!
 body.don967r #wrap>canvas{animation:don967 3s ease-out}
 @keyframes don967{0%{filter:grayscale(1) contrast(1.16)}35%{filter:saturate(2.2) brightness(1.15)}100%{filter:saturate(1)}}
 body.duyu-harita :is(#mmw,#map114,.eo113.goal,.edg.ex){visibility:hidden!important;pointer-events:none!important}
-@media(max-height:480px){#du967{top:140px;font-size:13px}}
+@media(max-height:480px){#du967{top:56px;left:calc(66px + env(safe-area-inset-left));padding:3px 9px;font-size:13px}}
 /* 968 · kendi tezgâhın */
 #tez968{background:linear-gradient(180deg,transparent 45%,#0a0705b8 78%)}
 #tez968 .t9x{left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top))}
@@ -182,3 +182,5 @@ body.duyu-harita :is(#mmw,#map114,.eo113.goal,.edg.ex){visibility:hidden!importa
 .t9e p{margin:8px 0}
 .t9e .t9u{color:#b9a68a;font-size:14px}
 @media(max-height:480px){.t968 .t9b{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.t968 .t9b .btn{font-size:12.5px;padding:3px 4px}.t968 ul li:nth-child(n+3){display:none}}
+/* telefonda köşe konuşması (#dlg) dilek satırının üstüne geliyordu: konuşma sürerken satır çekilir */
+body.konusma961 #hc965{opacity:0;pointer-events:none}

@@ -121,7 +121,7 @@
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
-| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 27 |
+| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 29 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 26 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
@@ -680,7 +680,7 @@
 | `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
 | `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 60 |
 | `x/626_panel_sade.js` | 626 · Panel sadeliği: sekme şeridi taşmaz, telefonda okunur yazı, düzgün ayar satırları, | 5 |
-| `x/627_fps_kokten.js` | 627 · FPS kökten: yerinden oynamayan nesnenin matrisi her kare yeniden kurulmaz. | 1 |
+| `x/627_fps_kokten.js` | 627 · FPS kökten: yerinden oynamayan nesnenin matrisi her kare yeniden kurulmaz. | 2 |
 | `x/628_sanat.js` | 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087, P084, P077, P064, P053) | 33 |
 | `x/629_mahzen_adim.js` | Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. | 1 |
 | `x/632_kare_olcum.js` | 632 · Kare süresi tezgâhı (P101, P103, P108, P113, P119, P123, P124, P144) | 16 |
@@ -719,11 +719,12 @@
 | `x/697_islak_tas.js` | 697 · Islak taş ve yaşayan Kül Kuyusu. | 9 |
 | `x/698_canli_menu.js` | 698 · Canlı menü: giriş ekranındaki sabit resmin yerinde yaşayan bir sahne. Son kaydın kahramanı uçurumun kenarında, sırtı bize dönük; | 23 |
 | `x/699_panel_sira.js` | 699 · Panel sırası: aynı anda iki seçim penceresi üst üste binmez. Üstte bir pencere (.modal) varken ruh seçimi sırasını bekler. | 0 |
-| `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 2 |
+| `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 3 |
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 0 |
 | `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
 | `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
-| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 7 |
+| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 10 |
+| `x/708_murekkep.js` | 708 · Mürekkep çizgisi ve karakter önceliği. Karakterin dışındaki renkli kenar parıltısının yerini, çizgi film dış hattının hafif hali aldı: | 6 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
@@ -769,7 +770,7 @@
 | `x/764_tepkime.js` | 764 · Tepkime: elementler mahzenle konuşur (82'nin birikintileri yerine; Emre, 23 Ara: "4'ü yap, ilk 25 kat kusursuz"). | 18 |
 | `x/765_kafes.js` | 765 · Kafese as (Emre, 23 Ara). Zorluk menüden değil kuyunun başında seçilir: Kademe taşı, Mühür (sözleşme), Kâbus taşı ve Lanet taşları | 22 |
 | `x/766_az_dusman.js` | 766 · Az düşman, gerçek kavga (Emre, 23 Ara). 16–49 arası katlarda oda başına 10 kişilik yığın yerine 3–5 kişilik manga. | 12 |
-| `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 67 |
+| `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 72 |
 | `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 5 |
 | `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 4 |
 | `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 7 |
@@ -809,6 +810,8 @@
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 12 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
+| `x/860_kopan_uzuv.js` | 860 · Kopan Uzuv: patronun kolunu koparırsın, o kolun saldırısı dövüşten çıkar, kol birkaç vuruşluk silahın olur (silah yarısı 861). | 28 |
+| `x/861_uzuv_silah.js` | 861 · Kopan Uzuv, silah yarısı: yerdeki uzva yürüyünce kendi silahının yerine onu tutarsın. Temel saldırı ağır, geniş bir savuruşa döner. | 8 |
 | `x/870_dikis.js` | 870 · Dikişli Beceri (Emre, 23 Ara 2026: "iki beceriyi ocakta dikip tek yeni beceri yaparsın") | 26 |
 | `x/871_dikis_ocak.js` | 871 · Dikiş ocağı: demircide iki beceriyi tek beceriye diken tezgâh (kural 870'te). | 9 |
 | `x/875_kivilcim.js` | 875 · Kıvılcım Oku: çatırtılı, yankılı, epik (Emre, 23 Ara 2026: "cadının temel saldırısı daha elemental çıtırtı yankılı ve epik gerekli") | 12 |
@@ -868,3 +871,7 @@
 | `x/985_kul_ikizi.js` | 985 · Kül ikizi: yerden külden bir kopyan kalkar, son dört saniyede yaptıklarını yanında baştan tekrarlar: aynı adımlar, aynı takla, aynı beceriler. | 8 |
 | `x/986_olunun_yuzu.js` | 986 · Ölünün yüzü: ölen seçkinin (sarı isimli, bekçi) miğferi düştüğü yerde kalır. Takınca düşman seni kendinden sanır, ilk vuruşuna kadar. | 6 |
 | `x/987_ruhunla_don.js` | 987 · Ruhunla dön: ölünce ruhun yakındaki bir düşmanın bedenine girer. 14 saniyen var: katilini o bedenle öldürürsen kendi bedeninde dirilirsin (%50 can). | 9 |
+| `x/990_iscilik.js` | 990 · İşçilik: mahzende birim küp, silindir ve küreden kurulu kalan ne varsa taş ustasının elinden geçer. | 20 |
+| `x/991_ganimet_yuz.js` | 991 · Ganimetin yüzü: sandık, yerdeki eşya, kurumaya başlayan kan ve kat sonu özeti. | 12 |
+| `x/992_arayuz_ince.js` | 992 · Arayüzde ince işçilik. | 8 |
+| `x/993_sahne.js` | 993 · Sahne tasarrufu: görüntü aynı, işlemci işi az. Yavaş telefonda kare süresinin yarısı, ekranda olmayan ya da hiç kımıldamayan | 6 |

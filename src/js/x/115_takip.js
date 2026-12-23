@@ -56,7 +56,9 @@ function tkRows115(){const G=tkGoal115()
 return {h,done}}
 {const _qt=qTracker
 qTracker=function(){const el=$('#xqt')
- const r=_qt.apply(this,arguments)
+ let r
+if(el&&el.dataset.tk115&&P&&P.qd){X0();if(P.qd)r=undefined}/* kutu bizim: alttaki katman aynı kutuyu her çağrıda önce kendi düzeniyle, biz bir daha yazıyorduk */
+else r=_qt.apply(this,arguments)
 try{const e=el||$('#xqt')
 if(!e||!P)return r
  const show=P.qtrack!==false,R=tkRows115(),rows=R.h,done=R.done

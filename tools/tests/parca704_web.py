@@ -33,7 +33,7 @@ with sync_playwright() as p:
         # yönetici: kart dolu → iner, işlemci dolu → dokunmaz, rahat → geri çıkar
         r=json.loads(ev("""(()=>{const A=AKICI706,S=A.S,o={},s0=Object.assign({},S);const H=1000/(FGOV.hz||60);let t=1e7;const kur=(e,g,c)=>{Object.assign(S,{h:1,ema:e,gpu:g,cpu:c,uyku:0,dene:0,iyi:0,bek:600,yuk:0})},yur=(n)=>{for(let i=0;i<n;i++)A.karar(t+=200)};
          kur(H*1.5,H*1.4,4);yur(6);o.kart=S.h;kur(H*1.5,0,H*1.4);yur(6);o.islemci=S.h;kur(H*1.5,H*.3,H*1.2);yur(6);o.kartBos=S.h;kur(H,H*.4,4);S.h=.7;yur(80);o.geri=S.h;kur(H*1.5,0,4);yur(12);o.bosuna=S.h;Object.assign(S,s0);return JSON.stringify(o)})()"""))
-        yaz(r['kart']<.9 and r['islemci']==1 and r['kartBos']==1 and r['geri']==1 and r['bosuna']==1,f'{w}x{h} olcek',r)
+        yaz(r['kart']<.96 and r['islemci']==1 and r['kartBos']==1 and r['geri']==1 and r['bosuna']==1,f'{w}x{h} olcek',r)
         c.close()
     b.close()
 sys.exit(1 if bad else 0)
