@@ -42,5 +42,6 @@ with sync_playwright() as p:
         ok(ad+': kapalıyken ayrı programlar derlendi (anahtar gerçekten çalışıyor)',r['pr'][1]>r['pr'][0]+20,r['pr'])
         ok(ad+': birleştirme açık ve kapalı aynı',f[0]<=k[0]+.02 and f[1]<=k[1]+.05,f"değişen %{f[0]:.4f} ort {f[1]:.4f} en çok {f[2]} · kendi %{k[0]:.4f} ort {k[1]:.4f} · malzeme {r['mal']}")
     olc('oyun')
+    ok('ısıtma efekt listesinde boş yer bırakmıyor',ev('Array.from(fxl).every(f=>f&&f.mesh)'))
     ok('gölgelendirici hatası yok',not gl,gl[:2]);ok('sayfa hatası yok',not js,js[:2]);b.close()
 print('SONUÇ:','GEÇTİ' if not hata else 'KALDI '+', '.join(hata));sys.exit(bool(hata))

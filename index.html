@@ -85491,7 +85491,7 @@ const AKICI754=(()=>{
   try{for(const k of P.load){const sk=k&&SKILLS[k];if(!sk||yapildi.has(k)||/whirl|leap|dash|orbit|summon|corpse|totem|trap|buff/.test(sk.a))continue;yapildi.add(k);try{const s=skillInst(k);s.cosm=1;ARCH[sk.a](s,e0?{x:e0.x,z:e0.z}:{x:P.x+3,z:P.z});}catch(e){}P.x=bx;P.z=bz;}}
   finally{for(const [L,n] of boy)if(L.length>n)L.length=n;A.start=a;B.start=b;h.play=pl;NET.cosm=sv[3];P.x=sv[0];P.z=sv[1];P.face=sv[2];}}
  /* --- efekt provası: dövüşte ilk kez görünecek efektler yerin altında bir kez kurulup çizilir --- */
- function prova(){const n0=fxl.length,x=P.x,y=-40,z=P.z,l=FX13.live;const dene=f=>{try{f();}catch(e){}};
+ function prova(){const f0=new Set(fxl),x=P.x,y=-40,z=P.z,l=FX13.live;const dene=f=>{try{f();}catch(e){}};
   dene(()=>flashFx(x,y,z,0xffffff,1,.2));dene(()=>ringFx(x,z,0xffffff,.4,1,.2,y));dene(()=>boltFx([[x,y,z],[x+1,y,z]],0xffffff,.1));
   dene(()=>SPELL282.flare(x,y,z,1));dene(()=>SPELL282.wall(x,z,.2));
   dene(()=>sparks(x,y,z,[[1,.9,.6]],6,1,.2,.05));dene(()=>smoke(x,y,z,2));dene(()=>YARIK460.draw({key:'s_ezici'},P.x,P.z,1,0,2));
@@ -85505,7 +85505,7 @@ const AKICI754=(()=>{
   for(const k in FX13.n)dene(()=>spr13(k,x,y,z,1,.2));for(const k in VT){dene(()=>vSprite(x,y,z,k,0xffffff,1,.2));break;}
   const ek=[];dene(()=>{for(let i=DN12.pool.length;i<24;i++){const s=dnSprite12('\u0000'+i,'#fff',0);ek.push(s);}});/* hasar sayılarının tuvalleri: ilk büyük dövüşte onlarcası birden kuruluyordu */
   for(const s of ek){s.position.set(x,y,z);s.visible=true;scene.add(s);}
-  return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}for(let i=fxl.length-1;i>=n0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}fxl.length=n0;FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
+  return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}/* eski efektler bu arada kendiliğinden bitmiş olabilir: uzunluğu geri yazmak listede boş yer açar, sonraki bölge değişimi çökerdi */for(let i=fxl.length-1;i>=0;i--){if(f0.has(fxl[i]))continue;const m=fxl[i].mesh;fxl.splice(i,1);scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
  /* --- derlenen program bir daha silinmez: efekt bitip malzemesi atılınca three.js programı da siliyor, aynı efekt sonraki vuruşta oyunun ortasında
     sıfırdan derleniyordu. Program sabitlenir; hazır yazılmış gölgelendiricilerde (ShaderMaterial) kimlik kaynak metne bağlı olduğu için her metinden bir malzeme de tutulur. --- */
  let FZ=0;const BOS={seq:[],map:{}},BK=[],GORT=new Set();
