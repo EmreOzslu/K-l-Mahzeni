@@ -245,7 +245,8 @@
         "src/js/x/632_kare_olcum.js",
         "tools/tests/perf45_measure.cjs",
         "tools/perf101/perf45_baseline.py",
-        "docs/perf101/PERF45_OLCUM.md"
+        "docs/perf101/PERF45_OLCUM.md",
+        "docs/perf101/PERF45_PLAN.md"
       ]
     },
     "DOT-PERF45-SIM": {
