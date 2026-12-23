@@ -3,9 +3,9 @@
    en çok iki meydan (dalga, arena, yarık) ve iki pazarlık (zar, kurban, heykel…); katta zaten büyük bir olay varsa (av, eski kat, devin sırtı, Diyar Bekçisi) tek meydan.
    Kaldırılan olay borç yazılır; hiç olayı olmayan bir kata gelince borçtaki oraya konur (21_fun2 ve 910'un kendi kurucusuyla, katın tohumundan).
    Hiçbir olay oyundan çıkmaz: en uzun süredir görmediğin kalır, yani her tür sırayla gelir. Görev, hikâye, sandık, dinlenme, anahtar, esir ve elle kurulu katlara dokunmaz.
-   Kat kurulumu ve tohum bozulmaz, yalnız fazlası kaldırılır. Aynı kata dönersen önce kalanlar tutulur. Ortak oyunda kapalı. Kayıt: P.tempo995. Kapatma: ?c995=0 */
+   Kat kurulumu ve tohum bozulmaz, yalnız fazlası kaldırılır. Aynı kata dönersen önce kalanlar tutulur. Ortak oyunda kapalı. Kayıt: P.tempo995. Kapatma: ?c995tempo=0 (yalnız tempo), ?c995=0 (eski ortak anahtar) */
 const TEMPO995=(()=>{
- const AK=acik710(995),MEY=['w1altar','altar25','rit910','arena499','breach','skull'],PAZ=['bet5','dice','sac','statue25','relic25','totem','bard','w3seal','camp25'],
+ const AK=acik710(995)&&acik710('995tempo'),MEY=['w1altar','altar25','rit910','arena499','breach','skull'],PAZ=['bet5','dice','sac','statue25','relic25','totem','bard','w3seal','camp25'],
   /* borcu geri koyabilen kurucular */KUR={rit910:'rituel910',skull:'lanetliKafatasi',dice:'zar',sac:'kurban',totem:'totem',bard:'ozan'};
  if(AK)PERSIST.push('tempo995');
  const buyuk=z=>!!(z.kapi955||z.donum268||(z.inter||[]).some(i=>i.kind==='iz954'||i.kind==='sirt972'));
