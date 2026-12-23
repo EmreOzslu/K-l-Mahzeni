@@ -21,3 +21,6 @@
 **Sonradan** · 69: art arda 400+ ms kareler artık sayılır (kalite yöneticisi en ağır yükte kilitli kalıyordu). 902: yarım kalan şimşek perdesi ekranı grileştiriyordu. 804: kare başı `getClientRects` ~7 ms yakıyordu, yalnız süre dolunca sorulur. 702: birleştirme taraması yalnız sahne büyüyünce (`?c702=0`). Kare döngüsünde yerleşim ölçme.
 
 **Kalan risk** · perf kasaba takılması yazılım çizicide 1–5 arası oynar (kapı ≤2); kalan sıçramada oyun JS'i ~12 ms, gerisi çizici beklemesi. Cihazda ölçülmedi. `kanca_gocu.py --kapi` 850'nin `enemyHitPlayer` sarmalayıcısı yüzünden kırmızı (30 > 29).
+
+**703 (stil)** · `body:has(…)` ve sonu `> *` olan `:has` kuralları, ekrandaki her yazı değişiminde bütün arayüzün stilini yeniden hesaplatıyordu (4× yavaş işlemcide kare başına 58–82 ms → 10 ms). `cekirdek/01_b_stil703.js` bunları yüklemede aynı öncelikli sınıfa çevirir; `tools/tests/stil703_web.py` iki kural kümesinin birebir aynı göründüğünü denetler. Yeni CSS'te `body:has()` yazılabilir, 703 çevirir; `X:has(…) > *` için X tek kimlik ya da sınıf olmalı. 68: pencere taraması gövde her değiştiğinde değil 100 ms'de bir.
+**Kamera** · telefon yatay kadrajı %14 geride (`phoneWide499`, .85×1.14).

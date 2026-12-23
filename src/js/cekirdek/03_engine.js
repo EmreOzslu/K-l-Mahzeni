@@ -303,7 +303,8 @@ function lens03(h,back,range=.9,tilt=.9){
  return {h:d*Math.sin(pitch),back:d*Math.cos(pitch)};
 }
 const wide03=lens03(13.8,7.6,.9*1.07*1.06*.81,.9*.94*.85),tall03=lens03(19,9,.9*.81,.9*.85);
-const phoneWide499=lens03(wide03.h,wide03.back,.85,.90);
+/* telefon: .85 idi; oyuncu isteğiyle kamera %14 geride */
+const phoneWide499=lens03(wide03.h,wide03.back,.85*1.14,.90);
 const tabletApple499=/iPad/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function lensForPlay499(view,small){
  return view===wide03&&small&&MOBILE&&!TV10&&!tabletApple499?phoneWide499:view;

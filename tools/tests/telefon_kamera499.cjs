@@ -10,8 +10,8 @@ for(const [ua,mob,tv,small,touch,expect] of [
   IN27:{on:false},SHIP176:{active:null},K21:{},REH96:{on:false},VP03:{w:900,h:400}};
  const out=vm.runInNewContext(f.slice(start,end)+`({old:wide03,view:lensForPlay499(gameView03(),${small}),portrait:(VP03.w=300,VP03.h=650,lensForPlay499(gameView03(),true)===tall03),ship:(SHIP176.active={},lensForPlay499(gameView03(),true)===null)})`,ctx);
  const length=o=>Math.hypot(o.h,o.back),angle=o=>Math.atan2(o.h,o.back);
- assert.ok(Math.abs(length(out.view)/length(out.old)-(expect?.85:1))<1e-10);
+ assert.ok(Math.abs(length(out.view)/length(out.old)-(expect?.85*1.14:1))<1e-10);
  assert.ok(Math.abs(angle(out.view)/angle(out.old)-(expect?.9:1))<1e-10);
  assert.ok(out.portrait&&out.ship);
 }
-console.log('PASS phone range .85 / pitch .90, tablet, TV, portrait and cinematics unchanged');
+console.log('PASS phone range .85×1.14 / pitch .90, tablet, TV, portrait and cinematics unchanged');
