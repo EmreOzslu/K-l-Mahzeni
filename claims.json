@@ -9,7 +9,6 @@
         "src/js/x/96_rehber.js",
         "src/js/x/235_ilk_yukseltme.js",
         "src/js/paket/40_wave4.js",
-        "src/js/oynanis/07_combat.js",
         "tools/tests/ilk_mahzen291.py",
         ".github/workflows/check.yml",
         "tools/README.md",
@@ -440,7 +439,9 @@
       "id": "837bf44331224baf8a83dbcf1de1ba02",
       "paths": [
         "src/js/oynanis/36_auto.js",
-        "tools/tests/perf45_sim_auto.cjs"
+        "tools/tests/perf45_sim_auto.cjs",
+        "src/js/oynanis/07_combat.js",
+        "tools/tests/perf45_flow_cache.cjs"
       ]
     }
   },
