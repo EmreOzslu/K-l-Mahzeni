@@ -1,34 +1,27 @@
 name: Görsel 744 kabul
 on:
-  workflow_dispatch:
+  push:
+    branches: [gecici/oyun-deneme]
 permissions:
   contents: read
 jobs:
-  kabul:
+  kaplama:
     strategy:
       fail-fast: false
       matrix:
-        is: [gelmeyen, ikon]
+        v: [eski, geri]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Kurulum
-        run: |
+      - run: |
           pip install -q playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Dene
-        run: |
-          mkdir -p qa_out
-          case "${{ matrix.is }}" in
-            gelmeyen) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
-            ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
-          esac
-      - uses: actions/upload-artifact@v4
-        if: always()
-        continue-on-error: true
-        with: { name: 'gorsel744-${{ matrix.is }}', path: 'qa_out/', retention-days: 3 }
+      - run: |
+          if [ ${{ matrix.v }} = eski ]; then git fetch -q --depth=1 origin ae59e75e1b20eee8d0e40396356908311c39c4a0 && git show FETCH_HEAD:index.html > /tmp/once.html; else cp tools/geri_gecici.html /tmp/once.html; fi
+          echo "### ONCE ${{ matrix.v }}"; timeout 600 python3 -u tools/tests/kaplama671_web.py /tmp/once.html /tmp/o1 --onc
+          echo "### SONRA"; FOTO=$(cat /tmp/o1/kotu.txt) timeout 600 python3 -u tools/tests/kaplama671_web.py index.html /tmp/o2
+      - if: always()
+        run: for k in 1 2; do echo "KLASOR $k"; python3 tools/tests/gorsel744_web.py --log /tmp/o$k; done

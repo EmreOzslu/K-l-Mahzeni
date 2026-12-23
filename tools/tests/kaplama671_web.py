@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""671 · Aynı türden ikinci düşmanın gövdesi çiziliyor mu? Her düşman ve patron türünden üç tane doğurur, derlenmeyen malzemeyi arar.
+"""671 · Aynı türden ikinci düşmanın gövdesi çiziliyor mu? Her düşman ve patron türünden üç tane doğurur, ilkinin birleşik gövdesini
+yeniden kurdurur (savaşta kopan ya da oynayan parça gibi), sonra derlenmeyen malzemeyi arar.
 Kullanım: kaplama671_web.py oyun.html çıktı_klasörü [--onc]   --onc: eski sürümde yalnız ölçer ve görüntü alır (kıyas)."""
 import functools,http.server,json,os,sys,threading
 from playwright.sync_api import sync_playwright
@@ -10,7 +11,9 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,director
 # derlenmeyen malzemeli parçalar: [parça adı, üçgen]; toplam görünür üçgen
 OLC="""window.OLC671=e=>{const gl=renderer.getContext(),R={kotu:0,top:0,hata:[]};e.rig.root.traverse(o=>{if(!o.isMesh||!o.visible||!(o.layers.mask&1)||o.userData.ol||o.userData.ol17&&1)if(!(o.userData&&o.userData.sk17))return;
  const g=o.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3;for(const m of [].concat(o.material)){const p=renderer.properties.get(m).currentProgram;if(!p)continue;R.top+=n;if(!gl.getProgramParameter(p.program,gl.LINK_STATUS)){R.kotu+=n;const v=gl.getShaderInfoLog(p.vertexShader)||'',f=gl.getShaderInfoLog(p.fragmentShader)||'';const h=(v+f).match(/'(\\w+)' : redefinition/g);R.hata.push(h?h.join():(v+f).slice(0,80));}}});return R};
-window.UC671=(t,boss)=>{const L=[];for(let i=0;i<3;i++){const e=spawnEnemy(Z,t,P.x+(i-1)*1.7,P.z-2.4,0,{boss:!!boss});if(!e)return null;e.rise10=null;e.rig.root.position.y=0;e.act=null;e.spd=0;e.dmg=0;e.rig.root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});kenarE628(e);dusman671(e);renderer.compile(scene,camera);L.push(e);}return L};
+window.UC671=(t,boss)=>{const L=[];for(let i=0;i<3;i++){const e=spawnEnemy(Z,t,P.x+(i-1)*1.7,P.z-2.4,0,{boss:!!boss});if(!e)return null;e.rise10=null;e.rig.root.position.y=0;e.act=null;e.spd=0;e.dmg=0;e.rig.root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});kenarE628(e);dusman671(e);renderer.compile(scene,camera);L.push(e);
+ /* oyundaki gibi: ilk düşmanın bir parçası oynar, birleşik gövdesi yeniden kurulur (fps17 heal17) ve ortak malzemenin yamalı kopyası doğar */
+ if(!i&&e.rig.s17){const B=new Map(),r=e.rig;for(const q of r.s17)if(!B.has(q.m.material))B.set(q.m.material,q.m);unsk17(r);for(const m of B.values())m.userData.dyn17=1;sk17(r);}}return L};
 window.SIL671T=L=>{for(const e of L){Z.group.remove(e.rig.root);const i=Z.enemies.indexOf(e);if(i>=0)Z.enemies.splice(i,1);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}};1"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],executable_path=os.getenv('KM_CHROME') or None)
@@ -34,8 +37,8 @@ with sync_playwright() as p:
         say+=1;o=json.loads(r);oran=[round(x['kotu']/max(1,x['top']),2) for x in o]
         if any(oran): kotu.append(t);print('✘' if not ONC else '·',t,ad,'patron' if boss else '','eksik gövde oranı',oran,sorted({h for x in o for h in x['hata']}),flush=True)
         ev("SIL671T(SON);1")
-    print('tür',say,'· gövdesi eksik kalan tür',len(kotu),kotu)
-    for t in os.getenv('FOTO','zombie,skeleton,cultist,knight,brute').split(','):
+    open(OUT+'/kotu.txt','w').write(','.join(kotu[:6]));print('tür',say,'· gövdesi eksik kalan tür',len(kotu),kotu)
+    for t in (os.getenv('FOTO') or ','.join(kotu[:6]) or 'ters_omur,zombie').split(','):
         boss=ev("+!ENEMY[%s]"%json.dumps(t))
         if ev("(()=>{const L=UC671(%s,%d);window.SON=L||[];if(!L)return 0;render=window.__r;return 1})()"%(json.dumps(t),boss)):
             pg.wait_for_timeout(1200);pg.screenshot(path=f'{OUT}/{t}.png');ev("render=()=>{};SIL671T(SON);1")
