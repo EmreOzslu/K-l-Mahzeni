@@ -203,6 +203,32 @@
         "ops/cloudflare/account/warm-walk.mjs"
       ]
     },
+    "DOT-P45-ASSETS": {
+      "agent": "codex",
+      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
+      "branch": "dot/p45-assets",
+      "id": "dot-p45-assets-20261223",
+      "paths": [
+        "src/js/dunya/22_assets.js",
+        "src/js/cekirdek/01d_gorsel744.js",
+        "tools/tests/pol50_assets.cjs",
+        "docs/qa/pol50-assets.md"
+      ]
+    },
+    "DOT-P45-MAP": {
+      "agent": "codex",
+      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
+      "branch": "dot/p45-map",
+      "id": "dot-p45-map-20261223",
+      "paths": [
+        "src/js/arayuz/10b_click.js",
+        "src/js/arayuz/09b_hud.js",
+        "src/js/dunya/99y_nav11.js",
+        "tools/tests/pack45_map.cjs",
+        "tools/tests/pack45_map_web.py",
+        "docs/qa/pack45-map.md"
+      ]
+    },
     "DOT-P45-NET": {
       "agent": "codex",
       "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
