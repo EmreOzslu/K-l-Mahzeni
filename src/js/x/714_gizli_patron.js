@@ -40,7 +40,7 @@ const SIR714=(()=>{
  function hasU(id){for(const sl in P.eq){const it=P.eq[sl];if(it&&it.uid===id)return true;}return false;}
 
  /* ---------- izler: 4. kattan sonra her katta en çok bir tane ---------- */
- function trace(z){const f=z.ff||z.floor;if(f<4||z.el713||guestNet())return;const r=rec();const open=KEYS.filter(k=>(r.iz[k]||0)<3);if(!open.length)return;
+ function trace(z){const f=z.ff||z.floor;if(f<4||(z.el713&&!z.ds767)||guestNet())return;const r=rec();const open=KEYS.filter(k=>(r.iz[k]||0)<3);if(!open.length)return;
   const h=Math.imul((z.seed||1)^(f*977),2654435761)>>>0;if(h%100>=(f<20?42:30))return;const k=open[(h>>>8)%open.length],n=r.iz[k]||0;
   const L=z.rooms.filter(q=>q!==z.rooms[0]&&q!==z.exitRoom&&!q.pool);if(!L.length)return;const q=randIn(z,L[(h>>>12)%L.length],1.4);if(!q)return;const[lab,tx]=K[k].iz[n];
   const g=new THREE.Group();g.position.set(q.x,0,q.z);const M=propMats();mesh(RG.box,M.stoneD,g,0,.45,0,.7,.9,.22).rotation.x=-.18;mesh(RG.sph,M.bone,g,.4,.1,.25,.12,.11,.14);z.group.add(g);decal(TEX.rune,q.x,q.z,1.5,K[k].c,.35,1e9,true,z);

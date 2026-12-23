@@ -31,7 +31,7 @@ return 1})()"""
 W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
-    c=b.new_context(viewport={'width':915,'height':412},user_agent=UA,device_scale_factor=DSF,is_mobile=True,has_touch=True,service_workers='block')
+    c=b.new_context(viewport={'width':1280,'height':720},device_scale_factor=1,service_workers='block') if '--masa' in sys.argv else b.new_context(viewport={'width':915,'height':412},user_agent=UA,device_scale_factor=DSF,is_mobile=True,has_touch=True,service_workers='block')
     c.route('**/*',lambda r:r.abort() if '127.0.0.1' not in r.request.url else (r.fulfill(body=HTML,content_type='text/html; charset=utf-8') if r.request.url.split('?')[0].endswith('/index.html') else r.continue_()))
     pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:400]));pg.on('console',lambda m:js.append(m.type+': '+m.text[:600]) if (m.type=='error' and 'net::' not in m.text and '404' not in m.text) or (m.type=='warning' and any(k in m.text for k in ('83','84','WebGLProgram','shader','ON '))) else None)
     pg.add_init_script(INIT);pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang=tr{'&s830=0' if ESKI else ''}{'&'+PRM if PRM else ''}",wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)

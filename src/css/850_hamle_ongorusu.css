@@ -1,0 +1,25 @@
+/* 850 · Minimal, no additional scene draw calls. */
+#hamle850{position:absolute;z-index:17;left:50%;top:calc(var(--st,0px) + 89px);transform:translateX(-50%);width:min(278px,45vw);pointer-events:none!important;color:#eadbc5;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px/1.25 var(--ft76,serif);letter-spacing:.02em}
+#hamle850[hidden],#hamle850 [hidden]{display:none!important}
+#hamle850 .h850-card{width:100%;box-sizing:border-box;border:1px solid #806549;border-radius:3px;background:linear-gradient(180deg,rgba(39,29,21,.96),rgba(20,15,13,.94));padding:5px 8px 6px;color:#dfc49f;box-shadow:0 4px 14px rgba(0,0,0,.36)}
+#hamle850 .h850-card[data-danger="1"]{border-color:#ba754c;background:linear-gradient(180deg,rgba(54,28,20,.97),rgba(26,16,13,.95))}
+#hamle850 .h850-card[data-urgent="1"]{border-color:#efd0a1;color:#ffe9c8}
+#hamle850 .h850-head{display:flex;align-items:center;gap:5px;justify-content:space-between}
+#hamle850 .h850-arrow{width:14px;height:14px;flex:none;transform:rotate(var(--ang,0deg));color:#dfb37d}
+#hamle850 .h850-arrow[data-dir="0"]{visibility:hidden}
+#hamle850 .h850-title{font-weight:700;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1;text-align:left}
+#hamle850 .h850-time{font:700 11px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hamle850 .h850-sub{font:600 10px/1.3 system-ui,sans-serif;letter-spacing:0;min-height:13px;color:#f0e1cf;margin:3px 0 4px}
+#hamle850 .h850-track{height:3px;overflow:hidden;background:#100b09;border-radius:1px}
+#hamle850 .h850-track i{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(var(--go,0));background:#c49761}
+#hamle850 .h850-card[data-danger="1"] .h850-track i{background:linear-gradient(90deg,#945138,#f5b578)}
+#hamle850 .h850-result{width:auto;max-width:100%;box-sizing:border-box;background:#171512;border:1px solid #625640;border-radius:2px;padding:4px 7px;color:#dfceb1;font:700 10px/1.25 system-ui,sans-serif;letter-spacing:.045em}
+#hamle850 .h850-result[data-kind="escape"],#hamle850 .h850-result[data-kind="perfect"],#hamle850 .h850-result[data-kind="evade"]{border-color:#54716f;color:#c1ddd4}
+#hamle850 .h850-result[data-kind="ward"]{border-color:#b59d65;color:#f1db9d}
+#hamle850 .h850-result[data-kind="hit"]{border-color:#92523e;color:#ffcab1}
+body.mob #hamle850{top:calc(var(--st,0px) + 85px);width:min(260px,38vw)}
+#hud.port #hamle850{top:calc(var(--st,0px) + 175px);width:min(260px,62vw)}
+@media(max-height:420px) and (orientation:landscape){#hamle850,body.mob #hamle850{top:calc(var(--st,0px) + 80px);width:min(245px,35vw)}}
+/* Patron sözleri ayrı mevcut katman: gerçek konuşma görünürken altında kal. */
+@media(orientation:landscape){body:has(#bark602.on) #hamle850{top:calc(var(--st,0px) + 132px)}}
+@media(prefers-reduced-motion:reduce){#hamle850 *{transition:none!important;animation:none!important}}

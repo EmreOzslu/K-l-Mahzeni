@@ -1,0 +1,3 @@
+dal: dot/night-perf
+tarih: 2026-12-23
+modül: src/js/x/856_savas_tamponu.js
