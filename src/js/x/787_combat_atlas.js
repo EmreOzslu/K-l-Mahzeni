@@ -23,32 +23,44 @@ const ATLAS787=(()=>{
   return {damage:v,cost,resource:priest||ST.bloodMagic?T16('Can','Life'):CLASSES[P.cls].res,free};
 
  }
- function supportCount(sk){
-  if(!Array.isArray(P.inv))return 0;
-  return P.inv.reduce((n,it)=>{
-   const sp=it?.kind==='support'&&SUPP[it.sk];return n+(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t)))?1:0);
-  },0);
+ // Count inventory memberships once per synchronous snapshot. Support requirements
+ // are still matched per skill (a multi-tag gem counts once, not once per tag).
+ function supportGroups(){
+  const count=new Map();if(!Array.isArray(P?.inv))return count;
+  for(const it of P.inv){if(it?.kind!=='support'||!Object.prototype.hasOwnProperty.call(SUPP,it.sk))continue;
+   const sp=SUPP[it.sk];if(!sp||!Array.isArray(sp.req))continue;
+   count.set(sp,(count.get(sp)||0)+1);}
+  return count;
+ }
+ function supportCount(sk,groups=supportGroups()){
+  const tags=Array.isArray(sk?.tags)?sk.tags:[];let n=0;
+  for(const [sp,count] of groups)if(!sp.req.length||sp.req.some(t=>tags.includes(t)))n+=count;
+  return n;
  }
  function entries(frames){
-  const list=CLASSES[P.cls]?.sk||[];
-  return [...new Set(list)].filter(k=>SKILLS[k]).map(k=>{
-   const s=SKILLS[k],slot=P.load.indexOf(k),ok=P.lvl>=(s.lvl||1),f=ok&&slot>=0?frames.get(k):null;
-   return {k,s,slot,ok,f,role:role(s),supports:ok?supportCount(s):null};
-  });
+  const list=Object.prototype.hasOwnProperty.call(CLASSES,P?.cls)?CLASSES[P.cls]?.sk:[];
+  if(!Array.isArray(list)||!list.length)return [];
+  let groups=null;const slots=new Map(),out=[],seen=new Set();
+  if(Array.isArray(P.load))for(let i=0;i<P.load.length;i++){const k=P.load[i];if(!slots.has(k))slots.set(k,i);}
+  for(const k of list){if(seen.has(k)||!Object.prototype.hasOwnProperty.call(SKILLS,k)||!SKILLS[k])continue;seen.add(k);
+   const s=SKILLS[k],slot=slots.get(k)??-1,ok=P.lvl>=(s.lvl||1),f=ok&&slot>=0?frames.get(k):null;
+   out.push({k,s,slot,ok,f,role:role(s),supports:ok?supportCount(s,groups||(groups=supportGroups())):null});
+  }
+  return out;
  }
  let lastOwner=null,opened=null,filters={element:'all',role:'all',state:'all'},frames=new Map();
- const selected=()=>Number.isInteger(SKSEL)&&SKSEL>=0&&SKSEL<P.load.length;
+ const selected=()=>Array.isArray(P?.load)&&Number.isInteger(SKSEL)&&SKSEL>=0&&SKSEL<P.load.length;
  const slotName=i=>i===0?T16('Temel','Basic'):T16('Yuva ','Slot ')+i;
- const read=()=>entries(frames).filter(x=>(filters.element==='all'||x.s.el===filters.element)&&(filters.role==='all'||x.role===filters.role)&&(filters.state==='all'||(filters.state==='available'?x.ok:filters.state==='equipped'?x.slot>=0:!x.ok)));
+ const read=list=>list.filter(x=>(filters.element==='all'||x.s.el===filters.element)&&(filters.role==='all'||x.role===filters.role)&&(filters.state==='all'||(filters.state==='available'?x.ok:filters.state==='equipped'?x.slot>=0:!x.ok)));
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
  function select(type,title,opts){
   const label=el('label','filter787'),s=el('select');
   label.append(el('span','',title),s);s.dataset.filter787=type;s.setAttribute('aria-label',title);
   for(const [k,n] of opts){const o=el('option','',n);o.value=k;s.append(o);}s.value=filters[type];return label;
  }
- function cards(host,summary){
-  host.replaceChildren();const list=read();
-  summary.textContent=list.length+' / '+entries(frames).length+' '+T16('beceri','skills');
+ function cards(host,summary,allEntries=entries(frames)){
+  host.replaceChildren();const owner=P,list=read(allEntries);
+  summary.textContent=list.length+' / '+allEntries.length+' '+T16('beceri','skills');
   if(!list.length){host.append(el('p','empty787',T16('Bu filtrelere uyan beceri yok.','No skills match these filters.')));return;}
   for(const x of list){
    const {s,k,ok,slot,f}=x,card=el('article','card787'+(!ok?' locked787':'')+(slot>=0?' equipped787':''));
@@ -83,7 +95,7 @@ const ATLAS787=(()=>{
    if(ok&&selected()){
     const pick=el('button','btn sm pick787',T16('Seçili yuvaya al','Use in selected slot'));pick.type='button';
     pick.addEventListener('click',()=>{
-     if(PANEL!=='skills'||!selected()||P.lvl<(s.lvl||1)||!CLASSES[P.cls]?.sk.includes(k))return;
+     if(!card.isConnected||P!==owner||PANEL!=='skills'||!selected()||P.lvl<(s.lvl||1)||!CLASSES[P.cls]?.sk.includes(k))return;
      const target=[...document.querySelectorAll('#pBody .skg button[data-pick]')].find(b=>b.dataset.pick===k);
      if(target&&!target.disabled)target.click();
     });card.append(pick);
@@ -93,15 +105,15 @@ const ATLAS787=(()=>{
  }
  function mount(remember){
   const body=document.getElementById('pBody'),load=body?.querySelector('.sk5>.ld5');
-  if(!load||body.querySelector('.atlas787')||!P||!CLASSES[P.cls])return;
+  if(!load||body.querySelector('.atlas787')||!P||!Object.prototype.hasOwnProperty.call(CLASSES,P.cls)||!CLASSES[P.cls])return;
   if(lastOwner!==P){lastOwner=P;opened=null;filters={element:'all',role:'all',state:'all'};}
-  const list=entries(frames),known=list.filter(x=>x.ok).length,filled=list.filter(x=>x.slot>=0).length;
+  const owner=P,list=entries(frames);let known=0,filled=0;for(const x of list){if(x.ok)known++;if(x.slot>=0)filled++;}
   const root=el('details','atlas787'),head=el('summary','atlasHead787');
   root.open=opened==null?!matchMedia('(pointer:coarse)').matches:opened;
   const label=el('div','atlasLabel787');
   label.append(el('b','',T16('SAVAŞ ATLASI','COMBAT ATLAS')),el('small','',T16('Beceri keşfi ve hazırlık','Skill discovery & preparation')));
   const counts=el('div','atlasCounts787');counts.append(el('span','',known+'/'+list.length+' '+T16('açık','open')),el('span','',filled+'/5 '+T16('yuva','slots')));head.append(label,counts);root.append(head);
-  root.addEventListener('toggle',()=>{if(root.isConnected)opened=root.open;});
+  root.addEventListener('toggle',()=>{if(root.isConnected&&lastOwner===owner&&P===owner)opened=root.open;});
   const intro=el('p','intro787',selected()?slotName(SKSEL)+T16(' seçili. Uygun bir beceriyi doğrudan bu yuvaya al.',' selected. Use an available skill in this slot.'):T16('Önce yukarıdan yuva seç; aşağıdan sınıfının tüm becerilerini karşılaştır.','Choose a slot above; compare all your class skills below.'));
   const controls=el('div','atlasFilters787'),all=T16('Tümü','All');
   controls.append(select('element',T16('Element','Element'),[['all',all],...Object.keys(names).map(k=>[k,one(names,k)])]),
@@ -109,9 +121,9 @@ const ATLAS787=(()=>{
    select('state',T16('Durum','Status'),[['all',all],['available',T16('Açık','Available')],['equipped',T16('Takılı','Equipped')],['locked',T16('Kilitli','Locked')]]));
   const stat=el('div','atlasStat787'),host=el('div','atlasGrid787');stat.setAttribute('aria-live','polite');
   host.tabIndex=0;host.setAttribute('role','region');host.setAttribute('aria-label',T16('Savaş Atlası beceri listesi','Combat Atlas skill list'));
-  controls.addEventListener('change',e=>{const k=e.target.dataset.filter787;if(Object.prototype.hasOwnProperty.call(filters,k)){filters[k]=e.target.value;cards(host,stat);host.scrollTop=0;}});
+  controls.addEventListener('change',e=>{if(!root.isConnected||lastOwner!==owner||P!==owner)return;const k=e.target.dataset.filter787;if(Object.prototype.hasOwnProperty.call(filters,k)){filters[k]=e.target.value;cards(host,stat);host.scrollTop=0;}});
   root.append(intro,controls,stat,host,el('p','atlasFoot787',T16('Taban verileri destek, donanım, mühür ve geçici etkilerden önceki değerdir. Ham paket ve bedel panel anlık değeridir; yemin, ücretsiz hamle ve hedef koşulları ödeme/hasarı değiştirebilir.','Base values precede supports, equipment, seals and temporary effects. Raw packet and cost are panel snapshots; vows, free casts and target conditions can change payment/damage.')));
-  load.after(root);cards(host,stat);
+  load.after(root);cards(host,stat,list);
   if(remember&&remember.owner===P){
    host.scrollTop=remember.scroll;
    if(remember.focus&&document.activeElement===document.body){
