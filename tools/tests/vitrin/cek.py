@@ -28,6 +28,8 @@ G.gz=0;G.gizle9=v=>{G.gz=!v;const cv=renderer.domElement;let e=cv;while(e.parent
 /* oyunun kendi fotoğraf kamerası (727), oyunu durdurmadan */
 G.KM=null;G.kam=(yaw,pit,d,dx,y,dz)=>{G.KM=yaw==null?null:{yaw,pit,d,dx:dx||0,y:y==null?1:y,dz:dz||0,ox:P.x,oz:P.z,sabit:0};FOTO727.S.on=G.KM?1:0;G.kamT(0);return 1;};
 G.kamT=()=>{if(!G.KM)return;const S=FOTO727.S,k=G.KM;S.yaw=k.yaw;S.pit=k.pit;S.d=k.d;S.y=k.y;const X=k.sabit?k.ox:P.x,Zz=k.sabit?k.oz:P.z;S.x=X+k.dx;S.z=Zz+k.dz;};
+G.kamZ=()=>{if(!G.KM)return;kamT();const S=FOTO727.S,c=Math.cos(S.pit);camera.position.set(S.x+Math.sin(S.yaw)*c*S.d,Math.max(.35,S.y+Math.sin(S.pit)*S.d),S.z+Math.cos(S.yaw)*c*S.d);camera.lookAt(S.x,S.y,S.z);};
+G.yerSil=()=>{for(const o of Z.ground.slice()){o.g&&o.g.parent&&o.g.parent.remove(o.g);o.el&&o.el.remove&&o.el.remove();}Z.ground.length=0;};
 G.ada=(n,f)=>{const r=adim(n,i=>{temiz();P.ifr=1e6;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.hp=ST.maxHp;f&&f(i);kamT();});temiz();if(G.gz)gizle9(0);return r;};
 G.giy=(rar,il)=>{for(const s of ['armor','helm','gloves','boots','belt','weapon']){let g=null;for(let i=0;i<60&&!g;i++){const q=makeGear(il||60,rar,s);if(q&&q.slot===s&&(s!=='weapon'||!q.cls||q.cls===P.cls))g=q;}if(g){g.unid=false;P.eq[s]=g;}}calcStats();P.hp=ST.maxHp;try{setAppearance&&setAppearance(P);}catch(e){}return Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].name);};
 G.dur0=a=>{P.face=a||0;if(P.rig&&P.rig.yaw)P.rig.yaw.rotation.y=a||0;INP.lockE=null;INP.mv.x=INP.mv.z=0;};
@@ -55,7 +57,7 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
     n=0
     def tuval(js2='1'):
-        u=ev("(()=>{"+js2+";render();return renderer.domElement.toDataURL('image/jpeg',.95)})()")
+        u=ev("(()=>{"+js2+";kamZ();render();return renderer.domElement.toDataURL('image/jpeg',.95)})()")
         return base64.b64decode(u.split(',',1)[1])
     def boy(w,h):
         if not E[3]: pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(400);ev('try{resize()}catch(e){}1')
