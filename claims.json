@@ -353,6 +353,19 @@
         "tools/tests/p45_03_load.cjs",
         "docs/qa/p45-03-load.md"
       ]
+    },
+    "P45-03-GPU": {
+      "agent": "codex",
+      "base": "5dcf095cf3125657491ef61df9f1f64c0f853bd6",
+      "branch": "dot/p45-03-gpu",
+      "id": "dot-p45-03-gpu-20261223",
+      "paths": [
+        "src/js/x/754_akici_yukleme.js",
+        "src/js/cekirdek/99zzzzzzz_fps17.js",
+        "tools/tests/p45_03_gpu.cjs",
+        "tools/tests/p45_03_gpu_web.py",
+        "docs/qa/p45-03-gpu.md"
+      ]
     }
   },
   "version": 1
