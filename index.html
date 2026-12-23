@@ -88880,7 +88880,7 @@ const MAH865=(()=>{
  const say=()=>AK&&P&&!P.dead&&gercek(Z)&&!guestNet();
  const ad=k=>SKILLS[k]?SKILLS[k].n:k,duz=s=>String(s||'').replace(/<[^>]*>/g,'').trim();
  /* ---- kayıt: nasıl dövüştün ---- */
- ON.add('skill',i=>{if(!i||!say())return;const k=P.load[i];if(k&&SKILLS[k]&&!SKILLS[k].gen){const c=K().r.c;c[k]=(c[k]||0)+1;}},0,'mah865');
+ ON.add('skill',i=>{if(!i||!say())return;const k=P.load[i];/* 870 sayımı taşıyandan dikişe kendisi aktarır */if(k&&SKILLS[k]&&!SKILLS[k].gen){const c=K().r.c;c[k]=(c[k]||0)+1;}},0,'mah865');
  ON.add('roll',()=>{if(say())K().r.ta++;},0,'mah865');
  ON.add('hurt',d=>{if(d>0&&say()){const r=K().r;r.ya++;r.mn=Math.min(r.mn,Math.max(0,(P.hp-d)/Math.max(1,ST.maxHp)));}return undefined;},-900,'mah865');
  ON.add('preHit',(e,s,C)=>{if(e.p865===undefined)e.p865=e.aggro?0:1;if(s.pk){let b='phys',v=0;for(const q of EL)if((s.pk[q]||0)>v){v=s.pk[q];b=q;}e.e865=b;}
@@ -88929,9 +88929,11 @@ const MAH865=(()=>{
  /* en çok kullanılan: temel saldırı dışında, şu an takılı beceriler arasında */
  const sirali=()=>{const c=K().r.c;return[1,2,3,4].map(i=>P.load[i]).filter((k,i,a)=>k&&SKILLS[k]&&!SKILLS[k].gen&&a.indexOf(k)===i).sort((a,b)=>(c[b]||0)-(c[a]||0));};
  /* ---- mühür ---- */
- const uyar=k=>{const b=P.mah865&&P.mah865.ban;return!!(b&&b.k.includes(k)&&!NET.on&&gercek(Z)&&(Z.floor<=b.kat));};
+ /* dikişli beceri (870, dk_a__b): içinden biri yasaksa dikiş de susar */
+ const kapsar=(L,k)=>L.some(q=>q===k||typeof k==='string'&&k.startsWith('dk_')&&k.slice(3).split('__').includes(q));
+ const uyar=k=>{const b=P.mah865&&P.mah865.ban;return!!(b&&k&&kapsar(b.k,k)&&!NET.on&&gercek(Z)&&(Z.floor<=b.kat));};
  function muhurle(o){const m=K();m.ban=Object.assign({k:[],kat:Z.floor,say:0},o);m.ara=0;m.r=yeni();m.no++;boya();save();}
- function kaldir(n){const m=K(),b=m.ban;if(!b)return;m.ban=null;for(const k of b.k){P.cds[k]=0;S.mh.delete(k);}boya();
+ function kaldir(n){const m=K(),b=m.ban;if(!b)return;m.ban=null;for(const k of new Set([...b.k,...S.mh])){P.cds[k]=0;S.mh.delete(k);}boya();
   const A=b.k.map(ad).join(', ');if(b.odul){m.ar={k:b.k[0],n:3};banner(T('Ceza doldu','Sentence served'),T(`${ad(b.k[0])} 3 kat boyunca %30 sert vurur`,`${ad(b.k[0])} hits 30% harder for 3 floors`));}
   else if(n!=='sessiz')banner(T('Mühür kırıldı','The seal breaks'),A);
   if(typeof SAH866!=='undefined')SAH866.ses('kir');ringFx(P.x,P.z,0xe8dcc0,.3,2.6,.5);save();}
@@ -88950,8 +88952,8 @@ const MAH865=(()=>{
  /* ---- duruşma ---- */
  function kurul(z,zorla){if(typeof SAH866==='undefined')return null;const m=K(),y=SAH866.yer(z);if(!y)return null;const W=tanikSec(m.r);if(!W)return null;const L=sirali();if(!L.length)return null;
   const j=m.r.y&&ENEMY[m.r.y.t]?m.r.y:{t:W[0].t,n:ENEMY[W[0].t].n,f:Math.max(1,z.floor-1),e:W[0].el};
-  const J=S.J={z,x:y.x,zz:y.z,ol:y.o,j,W,k:L[0],k2:L[1]||null,c:m.r.c[L[0]]||0,n:m.r.n,top:Object.values(m.r.c).reduce((a,b)=>a+b,0),bit:0,yar:null,uz:0};
-  SAH866.kur(J);const it={kind:'mah865',x:y.x,z:y.z+.95*y.o,r:1.7,label:T('Sanık taşı','The accused’s stone'),act(){if(!this.used&&!J.bit&&J.haz)ac(J);}};J.it=it;z.inter.push(it);J.lb={x:it.x,y:1.1,z:it.z,t:T('Sanık taşı','The accused’s stone'),sub:T('duruşman var','you are on trial')};z.labels.push(J.lb);
+  const J=S.J={z,x:y.x,zz:y.y,ol:y.o,j,W,k:L[0],k2:L.find(k=>k!==L[0]&&!kapsar([L[0]],k))||null,c:m.r.c[L[0]]||0,n:m.r.n,top:Object.values(m.r.c).reduce((a,b)=>a+b,0),bit:0,yar:null,uz:0};
+  SAH866.kur(J);const it={kind:'mah865',x:y.x,z:y.y+.95*y.o,r:1.7,label:T('Sanık taşı','The accused’s stone'),act(){if(!this.used&&!J.bit&&J.haz)ac(J);}};J.it=it;z.inter.push(it);J.lb={x:it.x,y:1.1,z:it.z,t:T('Sanık taşı','The accused’s stone'),sub:T('duruşman var','you are on trial')};z.labels.push(J.lb);
   banner(T('Kemik Mahkemesi','The Bone Court'),T(`${J.n} ölü davacı`,`${J.n} dead press charges`));return J;}
  const kapat=()=>{const o=document.getElementById('rcO');if(o)o.classList.remove('m865o');BOON_OPEN=false;modalClose();SAH866.durdu(0);};
  const ac_=(h,f)=>{BOON_OPEN=true;SAH866.durdu(1);modal(h,o=>{o.classList.add('m865o');f(o);});};
@@ -88989,7 +88991,7 @@ const MAH865=(()=>{
   if((ac7+=dt)<.2)return;ac7=0;
   if(S.t&&Z===S.fl)bekle();
   const m=P.mah865,b=m&&m.ban;
-  if(b)for(const k of b.k){if(uyar(k)){if((P.cds[k]||0)<60){P.cds[k]=99;P.cdMax[k]=99;if(!S.mh.has(k)){S.mh.add(k);boya();}}}else if(S.mh.has(k)){S.mh.delete(k);P.cds[k]=0;boya();}}
+  if(b||S.mh.size)for(const k of new Set([...S.mh,...P.load.filter(k=>k&&uyar(k))])){if(uyar(k)){if((P.cds[k]||0)<60){P.cds[k]=99;P.cdMax[k]=99;if(!S.mh.has(k)){S.mh.add(k);boya();}}}else if(S.mh.has(k)){S.mh.delete(k);P.cds[k]=0;boya();}}
   if(P.fl){const f=P.fl[0]|0;if(S.ik!=null&&f<S.ik&&say())K().r.ik+=S.ik-f;S.ik=f;}
   if((S.uy=(S.uy+1)%5)===0)boya();
   const J=S.J;if(J&&!J.bit&&Z===J.z&&J.haz){const d=Math.hypot(P.x-J.x,P.z-J.zz);if(d>13)giyap();else if(d>8&&!J.uz){J.uz=1;msg(`<b style="color:#e0d2b4">${T('Duruşma bitmedi.','The trial is not over.')}</b> ${T('Gidersen gıyabında hüküm verilir.','Leave, and you are judged in absence.')}`);}}
