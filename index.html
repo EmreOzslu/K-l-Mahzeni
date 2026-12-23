@@ -13113,6 +13113,52 @@ const ZAMAN700=(()=>{
  return S;
 })();
 
+/* 703 · Ucuz stil: arayüzde tek sayı değişince bütün sayfanın stili yeniden hesaplanmasın.
+   Sorun: gövdeye bağlı "body:has(#panel:not(.hide)) …" kuralları varken tarayıcı, sayfaya giren her yazı parçasında (altın, bekleme süresi,
+   görev satırı) gövdenin tamamını (~700 öğe × binlerce kural) baştan eşler. Ölçüm (4× yavaş işlemci): kare başına 58–82 ms, oyunun bütün JS'inden çok.
+   Çözüm: bu kurallar yüklemede aynı öncelikle sınıfa çevrilir: body:has(X) → body:is(.h703-n, <X ile aynı öncelikte, hiç eşleşmeyen seçici>).
+   Sonu "> *" olan :has kuralları da (çanta, karakter ekranı, sefer destesi) aynı yolla çevrilir.
+   Sınıfı karede bir, çizimden önce bakan tek döngü yazar (yalnız değişince). Görünüş aynıdır.
+   Ayrıca zaten olmayan sınıfı silmek / olanı eklemek artık öznitelik yazımı ve gözlemci uyandırmaz. Kapatma: ?c703=0 */
+const STIL703=(()=>{
+ const S={on:!/[?&]c703=0\b/.test(location.search),L:[],R:[],n:0,kalan:0};if(!S.on)return S;
+ {const T=DOMTokenList.prototype,r=T.remove,a=T.add;
+  T.remove=function(...k){for(const x of k)if(!x||this.contains(x))return r.apply(this,k);};
+  T.add=function(...k){for(const x of k)if(!x||!this.contains(x))return a.apply(this,k);};}
+ const ayir=s=>{const o=[];let d=0,q='',b=0;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c===q)q='';}else if(c==='"'||c==="'")q=c;else if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;else if(c===','&&!d){o.push(s.slice(b,i));b=i+1;}}o.push(s.slice(b));return o.map(x=>x.trim());};
+ const kapa=(s,i)=>{let d=0,q='';for(;i<s.length;i++){const c=s[i];if(q){if(c===q)q='';}else if(c==='"'||c==="'")q=c;else if(c==='(')d++;else if(c===')'&&!--d)return i;}return -1;};
+ /* seçici önceliği (kimlik, sınıf, etiket) */
+ const buyuk=L=>L.map(onc).reduce((m,x)=>m[0]-x[0]||m[1]-x[1]||m[2]-x[2]?((m[0]-x[0]||m[1]-x[1]||m[2]-x[2])>0?m:x):m,[0,0,0]);
+ function onc(s){const p=[0,0,0];for(let i=0;i<s.length;){const c=s[i],m=/^[\w\-\u0080-\uffff\\]+/.exec(s.slice(i+1));
+   if(c==='#'){p[0]++;i+=1+m[0].length;}else if(c==='.'){p[1]++;i+=1+m[0].length;}else if(c==='['){p[1]++;i=s.indexOf(']',i)+1;}
+   else if(c===':'){if(s[i+1]===':'){p[2]++;i+=2+(/^[\w-]+/.exec(s.slice(i+2))||[''])[0].length;continue;}
+    const ad=m[0];i+=1+ad.length;if(s[i]==='('){const e=kapa(s,i),ic=s.slice(i+1,e);i=e+1;if(/^(is|not|has)$/.test(ad)){const x=buyuk(ayir(ic));p[0]+=x[0];p[1]+=x[1];p[2]+=x[2];}else if(ad!=='where')p[1]++;}else p[1]++;}
+   else if(/[a-zA-Z]/.test(c)){p[2]++;i+=1+(m?m[0].length:0);}else i++;}
+  return p;}
+ /* kap: sınıfın yazılacağı öğeler (gövde ya da ":has(…) > *" kuralının çapası) */
+ function sinif(arg,kap){let o=S.L.find(x=>x.arg===arg&&x.kap===kap);if(!o){o={arg,kap,q:ayir(arg).map(x=>(/^[>+~]/.test(x)?':scope ':'')+x).join(','),c:'h703-'+S.L.length,v:false};document.body.querySelector(o.q);S.L.push(o);}return o;}
+ const bas=(s,i)=>{let b=i,k=0;for(;b>0;b--){const c=s[b-1];if(c===')'||c===']')k++;else if(c==='('||c==='['){if(!k)break;k--;}else if(!k&&/[\s,>+~]/.test(c))break;}return b;};
+ function parca(s){const hep=/[\s>+~]\*$/.test(s);let i=0;while((i=s.indexOf(':has(',i))>=0){
+   const b=bas(s,i),e=kapa(s,i+4),on=s.slice(b,i);if(e<0)break;let kap='';
+   if(/^body(?![\w-])/.test(on)||on.startsWith(':is(')&&ayir(on.slice(4,kapa(on,3))).every(x=>/^body(?![\w-])/.test(x)))kap='body';
+   /* sonu "> *" olan :has kuralı da bütün sayfayı kirletir */
+   else if(hep){if(on)kap=on;else if(s.slice(0,b).endsWith(':not(')){const n=b-5;kap=s.slice(bas(s,n),n);}if(!/^[#.][\w-]+$/.test(kap))kap='';}
+   if(!kap){i+=5;continue;}
+   const arg=s.slice(i+5,e).trim(),o=sinif(arg,kap),p=buyuk(ayir(arg)),yem='h703yok '.repeat(Math.max(0,p[2]-1))+(p[2]?'h703yok':'')+'#h703yok'.repeat(p[0])+'.h703yok'.repeat(p[1]);
+   const y=`:is(.${o.c}${yem?','+yem:''})`;s=s.slice(0,i)+y+s.slice(e+1);i+=y.length;}
+  return s;}
+ const cevir=s=>{const y=ayir(s).map(parca).join(',');return y.includes('.h703-')?y:null;};
+ function gez(R){for(const r of R){if(r.selectorText&&r.selectorText.includes(':has(')){try{const y=cevir(r.selectorText);if(y){const e=r.selectorText;r.selectorText=y;if(r.selectorText===e)S.kalan++;else{S.n++;S.R.push([r,e,r.selectorText]);}}}catch(x){S.kalan++;S.err=String(x);}}if(r.cssRules&&r.cssRules.length)gez(r.cssRules);}}
+ const G=new WeakSet();
+ S.tara=()=>{for(const s of document.styleSheets){if(G.has(s))continue;try{const R=s.cssRules;if(!R.length)continue;G.add(s);gez(R);}catch(e){G.add(s);}}S.yaz();};
+ S.yaz=()=>{const B=document.body;if(!B)return;for(const o of S.L){if(o.kap==='body'){const v=!!B.querySelector(o.q);if(v!==o.v){o.v=v;B.classList.toggle(o.c,v);}}
+  else for(const e of document.querySelectorAll(o.kap)){const v=!!e.querySelector(o.q);if(v!==e.classList.contains(o.c))e.classList.toggle(o.c,v);}}};
+ let ist=0;const iste=()=>{if(!ist){ist=1;queueMicrotask(()=>{ist=0;S.tara();});}};
+ const basla=()=>{S.tara();new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});let n=0;const f=()=>{requestAnimationFrame(f);S.yaz();if(++n%60===0)S.tara();};requestAnimationFrame(f);};
+ if(document.readyState==='complete')setTimeout(basla,0);else addEventListener('load',()=>setTimeout(basla,0));
+ return S;
+})();
+
 /* ================= ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx ================= */
 const NET={on:false,host:false,pid:0,peers:[],remote:{},pend:null,cosm:false,tg:null,tsnap:0,tps:0,hostKey:'',pup:false,name:''};
 'use strict';
@@ -14284,7 +14330,8 @@ function lens03(h,back,range=.9,tilt=.9){
  return {h:d*Math.sin(pitch),back:d*Math.cos(pitch)};
 }
 const wide03=lens03(13.8,7.6,.9*1.07*1.06*.81,.9*.94*.85),tall03=lens03(19,9,.9*.81,.9*.85);
-const phoneWide499=lens03(wide03.h,wide03.back,.85,.90);
+/* telefon: .85 idi; oyuncu isteğiyle kamera %14 geride */
+const phoneWide499=lens03(wide03.h,wide03.back,.85*1.14,.90);
 const tabletApple499=/iPad/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function lensForPlay499(view,small){
  return view===wide03&&small&&MOBILE&&!TV10&&!tabletApple499?phoneWide499:view;
@@ -22293,9 +22340,12 @@ const GSHOW=new WeakMap();
 function gVisible(el){if(!el||!el.isConnected)return false;if(el.classList.contains('hide'))return false;const cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden';}
 const GST=new WeakMap();
 function gScan(){for(const el of document.querySelectorAll(GSEL)){const v=gVisible(el);const was=GST.get(el);if(v&&!was){GSHOW.set(el,performance.now());el.classList.add('gwait');setTimeout(()=>el.classList.remove('gwait'),GUARD_MS);}GST.set(el,v);}}
-new MutationObserver(()=>gScan()).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style'],});
-for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gScan).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
-setInterval(gScan,100);
+/* gövde her değiştiğinde bütün pencerelerin stili okunuyordu (telefonda karenin üçte biri): artık işaret konur, tarama 100 ms'lik turda ya da dokunuştan hemen önce */
+let gKir=true;const gIste=()=>{gKir=true;};
+new MutationObserver(gIste).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style'],});
+for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gIste).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
+{let n=0;setInterval(()=>{if(gKir||++n>=5){n=0;gKir=false;gScan();}},100);}
+for(const ev of['pointerdown','touchstart','mousedown','keydown'])addEventListener(ev,()=>{if(gKir){gKir=false;gScan();}},true);
 function gBlocked(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;const s=GSHOW.get(el);if(s==null){gScan();return false;}return performance.now()-s<GUARD_MS;}
 for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mousedown'])addEventListener(ev,e=>{
  // Trusted keyboard/AT activation of a focused inventory filter is explicit, never a stray tap.
