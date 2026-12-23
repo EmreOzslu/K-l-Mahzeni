@@ -164,8 +164,8 @@
    ],
    [
     "kat",
-    8,
-    21
+    9,
+    31
    ],
    [
     "bekle",
@@ -177,7 +177,7 @@
    [
     "adim",
     60,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "ev",
@@ -186,7 +186,7 @@
    [
     "adim",
     45,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -199,7 +199,7 @@
    [
     "adim",
     14,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -217,7 +217,7 @@
    [
     "adim",
     8,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -226,7 +226,7 @@
    [
     "adim",
     30,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "ev",
@@ -235,7 +235,7 @@
    [
     "adim",
     3,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -244,7 +244,7 @@
    [
     "adim",
     30,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -646,7 +646,7 @@
    [
     "adim",
     60,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "ev",
@@ -655,7 +655,7 @@
    [
     "adim",
     45,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -668,7 +668,7 @@
    [
     "adim",
     14,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -686,7 +686,7 @@
    [
     "adim",
     8,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -695,7 +695,7 @@
    [
     "adim",
     30,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "ev",
@@ -704,7 +704,7 @@
    [
     "adim",
     3,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -713,7 +713,7 @@
    [
     "adim",
     30,
-    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext();P.ifr=1;Z.hazards.length=0;try{LAW712.S.k='';}catch(e){}"
    ],
    [
     "kare",
@@ -815,7 +815,8 @@
     "s",
     "return [AV954.S.err,P.av954]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "es3": {
   "ekran": "masa",
