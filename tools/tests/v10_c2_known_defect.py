@@ -15,7 +15,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*_):pass
 def digest(root):return hashlib.sha256((root/"index.html").read_bytes()).hexdigest()
 def signed(body):return dict(body,signature=hashlib.sha256(canonical(body)).hexdigest())
-def run(browser,root):
+def run(browser,root,startup_epoch=None):
     with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=root)) as srv:
         threading.Thread(target=srv.serve_forever,daemon=True).start()
         origin=f"http://127.0.0.1:{srv.server_port}/"
@@ -28,7 +28,7 @@ def run(browser,root):
             def console(m):
                 if stage["active"] and m.type=="error" and "onarım: mermi" in m.text and "reading 'x'" in m.text:stage["repair"]=True
             pg.on("console",console);pg.on("pageerror",lambda _:stage.__setitem__("page",stage["page"]+1))
-            pg.add_init_script(START)
+            pg.add_init_script(START if startup_epoch is None else f"Date.now=()=>{startup_epoch};\n"+START)
             pg.goto(origin+"index.html?lang=tr",wait_until="domcontentloaded",timeout=180000)
             pg.wait_for_function("()=>typeof __ev==='function'")
             ev=lambda s:pg.evaluate("s=>__ev(s)",s)
@@ -43,7 +43,10 @@ def run(browser,root):
             pg.wait_for_function("()=>__ev(\"Z?.sir714==='morwe'&&Z.lordArena\")")
             pg.wait_for_function("()=>{const e=document.querySelector('#kmWellLoad297');return !e||e.hidden}")
             stage["active"]=True
-            result=ev("(()=>{"+CLEAN+";c2Reset(105349);"+BATTLE+"})()")
+            battle=BATTLE
+            if startup_epoch is not None:
+                battle=battle.replace("return {before,after,directError};", "const loot=Z.ground.map(o=>({kind:o.kind,x:round(o.x),z:round(o.z),n:o.n??null,ck:o.ck??null,mk:o.mk??null,ot:o.ot??null,it:o.it?JSON.parse(JSON.stringify(o.it)):null}));const reward={gold:P.gold,xp:P.xp,mats:{...P.mats},cur:{...P.cur}};return {before,after,directError,loot,reward,uid:UID};")
+            result=ev("(()=>{"+CLEAN+";c2Reset(105349);"+battle+"})()")
             stage["active"]=False
             require(stage["page"]==0,"unexpected page error")
             result["nativeRepairError"]=stage["repair"]
@@ -62,17 +65,66 @@ def behavior(r):
     after=dict(r["after"]);after.pop("rng")
     return {"before":r["before"],"after":after,"directError":r["directError"],"nativeRepairError":r["nativeRepairError"]}
 
+def clocked_main(a,fixed,metadata):
+    # Freeze the synthetic clock before any game script initializes. 415's
+    # independent loot bucket captures the initial UID (Date.now) at module load.
+    # The native RNG, loot tables, reward decisions and game source are untouched.
+    require(not a.behavior_only,"clocked replay must use strict validation")
+    metadata=dict(metadata,schema=2,startup_epoch_ms=a.startup_epoch)
+    if a.record:require(a.old is not None,"clocked record needs exact historical checkout")
+    if a.replay:
+        with a.replay.open("rb") as f:raw=f.read(65537)
+        require(len(raw)<=65536,"trace too large")
+        def unique(pairs):
+            out={}
+            for k,v in pairs:
+                require(k not in out,"duplicate JSON key");out[k]=v
+            return out
+        saved=json.loads(raw,object_pairs_hook=unique)
+        require(isinstance(saved,dict) and set(saved)==set(metadata)|{"old","fixed"} and canonical({k:saved[k] for k in metadata})==canonical(metadata),"clocked trace metadata mismatch")
+        for r in (saved["old"],saved["fixed"]):
+            require(isinstance(r,dict) and set(r)=={"before","after","directError","loot","reward","uid","nativeRepairError","signature"} and r==signed({k:v for k,v in r.items() if k!="signature"}),"clocked trace signature mismatch")
+        old_check(saved["old"]);fixed_check(saved["fixed"]);reward_check(saved["old"],saved["fixed"])
+    chrome=os.getenv("KM_CHROMIUM") or os.getenv("KM_CHROME") or "/usr/bin/chromium"
+    with sync_playwright() as pw,pw.chromium.launch(executable_path=chrome,args=["--no-sandbox","--no-zygote","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as b:
+        old=None
+        if a.old:
+            oldroot=a.old.resolve()
+            require(digest(oldroot)==metadata["historical_build"],"expected exact historical build")
+            old=run(b,oldroot,a.startup_epoch);old2=run(b,oldroot,a.startup_epoch)
+            old_check(old);old_check(old2);require(old==old2,"clocked historical replay divergence")
+        first=run(b,fixed,a.startup_epoch);second=run(b,fixed,a.startup_epoch)
+        fixed_check(first);fixed_check(second)
+        require(first==second,"clocked fixed exact replay divergence")
+        if old:reward_check(old,first)
+        if a.replay:
+            require(first==saved["fixed"] and (old is None or old==saved["old"]),"clocked imported replay divergence")
+        if a.record:
+            result=dict(metadata,old=old,fixed=first)
+            require(len(canonical(result))<=65536,"record too large")
+            with a.record.open("x") as f:json.dump(result,f,indent=2)
+    print(json.dumps({"clocked":True,"startup_epoch_ms":a.startup_epoch,"historical_AA":bool(old),"fixed_AA":True,"full_rng_AA":True,"reward_parity":bool(old) or bool(a.replay),"rng":first["after"]["rng"],"uid":first["uid"],"signature":first["signature"]}))
+def old_check(r):
+    require(r["before"]==OLD_BEFORE,"clocked historical pre-state divergence")
+    a=dict(r["after"]);a.pop("rng")
+    expected=dict(OLD_AFTER);expected.pop("rng")
+    require(a==expected and r["directError"]=="NONE" and not r["nativeRepairError"],"clocked historical actual defect absent")
+def reward_check(old,new):
+    require(old["before"]==new["before"] and old["loot"]==new["loot"] and old["reward"]==new["reward"] and old["uid"]==new["uid"] and old["after"]["rng"]==new["after"]["rng"],"clocked old/fixed reward or RNG divergence")
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fixed",type=Path,required=True);p.add_argument("--old",type=Path)
     p.add_argument("--record",type=Path);p.add_argument("--replay",type=Path)
     p.add_argument("--behavior-only",action="store_true",help="explicitly allow RNG divergence; NOT proof of exact replay")
+    p.add_argument("--startup-epoch",type=int,choices=(1760000000000,1760000000001),help="pin synthetic pre-load Date.now; strict RNG and reward replay")
     a=p.parse_args()
     if a.record and a.replay:p.error("choose record or replay")
     if a.record and a.record.exists():p.error("record exists")
     fixed=a.fixed.resolve()
     metadata={"schema":1,"fixture":"morwe-projectile-index","hero":"cadi","level":47,"seeds":SEEDS,"actions":ACTIONS,"historical_commit":"4fc0d141c99727ed2543d0dd367cccfb3c99487f","historical_build":"6ba6d380cd29c70f9246d1287da41250ab039e15cbd1e0dae903f8ff53816a61","fixed_commit":"9f95cb04aba2d138c5eefd56be16d5d3c1a17c2f","fixed_build":digest(fixed),"behavior_only":a.behavior_only}
     require(metadata["fixed_build"]=="c4b975c34e5d68433b43619acbe81a7ab75cdde15e30591622e62059e60615c0","expected exact fixed build")
+    if a.startup_epoch is not None:return clocked_main(a,fixed,metadata)
     old=signed({"before":OLD_BEFORE,"after":OLD_AFTER,"directError":"NONE","nativeRepairError":False})
     if a.replay:
         with a.replay.open("rb") as f:raw=f.read(65537)
