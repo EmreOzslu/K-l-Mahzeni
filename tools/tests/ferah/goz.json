@@ -859,6 +859,10 @@
 60
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "once"
 ],
@@ -866,6 +870,10 @@
 "olc",
 "hud7",
 "return FERAH.hud(120)"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -909,6 +917,10 @@
 60
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "once"
 ],
@@ -916,6 +928,10 @@
 "olc",
 "hud7",
 "return FERAH.hud(120)"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -954,6 +970,10 @@
 "P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "ruh"
 ],
@@ -963,6 +983,10 @@
 [
 "bekle",
 1500
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1001,6 +1025,10 @@
 "P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "ruh"
 ],
@@ -1010,6 +1038,10 @@
 [
 "bekle",
 1500
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1048,6 +1080,10 @@
 "P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "ruh"
 ],
@@ -1057,6 +1093,10 @@
 [
 "bekle",
 1500
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1082,11 +1122,6 @@
 [
 "ev",
 "FERAH.zengin();return 1"
-],
-[
-"olc",
-"x:ors963",
-"return FERAH.gez(['x:ors963'],70)"
 ],
 [
 "olc",
@@ -1117,6 +1152,11 @@
 "olc",
 "npc:stash",
 "return FERAH.gez(['npc:stash'],70)"
+],
+[
+"olc",
+"x:ors963",
+"return FERAH.gez(['x:ors963'],70)"
 ]
 ]
 },
@@ -1154,6 +1194,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "inv"
 ],
@@ -1170,6 +1214,10 @@
 "olc",
 "tas set",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1190,6 +1238,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_hub26"
 ],
@@ -1206,6 +1258,10 @@
 "olc",
 "tas x:safe958",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1226,6 +1282,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_diary959"
 ],
@@ -1242,6 +1302,10 @@
 "olc",
 "tas x:sefer",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1262,6 +1326,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_kb961"
 ],
@@ -1278,6 +1346,10 @@
 "olc",
 "tas x:tezgah",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1298,6 +1370,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "npc_smith"
 ],
@@ -1314,6 +1390,10 @@
 "olc",
 "tas x:dikis870",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1334,6 +1414,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_board"
 ],
@@ -1350,6 +1434,10 @@
 "olc",
 "tas skills",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1375,11 +1463,6 @@
 [
 "ev",
 "FERAH.zengin();return 1"
-],
-[
-"olc",
-"x:ors963",
-"return FERAH.gez(['x:ors963'],70)"
 ],
 [
 "olc",
@@ -1410,6 +1493,11 @@
 "olc",
 "npc:stash",
 "return FERAH.gez(['npc:stash'],70)"
+],
+[
+"olc",
+"x:ors963",
+"return FERAH.gez(['x:ors963'],70)"
 ]
 ]
 },
@@ -1447,6 +1535,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "inv"
 ],
@@ -1463,6 +1555,10 @@
 "olc",
 "tas set",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1483,6 +1579,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_hub26"
 ],
@@ -1499,6 +1599,10 @@
 "olc",
 "tas x:safe958",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1519,6 +1623,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_diary959"
 ],
@@ -1535,6 +1643,10 @@
 "olc",
 "tas x:sefer",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1555,6 +1667,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_kb961"
 ],
@@ -1571,6 +1687,10 @@
 "olc",
 "tas x:tezgah",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1591,6 +1711,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "npc_smith"
 ],
@@ -1607,6 +1731,10 @@
 "olc",
 "tas x:dikis870",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1627,6 +1755,10 @@
 "return FERAH.tas()"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "x_board"
 ],
@@ -1643,6 +1775,10 @@
 "olc",
 "tas skills",
 "return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1672,6 +1808,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1685,6 +1825,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1692,6 +1836,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1721,6 +1869,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1734,6 +1886,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1741,6 +1897,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1770,6 +1930,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1783,6 +1947,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1790,6 +1958,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1819,6 +1991,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1832,6 +2008,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1839,6 +2019,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1868,6 +2052,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1881,6 +2069,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1888,6 +2080,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1917,6 +2113,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1930,6 +2130,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1937,6 +2141,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -1966,6 +2174,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -1979,6 +2191,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -1986,6 +2202,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -2015,6 +2235,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -2028,6 +2252,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -2035,6 +2263,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -2064,6 +2296,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -2077,6 +2313,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -2084,6 +2324,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
@@ -2113,6 +2357,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "giris"
 ],
@@ -2126,6 +2374,10 @@
 "temiz();P.hp=ST.maxHp"
 ],
 [
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
 "kare",
 "dovus"
 ],
@@ -2133,6 +2385,10 @@
 "adim",
 120,
 "temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
 ],
 [
 "kare",
