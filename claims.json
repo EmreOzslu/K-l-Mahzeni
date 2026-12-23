@@ -212,16 +212,6 @@
         "ops/cloudflare/account/target-resistance.mjs"
       ]
     },
-    "DOT-V10-C2-REAL": {
-      "agent": "codex",
-      "base": "9f95cb04aba2d138c5eefd56be16d5d3c1a17c2f",
-      "branch": "dot/v10-c2-real-defect",
-      "id": "dot-v10-c2-real-20261223",
-      "paths": [
-        "tools/tests/v10_c2_known_defect.py",
-        "docs/plan/not/V10-C2.md"
-      ]
-    },
     "FERAH-456": {
       "agent": "opus",
       "base": "8ee38cb89409fecd850fd3000f669fe21605b9d4",
