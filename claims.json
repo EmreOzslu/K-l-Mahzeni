@@ -419,6 +419,38 @@
         "src/css/99_n129.css",
         "tools/tests/pol45_panels_web.py"
       ]
+    },
+    "DOT-POL45-WORLD": {
+      "agent": "codex",
+      "base": "168ce00ba153a29015f834e4a7088fb85c48fe15",
+      "branch": "dot/pol45-world",
+      "id": "dot-pol45-world-20261223",
+      "paths": [
+        "src/js/x/114_harita.js",
+        "src/js/x/782_kasif.js",
+        "tools/tests/pol45_world.cjs"
+      ]
+    },
+    "DOT-POL45-CONTROLS": {
+      "agent": "codex",
+      "base": "168ce00ba153a29015f834e4a7088fb85c48fe15",
+      "branch": "dot/pol45-controls",
+      "id": "dot-pol45-controls-20261223",
+      "paths": [
+        "src/js/arayuz/11_pad.js",
+        "src/js/arayuz/31_padnav.js",
+        "src/js/arayuz/79_input.js",
+        "tools/tests/polish45_controls.cjs"
+      ]
+    },
+    "DOT-POL45-REPORT": {
+      "agent": "codex",
+      "base": "168ce00ba153a29015f834e4a7088fb85c48fe15",
+      "branch": "dot/pol45-report",
+      "id": "dot-pol45-report-20261223",
+      "paths": [
+        "docs/qa/polish45-2026-12-23.md"
+      ]
     }
   },
   "version": 1
