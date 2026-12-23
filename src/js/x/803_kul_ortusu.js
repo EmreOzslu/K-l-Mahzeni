@@ -77,24 +77,26 @@ void main(){float r=length(v),a=0.,e=0.,b=0.;
   /* iniş: kafes yere değince kül halka halka açılır */
   if(S.inis){const y=document.getElementById('kmWellLoad297');if(!(y&&y.getClientRects().length)&&(S.inis+=dt)>.35){S.inis=0;iz(P.x,P.z,9,9,Math.random()*6,2,1);}}
   const sp=Math.hypot(P.x-ox,P.z-oz)/Math.max(.008,dt);
-  if(!P.dead){if(sp>9&&sp<70){const a=Math.atan2(P.z-oz,P.x-ox),l=sp*dt;iz((P.x+ox)/2,(P.z+oz)/2,l*1.25+.35,.95,-a,3,.5);if(P.k803){P.k803.x=P.x;P.k803.z=P.z;}}else yuru(P,P.x,P.z,.36,.46,.13,.95);}
+  if(!P.dead){if(sp>9&&sp<70){const a=Math.atan2(P.z-oz,P.x-ox),l=sp*dt;iz((P.x+ox)/2,(P.z+oz)/2,l*1.25+.35,.95,-a,3,.5);if(P.k803){P.k803.x=P.x;P.k803.z=P.z;}}else yuru(P,P.x,P.z,.46,.5,.15,1);}
   ox=P.x;oz=P.z;
   /* yakındaki düşmanlar: sırayla, kare başına en çok 16 */
-  const E=z.enemies;let c=0;for(let i=0;i<E.length&&c<16;i++){const e=E[(S.say+i)%E.length];if(e.dead||Math.abs(e.x-P.x)>15||Math.abs(e.z-P.z)>12)continue;c++;const r=e.r||.4;if(SUR.test(e.t||''))yuru(e,e.x,e.z,.2,.24,r*.42,.8);else yuru(e,e.x,e.z,.3+r*(e.boss?.75:.28),.42+r*.35,.08+r*.24,.9);}S.say+=5;
+  const E=z.enemies;let c=0;for(let i=0;i<E.length&&c<16;i++){const e=E[(S.say+i)%E.length];if(e.dead||Math.abs(e.x-P.x)>15||Math.abs(e.z-P.z)>12)continue;c++;const r=e.r||.4;if(SUR.test(e.t||''))yuru(e,e.x,e.z,.2,.24,r*.42,.8);else yuru(e,e.x,e.z,.36+r*(e.boss?.8:.34),.46+r*.35,.09+r*.24,.95);}S.say+=5;
   /* yere yakın mermi külü yarar */
   for(let i=0;i<PROJ.length&&i<10;i++){const p=PROJ[i],m=p.m&&p.m.position;if(!m||m.y>1.7)continue;const q=p.k803;if(q){const dx=m.x-q[0],dz=m.z-q[1],d=Math.hypot(dx,dz);if(d>.5){if(d<3)iz((m.x+q[0])/2,(m.z+q[1])/2,d*1.3,.42,-Math.atan2(dz,dx),3,.42,p.el==='fire'?.34:0);q[0]=m.x;q[1]=m.z;}}else p.k803=[m.x,m.z];}
   if(L.length||S.q.length||S.tem)ciz(L);
  });
  if(!off){
- KG800.ekle('ust','float ko8=0.,ka8=0.;');
+ KG800.ekle('ust','float ko8=0.,ka8=0.,kr8=0.,kb8=0.;');
  KG800.ekle('renk',`#ifdef KUL803
 if(y8>.6&&d800[3].w>0.){vec2 p=w8.xz,q=abs(p-d800[2].xy);float n8=n678(p*.31+3.),m8=n678(p*1.55),f8=n678(p*8.),a8=smoothstep(.30,.66,n8*.62+m8*.38),dk=0.;vec4 k=vec4(0.);
  if(h8<.55&&max(q.x,q.y)<d800[2].w){vec2 u=p*d800[2].z;k=texture2D(k800,u);vec2 l=normalize(d800[1].xy-p+vec2(.01,-1.2));dk=texture2D(k800,u+l*.055*d800[2].z).r-k.r;}
  a8=clamp(a8*.72+.28+k.b*.5,0.,1.)*(1.-k.r*.96);
  vec3 c8=d800[3].xyz*(.70+.42*f8)*(1.+clamp(dk*1.9,-.62,1.15)+k.b*.55);
- diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.62*k.r),c8,a8*.90*d800[3].w);ka8=a8;ko8=k.g+d800[9].x*k.r*smoothstep(.45,.62,n678(p*2.3+9.))*.5;}
+ diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.62*k.r),c8,a8*.90*d800[3].w);ka8=a8;kr8=k.r;kb8=k.b*.9+clamp(dk*1.6,-.5,1.);ko8=k.g+d800[9].x*k.r*smoothstep(.45,.62,n678(p*2.3+9.))*.5;}
 #endif`);
- KG800.ekle('son',`if(ko8>.01)c6+=vec3(1.,.24,.035)*ko8*ko8*1.5+vec3(1.,.62,.22)*ko8*ko8*ko8*ko8*1.1;`);
+ /* 678 zemini fener rengine boyadıktan sonra: kül soluk ve açık, süpürülmüş taş koyu, kabaran kenar ışık alır */
+ KG800.ekle('son',`if(ka8+kr8>.01){float q8=dot(c6,vec3(.2126,.7152,.0722));c6=mix(c6,q8*vec3(1.09,1.,.90)*1.26,ka8*.62*d800[3].w);c6*=mix(1.,.40,smoothstep(.05,.8,kr8))*(1.+kb8*.75);}
+ if(ko8>.01)c6+=vec3(1.,.24,.035)*ko8*ko8*1.5+vec3(1.,.62,.22)*ko8*ko8*ko8*ko8*1.1;`);
  }
  return {S,on,iz,W,ciz,rt:()=>RT,get SC(){return SC;}};
 })();

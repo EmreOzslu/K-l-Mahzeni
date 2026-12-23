@@ -93,7 +93,7 @@ void main(){float d=vE.y,u=vE.x;vec2 b=vec2(u/.92,d/.46);b.x+=mod(floor(b.y),2.)
  float h=hs(i+vE.z*7.),hr=smoothstep(0.,.05,f.x)*smoothstep(1.,.95,f.x)*smoothstep(0.,.1,f.y)*smoothstep(1.,.9,f.y),lk=texture2D(tx,vec2(u,d)*.07).a;
  float x=mod(u+vE.z*3.,7.)-3.5,ks=3.1+(1.-sqrt(max(0.,1.-x*x/5.3)))*2.3,ic=step(abs(x),2.3)*smoothstep(ks-.06,ks+.06,d),ke=step(abs(x),2.75)*smoothstep(ks-.52,ks-.46,d)*(1.-ic);
  vec3 ta=vec3(.125,.122,.116)*(.5+.6*h)*mix(.3,1.,hr)*(.45+.9*lk);ta=mix(ta,vec3(.17,.162,.15)*(.7+.5*hs(vec2(floor(u*2.2),3.)))*(.6+.6*lk),ke*.8);
- float yan=vE.w>.5?.62:1.,is=exp(-d*.2);vec3 c=ta*(pus*6.5+vec3(.20,.13,.07)*is*is+dip*.13*smoothstep(3.,15.,d))*yan;
+ float yan=vE.w>.5?.62:1.,is=exp(-d*.2);vec3 c=ta*(pus*(6.5-2.*nf)+vec3(.20,.13,.07)*is*is*(1.-.45*nf)+dip*(.13+.42*nf)*smoothstep(3.-1.5*nf,15.,d))*yan;
  /* kemer içi: karanlık ve bazı gözlerde uzak bir fener */
  float pn=hs(vec2(floor((u+vE.z*3.)/7.),vE.z)),yi=exp(-(x*x*1.3+(d-5.2)*(d-5.2)*.8));c=mix(c,pus*.3+vec3(.62,.21,.05)*yi*step(.70,pn)*.16*(.88+.12*sin(t*6.+pn*40.)),ic);
  c=mix(c,hava(-d),1.-exp(-max(0.,d-1.2)*.085));float a=1.-smoothstep(9.,17.,d);
