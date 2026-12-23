@@ -422,6 +422,17 @@
         "src/js/ses/99zzz_snd12.js",
         "tools/tests/pol46_audio.cjs"
       ]
+    },
+    "DOT-POL46-WORLD": {
+      "agent": "codex",
+      "base": "521cacc298d6a6970040031e77548e3667506083",
+      "branch": "dot/pol46-world",
+      "id": "dot-pol46-world-20261223",
+      "paths": [
+        "src/js/paket/13_content.js",
+        "src/js/paket/99zzz_di15d.js",
+        "tools/tests/pol46_world.cjs"
+      ]
     }
   },
   "version": 1
