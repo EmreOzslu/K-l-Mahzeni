@@ -1,10 +1,10 @@
 /* 962 · Kuyu oltası: çıkrıktan kuyuya ip salınır. Basılı tut iner, bırak bekle; ip kıpırdadığında asıl. Kıpırtının ritmi ne geldiğini söyler: ağır ağır (eser), iki kısa tık (mektup), delice (yaratık).
    Çekerken ip gerilir; karşı koyarken bırakmazsan kopar. Yaratık çıkarsa kalede dövüşülür: yalnız o dövüş sürerken kale zindan kuralıyla işler, halk kaçışır, ölüm yoktur (düşersen geri kaçar).
    İp sayısı 3; yeni bir mahzen katına her inişte biri geri gelir, yani olta mahzenin yerini tutmaz. Ganimet: bir düz eşya, ya da kat gelirinin dörtte biri kadar altın.
-   Kayıt: P.olta962={ip,es:[eser],mk:okunan mektup,n}. Ortak oyunda yaratık çıkmaz. Kapatma: ?c962=0 */
+   Kayıt: P.olta962={ip,es:[eser],mk:okunan mektup,n}. Ortak oyunda yaratık çıkmaz. Kapatma: ?c992=0 */
 PERSIST.push('olta962');
 const OLTA962=(()=>{
- const T=KB961.T,AK=acik710(962)&&KB961.A!=null,V=T('kulaç','fathoms');
+ const T=KB961.T,AK=acik710(992)&&KB961.A!=null,V=T('kulaç','fathoms');
  const R0=()=>{let r=P.olta962;if(!r||typeof r!=='object')r=P.olta962={};if(!(r.ip>=0))r.ip=3;if(!Array.isArray(r.es))r.es=[];r.mk=r.mk|0;r.n=r.n|0;return r;};
  const ipMax=()=>R0().es.length>=ESER.length?4:3;
  /* ---------- eserler: ilk yılların buluntuları (HIKAYE_KUYU) ---------- */

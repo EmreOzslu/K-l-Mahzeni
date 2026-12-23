@@ -1,9 +1,9 @@
 /* 963 · Örste ritim: Demirhane'deki örste eşyanı kendin döversin. Notalar soldaki kor çizgiye gelince vur; çekiç de vuruştan önce kalkar, yani ses kapalıyken de gözle çalınır.
    Üç ezgi üç ayrı iz bırakır (Ağır Dövüş, Koşan Çekiç, Aksak Ağıt). Her vuruş eşyanın yüzünde bir nokta olur ve orada kalır; hepsi kusursuzsa iz altın olur ve dövenin adını taşır.
    Eşya başına tek iz: daha iyisi eskisinin yerine geçer, daha kötüsü hiçbir şeyi bozmaz. Eşya zarar görmez, yalnız ücret gider (Tavlama ile aynı ölçü).
-   Kayıt: eşyanın üstünde iz963={r,l,k,v,p,a}; el alışkanlığı SET.ors963. Kare işi yalnız örs açıkken. Kapatma: ?c963=0 */
+   Kayıt: eşyanın üstünde iz963={r,l,k,v,p,a}; el alışkanlığı SET.ors963. Kare işi yalnız örs açıkken. Kapatma: ?c993=0 */
 const ORS963=(()=>{
- const T=KB961.T,AK=acik710(963),EZ={
+ const T=KB961.T,AK=acik710(993),EZ={
   agir:{n:T('Ağır Dövüş','The Heavy Beat'),d:T('Yavaş ve sert. Güç ya da can bırakır.','Slow and hard. Leaves strength or life.'),bpm:84,p:'x.x.x.x.x.xxx...x.x.x.x.x.xxx...x.x.x.x'},
   kosan:{n:T('Koşan Çekiç','The Running Hammer'),d:T('Hızlı ve düz. Çeviklik ya da iyileşme bırakır.','Quick and even. Leaves speed or recovery.'),bpm:116,p:'x.x.xxx.x.x.xxx.xxx.x.x.x.x.xxx.'},
   aksak:{n:T('Aksak Ağıt','The Limping Dirge'),d:T('Ayağı topal. Kritik ya da direnç bırakır.','It walks with a limp. Leaves criticals or resistance.'),bpm:98,p:'x..x..x.x..x..x.x..x.xx.x..x..x.x..x.xx.'}};

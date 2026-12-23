@@ -13,4 +13,4 @@ Dal: `claude/esya-kale-960`. Emre'nin 23 Aralık'taki 25 önerisinden 19–25.
 | 967 | 20 | Duyunu takas et | Kuyu Başı → Duyunu takas et. Renk, ses ya da yön; beş kat güç, sonra duyu geri gelir |
 | 968 | 24 | Kendi tezgâhın | Çarşı'nın önündeki kırmızı çizgili tezgâh (2. kattan sonra). Altı eşya seç, alıcılarla pazarlık et; her inişten sonra bir kez |
 
-**Kapatma** `?c96N=0`; 961 kapanınca kuyudaki üç iş de gider. `?c962=0` ve `?c963=0` aynı numarayı taşıyan Sefer Hazırlığı ile Kale Rehberini de kapatır. **Sınama** `node tools/tests/kale961.cjs [olta|ors|vitray|silah|dilek|duyu|tezgah]`.
+**Kapatma** `?c96N=0`; 961 kapanınca kuyudaki üç iş de gider. Oltanın anahtarı `?c992=0`, örsünki `?c993=0` (962 ve 963 Sefer Hazırlığı ile Kale Rehberinindir). **Sınama** `node tools/tests/kale961.cjs [olta|ors|vitray|silah|dilek|duyu|tezgah]`.
