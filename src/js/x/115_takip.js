@@ -4,7 +4,7 @@
    2–3. satır bitmemiş günlük görevler. Satıra dokununca 10b_click yol bulucusuyla oraya yürünür (x114 mapGo114).
    Başlık dokunuşu eski gibi katlar/açar. Mobilde de görünür (küçük, haritanın altında; hud16 çözücüsü iter).
    60 FPS: DOM yalnız metin değişince yazılır; hedef/mesafe saniyede 2 kez hesaplanır, keşif kenarı yalnız dokununca (BFS). */
-const TK115={acc:0}
+const TK115={acc:0,visit:null,queue:null}
 PERSIST.push('tk115')
 function tkGoal115(){if(!Z)return null
 try{const g=typeof navGoal11==='function'?navGoal11(Z):null
@@ -14,28 +14,35 @@ if(Z.kind==='dungeon')return {k:'explore',n:t18('Çıkışı bul · keşfet','Fi
 return null
 }
 /* en yakın keşif kenarı: görülmüş zeminden, görülmemiş zemine komşu kare (BFS, yalnız dokununca) */
-function tkFrontier115(){if(!Z||!Z.grid||!Z.seen)return null
- const W=Z.W,H=Z.H,g=Z.grid,s=Z.seen,st=Math.floor(P.z)*W+Math.floor(P.x)
+function tkFrontier115(){if(!Z||!Z.grid||!Z.seen||!P||P.dead)return null
+ const W=Z.W,H=Z.H,g=Z.grid,s=Z.seen,n=W*H,st=Math.floor(P.z)*W+Math.floor(P.x)
+ if(!Number.isSafeInteger(n)||n<=0||g.length<n||s.length<n)return null
  if(!Number.isFinite(P.x)||!Number.isFinite(P.z)||P.x<0||P.z<0||P.x>=W||P.z>=H||g[st]!==0)return null
- const seen=new Uint8Array(W*H),q=new Int32Array(W*H)
+ // Bounded shared scratch: retain one normal floor's queue and clear only
+ // visitation. Oversized modded floors use temporary storage instead.
+ const cached=n<=262144
+ if(cached&&(!TK115.visit||TK115.visit.length<n)){TK115.visit=new Uint8Array(n);TK115.queue=new Int32Array(n)}
+ const seen=cached?TK115.visit:new Uint8Array(n),q=cached?TK115.queue:new Int32Array(n),steps=[1,-1,W,-W]
+ if(cached)seen.fill(0,0,n)
  let h=0,t=0
 q[t++]=st
 seen[st]=1
 while(h<t){const k=q[h++],x=k%W,y=(k-x)/W
-if(h>1){for(const d of [1,-1,W,-W]){const n=k+d
+if(h>1){for(const d of steps){const n=k+d
 if(n>=0&&n<W*H&&g[n]===0&&!s[n]&&Math.abs((n%W)-x)<=1)return {x:x+.5,z:y+.5}}}
-for(const d of [1,-1,W,-W]){const n=k+d
+for(const d of steps){const n=k+d
 if(n<0||n>=W*H||seen[n]||g[n]!==0||!s[n]||Math.abs((n%W)-x)>1)continue
 seen[n]=1
 q[t++]=n}}
 return null
 }
-function tkGo115(kind){const go=(x,z)=>{if(typeof mapGo114==='function')mapGo114(x,z)
+function tkGo115(kind){if(!P||P.dead||!Z||MODE!=='play')return
+ const go=(x,z)=>{if(typeof mapGo114==='function')mapGo114(x,z)
 else{CLK.kind='move'
 setGoal(x,z)}}
  const G=tkGoal115()
 if(kind==='q'){/* günlük görev: zindanda en yakın görülen düşmana ya da hedefe, kalede Geçit Taşı'na */
-if(Z.kind==='dungeon'&&Z.enemies){let b=null,bd=1e9
+if(Z.kind==='dungeon'&&Z.enemies&&Z.seen){let b=null,bd=1e9
 for(const e of Z.enemies){if(e.dead||e.ally||e.hidden||e.gone||!Number.isFinite(e.x)||!Number.isFinite(e.z)||e.x<0||e.z<0||e.x>=Z.W||e.z>=Z.H)continue
  const k=Math.floor(e.z)*Z.W+Math.floor(e.x)
 if(!Z.seen[k])continue
@@ -49,8 +56,9 @@ if(f)return go(f.x,f.z)
 try{msg(t18('Bilinen keşif yolu bulunamadı','No known exploration route'))}catch(e){}
 }
 function tkRows115(){const G=tkGoal115()
- const L=P.qd&&P.qd.L?P.qd.L.filter(q=>!q.done).slice(0,G?2:3):[]
- const done=P.qd&&P.qd.L?P.qd.L.filter(q=>q.done).length:0
+ const max=G?2:3,L=[]
+ let done=0
+ if(P&&P.qd&&Array.isArray(P.qd.L))for(const q of P.qd.L){if(!q)continue;if(q.done)done++;else if(L.length<max)L.push(q)}
  const dd=G&&G.k==='goal'?Math.round(Math.hypot(G.x-P.x,G.z-P.z)/5)*5:0
  const h=(G?`<div class="tk115 g" data-tk115="g"><span>${G.k==='goal'?'➤':'◌'} ${G.n}</span><small>${G.k==='goal'?dd+' m':'…'}</small></div>`:'')
  +L.map(q=>`<div data-tk115="q"><span>${esc(q.n.replace('{x}',q.x))}</span><i style="width:${Math.round(q.p/q.x*100)}%"></i><small>${q.p}/${q.x}</small></div>`).join('')
