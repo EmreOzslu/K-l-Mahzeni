@@ -5480,6 +5480,8 @@ html:root body #hud #slots#slots .hs.empty:has(.gl982) .lkv{z-index:1;text-shado
 .delta637 .deltaList637 strong{font-size:1.25em}
 .delta637 .deltaList637 .gain637 strong::before{content:'▲ ';font-size:.7em;color:#99dfb8}
 .delta637 .deltaList637 .ck982.az strong::before{content:'▼ ';font-size:.7em;color:#ff9d88}
+/* kısa pencerede (fareyle) olay yazısı kürenin ve panel düğmelerinin üstüne binmesin */
+@media (max-height:480px){html:root body.hud-pc #lootlog#lootlog{top:140px!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;max-width:30vw!important}}
 
 /* MY98 · Her yerde Cinzel (çevrimdışı gömülü) · mobilde arayüz metni %75 · Konsey senedi yazısı yok (src/js/x/98_mobilyay.js) */
 @font-face{font-family:'KMCinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/cinzel-latin.woff2) format('woff2');
