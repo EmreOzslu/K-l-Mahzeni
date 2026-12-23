@@ -1,0 +1,18 @@
+[
+"python3 -u tools/tests/ferah_profil.py 1,0",
+"python3 -u tools/tests/ferah_profil.py 6",
+"python3 -u tools/tests/ferah_profil.py 8,13",
+"python3 -u tools/tests/ferah_profil.py 4,12",
+"KM_SIZ=1 python3 -u tools/tests/ferah_profil.py 23",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k1",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k4",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k6",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k8",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k12",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k13",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k23",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k40",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json boss",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json gunduz",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json gece"
+]
