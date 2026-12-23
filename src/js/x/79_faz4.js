@@ -60,6 +60,6 @@ const ACC79=[
  (h,c,M)=>{for(const s of[-1,1]){const m=new THREE.Mesh(new THREE.ConeGeometry(.05,.5,6),M(0x2a2420));m.position.set(s*.1,.32,-.06);m.rotation.set(-.5,0,-s*.25);h.add(m);}}];
 function hash79(s){let h=7;s=String(s||'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 XTICK.push(()=>{const n=performance.now();if(n<AC79.t||!Z||!Z.enemies)return;AC79.t=n+700;
- for(const e of Z.enemies){if(!e||!e.boss||e.acc79||!e.rig||e.dead)continue;e.acc79=1;const r=e.rig,h=r.head,c=r.chest||r.body;if(!h&&!c)continue;
+ for(const e of Z.enemies){if(!e||!e.boss||e.acc79||!e.rig||e.dead)continue;e.acc79=1;const r=e.rig,h=r.head,c=r.chest||r.body;if(!h&&!c)continue;if(r.p760)continue;/* yontulmuş gövdenin tacı ve takısı kendinden (763): eski ölçülü rastgele halka başının üstünde boşta kalıyordu */
   const hs=hash79(e.t||(e.d&&e.d.n));const pick=[hs%20,(hs>>3)%20,(hs>>7)%20];const used=new Set();
   for(const i of pick){if(used.has(i))continue;used.add(i);try{ACC79[i](h||c,c||h,acMat79);}catch(x){}}}});
