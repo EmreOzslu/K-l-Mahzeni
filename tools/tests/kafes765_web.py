@@ -42,7 +42,7 @@ async def main():
             print('durum', await ev("JSON.stringify({PANEL,NPCK,cls:document.getElementById('panel').className,son:!!KAFES765.U.son,k:document.querySelectorAll('#panel [data-k765]').length,mod:MODE,kat:Z.kind,g:guestNet()})"))
             await ev("window.__iz=[];(()=>{const c=closePanel;closePanel=function(){__iz.push('kapat '+(new Error().stack||'').split('\\n').slice(2,5).map(x=>x.trim().slice(0,70)).join(' < '));return c.apply(this,arguments);};const n=openNpc;openNpc=function(k){__iz.push('aç '+k+' '+(new Error().stack||'').split('\\n').slice(2,4).map(x=>x.trim().slice(0,70)).join(' < '));return n.apply(this,arguments);};})();1")
             for i in range(12 if EK == 'masa' else 2):
-                o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');e.click();return [!!a,!!__ev('KAFES765.U.sec')]}"); await pg.wait_for_timeout(350)
+                o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');let say=0,p='';e.addEventListener('click',()=>say++);const oc=!!e.onclick,di=e.disabled;const er=x=>{p=x.message};addEventListener('error',er);e.click();removeEventListener('error',er);return [!!a,!!__ev('KAFES765.U.sec'),{oc,di,say,p,n:document.querySelectorAll('.k765as').length,s:__ev('KAFES765.U.son&&KAFES765.U.son[0].isConnected')}]}"); await pg.wait_for_timeout(350)
                 n = await pg.evaluate("()=>[!!__ev('KAFES765.U.sec'),document.querySelectorAll('#panel .k765l').length]")
                 if o[0] == o[1] or n[0] != o[1] or n[1] != int(o[1]): bad.append(f'taş listesi {i}: {o} {n}')
             print('iz', await ev('JSON.stringify(__iz)'))
