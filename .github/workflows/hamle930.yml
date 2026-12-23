@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - id: a
-        run: echo "ad=$(jq -c '[to_entries[]|select(.value.kapali|not)|.key]' tools/tests/hamle930.json)" >> "$GITHUB_OUTPUT"
+        run: echo "ad=$(jq -c '[to_entries[]|select(.value.kapali|not)|.key]' tools/tests/hamle930/goz.json)" >> "$GITHUB_OUTPUT"
   goz:
     needs: liste
     if: needs.liste.outputs.ad != '[]'
@@ -36,4 +36,4 @@ jobs:
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Dene
         env: { AD: '${{ matrix.ad }}' }
-        run: python3 tools/build.py | tail -1 && timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/hamle930.json "$AD" qa_out
+        run: python3 tools/build.py | tail -1 && timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/hamle930/goz.json "$AD" qa_out
