@@ -50813,7 +50813,7 @@ const TRACE271=(()=>{
   }
   a.m.visible=j>0;
   if(j){
-   a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
+   a.pos.updateRange.offset=0;a.pos.updateRange.count=j*3;a.uv.updateRange.offset=0;a.uv.updateRange.count=j*2;a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
    a.m.material.uniforms.tint.value.setHex(typeof CMB750==='undefined'?pigment[current.kind]:CMB750.izRengi(pigment[current.kind]));/* 740: nadirlik rengi */
    a.m.material.uniforms.punch.value=current.confirmed?.38+(current.fin?.92:.58)*Math.max(0,1-(T-current.impact)/.16):.12;
   }
