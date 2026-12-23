@@ -815,5 +815,3 @@
 | `x/916_gok_olay.js` | 916 · V4-05'in eksik iki parçası (gece 9/10). | 6 |
 | `x/918_gece_gunduz.js` | 918 · Kasabada gece ve gündüz (gece 10/10): halkın günlük programını süren saat (clk29, 24 dk'lık gün) artık gökte de görünür. | 2 |
 | `x/920_yenilik.js` | 920 · Gece paketinin yenilikler notu: sürüm rozetine dokununca açılan listeye en üste "Gök ve Kor" bölümü eklenir (27_v103'e dokunmadan). | 2 |
-| `x/940_ara_kat.js` | 940 · Ara katlar: iki katın arasında kalan, numarası olmayan yerler. Aşağı inerken yol bazen kesilir ve olay orada geçer: | 8 |
-| `x/941_kafes_pususu.js` | 941 · Kafes Pususu: büyük yük kafesi iki katın arasında durur. Kuyunun duvarı akmayı keser, zincirler gerilir, aşağıdan tırmananlar gelir. | 13 |

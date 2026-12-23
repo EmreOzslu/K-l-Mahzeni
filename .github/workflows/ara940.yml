@@ -34,6 +34,7 @@ jobs:
           pip install -q playwright pillow
           python -m playwright install --with-deps chromium
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - run: python3 tools/build.py
       - name: Dene
         env: { AD: '${{ matrix.ad }}' }
-        run: timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/ara940/goz.json "$AD" qa_out
+        run: timeout 1000 python3 -u tools/tests/ara940/goz.py tools/tests/ara940/goz.json "$AD" qa_out
