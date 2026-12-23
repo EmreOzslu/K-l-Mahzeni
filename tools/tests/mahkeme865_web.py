@@ -10,20 +10,23 @@ def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
 SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf)SAH866.kare(.033);}};"
 def bas(s): return fn("const b=document.querySelector('#rcO %s');if(!b)return 0;b.click();return 1"%s)
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban,ar:m.ar,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz,bit:MAH865.S.J&&MAH865.S.J.bit,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
+def oda():
+    """yakını boşalt, üç ölü say, odadan odaya gezip mahkemenin kurulduğu yeri bul"""
+    return fn(SK+"__tohum(5);sk(3);MAH865.S.kk=3;MAH865.S.tot=60;for(const r of Z.rooms.slice(1)){if(r===Z.exitRoom)continue;const q=freeSpot(Z,(r.cx??(r.x+r.w/2|0))+.5,(r.cy??(r.y+r.h/2|0))+1.5);git(q.x,q.z);for(const e of Z.enemies.slice())if(Math.hypot(e.x-q.x,e.z-q.z)<17){e.dead=9;e.rig.root.visible=false;}document.querySelectorAll('.xdoor').forEach(x=>x.remove());modalClose();BOON_OPEN=false;sk(14);if(SAH866.S.J)return [Z.rooms.indexOf(r),r.w,r.h];}return null")
 def bekle_kur():
-    fn(SK+"__tohum(5);sk(75);return 1")
-    for _ in range(14):
+    print('ODA',oda(),flush=True)
+    for _ in range(7):
         d=dur()
-        if d['haz']: return d
-        fn(SK+"document.querySelectorAll('.xdoor').forEach(x=>x.remove());sk(20);return 1")
+        if d['haz'] or not d['sah']: return d
+        fn(SK+"sk(20);return 1")
     return dur()
 def tikla_it(): fn("const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1")
 if MOD=='kare':
     kat=katlar[0];hazirla();ev(f"enterFloor({kat},{A('tohum','11')});1")
     pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=120000);pg.wait_for_timeout(600);dondur();ev("tam();1")
-    F=[];fn(SK+"__tohum(5);sk(76);return 1")
+    F=[];print('ODA',oda(),flush=True)
     for i in range(6): F.append((f'yuksel {i}',kare()));fn(SK+"sk(14);return 1")
-    d=bekle_kur();ok('mahkeme kuruldu',bool(d['haz']),json.dumps(d,ensure_ascii=False)[:900]);levha('yuksel',F)
+    d=dur();ok('mahkeme kuruldu',bool(d['haz']),json.dumps(d,ensure_ascii=False)[:900]);levha('yuksel',F)
     print('BİLGİ',fn("render();const i=renderer.info;const a=i.render.calls,b=i.render.triangles;SAH866.S.g.visible=false;render();const c=i.render.calls,e=i.render.triangles;SAH866.S.g.visible=true;return JSON.stringify({cagri:a,mahkeme:a-c,ucgen:b-e,L:SAH866.S.L.map(f=>[f.e.t,f.bo,f.boy])})"),flush=True)
     tikla_it();fn(SK+"sk(20);return 1");tek('1_yargic')
     for i in range(3): bas('[data-n]');fn(SK+"sk(30);return 1");tek(f'2_tanik{i+1}')
@@ -52,7 +55,7 @@ if MOD=='kural':
     gec();bas('[data-s="0"]');d=dur();ok('boyun: mühür',d['ban'] and d['ban']['k']==[K1] and d['ban']['kat']==6,str(d['ban']));bas('[data-n]');fn(SK+"sk(12);return 1")
     ok('beceri atılamıyor',fn("tam();P.mah865&&0;"+SK+"sk(9);P.mp=ST.maxMp;const a=useSkill(1);return a")in(False,None));ok('ikinci beceri atılıyor',fn(SK+"P.busy=0;P.mp=ST.maxMp;const a=useSkill(2);sk(5);return a") is True)
     ok('düğmede kemik',fn("return !!document.querySelector('#s1.muh865 .mu865')&&!document.querySelector('#s2.muh865')"))
-    coz();ev("enterFloor(6,22);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.seed===22\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();fn(SK+"sk(90);return 1");d=dur();ok('aynı kata dönünce sürüyor',bool(d['ban']) and d['cds'].get(K1,0)>50,str(d['ban']))
+    coz();ev("enterFloor(6,22);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.seed===22\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();fn(SK+"sk(20);return 1");d=dur();ok('aynı kata dönünce sürüyor',bool(d['ban']) and d['cds'].get(K1,0)>50,str(d['ban']))
     coz();ev("enterFloor(7,23);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===7\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();fn(SK+"sk(90);return 1");d=dur();ok('sonraki katta kalktı, ödül var',not d['ban'] and d['ar'] and d['ar']['k']==K1 and d['cds'].get(K1,0)<1,str([d['ban'],d['ar'],d['cds']]))
     ok('%30 sert',fn("tam();const s=skillInst(P.load[1]);const C={m:1};ON.emit('preHit',{dead:0,p865:0},s,C);return C.m")>=1.29);coz()
     # 3 yanlış ad
@@ -68,7 +71,7 @@ if MOD=='kural':
     # 7 olmaması gereken yerler
     for kat in (5,10,2):
         d=tur(kat,71+kat);ok(f'{kat}. katta mahkeme yok',not d['haz'] and not d['sah']);coz()
-    hazirla();fn("P.mah865.r.n=20;return 1");ev("enterFloor(13,77);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===13\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();fn(SK+"sk(120);return 1");ok('az ölüyle mahkeme yok',not dur()['sah']);coz()
+    hazirla();fn("P.mah865.r.n=20;return 1");ev("enterFloor(13,77);1");pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===13\")&&"+W,timeout=120000);pg.wait_for_timeout(500);dondur();oda();ok('az ölüyle mahkeme yok',not dur()['sah']);coz()
     # 8 kayıt
     fn("MAH865.muhurle({k:[P.load[1]],odul:1});save();return 1");ok('kayda yazıldı',fn("const q=JSON.parse(localStorage.getItem(SAVEK)||'{}');return !!(q.mah865&&q.mah865.ban)"))
     # 9 tanık denetimi: 400 rastgele kayıtta tek yalan, yalan kayıtla çelişir
@@ -78,8 +81,8 @@ if MOD=='yer':
     for kat in katlar:
         for t in (3,17,29):
             ev(f"enterFloor({kat},{t});1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}&&Z.seed==={t}\")&&"+W,timeout=120000);pg.wait_for_timeout(1300)
-            q=fn("const t=performance.now0?performance.now0():0,y=SAH866.yer(Z);return JSON.stringify([y&&y.o,(performance.now0()-t).toFixed(1),Z.rooms[0].w,Z.rooms[0].h])");n+=1;v+=q[1:5]!='null';print('YER',kat,t,q,flush=True)
-    print('YER ORAN',v,n);ok('yer oranı en az %60',v>=n*.6)
+            dondur();q=json.loads(fn("let n=0,ok=0,kk=0,mx=0;for(const r of Z.rooms.slice(1)){if(r===Z.exitRoom)continue;const q=freeSpot(Z,(r.cx??(r.x+r.w/2|0))+.5,(r.cy??(r.y+r.h/2|0))+1.5);P.x=q.x;P.z=q.z;const t=performance.now0(),y=SAH866.yer(Z);mx=Math.max(mx,performance.now0()-t);n++;if(y){ok++;if(y.o<1)kk++;}}return JSON.stringify([ok,n,kk,+mx.toFixed(1)])"));coz();n+=1;v+=q[0]>=2;print('YER',kat,t,q,flush=True)
+    print('YER ORAN',v,n);ok('katların %85inde en az iki oda uygun',v>=n*.85)
 '''
 K=K[:i]+'    exec(compile(SAHNE_KOD,"mahkeme865","exec"))'+K[j:]
 sys.argv[0]=os.path.join(B,'sabah830_web.py')

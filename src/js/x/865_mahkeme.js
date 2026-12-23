@@ -1,6 +1,6 @@
 /* 865 · Kemik Mahkemesi: öldürdüklerin seni yargılar, en çok kullandığın beceri bir kat susar.
-   Oyun boyunca nasıl dövüştüğün tutulur (hangi beceri kaç kez, uzak mı yakın mı, iksir, takla, pusu, tür tür ölüler). Yeterince ölü birikince inilen katın
-   girişinde kemikten bir mahkeme yükselir: kürsüde en güçlü kurbanın, üç tanık, her ölü için bir kafatası. Tanıkların ikisi doğru, biri yalan söyler;
+   Oyun boyunca nasıl dövüştüğün tutulur (hangi beceri kaç kez, uzak mı yakın mı, iksir, takla, pusu, tür tür ölüler). Yeterince ölü birikince, katın
+   ilk dövüşlerinden biri bitip ortalık susunca temizlediğin odanın zemininden kemikten bir mahkeme yükselir: kürsüde en güçlü kurbanın, üç tanık, her ölü için bir kafatası. Tanıkların ikisi doğru, biri yalan söyler;
    sözler gerçek kayıttan kurulur. Üç savunma var:
      boyun eğ       · beceri bu kat mühürlü, sonraki 3 kat %30 sert döner
      yalancıyı bul  · doğru: ceza katın yarısında biter, yalancı eşya bırakır · yanlış: ikinci becerin de mühürlenir
@@ -24,12 +24,12 @@ const MAH865=(()=>{
  ON.add('preHit',(e,s,C)=>{if(e.p865===undefined)e.p865=e.aggro?0:1;if(s.pk){let b='phys',v=0;for(const q of EL)if((s.pk[q]||0)>v){v=s.pk[q];b=q;}e.e865=b;}
   const a=P.mah865&&P.mah865.ar;if(a&&s.key===a.k)C.m*=1.3;},0,'mah865');
  ON.add('kill',e=>{
-  if(!say())return;const J=S.J;
+  if(!say())return;S.kk=(S.kk||0)+1;S.sus=0;const J=S.J;
   if(J&&J.yar===e){yargicDustu(e);return;}
   if(e.ally||e.owner||e.dummy||e.pvp||e.net&&!NET.host)return;const m=K(),b=m.ban;
   if(b){b.say=(b.say||0)+1;if(b.kat===Z.floor&&b.yari&&b.say>=b.yari||Z.floor<b.kat&&b.say>=40)kaldir('yari');}
   if(e.summon)return;const r=m.r;r.n++;const el=e.e865||'phys';r.e[el]++;if(e.p865)r.pu++;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d>5)r.uz++;else if(d<3)r.yk++;
-  if(ENEMY[e.t]&&!e.boss){const q=r.t[e.t]||(r.t[e.t]=[0,el]);q[0]++;q[1]=el;const g=(e.rar||0)*100+(e.lord?500:0)+(Z.floor|0);if(!r.y||g>=r.y.g)r.y={t:e.t,n:duz(e.rar>0||e.lord?e.name:ENEMY[e.t].n),f:Z.floor|0,g,e:el};}
+  if(ENEMY[e.t]&&!e.boss){const q=r.t[e.t]||(r.t[e.t]=[0,el]);q[0]++;q[1]=el;const g=(e.rar||0)*100+(e.lord?500:0)+(Z.floor|0);if(!r.y||g>=r.y.g)r.y={t:e.t,n:duz(e.rar>0||e.lord?e.name:ENEMY[e.t].n).replace(/^.*?·\s*/,''),f:Z.floor|0,g,e:el};}
   const n=performance.now();S.zl.push(n);while(S.zl.length&&n-S.zl[0]>1100)S.zl.shift();r.zn=Math.max(r.zn,S.zl.length);
  },0,'mah865');
  /* ---- tanık sözleri: [aile, doğruysa (ağırlık, söz), yalansa (ağırlık, söz)]. Yalan, kayıtla açıkça çelişen sözdür: oynayan bilir ---- */
@@ -83,7 +83,7 @@ const MAH865=(()=>{
   if(S.J&&!S.J.bit)giyap();S.J=null;
   if(yk){m.sk=Z.floor;m.ara++;if(m.ar&&--m.ar.n<1)m.ar=null;}
   if(m.ban&&Z.floor>m.ban.kat)after(2.2,()=>kaldir());
-  S.t=uygun(Z)&&sirasi()?2.4:0;
+  S.t=uygun(Z)&&sirasi()?1:0;S.sus=0;S.kk=0;S.tot=0;
  },40,'mah865');
  /* ---- duruşma ---- */
  function kurul(z,zorla){if(typeof SAH866==='undefined')return null;const m=K(),y=SAH866.yer(z);if(!y)return null;const W=tanikSec(m.r);if(!W)return null;const L=sirali();if(!L.length)return null;
@@ -119,10 +119,13 @@ const MAH865=(()=>{
   SAH866.coz(J.s===2?1.6:.5);save();}
  function yargicDustu(e){const J=S.J;J.yar=null;const m=K();if(m.ban&&m.ban.yargic)kaldir();CAD418.fixed(makeGear(Z.alvl+2,3),e.x,e.z,true);dropGold(Math.round(140*(1+Z.alvl*.5)),e.x+.6,e.z+.4);after(.8,()=>msg(`<i style="color:#cbbf9f">${T('Kürsü boş kaldı. Bir sonraki ölü oturacak.','The bench stands empty. The next to die will sit.')}</i>`));}
  function giyap(){const J=S.J;if(!J||J.bit)return;J.bit=1;J.s=3;if(J.it)J.it.used=true;if(J.lb)J.lb.t=J.lb.sub='';muhurle({k:[J.k]});banner(T('Gıyabında hüküm','Judged in absence'),T(`${ad(J.k)} bu kat yasak`,`${ad(J.k)} is forbidden on this floor`));if(typeof SAH866!=='undefined'){SAH866.ses('hukum');SAH866.coz(0);}}
+ /* ilk kan döküldükten sonra, çevre susunca ve katın yarısı dolmadan kurulur; yer yoksa oyuncu yürüdükçe yeniden bakılır */
+ function bekle(){if(!S.tot)S.tot=Math.max(1,Z.enemies.filter(e=>!e.dead&&!e.ally).length+S.kk);if(S.kk>S.tot*.45){S.t=0;return;}if(S.kk<3||P.dead||NET.on||BOON_OPEN||PANEL||Z.kapan499||P.roll>0)return;
+  if(Z.enemies.some(e=>{if(e.dead||e.ally||e.hidden)return false;const d=Math.hypot(e.x-P.x,e.z-P.z);return d<(e.aggro?14:8.5);})){S.sus=0;return;}if((S.sus+=.2)<1.6)return;S.sus=1;if(kurul(Z))S.t=0;}
  let ac7=0;XTICK.push(dt=>{
   if(!AK||!P)return;
-  if(S.t>0&&Z===S.fl&&(S.t-=dt)<=0){S.t=0;if(P.dead)return;const o=document.getElementById('rcO');if(BOON_OPEN||PANEL||o&&!o.classList.contains('hide')||Z.enemies.some(e=>!e.dead&&e.aggro&&Math.hypot(e.x-P.x,e.z-P.z)<12))S.t=.5;else if(!kurul(Z)){/* yer yok: sonraki katta yine bakılır */}}
   if((ac7+=dt)<.2)return;ac7=0;
+  if(S.t&&Z===S.fl)bekle();
   const m=P.mah865,b=m&&m.ban;
   if(b)for(const k of b.k){if(uyar(k)){if((P.cds[k]||0)<60){P.cds[k]=99;P.cdMax[k]=99;if(!S.mh.has(k)){S.mh.add(k);boya();}}}else if(S.mh.has(k)){S.mh.delete(k);P.cds[k]=0;boya();}}
   if(P.fl){const f=P.fl[0]|0;if(S.ik!=null&&f<S.ik&&say())K().r.ik+=S.ik-f;S.ik=f;}

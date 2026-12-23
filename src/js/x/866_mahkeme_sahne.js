@@ -103,10 +103,10 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
   const TK=new Ag();TK.ek(U1,mt(0,.26,0,0,0,0,.85,.56,.85),KO,.8);TK.ek(KF,mt(0,.55,0,0,0,PI/2,.15,.19,.15),KE,.8);
   const kf=new Ag();kf.ek(KF,mt(0,0,0),KE,0);
   return S.G={yapi:Y.geo(),kol:K.geo(),kefe:Q.geo(),tok:TK.geo(),kafa:kf.geo()};}
- /* ---- yer: girişe yakın, iki ölçekten sığanı ---- */
- function yer(z){const s=z.start||P;if(!s)return null;const cx=Math.floor(s.x),cy=Math.floor(s.z),dolu=[];for(const b of z.brk||[])if(!b.dead)dolu.push([b.x,b.z,.5]);for(const i of z.inter||[])if(!i.used&&!i.hidden)dolu.push([i.x,i.z,.9]);
-  for(const o of[1,.84]){const w=3.35*o,k=3.15*o,g=2.1*o;let en=null,ep=99;for(let v=-5;v<=5;v++)for(let u=-6;u<=6;u++){const x=cx+u+.5,y=cy+v+.5,p=Math.hypot(u,v-1);if(p>=ep)continue;let ok=1;for(let j=Math.floor(y-k);j<=Math.floor(y+g)&&ok;j++)for(let i=Math.floor(x-w);i<=Math.floor(x+w);i++)if(cellAt(z,i,j)!==0){ok=0;break;}
-    if(!ok)continue;const h=gY10(x,y)||0;for(const[a,b]of[[-w,0],[w,0],[0,-k],[0,g]])if(Math.abs((gY10(x+a,y+b)||0)-h)>.12){ok=0;break;}if(!ok)continue;for(const q of dolu)if(Math.abs(q[0]-x)<w+q[2]*.4&&q[1]>y-k-q[2]*.4&&q[1]<y+g){ok=0;break;}if(!ok)continue;ep=p;en={x,y,o};}
+ /* ---- yer: oyuncunun hemen kuzeyi, iki ölçekten sığanı; kaburgalar ve arka sıra duvara girebilir ---- */
+ function yer(z){const cx=Math.floor(P.x),cy=Math.floor(P.z),dolu=[];for(const b of z.brk||[])if(!b.dead)dolu.push([b.x,b.z,b.br?.2:.45]);for(const i of z.inter||[])if(!i.used&&!i.hidden)dolu.push([i.x,i.z,.9]);
+  for(const o of[1,.86]){const w=2.9*o,k=2.85*o,g=1.95*o;let en=null,ep=99;for(let v=-8;v<=5;v++)for(let u=-6;u<=6;u++){const x=cx+u+.5,y=cy+v+.5,p=Math.hypot(x-P.x,y+1.6-P.z);if(p>=ep||p>7)continue;let ok=1;for(let j=Math.floor(y-k);j<=Math.floor(y+g)&&ok;j++)for(let i=Math.floor(x-w);i<=Math.floor(x+w);i++)if(cellAt(z,i,j)!==0){ok=0;break;}
+    if(!ok)continue;const h=gY10(x,y)||0;for(const[a,b]of[[-w,0],[w,0],[0,-k],[0,g]])if(Math.abs((gY10(x+a,y+b)||0)-h)>.14){ok=0;break;}if(!ok)continue;for(const q of dolu)if(Math.abs(q[0]-x)<w+q[2]*.3&&q[1]>y-k-q[2]*.3&&q[1]<y+g){ok=0;break;}if(!ok||!losClear(P.x,P.z,x,y+.9))continue;ep=p;en={x,y,o};}
    if(en)return en;}
   return null;}
  /* ---- ruh gövdesi: oyunun kendi düşmanı, sayımdan hemen çıkar ---- */
