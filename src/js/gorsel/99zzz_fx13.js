@@ -28,7 +28,8 @@ function decal13(k,x,z,sc,life,o){if(!FX13.on||!Z)return;o=o||{};
  }
  const d=new THREE.Mesh(DGEO13,m);const gy=typeof gY10==='function'?gY10(x,z):0;d.position.set(x,gy+.025+FX13.dec.length*.0004,z);d.rotation.y=R(0,6.28);d.scale.set(sc,1,sc*R(.8,1.2));d.renderOrder=2;d.userData.z13=Z;Z.group.add(d);
  FX13.dec.push({d,t:life||22,op,spin:o.spin||0});while(FX13.dec.length>48){const q=FX13.dec.shift();if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();}}
-XTICK.push(dt=>{for(let i=FX13.dec.length-1;i>=0;i--){const q=FX13.dec[i];q.t-=dt;if(q.spin)q.d.rotation.y+=q.spin*dt;if(q.t<3)q.d.material.opacity=q.op*Math.max(0,q.t/3);if(q.t<=0||q.d.userData.z13!==Z){if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();FX13.dec.splice(i,1);}}});
+/* Keep reverse retirement order; contiguous expired runs need only one array surgery. */
+XTICK.push(dt=>{const L=FX13.dec;let end=-1;for(let i=L.length-1;i>=0;i--){const q=L[i];q.t-=dt;if(q.spin)q.d.rotation.y+=q.spin*dt;if(q.t<3)q.d.material.opacity=q.op*Math.max(0,q.t/3);if(q.t<=0||q.d.userData.z13!==Z){if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();if(end<0)end=i;}else if(end>=0){L.splice(i+1,end-i);end=-1;}}if(end>=0)L.splice(0,end+1);});
 /* ---- kan ---- */
 function gore13(e){const r=e&&e.d&&e.d.rig;return r==='skel'?'smoke':r==='wraith'?'dsmoke':r==='golem'?'ember':'blood';}
 {const _dh=dealHit;dealHit=function(e,s,m,o){const was=e&&!e.dead,h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(!FX13.on||!was||!e||e.dummy10||!(e.hp<h0))return r;const g=gore13(e),sc=(e.d&&e.d.sc||1)*(e.boss?1.8:1);
@@ -39,13 +40,16 @@ function gore13(e){const r=e&&e.d&&e.d.rig;return r==='skel'?'smoke':r==='wraith
 /* ---- mermiler ---- */
 function el13(o){if(!o)return null;if(o.el)return o.el;const pk=o.s&&o.s.pk;if(pk){let b=null,bv=0;for(const k in pk){const v=pk[k]||0;if(v>bv){bv=v;b=k;}}if(b&&b!=='phys')return b;}
  const k=o.kind||'';return/fire|ember/.test(k)?'fire':/ice|frost/.test(k)?'cold':/bolt|light|spark/.test(k)?'light':/poison|venom|blood/.test(k)?'chaos':null;}
+/* Only this module creates p13 markers. A known single marker avoids scanning projectile decorations each tick; unknown/rebuilt groups retain the original scan. */
+const PRMARK13=new WeakMap();
 const ELFX13={fire:['ember',0xffb070],cold:['frost',0xcfe8ff],light:['bolt',0xd0e8ff],chaos:['poison',0xb0e090]};
 {const _sp=spawnProj;spawnProj=function(o){const r=_sp.apply(this,arguments);try{if(!FX13.on||!o||!o.m)return r;const el=el13(o),F=ELFX13[el];if(!F)return r;
-  const m=new THREE.SpriteMaterial({map:fxt13(F[0]),transparent:true,depthWrite:false,blending:F[0]==='poison'?THREE.NormalBlending:THREE.AdditiveBlending,color:F[1],opacity:.9});const s=new THREE.Sprite(m);s.scale.setScalar(o.big?1.2:.8);s.userData.p13=1;o.m.add(s);}catch(e){}return r;};}
-XTICK.push(()=>{if(typeof PROJ==='undefined')return;for(const p of PROJ){if(!p.m)continue;for(const c of p.m.children)if(c.userData.p13)c.material.rotation+=.12;}});
+  const m=new THREE.SpriteMaterial({map:fxt13(F[0]),transparent:true,depthWrite:false,blending:F[0]==='poison'?THREE.NormalBlending:THREE.AdditiveBlending,color:F[1],opacity:.9});const s=new THREE.Sprite(m);s.scale.setScalar(o.big?1.2:.8);s.userData.p13=1;o.m.add(s);let count=0;for(const c of o.m.children)if(c.userData.p13)count++;if(count===1)PRMARK13.set(o.m,{s,n:o.m.children.length});else PRMARK13.delete(o.m);}catch(e){}return r;};}
+XTICK.push(()=>{if(typeof PROJ==='undefined')return;for(const p of PROJ){const m=p.m;if(!m)continue;const q=PRMARK13.get(m);if(q&&q.n===m.children.length&&q.s.parent===m&&q.s.userData.p13){q.s.material.rotation+=.12;continue;}if(q)PRMARK13.delete(m);for(const c of m.children)if(c.userData.p13)c.material.rotation+=.12;}});
 /* ---- patlamalar (flashFx rengine göre) ---- */
-function hue13(col){const c=new THREE.Color(col);const h={};c.getHSL(h);return h;}
-{const _ff=flashFx;flashFx=function(x,y,z,col,r,life){const ret=_ff.apply(this,arguments);try{if(!FX13.on||!(r>.7))return ret;const h=hue13(col),sc=Math.min(4,r*1.4);
+const HC13=new THREE.Color(),HH13={};
+function hue13(col,h={}){HC13.setRGB(1,1,1).set(col).getHSL(h);return h;}
+{const _ff=flashFx;flashFx=function(x,y,z,col,r,life){const ret=_ff.apply(this,arguments);try{if(!FX13.on||!(r>.7))return ret;const h=hue13(col,HH13),sc=Math.min(4,r*1.4);
   if(h.s<.2&&h.l>.7)spr13('bolt',x,y,z,sc,.3,{gr:.3});else if(h.h<.13||h.h>.95){spr13('ember',x,y,z,sc,.5,{gr:.7});if(r>1.1)spr13('smoke',x,y+.3,z,sc*1.1,1.1,{gr:.8,up:.6,op:.55});}
   else if(h.h>.45&&h.h<.7)spr13(h.l>.6?'frost':'bolt',x,y,z,sc,.45,{gr:.5});else if(h.h>.2&&h.h<.45)spr13('poison',x,y,z,sc*1.2,.9,{gr:.8,op:.7});else if(h.h>.7)spr13('dsmoke',x,y,z,sc,.8,{gr:.8,op:.7});}catch(e){}return ret;};}
 {const _bf=boltFx;boltFx=function(pts){const r=_bf.apply(this,arguments);try{if(FX13.on&&pts&&pts.length>1){const p=pts[pts.length-1];spr13('bolt',p[0],(p[1]||1),p[2],1.3,.25,{gr:.2});}}catch(e){}return r;};}
@@ -53,10 +57,12 @@ function hue13(col){const c=new THREE.Color(col);const h={};c.getHSL(h);return h
 {const _us=useSkill;useSkill=function(i){const st=P&&P.actStamp;const r=_us.apply(this,arguments);try{if(FX13.on&&P&&P.actStamp!==st){const sk=SKILLS[P.load[i]];if(sk&&sk.tags&&sk.tags.includes('spell')&&!(sk.tags.includes('attack')&&i===0))decal13('rune',P.x,P.z,2.4,1.1,{op:.8,spin:1.6,col:ELFX13[sk.el]?ELFX13[sk.el][1]:0xffd890});}}catch(e){}return r;};}
 {const _tl=tele;tele=function(o){const r=_tl.apply(this,arguments);try{if(FX13.on&&o&&o.own==='p'&&o.r>1.2&&o.shape==='circle')decal13('rune',o.x,o.z,o.r*2.1,(o.delay||.6)+.3,{op:.55,spin:.8,col:0xffd0a0});}catch(e){}return r;};}
 /* ---- durum katmanları ---- */
-XTICK.push(()=>{if(!FX13.on||!Z||!Z.enemies)return;for(const e of Z.enemies){const A=e.ail;if(!A||!e.rig)continue;const want=e.dead?null:A.frozen>0?'frost':A.shock>0?'bolt':A.ign>0?'ember':null;
- if(e.st13&&e.st13.userData.k!==want){e.rig.root.remove(e.st13);e.st13.material.dispose();e.st13=null;}
- if(want&&!e.st13){const m=new THREE.SpriteMaterial({map:fxt13(want),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:want==='frost'?.8:.65});const s=new THREE.Sprite(m);s.position.y=.9*(e.d&&e.d.sc||1);s.scale.setScalar(1.6*(e.d&&e.d.sc||1));s.userData.k=want;e.rig.root.add(s);e.st13=s;}
+function statusClear13(e){const s=e.st13;if(!s)return;s.removeFromParent();s.material.dispose();e.st13=null;}
+XTICK.push(()=>{if(!FX13.on||!Z||!Z.enemies)return;for(const e of Z.enemies){const A=e.ail,root=e.rig?.root;const want=!FX13.on||!A||!root||e.dead?null:A.frozen>0?'frost':A.shock>0?'bolt':A.ign>0?'ember':null;
+ if(e.st13&&e.st13.userData.k!==want)statusClear13(e);
+ if(e.st13&&root&&e.st13.parent!==root)root.add(e.st13);
+ if(want&&!e.st13){const m=new THREE.SpriteMaterial({map:fxt13(want),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:want==='frost'?.8:.65});const s=new THREE.Sprite(m);s.position.y=.9*(e.d&&e.d.sc||1);s.scale.setScalar(1.6*(e.d&&e.d.sc||1));s.userData.k=want;root.add(s);e.st13=s;}
  if(e.st13){e.st13.material.rotation+=.03;if(want==='bolt')e.st13.material.opacity=.3+Math.random()*.6;}}});
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Efekt dokuları (kan, büyü, patlama) <button class="btn sm" data-fx13="1">${FX13.on?'Açık':'Kapalı'}</button></div></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fx13]');if(!b)return;FX13.on=!FX13.on;SET.fx13=FX13.on;saveSet();b.textContent=FX13.on?'Açık':'Kapalı';});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fx13]');if(!b)return;FX13.on=!FX13.on;if(!FX13.on&&Z?.enemies)for(const e of Z.enemies)statusClear13(e);SET.fx13=FX13.on;saveSet();b.textContent=FX13.on?'Açık':'Kapalı';});
 setTimeout(()=>{try{if(FX13.on)for(const k in FX13.n)for(let i=0;i<FX13.n[k];i++)fxt13(k,i);}catch(e){}},1500);/* önden yükle: ilk büyüde boş/beyaz sprite görünmesin */

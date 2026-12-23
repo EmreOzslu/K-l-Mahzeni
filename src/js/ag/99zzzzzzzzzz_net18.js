@@ -15,7 +15,7 @@ function clk18(c,ts){const now=performance.now(),s=now-ts;
  const j=s-c.off18;c.jit18=c.jit18==null?j:c.jit18+(j-c.jit18)*.08;
  if(c.ts18!=null){const ia=clamp(ts-c.ts18,5,400);c.ia18=c.ia18==null?ia:c.ia18+(ia-c.ia18)*.1;}c.ts18=ts;
  return ts+c.off18;}
-function dly18(c){const now=performance.now(),dt=c.dl18t?Math.min(.1,(now-c.dl18t)/1000):0;c.dl18t=now;
+function dly18(c){const now=performance.now(),dt=c.dl18t!=null?Math.min(.1,(now-c.dl18t)/1000):0;c.dl18t=now;
  const tg=clamp((c.ia18||60)*1.15+(c.jit18||8)*1.6+6,24,180);
  c.dly18=c.dly18==null?tg:c.dly18+(tg-c.dly18)*(1-Math.exp(-dt*1.5));return c.dly18;}
 /* Hermite örnekleme: b sıralı {t,x,z,f}; maxEx sn sönümlü öngörü */
@@ -31,14 +31,15 @@ function herm18(b,T,maxEx){const n=b.length;if(!n)return null;const F=b[0];if(n=
 /* 1) zaman damgası: kendi konum paketine ve oda sahibinin düşman görüntüsüne */
 {const _bc=bcast;bcast=function(m,un,except){try{if(m&&m.ts==null&&((m.k==='ps'&&m.i===NET.pid)||(m.k==='es'&&NET.host)))m.ts=Math.round(performance.now()*10)/10;}catch(e){}return _bc.apply(this,arguments);};}
 /* 2) oyuncu tamponu: gönderen saatine göre */
-{const _sp=snapPush;snapPush=function(r,m){const out=_sp.apply(this,arguments);try{const b=r.buf;if(m&&m.ts!=null&&b&&b.length){const L=b[b.length-1];L.t=clk18(r,m.ts);r.v18=1;
-   if(b.length>1&&L.t<=b[b.length-2].t)b.pop();}else if(m&&m.ts==null)r.v18=0;}catch(e){}return out;};}
+{const _sp=snapPush;snapPush=function(r,m){const out=_sp.apply(this,arguments);try{const b=r.buf;if(m&&Number.isFinite(m.ts)&&b&&b.length){const L=b[b.length-1];L.t=clk18(r,m.ts);r.v18=1;
+   if(b.length>1&&L.t<=b[b.length-2].t)b.pop();}else if(m&&!Number.isFinite(m.ts))r.v18=0;}catch(e){}return out;};}
 {const _sa=snapAt;snapAt=function(r){if(!NET18.on||!r.v18||!r.buf||r.buf.length<2)return _sa.apply(this,arguments);try{return herm18(r.buf,performance.now()-dly18(r),.2);}catch(e){return _sa.apply(this,arguments);}};}
 /* 5) düşmanlar: oda sahibi akışı tek saat (NET.es18), düşman başına küçük tampon */
-{const _es=netES;netES=function(m){const r=_es.apply(this,arguments);try{if(NET.host||!m||!m.e||zoneKey()!==m.z)return r;const C=NET.es18||(NET.es18={});const t=m.ts!=null?clk18(C,m.ts):performance.now();if(m.ts==null){C.ia18=C.ia18==null?66:C.ia18;}
-  const map=new Map();for(const e of Z.enemies)if(e.nid!=null)map.set(e.nid,e);
+const ESMap18=new Map();
+{const _es=netES;netES=function(m){const r=_es.apply(this,arguments);try{if(NET.host||!m||!m.e||zoneKey()!==m.z)return r;const C=NET.es18||(NET.es18={});const t=Number.isFinite(m.ts)?clk18(C,m.ts):performance.now();if(!Number.isFinite(m.ts)){C.ia18=C.ia18==null?66:C.ia18;}
+  const map=ESMap18;try{for(const e of Z.enemies)if(e.nid!=null)map.set(e.nid,e);
   for(const a of m.e){const e=map.get(a[0]);if(!e)continue;/* a[8],a[9]: santim kalanı (eski istemciler yok sayar) */const x=a[8]!=null?(a[1]*10+a[8])/100:a[1]/10,z=a[9]!=null?(a[2]*10+a[9])/100:a[2]/10,f=a[3]/100;e.nx=x;e.nz=z;const b=e.nb18||(e.nb18=[]);const L=b[b.length-1];
-   if(L&&(Math.hypot(x-L.x,z-L.z)>6||t<=L.t))b.length=0;b.push({t,x,z,f});if(b.length>8)b.shift();}}catch(e){}return r;};}
+   if(L&&(Math.hypot(x-L.x,z-L.z)>6||t<=L.t))b.length=0;b.push({t,x,z,f});if(b.length>8)b.shift();}}finally{map.clear();}}catch(e){}return r;};}
 {const _ps=puppetStep;puppetStep=function(e,dt){const b=e.nb18;if(!NET18.on||!b||b.length<2||!NET.es18)return _ps.apply(this,arguments);
  try{const s=herm18(b,performance.now()-dly18(NET.es18),.2);if(!s)return _ps.apply(this,arguments);const ox=e.x,oz=e.z;
   if(Math.hypot(s.x-e.x,s.z-e.z)>4){e.x=s.x;e.z=s.z;}else{const k=1-Math.exp(-dt*30);e.x=lerp(e.x,s.x,k);e.z=lerp(e.z,s.z,k);}
