@@ -1,117 +1,151 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/kapak-en.jpg" width="100%" alt="Ashbelow. A lone knight with a lantern stands in a ruined hall above the abyss."></a></p>
 
-<p align="center"><strong>Season I &nbsp; / &nbsp; Ashfall</strong><br>
-<em>A dark fantasy action RPG by Emre Can Özuslu</em></p>
+<p align="center"><strong>Thirty years ago they sank a well under this fortress to find water.<br>The drill never came back up. Something else did.</strong></p>
 
-<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
+<p align="center"><em>A dark fantasy action RPG by Emre Can Özuslu. It opens in your browser and fits in your pocket.</em></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/ash-studio/README.md">Ash Studio</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
+<p align="center">
+<a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/dugme-demo-en.svg" width="270" alt="PLAY THE DEMO: Two floors, no account"></a>
+<a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/dugme-beta-en.svg" width="270" alt="PLAY IN BROWSER: Closed beta, Google sign-in"></a>
+<a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest"><img src="docs/readme/dugme-apk-en.svg" width="270" alt="ANDROID: Download the APK"></a>
+</p>
 
-<p align="center"><img src="docs/readme/ozet-en.png" width="100%" alt="250 floors across 50 realms · 8 classes and 48 ascension paths · parties of four and the Ash Arena · browser and Android, with touch, keyboard and gamepad."></p>
+<p align="center"><img src="docs/readme/dongu-dovus.webp" width="100%" alt="Gameplay: the Ash Knight cuts through a pack of enemies by torchlight."></p>
 
-## Current web release
+<p align="center"><strong>50 floors</strong> to survive &nbsp;·&nbsp; <strong>4 classes</strong> to play &nbsp;·&nbsp; <strong>1 cage</strong> on a chain between you and the bottom</p>
 
-- **[Play in browser](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’s full closed beta. Use an approved Google account; progress syncs to the Brorest server. No invite code is needed.
-- **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
-- **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
-- **[Ashbelow equipment catalogue](https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/)**: browse all 1,200 class-slot designs with model-derived icons, rarity and existing drop rules.
-- **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.
-- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop and wiki have separate documentation; the Android package is linked above.
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-dovus-en-koyu.svg"><img src="docs/readme/baslik-dovus-en-acik.svg" width="640" alt="COMBAT WITH WEIGHT"></picture></h2>
 
-## Ash Studio
+Every swing leaves a burning arc, and every heavy blow lands where it looks like it lands. Roll at the last instant and time slows for a guaranteed counter. Read the ground: a warning always comes before the hit.
 
-[Studio index](docs/ash-studio/README.md) · [Asset and decision catalog](docs/ash-studio/registry.json) · [Agent integration](tools/ash-integration/README.md)
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/hamle-fener.webp" width="100%" alt="The knight hurls his lantern and the light goes with it."><br><strong>Throw your lantern</strong><br>Your light is a weapon. While it lies burning among them, you are the one in the dark.</td>
+<td width="50%" valign="top"><img src="docs/readme/hamle-silah.webp" width="100%" alt="A blade stuck in the floor flies back through a line of enemies."><br><strong>Call your blade home</strong><br>Bury it in the floor, fight on with your fists, then call it back through everything in between.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/hamle-siper.webp" width="100%" alt="The knight holds an enemy in front of him as arrows fly."><br><strong>Take a living shield</strong><br>Grab a weak enemy, let it soak up the arrows, then throw it at its friends.</td>
+<td width="50%" valign="top"><img src="docs/readme/hamle-ruh.webp" width="100%" alt="A pale soul rises over the fallen hero and turns on the killer."><br><strong>Die, then disagree</strong><br>Once per floor your soul gets up. Kill what killed you and you are back in your body.</td>
+</tr>
+</table>
 
-Game runtime, studio tools and releases stay separate. Start with the index, and use the existing file claims for parallel work.
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-sinif-en-koyu.svg"><img src="docs/readme/baslik-sinif-en-acik.svg" width="640" alt="FOUR WAYS DOWN"></picture></h2>
 
-## AshEngine
+<table>
+<tr>
+<td width="25%" valign="top"><img src="docs/readme/sinif-sovalye.jpg" width="100%" alt="The Ash Knight in full plate."><br><strong>Ash Knight</strong><br>Heavy plate and heavier swings. Rage feeds every crushing blow.</td>
+<td width="25%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="The Storm Witch casting."><br><strong>Storm Witch</strong><br>Lightning, ice and fire. Breaks before anyone does, and clears the room first.</td>
+<td width="25%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="The Shadow Hunter drawing a bow."><br><strong>Shadow Hunter</strong><br>Arrows, chained traps, and a roll that ends in the shadows.</td>
+<td width="25%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="The Blood Priest among the dead."><br><strong>Blood Priest</strong><br>Pays for spells with blood, then reaps it back from the living.</td>
+</tr>
+</table>
 
-[3D workshop](editor/README.md) · [Prompt workbench](tools/ash-brief/README.md) · [Developer guide](docs/AGENT_QUICK.md)
+Stitch two skills into one at the forge and see what comes out: the first carries, the second bursts where it lands. The Iron Arbalist, Ash Lancer, Chain Warden and Mirror Dancer are on their way; you can already see them waiting on the character screen.
 
-The workshop edits animations and assets. The workbench turns long requests into short task briefs; it does not modify the game.
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-inis-en-koyu.svg"><img src="docs/readme/baslik-inis-en-acik.svg" width="640" alt="NO TWO FLOORS ALIKE"></picture></h2>
 
-AshEngine brings the 3D animation studio and ten workshops together. To open it, run this command from the repository root, then [open the local editor](http://127.0.0.1:8080/editor/ashengine.html).
+<p align="center"><img src="docs/readme/kat-genis.jpg" width="100%" alt="A cellar floor hanging over the abyss, stained glass light on broken tiles."></p>
+
+The cellar hangs over a bottomless drop, and it breathes. Lamps sink, ash drifts towards the way out, and now and then something with a chained hand looks up at you. Between floors, the way down itself turns on you:
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/ara-kafes.webp" width="100%" alt="Enemies climb the chains onto the cage in the middle of the shaft."><br><strong>The cage stops</strong><br>Halfway down the shaft, with things climbing the chains.</td>
+<td width="50%" valign="top"><img src="docs/readme/ara-zifiri.webp" width="100%" alt="A bell rings and its wave draws the walls out of the dark."><br><strong>The lights go out</strong><br>Strike a bell and its echo draws the room for you, and shows you to the room.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/ara-vagon.webp" width="100%" alt="A mine cart races over a burning gallery."><br><strong>The cart runs</strong><br>Three switches, four tunnels. Hit the lever before the wall arrives.</td>
+<td width="50%" valign="top"><img src="docs/readme/ara-coken.webp" width="100%" alt="The floor crumbles away behind the player."><br><strong>The floor gives way</strong><br>It falls away behind you. The chests are on the side paths, of course.</td>
+</tr>
+</table>
+
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-patron-en-koyu.svg"><img src="docs/readme/baslik-patron-en-acik.svg" width="640" alt="BOSSES THAT REMEMBER"></picture></h2>
+
+<p align="center"><img src="docs/readme/patron-genis.webp" width="100%" alt="The Grave King Vorh in his arena, his name burned into the floor."></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/patron-uzuv.jpg" width="100%" alt="A boss loses an arm."><br><strong>Take an arm</strong><br>Crack the glowing limb three times and it comes off. That attack is gone, and the arm is now your weapon.</td>
+<td width="50%" valign="top"><img src="docs/readme/patron-bagis.jpg" width="100%" alt="A defeated boss kneels."><br><strong>Finish it, or let it go</strong><br>A beaten boss kneels. Take the loot, or spare it and it will come down from above the day you are about to die.</td>
+</tr>
+</table>
+
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-ganimet-en-koyu.svg"><img src="docs/readme/baslik-ganimet-en-acik.svg" width="640" alt="LOOT WITH A TEMPER"></picture></h2>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/esya-ors.jpg" width="100%" alt="The anvil minigame."><br><strong>Forge in rhythm</strong><br>Strike on the beat. The marks you leave stay on the item for good.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-huysuz.jpg" width="100%" alt="A weapon speaks to its owner."><br><strong>Weapons that want things</strong><br>Kill enough with one blade and it wakes up, tells you its name, and starts making demands.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/esya-canta.jpg" width="100%" alt="The inventory with the hero in worn armour."><br><strong>Wear what you find</strong><br>Seven rarities, and the armour on your hero is the armour you picked up.</td>
+<td width="50%" valign="top"><img src="docs/readme/esya-tezgah.jpg" width="100%" alt="The player runs a market stall."><br><strong>Sell it yourself</strong><br>Set up a stall and haggle. Some buyers are in a hurry. Some pay in false coin.</td>
+</tr>
+</table>
+
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-kale-en-koyu.svg"><img src="docs/readme/baslik-kale-en-acik.svg" width="640" alt="A FORTRESS WITH A LIFE"></picture></h2>
+
+<p align="center"><img src="docs/readme/kale-genis.jpg" width="100%" alt="Ash Fortress at night around the well."></p>
+
+Seventy-one people live in Ash Fortress. Each has a home, a trade and a day of their own: porters haul crates up from the docks, the deep crews ride the cage at dawn, and by night the inn is full. Drop a line into the well and see what bites. Whisper it a wish, and it may hear you wrong.
+
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-ostrel-en-koyu.svg"><img src="docs/readme/baslik-ostrel-en-acik.svg" width="640" alt="THE WORLD OF OSTREL"></picture></h2>
+
+<p align="center"><img src="docs/readme/harita.jpg" width="100%" alt="Map of the Ostra Empire and its neighbours. Brorest Keep on the west coast is ringed in ember."></p>
+
+Ash Fortress has a place on a map. It stands on the west coast of an empire, under an older name, with thirty years of bad decisions behind it. The [Ashbelow wiki](docs/wiki/) keeps the history, the factions and the people, in Turkish, and hides the secrets until you ask for them.
+
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-cihaz-en-koyu.svg"><img src="docs/readme/baslik-cihaz-en-acik.svg" width="640" alt="PLAY IT ANYWHERE"></picture></h2>
+
+<p align="center"><img src="docs/readme/cihazlar.jpg" width="100%" alt="The same fight on a desktop, a tablet and a phone."></p>
+
+One game for desktop, tablet and phone, in Turkish and English. The screen rearranges itself for each.
+
+| | Move | Attack | Skills | Dodge | Potions |
+| --- | --- | --- | --- | --- | --- |
+| **Keyboard** | `W` `A` `S` `D` | `Space` or click | `1` to `4` | `Shift` | `Q` `E` |
+| **Gamepad** | Left stick | `✕` | `□` `△` `R1` `R2` | `○` | `L1` `L2` |
+| **Touch** | Left thumb | Right thumb | Right thumb | Button | Button |
+
+On a phone, turn it sideways. On iPhone and iPad, Safari's **Share → Add to Home Screen** puts the game next to your apps.
+
+<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-basla-en-koyu.svg"><img src="docs/readme/baslik-basla-en-acik.svg" width="640" alt="GO DOWN"></picture></h2>
+
+<p align="center">
+<a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/dugme-demo-en.svg" width="270" alt="PLAY THE DEMO: Two floors, no account"></a>
+<a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/dugme-beta-en.svg" width="270" alt="PLAY IN BROWSER: Closed beta, Google sign-in"></a>
+<a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest"><img src="docs/readme/dugme-apk-en.svg" width="270" alt="ANDROID: Download the APK"></a>
+</p>
+
+- **Demo:** the first two floors, straight away. Finish the second and you can ask for beta access inside the game.
+- **Closed beta:** the full build for approved Google accounts. Your progress is saved to the Brorest server.
+- **Android:** install `KulMahzeni.apk` from the release page. The web and Android builds may update at different times.
+- **Curious about the gear?** Leaf through all 1,200 designs in the [equipment catalogue](https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/).
+
+> **Beta 1, honestly.** Chapter 1 is open: the first 50 floors, down to the Grave King. The rest of the well, 250 floors in all, is still being dug. Balance, sound and performance are being tuned, and things will change under your feet. Every picture on this page was taken in the running game.
+
+<br>
+
+<details>
+<summary><strong>Under the hood</strong> · source, tools, workshops and release notes</summary>
+<br>
+
+Ashbelow runs on plain JavaScript and three.js r147, with no game engine underneath. Edit the [source](src/README.md), then rebuild the web entry point with the [build tool](tools/build.py).
+
+| | |
+| --- | --- |
+| **Workshops** | [Asset Workshop and AshEngine](editor/README.md) · [Prompt workbench](tools/ash-brief/README.md) · [Ash Studio](docs/ash-studio/README.md) · [Asset and decision catalogue](docs/ash-studio/registry.json) · [Agent integration](tools/ash-integration/README.md) |
+| **Guides** | [Repository map](docs/README.md) · [Developer guide](docs/AGENT_QUICK.md) · [Roadmap](docs/plan/README.md) · [Design system](docs/tasarim/README.md) |
+| **Releases** | [Patch notes](docs/oto/CHANGELOG.md) · [Release report and handoff](docs/WEB_RELEASE.md) · [Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/) · [Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim) |
+| **Something broken?** | [Report an issue](https://github.com/EmreOzslu/K-l-Mahzeni/issues) |
+
+The workshop brings a 3D pose studio, a library of 900 motion-capture previews and ten more tools into the browser. To open it, run this from the repository root, then go to [the local editor](http://127.0.0.1:8080/editor/ashengine.html).
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
-
-## The iron cage
-
-In the square of Ash Fortress, an iron cage hangs over the well. Step inside alone or bring a party of up to four. Below you are 250 floors, a new realm every five, and a decision after each haul: take the loot home or risk one more descent.
-
-<p align="center"><img src="docs/readme/kasaba.jpg" width="100%" alt="Gameplay view of the cage lift in the centre of Ash Fortress."><br><sub>Ash Fortress &nbsp; / &nbsp; The lift in the square · Earlier beta build</sub></p>
-
-## Eight classes
-
-<p align="center"><img src="docs/readme/siniflar-en.jpg" width="100%" alt="The eight classes: Ash Knight (Rage), Storm Witch (Mana), Shadow Hunter (Focus), Blood Priest (Spirit), Iron Arbalist (Powder), Ash Lancer (Focus), Chain Warden (Tension) and Mirror Dancer (Rhythm). The Ash Knight and the Storm Witch are marked as open in the web preview."></p>
-
-The **Chain Warden** pulls enemies into reach. The **Mirror Dancer** leaves a reflection where she stood. Choose from eight classes and 48 ascension paths: a path at level 50 and a divinity at level 100, each with a rule of its own that changes how the class plays. Each class has 20 equipment looks, from the first pieces you find to the rare gear you bring back.
-
-In the web preview, the **Ash Knight** and the **Storm Witch** are open, and the other six classes are marked *coming soon* there.
-
-## The descent
-
-<p align="center"><img src="docs/readme/inis-en.png" width="100%" alt="Diagram of one realm: from the cage lift in Ash Fortress through floors one to five, with a safe room and a turning point, and a depth streak meter rising from ×1.00 to ×1.60."></p>
-
-Every realm of five floors has a rhythm. One floor holds a **turning point**: a Realm Warden with two guards and a chest behind them. Another holds a **safe room**, where health and mana return while no enemy is near. Both are chosen from the floor number, so everyone in a party meets the same realm.
-
-Going deeper without a trip home builds a **depth streak** that adds 8% loot quantity for each floor, up to 60%. Take a **contract** before you descend to raise the stakes further. In **One Life** mode, a fallen character becomes a ghost.
-
-## Combat
-
-<p align="center"><img src="docs/readme/dovus-en.png" width="100%" alt="Four combat notes: perfect dodge, break, element-coloured warnings and impact."></p>
-
-- Time a **perfect dodge** for a slowed moment and a guaranteed critical counter.
-- Watch for a weak point and **break** an elite enemy’s guard before the next break gets harder.
-- **Read the warning**: ground markers carry their element’s colour, and dangerous swings glow just before they land.
-- Share a room code to form a party, or meet another player in the arena.
-
-## Gear and loot
-
-<p align="center"><img src="docs/readme/iscilik-en.png" width="100%" alt="Chart of the six craftsmanship tiers at item levels 10, 25, 40, 60, 80 and 100, giving +1, +6, +16, +36, +64 and +100."></p>
-
-<p align="center"><img src="docs/readme/ganimet-en.png" width="100%" alt="The seven rarities from Normal to Divine. Legendary follows a two-hour and Unique a ten-hour clock of active play."></p>
-
-Equipment grows in **craftsmanship** as its item level rises, and the rarest colours arrive at a steady pace rather than by luck alone. Standard bosses now aim at set chances for Rare, Legendary and Unique items instead of showering them.
-
-## Recent work
-
-<p align="center"><img src="docs/readme/mahzen-oncesonra-en.jpg" width="100%" alt="The same dungeon room before and after the December 2026 update to walls, fog, contact shadows and mobile combat markers."></p>
-
-| Area | What changed in December 2026 |
-| --- | --- |
-| **Web preview** | The Ash Knight and the Storm Witch are open in the browser. |
-| **Ash Knight** | Walking, running, turns and stops adapted from motion capture; reworked Shield Charge, Ash Charge and Battle Cry; a cloak that settles over the armour. |
-| **Combat** | Impact sparks where the blow lands, directional recoil, element-coloured warnings and a glow before dangerous swings. |
-| **Interface** | A health orb with a low-health warning, a slim experience bar, and manual equipping by default on phones. |
-| **Equipment** | Six craftsmanship tiers by item level, with ornaments that grow on the two web classes. |
-| **Loot** | Set boss loot targets and active-play clocks for Legendary and Unique drops. |
-| **Dungeon** | Turning points and safe rooms in every realm, the depth streak, and new walls, fog and contact shadows. |
-| **Performance** | Phones start on the Ultra clarity preset. On 90 Hz and faster screens, Auto frame rate tries the screen’s own rate and returns to 60 before it lowers image quality. |
-
-Many of these changes are new and still being tuned. The [patch notes](docs/oto/CHANGELOG.md) list each released build.
-
-## The world of Ostrel
-
-The **[Ashbelow wiki](docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
-
-## Start playing
-
-**[Open the web game](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)** on desktop or turn your phone or tablet to landscape. On iPhone or iPad, open Safari and choose **Share → Add to Home Screen** for a shortcut. For Android, the [APK release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) includes the installer, `KulMahzeni.apk`. The APK and web builds can update at different times.
-
-**Keyboard** &nbsp; `WASD` move · `Shift` dodge · `Space` and `1–4` skills · `Q` / `E` potions. Touch and gamepad controls are also available. Use the in-game language switch to change the game’s language.
-
-<details>
-<summary><strong>Development</strong> · Source, tools and roadmap</summary>
-
-Ashbelow runs on vanilla JavaScript and three.js r147. Edit the [source](src/README.md), then regenerate the web entry point with the [build tool](tools/build.py).
-
-The [Asset Workshop](editor/README.md) runs in the browser. It holds a 3D pose studio for the eight heroes, a library of 900 motion-capture previews and a reference board for animation feedback.
-
-[Repository map](docs/README.md) · [Developer guide](docs/AGENT_QUICK.md) · [Roadmap](docs/plan/README.md) · [Design system](docs/tasarim/README.md) · [Report an issue](https://github.com/EmreOzslu/K-l-Mahzeni/issues)
 
 </details>
 
