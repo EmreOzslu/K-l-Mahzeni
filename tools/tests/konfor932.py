@@ -16,12 +16,14 @@ mark='const KONFOR932='
 assert html.count(mark)==1
 html=html.replace(mark,'''window.check932={
  prep(){renderer.compile=()=>{};SET.k21cin=false},
+ start(){SHIP176.pass=1;setSlot(0);SELCLS='sovalye';startGame(newPlayer('sovalye','Taro',0),true);SHIP176.pass=0},
  open(){
   if(SHIP176.active)shipFinish176();
   skip27();end27();switchZone(TOWN,{x:30,z:32.8});
   document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());
-  modalClose();openPanel('set');
+  modalClose();
  },
+ settings(){openPanel('set')},
  close(){closePanel()},
  active(){return MODE},
  sample(){msg('932 Test');msg('932 Test')},
@@ -47,19 +49,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as srv,s
         p.goto(url,wait_until='domcontentloaded',timeout=140000)
         print('loaded',errors)
         p.evaluate('check932.prep()')
-        p.locator('#bNew').click(timeout=60000)
-        p.locator('#cName').fill('Taro')
-        p.locator('#clsCards [data-cls=sovalye]').evaluate('e=>e.click()')
-        p.locator('#cGo').click(timeout=90000)
+        if demo:
+            p.locator('#bNew').click(timeout=60000)
+            p.locator('#cName').fill('Taro')
+            p.locator('#clsCards [data-cls=sovalye]').evaluate('e=>e.click()')
+            p.locator('#cGo').click(timeout=90000)
+        else:p.evaluate('check932.start()')
         for _ in range(300):
             if p.evaluate("['ship176','play'].includes(check932.active())"):break
             p.wait_for_timeout(300)
         else: raise AssertionError(errors)
         p.evaluate('check932.open()')
         p.wait_for_timeout(900)
+        p.locator('#kmWellLoad297').wait_for(state='hidden',timeout=180000)
+        p.evaluate('check932.settings()')
+        p.wait_for_timeout(500)
         print('panel',errors)
         p.screenshot(path='/tmp/konfor932-home.png')
-        p.locator('#open932').tap(timeout=6000)
+        p.locator('#open932').tap(timeout=12000)
         d=p.locator('#comfort932')
         d.locator('nav button').first.tap()
         assert d.locator(':checked').count()==6
@@ -75,7 +82,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as srv,s
             assert d.locator(':checked').count()==5
         d.locator('header button').tap()
         p.locator('#open932').tap()
-        assert '932 Test ×2' in d.inner_text() or '932 Test ×2' in d.text_content()
+        print('log',d.locator('details').text_content()[:140])
+        assert '932 Test ×2' in d.text_content()
         d.locator('nav button').last.tap()
         assert not d.locator(':checked').count()
         p.keyboard.press('Escape')

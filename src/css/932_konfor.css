@@ -28,7 +28,6 @@ html:root body #panel#panel .ph:has(#open932) #pGold{display:none!important}
 #panel #pTabs,#panel #pBody,#panel #pBody :is(.tipw,.tabs15,.pane616,.grid){overscroll-behavior:contain;scroll-padding:6px}
 #panel #pTabs{scroll-snap-type:x proximity}
 #panel #pTabs button{scroll-snap-align:center;touch-action:manipulation}
-#msgs .msg[data-count932]::after{content:attr(data-count932);margin-inline-start:.45em;color:#a4ead9;font-weight:bold}
 html.km932-still body :is(#lowhp,#oH,#oM,.hg-wv,#pTabs .on,#oH *,#oM *){animation-play-state:paused!important;transition:none!important}
 html.km932-still body #lowhp{animation:none!important}
 html.km932-flash body #critfx{display:none!important}
@@ -40,3 +39,7 @@ html.km932-type body #panel#panel #pBody :is(p.desc787,.tip small,.row small,.ro
 @media(max-height:420px){#comfort932 header{padding-block:4px}#comfort932 section{padding:8px 12px}}
 html.km932-still body #can770,html.km932-still body #can770>i{animation:none!important;transition:none!important}
 html.km932-still[data-can="2"] body #can770>i{opacity:.6!important}
+
+html:root body #comfort932 :is(label,span,b,small,p,summary){font-family:system-ui,sans-serif!important;font-variant:normal!important;text-transform:none!important;letter-spacing:normal!important}
+html.km932-type body #lootlog .ll{font-size:15px!important;line-height:1.35!important}
+html.km932-ink body #lootlog .ll{color:#ffebcc!important;background:#141311ed!important}

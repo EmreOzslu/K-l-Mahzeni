@@ -7,7 +7,7 @@ const KONFOR932=(()=>{
   ['flash','Yumuşak ışık','Gentle light','Kritik flaşını kaldır','Skip critical flashes'],
   ['still','Sakin arayüz','Still interface','Nabız ve döngüleri durdur','Pause HUD pulses and loops'],
   ['numbers','Sade hasar','Fewer numbers','Normal vuruş sayılarını azalt','Thin ordinary hit numbers'],
-  ['group','Tekrarları birleştir','Group repeats','Aynı bildirimi sayıyla göster','Count identical messages'],
+  ['group','Tekrarları birleştir','Group repeats','Geçmişte aynı mesajları say','Count repeats in history'],
   ['ink','Okuma kontrastı','Text contrast','Açıklamaları aydınlat','Brighten descriptions'],
   ['type','Rahat okuma','Larger text','Küçük açıklamaları büyüt','Enlarge small descriptions'],
   ['lite','Hafif paneller','Light panels','Bulanıklığı ve süsleri azalt','Reduce blur and decoration']
@@ -32,26 +32,31 @@ const KONFOR932=(()=>{
  motion.addEventListener?.('change',()=>{if(!custom)apply(defaults(),false)});
  // Capture only rendered plain text. The log never leaves this character session.
  function sync(){if(owner!==P){history.length=0;owner=P;}}
- const messages=document.getElementById('msgs');
- if(messages)new MutationObserver(records=>{
+ const counts=new WeakMap();
+ const feed=new MutationObserver(records=>{
   sync();
-  for(const r of records)for(const n of r.addedNodes){
-   if(n.nodeType!==1||!n.classList.contains('msg'))continue;
-   const text=n.textContent.trim().slice(0,220);if(!text)continue;
-   const prev=history[0],now=performance.now();
-   if(prev&&prev.text===text&&now-prev.time<2400){
-    prev.time=now;prev.count++;
-    if(flags.has('group')&&n.parentNode===messages){
-     for(const el of messages.children)if(el!==n&&el.dataset.repeat932===text)el.remove();
-     n.dataset.count932='×'+prev.count;
-    }
-   }else{
-    history.unshift({text,time:now,count:1});
-    if(history.length>24)history.pop();
-   }
-   n.dataset.repeat932=text;
+  for(const r of records){
+   if(r.type==='attributes')remember(r.target);
+   else for(const n of r.addedNodes)if(n.nodeType===1&&n.matches('.ll,.msg'))remember(n);
   }
- }).observe(messages,{childList:true});
+ });
+ function remember(n){
+  const count=Number(n.dataset.n68)||1,delta=count-(counts.get(n)||0);
+  if(delta<=0)return;
+  counts.set(n,count);
+  let text=n.textContent;
+  const badge=n.querySelector('.x68');
+  if(badge&&text.endsWith(badge.textContent))text=text.slice(0,-badge.textContent.length);
+  text=text.trim().slice(0,220);if(!text)return;
+  const now=performance.now();
+  const prev=flags.has('group')&&history.find(h=>h.text===text&&now-h.time<5000);
+  if(prev)history.splice(history.indexOf(prev),1);
+  history.unshift({text,time:now,count:(prev?prev.count:0)+delta});
+  if(history.length>24)history.pop();
+ }
+ const log=document.getElementById('lootlog'),messages=document.getElementById('msgs');
+ if(log)feed.observe(log,{childList:true,attributes:true,attributeFilter:['data-n68'],subtree:true});
+ if(messages)feed.observe(messages,{childList:true});
  let lastZone=null;
  const oldShake=shake,oldNumber=dmgNum,oldMap=drawMap;
  shake=function(a){return oldShake.call(this,flags.has('steady')?a*.18:a)};
