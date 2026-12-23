@@ -1,1 +1,1 @@
-{"tur": ["--sahne=vorh --kat=50", "--sahne=vorh --kat=50 --sinif=cadi", "--sahne=arena --kat=50 --hudsuz", "--sahne=kat --kat=1,3,12 --hudsuz", "--sahne=savas --kat=9 --sinif=cadi", "--sahne=sehir", "--sahne=ab --kat=3"], "yan": ["qa.py --quick", "tests/hamle850_web.py", "tests/ad767.py ilk 3,9,17"]}
+{"tur": ["--sahne=kirilim --kat=3", "--sahne=kirilim --kat=4", "--sahne=ab --kat=4"], "yan": []}
