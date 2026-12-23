@@ -18,7 +18,7 @@
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-dovus-tr-koyu.svg"><img src="docs/readme/baslik-dovus-tr-acik.svg" width="640" alt="AĞIRLIĞI OLAN DÖVÜŞ"></picture></h2>
 
-Her savuruş ardında kor bir yay bırakır, her ağır darbe göründüğü yere iner. Son anda yuvarlan: zaman yavaşlar, karşı vuruşun garantidir. Yeri oku: vuruştan önce uyarı hep gelir.
+Her savuruş ardında kor bir yay bırakır, her ağır darbe göründüğü yere iner. Son anda yuvarlan: zaman yavaşlar, bir sonraki vuruşun çok daha sert iner. Yeri oku: vuruştan önce uyarı hep gelir.
 
 <table>
 <tr>

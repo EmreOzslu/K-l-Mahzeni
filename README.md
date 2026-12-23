@@ -18,7 +18,7 @@
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-dovus-en-koyu.svg"><img src="docs/readme/baslik-dovus-en-acik.svg" width="640" alt="COMBAT WITH WEIGHT"></picture></h2>
 
-Every swing leaves a burning arc, and every heavy blow lands where it looks like it lands. Roll at the last instant and time slows for a guaranteed counter. Read the ground: a warning always comes before the hit.
+Every swing leaves a burning arc, and every heavy blow lands where it looks like it lands. Roll at the last instant and time slows, and your next hit lands far harder. Read the ground: a warning always comes before the hit.
 
 <table>
 <tr>
