@@ -55,7 +55,7 @@ with sync_playwright() as p:
             elif i=='kat': ev(f"enterFloor({a[1]},{a[2] if len(a)>2 else 7});1");bekleKat(f"Z?.kind==='dungeon'&&Z.floor==={a[1]}")
             elif i=='kasaba': ev("goTown();1");bekleKat("Z?.kind==='town'")
             elif i=='ev': r=fn(a[1]);r is not None and r!=1 and print('EV',json.dumps(r,ensure_ascii=False)[:1500],flush=True)
-            elif i=='olc': print('OLC',a[1],json.dumps(fn(a[2]),ensure_ascii=False)[:3000],flush=True)
+            elif i=='olc': print("OLC",a[1],json.dumps(fn(a[2]),ensure_ascii=False)[:9000],flush=True)
             elif i=='bak':
                 r=fn(a[2]);print('✔' if r else '✘',a[1],r if r is not True else '',flush=True)
                 if not r: hata.append(a[1])
