@@ -18,7 +18,7 @@ const HIS681=(()=>{
    c.x=dx*l*e;c.z=dz*l*e;c.m=1-.24*e;P.ifr=Math.max(P.ifr||0,.12);return;}
   /* sürü ağırlık merkezi: saniyede 5 kez */
   S.scan-=dt;if(S.scan<=0){S.scan=.2;let n=0,x=0,z=0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&e.aggro){const a=e.x-P.x,b=e.z-P.z;if(a*a+b*b<100){n++;x+=a;z+=b;}}S.n=n;S.cx=n?x/n:0;S.cz=n?z/n:0;}
-  if(S.n&&!sakin()&&c.zone===Z&&!S.b?.aggro){const k=1-Math.exp(-dt*3),h=S.n<=2?.9:1;c.x+=(S.cx*.2-c.x)*k;c.z+=(S.cz*.2-c.z)*k;if(h<1)c.m+=(h-c.m)*(1-Math.exp(-dt*2.6));}
+  if(S.n&&!sakin()&&c.zone===Z&&!S.b?.aggro){const k=1-Math.exp(-dt*3),h=S.n<=2?.9:1;c.x+=(S.cx*.2-c.x)*k;c.z+=(S.cz*.2-c.z)*k;/* CAM7 aynı anda 1'e çeker (hız 1,9): denge tam h'de kursun diye fark kadar öteye nişan al */if(h<1)c.m+=(h-(1-h)*.73-c.m)*(1-Math.exp(-dt*2.6));}
   /* ölümün kıyısı */
   const C=CEHRE678;if(C.S.pr&&C.S.z===Z){const q=P.hp/Math.max(1,ST.maxHp),h=P.dead?1:q<.35?1-q/.35:0;S.k+=(h-S.k)*(1-Math.exp(-dt*4));C.D[23]=C.S.pr.d*(1-.72*S.k);}
   if(S.zt>0){S.zt-=dt;if(S.zt<=0)S.zinc=0;}
