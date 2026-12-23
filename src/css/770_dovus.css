@@ -8,7 +8,7 @@ html[data-can="2"] #can770>i{animation:kritik770 .78s ease-in-out infinite}
 @keyframes gir770{0%{transform:scale(1.18)}100%{transform:none}}
 @keyframes kritik770{0%,100%{opacity:.42}14%{opacity:1}30%{opacity:.6}42%{opacity:.92}}
 #vur770{left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:1;background:radial-gradient(circle,transparent 27%,rgba(170,16,10,.5) 44%,transparent 52%)}
-#vur770.y{transform:rotate(var(--a));background:radial-gradient(ellipse 34% 17% at 50% 79%,rgba(206,26,14,.95),rgba(150,10,8,.45) 55%,transparent 100%)}
+#vur770.y{width:78vmin;height:34vmin;margin:-17vmin 0 0 -39vmin;transform:rotate(var(--a)) translateY(var(--r));background:radial-gradient(ellipse 50% 50%,rgba(214,30,16,.95),rgba(150,10,8,.5) 45%,transparent 100%)}
 #vur770.f{animation:vur770 .34s ease-out 1}
 @keyframes vur770{0%{opacity:var(--g)}30%{opacity:var(--g)}100%{opacity:0}}
 /* can göstergesi: iki kademe renkle değil biçimle de ayrılır */

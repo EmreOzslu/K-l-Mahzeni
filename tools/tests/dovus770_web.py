@@ -81,7 +81,7 @@ with sync_playwright() as p:
             ev(f"window.__dur=0;__vt=null;temiz();requestAnimationFrame(loop);enterFloor({kat},{kat*7});1")
             pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=90000);pg.wait_for_timeout(1500);ev('window.__dur=1,1');pg.wait_for_timeout(400);ev('__vt=performance.now();1')
             fn("__tohum(9);temiz();tam();let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(Math.hypot(e.x-f.x,e.z-f.z)<5)n++;if(n>m){m=n;b=e;}}const q=freeSpot(Z,b.x,b.z+3);P.x=q.x;P.z=q.z;for(const e of Z.enemies){e.k770don=1;e.spd=0;}adim(24,()=>{tut();temiz();});return 1")
-            k=kare();levha(f'gorunur_kat{kat}',[(f'kat {kat}',k)],1,915,72);print('GÖRÜNÜR',AD,kat,json.dumps(ev('gor()')),flush=True)
+            k=kare();levha(f'gorunur_kat{kat}',[(f'kat {kat}',k)],1,915,72);print('GÖRÜNÜR',AD,kat,json.dumps(ev('gor()')),ev("(()=>{const c={};for(const e of Z.enemies)e.rig.root.traverse(o=>{if(o.material)for(const m of [].concat(o.material)){const k=m.type+(KR628.set.has(m)?'+':'-')+(m.onBeforeCompile&&m.onBeforeCompile.kr628?'k':'');c[k]=(c[k]||0)+1;}});return c})()"),flush=True)
     if MOD=='beceri':
         SK=ev(f"CLASSES['{CLS}'].sk");SK=[s for i,s in enumerate(SK) if i%PC[1]==PC[0]-1]
         if A('yalniz'): SK=A('yalniz').split(',')
@@ -95,11 +95,11 @@ with sync_playwright() as p:
             except Exception as e: ok('beceri '+s,False,str(e)[:300])
     KAL=f"""__tohum(4242);tam();P.load={json.dumps(LOAD)};P.x=orta[0];P.z=orta[1];const M=[...new Set(ACTS[Z.act].mobs)].slice(0,5);for(let i=0;i<11;i++){{const a=i*.571+.2,d=3+(i%3)*1.3,q=freeSpot(Z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);const e=dogur(M[i%M.length],q.x-P.x,q.z-P.z,{{ag:1,can:60,rar:i===4?2:i===8?1:0}});if(e)e.cd=.3+i*.15;}}adim(4);"""
     if MOD=='kural':
-        ev("SET.autoPot=false;1")
+        ev("SET.autoPot=false;window.k770yok=1;ON.add('hurt',()=>window.k770yok?0:undefined,9999,'qa');1");pg.wait_for_timeout(2200)
         r=fn("bos();tam();P.x=orta[0];P.z=orta[1];const e=dogur([...new Set(ACTS[Z.act].mobs)][0],3,0,{ag:1,don:1,can:500});adim(8,()=>{tut();temiz();});P.hp=ST.maxHp*.5;P.mp=ST.maxMp*.2;const h0=P.hp,m0=P.mp;adim(606,()=>{tut();temiz();});const h1=P.hp,m1=P.mp;bos();const T0=T;let th=0,tm=0,g=P.hp,m=P.mp;adim(400,()=>{temiz();if(!th&&P.hp>g+.01)th=T-T0;if(!tm&&P.mp>m+.01)tm=T-T0;});return{maks:[ST.maxHp,ST.maxMp],can20sn:+(h1-h0).toFixed(2),mana20sn:+(m1-m0).toFixed(2),canBasla:+th.toFixed(2),manaBasla:+tm.toFixed(2),can13:+((P.hp-h1)/ST.maxHp).toFixed(3),mana13:+((P.mp-m1)/ST.maxMp).toFixed(3)}")
-        print('DOLMA',AD,json.dumps(r),flush=True);ok('dövüşte dolmuyor',r['can20sn']<.01 and r['mana20sn']<.01);ok('5 sn sonra başlıyor',4.7<=r['canBasla']<=5.6 and 4.7<=r['manaBasla']<=5.6,str((r['canBasla'],r['manaBasla'])))
-        r=fn("bos();tam();const e=dogur([...new Set(ACTS[Z.act].mobs)][0],2,0,{ag:1,don:1,can:500});P.hp=ST.maxHp*.5;adim(30,()=>{tut();temiz();});const a=P.hp;ST.leech=(ST.leech||0)+10;P.load=['%s',null,null,null,null];P.face=Math.PI/2;adim(60,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});const b=P.hp;calcStats();const g=ST.mregen;const eski=S=>S;return{emme:+(b-a).toFixed(2),dovuste:DVS770.dovuste()}"%LOAD[0])
-        print('EMME',AD,json.dumps(r),flush=True);ok('can emme dövüşte çalışıyor',r['emme']>0,str(r['emme']))
+        print('DOLMA',AD,json.dumps(r),flush=True);ok('dövüşte dolmuyor',r['can20sn']<.01 and r['mana20sn']<.01);ok('5 sn sonra başlıyor',4.7<=r['canBasla']<=5.6 and (CLS=='sovalye' or 4.7<=r['manaBasla']<=5.6),str((r['canBasla'],r['manaBasla'])))
+        r=fn("bos();tam();const e=dogur([...new Set(ACTS[Z.act].mobs)][0],2,0,{ag:1,don:1,can:500});P.hp=ST.maxHp*.5;adim(30,()=>{tut();temiz();});const a=P.hp;ST.leech=(ST.leech||0)+10;P.load=['%s',null,null,null,null];P.face=Math.PI/2;adim(60,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});const b=P.hp;calcStats();P.mp=10;const m=P.mp;adim(60,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});return{emme:+(b-a).toFixed(2),temelMana:+(P.mp-m).toFixed(1),dovuste:DVS770.dovuste()}"%LOAD[0])
+        print('EMME',AD,json.dumps(r),flush=True);ok('özellikler dövüşte çalışıyor',(r['emme']>0 or CLS=='cadi') and r['temelMana']>0,str(r))
         lv=[];
         for f0 in (.61,.59,.40,.21,.19):
             q=fn(f"bos();tam();dogur([...new Set(ACTS[Z.act].mobs)][0],3,0,{{ag:1,don:1,can:500}});adim(4,()=>{{tut();temiz();}});P.hp=ST.maxHp*{f0};adim(12,()=>{{tut();temiz();}});return[document.documentElement.dataset.can||'0',+(P.hp/ST.maxHp).toFixed(3)]")

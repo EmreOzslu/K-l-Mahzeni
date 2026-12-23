@@ -15,6 +15,8 @@ const OKU772=(()=>{
    sh.fragmentShader='uniform vec3 uRim628;\nuniform float uDol772;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n {vec3 n772=normalize(normal);float k628=1.-clamp(abs(dot(n772,normalize(vViewPosition))),0.,1.);totalEmissiveRadiance+=uRim628*(k628*k628*(.35+.65*k628))+diffuseColor.rgb*uDol772*(.45+.55*clamp(n772.y*.6+.5,0.,1.));}');};
   m.onBeforeCompile.kr628=1;if(prev&&prev.y671)m.onBeforeCompile.y671=prev.y671;
   m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|kr628d772';};m.needsUpdate=true;};}
+ /* karakter modeli geç yüklenir ya da malzemesi sonradan değişir: kare başına bir düşman yeniden taranır */
+ let sr=0;function tara(){const E=Z.enemies;if(!E.length)return;const e=E[sr++%E.length];if(e&&!e.dead&&!e.gone&&e.rig)kenarE628(e);}
  let gv=-1;function govde(){const v=on('govde772')?1:0;if(v===gv)return;gv=v;U.dol.value=v?.62:0;U.rim.value.copy(v?RIM:KR628.u.value);}
  /* --- ayak izi --- */
  const N=64,o4=new THREE.Matrix4(),RENK={gor:[.93,.27,.13],uyku:[.62,.56,.47],secki:[1,.74,.2],buz:[.2,.7,1],ates:[1,.42,.06],simsek:[.66,.38,1],sersem:[.95,.86,.42]};
@@ -32,7 +34,7 @@ const OKU772=(()=>{
     if(vP.y>.5){if(vP.y<1.5)d=1.-smoothstep(.0,.10,abs(sin(a*3.))*r-.03);
      else if(vP.y<2.5)d=smoothstep(.45,.75,.5+.5*sin(a*7.+s+3.*sin(r*9.-t*7.)))*(1.-smoothstep(.55,.84,r));
      else if(vP.y<3.5)d=1.-smoothstep(.02,.09,abs(sin(a*2.5+s+floor(t*9.)*1.7+.7*sin(r*17.)))*r);
-     else d=1.-smoothstep(.05,.1,abs(fract((a/6.2832+t*.5)*4.)-.5)*r);d*=1.-smoothstep(.80,.88,r);}
+     else d=smoothstep(.52,.56,r)*(1.-smoothstep(.66,.70,r))*step(.38,fract((a/6.2832+t*.6)*3.));d*=1.-smoothstep(.80,.88,r);}
     float dol=vP.x>0.?1.-smoothstep(vP.x*.9-.03,vP.x*.9,r):0.;
     vec3 c=mix(vec3(.02,.012,.01),vR.rgb,clamp(cizgi+d*.9,0.,1.));float al=max(golge*vR.a,max(dis*.75,max(cizgi*.95,d*.8))*vR.a);
     if(dol>0.){c=mix(c,vec3(1.,.16+.5*vP.x*vP.x,.06),dol*.8);al=max(al,dol*(.28+.5*vP.x));}
@@ -42,7 +44,7 @@ const OKU772=(()=>{
   const ac=on('iz772')&&Z.kind!=='town';if(!ac){if(im)im.visible=false;S.iz=0;return;}if(!im)kur();if(im.parent!==scene)scene.add(im);im.material.uniforms.t.value=T;let n=0;
   for(const e of Z.enemies){if(n>=N)break;if(e.dead||e.gone||e.ally||e.pvp!=null||!e.rig?.root.visible||e.rise>0||e.rise35>0)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz>300)continue;
    const A=e.ail||{},des=A.frozen>0?1:A.stunned>0?4:A.shock>0?3:A.ign>0?2:0,C=des?RENK[['','buz','ates','simsek','sersem'][des]]:e.rar>=2||e.boss?RENK.secki:e.aggro?RENK.gor:RENK.uyku;
-   const vurus=!e.boss&&e.aggro&&e.act&&!e.hitDone&&e.actDur>0?clamp(e.actT/(e.actDur*.6),.05,1):0,r=(e.r||.35)*(e.boss?1.5:1.75)+.12,y=typeof gY10==='function'?gY10(e.x,e.z):0;
+   const vurus=!e.boss&&e.aggro&&e.act&&!e.hitDone&&e.actDur>0?clamp(e.actT/(e.actDur*(e.hitAt||.55)),.05,1):0,r=(e.r||.35)*(e.boss?1.5:1.75)+.12,y=typeof gY10==='function'?gY10(e.x,e.z):0;
    o4.makeScale(r,1,r);o4.setPosition(e.x,(y||0)+.055,e.z);im.setMatrixAt(n,o4);aR.setXYZW(n,C[0],C[1],C[2],des||e.aggro||e.rar>=2?1:.55);aP.setXYZW(n,vurus,des,e.rar>=2||e.boss?.11:.055,(e.x*7+e.z*3)%6);n++;}
   im.count=S.iz=n;im.visible=n>0;if(n){im.instanceMatrix.needsUpdate=true;aR.needsUpdate=true;aP.needsUpdate=true;}}
  /* --- söz --- */
@@ -56,8 +58,8 @@ const OKU772=(()=>{
     son=T;sonK=k;S.soz++;if(ds)L[k]=(L[k]||0)+1;}catch(e){}return r;};}
   /* vuruş parlaması: kısa kalsın, düşman lekeye dönmesin */
   ON.add('hit',e=>{if(e&&e.flash>.08&&on('govde772'))e.flash=.08;},-950,'okunur772');
-  const st=document.createElement('style');st.textContent='html.o772 .slash5:not(.big){display:none!important}';document.head.appendChild(st);
-  XTICK.push(dt=>{if(!P||!Z||MODE!=='play')return;govde();iz(dt);document.documentElement.classList.toggle('o772',on('soz772'));});
+  const st=document.createElement('style');st.textContent='html.o772 .slash5{display:none!important}';document.head.appendChild(st);
+  XTICK.push(dt=>{if(!P||!Z||MODE!=='play')return;govde();tara();iz(dt);document.documentElement.classList.toggle('o772',on('soz772'));});
  }
  return{U,S,on,DURUM};
 })();
