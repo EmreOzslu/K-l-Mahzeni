@@ -75,11 +75,11 @@ const KAFES765=(()=>{
   /* haftalık derinlik tablosu en altta, katlı durur */const t=document.createElement('section');t.className='k765tb';eskiT.remove();deck.insertBefore(a,eskiR);deck.insertBefore(b,eskiR);deck.insertBefore(t,eskiR);t.appendChild(eskiR);panel.classList.add('kafes765');U.son=[a,b];const ar=B.querySelector('.w626art');if(ar)ar.insertAdjacentHTML('beforeend',resim());
   for(const s of [a,b])s.querySelectorAll('[data-k765]').forEach(d=>d.onclick=()=>{const i=d.dataset.k765.indexOf(':');bas(d.dataset.k765.slice(0,i),d.dataset.k765.slice(i+1));});return true;}
  /* sıcak renderPanel sarılmaz: kuyu paneli çizilirken npcHTML çağrılır, ek bölüm aynı görevin sonunda (boyamadan önce) takılır */
- let bek=0;function tak(){bek=0;try{const p=document.getElementById('panel'),B=document.getElementById('pBody');if(!p||!B)return;if(!(PANEL==='npc'&&NPCK==='wp'&&p.classList.contains('well626')&&on()&&acikP()&&!guestNet())){p.classList.remove('kafes765');return;}
+ let bek=0;function tak(){bek=0;try{const p=document.getElementById('panel'),B=document.getElementById('pBody');if(!p||!B)return;if(p.classList.contains('inis994'))return;/* 994 kendi çizer */if(!(PANEL==='npc'&&NPCK==='wp'&&p.classList.contains('well626')&&on()&&acikP()&&!guestNet())){p.classList.remove('kafes765');return;}
    if(B.querySelectorAll('.k765as').length)return;ekle(B,p);if(U.y!=null){B.scrollTop=U.y;U.y=null;}}catch(e){console.warn('765 panel',e);}}
  {const _nh=npcHTML;npcHTML=function(){if(NPCK==='wp'&&!bek){bek=1;queueMicrotask(tak);}return _nh.apply(this,arguments);};}
  {const _cp=closePanel;closePanel=function(){U.sec=false;U.yk=null;document.getElementById('panel')?.classList.remove('kafes765');return _cp.apply(this,arguments);};}
- function ac(k){if(k&&KOSU[k])U.k=k;openNpc('wp');}
+ function ac(k){if(k&&KOSU[k]){U.k=k;U.iste=1;}openNpc('wp');}
  /* ---------- eski kapılar ---------- */
  {const _on=openNpc;openNpc=function(k){if(k==='tier'&&on()&&acikP()&&Z===TOWN){arguments[0]='wp';return _on.call(this,'wp');}return _on.apply(this,arguments);};}
  {const _cb=ctBtn63;ctBtn63=function(){if(!on())return _cb.apply(this,arguments);const b=IN63.btn;if(b&&b.style.display!=='none')b.style.display='none';};}
@@ -133,4 +133,4 @@ const KAFES765=(()=>{
     else if(on()&&z&&z.nm25&&!z.nm765)kabusKur(z);}
    if(Z===TOWN&&G.k&&(Math.abs(G.y-G.h)>.002||G.sal>.01)){G.sT+=dt;G.y+=(G.h-G.y)*Math.min(1,dt*5);G.sal*=Math.max(0,1-dt*2.2);if(G.sal<=.01)G.sal=0;yaz();zincir();}});
  try{hub();}catch(e){console.warn('765 menü',e);}
- return{on,U,G,KOSU,resim,etki,kademe,muhur,kabus,lanet,in_,ac,kabusKur,asHTML,koHTML,sinavKat,rec:R0,MAXL,PAY,hub};})();
+ return{on,U,G,KOSU,resim,etki,kademe,muhur,kabus,lanet,in_,ac,kabusKur,asHTML,koHTML,sinavKat,rec:R0,MAXL,PAY,hub,bas,acikP,kabusOk,lanetOk,muhurOk,N};})();

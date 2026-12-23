@@ -15,11 +15,11 @@
  $('#fr5acc').onclick=()=>accOpen();})();
 /* devam kartı: emblem + isim + sınıf/seviye */
 {const _st=showTitle;showTitle=function(){const r=_st.apply(this,arguments);try{const b=$('#bCont');const d=loadSave();if(d&&b){const C=CLASSES[d.cls];
- b.style.setProperty('--cc',C.rc);b.innerHTML=`<svg viewBox="0 0 48 48">${EMBLEM[d.cls]||''}</svg><span><small>DEVAM ET</small><b>${esc(d.name)}</b><em>${C.n} · ${d.ilah?'İlah '+d.ilah:'Seviye '+d.lvl}${d.maxFloor?' · '+d.maxFloor+'. kat':''}</em></span><u>›</u>`;b.classList.add('fr5c');}
- const sb=$('#bSlots');if(sb){const n=(sb.textContent.match(/\((\d+)\/16\)/)||[])[1];sb.textContent='Karakterler';if(n)sb.dataset.sub=n+' / 16 slot dolu';}frAccChip();}catch(e){}return r;};}
+ b.style.setProperty('--cc',C.rc);b.innerHTML=`<svg viewBox="0 0 48 48">${EMBLEM[d.cls]||''}</svg><span><small>${T16('DEVAM ET','CONTINUE')}</small><b>${esc(d.name)}</b><em>${esc(typeof semanticLabel473==='function'?semanticLabel473(C.n):C.n)} · ${d.ilah?T16('İlah ','Divine ')+d.ilah:T16('Seviye ','Level ')+d.lvl}${d.maxFloor?' · '+T16(d.maxFloor+'. kat','Floor '+d.maxFloor):''}</em></span><u>›</u>`;b.classList.add('fr5c');}
+ const sb=$('#bSlots');if(sb){const n=(sb.textContent.match(/\((\d+)\/16\)/)||[])[1];sb.textContent=T16('Karakterler','Characters');if(n)sb.dataset.sub=n+T16(' / 16 yuva dolu',' of 16 slots used');}const yb=$('#bNew');if(yb)yb.dataset.sub=T16('Kül Şövalyesi veya Fırtına Cadısı ile başla','Begin as the Ash Knight or the Storm Witch');frAccChip();if(typeof VITRIN993!=='undefined'){VITRIN993.koru(document.querySelector('#bCont b'));VITRIN993.ciz();}}catch(e){}return r;};}
 function frAccChip(){const c=$('#fr5acc');if(!c)return;const ab=$('#bAcc');
- if(accOn()){c.className='fr5acc on';c.innerHTML=`<i></i><span><b>${esc(ACC.user||'Hesap')}</b><small>${ACC.busy?'Eşitleniyor…':ACC.st&&/Hata/.test(ACC.st)?esc(ACC.st):'Bulutta · '+accAgo(ACC.last)}</small></span>`;if(ab)ab.dataset.sub=ACC.user+' olarak giriş yapıldı';}
- else{c.className='fr5acc';c.innerHTML=`<i></i><span><b>Misafir</b><small>Kayıtlar sadece bu cihazda · Giriş yap</small></span>`;if(ab)ab.dataset.sub='Giriş yap · kayıtların her cihazda';}}
+ if(accOn()){c.className='fr5acc on';c.innerHTML=`<i></i><span><b>${esc(ACC.user||'Hesap')}</b><small>${ACC.busy?'Eşitleniyor…':ACC.st&&/Hata/.test(ACC.st)?esc(ACC.st):'Bulutta · '+accAgo(ACC.last)}</small></span>`;if(ab)ab.dataset.sub=T16(ACC.user+' olarak giriş yapıldı','Signed in as '+ACC.user);}
+ else{c.className='fr5acc';c.innerHTML=`<i></i><span><b>${T16('Misafir','Guest')}</b><small>${T16('Kayıtlar bu cihazda · Giriş yap','Saved on this device · Sign in')}</small></span>`;if(ab)ab.dataset.sub=T16('Giriş yap · kayıtların her cihazda','Sign in · your saves on every device');}}
 /* ---- hesap paneli ---- */
 let ACCT='in';
 function accOpen(){const o=$('#accO');o.classList.remove('hide');accPanelRender();}
