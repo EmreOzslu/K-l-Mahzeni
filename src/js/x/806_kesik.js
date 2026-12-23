@@ -98,7 +98,7 @@ const KESIK806=(()=>{
      g.position.x=X;g.position.z=Y;g.position.y+=h.vy*dt;E.set(h.wx,h.wy,h.wz);const w=E.length();if(w>.001){Q.setFromAxisAngle(E.divideScalar(w),w*dt);g.quaternion.premultiply(Q);}
      /* taban: ayakta yarım boy, yattıkça gövde kalınlığı */
      V.set(0,1,0).applyQuaternion(g.quaternion);const ta=o.yer+h.r+(h.yb-h.r)*Math.max(0,V.y*V.y*(V.y>0?1:.6));
-     if(g.position.y<ta){g.position.y=ta;if(h.vy<-2.2&&!h.s){h.s=1;dus(o);if(typeof KUL803!=='undefined')KUL803.iz(g.position.x,g.position.z,1.5,1.2,Math.random()*6,4,.85);smoke(g.position.x,.15,g.position.z,MOBILE?2:4,null,.4,.7,SURFACE_HAZE276);}
+     if(g.position.y<ta){g.position.y=ta;if(h.vy<-2.2&&!h.s){h.s=1;dus(o);KG800.iz(g.position.x,g.position.z,1.5,1.2,Math.random()*6,4,.85);smoke(g.position.x,.15,g.position.z,MOBILE?2:4,null,.4,.7,SURFACE_HAZE276);}
       h.vy=h.vy<-3?-h.vy*.22:0;h.vx*=1-7*dt;h.vz*=1-7*dt;
       /* yatana kadar yana doğru devrilir, yatınca durur */
       const yat=1-Math.abs(V.y);if(yat<.72&&t<2.2){const a=(3.2+4*yat)*dt*4;h.wx+=o.uz*a;h.wz-=o.ux*a;}else{h.wx*=1-9*dt;h.wz*=1-9*dt;h.wy*=1-9*dt;}

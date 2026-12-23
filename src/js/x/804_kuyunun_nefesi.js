@@ -59,22 +59,25 @@ const NEFES804=(()=>{
  const kapali=()=>{const e=document.getElementById('kmWellLoad297');return e&&e.getClientRects().length>0;};
  const boss=()=>Z.enemies.some(e=>e.boss&&!e.dead&&(e.aggro||e.act||Math.hypot(e.x-P.x,e.z-P.z)<13));
  const uygun=()=>MODE==='play'&&!P.dead&&!kapali()&&!Z.cut&&!boss()&&!(typeof IN27!=='undefined'&&IN27.on)&&!(typeof SHIP176!=='undefined'&&SHIP176.active);
- function basla(){S.yu=0;S.ev=1;S.e=0;S.n++;S.yol=null;S.dip=typeof DIP805!=='undefined'&&DIP805.cagir(S.n);S.tut=S.dip?3.1:.9;hava(3.3,150,1150,.5,1);kis(1);}
+ /* nefesin karanlığında 839'un devi doğrulur: gözleri ancak ışık çekilince fark edilir */
+ function dogur(){try{const a=DIP839.sec();if(!a)return 0;DIP839.dogrul(a);DIP839.S.vur=2;return 1;}catch(e){return 0;}}
+ function basla(){S.yu=0;S.ev=1;S.e=0;S.n++;S.yol=null;S.dip=typeof DIP839!=='undefined'&&DIP839.hazir&&!DIP839.S.a&&Z.uc832&&(S.n===1||S.n%2===0)?dogur():0;S.tut=S.dip?3.1:.9;hava(3.3,150,1150,.5,1);kis(1);}
  function ver(){S.ev=3;S.e=0;S.yol=yol();S.dog=0;hava(4.6,900,130,.75,0);bogaz(4.4,S.dip?41:49,.34);shake(.16);
   if(!P.nef804){P.nef804=1;after(1.6,()=>{if(Z===S.z)msg(T16('Kuyu soludu. Kül, aşağı inen yola doğru aktı.','The well breathed. The ash ran toward the way down.'));});}}
  const yum=x=>x<0?0:x>1?1:x*x*(3-2*x);
  KG800.kare('804',dt=>{
-  const D=KG800.D;if(!on()||!KG800.mahzen(Z)){S.k=1;D[2]=D[6]=0;if(S.ev){S.ev=0;kis(0);}if(M)M.visible=false;return;}
+  const D=KG800.D;if(!on()||!KG800.mahzen(Z)){S.k=1;D[2]=D[6]=0;if(S.ev){S.ev=0;kis(0);KG800.dip(1);KG800.isik(1);}if(M)M.visible=false;return;}
   if(!M)kur();if(S.z!==Z){S.z=Z;S.t=(Z.floor|0)<=1?17:26;S.ev=0;S.n=0;Q.length=0;S.yol=null;S.k=1;kis(0);}
-  if(!S.ev){D[2]=D[6]=0;S.k=1;if(uygun()&&(S.t-=dt)<=0)basla();akit(dt);return;}
+  if(!S.ev){D[2]=D[6]=0;S.k=1;KG800.dip(1);KG800.isik(1);if(uygun()&&(S.t-=dt)<=0)basla();akit(dt);return;}
   S.e+=dt;const ti=.86+.14*Math.sin(S.e*23+Math.sin(S.e*7)*3);
   if(S.ev===1){const f=yum(S.e/3.3);S.k=1+(.10-1)*f*(1-.0)*(f<.9?ti:1);D[2]=f*1.7;D[6]=f*(f<.9?.94+.06*ti:1);if(S.e>=3.3){S.ev=2;S.e=0;}}
   else if(S.ev===2){S.k=.10;D[2]=1.7+.2*Math.sin(S.e*2);D[6]=1;if(S.e>=S.tut)ver();}
   else{const f=S.e/4.6;S.k=f<.08&&!S.yu?.1+f/.08*1.2:1+.3*Math.pow(Math.max(0,1-(f-.08)/.5),2);D[2]=1.7*Math.pow(1-Math.min(1,f*1.3),2);D[6]=S.yu?0:Math.max(0,1-f/.1);
    /* akıntının geçtiği yerde kül taranır */
-   if(S.yol){const j=Math.min(S.yol.length-4,S.e*13|0);while((S.j||0)<j){const i=S.j||0;S.j=i+3;const a=S.yol[i],b=S.yol[i+3];if(a&&b&&typeof KUL803!=='undefined'){const an=-Math.atan2(b[1]-a[1],b[0]-a[0]),nx=-(b[1]-a[1])/1.5,nz=(b[0]-a[0])/1.5,o=(Math.random()-.5)*1.5;KUL803.iz((a[0]+b[0])/2+nx*o,(a[1]+b[1])/2+nz*o,2.3,.26+Math.random()*.3,an,3,.42);}}}
+   if(S.yol){const j=Math.min(S.yol.length-4,S.e*13|0);while((S.j||0)<j){const i=S.j||0;S.j=i+3;const a=S.yol[i],b=S.yol[i+3];if(a&&b){const an=-Math.atan2(b[1]-a[1],b[0]-a[0]),nx=-(b[1]-a[1])/1.5,nz=(b[0]-a[0])/1.5,o=(Math.random()-.5)*1.5;KG800.iz((a[0]+b[0])/2+nx*o,(a[1]+b[1])/2+nz*o,2.3,.26+Math.random()*.3,an,3,.42);}}}
    if(S.e>2)kis(0);if(f>=1){S.ev=0;S.j=0;S.k=1;S.t=S.kis?26:58+Math.random()*34;S.kis=0;}}
   /* fener kutuları 678'in dizisinde; bu kare için ölç */
+  KG800.isik(Math.min(1.35,S.k));if(!(typeof SON807!=='undefined'&&SON807.S.t>=0))KG800.dip(1+D[2]*.75);
   const C=CEHRE678.D;for(let i=0;i<8;i++){const o=(i<4?16+i:26+i)*4+3;C[o]*=S.k;}
   akit(dt);
  });

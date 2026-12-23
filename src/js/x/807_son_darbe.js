@@ -28,14 +28,14 @@ const SON807=(()=>{
   if(!S.sk){document.body.classList.add('sd807');const eg=.62;S.ln=KESIK806.cizgi(e.x,(gY10(e.x,e.z)||0)+1.1*(e.d?.sc||1),e.z,-uz*Math.sin(eg),Math.cos(eg),ux*Math.sin(eg),ux,uz,1,'flesh');S.ln.scale.set(.1,.2,1);S.ln.renderOrder=61;}
   ses();
   if(navigator.vibrate&&MOBILE)try{navigator.vibrate([40,60,220]);}catch(x){}}
- function bitir(){S.t=-1;KG800.D[40]=0;KUYU801.U.ac.value=1;document.body.classList.remove('sd807');if(S.ln){scene.remove(S.ln);S.ln.material.dispose();S.ln=null;}}
+ function bitir(){S.t=-1;KG800.D[40]=0;KG800.dip(1);KG800.isik(1);document.body.classList.remove('sd807');if(S.ln){scene.remove(S.ln);S.ln.material.dispose();S.ln=null;}}
  let son=0;
  XTICK.push(()=>{const now=performance.now()/1000,dr=Math.min(.05,Math.max(0,now-son));son=now;if(S.t<0)return;if(S.z!==Z||P.dead){bitir();return;}
   S.t+=dr;const t=S.t,a=S.sk?0:t<.05?t/.05:t<.72?1:Math.max(0,1-(t-.72)/.5);
-  KG800.v4(10,a*a*(3-2*a),S.x,S.y,S.r);KUYU801.U.ac.value=1-.9*a;
+  KG800.v4(10,a*a*(3-2*a),S.x,S.y,S.r);KG800.dip(1-.93*a);KG800.isik(1-.9*a);
   if(S.ln){const k=Math.min(1,t/.11),u=Math.max(0,1-(t-.5)/.35);S.ln.scale.x=26*(1-Math.pow(1-k,3));S.ln.scale.y=(t<.11?.34:.12+.05*Math.sin(t*70))*Math.min(1,u);S.ln.material.opacity=Math.min(1,u*1.2);if(u<=0){scene.remove(S.ln);S.ln.material.dispose();S.ln=null;}}
   if(!S.b&&t>.52){S.b=1;/* renk dönerken: kül halkası ve ışık dalgası */
-   if(typeof KUL803!=='undefined'){KUL803.iz(S.x,S.y,12,12,Math.random()*6,2,1,.5);for(let i=0;i<7;i++){const q=i/7*6.283+Math.random()*.6;KUL803.iz(S.x+Math.cos(q)*3.4,S.y+Math.sin(q)*3.4,4.6,.5+Math.random()*.5,-q,3,.9,.3);}}
+   {KG800.iz(S.x,S.y,12,12,Math.random()*6,2,1,.5);for(let i=0;i<7;i++){const q=i/7*6.283+Math.random()*.6;KG800.iz(S.x+Math.cos(q)*3.4,S.y+Math.sin(q)*3.4,4.6,.5+Math.random()*.5,-q,3,.9,.3);}}
    CEHRE678.dalga(S.x,S.y,0xffa050,.95,17,1.7);shake(.55);
    const n=MOBILE?26:54;for(let i=0;i<n;i++){const q=i/n*6.283,v=5+Math.random()*7;PN.emit(S.x+Math.cos(q)*.6,.12+Math.random()*.3,S.y+Math.sin(q)*.6,Math.cos(q)*v,.4+Math.random()*1.6,Math.sin(q)*v,.9+Math.random()*.8,.16+Math.random()*.26,[.42,.39,.35],1,2.2,1.6,.5);if(i%2)PA.emit(S.x,.6+Math.random(),S.y,Math.cos(q)*v*.6,2+Math.random()*5,Math.sin(q)*v*.6,1+Math.random(),.07,[1,.5,.15],4,1,0);}}
   if(!S.c&&t>1.05){S.c=1;document.body.classList.remove('sd807');}
@@ -47,3 +47,5 @@ const SON807=(()=>{
   if(kes)return;return _k.apply(this,arguments);};}
  return {S,on,basla,bitir};
 })();
+/* gece paketinin programları bölge kartının altında derlenir: ilk kesikte ve ilk nefeste takılma olmaz */
+{const _s=switchZone;switchZone=function(){const r=_s.apply(this,arguments);try{if(Z&&KG800.mahzen(Z)&&P&&P.rig&&!LOW&&!KG800.off){KESIK806.isit();NEFES804.isit();}}catch(e){console.warn('807 ısıtma',e);}return r;};}
