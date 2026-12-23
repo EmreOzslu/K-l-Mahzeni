@@ -60,7 +60,7 @@ const PELERIN694=(()=>{
  let kare=0,son=-1,DT=0,TT=0;
  XTICK.push(dt=>{kare++;DT+=Math.min(.05,dt);TT+=dt;
   if(S.err||!on()||!P||!P.rig||!Z||MODE!=='play'){if(S.m)S.m.visible=false;return;}
-  try{const K=P.rig.kg170,cls=P.cls==='cadi'?'cadi':P.cls==='sovalye'?'sovalye':'',a=P.eq&&P.eq.armor;if(!K||!cls||!P.rig.root.visible){if(S.m)S.m.visible=false;S.ilk=1;return;}
+  try{const K=P.rig.kg170,cls=P.cls==='cadi'?'cadi':P.cls==='sovalye'?'sovalye':'',a=P.eq&&P.eq.armor;if(!K||!cls||!P.rig.root.visible||K.kutsal1074&&K.kutsal1074.tam/* 1074: kutsal zırhın sırtı kendi modelinde */){if(S.m)S.m.visible=false;S.ilk=1;return;}
    if(!S.m)kur();if(S.rig!==P.rig||!S.sk){S.rig=P.rig;S.sk=iskelet();S.ilk=1;}if(!S.sk){S.m.visible=false;return;}
    const r=a?Math.max(0,Math.min(6,a.rar|0)):0;if(r!==S.rar||cls!==S.cls)giy(cls,r);S.m.visible=true;S.y=typeof gY10==='function'?gY10(P.x,P.z):0;
    if(S.is){S.m.material.emissiveIntensity=S.is*(.6+.2*Math.sin(TT*2.3)+.1*Math.sin(TT*7.1));if(S.rar>=5&&FGOV.lv<2&&typeof PN!=='undefined'){S.kz+=dt*7;while(S.kz>1){S.kz--;const k=((NY-1)*NX+(Math.random()*NX|0))*3,w=ISIK[cls];PN.emit(X[k],X[k+1]+.05,X[k+2],0,.35,0,.9,.055,w,-.3,.6,.3,.9);}}}

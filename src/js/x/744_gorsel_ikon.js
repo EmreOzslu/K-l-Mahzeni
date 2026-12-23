@@ -1,5 +1,5 @@
 /* 744 · Eşya resmi, tek karar yeri. Aynı eşya çanta, tezgah, yer bildirimi ve HUD'da aynı resmi alır.
-   Sıra: kuşanılan tam görünüm (548) · boyalı aile (556, sonra 554) · model ailesi (548) · kategori (552).
+   Sıra: kutsal kuşam (1074) · kuşanılan tam görünüm (548) · boyalı aile (556, sonra 554) · model ailesi (548) · kategori (552).
    Tek katman basılır; resim gelene kadar yalnız kül silueti durur. iconSVG'yi başka modül sarmaz: yeni resim ailesi buraya eklenir.
    Yükleme ve yeniden deneme: 01d_gorsel744.js. Koruma: tools/tests/gorsel744.cjs */
 function esyaSiluet744(it){
@@ -13,6 +13,7 @@ function esyaIkon744(it){
  const sil=esyaSiluet744(it);
  if(it?.kind==='gear'&&!it.unid){
   // A single synchronous icon resolution: no cross-item/cache lifetime.
+  const kutsal=typeof kutsalSimge1074==='function'&&kutsalSimge1074(it,sil);if(kutsal)return kutsal;
   const secili=KMI548.selected(it),tam=KMI548.exact(it,secili);if(tam)return KMI548.draw(tam,it,sil);
   const ozel=it.uid||it.rar>=4||(typeof kmEmanetActive520==='function'&&kmEmanetActive520(it))||KMLOWER546.currentId?.(it,it.slot);
   let base,baseKnown=false;

@@ -118,10 +118,10 @@ else if(ma6==0)totalEmissiveRadiance+=isik689*iz6*max(0.,p689.z-.12)*.85*na6;}`;
  /* pelerin yaylı izi: uç, gövdeyi gecikmeyle kovalar (672 eteğiyle aynı yay) */
  const y={x:null,z:0,sx:0,sz:0,vx:0,vz:0},q=new T.Quaternion(),w=new T.Vector3();
  XTICK.push(dt=>{
-  const r=P&&P.rig,m=r&&r.kg170&&r.kg170.zirh689&&r.kg170.zirh689.m.armor;if(!m||!m.visible||MODE!=='play')return;
+  const r=P&&P.rig,m=r&&r.kg170&&r.kg170.zirh689&&r.kg170.zirh689.m.armor;if(!m||!m.visible&&!(r.kg170.kutsal1074&&r.kg170.kutsal1074.tam)||MODE!=='play')return;
   dt=Math.min(dt,.05);saat.value=(saat.value+dt)%6283;const x=P.x,z=P.z;if(y.x==null||Math.hypot(x-y.x,z-y.z)>1){y.sx=x;y.sz=z;y.vx=y.vz=0;}y.x=x;y.z=z;
   y.vx+=((x-y.sx)*140-y.vx*12)*dt;y.vz+=((z-y.sz)*140-y.vz*12)*dt;y.sx+=y.vx*dt;y.sz+=y.vz*dt;let lx=y.sx-x,lz=y.sz-z;const l=Math.hypot(lx,lz);if(l>.34){lx*=.34/l;lz*=.34/l;}
   w.set(lx,l*.30,lz).applyQuaternion(m.getWorldQuaternion(q).invert());m.getWorldScale(sal.value);const s=sal.value.x||1;sal.value.copy(w).divideScalar(s);
  });
- return {C,kur,geo,malzeme,saat,on};
+ return {C,kur,geo,malzeme,saat,on,gizle,ozet,sal,doku};
 })();
