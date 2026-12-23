@@ -3,6 +3,8 @@
 kural: çatlak, kopuş, hamle havuzu, uçuş, alma, 8 isabet, temizlik; sonuçlar ✔/✘. levha: aynı akışın kareleri. bekci: Hask ve Gisli (demo katları). hiz: açık/kapalı yan yana.
 Taşıyıcı (tarayıcı, sanal saat, kare/levha yardımcıları) sabah830_web.py'nindir; burada yalnız sahneler var."""
 import os,sys
+# ara kat (940) ve diz çöken patron (971) kural sahnelerini böler; --prm= verilirse o geçer
+if not any(x.startswith('--prm=') for x in sys.argv): sys.argv.append('--prm=c940=0&c971=0')
 D=os.path.dirname(os.path.abspath(__file__));src=open(os.path.join(D,'sabah830_web.py'),encoding='utf-8').read()
 ESKI_="exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sabah830_sahne.py')).read(),'sabah830_sahne.py','exec'))"
 assert ESKI_ in src,'taşıyıcı değişmiş'
