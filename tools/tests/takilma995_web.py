@@ -17,6 +17,9 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=60000)
     ev("window.__u=[];{const t=SX2.tik;SX2.tik=function(ms){const a=performance.now(),r=t.call(SX2,ms);__u.push(performance.now()-a);return r}}SHIP176.pass=1;intro27Start=d=>{d&&d();return true};startGame(newPlayer('cadi','QA',0),true);try{auInit()}catch(e){}1")
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")",timeout=45000)
+    pg.wait_for_function("()=>!(document.querySelector('#kmWellLoad297')?.getClientRects().length)",timeout=60000)
+    r=json.loads(ev("JSON.stringify({kur:HK29.list.filter(o=>o.rig).length,hepsi:HK29.list.length,gor:HK29.list.filter(o=>o.rig&&o.root.visible&&!o.wantVis).length,cam:!!VIT964.G.cam,ms:(AKICI754.S.asama.find(a=>a[0]==='halk')||[])[1]})"))
+    ok('kasabalı ve vitray yükleme kartında kuruldu',r['kur']>=min(20,r['hepsi']) and r['gor']==0 and r['cam'],r)
     ok('ses bağlamı açık',ev("!!AU.ctx"))
     try:pg.wait_for_function("()=>__ev(\"CLS17.warm===P.cls&&!SX2.is&&!SX2.sira.length\")",timeout=40000)
     except Exception:pass

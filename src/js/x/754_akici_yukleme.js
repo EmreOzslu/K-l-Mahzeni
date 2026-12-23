@@ -91,6 +91,11 @@ const AKICI754=(()=>{
   t=simdi();yaz(67,T('Duvarlar isleniyor','Dressing the walls'));if(S.kat){dec17(Z);await kare();}
   /* bölge girişinde döngünün ilk yarım saniyesinde kurulanlar (toplu çizim 71, kalabalık 594, kapı ışığı 76, hava 678, gölge 680): kart altında kurulsun. Düşman ve oyuncu ilerlemez, hasar kapalıdır. */
   {const x=P.x,y=P.z,h=P.hp;for(const dt of [.05,.25,.25]){tik(dt);await kare();if(!canli()||Z!==z)return;}P.x=x;P.z=y;P.hp=Math.max(P.hp,h);}
+  /* kasaba: yakındaki kasabalıların bedeni yürürken, vitray camı oyunun ilk saniyesinde tek karede kuruluyordu (4-28 ms). İkisi de kart altında biter; kasabalı gizli durur, görünürlüğünü 29 verir */
+  if(Z===TOWN&&!S.kat){const t0=simdi();try{VIT964.kur();}catch(e){console.warn('754 vitray',e);}await kare();
+   try{const L=HK29.list.filter(o=>o.root&&!o.rig).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,LOW?8:HIGH?48:32);
+    await dilim(L.length,i=>{if(simdi()-t0>1500)return;try{rig29(L[i]);if(!L[i].wantVis){L[i].root.visible=false;if(L[i].inter)L[i].inter.hidden=true;}}catch(e){}},canli,67,72);}catch(e){console.warn('754 halk',e);}
+   say('halk',t0);if(!canli()||Z!==z)return;}
   topla=prova();
   try{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
