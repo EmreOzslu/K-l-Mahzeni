@@ -770,10 +770,12 @@
 | `x/835_iz.js` | 835 · Zemin hatırlar: yerdeki kül örtüsü ayağının altında ezilir, takla ve devrilen beden kürer, patlama yerinde kızgın çatlaklı krater bırakıp soğur. | 8 |
 | `x/836_ucurma.js` | 836 · Uçuruma at: boşluğa yakın düşmana ağır vur ya da takla atıp göm: duvarın üstünden, pencereyse camı kırarak uçurumdan düşer. | 6 |
 | `x/837_kuyu.js` | 837 · Kül Kuyusu: kaledeki pembe tabak yerine gerçek bir ağız. Taş örgü boğaz karanlığa iner, duvarına dolanan basamaklar ve fenerler derinliği söyler, | 7 |
-| `x/838_arena.js` | 838 · Çöken arena: patronun her fazında arenanın dış halkası kızarır, titrer ve uçuruma dökülür. Savaş alanı gerçekten daralır (%62, sonra %45). | 12 |
+| `x/838_arena.js` | 838 · Çöken arena: patronun her fazında arenanın dış halkası kızarır, titrer ve uçuruma dökülür. Savaş alanı gerçekten daralır (%62, sonra %45). | 13 |
 | `x/839_dipteki.js` | 839 · Dipteki: mahzeni sırtında taşıyan kül devi. Başına kırık sütunlar saplı, ağzı demir mühürle kapalı. Arada bir kor denizinden doğrulur, gözleri seni izler; | 11 |
 | `x/840_kul.js` | 840 · Külden küle: ölünce beden kor çizgisiyle aşağı doğru küle döner, rüzgârla savrulur; ekran kararıp mühür çatlar, kart sonra gelir. Dirilince aynı kül yerden toplanıp bedeni kurar. | 5 |
 | `x/841_et.js` | 841 · Et ve kumaş: düşman gövdeleri alçı gibi soluk durmasın. Dokunun açık grisi koyulaşır, köşe renginin kendi tonu (kan, küf, kor, is) öne çıkar; | 5 |
+| `x/842_okunur.js` | 842 · Patron dövüşü okunur: dört şey tek bakışta ayrılır. | 4 |
+| `x/843_sira.js` | 843 · Çizim sırası: önce gövdeler, sonra duvar, en son zemin. Zeminin ve duvarın pahalı taş gölgelendiricisi, önünde bir şey duran pikselde hiç çalışmaz. | 1 |
 | `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 7 |
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 10 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
