@@ -83,7 +83,7 @@ const UZUV860=(()=>{
 
  /* ---------- hasar uzva işler ---------- */
  ON.add('preHit',(e)=>{if(e.uz860)e.uzw860=e.wp>0?1:0;},-998,'uz860p');
- ON.add('hit',(e,s,dmg)=>{const U=e&&e.uz860;if(!U||e.dead||!on()||s.cosm||s.call||guestNet())return;const u=etkin(e);if(!u)return;const x=dmg/Math.max(1,e.max),nk=e.uzw860&&!(e.wp>0);e.uzw860=0;
+ ON.add('hit',(e,s,dmg)=>{const U=e&&e.uz860;if(!U||e.dead||e.bag971||e.diz971||!on()||s.cosm||s.call||guestNet())return;const u=etkin(e);if(!u)return;const x=dmg/Math.max(1,e.max),nk=e.uzw860&&!(e.wp>0);e.uzw860=0;
   u.p+=(nk?34:0)+(e.stun>0?Math.min(16,x*420):Math.min(12,x*200));const es=U.n?1.25:1,st=Math.min(3,Math.floor(u.p/es/33.4));
   if(st>=3&&(nk||e.stun>0||u.p>es*104))return kopar(e,u);const s2=Math.min(2,st);if(s2>u.st){u.st=s2;catla(e,u);}},-40,'uz860h');
  function catla(e,u){S.cat++;bant(e,u);yer(e,u.d,0,V);const c=hexArr(u.d.kor);bigMsg(T6(u.d.ad[0]+(u.st>1?' SARKIYOR':' ÇATLADI'),u.d.ad[1]+(u.st>1?' HANGS LOOSE':' CRACKED')),'#ffd9a0');if(u.st>1&&!e.rig.uz860)e.rig.uz860=u;
@@ -155,7 +155,7 @@ const UZUV860=(()=>{
    if(!o.yer){const u=Math.min(1,o.t/.95),k=u*u*(3-2*u);o.g.position.set(o.x0+(o.x1-o.x0)*k,o.y0*(1-u)+.2*u+Math.sin(u*PI)*2.6,o.z0+(o.z1-o.z0)*k);o.g.rotation.set(u*9.4,o.a,u*4);o.g.scale.setScalar(o.B+(o.b*1.12-o.B)*k);if(fx()&&CMB750.rnd()<dt*40)PA.emit(o.g.position.x,o.g.position.y,o.g.position.z,CMB750.rr(-1,1),0,CMB750.rr(-1,1),.5,.08,hexArr(o.d.kor),6,.6,0);if(u>=1)kondu(o);continue;}
    const son=o.t>26;o.h.scale.setScalar(1.05+(sakin()?0:.07*Math.sin(T*4.5)));o.h.rotation.y+=dt*.7;o.h.material.opacity=son?.3+.5*Math.abs(Math.sin(T*6)):.9;
    if(o.t>32){kule(o);kaldir(o);continue;}
-   if(o.t>.3&&!P.dead&&typeof UZSIL861!=='undefined'&&!UZSIL861.H&&dist(P.x,P.z,o.x1,o.z1)<1.35){const v=o;kaldir(o);UZSIL861.al(v);}}});
+   if(o.t>.3&&!P.dead&&typeof UZSIL861!=='undefined'&&!UZSIL861.H&&!UZSIL861.mesgul()&&dist(P.x,P.z,o.x1,o.z1)<1.35){const v=o;kaldir(o);UZSIL861.al(v);}}});
  /* sarkan uzuv: 760'ın duruşundan sonra */
  if(AK){let k0=0;XTICK.push(()=>{if(k0)return;k0=1;const _a=animRig;animRig=function(r,dt,s){const o=_a.apply(this,arguments);const u=r&&r.uz860;if(u&&dt&&r.B760&&u.d.k.startsWith('arm')){const a=r.B760.N[u.d.k];a.rotation.x*=.45;a.rotation.z*=.4;a.rotation.x+=.10*Math.sin(T*3.3);a.rotation.z+=.07*Math.sin(T*4.7);}return o;};});}
 

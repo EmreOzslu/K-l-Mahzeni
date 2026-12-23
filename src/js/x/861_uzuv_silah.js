@@ -12,11 +12,14 @@ const UZSIL861=(()=>{
  const EK={phys:0xd8c4a0,fire:0xff7a20,cold:0x7fd8ff,light:0xc890ff};
 
  /* ---------- elde ---------- */
+ /* 981 silahı yerdeyken, 982 siper tutarken, 987 düşman bedenindeyken uzuv alınmaz; uzuv eldeyken silah yere saplanmaz */
+ const mesgul=()=>!!(typeof SILAH981!=='undefined'&&SILAH981.S.d||typeof SIPER982!=='undefined'&&SIPER982.S.d||typeof RUH987!=='undefined'&&RUH987.S.d);
+ let bag=0;function bagla(){if(bag)return;bag=1;const m=typeof SILAH981!=='undefined'&&SILAH981.M;if(!m||!m.hazir)return;const h=m.hazir,n=m.neden;m.hazir=()=>!H&&h();m.neden=()=>H?T6('Elinde kopan uzuv var','You are holding a torn limb'):n?n():'';}
  function gizle(w){for(const c of w.children)if(c!==H.g&&!H.gz.has(c)){H.gz.set(c,1);c.traverse(m=>{if(m.isMesh||m.isLine||m.isSprite||m.isPoints){H.mk.push([m,m.layers.mask]);m.layers.set(31);}});}}
  function ac(){for(const[m,k]of H.mk)m.layers.mask=k;H.mk.length=0;H.gz.clear();}
  function tak(){const r=P.rig,w=r&&P.eq&&P.eq.weapon&&r.weapon||r&&r.handR;if(!w)return;if(H.w!==w){if(H.w)ac();if(H.g.parent)H.g.parent.remove(H.g);w.add(H.g);H.w=w;w.updateWorldMatrix(true,false);}
   if(w===r.weapon)gizle(w);w.getWorldScale(W);const k=H.b/Math.max(.05,W.y);if(Math.abs(H.g.scale.x-k)>.002)H.g.scale.setScalar(k);}
- function al(o){birak();const d=o.d;o.g.position.set(0,0,0);o.g.rotation.set(0,0,0);H={g:o.g,d,e:o.e,ad:o.ad,b:o.b,q:o.q,n:N0,t:28,z:Z,w:null,gz:new Map(),mk:[],c:0,sp:null};S.n++;
+ function al(o){birak();bagla();const d=o.d;o.g.position.set(0,0,0);o.g.rotation.set(0,0,0);H={g:o.g,d,e:o.e,ad:o.ad,b:o.b,q:o.q,n:N0,t:28,z:Z,w:null,gz:new Map(),mk:[],c:0,sp:null};S.n++;
   try{tak();}catch(x){console.warn('861',x);}centik();sfx('equip');rumble(.5,.5,120);CMB750.sars(.12);ringFx(P.x,P.z,0x4ff0dc,.3,1.7,.4);if(U8.fx())for(let i=0;i<(U8.az()?8:16);i++){const a=i*.42;PA.emit(P.x+Math.cos(a)*.6,.2,P.z+Math.sin(a)*.6,-Math.cos(a)*.6,2.2,-Math.sin(a)*.6,.6,.08,[.35,.95,.88],0,1,0);}
   try{nz(.12,700,.18,1,220,'lowpass');tone(98,.35,'triangle',.16,147);}catch(x){}
   bigMsg(T6('ARTIK SENİN','NOW IT IS YOURS'),'#7ff4e4');msg(`<b style="color:#7ff4e4">${T6(d.ad[0],d.ad[1])}</b> · ${T6('temel saldırıyla savur, '+N0+' isabet dayanır.','swing it with your basic attack, it lasts '+N0+' hits.')}`);}
@@ -45,10 +48,10 @@ const UZSIL861=(()=>{
  /* temel saldırı denenince savuruş başlar; P.busy dolduğu için kendi becerisi aynı denemede çıkmaz (sıcak useSkill sarılmaz) */
  ON.add('preSkill',i=>{if(i===0&&H&&H.z===Z&&!NET.cosm)savur();},50,'uz861u');
 
- XTICK.push(dt=>{if(!H)return;if(H.z!==Z||P.dead||!U8.on()||!P.rig){birak();return;}if((H.t-=dt)<=0){birak(1);msg(T6('Uzuv elinde küle döndü.','The limb turned to ash in your hand.'));return;}
+ XTICK.push(dt=>{if(!H)return;if(H.z!==Z||P.dead||!U8.on()||!P.rig||typeof RUH987!=='undefined'&&RUH987.S.d){birak();return;}if((H.t-=dt)<=0){birak(1);msg(T6('Uzuv elinde küle döndü.','The limb turned to ash in your hand.'));return;}
   try{tak();}catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('861',x);}}
   const s=H.sp,y=P.rig.root.position.y;s.position.set(P.x,y+2.55,P.z);s.material.opacity=H.t<5?.45+.5*Math.abs(Math.sin(T*7)):.95;
   if(U8.fx()&&CMB750.rnd()<dt*(U8.az()?7:14)){V.set(0,0,H.q.uz*(.15+.8*CMB750.rnd())).applyMatrix4(H.g.matrixWorld);PA.emit(V.x,V.y,V.z,CMB750.rr(-.3,.3),CMB750.rr(-.4,.3),CMB750.rr(-.3,.3),.5,.06,hexArr(H.d.kor),2,.6,0);}});
  ON.add('kill',e=>{if(e&&e.uzs861!=null&&T-e.uzs861<.25)after(1.7,()=>{bigMsg(T6('KENDİ UZVUYLA DÜŞTÜ','FELLED BY ITS OWN LIMB'),'#7ff4e4');styAdd(60);});},-70,'uz861k');
- return{S,al,birak,savur,get H(){return H;}};
+ return{S,al,birak,savur,mesgul,get H(){return H;}};
 })();
