@@ -136,6 +136,8 @@ const MAH865=(()=>{
   if((S.uy=(S.uy+1)%5)===0)boya();
   /* telefonun geri tuşu pencereyi kapatırsa: karar verilmediyse taş yeniden açılır, verildiyse sonucu işler */
   const J=S.J;if(J&&J.acik&&!BOON_OPEN&&Z===J.z){if(J.bit){if(!J.sn){SAH866.durdu(0);son(J);}}else{J.acik=0;J.it.used=false;SAH866.durdu(0);SAH866.konus(-1);SAH866.tart(0);}}
+  /* kasabaya gidip dönünce sahne yeniden kurulur, duruşma kaldığı yerden bekler */
+  if(J&&!J.bit&&Z===J.z&&!SAH866.S.J){J.haz=0;SAH866.kur(J);}
   if(J&&!J.bit&&Z===J.z&&J.haz){const d=Math.hypot(P.x-J.x,P.z-J.zz);if(d>18)giyap();else if(d>10&&!J.uz){J.uz=1;msg(`<b style="color:#e0d2b4">${T('Duruşma bitmedi.','The trial is not over.')}</b> ${T('Gidersen gıyabında hüküm verilir.','Leave, and you are judged in absence.')}`);}}
  });
  return{S,K,yeni,sozler,tanikSec,sirali,kurul,ac,hukum,giyap,kaldir,muhurle,uygun,sirasi,uyar,boya};

@@ -93,7 +93,11 @@ if MOD=='kural':
     ok('kuruldu 11',bool(d['haz']));gec();bas('[data-s="2"]');bas('[data-n]');fn(SK+"sk(20);return 1");ok('yargıç indi',fn("return !!Z.enemies.find(e=>e.yar865&&!e.dead)"),str(fn("const e=Z.enemies.find(e=>e.yar865);return e&&[e.name,Math.round(e.hp)]")));tek('yargic_dovus')
     fn(SK+"const e=Z.enemies.find(e=>e.yar865);e.shieldT=0;e.hp=1;killEnemy(e);sk(40);return 1");d=dur();ok('yargıç düşünce mühür kırıldı',not d['ban'],str(d['ban']));coz()
     # 6 gıyap
-    d=tur(12,61);ok('kuruldu 12',bool(d['haz']));fn(SK+"const J=MAH865.S.J;let en=null,b=99;for(const r of Z.rooms){const x=(r.cx??r.x)+.5,z=(r.cy??r.y)+.5,q=Math.hypot(x-J.x,z-J.zz);if(q>20&&q<b){b=q;en=[x,z];}}git(en[0],en[1]);sk(12);return 1");d=dur();ok('gıyabında hüküm',d['ban'] and d['ban']['k']==[K1] and not d['ban'].get('odul'),str(d['ban']));coz()
+    d=tur(12,61);ok('kuruldu 12',bool(d['haz']));
+    fn("const z=Z;window.__z865=z;switchZone(TOWN,{x:30,z:26});return 1") if fn("return typeof TOWN!=='undefined'") else None
+    if fn("return !!window.__z865"):
+        fn(SK+"sk(8);const a=!SAH866.S.J;const J=MAH865.S.J;switchZone(__z865,{x:J.x,z:J.zz+2});return a");fn(SK+"sk(75);return 1");d=dur();ok('kasabadan dönünce mahkeme yerinde',bool(d['haz'] and d['sah']))
+    fn(SK+"const J=MAH865.S.J;let en=null,b=99;for(const r of Z.rooms){const x=(r.cx??r.x)+.5,z=(r.cy??r.y)+.5,q=Math.hypot(x-J.x,z-J.zz);if(q>20&&q<b){b=q;en=[x,z];}}git(en[0],en[1]);sk(12);return 1");d=dur();ok('gıyabında hüküm',d['ban'] and d['ban']['k']==[K1] and not d['ban'].get('odul'),str(d['ban']));coz()
     # 7 olmaması gereken yerler
     for kat in (5,10,2):
         d=tur(kat,71+kat);ok(f'{kat}. katta mahkeme yok',not d['haz'] and not d['sah']);coz()
