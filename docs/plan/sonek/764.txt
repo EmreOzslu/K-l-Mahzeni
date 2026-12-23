@@ -1,0 +1,3 @@
+dal: claude/az-dusman-kafes
+tarih: 2026-12-23
+modül: src/js/x/764_az_dusman.js
