@@ -1,3 +1,7 @@
 dal: claude/gece-800
 tarih: 2026-12-23
 modül: src/js/x/782_ad.js
+
+dal: codex/gece-iz
+tarih: 2026-12-23
+modül: src/js/x/782_kasif.js
