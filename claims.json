@@ -212,16 +212,6 @@
         "ops/cloudflare/account/target-resistance.mjs"
       ]
     },
-    "DOT-V10-C5-D1LOCAL": {
-      "agent": "codex",
-      "base": "234883ce28b3760132f645b7f699b6a09e1fcb83",
-      "branch": "dot/v10-c5-d1-local",
-      "id": "dot-v10-c5-d1-local-20261223",
-      "paths": [
-        "ops/cloudflare/account/v10-d1-local.test.mjs",
-        "docs/plan/not/V10-C5-D1-LOCAL.md"
-      ]
-    },
     "FERAH-456": {
       "agent": "opus",
       "base": "8ee38cb89409fecd850fd3000f669fe21605b9d4",
