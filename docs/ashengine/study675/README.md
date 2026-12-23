@@ -44,3 +44,7 @@ Araştırma araçları tools/motion675 altında. clips.csv içindeki file yollar
 [İzole GLB karşılaştırması](models.png) yalnız beden katmanını gösterir. Harici silah ve zırh soketleri görünmez, Deprem'in sağ kenarı kırpılır. Beş beceri, 179 etkin örnek, maksimum ek ayak sapması 0,00656 dünya birimi, katman CPU p95 yaklaşık 0,2 ms. 16 Şövalye ve 17 Cadı çok adaylı yuvasında en düşük giriş maliyeti ve tekrarsız seçim kontrol edildi. Hafif hasar örneğinde Yarma sonrası skor 1,98’den 0,54’e indi, Kıvılcım sonrası seçim aynı kaldı. Demo başlangıç testi geçti.
 
 851×393 SwiftShader savaş testi önce 13, sonra 11 kare / 12 saniye. JS p95 187,4 → 168,6 ms. Eşik iki koşuda da geçilmedi. Yükler ve çizim sayıları farklı, ikinci koşu başka tarayıcı testleriyle çakıştı. Hızlanma sonucu çıkarılamaz. Fiziksel mobil ve 60 FPS henüz doğrulanmadı.
+
+## Devralınan devam paketi
+
+[Ek kaynak kataloğu ve doğrulama sınırları](continuation.md) · [100 kriterlik güncel durum](checks-progress.csv). Özgün araştırma yukarıda tarihsel ölçüm olarak korunur.
