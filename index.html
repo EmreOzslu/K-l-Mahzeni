@@ -4307,15 +4307,15 @@ html.at73lock body{position:fixed!important;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){#kmWellLoad297 .ipucu755.gel,#kmWellLoad297 .yol755 i{transition:none}}
 
 /* 765 · Kafese as: iniş panelinin (626) sağ sütunu. Renkler 626'nın kor paletinden. */
-#panel.well626.kafes765 .w626core{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr)!important;grid-template-rows:minmax(96px,1fr) auto auto auto!important;grid-template-areas:'hero kafes' 'route kafes' 'kosu kosu' 'tablo tablo'!important}
-#panel.well626.kafes765 .w627route{grid-area:route!important;align-self:end}
+#panel.well626.kafes765 .w626core{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr)!important;grid-template-rows:auto 1fr auto auto!important;grid-template-areas:'hero kafes' 'route kafes' 'kosu kosu' 'tablo tablo'!important}
+#panel.well626.kafes765 .w627route{grid-area:route!important;align-self:start}
 #panel .k765tb{grid-area:tablo;min-width:0}
 #panel.well626.kafes765 .k765tb>.w626race{width:auto!important;max-width:none!important;justify-self:stretch!important}
 #panel .k765as{grid-area:kafes;align-self:start}
 #panel .k765in{grid-area:kosu}
 #panel .k765as,#panel .k765in{min-width:0;padding:12px 13px;background:#21171de9;border-top:1px solid var(--kor);color:#efd8ce;font:500 13px/1.35 system-ui,sans-serif}
 #panel .k765in{border-top-color:var(--korline)}
-#panel.well626.kafes765 .w626art{position:relative;overflow:hidden}
+#panel.well626.kafes765 .w626art{position:relative;overflow:hidden;min-height:170px!important}
 #panel .k765c{position:absolute;right:8px;top:0;height:100%;max-height:230px;min-height:96px;width:auto;max-width:46%;opacity:.95;pointer-events:none}
 #panel .k765g2{animation:k765cok .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes k765cok{from{transform:translateY(var(--a,0))}to{transform:none}}
@@ -4349,6 +4349,7 @@ html.at73lock body{position:fixed!important;inset:0;width:100%;height:100%}
  #panel :is(.k765as,.k765in) button{padding:5px 8px;font-size:12px}
  #panel .k765d strong{min-width:64px}
  #panel .k765c{min-height:0}
+ #panel.well626.kafes765 .w626art{min-height:104px!important}
  #panel .k765as,#panel .k765in{padding:7px 9px}
  #panel .k765k{padding:5px 0}
  #panel .k765e{margin:3px 0 4px;padding-bottom:5px}
