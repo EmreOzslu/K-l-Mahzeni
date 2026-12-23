@@ -68,6 +68,7 @@ const UCR832=(()=>{
  function renk(z){const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.koyu.value.setHex(p.koyu);U.sis.value.setHex(p.sis);U.kiv.value.setHex(p.kiv);}
  if(AK){const _bt=buildTiles;buildTiles=function(z){const x=_bt.apply(this,arguments);try{kur(z);}catch(e){console.warn('832',e);}return x;};
   const _sz=switchZone;switchZone=function(z){const x=_sz.apply(this,arguments);try{if(z&&z.uc832)renk(z);}catch(e){console.warn('832',e);}return x;};
-  XTICK.push(()=>{if(Z&&Z.uc832)U.pl.value.set(cam.x,cam.z);});}
+  /* 34'ün y −2,4 düzlemi ve 671'in çizgi sütunları uçurumun üstünü örter: ilk saniyelerde sonradan eklenirler, bulununca gizlenir */
+  let tz=null,tn=0,tt=0;XTICK.push(dt=>{if(!Z||!Z.uc832)return;U.pl.value.set(cam.x,cam.z);if(tz!==Z){tz=Z;tn=14;tt=0;}if(tn>0&&(tt-=dt)<=0){tt=.25;tn--;for(const o of Z.group.children)if(o.visible&&(o.userData.vd34||o.userData.vm14||o.name==='bosluk671'))o.visible=false;}});}
  return{U,DIP,kur};
 })();

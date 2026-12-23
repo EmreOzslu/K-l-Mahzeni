@@ -49,3 +49,18 @@ if SAHNE=='kenar':
 if SAHNE=='teshis':
     kat_git(katlar[0]);ev("genis();git(orta[0],orta[1]);adim(40,()=>temiz());1")
     print('TEŞHİS',json.dumps(fn("const o=[],v=new THREE.Vector3();scene.traverseVisible(m=>{if(!m.isMesh&&!m.isPoints&&!m.isSprite)return;m.getWorldPosition(v);if(Math.hypot(v.x-P.x,v.z-P.z)>2.2)return;let pr=[],q=m.parent;while(q&&pr.length<4){pr.push(q.name||q.type);q=q.parent;}o.push([m.name,m.geometry&&m.geometry.type,m.material&&m.material.color&&m.material.color.getHexString(),+v.x.toFixed(1)-P.x,+v.y.toFixed(2),+v.z.toFixed(1)-P.z,pr.join('<')]);});return o.slice(0,90)"),ensure_ascii=False),flush=True)
+if SAHNE=='kuyu':
+    pg.wait_for_timeout(3000);dondur();print('KUYU',fn("return[K21.cx,K21.cz,!!K21.cage]"),flush=True)
+    for i,(x,z) in enumerate([(0,6.6),(-5.5,4.6),(6.4,1.5)]):
+        fn(f"git(K21.cx+{x},K21.cz+{z});adim(60,()=>temiz());return 1");tek(f'{i}')
+if SAHNE=='ucurma':
+    kat_git(katlar[0]);print('PENCERE',json.dumps(fn("return[Z.mim834||0,(Z.pen834||[]).slice(0,40).map(p=>[p.x,p.z,p.dx,p.dz,p.i])]")),flush=True)
+    # 1: pencereye takla, 2: güney kenardan ağır vuruş
+    for ad,sec in(('cam',"(Z.pen834||[]).find(p=>p.dz===-1&&p.i>=0)||(Z.pen834||[]).find(p=>p.i>=0)"),('kenar',"(()=>{for(let y=3;y<Z.H-3;y++)for(let x=3;x<Z.W-3;x++){if(cellAt(Z,x,y)!==0||cellAt(Z,x,y-2)!==0||blocked(x+.5,y+.5,.4))continue;const q=UCM836.yol(Z,x+.5,y+.5,0,1,1.4);if(q&&!q.p)return{x:x+.5,z:y+2,dx:0,dz:1};}return null})()")):
+        r=fn(f"const p={sec};if(!p)return null;bos();window.pp=p;git(p.x-p.dx*3.6,p.z-p.dz*3.6);tam();adim(25,()=>temiz());for(const k of[-.7,0,.7]){{const e=dogur(ACTS[Z.act].mobs[0],0,0,{{can:3,don:1}});if(e){{e.x=p.x-p.dx*1.7+(p.dz?k:0);e.z=p.z-p.dz*1.7+(p.dx?k:0);e.rig.root.position.set(e.x,0,e.z);}}}}adim(3,()=>temiz());return[p.x,p.z,Z.enemies.length]")
+        print('UÇURMA',ad,r,flush=True)
+        if not r: continue
+        K=[('0',kare())];ev("P.rdx=pp.dx;P.rdz=pp.dz;P.roll=.34;P.ifr=.3;P.face=Math.atan2(pp.dx,pp.dz);1")
+        for i in range(8): ev("adim(3,()=>temiz());1");K.append((f'{(i+1)*.1:.1f}',kare()))
+        levha(ad,K);print('SONUÇ',ad,fn("return[UCM836.S.n,UCM836.S.cam,Z.enemies.map(e=>[e.dead,!!e.uc836])]"),flush=True)
+        ev("adim(60,()=>temiz());1")
