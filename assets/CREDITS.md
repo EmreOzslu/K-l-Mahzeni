@@ -33,6 +33,8 @@ Zırh takımları (assets/hero/sovalye_zirh.glb, cadi_zirh.glb, zirh_doku.webp, 
 
 ## Eşleme (tools/lisans.py)
 - `hero/*_yeni.glb` · MakeHuman/MPFB2 beden ve deri (CC0) + proje içi Blender üretimi (tools/blender/taban/referans)
+- `hero/*_zirh.glb` · Proje içi üretim (tools/blender/taban/zirh, NumPy); dış örnek yok
+- `hero/zirh_doku.webp` · Proje içi prosedürel işleme dokusu (tools/blender/taban/zirh/doku.py)
 - `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
 - `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
 - `muzik/han457.mp3` · Proje için özgün, tools/han_muzik457.py ile prosedürel; dış örnek yok
