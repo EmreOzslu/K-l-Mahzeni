@@ -710,7 +710,7 @@
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
-| `x/713_on_kat.js` | 713 · V9-B04 · On kat elle: birinci bölümün 5, 10, 15 … 50. katları. Her katın planı elle yazıldı, her katta tek unutulmaz sahne var. | 36 |
+| `x/713_on_kat.js` | 713 · V9-B04 · On kat elle: birinci bölümün 5, 10, 15 … 50. katları. Her katın planı elle yazıldı, her katta tek unutulmaz sahne var. | 37 |
 | `x/714_gizli_patron.js` | 714 · V9-B05 · Üç gizli patron. Haritada yok, defterde yok: dokuz iz okunur, ne yapılacağı oradan çıkarılır. | 16 |
 | `x/715_ikinci_perde.js` | 715 · V9-B06 · Bölge patronlarında ikinci perde: can yarıya inince meydan değişir. | 6 |
 | `x/716_uc_soy.js` | 716 · V9-B07 · Üç yeni düşman soyu, her biri üç üye. | 8 |
@@ -752,6 +752,7 @@
 | `x/764_tepkime.js` | 764 · Tepkime: elementler mahzenle konuşur (82'nin birikintileri yerine; Emre, 23 Ara: "4'ü yap, ilk 25 kat kusursuz"). | 18 |
 | `x/765_kafes.js` | 765 · Kafese as (Emre, 23 Ara). Zorluk menüden değil kuyunun başında seçilir: Kademe taşı, Mühür (sözleşme), Kâbus taşı ve Lanet taşları | 22 |
 | `x/766_az_dusman.js` | 766 · Az düşman, gerçek kavga (Emre, 23 Ara). 16–49 arası katlarda oda başına 10 kişilik yığın yerine 3–5 kişilik manga. | 12 |
+| `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 66 |
 | `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 5 |
 | `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 4 |
 | `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 7 |
