@@ -39,7 +39,7 @@ with sync_playwright() as p:
     ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{CLS}','QA',0),true);1")
     W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")&&"+W,timeout=120000)
-    LV=30 if MOD=='beceri' else 12;KAT=int(A('kat','3'))
+    LV=30 if MOD in ('beceri','iz') else 12;KAT=int(A('kat','3'))
     ev(f"FGOV.grace=Infinity;ON.add('die',()=>true,9999,'qa');P.lvl={LV};calcStats();P.atl7={{}};for(let i=0;i<20;i++)P.atl7[i]='katedral';enterFloor({KAT},7);1")
     pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={KAT}\")&&"+W,timeout=120000);pg.wait_for_timeout(3000)
     ev('window.__dur=1,1');pg.wait_for_timeout(800);ev(KUR)
@@ -113,7 +113,7 @@ with sync_playwright() as p:
         r=fn(KAL+"let kilit=0,n=0,ucuz=Math.min(...P.load.slice(1).filter(Boolean).map(k=>SKILLS[k].cost)),c=[0,0,0,0,0],say=0,h=0;SKILLS&&1;const oh=P.hp;let sif=0;adim(1818,i=>{temiz();P.hp=ST.maxHp;n++;if(P.mp<ucuz)kilit++;if(P.busy<=0&&!P.whirl&&!P.pend){let ok=false;for(let k=1;k<5&&!ok;k++){const j=1+(say+k)%4;const m=P.mp;if(P.mp>=SKILLS[P.load[j]].cost&&useSkill(j)){ok=true;c[j]++;say=j;}}if(!ok&&useSkill(0))c[0]++;}for(const e of Z.enemies)if(e.hp<e.max*.3)e.hp=e.max;});return{kilitOran:+(kilit/n).toFixed(3),atis:c,ucuz,maksMana:ST.maxMp,sonMana:+P.mp.toFixed(0),dolma:+ST.mregen.toFixed(2)}")
         print('MANA60',AD,json.dumps(r),flush=True)
     if MOD=='iz':
-        fn(f"__tohum(31);bos();tam();P.load=['{LOAD[0]}','{LOAD[3]}',null,null,null];P.x=orta[0];P.z=orta[1];adim(40,()=>temiz());window.k0=new Set();scene.traverse(o=>k0.add(o));window.izL=[];const a=addFx;addFx=function(m){{const r=a.apply(this,arguments);izL.push([m.geometry?.type||m.type,m.visible,(new Error().stack||'').split('\\n').slice(2,8).map(x=>x.trim().split(' ')[1]+':'+(x.match(/:(\\d+):\\d+/)||[])[1]).join(' < ')]);return r;}};dogur(ACTS[Z.act].mobs[0],2,1,{{don:1,can:20}});adim(4,()=>{{tut();temiz();}});useSkill(1);adim(9,()=>{{tut();temiz();}});return 1")
+        fn(f"__tohum(31);bos();tam();P.load=['{LOAD[0]}','{LOAD[3]}',null,null,null];P.x=orta[0];P.z=orta[1];adim(40,()=>temiz());window.k0=new Set();scene.traverse(o=>k0.add(o));window.izL=[];const a=addFx;addFx=function(m){{const r=a.apply(this,arguments);izL.push([m.geometry?.type||m.type,m.visible,(new Error().stack||'').split('\\n').slice(2,8).map(x=>x.trim().split(' ')[1]+':'+(x.match(/:(\\d+):\\d+/)||[])[1]).join(' < ')]);return r;}};dogur(ACTS[Z.act].mobs[0],2,1,{{don:1,can:20}});adim(4,()=>{{tut();temiz();}});useSkill(1);adim(7,()=>{{tut();temiz();}});return 1")
         for x in ev('izL'): print('IZL',json.dumps(x),flush=True)
         for x in fn("const L=[];scene.traverse(o=>{if(k0.has(o)||!o.isMesh||!o.visible)return;const v=new THREE.Vector3();o.getWorldPosition(v);const s=new THREE.Vector3();o.getWorldScale(s);if(Math.hypot(v.x-P.x,v.z-P.z)<3)L.push([o.name,o.geometry.type,o.geometry.attributes.position?.count,o.material.type,o.material.opacity,+s.x.toFixed(2),+(v.x-P.x).toFixed(1),+v.y.toFixed(2),+(v.z-P.z).toFixed(1),o.parent?.name||'']);});return L.slice(0,60)"): print('SAHNE',json.dumps(x),flush=True)
         levha('iz',[('iz',kare())],1,915,80)
