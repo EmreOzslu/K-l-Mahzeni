@@ -1,0 +1,46 @@
+name: Ferah 994 gözü
+on:
+  push:
+    branches: ['claude/ferah-ekran-994']
+    paths: ['tools/tests/ferah994.json', 'tools/tests/ferah994_kos.txt']
+concurrency:
+  group: ferah994-${{ github.sha }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: { ad: '${{ steps.a.outputs.ad }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: a
+        run: echo "ad=$(jq -Rc '[splits(" +")|select(length>0)]' tools/tests/ferah994_kos.txt | head -1)" >> "$GITHUB_OUTPUT"
+  goz:
+    needs: liste
+    if: needs.liste.outputs.ad != '[]'
+    strategy:
+      fail-fast: false
+      matrix: { ad: '${{ fromJSON(needs.liste.outputs.ad) }}' }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROME=$C" >> $GITHUB_ENV
+          sudo mkdir -p /opt/pw-browsers/chromium-1; sudo ln -s "$(dirname "$C")" /opt/pw-browsers/chromium-1/chrome-linux64
+      - name: Dene
+        env: { AD: '${{ matrix.ad }}' }
+        run: |
+          case "$AD" in
+            hud:*) timeout 1000 python3 -u tools/hud.py "${AD#hud:}" ;;
+            qa) timeout 1000 python3 -u tools/qa.py --quick ;;
+            *) timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/ferah994.json "$AD" qa_out ;;
+          esac
