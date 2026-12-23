@@ -229,7 +229,8 @@
     "kare",
     "parla"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "av1": {
   "ekran": "tel",
@@ -320,7 +321,8 @@
     "s",
     "return [AV954.S.err,P.av954]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "kn3": {
   "ekran": "masa",
@@ -399,8 +401,7 @@
     "return [KAN950.S.hal,KAN950.S.err]"
    ]
   ],
-  "q": "mid",
-  "kapali": 1
+  "q": "mid"
  },
  "es1": {
   "ekran": "tel",
@@ -496,7 +497,8 @@
     "s",
     "return [Z.eski955,ESK955.S.c,ESK955.S.taze,ESK955.S.err,Z.enemies.length]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "es2": {
   "ekran": "tel",
@@ -579,7 +581,8 @@
     "s",
     "return [Z.eski955,ESK955.S.c,ESK955.S.taze,ESK955.S.err,Z.ground.length]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "fk2": {
   "ekran": "masa",
@@ -666,7 +669,8 @@
     "kare",
     "parla"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "av2": {
   "ekran": "masa",
@@ -757,7 +761,8 @@
     "s",
     "return [AV954.S.err,P.av954]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "es3": {
   "ekran": "masa",
@@ -853,6 +858,52 @@
     "s",
     "return [Z.eski955,ESK955.S.c,ESK955.S.taze,ESK955.S.err,Z.enemies.length]"
    ]
-  ]
+  ],
+  "kapali": 1
+ },
+ "kn9": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "ev",
+    "P.kan950={y:1,o:0}"
+   ],
+   [
+    "kat",
+    18,
+    1641
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    30,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "ev",
+    "P.hp=ST.maxHp;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.dead=9;e.rig.root.visible=false;}"
+   ],
+   [
+    "adim",
+    70,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "ot"
+   ],
+   [
+    "adim",
+    8,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ]
+  ],
+  "q": "mid",
+  "url": "?c950=0&c952=0&c954=0&c955=0"
  }
 }
