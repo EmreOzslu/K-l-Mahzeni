@@ -1,0 +1,41 @@
+/* 950 · Savaşta içerik öne çıkar, eski pirinç çizgiler ve dokunma yerleri kalır.
+   Never move, hide or disable native action buttons; keep their hitboxes and cooldown labels. */
+html body.hud-mob.savas950 #hud #slots .hs:not(.empty),
+html body.hud-mob.savas950 #hud :is(#f0,#f1,#hgm,#ctx,#bb,#buffs),
+html body.hud-mob.savas950 :is(#mpot,#mpot2,#pka,#drwb10){
+ opacity:.96!important;
+}
+/* Existing phone art applies an id-specific .60 opacity. Beat it only in battle,
+   and keep the native unavailable-resource treatment distinct. CSS layers reverse
+   priority for important declarations, so join the original layer. */
+@layer km218{
+html:root body.hud-mob.savas950 #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607:not(.empty):not(.no):not(.lack10){opacity:1!important}
+html:root body.hud-mob.savas950 #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607:is(.no,.lack10):not(.empty){opacity:.76!important}
+html:root body.hud-mob.savas950 #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607.empty{opacity:.43!important}
+}
+html:root body.hud-mob.savas950 #hud :is(#f0,#f1,#hgm){opacity:1!important}
+html:root body.hud-mob.savas950 #drwb10{opacity:1!important}
+html body.hud-mob.savas950 #hud #slots .hs.empty{opacity:.43!important}
+html body.hud-mob.savas950 #hud #slots #s0:not(.empty){opacity:1!important}
+html body.hud-mob.savas950 #hud #hgm #mbH.critical582,
+html body.hud-mob.savas950 #hud #hgm #mbH.uyari395{color:#fff5d8}
+html body.hud-mob.savas950 #hud #hgm .hg-row>span{color:#fff4dd!important;font-weight:800!important;text-shadow:0 1px 2px #090603,0 0 1px #090603!important}
+html body.hud-mob.savas950 #hud #hgm .hg-row>em{color:#f6e3c8!important}
+html body.hud-mob.savas950 #hud #plate{opacity:.66!important}
+html body.hud-mob.savas950 #hud #plate :is(#lvC,#lvS,#pXp){opacity:.35}
+html body.hud-mob.savas950 #hud #plate:is(:active,:focus-within){opacity:1!important}
+html body.hud-mob.savas950 #hud #plate:is(:active,:focus-within) :is(#lvC,#lvS,#pXp){opacity:1}
+html body.hud-mob.savas950 #hud #mmw{opacity:.86!important}
+html body.hud-mob.savas950 #hud #mmw::before{opacity:.34}
+html body.hud-mob.savas950 #hud #mmw #info{opacity:.48!important}
+html body.hud-mob.savas950 #hud #mmw #info #gold{opacity:.76!important}
+html body.hud-mob.savas950 :is(#kmver,#fps,#pxy,#xqt,#ml17,#ntm10){opacity:.24!important}
+html body.hud-mob.savas950 :is(#xqt,#ml17,#ntm10):is(:active,:focus-within){opacity:1!important}
+html body.hud-mob.savas950 :is(#lootlog,#streak,#upq.on){opacity:.84!important}
+html body.hud-mob.savas950 #lootlog :is(.ll,.ll9):nth-last-child(n+3){filter:brightness(.48)}
+html body.hud-mob.savas950 #labels .lbl.npc:not(.pl):not(.hl126){opacity:.38!important}
+html body.hud-mob.savas950 #labels .lbl.npc.hl126{opacity:1!important}
+html body.hud-mob.savas950 #hud #hamle850{opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+ html body.hud-mob.savas950 :is(#hud,#hud *,#drwb10,#lootlog,#streak,#upq,#ml17,#kmver,#labels .lbl){transition-duration:0s!important}
+}

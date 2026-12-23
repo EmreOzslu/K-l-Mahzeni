@@ -4,6 +4,10 @@ Build with tools/build.py --check first. KM_CHROMIUM selects Chromium;
 KM_852_PROOF optionally retains fixture/output/screenshots. Defaults exercise
 both classes and town/dungeon. KM_852_SHOTS=1 captures actual game scene, not a doll.
 Software-render browser only; never report physical mobile FPS from this test.
+KM_955_COMPARE=1 compares existing 852 against equipment-specific 955 only;
+KM_955_GEAR=heavy or light fits deterministic real equipment families in this QA.
+KM_852_SKIP_SHADER_WARM=1 skips only startup shader prewarm in test HTML;
+actual render and gameplay continue through native entry points.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -30,7 +34,10 @@ class H(SimpleHTTPRequestHandler):
 opts={'args':['--no-sandbox','--disable-dev-shm-usage','--disable-crash-reporter','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 if os.getenv('KM_CHROMIUM') or os.getenv('KM_CHROME'):opts['executable_path']=os.getenv('KM_CHROMIUM') or os.getenv('KM_CHROME')
 JS=r'''(()=>{
- const f=FIXTURE;for(const k of Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)))localStorage.removeItem(k);for(const [k,v] of Object.entries(f.local))localStorage.setItem(k,v);for(const k of PERSIST)if(!(k in f.persist))delete P[k];Object.assign(P,f.persist);if(P.lf)P.lf.rules??=[];if(!('para269' in f.persist))delete P.para269;calcStats();
+ const f=FIXTURE;for(const k of Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)))localStorage.removeItem(k);for(const [k,v] of Object.entries(f.local))localStorage.setItem(k,v);for(const k of PERSIST)if(!(k in f.persist))delete P[k];Object.assign(P,f.persist);if(P.lf)P.lf.rules??=[];if(!('para269' in f.persist))delete P.para269;
+ // Native floor weather is randomized asynchronously during startup; its snow stat is -10% move.
+ // Freeze the actual first control's weather only in this replay fixture (not production).
+ if(Z.kind==='dungeon'&&f.wx){const wx=WX.find(w=>w.k===f.wx);if(!wx)throw Error('unknown weather fixture');Z.wx=wx;}calcStats();
  const zone=Z.kind, room=Z.rooms?.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
  if(zone==='dungeon'&&!room)throw Error('room missing');
  for(const e of Z.enemies||[]){e.dead=true;e.rig.root.visible=false;}
@@ -41,7 +48,7 @@ JS=r'''(()=>{
  const wall=performance.now.bind(performance);let t=2000;Object.defineProperty(performance,'now',{value:()=>t,configurable:true});Date.now=()=>1797000000000+t;last=t;T=1;
  frameRand(19);const r=P.rig,K=r.kg170;if(!K||!K.s.visible)throw Error('native GLB not visible');delete K.hareket852;
  P.face=r.yaw.rotation.y=Math.PI;klip125.u=klip125.tI=0;r.ph=0;r.st12=null;r.g15=null;
- SET.q='mid';SET.shake=false;SET.nf12=false;SET.bat=false;SET.sound=false;SET.motion180=true;SET.temas852=FEATURE_CONTACT;SET.agirlik852=FEATURE_WEIGHT;
+ SET.q='mid';SET.shake=false;SET.nf12=false;SET.bat=false;SET.sound=false;SET.motion180=true;SET.temas852=FEATURE_CONTACT;SET.agirlik852=FEATURE_WEIGHT;SET.yuk955=FEATURE_GEAR;
  FGOV.grace=Infinity;HS=SLOW=0;CAM7.zone=null;CLA.x=CLA.z=0;
  // This fixture starts in a settled room, not during the asynchronous 678
  // zone entrance. Cold browsers can otherwise consume the old .62 camera
@@ -83,7 +90,7 @@ JS=r'''(()=>{
   window.__motion852Mark=mark;layer=null;const before=wall();u170(r);const cpu=wall()-before,rng3=frameCount();window.__motion852Mark=null;
   if(KG170.err||r!==P.rig)throw Error('rig changed');
   const state=K.hareket852,weight=state?.feet.map(f=>f.weight)||[0,0],pitch=state?.pitch||0,bank=state?.bank||0;
-  rows.push({m:[P.x,P.z,P.face,P.hp,P.mp,P.es,P.moving,P.act,P.actT,P.actDur,P.busy,P.roll,JSON.stringify(P.cds),P.combo, P.comboT,ST.move,r.root.position.x,r.root.position.z,r.yaw.rotation.y,...camera.position.toArray(),...camera.quaternion.toArray(),rng1,rng2,rng3,target?.hp??-1,target?.max??-1,P.gold,P.mz735??null], feet:sole(),pose:names.map(n=>q(B(n))),weight,pitch,bank,side:state?.side??-1,grip:readGrip(),gate:HAREKET852.gate(r,K,P),r:K.s.position.toArray(),cpu,meshFeet:i%4===0?footMesh():null,layer});
+  rows.push({m:[P.x,P.z,P.face,P.hp,P.mp,P.es,P.moving,P.act,P.actT,P.actDur,P.busy,P.roll,JSON.stringify(P.cds),P.combo, P.comboT,ST.move,r.root.position.x,r.root.position.z,r.yaw.rotation.y,...camera.position.toArray(),...camera.quaternion.toArray(),rng1,rng2,rng3,target?.hp??-1,target?.max??-1,P.gold,P.mz735??null], feet:sole(),pose:names.map(n=>q(B(n))),weight,pitch,bank,mass:state?.mass955||0,armorMass:state?.armor955||0,weaponMass:state?.weapon955||0,side:state?.side??-1,grip:readGrip(),gate:HAREKET852.gate(r,K,P),r:K.s.position.toArray(),cpu,meshFeet:i%4===0?footMesh():null,layer});
   restore();
   if(SHOTS&&frames.includes(i)){
    // Native game scene and camera, no isolated replacement scene, screenshot only.
@@ -93,6 +100,7 @@ JS=r'''(()=>{
  frameRand(852);save();const raw=localStorage.getItem(SAVEK);keys(0,0);
  return {rows,shots,raw,gear:visibleGear,errors:KG170.err||0,zone,quality:[LOW,MID,SET.q],room:room&&[room.cx,room.cy,room.w,room.h]};
 })()'''
+compare955=os.getenv('KM_955_COMPARE','0')=='1';gear955=os.getenv('KM_955_GEAR','');
 clslist=os.getenv('KM_852_CLASSES','sovalye,cadi').split(','); zonelist=os.getenv('KM_852_ZONES','dungeon,town').split(','); labels=os.getenv('KM_852_RUNS','A1,A2,B').split(','); result={}
 with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sync_playwright() as w:
  threading.Thread(target=server.serve_forever,daemon=True).start(); origin=f'http://127.0.0.1:{server.server_port}/'
@@ -107,7 +115,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
      p.route(origin+'?lang=tr',lambda r:r.fulfill(body=page,headers={'Content-Security-Policy':"connect-src 'self' blob: data:"},content_type='text/html; charset=utf-8'))
      p.add_init_script("""const realRAF=requestAnimationFrame.bind(window);requestAnimationFrame=cb=>cb.name==='loop'?0:realRAF(cb);let seed=7,n=0;Math.random=()=>{n++;return (seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296};window.frameRand=v=>{seed=v;n=0};window.frameCount=()=>n;window.addEventListener('click',e=>{if(e.target.closest?.('#cGo'))frameRand(7)},true);localStorage.setItem('km2set',JSON.stringify({q:'mid',sound:false}));localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');Element.prototype.requestFullscreen=()=>Promise.reject('qa');""")
      p.goto(origin+'?lang=tr',wait_until='domcontentloaded',timeout=80000);ev=lambda s:p.evaluate('s=>__motion852(s)',s)
-     ev('renderer.compile=()=>{};SET.k21cin=false;true');p.locator('#bNew').click(timeout=30000);p.locator('#cName').fill('Hareket Provası')
+     ev('renderer.compile=()=>{};SET.k21cin=false;true');
+     if os.getenv('KM_852_SKIP_SHADER_WARM','0')=='1':ev('warm17=()=>{lights17()};warmRig17=()=>{};true')
+     p.locator('#bNew').click(timeout=30000);p.locator('#cName').fill('Hareket Provası')
      card=p.locator(f'#clsCards [data-cls="{cls}"]');p.wait_for_function("s=>typeof document.querySelector(s)?.onclick==='function'",arg=f'#clsCards [data-cls="{cls}"]')
      for _ in range(5):
       if ev(f"SELCLS==='{cls}'"):break
@@ -123,14 +133,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
      p.wait_for_function('s=>__motion852(s)',arg="klip125.ok&&!!P.rig.kg170",polling=100,timeout=55000)
      fixture=proof/f'{cls}-{zone}-fixture.json'
      if label=='A1' or not fixture.exists():
-      fixture.write_text(ev("JSON.stringify({persist:Object.fromEntries(PERSIST.map(k=>[k,P[k]])),local:Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).map(k=>[k,localStorage.getItem(k)]))})"))
+      if gear955 in ('heavy','light'):
+       # Native item objects, native base definitions, native gear renderer.
+       # Equip deterministic legal class families in the local QA fixture only.
+       ev(r'''(()=>{frameRand(955);P.lvl=29;const heavy=HEAVY955,am=heavy?'arm':'es',wm=P.cls==='sovalye'?(heavy?'great':'blades'):(heavy?'lstaff':'wand');
+          for(const slot of ['armor','helm','gloves','boots','weapon']){
+           const b=BASES[slot].find(b=>slot==='weapon'?b.cls===P.cls&&b.m===wm:b.d===am);
+           if(!b)throw Error('955 real base missing '+slot+' '+wm);
+           const it=makeGear(P.lvl,0,slot);delete it.km222;Object.assign(it,{base:b.n,name:b.n,m:b.m,cls:b.cls,bt:b.t||0,unid:false,rar:0,mods:[],imp:{}});
+           for(const k in b.imp)it.imp[k]=b.imp[k][0];setDefs(it);P.eq[slot]=it;
+          }calcStats();return true})()'''.replace('HEAVY955','true' if gear955=='heavy' else 'false'))
+      fixture.write_text(ev("JSON.stringify({wx:Z.wx?.k||null,persist:Object.fromEntries(PERSIST.map(k=>[k,P[k]])),local:Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).map(k=>[k,localStorage.getItem(k)]))})"))
      gear=fixture.read_text()
      # Equipment can require an asynchronous GLB. Rebuild through the real
      # entry point, then wait until the fitted mesh is genuinely visible.
      ev("(()=>{const f="+gear+";for(const k of PERSIST)if(!(k in f.persist))delete P[k];Object.assign(P,f.persist);calcStats();frameRand(19);buildPlayerRig();return true})()")
      p.wait_for_function('s=>__motion852(s)',arg="!!P.rig?.kg170?.s?.visible&&P.rig.eqSig===eqSig()",polling=100,timeout=90000)
      shot=(os.getenv('KM_852_SHOTS','0')=='1')
-     out=ev(JS.replace('FIXTURE',gear).replace('FEATURE_CONTACT','true' if label in ('B','C') else 'false').replace('FEATURE_WEIGHT','true' if label in ('B','W') else 'false').replace('SHOT_FRAMES',json.dumps([int(x) for x in os.getenv('KM_852_SHOT_FRAMES','40,64,84,101,124,142').split(',')])).replace('SHOTS',str(shot).lower()).replace('ANALOG',str(os.getenv('KM_852_ANALOG','0')=='1').lower()));out['pageerrors']=errors
+     out=ev(JS.replace('FIXTURE',gear).replace('FEATURE_CONTACT','true' if compare955 or label in ('B','C') else 'false').replace('FEATURE_WEIGHT','true' if compare955 or label in ('B','W') else 'false').replace('FEATURE_GEAR','true' if not compare955 or label=='B' else 'false').replace('SHOT_FRAMES',json.dumps([int(x) for x in os.getenv('KM_852_SHOT_FRAMES','40,64,84,101,124,142').split(',')])).replace('SHOTS',str(shot).lower()).replace('ANALOG',str(os.getenv('KM_852_ANALOG','0')=='1').lower()));out['pageerrors']=errors
      shot_points={}
      for n,png,xy in out.pop('shots'):
       (proof/f'{cls}-{zone}-{label}-{n}.png').write_bytes(base64.b64decode(png.split(',',1)[1]));shot_points[n]=xy
@@ -153,7 +173,7 @@ def check(cls,zone):
   assert len(x['rows'])==180 and all(r['layer'] for r in x['rows'])
   for i,r in enumerate(x['rows']):
    layer=r['layer'];assert layer['m']==layer['afterM'] and layer['rng']==layer['afterRng'],(cls,zone,i,'852 changed native mechanics or RNG')
-   if x is not b or not r['gate']:assert layer['pose']==layer['afterPose'],(cls,zone,i,'852 wrote disabled pose')
+   if (not compare955 and x is not b) or not r['gate']:assert layer['pose']==layer['afterPose'],(cls,zone,i,'852 wrote disabled pose')
    assert max(r['grip'],default=0)<1e-6,(cls,zone,i,'weapon palm contact')
  # Compare all actual game mechanics and hit results, not just a simulated host rig.
  # Verify stable visual/camera fields too. The earlier updatePlayer and
@@ -185,6 +205,17 @@ def check(cls,zone):
  if cls=='sovalye' and zone=='town':
   assert pitch==bank==0 and all(r['layer']['pose'][1:6]==r['layer']['afterPose'][1:6] for r in b['rows']),(cls,zone,'authored town torso changed')
  else:assert pitch>.035 and bank>.035,(cls,zone,'measured inertia cannot be seen',pitch,bank)
+ if compare955:
+  mass=max(b['rows'],key=lambda r:abs(r['mass']))['mass']
+  assert all(r['mass']==0 for r in a['rows']+c['rows'])
+  assert abs(mass)>.2,(cls,zone,'real fitted mass',mass)
+  ap=max(abs(r['pitch']) for r in a['rows']);ab=max(abs(r['bank']) for r in a['rows'])
+  if zone=='dungeon':
+   assert abs(pitch-ap)+abs(bank-ab)>.005,(cls,zone,'955 difference not measurable',pitch,ap,bank,ab)
+   if gear955=='heavy':
+    assert mass>.30 and statistics.median(r['pitch'] for r in b['rows'][143:151])>statistics.median(r['pitch'] for r in a['rows'][143:151])+.004
+   elif gear955=='light':assert mass<-.25
+  print('955 REAL',cls,zone,'gear',b['gear'][:4],'mass',round(mass,4),'pitch',round(ap,4),'→',round(pitch,4),'bank',round(ab,4),'→',round(bank,4),flush=True)
  costs=sorted(r['layer']['ms'] for r in b['rows'][20:]);p95=costs[int(.95*(len(costs)-1))]
  assert p95<1.,(cls,zone,'new visual layer p95 CPU',p95)
  rng_diffs=[sum(old['m'][k]!=new['m'][k] for old,new in zip(a['rows'],x['rows']) for k in (26,27,28)) for x in (c,b)]

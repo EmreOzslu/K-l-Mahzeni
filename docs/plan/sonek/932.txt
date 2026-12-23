@@ -1,0 +1,3 @@
+dal: codex/rahat
+tarih: 2026-12-23
+modül: src/js/x/932_konfor.js
