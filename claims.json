@@ -352,6 +352,17 @@
         "tools/tests/p45_04_life_web.py",
         "docs/qa/p45-04-life.md"
       ]
+    },
+    "P45-04-DATA": {
+      "agent": "codex",
+      "base": "b512585f8d8863bfd924a645886d96d63821fcc1",
+      "branch": "dot/p45-04-data",
+      "id": "dot-p45-04-data-20261223",
+      "paths": [
+        "src/js/x/787_combat_atlas.js",
+        "tools/tests/p45_04_data.cjs",
+        "docs/qa/p45-04-data.md"
+      ]
     }
   },
   "version": 1
