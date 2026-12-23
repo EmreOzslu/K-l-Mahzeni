@@ -7,6 +7,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `01_a_zaman700.js` | 700 · Zaman orkestrası: oyundaki 120'den fazla zamanlayıcı (setInterval) artık kare ortasına düşmez. | 2 |
+| `01_b_stil703.js` | 703 · Ucuz stil: arayüzde tek sayı değişince bütün sayfanın stili yeniden hesaplanmasın. | 5 |
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
 | `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
 | `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 22 |
@@ -108,7 +109,7 @@
 | `65_combat2.js` | v1.6 · combat derinliği: duvara çarptırma, aşırı öldürme, arkadan vuruş, kritik zinciri, ruh emme, Öfke Kalbi, nefes anı | 10 |
 | `66_combat3.js` | v1.7 · kalan 10 öneri | 10 |
 | `67_balance.js` | DENGE: 50. seviyeye kadar %40 daha az ama %40 daha güçlü düşman; sonrasında yavaşça normale | 3 |
-| `68_guard.js` | İSTEMSİZ TIKLAMA KORUMASI | 3 |
+| `68_guard.js` | İSTEMSİZ TIKLAMA KORUMASI | 4 |
 
 ## 69–99 · Alfa dönemi: performans, hesap, ön yüz, biyomlar, mobil, online, 1.0 modülleri
 
@@ -804,6 +805,8 @@
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 10 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
+| `x/865_mahkeme.js` | 865 · Kemik Mahkemesi: öldürdüklerin seni yargılar, en çok kullandığın beceri bir kat susar. | 18 |
+| `x/866_mahkeme_sahne.js` | 866 · Kemik Mahkemesi'nin sahnesi (kuralları: 865) | 18 |
 | `x/900_sinema.js` | 900 · Sinematik görüntü (gece 1/10): mevcut tek son işlem geçişine (138 keskinlik/netlik) eklenen renk derecelendirmesi. | 3 |
 | `x/902_gok.js` | 902 · Gök ve hava 2.0 (gece 2/10): yağmur, kar ve kül/kor yağışı tek çizim çağrısında, tamamen köşe gölgelendiricide. | 7 |
 | `x/904_isik_havuzu.js` | 904 · Işık havuzları ve kor (gece 3/10): her meşale, mangal ve mum (Z.lights) zemine titreyen sıcak bir ışık havuzu bırakır, | 4 |
