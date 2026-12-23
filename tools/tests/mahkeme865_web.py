@@ -26,7 +26,9 @@ if MOD=='kare':
     pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=120000);pg.wait_for_timeout(600);dondur();ev("tam();1")
     F=[];print('ODA',oda(),flush=True)
     for i in range(6): F.append((f'yuksel {i}',kare()));fn(SK+"sk(14);return 1")
+    print('NEDEN',fn("return JSON.stringify({u:MAH865.uygun(Z),s:MAH865.sirasi(),t:MAH865.S.t,kk:MAH865.S.kk,tot:MAH865.S.tot,sus:MAH865.S.sus,el:Z.el713,ds:!!Z.ds767,L:P.load,yer:SAH866.yer(Z),W:!!MAH865.tanikSec(MAH865.K().r)})"),flush=True)
     d=dur();ok('mahkeme kuruldu',bool(d['haz']),json.dumps(d,ensure_ascii=False)[:900]);levha('yuksel',F)
+    if not d['haz']: b.close();sys.exit(1)
     print('BİLGİ',fn("render();const i=renderer.info;const a=i.render.calls,b=i.render.triangles;SAH866.S.g.visible=false;render();const c=i.render.calls,e=i.render.triangles;SAH866.S.g.visible=true;return JSON.stringify({cagri:a,mahkeme:a-c,ucgen:b-e,L:SAH866.S.L.map(f=>[f.e.t,f.bo,f.boy])})"),flush=True)
     tikla_it();fn(SK+"sk(20);return 1");tek('1_yargic')
     for i in range(3): bas('[data-n]');fn(SK+"sk(30);return 1");tek(f'2_tanik{i+1}')
@@ -51,7 +53,9 @@ if MOD=='kural':
     ok('beceri sayılıyor',r['c'].get(K1,0)>=2,str(r['c']));ok('temel saldırı sayılmıyor',LOAD[0] not in r['c']);ok('ölüler sayılıyor',r['n']>=3 and r['t'].get('zombie',[0])[0]>=3);ok('iksir ve takla',r['ik']==1 and r['ta']>=1,str([r['ik'],r['ta']]))
     coz()
     # 2 boyun eğme
-    d=tur(6,21);ok('kuruldu 6',bool(d['haz']),str(d.get('W')));ok('tek yalancı',sum(1 for w in d['W'] if w[2])==1);ok('üç ayrı konu',len({w[3] for w in d['W']})==3)
+    d=tur(6,21);ok('kuruldu 6',bool(d['haz']),str(d.get('W')));
+    if not d['haz']: b.close();sys.exit(1)
+    ok('tek yalancı',sum(1 for w in d['W'] if w[2])==1);ok('üç ayrı konu',len({w[3] for w in d['W']})==3)
     gec();bas('[data-s="0"]');d=dur();ok('boyun: mühür',d['ban'] and d['ban']['k']==[K1] and d['ban']['kat']==6,str(d['ban']));bas('[data-n]');fn(SK+"sk(12);return 1")
     ok('beceri atılamıyor',fn("tam();P.mah865&&0;"+SK+"sk(9);P.mp=ST.maxMp;const a=useSkill(1);return a")in(False,None));ok('ikinci beceri atılıyor',fn(SK+"P.busy=0;P.mp=ST.maxMp;const a=useSkill(2);sk(5);return a") is True)
     ok('düğmede kemik',fn("return !!document.querySelector('#s1.muh865 .mu865')&&!document.querySelector('#s2.muh865')"))

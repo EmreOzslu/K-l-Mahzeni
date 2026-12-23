@@ -76,7 +76,7 @@ const MAH865=(()=>{
  function boya(){for(let i=0;i<5;i++){const e=document.getElementById('s'+i);if(!e)continue;const v=!!(P&&P.load&&P.load[i]&&uyar(P.load[i])),q=e.querySelector('.mu865');e.classList.toggle('muh865',v);if(v&&!q)e.insertAdjacentHTML('beforeend','<i class="mu865" aria-hidden="true"></i>');else if(!v&&q)q.remove();}}
  ON.add('preSkill',i=>{const k=P.load[i];if(!k||!uyar(k))return;const n=performance.now();if(n-S.ps<1400)return;S.ps=n;msg(`<b style="color:#e0d2b4">${T('Kemik mühür','Bone seal')}</b> · ${esc(ad(k))} ${T('bu kat yasak','is forbidden on this floor')}`);if(typeof SAH866!=='undefined')SAH866.ses('red');},0,'mah865');
  /* ---- ne zaman kurulur ---- */
- const uygun=z=>AK&&gercek(z)&&!NET.on&&!z.boss&&!z.hand557&&!z.el713&&!z.prolog10&&(z.ff||0)>=3&&(z.ff||0)%5!==0&&!(typeof YOL730!=='undefined'&&YOL730.var)&&!(P.nem&&P.nem.f===z.floor)&&!(P.iki719&&(P.iki719.kuyruk||[]).some(q=>z.floor>=q.kat));
+ const uygun=z=>AK&&gercek(z)&&!NET.on&&!z.boss&&!z.hand557&&!(z.el713&&!z.ds767)&&!z.prolog10&&(z.ff||0)>=3&&(z.ff||0)%5!==0&&!(typeof YOL730!=='undefined'&&YOL730.var)&&!(P.nem&&P.nem.f===z.floor)&&!(P.iki719&&(P.iki719.kuyruk||[]).some(q=>z.floor>=q.kat));
  const sirasi=()=>{const m=K(),r=m.r,L=sirali();return!m.ban&&m.ara>=(m.no?5:0)&&r.n>=(m.no?70:45)&&L.length>=2&&(r.c[L[0]]||0)>=12;};
  ON.add('floor',()=>{
   if(!AK||!P||!gercek(Z)||S.fl===Z)return;S.fl=Z;const m=K(),yk=Z.floor!==m.sk;
@@ -120,7 +120,7 @@ const MAH865=(()=>{
  function yargicDustu(e){const J=S.J;J.yar=null;const m=K();if(m.ban&&m.ban.yargic)kaldir();CAD418.fixed(makeGear(Z.alvl+2,3),e.x,e.z,true);dropGold(Math.round(140*(1+Z.alvl*.5)),e.x+.6,e.z+.4);after(.8,()=>msg(`<i style="color:#cbbf9f">${T('Kürsü boş kaldı. Bir sonraki ölü oturacak.','The bench stands empty. The next to die will sit.')}</i>`));}
  function giyap(){const J=S.J;if(!J||J.bit)return;J.bit=1;J.s=3;if(J.it)J.it.used=true;if(J.lb)J.lb.t=J.lb.sub='';muhurle({k:[J.k]});banner(T('Gıyabında hüküm','Judged in absence'),T(`${ad(J.k)} bu kat yasak`,`${ad(J.k)} is forbidden on this floor`));if(typeof SAH866!=='undefined'){SAH866.ses('hukum');SAH866.coz(0);}}
  /* ilk kan döküldükten sonra, çevre susunca ve katın yarısı dolmadan kurulur; yer yoksa oyuncu yürüdükçe yeniden bakılır */
- function bekle(){if(!S.tot)S.tot=Math.max(1,Z.enemies.filter(e=>!e.dead&&!e.ally).length+S.kk);if(S.kk>S.tot*.45){S.t=0;return;}if(S.kk<3||P.dead||NET.on||BOON_OPEN||PANEL||Z.kapan499||P.roll>0)return;
+ function bekle(){if(!S.tot)S.tot=Math.max(1,Z.enemies.filter(e=>!e.dead&&!e.ally).length+S.kk);if(S.kk>S.tot*.45){S.t=0;return;}if(S.kk<3||P.dead||NET.on||BOON_OPEN||PANEL||P.roll>0)return;
   if(Z.enemies.some(e=>{if(e.dead||e.ally||e.hidden)return false;const d=Math.hypot(e.x-P.x,e.z-P.z);return d<(e.aggro?14:8.5);})){S.sus=0;return;}if((S.sus+=.2)<1.6)return;S.sus=1;if(kurul(Z))S.t=0;}
  let ac7=0;XTICK.push(dt=>{
   if(!AK||!P)return;
