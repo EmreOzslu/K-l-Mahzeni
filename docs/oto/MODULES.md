@@ -765,3 +765,4 @@
 | `x/803_kul_ortusu.js` | 803 · Kül Örtüsü: mahzenin zemini külle kaplı ve her şeyi hatırlar. Sen ve düşmanlar ayak izi bırakır, savuruş külü yay yay süpürür, ağır darbe halka açar, | 11 |
 | `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 10 |
 | `x/805_dipteki.js` | 805 · Dipteki: kuyunun nefesinin bir sahibi var. Fenerler kısıldığında odaların altından taçlı, çok kollu, dev bir gövde geçer; durur, gözlerini açar ve sana bakar. | 3 |
+| `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 13 |
