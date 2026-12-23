@@ -32,7 +32,7 @@ G.tut=()=>{for(const e of Z.enemies)if(e.k770don){e.cd=99;e.act=null;}};
 return 1})()"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
-    c=b.new_context(viewport={'width':915,'height':422},is_mobile=True,has_touch=True,service_workers='block')
+    c=b.new_context(viewport={'width':915,'height':422},is_mobile=True,has_touch=True,service_workers='block',bypass_csp=True)
     istek=[];c.route('**/*',lambda r:r.abort() if '127.0.0.1' not in r.request.url else (istek.append(r.request.url),r.continue_())[1])
     pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:300]));pg.on('console',lambda m:js.append(m.type+': '+m.text[:400]) if (m.type in('error','warning') and any(k in m.text for k in ('875','WebGLProgram','shader','ON '))) else None)
     pg.add_init_script(INIT);pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang=tr{'&k875=0' if ESKI else ''}",wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
@@ -63,14 +63,14 @@ with sync_playwright() as p:
         # gerçek zaman: çizim kapalı, oyun döngüsü ve ses açık
         ev("""window.__dur=0;__vt=null;render=()=>{};window.KAYL=[];window.KAYR=[];{const s=AU.ctx.createScriptProcessor(4096,2,2);s.onaudioprocess=e=>{KAYL.push(e.inputBuffer.getChannelData(0).slice());KAYR.push(e.inputBuffer.getChannelData(1).slice());};AU.out.connect(s);s.connect(AU.ctx.destination);window.sp=s;}
          window.OL=[];{const _b=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){let k='?';for(const q in SMP)if((SMP[q]||[]).includes(this.buffer)){k=q;break;}if(k==='?')k='sentez '+(this.buffer?.duration||0).toFixed(3);OL.push([+(AU.ctx.currentTime-window.t0||0).toFixed(3),k]);return _b.apply(this,arguments);};}
-         window.t0=AU.ctx.currentTime;let kare=0;XTICK.push(()=>{kare++;tut();temiz();P.hp=ST.maxHp;P.face=Math.PI/2;const t=AU.ctx.currentTime-t0;if(P.busy<=0&&!P.act&&(t<5||t>7.2&&t<10.2))useSkill(0);window.kareN=kare;});requestAnimationFrame(loop);1""")
-        pg.wait_for_timeout(12500);r=ev("({kare:kareN,sure:AU.ctx.currentTime-t0,n:KAYL.length,S:typeof KIV875==='undefined'?null:KIV875.S,OL})");from collections import Counter
+         window.t0=AU.ctx.currentTime;let kare=0;XTICK.push(()=>{kare++;if(kare===40){t0=AU.ctx.currentTime;KAYL.length=KAYR.length=OL.length=0;}tut();temiz();P.hp=ST.maxHp;P.face=Math.PI/2;const t=AU.ctx.currentTime-t0;if(kare>40&&P.busy<=0&&!P.act&&(t<5.2||t>7.6&&t<11))useSkill(0);window.kareN=kare;});requestAnimationFrame(loop);1""")
+        pg.wait_for_function("()=>__ev('AU.ctx.currentTime-t0>13.5&&kareN>60')",timeout=60000,polling=300);r=ev("({kare:kareN,sure:AU.ctx.currentTime-t0,n:KAYL.length,S:typeof KIV875==='undefined'?null:KIV875.S,OL})");from collections import Counter
         C=Counter(k for _,k in r['OL']);A1=[t for t,k in r['OL'] if k in('hit875a','c774a','sentez 0.218')];print('SES',AD,json.dumps({'kare/sn':round(r['kare']/r['sure'],1),'S':r['S'],'sayi':C.most_common(14),'aralik':[round(y-x,2) for x,y in zip(A1,A1[1:])][:24]}),flush=True);print('SIRA',json.dumps(r['OL'][:60]),flush=True)
         h=ev("(()=>{const f=a=>{const n=a.length*4096,o=new Int16Array(n);a.forEach((x,i)=>{for(let j=0;j<4096;j++)o[i*4096+j]=Math.max(-1,Math.min(1,x[j]))*32767;});let s='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);};return[AU.ctx.sampleRate,f(KAYL),f(KAYR)]})()")
         import array;L=array.array('h',base64.b64decode(h[1]));R=array.array('h',base64.b64decode(h[2]));V=array.array('h',[0]*(2*len(L)));V[0::2]=L;V[1::2]=R
         m=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar',str(int(h[0])),'-ac','2','-i','-','-b:a','112k','-f','mp3','-'],input=V.tobytes(),capture_output=True,check=True).stdout;yaz('ses.mp3',m);tepe=max(map(abs,V))/32767;print('TEPE',round(tepe,3),flush=True)
         if not ESKI:
-            S=r['S'];ok('atış yeni kayıttan',C['hit875a']>=6,str(C['hit875a']));ok('isabet yeni kayıttan',C['hit875i']>=4);ok('üçüncü vuruş gök gürültüsü',C['hit875g']>=2,str(C['hit875g']));ok('yankı kuyruğu',C['hit875y']>=3);ok('eski kayıt karışmıyor',not C['c774a'] and not C['c774i'] and not C['sentez 0.218']);ok('hata yok',S['hata']==0);ok('kırpma yok',tepe<.999,str(tepe))
+            S=r['S'];ok('atış yeni kayıttan',C['hit875a']>=6,str(C['hit875a']));ok('isabet yeni kayıttan',C['hit875i']>=4);ok('üçüncü vuruş gök gürültüsü',C['hit875g']>=2,str(C['hit875g']));ok('yankı kuyruğu',C['hit875y']>=3);ok('eski kayıt karışmıyor',not C['c774a'] and not C['c774i'] and not C['sentez 0.218']);ok('hata yok',S['hata']==0);ok('ritim yığını sustu',not any(k=='crit' and t<5.2 and any(0<=y-t<.13 and z=='hit875a' for y,z in r['OL']) for t,k in r['OL']),str(S.get('ritim')));ok('kırpma yok',tepe<.999,str(tepe))
             ok('ses dosyaları iniyor',sum('kivilcim875' in u for u in istek)>=14)
     if MOD=='goruntu':
         ev(HEDEF+"1");K=[];t=0
@@ -81,7 +81,7 @@ with sync_playwright() as p:
                 if a!=1:K.append((f'{a+1}. ok  {t*.033:.2f}',k))
             ev("adim(4,()=>{tut();temiz();})");t+=4
         levha('dizi',K,3,720,74);print('GORUNTU',AD,json.dumps(ev("typeof KIV875==='undefined'?null:KIV875.S")),flush=True)
-        if not ESKI: s=ev("KIV875.S");ok('damar çiziliyor',s['ark']>20 and s['hata']==0);ok('yankı halkası',s['yanki']>=3);ok('havuz sınırı',s['zirve']<=26)
+        if not ESKI: s=ev("KIV875.S");ok('damar çiziliyor',s['ark']>20 and s['hata']==0);ok('yankı halkası',s['yanki']>=3);ok('havuz sınırı',s['zirve']<=32)
         if not ESKI: ev("SET.nf12=true;1");ev("P.busy=0;useSkill(0);adim(12,()=>{tut();temiz();});1");k=kare();ok('sakin kipte hata yok',ev("KIV875.S.hata")==0);ev("SET.nf12=false;1")
     if MOD=='hiz':
         r=ev("(()=>{"+HEDEF+"""const J=[],C=[],D=[];for(let i=0;i<90;i++){P.mp=ST.maxMp;const t0=performance.now0();adim(1,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});const t1=performance.now0();render();renderer.getContext().finish();const t2=performance.now0();J.push(t1-t0);C.push(t2-t1);D.push(renderer.info.render.calls);}

@@ -88584,7 +88584,7 @@ const KIV875=(()=>{
  const TAP={y:[.138,.299,.484],g:[.172,.373,.603]};/* ses875.py yanki() vuruş anları */
 
  /* ---------- ses ---------- */
- const N={a:4,i:4,g:3,y:3},GUC={a:.60,i:.56,g:.74,y:.40},ARA={a:.05,i:.07,g:.5},EN=LOW?4:7,BAS=new WeakMap(),son={},once={},at=new WeakSet(),deg=new WeakSet();let canli=0,kuy=null,sonY=-9;
+ const N={a:4,i:4,g:3,y:3},GUC={a:.70,i:.68,g:.86,y:.46},ARA={a:.05,i:.07,g:.5},EN=LOW?4:7,BAS=new WeakMap(),son={},once={},at=new WeakSet(),deg=new WeakSet();let canli=0,kuy=null,sonY=-9;
  const ad=k=>'hit875'+k;/* "hit" öneki: 89_perf10 bu kayıtları ilk sırada çözer */
  if(acik)for(const k in N)SMPB64[ad(k)]=Array.from({length:N[k]},(_,i)=>`@assets/kivilcim875/${k}${i+1}.mp3`);
  const sesAcik=()=>acik&&SET.ses875!==false&&AU.ctx&&AU.ctx.state==='running'&&AU.m&&SET.sound&&SET.sfxVol>0&&audible10();
@@ -88603,12 +88603,16 @@ const KIV875=(()=>{
  }
  /* yankı: aralıklı atışta tam, seride alçak */
  function yanki(g,hz,yan){if(!hazir('y'))return;const t=AU.ctx.currentTime,q=Math.max(0,Math.min(1,(t-sonY-.3)/.8));if(kuy&&son.g!=null&&t-son.g<.8)return;/* gök gürültüsü kendi yankısını taşır */sonY=t;cal('y',g*(.42+.58*q),hz,yan);}
+ /* 15_big kusursuz ritimde (aralık .28-.62 sn, yani neredeyse her atışta) genel 'crit' yığınını çalıyordu: kafatası, yumruk, kemik. Cadının oku için o yığın susar, atış biraz parlar */
+ let ic=false,ritim=0;
  const yon=e=>{const m=camera.matrixWorld.elements;return Math.max(-.45,Math.min(.45,((e.x-P.x)*m[0]+(e.z-P.z)*m[2])/11));};
  if(acik){
   const o={release:FOLEY281.release,released:FOLEY281.released,contact:FOLEY281.contact,handled:FOLEY281.handled,ready:FOLEY281.ready};
+  ON.add('preSkill',i=>{ic=i===0&&P?.cls==='cadi'&&P.load[0]==='c_kivilcim'&&MODE==='play'&&!!sesAcik()&&hazir('a');ritim=0;},0,'kiv875');ON.add('postSkill',()=>{ic=false;},0,'kiv875');
+  {const _s=sfx;sfx=function(k){if(ic&&k==='crit'){ritim=1;S.ritim=(S.ritim||0)+1;return;}return _s.apply(this,arguments);};}
   FOLEY281.ready=function(s){return !!(benim(s)&&sesAcik()&&hazir('a'))||o.ready.apply(this,arguments);};
   FOLEY281.release=function(s){if(!benim(s)||!sesAcik()||!hazir('a'))return o.release.apply(this,arguments);if(at.has(s))return true;const b=s.big||s.combo>=2;
-   if(cal('a',b?1.14:1,b?.86:P.pc===1?1.07:1)){at.add(s);if(b)yanki(1,.84);return true;}return o.release.apply(this,arguments);};
+   if(cal('a',(b?1.14:1)*(ritim?1.1:1),(b?.86:P.pc===1?1.07:1)*(ritim?1.03:1))){at.add(s);if(b)yanki(1,.84);ritim=0;return true;}return o.release.apply(this,arguments);};
   FOLEY281.released=function(s){return !!s&&(at.has(s)||o.released.apply(this,arguments));};
   FOLEY281.handled=function(s){return !!s&&(deg.has(s)||o.handled.apply(this,arguments));};
   FOLEY281.contact=function(e,s,q,crit){if(!e||e.pvp!=null||!q?.cue262||!(+SET.impact>0)||!benim(s)||!sesAcik()||!hazir('i'))return o.contact.apply(this,arguments);if(deg.has(s))return true;
@@ -88618,7 +88622,7 @@ const KIV875=(()=>{
 
  /* ---------- görüntü ---------- */
  const gor=()=>acik&&SET.kiv875!==false&&FX13.on&&Z&&(Z.kind==='dungeon'||Z.kind==='map');
- const AN=LOW?12:26,NK=9,NV=AN*NK*2,A=Array.from({length:AN},()=>({on:0,t:0,om:0,ya:0,w:0,g:0,p:null,q:null,ax:0,ay:0,az:0,bx:0,by:0,bz:0,kir:0,o:new Float32Array(NK*3)})),SIRA=Array.from({length:10},()=>({t:-1,x:0,z:0,r:0,g:0,n:0}));
+ const AN=LOW?16:32,NK=9,NV=AN*NK*2,A=Array.from({length:AN},()=>({on:0,t:0,om:0,ya:0,w:0,g:0,p:null,q:null,ax:0,ay:0,az:0,bx:0,by:0,bz:0,kir:0,o:new Float32Array(NK*3)})),SIRA=Array.from({length:10},()=>({t:-1,x:0,z:0,r:0,g:0,n:0}));
  let M=null,ka=null,ga=null,zaman=-1,isit=0,to=87587;const rs=()=>((to=Math.imul(to,48271)&0x7fffffff)/0x7fffffff),rr=(a,b)=>a+(b-a)*rs();/* oyunun rastgele sırasına dokunmaz */
  function kur(){
   const g=new THREE.BufferGeometry(),uv=new Float32Array(NV*2),ix=[];for(let a=0;a<AN;a++)for(let i=0;i<NK;i++){const v=(a*NK+i)*2;uv[v*2]=-1;uv[v*2+2]=1;uv[v*2+1]=uv[v*2+3]=i/(NK-1);if(i)ix.push(v-2,v-1,v,v-1,v+1,v);}
@@ -88630,15 +88634,15 @@ const KIV875=(()=>{
   M.name='kivilcim875';M.frustumCulled=false;M.renderOrder=7;M.visible=false;}
  function kir(a){const o=a.o;for(let i=1;i<NK-1;i++){const k=Math.sin(Math.PI*i/(NK-1))*.55+.45;o[i*3]=rr(-1,1)*k;o[i*3+1]=rr(-1,1)*k*.8;o[i*3+2]=rr(-1,1)*k;}}
  /* p: başı oka bağlı, q: sonu oka bağlı; ikisi de yoksa yerinde durur (bağlıysa uç değerleri ok konumuna göre farktır) */
- function ark(p,q,ax,ay,az,bx,by,bz,w,om,g,kr){let a=null,e=9;for(const x of A){if(!x.on){a=x;break;}const k=1-x.t/x.om;if(k<e){e=k;a=x;}}
+ function ark(p,q,ax,ay,az,bx,by,bz,w,om,g,kr){let a=null,e=99;for(const x of A){if(!x.on){a=x;break;}const k=x.om-x.t;if(k<e){e=k;a=x;}}
   a.on=1;a.t=0;a.ya=0;a.p=p;a.q=q;a.ax=ax;a.ay=ay;a.az=az;a.bx=bx;a.by=by;a.bz=bz;a.w=w;a.om=om;a.g=g;a.kir=kr;kir(a);S.ark++;return a;}
  const zemin=(x,z)=>(typeof gY10==='function'?gY10(x,z)||0:0)+.07;
  const uc=p=>{let u=null;try{u=typeof UC771!=='undefined'&&UC771.al();}catch(_){}return u||p.m.position;};
  function dal(x,y,z,n,r,w,om,g){const y0=zemin(x,z),b=rs()*6.283;for(let i=0;i<n;i++){const a=b+(i+rr(-.3,.3))*6.283/n,d=r*rr(.65,1.1);ark(null,null,x,y,z,x+Math.sin(a)*d,i%3===2?y+rr(.3,.8):y0,z+Math.cos(a)*d,w*rr(.7,1.1),om*rr(.75,1.15),g,.16*r);}}
  /* yankı halkası: hedefin çevresinde yerde koşan kısa damarlar */
- function halka(q){const y=zemin(q.x,q.z),b=rs()*6.283;for(let i=0;i<q.n;i++){const a=b+i*6.283/q.n,c=a+rr(.5,.95);ark(null,null,q.x+Math.sin(a)*q.r,y,q.z+Math.cos(a)*q.r,q.x+Math.sin(c)*q.r,y+rr(0,.12),q.z+Math.cos(c)*q.r,.075,.13,q.g,.13);}S.yanki++;}
+ function halka(q){const y=zemin(q.x,q.z),b=rs()*6.283;for(let i=0;i<q.n;i++){const a=b+i*6.283/q.n,c=a+rr(.5,.95);ark(null,null,q.x+Math.sin(a)*q.r,y,q.z+Math.cos(a)*q.r,q.x+Math.sin(c)*q.r,y+rr(0,.12),q.z+Math.cos(c)*q.r,.095,.14,q.g,.15);}S.yanki++;}
  function isabet(e,s){const b=!!(s.big||s.combo>=2),k=kisa(),bo=Math.min(1.6,e.boss?1.45:Math.max(.8,e.d?.sc||1)),y=.95*bo;
-  dal(e.x,y,e.z,k?3:b?8:5,(b?1.55:1.0)*bo,b?.16:.11,b?.26:.2,k?.6:1);
+  dal(e.x,y,e.z,k?3:b?8:5,(b?1.75:1.3)*bo,b?.18:.135,b?.28:.22,k?.6:1);
   if(b&&!k){const a=rs()*6.283;ark(null,null,e.x+Math.sin(a)*1.3,8.5,e.z+Math.cos(a)*1.3,e.x,y,e.z,.34,.2,1,.5);ark(null,null,e.x+Math.sin(a)*1.3,8.5,e.z+Math.cos(a)*1.3,e.x+rr(-1.2,1.2),zemin(e.x,e.z),e.z+rr(-1.2,1.2),.16,.17,.75,.6);}
   if(!k)for(let i=0;i<(LOW?1:3);i++){const q=SIRA.find(q=>q.t<0);if(!q)break;q.t=TAP[b?'g':'y'][i];q.x=e.x;q.z=e.z;q.r=(b?.95:.6)*bo*(1+.42*i);q.g=(b?.8:.6)*Math.pow(.66,i);q.n=b?4-i:3-(i>1);}}
  function kare(){
@@ -88655,9 +88659,13 @@ const KIV875=(()=>{
   ka.needsUpdate=ga.needsUpdate=true;}
  if(acik){
   {const _s=SPELL282.trail;SPELL282.trail=function(p){const r=_s.apply(this,arguments);try{if(p&&p.m&&p.own==='p'&&p.kind==='bolt'&&benim(p.s)&&gor()){
-    const u=uc(p),b=!!p.s.big,k=kisa(),f=p.ang||0,x=u.x,y=u.y,z=u.z;ark(null,p,x,y,z,0,0,0,b?.17:.11,b?.17:.13,1,.14);
-    if(!k){for(let i=0;i<(LOW?1:b?4:2);i++){const a=f+rr(-1.3,1.3),d=rr(.35,.7);ark(null,null,x,y,z,x+Math.sin(a)*d,y+rr(-.25,.45),z+Math.cos(a)*d,.07,.11,.85,.12);}
-     for(let i=0;i<(LOW?1:b?3:2);i++)ark(p,p,0,0,0,-Math.sin(f)*rr(.3,.9)+rr(-.35,.35),i?rr(-.2,.4):-.85,-Math.cos(f)*rr(.3,.9)+rr(-.35,.35),b?.1:.07,rr(.3,.5),.8,.17);}}}catch(e){S.hata++;}return r;};}
+    const u=uc(p),b=!!p.s.big,k=kisa(),f=p.ang||0,x=u.x,y=u.y,z=u.z;ark(null,p,x,y,z,0,0,0,b?.20:.14,b?.24:.17,1,.17);
+    /* okun kendisi: başı kalın, arkaya savrulan canlı şimşek; 773'ün düz kapsülünün yerini alır */
+    const sx=-Math.sin(f),sz=-Math.cos(f),L=b?2.5:1.75,om=(p.life||1)+.05;p.k875=1;ark(p,p,-sx*.32,0,-sz*.32,sx*L,0,sz*L,b?.26:.17,om,1,b?.24:.17);
+    if(!k)for(let i=0;i<(LOW?1:2);i++){const a=(i?1:-1)*rr(.28,.5);ark(p,p,0,0,0,sx*L*.75-sz*a,rr(-.15,.3),sz*L*.75+sx*a,b?.12:.085,om,.85,.24);}
+    if(!k){for(let i=0;i<(LOW?2:b?6:4);i++){const a=f+rr(-1.7,1.7),d=rr(.6,1.1)*(b?1.35:1);ark(null,null,x,y,z,x+Math.sin(a)*d,i%2?zemin(x,z):y+rr(-.1,.65),z+Math.cos(a)*d,b?.12:.09,rr(.1,.17),.9,.17);}
+     ark(p,p,0,0,0,sx*.5+rr(-.4,.4),-.9,sz*.5+rr(-.4,.4),.08,.45,.8,.2);}}}catch(e){S.hata++;}return r;};}
+  {const _t=SPELL282.track;SPELL282.track=function(p){const r=_t.apply(this,arguments);if(p&&p.k875===1&&p.d773!==undefined){p.k875=2;if(p.d773&&p.d773.m)p.d773.m.visible=false;}return r;};}
   ON.add('hit',(e,s,d,crit,o)=>{if(e&&d>0&&o?.cue262&&benim(s)&&gor())try{isabet(e,s);}catch(_){S.hata++;}},-970,'kiv875');
   {const _r=render;render=function(){try{kare();}catch(e){S.hata++;}return _r.apply(this,arguments);};}
   /* gölgelendirici ilk atışta değil kat girişinde derlensin */

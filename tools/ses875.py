@@ -87,12 +87,18 @@ def topla(*A):
     return o
 def don(o,g): return np.tanh(g*o/np.abs(o).max())/np.tanh(g)
 def guc(o): return np.sqrt((o[:int(.18*SR)]**2).mean())+1e-9
+def esitle(o,tepe,hedef=.30):
+    """değişik kayıtlar aynı yükseklikte duyulsun: ilk 180 ms, 200 Hz üstü ortalama güç hedefe gelene dek yumuşak sınırla"""
+    for d in np.arange(1.,7,.2):
+        q=np.tanh(d*o);q/=np.abs(q).max()
+        if np.sqrt((bant(q.mean(1),200,16000)[:int(.18*SR)]**2).mean())*tepe/.84>=hedef*.62:break
+    return q
 def karis(C,G,sure,ir,db_g,db_w,doy=1.9,tepe=.84,son=.08,Y=None,db_y=0.):
     """C çatırtı yolu, G gövde yolu: ayrı doyurulur (bas çatırtıyı ezmesin), sonra C'ye göre dB ile eşlenir; W oda, Y sayılan yankı"""
     n=int(sure*SR);z=lambda a:a[:n] if len(a)>=n else np.pad(a,((0,n-len(a)),(0,0)))
     C=don(C,doy);G=don(G,doy);G*=guc(C)/guc(G)*10**(db_g/20);K=topla(C,G);w=evr(K,ir);w*=guc(K)/(np.sqrt((w[:int(.3*SR)]**2).mean())+1e-9)*10**(db_w/20);o=topla(z(K),z(w))
     if Y is not None:Y=Y(K);o=topla(o,z(Y*guc(K)/(np.sqrt((Y**2).max())/4+1e-9)*10**(db_y/20)))
-    o=np.stack([bant(o[:,c],48,17000)for c in(0,1)],1);o=np.tanh(1.75*o/np.abs(o).max());m=int(son*SR);o[-m:]*=(np.linspace(1,0,m)**2)[:,None];return o*tepe/np.abs(o).max()
+    o=np.stack([bant(o[:,c],48,17000)for c in(0,1)],1);o=esitle(o/np.abs(o).max(),tepe);m=int(son*SR);o[-m:]*=(np.linspace(1,0,m)**2)[:,None];return o*tepe/np.abs(o).max()
 P4=[1,.93,1.07,.97]
 def ses(tur,i):
     rs=np.random.default_rng(87500+i+{'a':0,'i':20,'g':40,'y':60}[tur]);p=P4[i%4];yol=lambda s:np.zeros((int(s*SR),2))
