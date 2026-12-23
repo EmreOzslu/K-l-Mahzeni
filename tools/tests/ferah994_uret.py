@@ -35,5 +35,6 @@ def don():
      ['boyut',915,422],['adim',20],['ust','geri'],['kare','geri'],['ev',"openPanel('inv')"],['bekle',600],['boyut',422,915],['bekle',600],['boyut',915,422],['bekle',600],['ust','panel_geri'],['kare','panel_geri'],['ev',"closePanel()"],['adim',10],['ust','son'],['kare','son'],
      ['ev',"const c=document.querySelector('#c')||document.querySelector('canvas');return [innerWidth,innerHeight,c.clientWidth,c.clientHeight,camera.aspect]"]])
 S={'savas_tel':savas('tel'),'savas_kucuk':savas('kucuk','cadi'),'savas_ipad':savas('ipad'),'savas_masa':savas('masa','cadi'),'ilk_tel':ilk(),'panel_tel':panel('tel'),'panel_kucuk':panel('kucuk'),'panel_masa':panel('masa'),'donus_tel':don()}
+for q in S.values(): q['ua']=1
 json.dump(S,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ferah994.json'),'w'),ensure_ascii=False,indent=0)
 print(len(S),'sahne')

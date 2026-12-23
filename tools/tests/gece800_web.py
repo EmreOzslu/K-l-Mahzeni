@@ -11,6 +11,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));srv.handle_error=lambda *a:None;threading.Thread(target=srv.serve_forever,daemon=True).start()
 E={'tel':(915,422,1.6,1),'kucuk':(667,375,1.6,1),'ipad':(1180,820,1,1),'masa':(1440,810,1,0)}[S.get('ekran','tel')]
+UA=['Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36','Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1']  # 'ua':1 gerçek telefon/iPad kimliği
 INIT="""{let s=77;window.__tohum=v=>{s=v};if(%T%)Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
 if(!localStorage.getItem('km_s1_seen')&&%K%){localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');}
 if(!localStorage.getItem('km2set'))localStorage.setItem('km2set',JSON.stringify(Object.assign({q:'%Q%',sound:false,k21cin:false,lang:'%L%'},%S%)));
@@ -33,7 +34,7 @@ return{W,H,n:B.length,cak:C,B:B.map(b=>b.n+' '+b.k.join(',')+' o'+b.o+' f'+b.f+(
 W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
-    c=b.new_context(viewport={'width':E[0],'height':E[1]},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block')
+    c=b.new_context(viewport={'width':E[0],'height':E[1]},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block',**({} if not E[3] or not S.get('ua') else {'user_agent':UA[S.get('ekran')=='ipad']}))
     eks=set()
     def yol(r):
         u=r.request.url

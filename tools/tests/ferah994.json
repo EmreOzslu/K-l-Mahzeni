@@ -98,7 +98,8 @@
 "kare",
 "patron"
 ]
-]
+],
+"ua": 1
 },
 "savas_kucuk": {
 "ekran": "kucuk",
@@ -199,7 +200,8 @@
 "kare",
 "patron"
 ]
-]
+],
+"ua": 1
 },
 "savas_ipad": {
 "ekran": "ipad",
@@ -300,7 +302,8 @@
 "kare",
 "patron"
 ]
-]
+],
+"ua": 1
 },
 "savas_masa": {
 "ekran": "masa",
@@ -401,7 +404,8 @@
 "kare",
 "patron"
 ]
-]
+],
+"ua": 1
 },
 "ilk_tel": {
 "ekran": "tel",
@@ -726,7 +730,8 @@
 "dokum4",
 "return I.ev.slice(240,300).map(e=>e.join('|'))"
 ]
-]
+],
+"ua": 1
 },
 "panel_tel": {
 "ekran": "tel",
@@ -838,7 +843,8 @@
 "kare",
 "kuyu"
 ]
-]
+],
+"ua": 1
 },
 "panel_kucuk": {
 "ekran": "kucuk",
@@ -950,7 +956,8 @@
 "kare",
 "kuyu"
 ]
-]
+],
+"ua": 1
 },
 "panel_masa": {
 "ekran": "masa",
@@ -1062,7 +1069,8 @@
 "kare",
 "kuyu"
 ]
-]
+],
+"ua": 1
 },
 "donus_tel": {
 "ekran": "tel",
@@ -1182,6 +1190,7 @@
 "ev",
 "const c=document.querySelector('#c')||document.querySelector('canvas');return [innerWidth,innerHeight,c.clientWidth,c.clientHeight,camera.aspect]"
 ]
-]
+],
+"ua": 1
 }
 }

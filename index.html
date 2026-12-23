@@ -5764,6 +5764,58 @@ html:root body #hud #slots#slots .hs.empty:has(.gl992) .lkv{z-index:1;text-shado
 /* kısa pencerede (fareyle) olay yazısı kürenin ve panel düğmelerinin üstüne binmesin */
 @media (max-height:480px){html:root body.hud-pc #lootlog#lootlog{top:140px!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;max-width:30vw!important}}
 
+/* 994 · Ferah ekran: dövüşte orta alan boş, uyarı tek satır, duyuru hedef çubuğuna binmez. */
+/* Tehlike kartı: yalnız gerçekten alanın içindeyken, tek satır */
+body.ferah994 #hamle850 .h850-card:not([data-danger="1"]){display:none!important}
+body.ferah994 #hamle850{width:auto;max-width:min(300px,44vw)}
+body.ferah994 #hamle850 .h850-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;padding:5px 10px 7px;position:relative;width:auto}
+body.ferah994 #hamle850 .h850-card[hidden]{display:none!important}
+body.ferah994 #hamle850 .h850-head{display:contents}
+body.ferah994 #hamle850 .h850-title{display:none}
+body.ferah994 #hamle850 .h850-arrow{grid-area:1/1}
+body.ferah994 #hamle850 .h850-sub{grid-area:1/2;margin:0;font-size:13px;white-space:nowrap}
+body.ferah994 #hamle850 .h850-time{grid-area:1/3;font-size:13px}
+body.ferah994 #hamle850 .h850-track{position:absolute;left:0;right:0;bottom:0}
+/* Az can: aynı iki kademe ve nabız, daha ince kenar; düğmeler ve düşman okunur */
+html.d770 body.ferah994 #can770{background:radial-gradient(ellipse 80% 86% at 50% 48%,transparent 66%,rgba(140,16,10,.30) 88%,rgba(104,8,6,.58) 100%)}
+html.d770 body.ferah994 #can770>i{background:radial-gradient(ellipse 74% 80% at 50% 48%,transparent 66%,rgba(176,22,12,.32) 86%,rgba(130,8,6,.66) 100%)}
+/* İlk kat: rehber sürerken iki ek düğme bekler */
+body.ilk994 :is(#hm980,#fk952){display:none!important}
+/* Kat özeti açıkken rehber satırı onun üstüne binmez */
+body.ferah994:has(#ozet991.on) #reh96{visibility:hidden!important}
+@layer km218{
+ @media (orientation:landscape){
+  /* duyuru: hedef çubuğu varsa altına iner, o sırada rehber satırı susar */
+  html:root body.hud-mob.ferah994.bb682 #banner#banner.show{top:calc(var(--st,0px) + 60px)!important}
+  html:root body.hud-mob.ferah994.bb682:has(#banner.show) :is(#reh96#reh96,#ash522#ash522){visibility:hidden!important}
+  html:root body.hud-mob.ferah994.bb682 #ash522#ash522{top:calc(var(--st,0px) + 58px)!important}
+  /* dövüşte yalnız en yeni satır */
+  html:root body.hud-mob.ferah994.dv682 #lootlog :is(.ll,.ll9):nth-last-child(n+2){opacity:0!important}
+  /* dövüş başlarken açık kalmış laf geri çekilir; patronunki okunur kalır */
+  html:root body.hud-mob.ferah994.dv682:not(.bos994) #dlg#dlg.thin146.on{opacity:.34!important}
+  /* yerdeki sıradan eşya adı dövüşte solar, can ve iksirle yarışmaz */
+  html:root body.hud-mob.ferah994.dv682 #labels .lbl.pick612:is(.r0,.r1,.r2){opacity:.38!important}
+ }
+}
+/* iPad ve masaüstü: duyuru sağdaki düğmelerin üstünden ortaya alınır */
+@media (min-height:600px) and (orientation:landscape){
+ html body:is(.hud-pc,.hud-mob).ferah994 #banner#banner.show{left:0!important;right:0!important;top:14px!important;margin:0 auto!important;transform:none!important;width:max-content!important;max-width:min(44vw,560px)!important;flex-wrap:nowrap}
+ html body:is(.hud-pc,.hud-mob).ferah994.bb682 #banner#banner.show{top:64px!important}
+ html body:is(.hud-pc,.hud-mob).ferah994 #banner#banner.show h2{flex:none;white-space:nowrap!important}
+ html body.hud-mob.ferah994 #social609#social609{margin-left:-62px}
+}
+/* Demirci: katalog, dikiş ve arama tek satırda; eşyalar ilk bakışta görünür */
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha){display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>*{flex:0 0 100%;min-width:0;margin-top:0;margin-bottom:0!important;box-sizing:border-box}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>button:not(.dkLevha){flex:0 0 auto;order:-3;min-height:44px!important}
+body.hud-mob.ferah994 #panel #pBody>.dkLevha{flex:0 0 auto;width:auto;order:-2;min-height:44px;padding:4px 12px}
+body.hud-mob.ferah994 #panel #pBody>.dkLevha small{display:none}
+body.hud-mob.ferah994 #panel #pBody>.dkLevha .dkX{scale:.7}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.sr120{flex:1 1 150px;order:-1;width:auto!important;display:flex;align-items:stretch}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.sr120 input{width:100%;min-width:0;min-height:44px;height:auto!important}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.cur{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.cur>*{flex:none}
+
 /* N01 · HUD'u tasarım ekranlarına dizme (docs/tasarim, Stitch referansı; oyunun gotik diline uyarlanmış)
    1) Dikey mobil: seçili düşman/patron çubuğu (#bb) oyuncu çubuğunun (#pst10, y 40–53) ÜSTÜNE biniyordu → altına; etkiler (#buffs)
       sayaçlar + can çubuğu ile kesişiyordu → çubukların altına, patron çubuğu açıksa onun da altına. Yatayda #buffs can çubuğunu kesiyordu.
@@ -91897,7 +91949,7 @@ const FEN952=(()=>{
  const tus=e=>{if(e.code!=='CapsLock'||e.repeat||MODE!=='play'||typeof PANEL!=='undefined'&&PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;e.preventDefault();gec(!S.on);};
  addEventListener('keydown',tus);addEventListener('keyup',e=>{if(mac&&!e.__kb12)tus(e);});
  if(typeof KB12!=='undefined'&&on())KB12.push([T('Feneri kıs','Dim the lantern'),'CapsLock']);
- let padE=0;function pad(){if(!navigator.getGamepads||MOBILE&&!INP.pad)return;const L=navigator.getGamepads();let v=0;for(const p of L)if(p&&p.connected&&p.buttons[10]&&p.buttons[10].pressed)v=1;if(v&&!padE&&!PANEL)gec(!S.on);padE=v;}
+ let padE=0;function pad(){if(!navigator.getGamepads||MOBILE&&!INP.pad)return;const L=navigator.getGamepads();let v=0;for(const p of L)if(p&&p.connected&&p.buttons[10]&&p.buttons[10].pressed)v=1;if(v&&!padE&&!PANEL&&!(typeof FERAH994!=='undefined'&&FERAH994.on()))gec(!S.on);padE=v;}/* 994 açıkken L3'ü o yönetir: kısa basış fener, uzun basış sanal imleç */
  /* ---------- kare ---------- */
  const V=new THREE.Vector3();
  function kare(dt){
@@ -94115,7 +94167,8 @@ const HAMLE980=(()=>{
  /* telefonda yer, beceri yayının dışındaki boşluktur: 2. ve 3. beceri düğmesinin arasından dışarı. Ölçü yalnız kat açılışında ve boyut değişince */
  function yerles(){const b=S.btn;if(!b)return;const f=i=>{const r=document.getElementById(i)?.getBoundingClientRect();return r&&r.width?[r.left+r.width/2,r.top+r.height/2,r.width/2]:null;};
   const a=f('s2'),c=f('s3'),o=f('s0');if(!document.body.classList.contains('hud-mob')||!a||!c||!o){b.style.left=b.style.top=b.style.bottom='';return;}
-  const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2,k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
+  const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2; let k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
+  while(k<150&&[a,c].some(q=>Math.hypot(mx+dx/l*k-q[0],my+dy/l*k-q[1])<q[2]+31))k+=3;/* büyük ekranda komşu düğmeye binmez */
   b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';}
  addEventListener('resize',()=>setTimeout(yerles,300));if(typeof KUY146!=='undefined'&&KUY146.obs)KUY146.obs.push('hm980');/* yakındaki sandık/kişi düğmesi bu düğmeden kaçar */
  /* çark: telefonda düğmenin çevresinde yelpaze, klavye ve kumandada ekranın ortasında tam halka */
@@ -94145,7 +94198,7 @@ const HAMLE980=(()=>{
  addEventListener('keyup',e=>{if(S.p&&S.p.tip==='tus'&&e.code===S.p.kod)birak();},true);
  if(typeof KB12!=='undefined')KB12.push([T16('Hamle (basılı tut: çark)','Move (hold: wheel)'),'Backquote']);
  /* kumanda: yukarı yön tuşu. Yakında etkileşim varsa eskisi gibi etkileşir */
- {const _up=updatePad;updatePad=function(dt){try{const g=yer()&&!PANEL&&padGet(),b=g&&g.buttons[12],v=!!b&&(b.pressed||b.value>.5);if(S.p&&S.p.tip==='kum'){if(!v||!g)birak(!g);else if(S.ac)acidan(g.axes[2]||0,g.axes[3]||0,.45);}else if(v&&!S.pv&&!S.p&&!nearestInter())bas({tip:'kum'});S.pv=v;}catch(e){}return _up.apply(this,arguments);};}
+ {const _up=updatePad;updatePad=function(dt){try{const g=yer()&&!PANEL&&padGet(),b=g&&g.buttons[12],v=!!b&&(b.pressed||b.value>.5);if(S.p&&S.p.tip==='kum'){if(!v||!g)birak(!g);else if(S.ac)acidan(g.axes[2]||0,g.axes[3]||0,.45);}else if(v&&!S.pv&&!S.p&&!nearestInter()&&!(typeof kart131==='function'&&kart131()))bas({tip:'kum'});S.pv=v;}catch(e){}return _up.apply(this,arguments);};}
 
  /* ---------- süre rozeti: tek öğe, çubuğu CSS oynatır ---------- */
  function rozet(t,sn,c){let r=S.rz;if(!r){r=S.rz=document.createElement('div');r.id='hmr980';r.innerHTML='<b></b><i></i>';(document.getElementById('hud')||document.body).appendChild(r);}
@@ -94834,6 +94887,43 @@ const SAHNE993=(()=>{
  /* aynı değeri yeniden yazan gizle/göster çağrısı bütün sayfanın stilini kirletmesin */
  {const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');if(!S.off&&d&&d.set&&d.configurable)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:d.enumerable,get:d.get,set(v){if(typeof v!=='boolean'||d.get.call(this)!==v)d.set.call(this,v);}});}
  return S;
+})();
+
+/* 994 · Ferah ekran (23 Ara 2026): yeni mekanik yok, dövüşte ekranı boşaltır ve çakışan tuşları ayırır.
+   Yazı trafiği: bilgi duyuruları (ustalık, yapı kimliği, kat adı) dövüş bitene kadar bekler; patron, tuzak ve süreli olay duyuruları eskisi gibi anında çıkar.
+   Zindanda edilen laf da (patron konuşmaları hariç) dövüşten sonraya kalır. Kalede açılan yenilikler kaleye dönünce tek seferde söylenir.
+   İlk kat: rehber sürerken hamle ve fener düğmesi ile av/hava satırları görünmez; rehber bitince ya da geçilince gelir.
+   Kumanda: sol çubuğa basmak yalnız feneri kısar (eskiden ganimet etiketini de değiştiriyordu; o ayar Tek Menü ve Ayarlar'da).
+   Sınıf yalnız durum değişince yazılır. Kapatma: SET.ferah994=false ya da ?c994=0 */
+const FERAH994=(()=>{
+ const off=/[?&]c994=0\b/.test(location.search),S={d:[],l:[],t:0,sus:0,ilk:0,ac:0,err:0};
+ const on=()=>!off&&SET.ferah994!==false;
+ const dovus=()=>!!P&&!P.dead&&!!Z&&Z.kind==='dungeon'&&!!(HUD682.S.dv||HUD682.S.bb);
+ const patron=()=>!!(HUD682.S.bos||Z&&Z.bossE&&!Z.bossE.dead&&Z.bossE.aggro);
+ /* yalnız "bilsen iyi olur" duyuruları; adı burada olmayan her duyuru anında çıkar */
+ const SAKIN=/^(Build Kimliği|Yapı Kimliği|Build Identity|Yeni Ustalık|Yüce Ustalık|New Mastery|Yeni Derinlik Rekoru|New Depth|Dönüm Katı|Milestone|Açıldı$|Unlocked$|Yeni Rütbe|Şöhret|Yeni bölüm açıldı|New chapter)/,KATADI=/^(Elle kurulmuş kat|Hand-?(built|made|crafted) floor)/i;
+ const yalin=h=>String(h==null?'':h).replace(/<[^>]*>/g,'').trim();
+ const bilgi=(t,s)=>SAKIN.test(yalin(t))||KATADI.test(yalin(s));
+ {const _b=banner;banner=function(t,s){if(!S.ac&&on()&&MODE==='play'&&dovus()&&bilgi(t,s)){const k=yalin(t).split(/[:·]/)[0];S.d=S.d.filter(q=>q.k!==k);S.d.push({k,a:arguments,z:KATADI.test(yalin(s))||/^(Dönüm|Milestone)/.test(k)?Z:null,at:performance.now()});if(S.d.length>3)S.d.shift();return;}
+  return _b.apply(this,arguments);};}
+ {const _s=say;say=function(n,l){if(!S.ac&&on()&&MODE==='play'&&dovus()&&!patron()&&!DLG.on&&Array.isArray(l)){S.l=[{a:arguments,z:Z,at:performance.now()}];return;}return _s.apply(this,arguments);};}
+ /* rehber sürerken ilk katta öğretici dışındaki satırlar */
+ const ILKSUS=/^(Diyar \d|Realm \d|☂|☀|❄|≋|☠ Kan Avı|Zifiri$|Sisli$|Kül Yağmuru ·|Ash Rain ·)/;
+ {const _m=msg;msg=function(h){if(S.ilk&&on()&&typeof h==='string'&&ILKSUS.test(yalin(h)))return;return _m.apply(this,arguments);};}
+ /* kalede açılanlar: zindanda kutu açmaz; kalede ikiden çoksa tek satırda toplanır */
+ {const _g=gateShow27;gateShow27=function(){if(!on()||GB27||!GQ27.length)return _g.apply(this,arguments);if(MODE!=='play'||!Z||Z.kind!=='town'||PANEL||document.querySelector('#rcO')?.children.length)return;
+  const L=[...new Set(GQ27)];if(L.length>2){GQ27.length=0;const ad=L.map(i=>gateName27(i)[1]);banner(t27('Açıldı','Unlocked'),esc(ad.slice(0,2).join(', '))+' +'+(ad.length-2));try{sfx('ui_open');}catch(e){}return;}
+  return _g.apply(this,arguments);};}
+ function bosalt(){const n=performance.now();S.d=S.d.filter(q=>n-q.at<90000&&(!q.z||q.z===Z));S.l=S.l.filter(q=>n-q.at<40000&&q.z===Z);
+  if(!S.d.length&&!S.l.length)return;S.ac=1;try{if(S.l.length&&!DLG.on){const q=S.l.shift();say.apply(null,q.a);}if(S.d.length){const q=S.d.shift();banner.apply(null,q.a);S.sus=3.2;}}finally{S.ac=0;}}
+ function sinif(){const i=on()&&!!P&&!!Z&&Z.kind==='dungeon'&&Z.floor===1&&(P.maxFloor||1)<=1&&REH96.on&&!!REH96.el&&!REH96.el.hidden?1:0;
+  if(i!==S.ilk){S.ilk=i;document.body.classList.toggle('ilk994',!!i);}const b=patron()?1:0;if(b!==S.p){S.p=b;document.body.classList.toggle('bos994',!!b);}
+  const f=on()?1:0;if(f!==S.f){S.f=f;document.body.classList.toggle('ferah994',!!f);}}
+ XTICK.push(dt=>{if((S.t-=dt)>0)return;S.t=.4;try{sinif();if(MODE!=='play'||!P||!Z)return;if(S.sus>0){S.sus-=.4;return;}if(PANEL||BOON_OPEN)return;
+  if(dovus()){S.sus=1.2;return;}bosalt();if(Z.kind==='town'&&GQ27.length&&!GB27)gateShow27();}catch(e){if(++S.err<3)console.warn('994',e);}});
+ /* kumanda: L3 kısa basış tek iş yapar */
+ {const _v=vcurStep;vcurStep=function(){const r=_v.apply(this,arguments);if(PAD.rel10&&!PANEL&&on()&&typeof FEN952!=='undefined'&&FEN952.izin()){PAD.rel10=false;FEN952.gec(!FEN952.S.on);}return r;};}
+ return{S,on,dovus,bilgi,bosalt};
 })();
 
 })();
