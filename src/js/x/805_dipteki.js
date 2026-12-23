@@ -7,10 +7,10 @@ const DIP805=(()=>{
  /* kahramanın çevresinde en geniş boşluk: varlık orada durur */
  function yer(){
   const z=Z,bos=(x,y)=>{x|=0;y|=0;if(x<0||y<0||x>=z.W||y>=z.H)return 1;const c=z.grid[y*z.W+x];if(c===2)return 1;if(c!==1)return 0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<z.W&&Y<z.H&&z.grid[Y*z.W+X]===0)return 0;}return 1;};
-  let en=null,ep=-1;const V=new THREE.Vector3(),uy=(x,y)=>{V.set(x,KG800.D[3],y).project(camera);return Math.abs(V.x)<.74&&V.y<.72&&V.y>-.62&&!(V.y<-.1&&Math.abs(V.x)>.5);};for(let a=0;a<24;a++)for(const R of[.5,.68,.86]){const an=a/24*Math.PI*2,x=P.x+Math.cos(an)*13.5*R,y=P.z+Math.sin(an)*(Math.sin(an)<0?8.6:6.2)*R;if(!uy(x,y))continue;let s=0;for(let j=-3;j<=3;j++)for(let i=-4;i<=4;i++)s+=bos(x+i,y+j)*(1.2-Math.hypot(i,j)*.16);s*=1.08-R*.12;if(Math.sin(an)<-.2)s*=1.12;if(s>ep){ep=s;en=[x,y];}}
+  let en=null,ep=-1;const V=new THREE.Vector3(),uy=(x,y)=>{V.set(x,KG800.D[3],y).project(camera);return V.y<.7&&V.y>-.6&&(MOBILE?V.x>-.74&&V.x<.5&&!(V.y<-.05&&V.x<-.56)&&!(V.y>.35&&V.x<-.4):Math.abs(V.x)<.72);};for(let a=0;a<24;a++)for(const R of[.5,.68,.86]){const an=a/24*Math.PI*2,x=P.x+Math.cos(an)*13.5*R,y=P.z+Math.sin(an)*(Math.sin(an)<0?8.6:6.2)*R;if(!uy(x,y))continue;let s=0;for(let j=-3;j<=3;j++)for(let i=-4;i<=4;i++)s+=bos(x+i,y+j)*(1.2-Math.hypot(i,j)*.16);s*=1.08-R*.12;if(Math.sin(an)<-.2)s*=1.12;if(s>ep){ep=s;en=[x,y];}}
   return ep>13?en:null;}
  function cagir(n){
-  if(off||!KUYU801.on()||(Z.floor|0)>1&&n%2===0)return false;const q=yer();if(!q)return false;
+  if(off||!KUYU801.on()||(Z.floor|0)>1&&n%2===0)return false;const q=yer();if(!q){NEFES804.S.kis=1;return false;}
   S.a=1;S.t=0;S.z=Z;S.q=q;S.ro=0;
   /* yön: boşluğun içinden kahramana doğru; geliş yanından kavisle */
   const dx=P.x-q[0],dz=P.z-q[1],m=Math.hypot(dx,dz)||1;S.y=Math.atan2(dz/m,dx/m);S.k=Math.random()<.5?-1:1;return true;}

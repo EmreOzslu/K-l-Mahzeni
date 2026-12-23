@@ -88,7 +88,7 @@ void main(){float r=length(v),a=0.,e=0.,b=0.;
  if(!off){
  KG800.ekle('ust','float ko8=0.,ka8=0.,kr8=0.,kb8=0.;');
  KG800.ekle('renk',`#ifdef KUL803
-if(y8>.6&&d800[3].w>0.){vec2 p=w8.xz,q=abs(p-d800[2].xy);float n8=n678(p*.31+3.),m8=n678(p*1.55),f8=n678(p*8.),a8=smoothstep(.30,.66,n8*.62+m8*.38),dk=0.;vec4 k=vec4(0.);
+if(y8>.6&&b678<.5&&d800[3].w>0.){vec2 p=w8.xz,q=abs(p-d800[2].xy);float n8=n678(p*.31+3.),m8=n678(p*1.55),f8=n678(p*8.),a8=smoothstep(.30,.66,n8*.62+m8*.38),dk=0.;vec4 k=vec4(0.);
  if(h8<.55&&max(q.x,q.y)<d800[2].w){vec2 u=p*d800[2].z;k=texture2D(k800,u);vec2 l=normalize(d800[1].xy-p+vec2(.01,-1.2));dk=texture2D(k800,u+l*.055*d800[2].z).r-k.r;}
  a8=clamp(a8*.72+.28+k.b*.5,0.,1.)*(1.-k.r*.96);
  vec3 c8=d800[3].xyz*(.70+.42*f8)*(1.+clamp(dk*1.9,-.62,1.15)+k.b*.55);

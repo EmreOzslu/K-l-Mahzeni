@@ -1,0 +1,2 @@
+/* 807 · Son darbe: patronun düştüğü an ekranda yalnız sahne kalır */
+body.sd807 #hud,body.sd807 #bark602,body.sd807 #msgs,body.sd807 #banner,body.sd807 .bigmsg,body.sd807 #dlg{opacity:0!important;transition:opacity .08s}
