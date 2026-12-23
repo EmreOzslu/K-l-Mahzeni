@@ -1,0 +1,191 @@
+{
+ "g3": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    3,
+    7
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "ev",
+    "const k=GUC970.S.k;P.x=k.b.x+1.2;P.z=k.b.z+2.6;P.face=Math.PI;for(const e of Z.enemies)if(Math.hypot(e.x-k.b.x,e.z-k.b.z)<9){e.x=3;e.z=3;e.aggro=false;}"
+   ],
+   [
+    "adim",
+    50
+   ],
+   [
+    "kare",
+    "kalp"
+   ],
+   [
+    "ev",
+    "const b=GUC970.S.k.b;b.son=-9;breakProp(b);"
+   ],
+   [
+    "adim",
+    45
+   ],
+   [
+    "kare",
+    "bekci"
+   ],
+   [
+    "ev",
+    "const b=GUC970.S.k.b;while(!b.dead){b.son=-9;breakProp(b);}"
+   ],
+   [
+    "adim",
+    9
+   ],
+   [
+    "kare",
+    "kirildi"
+   ],
+   [
+    "adim",
+    40
+   ],
+   [
+    "kare",
+    "sonra"
+   ],
+   [
+    "ev",
+    "P.x=Z.start.x;P.z=Z.start.z;"
+   ],
+   [
+    "adim",
+    30
+   ],
+   [
+    "kare",
+    "giris"
+   ]
+  ]
+ },
+ "g4": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    4,
+    21
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "ev",
+    "const k=GUC970.S.k;P.x=k.b.x+-1.5;P.z=k.b.z+2.2;P.face=Math.PI;for(const e of Z.enemies)if(Math.hypot(e.x-k.b.x,e.z-k.b.z)<9){e.x=3;e.z=3;e.aggro=false;}"
+   ],
+   [
+    "adim",
+    50
+   ],
+   [
+    "kare",
+    "kalp"
+   ],
+   [
+    "ev",
+    "P.x+=5;P.z+=3;const q=freeSpot(Z,P.x,P.z);P.x=q.x;P.z=q.z;"
+   ],
+   [
+    "adim",
+    30
+   ],
+   [
+    "kare",
+    "damar"
+   ]
+  ]
+ },
+ "g5": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    5,
+    9
+   ],
+   [
+    "ev",
+    "P.guc970={k:'0:1',g:7,b:2};bossRoomEnter(Z);"
+   ],
+   [
+    "bekle",
+    6000
+   ],
+   [
+    "ev",
+    "P.x=Z.arena.x;P.z=Z.arena.z+4;"
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    70
+   ],
+   [
+    "kare",
+    "giris"
+   ],
+   [
+    "adim",
+    45
+   ],
+   [
+    "kare",
+    "kalpler"
+   ],
+   [
+    "adim",
+    45
+   ],
+   [
+    "kare",
+    "dovus"
+   ],
+   [
+    "ev",
+    "const e=Z.lord.e;e.shieldT=0;e.inv11=0;e.hp=1;killEnemy(e,null,{dx:0,dz:-1,over:.3,el:'phys'});"
+   ],
+   [
+    "adim",
+    40
+   ],
+   [
+    "kare",
+    "olum"
+   ],
+   [
+    "adim",
+    60
+   ],
+   [
+    "kare",
+    "ganimet"
+   ],
+   [
+    "olc",
+    "s",
+    "return [GUC970.S.err,P.guc970,Z.ground.length]"
+   ]
+  ]
+ }
+}
