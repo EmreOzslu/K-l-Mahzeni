@@ -18,4 +18,6 @@
 
 **Düzeltilen eski hatalar** · renk listesi verilen parçacıklar NaN renkle siyah kare çiziyordu; panel zemin degradesi 67 px'lik yamaya sıkışıyordu (605 `background-size`); kasaba kuyusunun soluk iç duvarı.
 
-**Kalan risk** · Cihazda ölçülmedi. `kanca_gocu.py --kapi` 850'nin `enemyHitPlayer` sarmalayıcısı yüzünden kırmızı (30 > 29).
+**Sonradan** · 69: art arda 400+ ms kareler artık sayılır (kalite yöneticisi en ağır yükte kilitli kalıyordu). 902: yarım kalan şimşek perdesi ekranı grileştiriyordu. 804: kare başı `getClientRects` ~7 ms yakıyordu, yalnız süre dolunca sorulur. 702: birleştirme taraması yalnız sahne büyüyünce (`?c702=0`). Kare döngüsünde yerleşim ölçme.
+
+**Kalan risk** · perf kasaba takılması yazılım çizicide 1–5 arası oynar (kapı ≤2); kalan sıçramada oyun JS'i ~12 ms, gerisi çizici beklemesi. Cihazda ölçülmedi. `kanca_gocu.py --kapi` 850'nin `enemyHitPlayer` sarmalayıcısı yüzünden kırmızı (30 > 29).

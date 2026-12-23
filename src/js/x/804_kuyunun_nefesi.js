@@ -58,7 +58,7 @@ const NEFES804=(()=>{
  /* ---- döngü ---- */
  const kapali=()=>{const e=document.getElementById('kmWellLoad297');return e&&e.getClientRects().length>0;};
  const boss=()=>Z.enemies.some(e=>e.boss&&!e.dead&&(e.aggro||e.act||Math.hypot(e.x-P.x,e.z-P.z)<13));
- const uygun=()=>MODE==='play'&&!P.dead&&!kapali()&&!Z.cut&&!boss()&&!(typeof IN27!=='undefined'&&IN27.on)&&!(typeof SHIP176!=='undefined'&&SHIP176.active);
+ const uygun=()=>MODE==='play'&&!P.dead&&!Z.cut&&!boss()&&!(typeof IN27!=='undefined'&&IN27.on)&&!(typeof SHIP176!=='undefined'&&SHIP176.active);
  /* nefesin karanlığında 839'un devi doğrulur: gözleri ancak ışık çekilince fark edilir */
  function dogur(){try{const a=DIP839.sec();if(!a)return 0;DIP839.dogrul(a);DIP839.S.vur=2;return 1;}catch(e){return 0;}}
  function basla(){S.yu=0;S.ev=1;S.e=0;S.n++;S.yol=null;S.dip=typeof DIP839!=='undefined'&&DIP839.hazir&&!DIP839.S.a&&Z.uc832&&(S.n===1||S.n%2===0)?dogur():0;S.tut=S.dip?3.1:.9;hava(3.3,150,1150,.5,1);kis(1);}
@@ -68,7 +68,7 @@ const NEFES804=(()=>{
  KG800.kare('804',dt=>{
   const D=KG800.D;if(!on()||!KG800.mahzen(Z)){S.k=1;D[2]=D[6]=0;if(S.ev){S.ev=0;kis(0);KG800.dip(1);KG800.isik(1);}if(M)M.visible=false;return;}
   if(!M)kur();if(S.z!==Z){S.z=Z;S.t=(Z.floor|0)<=1?17:26;S.ev=0;S.n=0;Q.length=0;S.yol=null;S.k=1;kis(0);}
-  if(!S.ev){D[2]=0;/* 815 patron girişinde lambaları kendi süresince kısar */if(S.d815>0&&performance.now()-S.d815t<220){S.k=1-.88*S.d815;D[6]=S.d815*.9;KG800.isik(S.k);const C=CEHRE678.D;for(let i=0;i<8;i++)C[(i<4?16+i:26+i)*4+3]*=S.k;akit(dt);return;}D[6]=0;S.k=1;KG800.dip(1);KG800.isik(1);if(uygun()&&(S.t-=dt)<=0)basla();akit(dt);return;}
+  if(!S.ev){D[2]=0;/* 815 patron girişinde lambaları kendi süresince kısar */if(S.d815>0&&performance.now()-S.d815t<220){S.k=1-.88*S.d815;D[6]=S.d815*.9;KG800.isik(S.k);const C=CEHRE678.D;for(let i=0;i<8;i++)C[(i<4?16+i:26+i)*4+3]*=S.k;akit(dt);return;}D[6]=0;S.k=1;KG800.dip(1);KG800.isik(1);/* kapali() yerleşim ölçer (kare başı ~7 ms): yalnız süre dolunca sorulur */if(uygun()&&(S.t-=dt)<=0){if(kapali())S.t=1;else basla();}akit(dt);return;}
   S.e+=dt;const ti=.86+.14*Math.sin(S.e*23+Math.sin(S.e*7)*3);
   if(S.ev===1){const f=yum(S.e/3.3);S.k=1+(.10-1)*f*(1-.0)*(f<.9?ti:1);D[2]=f*1.7;D[6]=f*(f<.9?.94+.06*ti:1);if(S.e>=3.3){S.ev=2;S.e=0;}}
   else if(S.ev===2){S.k=.10;D[2]=1.7+.2*Math.sin(S.e*2);D[6]=1;if(S.e>=S.tut)ver();}
