@@ -11,8 +11,13 @@ const AIM311=(()=>{
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
  const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3(),aimScreen311=[0,0,false];
  const clamp01=x=>Math.max(0,Math.min(1,x));
- const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden;
- const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i];
+ // 954 · One touch owns one pending intent. A later explicit action or a
+ // different character/skill/weapon invalidates it, not the native lockout.
+ const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden&&
+   !(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!(typeof OD127!=='undefined'&&OD127.on)&&
+   !(typeof DLG!=='undefined'&&DLG.on&&!(typeof dlgPassive146==='function'&&dlgPassive146()))&&
+   !(P.tpCast>0)&&!(P.mountCast>0)&&!(P.tpBack>0);
+ const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i]&&q.weapon===P.eq?.weapon;
  function shape(sk){
   if(!sk||!directional.has(sk.a)||sk.a==='ground'&&sk.p?.self)return null;
   const p=sk.p||{},kind=sk.a,grounded=(placed.has(kind)&&!(kind==='wall'&&p.line))||kind==='dash'&&p.blink;
@@ -66,7 +71,11 @@ const AIM311=(()=>{
   AIMO.grab=null;AIMO.on=false;AIMO.i=-1;AIMO.id=null;INP.skillAim311=false;
   show(false);if(q){clearTimeout(q.timer);q.b.classList.remove('on');}
  }
- function cancelAll(){clear();AIMO.queue=null;}
+ function clearQueue(){
+  const q=AIMO.queue;if(!q)return;
+  q.b?.classList.remove('aimWait954');AIMO.queue=null;
+ }
+ function cancelAll(){clear();clearQueue();}
  function preview(q){
   if(q.preview||!q.model)return;
   q.preview=true;show(true,q);draw(q);
@@ -109,7 +118,7 @@ const AIM311=(()=>{
   draw(q);
  }
  function ready(q){
-  return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||(P.cds[q.key]||0)>0);
+  return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||P.ail?.stunned>0||(P.cds[q.key]||0)>0);
  }
  function cast(q,a){
   const prevPad=INP.padAim,stamp=P.actStamp;
@@ -122,9 +131,12 @@ const AIM311=(()=>{
  }
  function runTap(){
   const q=AIMO.queue;if(!q)return;
-  if(!valid(q)||performance.now()>q.until){AIMO.queue=null;return;}
+  // A newer native cast/dodge supersedes this waiting touch. Expiry is
+  // absolute wall time; paused/slow rendering cannot extend its lifetime.
+  if(!valid(q)||performance.now()>q.until||q.stamp!==P.actStamp||
+    (P.rollCd||0)>q.rollCd+.035||(P.roll||0)>q.roll+.035){clearQueue();return;}
   if(!ready(q))return;
-  AIMO.queue=null;cast(q,q.aim);
+  clearQueue();cast(q,q.aim);
  }
  function staffCast(){
   const q=AIMO.grab;
@@ -142,12 +154,15 @@ const AIM311=(()=>{
  }
  function repeat(q,now){
   if(now<q.holdAt)return;
-  q.repeating=true;
   if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
   // Native useSkill still owns resources, cooldowns and active animations.
   // A refused cast (e.g. insufficient resource) is not retried each frame.
-  const aim=q.drag?q.aim:null;
-  q.retryAt=now+((q.staff?staffShot(q,aim,now):cast(q,aim))?38:145);
+  const aim=q.drag?q.aim:null;q.attempted=true;
+  const fired=q.staff?staffShot(q,aim,now):cast(q,aim);
+  // Holding long enough to cross the repeat threshold is not itself a cast.
+  // Keep a denied, still-unattempted gesture until the player releases it.
+  if(fired)q.repeating=true;
+  q.retryAt=now+(fired?38:145);
  }
  function press(e,i,b){
   if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
@@ -156,12 +171,12 @@ const AIM311=(()=>{
   if(AIMO.grab)return;
   const k=P.load[i],sk=SKILLS[k];if(!sk)return;
   auInit();
-  AIMO.queue=null;
+  clearQueue();
   const r=b.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.5;
   const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
   const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
   const staff=isStaffCast(k)&&!P.riding;
-  const q={p:P,zone:Z,key:k,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
+  const q={p:P,zone:Z,key:k,weapon:P.eq?.weapon,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
    cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
   AIMO.grab=q;
   if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
@@ -169,14 +184,14 @@ const AIM311=(()=>{
   try{b.setPointerCapture(e.pointerId);}catch(_){}
   // Witch staff fires on contact when ready; release won't duplicate that cast.
   if(staff&&ready(q)){
-   const now=performance.now();
+   const now=performance.now();q.attempted=true;
    if(staffShot(q,null,now))q.repeating=true;
    else q.retryAt=now+145;
   }
  }
  function move(e){
   const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
-  e.preventDefault();if(!valid(q)){clear();return;}updateDrag(q,e);
+  e.preventDefault();if(!valid(q)){cancelAll();return;}updateDrag(q,e);
  }
  function end(e){
   const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
@@ -184,7 +199,13 @@ const AIM311=(()=>{
   e.preventDefault();updateDrag(q,e);
   const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
   clear();if(cancelled){sfx('ui_close');return;}
-  if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+ttl};runTap();}
+  // A long touch in recovery may never have been able to attempt its skill.
+  // Preserve exactly that one release, but never add a second cast after a
+  // successful repeat (or retry a resource-refused native attempt on lift).
+  if(!q.repeating&&!q.attempted){
+   AIMO.queue={...q,aim,stamp:P.actStamp,rollCd:P.rollCd||0,roll:P.roll||0,until:performance.now()+ttl};
+   q.b.classList.add('aimWait954');runTap();
+  }
  }
  function targeted(range){
   const a=AIMO.fire;if(!a)return null;
@@ -210,6 +231,14 @@ const AIM311=(()=>{
   b.addEventListener('pointerdown',e=>press(e,i,b),true);
   b.addEventListener('lostpointercapture',end);
  }
+ // A deliberate dodge/portal supersedes a waiting or dragging skill; the
+ // independent joystick is untouched. Keyboard/pad/mouse behavior is intact.
+ addEventListener('pointerdown',e=>{
+  if((e.pointerType==='touch'||e.pointerType==='pen')&&(e.target?.closest?.('#sR,#sT')||e.target?.id==='sR'||e.target?.id==='sT'))cancelAll();
+ },true);
+ if(document.head){const style=document.createElement('style');
+  style.textContent='html body.hud-mob #hud #slots .aimWait954:is(#s0,#s1,#s2,#s3,#s4):not(#sR,#sT,:focus-visible){outline:2px dotted #e3c992!important;outline-offset:2px!important}';
+  document.head.appendChild(style);}
  addEventListener('pointermove',move,{capture:true,passive:false});
  addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
  for(const evt of ['blur','pagehide','orientationchange','resize'])addEventListener(evt,cancelAll);
