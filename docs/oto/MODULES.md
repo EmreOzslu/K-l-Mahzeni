@@ -709,13 +709,16 @@
 | `x/689_zirh_ihtisam.js` | 689 · Zırh ihtişamı: şövalye ile cadının giydiği zırh, miğfer, eldiven, çizme ve kemer yeni bedene oturan plaka takımlarıyla çizilir. | 12 |
 | `x/690_netlik.js` | 690 · Karakter hiçbir durumda beyazlamaz ya da saydamlaşmaz (Emre: karanlık sahnede küçük karakter seçilmiyor). | 5 |
 | `x/691_golge.js` | 691 · Fener gölgesi: kahraman, düşman ve yoldaşlar en yakın fenerlerden uzayan yumuşak beden gölgesi düşürür. | 5 |
-| `x/692_ucurum.js` | 692 · Uçurum şehri: mahzen boşlukta asılı durur, altında yaşayan gotik bir şehir uzanır. | 12 |
+| `x/692_ucurum.js` | 692 · Uçurum şehri: mahzen boşlukta asılı durur, altında yaşayan gotik bir şehir uzanır. | 13 |
 | `x/693_derindeki.js` | 693 · Derindeki: uçurum şehrinin sokakları arasında dolaşan, mahzenden büyük bir varlık. | 7 |
 | `x/694_pelerin.js` | 694 · Canlı pelerin: şövalye ile cadının sırtında gerçek kumaş (verlet) dalgalanır; koşunca savrulur, dönünce sarılır, takla atınca havalanır. | 12 |
 | `x/695_silah_ocagi.js` | 695 · Silah ocağı: şövalye ile cadının elindeki silah baştan dövülür. Yedi tür (kılıç, iki elli, balta, gürz, asa, değnek, küre) × | 18 |
 | `x/696_suret.js` | 696 · Suret: Tanrı Çağrısı ölçeri dolunca şövalye Kül Devi'ne, cadı Fırtına Ecesi'ne dönüşür (12 sn). | 15 |
 | `x/697_islak_tas.js` | 697 · Islak taş ve yaşayan Kül Kuyusu. | 9 |
 | `x/698_canli_menu.js` | 698 · Canlı menü: giriş ekranındaki sabit resmin yerinde yaşayan bir sahne. Son kaydın kahramanı uçurumun kenarında, sırtı bize dönük; | 23 |
+| `x/699_panel_sira.js` | 699 · Panel sırası: aynı anda iki seçim penceresi üst üste binmez. Üstte bir pencere (.modal) varken ruh seçimi sırasını bekler. | 0 |
+| `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 2 |
+| `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 0 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
@@ -801,7 +804,7 @@
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
 | `x/900_sinema.js` | 900 · Sinematik görüntü (gece 1/10): mevcut tek son işlem geçişine (138 keskinlik/netlik) eklenen renk derecelendirmesi. | 3 |
-| `x/902_gok.js` | 902 · Gök ve hava 2.0 (gece 2/10): yağmur, kar ve kül/kor yağışı tek çizim çağrısında, tamamen köşe gölgelendiricide. | 6 |
+| `x/902_gok.js` | 902 · Gök ve hava 2.0 (gece 2/10): yağmur, kar ve kül/kor yağışı tek çizim çağrısında, tamamen köşe gölgelendiricide. | 7 |
 | `x/904_isik_havuzu.js` | 904 · Işık havuzları ve kor (gece 3/10): her meşale, mangal ve mum (Z.lights) zemine titreyen sıcak bir ışık havuzu bırakır, | 4 |
 | `x/906_kaos.js` | 906 · Kaos Kapısı yeniden (V7-09, gece 4/10): dönen mor halka yerine taş kemerli, içinde girdap dönen gerçek bir kapı. | 5 |
 | `x/908_islak.js` | 908 · Islak ve karlı dünya (gece 5/10): 902'nin havasına zemin karşılığı. | 5 |

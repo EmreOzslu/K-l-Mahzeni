@@ -15,7 +15,7 @@ const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,g
  if(kr>=1&&Math.abs(k-kr)<.04){if(kr>1&&FGOV.vr&&Math.round((now-FGOV.vr)/vs)<kr&&now-FGOV.vr<I*3){requestAnimationFrame(loop);return;}FGOV.vr=now;FGOV.next=0;}
  else{if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
  if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);}
- if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
+ if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;FGOV.agir=d<400?0:(FGOV.agir|0)+1;/* art arda üç 400+ ms kare takılma değil, gerçekten ağır yüktür: sayılmazsa kalite hiç inmiyordu */if(d<400||FGOV.agir>2)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*(FGOV.agir>2?.35:.08);/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
 try{drsTick=function(){};}catch(e){}
 const FG_PR=[1,.9,.85,.75,.65,.55];/* lv2+: bloom kapalı (en pahalı GPU işi) */

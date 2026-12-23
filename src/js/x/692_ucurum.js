@@ -53,13 +53,15 @@ const UCURUM692=(()=>{
     c+=pen*exp(-dot(f,f)*46.)*step(.52,k)*smoothstep(.16,.02,sk)*(.6+.4*sin(t*k*2.+k*50.))*.55;c+=pen*.05*smoothstep(.2,.0,sk)*(1.-n);gl_FragColor=vec4(c,1.);}`});
   S.kaya=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,vertexShader:`varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
    fragmentShader:GL+`varying vec3 w;void main(){vec3 N=normalize(cross(dFdx(w),dFdy(w)));if(N.y<0.)N=-N;float a=n1(w.xz*1.7+w.y*.9)*.5+n1(vec2(w.x+w.z,w.y)*4.3)*.35+.3,k=smoothstep(.0,-9.,w.y);
-    vec3 c=tas*(.18+.7*max(0.,dot(N,normalize(vec3(-.3,.5,.75)))))*a*mix(.85,.4,k)+pen*.035*k*max(0.,N.z);gl_FragColor=vec4(derin(c,w+vec3(0.,2.5,0.)),1.);}`});
+    /* katmanlı kaya: yatay tabakalar, dikey çatlaklar; yüzey eğimi gürültüyle kırılır ki çokgen yüzü okunmasın */vec2 q=vec2((w.x+w.z)*.9,w.y*2.6+n1(w.xz*.8)*1.6);float ta=n1(q*vec2(.7,1.9)),ca=n1(vec2(q.x*3.1,q.y*.55)),yr=smoothstep(.10,.0,abs(fract(q.y*.62)-.5)-.40);
+    N=normalize(N+vec3(n1(w.xy*3.3)-.5,(ta-.5)*1.3,n1(w.zy*3.3+7.)-.5)*1.15);a*=.45+1.1*ta;a*=mix(1.,.45,yr*.8)*(.6+.55*smoothstep(.25,.5,ca));
+    vec3 c=tas*(.18+.7*max(0.,dot(N,normalize(vec3(-.3,.5,.75)))))*a*mix(.85,.4,k)+pen*.035*k*max(0.,N.z);/* üst dudağa fener ışığı vurur */c+=pen*tas*3.2*exp(min(0.,w.y)*.85)*(.25+max(0.,N.z))*a;gl_FragColor=vec4(derin(c,w+vec3(0.,2.5,0.)),1.);}`});
  }
  /* ---------- yalıyar: dolu izin dış kenarı ---------- */
  function kayaG(z){const W=z.W,H=z.H,g=z.grid,A=new Uint8Array((W+2)*(H+2)),ix=(x,y)=>(y+1)*(W+2)+x+1;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=g[y*W+x];if(v===0){A[ix(x,y)]=1;continue;}if(v===2)continue;let k=0;for(let j=-1;j<2&&!k;j++)for(let i=-1;i<2;i++){const a=x+i,b=y+j;if(a>=0&&b>=0&&a<W&&b<H&&g[b*W+a]!==1){k=1;break;}}if(k)A[ix(x,y)]=1;}
-  const R=[.15,-1.1,-3.2,-7,-15],p=[],ko=(x,y,r)=>{const s=r?[0,.55,1,1.5,2.6][r]:0;let nx=0,ny=0;for(let j=-1;j<1;j++)for(let i=-1;i<1;i++)if(A[ix(x+i,y+j)]){nx-=i+.5;ny-=j+.5;}
-    return [x+(hx(x*7+r,y*3)-.5)*s-nx*.12*r,R[r]+(r?(hx(x+r*5,y*11)-.5)*(r*.8):0),y+(hx(x*3,y*5+r)-.5)*s-ny*.12*r];};
+  const R=[.15,-1.1,-3.2,-7,-15],p=[],ko=(x,y,r)=>{const s=r?[0,.5,.8,1,1.2][r]:0;let nx=0,ny=0;for(let j=-1;j<1;j++)for(let i=-1;i<1;i++)if(A[ix(x+i,y+j)]){nx-=i+.5;ny-=j+.5;}
+    return [x+(hx(x*7+r,y*3)-.5)*s-nx*[0,.02,.3,.75,1.3][r],R[r]+(r?(hx(x+r*5,y*11)-.5)*(r*.8):0),y+(hx(x*3,y*5+r)-.5)*s-ny*[0,.02,.3,.75,1.3][r]];};
   const kn=(x0,y0,x1,y1)=>{for(let r=0;r<4;r++){const a=ko(x0,y0,r),b=ko(x1,y1,r),c=ko(x1,y1,r+1),d=ko(x0,y0,r+1);p.push(...a,...d,...c,...a,...c,...b);}};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A[ix(x,y)]){if(y+1>=H||!A[ix(x,y+1)])kn(x,y+1,x+1,y+1);if(x+1>=W||!A[ix(x+1,y)])kn(x+1,y+1,x+1,y);if(x<1||!A[ix(x-1,y)])kn(x,y,x,y+1);/* arka kenar kameraya görünmez */}
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return q;}

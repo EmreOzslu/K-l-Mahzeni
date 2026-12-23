@@ -7,8 +7,8 @@ html body :is(#panel,#slotO>.slotArchive,#createO>.cl,#createO>.cr,#startO>div,#
 /* Draw corners on the panel's border, behind controls and non-interactive. */
 html body :is(#panel,#slotO>.slotArchive,#createO>.cl,#createO>.cr,#startO>div,#deadO>div,#boonO .bo-t,#rcO .rcbox,#rest457){
  background-image:var(--ka-corner),var(--ka-tr),var(--ka-bl),var(--ka-br),var(--ka-surface)!important;
- background-repeat:no-repeat!important;background-size:var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,100% 100%!important;
- background-position:left var(--ka-inset) top var(--ka-inset),right var(--ka-inset) top var(--ka-inset),left var(--ka-inset) bottom var(--ka-inset),right var(--ka-inset) bottom var(--ka-inset),center!important
+ background-repeat:no-repeat!important;background-size:var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,100% 100%,100% 100%,100% 100%!important;
+ background-position:left var(--ka-inset) top var(--ka-inset),right var(--ka-inset) top var(--ka-inset),left var(--ka-inset) bottom var(--ka-inset),right var(--ka-inset) bottom var(--ka-inset),center,center,center!important
 }
 html body :is(#panel,#slotO>.slotArchive,#createO,#startO>div,#deadO>div) :is(button:not(.ic5),h1,h2,h3,h4,p,small,label,input,select,textarea,summary,b,span){font-family:var(--ka-font)!important}
 html body :is(#panel,#slotO .slotArchive,#createO,#startO,#deadO) :is(.btn,.tab):not(:disabled){border-color:#805637;border-radius:2px;background:linear-gradient(#35251b,#211711);color:var(--ka-ivory)}
@@ -93,8 +93,8 @@ html body #slotO .slotArchiveCard .sld.ok{background:#702718!important}
 @media(max-height:410px){#slotO .slotArchiveCard .medal{height:61px}}
 html body #createO.cr5.folio178 :is(.cl,.cr){
  background-repeat:no-repeat!important;
- background-size:var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,100% 100%!important;
- background-position:left var(--ka-inset) top var(--ka-inset),right var(--ka-inset) top var(--ka-inset),left var(--ka-inset) bottom var(--ka-inset),right var(--ka-inset) bottom var(--ka-inset),center!important
+ background-size:var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,100% 100%,100% 100%,100% 100%!important;
+ background-position:left var(--ka-inset) top var(--ka-inset),right var(--ka-inset) top var(--ka-inset),left var(--ka-inset) bottom var(--ka-inset),right var(--ka-inset) bottom var(--ka-inset),center,center,center!important
 }
 html body #panel#panel{background-color:#160f0d!important}
 
@@ -112,8 +112,8 @@ html body :is(
  background-color:#180f0c!important;
  background-image:var(--ka-corner),var(--ka-tr),var(--ka-bl),var(--ka-br),var(--ka-surface)!important;
  background-repeat:no-repeat!important;
- background-size:var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,100% 100%!important;
- background-position:left var(--ka-inset) top var(--ka-inset),right var(--ka-inset) top var(--ka-inset),left var(--ka-inset) bottom var(--ka-inset),right var(--ka-inset) bottom var(--ka-inset),center!important;
+ background-size:var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,var(--ka-size) auto,100% 100%,100% 100%,100% 100%!important;
+ background-position:left var(--ka-inset) top var(--ka-inset),right var(--ka-inset) top var(--ka-inset),left var(--ka-inset) bottom var(--ka-inset),right var(--ka-inset) bottom var(--ka-inset),center,center,center!important;
  box-shadow:inset 0 0 0 3px #110b08,inset 0 0 0 4px #6c482a,0 14px 30px #0009!important
 }
 html body :is(#rcO,#rcV,#cmdO,#map114,#kmnew,#s1intro,#sfres,#dly5,#ex77,#atl7,#kdx15,#accO,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog)

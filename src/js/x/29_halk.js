@@ -293,7 +293,7 @@ XTICK.push(dt=>{try{
  /* gün ışığı kale saatine bağlı */
  if(typeof hemi!=='undefined'&&typeof dirL!=='undefined'){const day=clamp((.5+.5*Math.cos((c.h-13)/24*6.2832))*1.35-.12,0,1);hemi.intensity=lerp(.32,.8,day);dirL.intensity=lerp(.1,.55,day);}
  if(!HK29.list.length||TL10.zid!==TOWN.id)return;
- for(let i=0;i<2&&HK29.pq.length;i++)pathTick29();
+ /* yol araması 3 ms'ye varır: karede bir, üst üste iki karede değil */if(HK29.pq.length&&(HK29.pk=!HK29.pk))pathTick29();
  if((HK29.vt-=dt)<=0){HK29.vt=.35;visTick29();}
  for(const o of HK29.list){const v=!!(o.wantVis&&o.rig&&!o.hid);o.vis=v;if(o.root)o.root.visible=v;if(o.inter)o.inter.hidden=!v;}
  /* tellal: duyuru saatinde haber balonu */
