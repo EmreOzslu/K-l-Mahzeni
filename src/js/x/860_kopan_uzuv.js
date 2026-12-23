@@ -13,18 +13,18 @@ const UZUV860=(()=>{
  const kol=(y,ek)=>['arm'+y,'elb'+y,'hand'+y,...(ek||[])],HZ=H2+.18;
  const TAB={
   king:[{k:'armR',ad:['Kılıç kolu','Sword arm'],bit:['Kılıç savuruşu ve kılıç dalgası bitti.','No more sword cleave or sword wave.'],pat:['cleave','wave'],kem:kol('R'),kes:.42,don:[-.18,HZ],ka:.088,boy:2.35,el:'phys',r:3.7,arc:2.5,m:1,kor:0xff8a3a,tip:'kilic'},
-        {k:'armL',ad:['Sol kolu','Left arm'],bit:['Kül yağmuru ve asker çağrısı bitti.','No more ash rain or summons.'],pat:['rain','summon'],kem:kol('L'),kes:.38,don:[-.30,-.1],ka:.085,boy:1.45,el:'phys',r:3.0,arc:2.2,m:.92,kor:0xff8a3a,tip:'kol'}],
+        {k:'armL',ad:['Sol kolu','Left arm'],bit:['Kül yağmuru ve asker çağrısı bitti.','No more ash rain or summons.'],pat:['rain','summon'],kem:kol('L'),kes:.38,don:[-.30,-.1],ka:.085,boy:1.25,el:'phys',r:3.0,arc:2.2,m:.92,kor:0xff8a3a,tip:'kol'}],
   nun:[{k:'armR',ad:['Buhurdan kolu','Censer arm'],bit:['Sarmal ve zehirli su bitti.','No more spirals or pools.'],pat:['spiral','pools'],kem:kol('R'),kes:.38,don:[-.1,0],ka:.058,boy:1.95,el:'cold',r:3.4,arc:2.4,m:1,kor:0x7fe8d8,tip:'asa'},
-       {k:'armL',ad:['Sol kolu','Left arm'],bit:['Boğulmuşları çağıramaz, halka atamaz.','No more drowned or rings.'],pat:['summon','ring'],kem:kol('L'),kes:.38,don:[-.35,-.1],ka:.058,boy:1.35,el:'cold',r:2.9,arc:2.2,m:.9,kor:0x7fe8d8,tip:'kol'}],
+       {k:'armL',ad:['Sol kolu','Left arm'],bit:['Boğulmuşları çağıramaz, halka atamaz.','No more drowned or rings.'],pat:['summon','ring'],kem:kol('L'),kes:.38,don:[-.35,-.1],ka:.058,boy:1.2,el:'cold',r:2.9,arc:2.2,m:.9,kor:0x7fe8d8,tip:'kol'}],
   kok:[{k:'armR',ad:['Kök kolu','Root arm'],bit:['Yere vuruşu ve kök yarığı bitti.','No more slam or root lines.'],pat:['slam','line'],kem:kol('R'),kes:.36,don:[-.2,0],ka:.15,boy:1.85,el:'phys',r:3.5,arc:2.4,m:1.05,kor:0xb8e060,tip:'agir'},
        {k:'head',tac:1,yan:'L',ad:['Dal boynuzu','Branch antler'],bit:['Kök yağmuru ve kurt çağrısı bitti.','No more root rain or wolves.'],pat:['rain','summon'],kem:['head'],ka:.075,boy:1.6,el:'phys',r:3.3,arc:2.6,m:1,kor:0xb8e060,tip:'kol'}],
   smith:[{k:'armR',ad:['Çekiç kolu','Hammer arm'],bit:['Çekiç darbesi, lav yarığı ve sıçrama bitti.','No more hammer slam, lava lines or leap.'],pat:['slam','line','leap'],kem:kol('R'),kes:.40,don:[-.18,HZ],ka:.10,boy:1.95,el:'fire',r:3.4,arc:2.3,m:1.1,kor:0xff7a20,tip:'agir'},
-         {k:'armL',ad:['Sol kolu','Left arm'],bit:['Hücumu ve lav gölleri bitti.','No more charge or lava pools.'],pat:['charge','pools'],kem:kol('L'),kes:.38,don:[-.30,-.1],ka:.10,boy:1.4,el:'fire',r:2.9,arc:2.2,m:.92,kor:0xff7a20,tip:'kol'}],
-  bishop:[{k:'armR',ad:['Asa kolu','Staff arm'],bit:['Işık halkası, patlama ve dalga bitti.','No more rings, nova or wave.'],pat:['ring','nova','wave'],kem:kol('R'),kes:.38,don:[-.1,PI],ka:.062,boy:2.15,el:'light',r:3.6,arc:2.4,m:1,kor:0xd8a0ff,tip:'asa'},
-          {k:'armL',ad:['Kutsayan kolu','Blessing arm'],bit:['Hayalet çağrısı ve ışık gölleri bitti.','No more wraiths or pools of light.'],pat:['summon','pools'],kem:kol('L',['yenA']),kes:.38,don:[-.3,-.1],ka:.062,boy:1.4,el:'light',r:2.9,arc:2.2,m:.9,kor:0xd8a0ff,tip:'kol'}],
+         {k:'armL',ad:['Sol kolu','Left arm'],bit:['Hücumu ve lav gölleri bitti.','No more charge or lava pools.'],pat:['charge','pools'],kem:kol('L'),kes:.38,don:[-.30,-.1],ka:.10,boy:1.25,el:'fire',r:2.9,arc:2.2,m:.92,kor:0xff7a20,tip:'kol'}],
+  bishop:[{k:'armR',ad:['Asa kolu','Staff arm'],bit:['Işık halkası, patlama ve dalga bitti.','No more rings, nova or wave.'],pat:['ring','nova','wave'],kem:kol('R'),kes:.38,don:[-.1,PI],ka:.062,boy:1.95,el:'light',r:3.6,arc:2.4,m:1,kor:0xd8a0ff,tip:'asa'},
+          {k:'armL',ad:['Kutsayan kolu','Blessing arm'],bit:['Hayalet çağrısı ve ışık gölleri bitti.','No more wraiths or pools of light.'],pat:['summon','pools'],kem:kol('L',['yenA']),kes:.38,don:[-.3,-.1],ka:.062,boy:1.2,el:'light',r:2.9,arc:2.2,m:.9,kor:0xd8a0ff,tip:'kol'}],
   ash_hask:[{k:'armR',ad:['Topuz kolu','Mace arm'],bit:['Topuz savuruşu bitti.','No more mace sweep.'],pat:['sweep'],kem:kol('R'),kes:.36,don:[-.18,HZ],ka:.135,boy:1.8,el:'phys',r:3.3,arc:2.3,m:1.05,kor:0xff8a3a,tip:'agir'},
             {k:'armL',ad:['Fener kolu','Lantern arm'],bit:['Kül yağmuru bitti.','No more falling ash.'],pat:['ash'],kem:kol('L',['fener']),kes:.36,don:[-.2,-.1],ka:.135,boy:1.35,el:'fire',r:2.9,arc:2.3,m:.95,kor:0xff8a3a,tip:'kol'}],
-  ash_gisli:[{k:'armR',ad:['Zincir kolu','Chain arm'],bit:['Zincir savuruşu bitti.','No more chain sweep.'],pat:['zincir'],kem:kol('R'),kes:.38,don:[-.3,-.1],ka:.075,boy:1.45,el:'phys',r:2.9,arc:2.2,m:.95,kor:0xff8a3a,tip:'kol'},
+  ash_gisli:[{k:'armR',ad:['Zincir kolu','Chain arm'],bit:['Zincir savuruşu bitti.','No more chain sweep.'],pat:['zincir'],kem:kol('R'),kes:.38,don:[-.3,-.1],ka:.075,boy:1.25,el:'phys',r:2.9,arc:2.2,m:.95,kor:0xff8a3a,tip:'kol'},
              {k:'agir',yan:'L',ad:['Kuyu ağırlığı','Well weight'],bit:['Üstüne ağırlık düşüremez.','No more falling weights.'],pat:['agirlik'],kem:['agir'],ka:.05,boy:1.75,el:'phys',r:3.5,arc:6.4,m:1.1,kor:0xffc070,tip:'gulle'}]};
  const aday=e=>!!(e&&!e.dead&&(e.boss||e.lord||e.k557)&&!e.ally&&!e.summon&&e.pvp==null&&e.rig&&e.rig.y760);
 
@@ -84,7 +84,7 @@ const UZUV860=(()=>{
  /* ---------- hasar uzva işler ---------- */
  ON.add('preHit',(e)=>{if(e.uz860)e.uzw860=e.wp>0?1:0;},-998,'uz860p');
  ON.add('hit',(e,s,dmg)=>{const U=e&&e.uz860;if(!U||e.dead||!on()||s.cosm||s.call||guestNet())return;const u=etkin(e);if(!u)return;const x=dmg/Math.max(1,e.max),nk=e.uzw860&&!(e.wp>0);e.uzw860=0;
-  u.p+=(nk?34:0)+(e.stun>0?Math.min(14,x*380):Math.min(6,x*130));const es=U.n?1.25:1,st=Math.min(3,Math.floor(u.p/es/33.4));
+  u.p+=(nk?34:0)+(e.stun>0?Math.min(14,x*420):Math.min(7,x*190));const es=U.n?1.25:1,st=Math.min(3,Math.floor(u.p/es/33.4));
   if(st>=3&&(nk||e.stun>0||u.p>es*108))return kopar(e,u);const s2=Math.min(2,st);if(s2>u.st){u.st=s2;catla(e,u);}},-40,'uz860h');
  function catla(e,u){S.cat++;bant(e,u);yer(e,u.d,0,V);const c=hexArr(u.d.kor);bigMsg(T6(u.d.ad[0]+(u.st>1?' SARKIYOR':' ÇATLADI'),u.d.ad[1]+(u.st>1?' HANGS LOOSE':' CRACKED')),'#ffd9a0');if(u.st>1&&!e.rig.uz860)e.rig.uz860=u;
   CMB750.sars(.16);if(fx()){sparks(V.x,V.y,V.z,[c,[1,.9,.6]],az()?8:16,5,.45,.09,4);for(let i=0;i<(az()?3:7);i++)CMB750.kirik(V.x,V.y,V.z,CMB750.rr(-3,3),CMB750.rr(1,4),CMB750.rr(-3,3),i%2?0x6a5a48:0x3a2a22);}
