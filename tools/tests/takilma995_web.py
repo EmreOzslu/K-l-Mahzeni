@@ -28,5 +28,12 @@ with sync_playwright() as p:
     r=json.loads(ev("(()=>{const o=[],l=FGOV.lv;for(const v of[0,1,2]){FGOV.lv=v;fgApply();o.push(renderer.domElement.width)}FGOV.lv=l;fgApply();return JSON.stringify([o,!!(window.sabit706&&sabit706())])})()"))
     ok('kalite kademesi tuvali yeniden kurmaz',not r[1] or len(set(r[0]))==1,r)
     ok('harita yazısı bir kez boyanır',ev("(()=>{P.x=K21.cx+6;P.z=K21.cz+6;drawMap();const a=ETK11.c;drawMap();return !!a&&a===ETK11.c&&a.width>30})()"))
+    # dekor birleştirme: sahneye eklenen parçalar karelere bölünerek birleşir, dünya yeri birebir korunur
+    ev("(()=>{window.__o=[];const g=new THREE.BoxGeometry(1,1,1),M=new THREE.MeshLambertMaterial({color:0x886644});for(let i=0;i<60;i++){const G=new THREE.Group(),m=new THREE.Mesh(g,M);G.position.set(P.x+(i%4)*.5,0,P.z+(i>>2)*.4);m.position.y=1+i*.01;G.rotation.y=i;G.add(m);Z.group.add(G);__o.push(m)}AKICI754.S.inen++;dec17(Z);window.__ilk=__o.filter(m=>m.layers.mask===1).length;return 1})()")
+    try:pg.wait_for_function("()=>__ev('__o.every(m=>m.layers.mask!==1)')",timeout=30000)
+    except Exception:pass
+    r=json.loads(ev("(()=>{const b=new THREE.Box3(),t=new THREE.Box3(),e=new THREE.Box3();for(const m of __o){m.updateWorldMatrix(true,false);b.setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrixWorld);t.union(b)}const C=new Set();for(const s of DEC17.S)if(__o.includes(s.m))C.add(s.c);for(const c of C){c.mesh.geometry.computeBoundingBox();e.union(b.copy(c.mesh.geometry.boundingBox).applyMatrix4(c.root.matrixWorld))}return JSON.stringify({ilk:__ilk,kalan:__o.filter(m=>m.layers.mask===1).length,kume:C.size,min:e.min.distanceTo(t.min),max:e.max.distanceTo(t.max),d:__km702()})})()"))
+    ok('dekor birleştirme karelere bölünür ve yeri bozmaz',r['kalan']==0 and r['kume']>0 and r['min']<.35 and r['max']<.35 and not r['d']['hata'],r)
+    ok('birleştirme çağrıldığı karede yapılmaz',r['ilk']==60,r['ilk'])
     ok('sayfa hatası yok',not er,er[:2]);b.close()
 print('SONUÇ:','GEÇTİ' if not kal else 'KALDI '+', '.join(kal));sys.exit(1 if kal else 0)
