@@ -87,4 +87,3 @@ try{
  const f=await Promise.all(Array.from({length:8},async()=>json(await finish(),200)));assert(f.every(r=>r.verification==='formula_only'&&r.rewardGranted===false&&JSON.stringify(r)===JSON.stringify(f[0])));assert.equal((await q(d,'SELECT COUNT(*) n FROM weekly1055_results')).n,1);
  console.log('D1: 8 reserves/1; one formula-only weekly result; 8 retry receipts; no rewards. All local checks PASS.');
 }finally{await mf.dispose()}
-
