@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['--mod=kare --kat=7', '--mod=kural', '--mod=kare --kat=8 --sinif=cadi --dil=en']
+        is: ['--mod=kural --prm=c940=0', '--mod=kural --prm=c940=0 --sinif=cadi']
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
