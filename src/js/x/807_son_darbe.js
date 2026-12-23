@@ -36,7 +36,7 @@ const SON807=(()=>{
   if(S.ln){const k=Math.min(1,t/.11),u=Math.max(0,1-(t-.5)/.35);S.ln.scale.x=26*(1-Math.pow(1-k,3));S.ln.scale.y=(t<.11?.34:.12+.05*Math.sin(t*70))*Math.min(1,u);S.ln.material.opacity=Math.min(1,u*1.2);if(u<=0){scene.remove(S.ln);S.ln.material.dispose();S.ln=null;}}
   if(!S.b&&t>.52){S.b=1;/* renk dönerken: kül halkası ve ışık dalgası */
    if(typeof KUL803!=='undefined'){KUL803.iz(S.x,S.y,12,12,Math.random()*6,2,1,.5);for(let i=0;i<7;i++){const q=i/7*6.283+Math.random()*.6;KUL803.iz(S.x+Math.cos(q)*3.4,S.y+Math.sin(q)*3.4,4.6,.5+Math.random()*.5,-q,3,.9,.3);}}
-   CEHRE678.dalga(S.x,S.y,0xffa050,1.5,17,1.7);shake(.55);
+   CEHRE678.dalga(S.x,S.y,0xffa050,.95,17,1.7);shake(.55);
    const n=MOBILE?26:54;for(let i=0;i<n;i++){const q=i/n*6.283,v=5+Math.random()*7;PN.emit(S.x+Math.cos(q)*.6,.12+Math.random()*.3,S.y+Math.sin(q)*.6,Math.cos(q)*v,.4+Math.random()*1.6,Math.sin(q)*v,.9+Math.random()*.8,.16+Math.random()*.26,[.42,.39,.35],1,2.2,1.6,.5);if(i%2)PA.emit(S.x,.6+Math.random(),S.y,Math.cos(q)*v*.6,2+Math.random()*5,Math.sin(q)*v*.6,1+Math.random(),.07,[1,.5,.15],4,1,0);}}
   if(!S.c&&t>1.05){S.c=1;document.body.classList.remove('sd807');}
   if(t>1.5&&S.b===1){S.b=2;try{NEFES804.ver807();}catch(e){}}

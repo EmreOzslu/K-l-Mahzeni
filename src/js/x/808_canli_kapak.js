@@ -23,10 +23,11 @@ void main(){
  vec3 c=texture2D(K,q+dk).rgb;c*=1.+.20*m.g*ru*cos(f1+.6)*step(c.g*1.25,c.r);
  /* sisin içindeki: taçlı baş ve omuzlar, kemerle şövalyenin arasında */
  vec2 b=(q-vec2(.509,.335+.34*(1.-gz)))*vec2(2.25,1.);b.x+=sin(t*.5)*.002;vec2 w=vec2(abs(b.x),b.y);
- float d=length(vec2(b.x*(1.+max(0.,b.y)*5.),b.y*.70-.004))-.054;d=min(d,length((b-vec2(0.,.36))*vec2(.56,1.))-.235);d=min(d,sg(b,vec2(0.,.05),vec2(0.,.17),.030,.075));
- d=min(d,sg(w,vec2(.026,-.055),vec2(.062,-.165),.011,.001));d=min(d,sg(w,vec2(.044,-.03),vec2(.110,-.095),.009,.001));d=min(d,sg(w,vec2(0.,-.07),vec2(.012,-.140),.010,.001));
+ b+=(vec2(n(q*vec2(120.,54.)),n(q*vec2(120.,54.)+9.))-.5)*.011;b.x+=b.y*.10;w=vec2(abs(b.x),b.y);
+ float d=length(vec2(b.x*(1.+max(0.,b.y)*6.),b.y*.62-.006))-.048;d=min(d,length((b-vec2(0.,.312))*vec2(.60,1.))-.238);d=min(d,length((w-vec2(.17,.20))*vec2(.8,1.))-.085);
+ float yn=step(0.,b.x)*.012;d=min(d,sg(w,vec2(.018,-.050),vec2(.058+yn,-.100),.014,.009));d=min(d,sg(w,vec2(.058+yn,-.100),vec2(.047-yn,-.178+yn),.009,.0012));d=min(d,sg(w,vec2(.058+yn,-.100),vec2(.108,-.122-yn),.007,.001));d=min(d,sg(w,vec2(.040,-.028),vec2(.088+yn,-.050),.010,.001));d=min(d,sg(w,vec2(.012,-.062),vec2(.020-yn,-.118),.008,.001));
  float go=smoothstep(.006,-.006,d+(fb(q*vec2(34.,18.)+vec2(0.,t*.12))-.5)*.013)*uz*smoothstep(0.,.35,gz);
- c=mix(c,vec3(.005,.010,.012)+c*.05,go*.96);
+ c=mix(c,vec3(.005,.010,.012)+c*.06,go*(.95-.35*smoothstep(.05,.30,b.y)-.25*smoothstep(-.04,-.17,b.y)));
  /* sis: iki katman, uzakta */
  float s1=fb(q*vec2(6.,5.)+vec2(-t*.035,t*.008)),s2=fb(q*vec2(11.,8.)+vec2(-t*.075,-t*.012)+4.),yu=smoothstep(.02,.5,q.y);
  c+=vec3(.105,.165,.170)*uz*(smoothstep(.42,.82,s1)*.75*yu+smoothstep(.50,.9,s2)*.45*yu)*(1.-.7*smoothstep(.55,.95,q.y)*smoothstep(.66,.8,q.x));
