@@ -460,7 +460,8 @@
       "paths": [
         "src/js/x/1005_perf45_ses.js",
         "src/js/ses/99zzz_snd12.js",
-        "tools/tests/perf45_audio_queue.cjs"
+        "tools/tests/perf45_audio_queue.cjs",
+        "tools/tests/perf45_audio_web.py"
       ]
     }
   },
