@@ -276,7 +276,7 @@
 | `x/61_defter.js` | DEFTER61 · Kapalı Beta 1 · Kale Defteri: menü kompakt ve hızlı | 2 |
 | `x/62_dovus.js` | DOVUS62 · Kapalı Beta 1 · Dövüşte beceri ifadesi | 3 |
 | `x/63_inis.js` | INIS63 · Kapalı Beta 1 · İniş sözleşmesi + Sigvald'ın izi | 13 |
-| `x/64_hz.js` | 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi | 9 |
+| `x/64_hz.js` | 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi | 8 |
 | `x/65_arazi.js` | ARAZI65 · Yumuşak engebe: zindan zemini basamaklı teraslar yerine sürekli, yumuşak bir yükseklik alanı | 8 |
 | `x/66_ganimet.js` | 66 · Daha az, daha iyi ganimet | 5 |
 | `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
@@ -468,7 +468,7 @@
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
-| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 12 |
+| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 13 |
 | `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
 | `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
 | `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
@@ -761,7 +761,7 @@
 | `x/751_cumbus_olum.js` | 751 · Cümbüş 21 · ölüm ve kalabalık | 12 |
 | `x/752_cumbus_patron.js` | 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre | 22 |
 | `x/753_cumbus_ses.js` | 753 · Cümbüş 21 · ses ve müzik | 11 |
-| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 16 |
+| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 18 |
 | `x/755_yukleme_metni.js` | 755 · Yükleme ekranının sözleri: nasıl oynanır, dövüş, düşman, eşya, Ostrel. 754'ın hazırlığı sürerken döner; dokununca sıradaki gelir. | 19 |
 | `x/760_yontu.js` | 760 · Yontu: düşman ve patron gövdeleri bestiyar portresinden yontulur. | 39 |
 | `x/761_portre_yaratik.js` | 761 · Bestiyar portrelerinden insansı düşman tarifleri (760 yontusu). Ölçüler dinlenme pozunda: kollar sarkık, metre; −x bakana göre sol. | 110 |
@@ -785,7 +785,7 @@
 | `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 11 |
 | `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 14 |
 | `x/807_son_darbe.js` | 807 · Son Darbe: patronu düşüren vuruş kendi sahnesine döner. | 5 |
-| `x/810_inis.js` | 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar, | 3 |
+| `x/810_inis.js` | 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar, | 6 |
 | `x/811_kul_hatirasi.js` | 811 · Kül Hatırası: kuyu unutmaz. Katta tenha bir anda yerdeki kül ayağa kalkar, eski inişlerden bir an kendini yeniden oynar, sonra tepeden aşağı dökülür. | 17 |
 | `x/812_kul_bocekleri.js` | 812 · Kül Böcekleri: karanlık boş değildir. Duvar diplerinde sırtı kor çizgili böcek sürüsü yaşar; ışığın yaklaşınca dalga dalga kaçışıp çatlaklara dolar. | 8 |
 | `x/813_devrilen_sutun.js` | 813 · Devrilen Sütun: mahzeni ayakta tutan taş da düşer. Serbest duran sütuna vur: ilk vuruşta toz döker, ikincide yan yatar, üçüncüde senden öteye devrilir, | 9 |
@@ -878,3 +878,4 @@
 | `x/992_arayuz_ince.js` | 992 · Arayüzde ince işçilik. | 8 |
 | `x/993_sahne.js` | 993 · Sahne tasarrufu: görüntü aynı, işlemci işi az. Yavaş telefonda kare süresinin yarısı, ekranda olmayan ya da hiç kımıldamayan | 6 |
 | `x/994_ipek.js` | 994 · Idle HUD and effect hierarchy. Never write combat, telegraph or save state. | 5 |
+| `x/995_kalibrasyon.js` | 995 · Kalibrasyon: oyun cihazı yükleme kartının altında ölçer, soru sormaz. | 5 |

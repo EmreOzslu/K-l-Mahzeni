@@ -47,6 +47,10 @@ const AKICI754=(()=>{
   const ek=[];dene(()=>{for(let i=DN12.pool.length;i<24;i++){const s=dnSprite12('\u0000'+i,'#fff',0);ek.push(s);}});/* hasar sayılarının tuvalleri: ilk büyük dövüşte onlarcası birden kuruluyordu */
   for(const s of ek){s.position.set(x,y,z);s.visible=true;scene.add(s);}
   return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}for(let i=fxl.length-1;i>=n0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}fxl.length=n0;FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
+ /* --- gölgelendiriciler kare başına bir iki tane başlatılır, sürücünün arka plan derlemesi bitene kadar beklenir: kartın kendisi de akar, ilk çizim donmaz --- */
+ async function derle(canli){const L=[],g=new Set();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){const k=m.uuid+(o.isSkinnedMesh?'s':'')+(o.isInstancedMesh?'i':'')+(o.receiveShadow?'r':'');if(!g.has(k)&&!m.isShaderMaterial){g.add(k);L.push(o);}}});
+  const PR=renderer.info.programs,isik=lights17();let i=0;while(i<L.length&&canli()){const t=simdi(),n=PR.length;do{const o=L[i++],c=o.children;if(!o.parent)continue;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=isik.concat([o]);try{renderer.compile(TS,camera);}catch(e){}finally{TS.children=[];o.children=c;}}while(i<L.length&&simdi()-t<8&&PR.length-n<3);yaz(84+6*i/L.length);await kare();}
+  const gl=renderer.getContext(),x=gl.getExtension('KHR_parallel_shader_compile'),t0=simdi();if(x)while(canli()&&simdi()-t0<6000&&PR.some(p=>!p.bit754&&!(p.bit754=gl.getProgramParameter(p.program,x.COMPLETION_STATUS_KHR))))await kare();}
  /* --- ekran kartı gerçekten bitirdi mi --- */
  async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
   while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
@@ -81,6 +85,8 @@ const AKICI754=(()=>{
   t=simdi();if(S.kat)await turler(canli);
   if(S.kat&&typeof birlesT674==='function'){const n=Math.max(1,birlesecek());P674.yeni=90;for(let i=0;i<60&&canli()&&birlesecek()>0;i++){yaz(40+12*(1-birlesecek()/n),T('Aşağıdakiler uyanıyor','Those below are stirring'));birlesT674();await kare();}}
   if(S.kat){tara();await kare();}
+  /* dövüşte ilk kez üretilen sesler: oda yankısı (737, ~22 ms) ve efor nefesleri (260) */
+  if(AU.ctx&&SET.sound){try{if(S.kat)SES737.kur();}catch(e){}await kare();for(let j=0;j<3;j++){try{EFFORT276.hazir(j);}catch(e){}await kare();}}
   say('beden',t);if(!canli()||Z!==z)return;
   /* 3 efektler ve düşmanların saydam hâli */
   t=simdi();yaz(54,T('Büyüler sınanıyor','Testing the spells'));await kare();let topla=null;
@@ -101,12 +107,15 @@ const AKICI754=(()=>{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
    say('doku',t);if(!canli()||Z!==z)return;
    /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
-   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
   /* 6 deneme kareleri: üst üste üç kare düzgün akınca (ya da 1,8 sn) perde kalkar */
   turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi();while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi();iyi=n-o<40?iyi+1:0;o=n;}
-  say('deneme',t);S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
+  say('deneme',t);
+  /* 7 kalibrasyon: 60'ı tutan en yüksek görüntü burada seçilir (995) */
+  t=simdi();if(typeof KAL995!=='undefined')try{await KAL995.olc(canli);}catch(e){S.hata=String(e);}say('ayar',t);if(!canli()||Z!==z)return;
+  S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
  }
  /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
  function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])S.gor.add(m);});}

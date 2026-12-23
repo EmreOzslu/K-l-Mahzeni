@@ -50,7 +50,7 @@ const LOADCARD297=(()=>{
  }
  function release(){releaseGfx69();if(typeof IBUF!=='undefined')IBUF.i=-1;INP.lockE=null;INP.padAim=false;}
  const eligible=()=>MODE==='play'&&P&&!P.dead&&Z&&!NET.on&&!Z.pvp&&!GFX69.lost;
- const canStart=()=>!NET.on&&!GFX69.lost&&(MODE==='title'||MODE==='create');
+ const canStart=()=>!NET.on&&!GFX69.lost&&(MODE==='title'||MODE==='create'||MODE==='ship176'&&!SHIP176.active);/* gemi açılışından sonra da kart açılır: yeni oyuncu da hazırlanmış sahneyle başlar */
  const valid=q=>(q.start?(canStart()&&MODE===q.mode):eligible())&&P===q.p&&Z===q.z&&SLOT===q.slot;
  function startProgress(q,now=performance.now()){
   if(!q.start||prep)return;
@@ -216,7 +216,10 @@ const LOADCARD297=(()=>{
    const d=destination('town');
    d.caption=fresh?T16('Yeni oyun','New game'):T16('Kayıttan devam','Continue saved game');
    const args=arguments,self=this;
-   queue(d,()=>setup.apply(self,args),p);
+   queue(d,()=>{const r=setup.apply(self,args),g=SHIP176.active;
+    /* gemi açılışı araya girdiyse asıl kurulum onun sonunda koşar: o da kart altında */
+    if(g&&g.resume&&!g.kart297){g.kart297=1;const f=g.resume;g.resume=()=>{if(job||!canStart()){f();return;}queue(d,()=>{SHIP176.pass=true;try{f();}finally{SHIP176.pass=false;}},p);};}
+    return r;},p);
   };
  }
  HAZIR297.kur=p=>{prep=p;};HAZIR297.is=()=>job;

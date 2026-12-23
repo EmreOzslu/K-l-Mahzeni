@@ -63,6 +63,4 @@ function hzNote64(id,html,btn,fn){if(document.getElementById(id))return;const d=
  d.innerHTML=html+`<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end">${btn?`<button class="btn sm pri">${btn}</button>`:''}<button class="btn sm">Kapat</button></div>`;
  const b=d.querySelectorAll('button');if(btn)b[0].onclick=fn;b[b.length-1].onclick=()=>d.remove();document.body.appendChild(d);}
 if(HZ64.soft&&!navigator.webdriver)setTimeout(()=>hzNote64('soft64','<b>Ekran kartı kullanılmıyor.</b> Tarayıcı grafikleri işlemciyle çiziyor; bu yüzden FPS çok düşük.<br>Chrome: <i>Ayarlar → Sistem → "Kullanılabilir olduğunda grafik hızlandırmayı kullan"</i>ı açıp tarayıcıyı yeniden başlatın. Ayrıca <i>chrome://gpu</i> sayfasında WebGL "Hardware accelerated" görünmeli.'),3000);
-/* Yüksek kalite elle seçilmiş ve cihaz 60'ı tutamıyor (yönetici 2+ kademe indi): bir kez Orta önerisi (malzemeler yüklemede seçildiği için yeniden yükler) */
-{let hb=0;setInterval(()=>{if(!HIGH||MODE!=='play'||document.hidden||HZ64.hiAsk)return;if(FGOV.lv>=2&&performance.now()>FGOV.grace){if(++hb>=5){HZ64.hiAsk=1;
- hzNote64('hi64','<b>Yüksek kalite bu cihazda 60 FPS tutmuyor.</b> Orta kalite aynı oyunu çok daha akıcı oynatır.','Orta\'ya geç (yeniden yükler)',()=>{SET.q='mid';saveSet();location.reload();});}}else hb=0;},2000);}
+/* Oyuncuya kalite sorulmaz (Emre, 23 Ara): doğru basamağı yükleme kartının altında 995 ölçüp seçer */
