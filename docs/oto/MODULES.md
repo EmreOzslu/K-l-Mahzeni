@@ -882,5 +882,6 @@
 | `x/994_ferah.js` | 994 · Ferah ekran (23 Ara 2026): yeni mekanik yok, dövüşte ekranı boşaltır ve çakışan tuşları ayırır. | 4 |
 | `x/994_ipek.js` | 994 · Idle HUD and effect hierarchy. Never write combat, telegraph or save state. | 5 |
 | `x/995_tempo.js` | 995 · Tempo: kat olaylarının ortak takvimi (Emre, 23 Ara). Yedi ayrı paket kendi meydan sunağını, on paket kendi bahsini koyuyordu; birbirlerini | 3 |
+| `x/996_altin.js` | 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728). | 2 |
 | `x/998_ferah_sahne.js` | 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok). | 2 |
 | `x/1005_perf45_ses.js` | 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme. | 0 |
