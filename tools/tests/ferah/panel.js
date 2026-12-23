@@ -35,5 +35,8 @@ globalThis.FERAH=(()=>{
   kapat();return R;}
  /* oyun ekranındaki düğmeler */
  async function hud(sn){document.head.appendChild(stil);const t0=performance.now0(),R=[],G=new Set();for(let i=0;i<60&&performance.now0()-t0<sn*1000;i++){kapat();adim(16,()=>{P.hp=ST.maxHp;});const B=[...document.querySelectorAll('button,[role=button]')].filter(b=>!b.closest('#panel,#menu,.modal,dialog')&&gor(b)&&!b.disabled).filter(b=>!G.has(b.id||b.className+say(b)));if(!B.length)break;const b=B[0],k=b.id||b.className+say(b);G.add(k);const q=b.getBoundingClientRect(),el=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2),o={b:k.slice(0,40),y:say(b),r:[q.left|0,q.top|0,q.width|0,q.height|0]};if(!el||!b.contains(el)&&!el.contains(b))o.ortu=el?(el.id||el.className||el.tagName).toString().slice(0,40):'dışarıda';const h0=hata.length,d0=durum();if(!ATLA.test(o.y))try{for(const t of ['pointerdown','pointerup'])b.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',clientX:q.left+q.width/2,clientY:q.top+q.height/2}));b.click();}catch(e){hata.push('TIK '+e.message);}adim(3,()=>{});if(d0===durum())o.sessiz=1;if(hata.length>h0)o.hata=hata.slice(h0,h0+2);R.push(o);}return R;}
- return{gez,hud,kokler,zengin,ac,kapat,hata};
+ const sabit=()=>document.head.appendChild(stil);
+ /* kutusundan taşan ya da kesilen yazılar */
+ function tas(){const R=[];for(const e of $('#panel').querySelectorAll('*')){if(!e.childNodes.length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!gor(e))continue;const c=getComputedStyle(e),dx=e.scrollWidth-e.clientWidth,dy=e.scrollHeight-e.clientHeight;if(e.clientWidth&&(dx>3||dy>5)&&c.display!=='inline'&&(c.overflowX!=='auto'&&c.overflowX!=='scroll'&&c.overflowY!=='auto'&&c.overflowY!=='scroll'))R.push([say(e),(e.id||e.className||e.tagName).toString().slice(0,24),dx,dy]);}return R.slice(0,25);}
+ return{gez,hud,sabit,tas,kokler,zengin,ac,kapat,hata};
 })();1
