@@ -887,3 +887,4 @@
 | `x/996_altin.js` | 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728). | 2 |
 | `x/998_ferah_sahne.js` | 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok). | 2 |
 | `x/1005_perf45_ses.js` | 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme. | 0 |
+| `x/1050_cihaz_raporu.js` | V10 C1 — opt-in 15 s device report. X632 is the sole sampler; no frame hook, | 9 |
