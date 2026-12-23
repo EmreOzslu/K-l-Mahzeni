@@ -7,7 +7,7 @@
 .inis810 .ark810{left:calc(62% - var(--w810)/2);width:var(--w810);transform:translateZ(calc(var(--w810)*-.62))}
 .inis810 .sol810{left:calc(62% - var(--w810)/2);width:calc(var(--w810)*1.1);transform-origin:0 50%;transform:translateZ(calc(var(--w810)*-.62)) rotateY(-82deg)}
 .inis810 .sag810{left:calc(62% + var(--w810)/2 - var(--w810)*1.1);width:calc(var(--w810)*1.1);transform-origin:100% 50%;transform:translateZ(calc(var(--w810)*-.62)) rotateY(82deg)}
-.inis810 .sol810::after,.inis810 .sag810::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0504,#050607a8 85%)}
+.inis810 .sol810::after,.inis810 .sag810::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05060770,#050607d0 85%)}
 .inis810 .sag810::after{transform:scaleX(-1)}
 .inis810 .ark810::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 50%,transparent 30%,#05060766)}
 .inis810 .zin810{position:absolute;top:-10%;height:120%;left:87%;width:clamp(44px,6.4vw,104px);overflow:hidden;filter:brightness(.62)}

@@ -111,7 +111,7 @@ const KESIK806=(()=>{
  if(!off){const _k=killFX;killFX=function(e,info){
   try{const i=info||{};if(on()&&e&&e.rig&&!e.rig.gm&&!e.boss&&!e.lord&&!e.gone&&e.pvp==null&&!e.ally&&!e.summon&&!(e.ail?.frozen>0)&&(!i.el||i.el==='phys')&&Math.hypot(e.x-P.x,e.z-P.z)<11){
    const fin=typeof ZINCIR436!=='undefined'&&ZINCIR436.near(e),ya=Math.hypot(e.x-P.x,e.z-P.z)<4.6,ag=fin||i.crit||i.big||(+i.over||0)>.3;
-   if(ya&&T-S.son>.09&&Math.random()<(ag?.8:.3)*(e.rar>=2?1.25:1)){S.son=T;const j=Object.assign({},i);if(fin)j.fin437=1;if(bol(e,j)){if(ag&&!S.kam){S.kam=1;after(.4,()=>S.kam=0);shake(.16);}return;}}}
+   if(ya&&T-S.son>.09&&Math.random()<(ag?.8:.3)*(e.rar>=2?1.25:1)){S.son=T;const j=Object.assign({},i);if(fin)j.fin437=1;if(bol(e,j)){/* ceset yine sayılır: Kan Rahibi'nin becerileri aç kalmaz */Z.corpses.push({x:e.x,z:e.z,max:e.max,col:e.d.col,t:10,rig:null});if(ag&&!S.kam){S.kam=1;after(.4,()=>S.kam=0);shake(.16);}return;}}}
   }catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('806',x);}}
   return _k.apply(this,arguments);};}
  return {S,isit(){if(on())isit();},bol,on,topla,kes,mat,at,cizgi};
