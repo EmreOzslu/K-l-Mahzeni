@@ -6910,5 +6910,109 @@
 "ekran": "klip",
 "sv": 30,
 "url": "&c940=0"
+},
+"kapak7": {
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+3,
+7
+],
+[
+"ev",
+"giy(4,66);return Object.keys(P.eq).map(k=>P.eq[k].name)"
+],
+[
+"sanal"
+],
+[
+"ev",
+"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};ada(30,()=>dur0(0))"
+],
+[
+"ev",
+"window.L=[];[[-3.2,-2.6],[-1.6,-4.2],[1.5,-4.4],[3.4,-2.8],[4.6,-4.2],[-4.8,-4]].forEach(([x,z],i)=>{const e=dogur(['knight','cultist','brute','archer','caster','fiend'][i],x,z,{don:1,can:900});e&&L.push(e)});ada(20,()=>dur0(0))"
+],
+[
+"ev",
+"kam(0.32,0.1,6.4,0,0.9,0);ada(8,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e0",
+1600
+],
+[
+"ev",
+"kam(0.32,0.1,6.4,0,0.9,0);ada(12,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e1",
+1600
+],
+[
+"ev",
+"kam(0.32,0.1,6.4,0,0.9,0);ada(16,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e2",
+1600
+],
+[
+"ev",
+"kam(0.25,0.08,6,0,0.9,0);ada(10,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e3",
+1600
+],
+[
+"ev",
+"kam(0.38,0.12,6.2,0,0.95,0);ada(10,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e4",
+1600
+],
+[
+"ev",
+"kam(0.2,0.1,6.6,0,0.9,0);ada(14,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e5",
+1600
+],
+[
+"ev",
+"kam(0.32,0.1,6.4,0,0.9,0);ada(20,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e6",
+1600
+],
+[
+"ev",
+"kam(0.45,0.1,6.4,0,0.9,0);ada(14,()=>{for(const e of Z.enemies){e.hp=e.max}dur0(0)})"
+],
+[
+"kare",
+"e7",
+1600
+]
+],
+"ekran": "genis",
+"sv": 30,
+"en": 1600,
+"kal": 93,
+"url": "&c940=0"
 }
 }
