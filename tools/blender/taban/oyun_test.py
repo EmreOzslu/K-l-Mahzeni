@@ -41,7 +41,9 @@ with sync_playwright() as p:
             for i in range(3):
                 pg.keyboard.down(' ');pg.wait_for_timeout([250,450,650][i]);cek(f'vur{i}',.6);pg.keyboard.up(' ')
         if 'zirh' in SH:
-            ev("(()=>{for(const s of ['armor','gloves','boots','belt']){let it=null;for(let i=0;i<400&&!(it&&it.slot===s);i++)it=makeGear(20,2);if(it){it.unid=0;it.cls=undefined;P.eq[s]=it}}calcStats();return 1})()");pg.wait_for_timeout(1800);cek('zirh',.5);cek('zirh_arka',3.6);z=J('__yb686()')['p'];ok(cls+' zırh giyince kıyafet gizlenir',not z['yg_govde'] and not z['yg_etek'] and not z['yg_eldiven'] and not z['yg_cizme'] and z['yg_base'],z)
+            ev("(()=>{for(const s of ['armor','gloves','boots','belt']){let it=null;for(let i=0;i<400&&!(it&&it.slot===s);i++)it=makeGear(20,2);if(it){it.unid=0;it.cls=undefined;P.eq[s]=it}}calcStats();return 1})()");pg.wait_for_timeout(1800);cek('zirh',.5);cek('zirh_arka',3.6);
+            # 689: plaka takımı kıyafetin üstüne giyilir; eski kaplamalar (kg_*) çizilmez
+            pg.wait_for_function("c=>__ev(`ZIRH689.C['${c}']?.st===2`)",arg=cls,timeout=20000);pg.wait_for_timeout(1500);z=J("(()=>{const K=P.rig.kg170,g=o=>{if(!o||!o.layers.mask)return false;for(let q=o;q&&q!==K.s;q=q.parent)if(!q.visible)return false;return true},e={},y=[];for(const k of['armor','gloves','boots','belt'])e[k]=g(K.parts['kg_'+k]);K.s.traverse(o=>{if(o.isSkinnedMesh&&/689|zirh/.test(o.name)&&g(o))y.push(o.name)});return{eski:e,yeni:y,beden:g(K.yb686.yg_base)}})()");cek('zirh',.5);cek('zirh_arka',3.6);ok(cls+' plaka takımı giyilir, eski kaplama çizilmez',not any(z['eski'].values()) and len(z['yeni'])>=4 and z['beden'],z)
         if 'kask' in SH:
             ev("(()=>{let it=null;for(let i=0;i<600&&!(it&&it.slot==='helm');i++)it=makeGear(20,2);it.unid=0;it.cls=undefined;P.eq.helm=it;calcStats();return 1})()");pg.wait_for_timeout(1500);cek('kask',.4,-1,2.2,20,.05)
         ok(cls+' hata yok',not js,js[:3]);c.close()

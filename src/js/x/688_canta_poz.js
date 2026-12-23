@@ -31,8 +31,6 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
    s.add(root);root.visible=true;root.updateMatrixWorld(true);const D=K.s.matrixWorld.clone(),Do=D.getMaxScaleOnAxis();D.setPosition(new T.Vector3().setFromMatrixPosition(D).sub(new T.Vector3(...V.p).multiplyScalar(Do)));
    const el=new T.Group();s.add(el);el.position.set(...V.s).applyMatrix4(D);el.quaternion.fromArray(V.e);
    if(sil){const w=sil.o,ws=sil.o.getWorldScale(new T.Vector3());el.add(w);w.position.set(0,0,0);w.quaternion.identity();w.scale.copy(ws);w.visible=true;w.traverse(x=>{for(const g of gz)if(g[0]===x&&!x.isSprite)x.layers.mask=g[1];});
-    // yere değecek kadar uzun silah (mızrak, uzun balta) ucu yukarı, dik tutulur
-    if(P.cls!=='cadi'){el.updateMatrixWorld(true);if(new T.Box3().setFromObject(w).min.y<-.04)el.rotateX(Math.PI);}
     // ışıksız düz parlayan parça yakın planda beyaz leke olur: gölgelenen, içten ışıyan kristale çevrilir; kontur kabuğu gizlenir
     w.traverse(x=>{const b=x.isMesh&&x.material;if(!b||!b.isMeshBasicMaterial)return;const p=b.color.r+b.color.g+b.color.b;
      if(p<.12){if(x.layers.mask){gz.push([x,x.layers.mask]);x.layers.mask=0;}return;}
@@ -46,6 +44,8 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
    if(P.cls==='cadi'){const q=new T.Vector3(...V.k).applyMatrix4(D);for(const[b,c,op]of[[.36,vurgu,.55],[.21,new T.Color(0x9fe4ff),.95]]){const g=new T.Sprite(new T.SpriteMaterial({map:this.parlak(),color:c,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:op}));g.position.copy(q);g.scale.setScalar(b);s.add(g);dis.push(g.material);}
     const l=new T.PointLight(0x9fe4ff,1.1,1.3,1.6);l.position.copy(q);s.add(l);}
    {const g=new T.Mesh(new T.PlaneGeometry(1.25,.95),new T.MeshBasicMaterial({map:this.parlak2||(this.parlak2=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000000d8');q.addColorStop(.5,'#00000080');q.addColorStop(1,'#00000000');x.fillStyle=q;x.fillRect(0,0,64,64);return new T.CanvasTexture(c);})()),transparent:true,depthWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=.004;s.add(g);dis.push(g.material,g.geometry);}
+   // uzun silah zemine saplanır: görünmeyen zemin altını örter
+   {const g=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshBasicMaterial({colorWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.renderOrder=-99;s.add(g);dis.push(g.material,g.geometry);}
    cam.position.set(Math.sin(a)*uz,boy*.44,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
    renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(s,cam);
    const px=new Uint8Array(W*H*4);renderer.readRenderTargetPixels(rt,0,0,W,H,px);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const x=cv.getContext('2d'),im=x.createImageData(W,H);
