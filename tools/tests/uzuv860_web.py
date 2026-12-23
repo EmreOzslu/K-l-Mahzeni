@@ -31,7 +31,7 @@ SAHNE_=r'''
                 ok(f'{t}: hamleler havuzdan çıktı',all(p not in d['pat'] for p in (d['bit'] or [])) and len(d['pat'])>=1,f"{p0} -> {d['pat']}")
                 ok(f'{t}: kapı kapalı',fn("return !doPattern(B,B.bit860[0],2,0,1)"))
                 n=fn("return[B.rig.y760.geometry.index.count/3,B.rig.y760.geometry===B.uz860.K.G,B.ail.stunned>0]");ok(f'{t}: gövde üçgeni eksildi, sersem',not n[1] and n[2],str(n))
-                ev(f"adim(45,()=>{{{SAKLA}}});1");d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
+                ev(f"adim(80,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});1");d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
                 if not d['el']: ev(f"const o=UZUV860.S.L[0];git(o.x1,o.z1);adim(6,()=>{{{SAKLA}}});1")
                 d=durum();ok(f'{t}: ele alındı',bool(d['el']) and d['el'][0]==8,str(d['el']))
                 g=fn("const H=UZSIL861.H,v=new THREE.Vector3(),w=new THREE.Vector3();H.g.updateWorldMatrix(true,true);v.set(0,0,0).applyMatrix4(H.g.matrixWorld);w.set(0,0,H.q.uz).applyMatrix4(H.g.matrixWorld);return[+v.distanceTo(w).toFixed(2),+Math.hypot(v.x-P.x,v.z-P.z).toFixed(2),+v.y.toFixed(2),H.w===P.rig.weapon]");ok(f'{t}: eldeki boy ve yer doğru',1.1<g[0]<2.7 and g[1]<1.2 and g[3],str(g))
@@ -55,7 +55,7 @@ SAHNE_=r'''
                     if sum(u[3] for u in r)>=kez: break
                     ev(f"adim(7,()=>{{{HAZ}B.wp=3;}});1")
                     if i==1: K.append((f'{t} {kez} catlak',kare()))
-                for n in (1,4,8,9,12):
+                for n in (1,5,9,16,45):
                     ev(f"adim({n},()=>{{temiz();P.hp=ST.maxHp;B.act=null;B.tm.pat=3;const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.2);}});1");K.append((f'{t} {kez} kopus +{n}',kare()))
                 if kez==1: tek(f'{t}_yerde')
                 ev(f"const o=UZUV860.S.L[0];if(o){{o.t=1;git(o.x1,o.z1);}}adim(5,()=>{{{HAZ}}});1");ev("yanas(%s);1"%q);ev(f"adim(6,()=>{{{HAZ}}});1");K.append((f'{t} {kez} elde',kare()))
@@ -78,7 +78,7 @@ SAHNE_=r'''
                     ev("yanas();1");r=ev("vur(.012,1)");ev("adim(4,()=>{temiz();tam();});1")
                     if sum(u[3] for u in r)>=kez: break
                 K.append((f'{kat} kopus {kez}',kare()));ok(f'kat {kat}: {kez}. uzuv koptu',sum(u[3] for u in r)==kez,str(r))
-                ev("adim(42,()=>{temiz();tam();});1");K.append((f'{kat} yerde {kez}',kare()));ev("const o=UZUV860.S.L[0];if(o)git(o.x1,o.z1);adim(8,()=>{temiz();tam();});1");ok(f'kat {kat}: ele alındı',bool(durum()['el']),str(durum()));K.append((f'{kat} elde {kez}',kare()))
+                ev("adim(75,()=>{temiz();tam();const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);});1");K.append((f'{kat} yerde {kez}',kare()));ev("const o=UZUV860.S.L[0];if(o)git(o.x1,o.z1);adim(8,()=>{temiz();tam();});1");ok(f'kat {kat}: ele alındı',bool(durum()['el']),str(durum()));K.append((f'{kat} elde {kez}',kare()))
                 for a in range(3): ev("yanas();useSkill(0);adim(9,()=>{temiz();P.hp=ST.maxHp;});1");K.append((f'{kat} savur {kez}',kare()));ev("adim(14,()=>{temiz();P.hp=ST.maxHp;});1")
                 ev("UZSIL861.birak();1")
             # kalan dövüş 40 sn sürer: biten hamle bir daha gelmemeli

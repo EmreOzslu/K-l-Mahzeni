@@ -42,7 +42,8 @@ const UZSIL861=(()=>{
   else{CMB750.sars(.55);hitstop(.1);CMB750.agir(.25);flashFx(cx,.8,cz,c,2,.25);elBurst(cx,.3,cz,d.el,1.6);ringFx(cx,cz,c,.4,2.6,.5);smoke(cx,.2,cz,U8.az()?6:12,null,1,1,SURFACE_HAZE276);impactDecal(TEX.crack,cx,cz,4.4,0xffffff,.85,18);sfx('slam');sfx('boom');
    if(U8.fx())for(let i=0;i<(U8.az()?7:14);i++)CMB750.kirik(cx,.5,cz,CMB750.rr(-5,5),CMB750.rr(2,6),CMB750.rr(-5,5),i%2?0x6a5846:0x34241c);}
   if(n||son){H.n--;H.t=Math.max(H.t,10);if(H.n<=0){S.kir++;birak(1);msg(T6('Uzuv parçalandı. Kendi silahın yine elinde.','The limb shattered. Your own weapon is back in hand.'));}else centik();}}
- {const _u=useSkill;useSkill=function(i){if(i===0&&H&&H.z===Z&&!NET.cosm)return savur();return _u.apply(this,arguments);};}
+ /* temel saldırı denenince savuruş başlar; P.busy dolduğu için kendi becerisi aynı denemede çıkmaz (sıcak useSkill sarılmaz) */
+ ON.add('preSkill',i=>{if(i===0&&H&&H.z===Z&&!NET.cosm)savur();},50,'uz861u');
 
  XTICK.push(dt=>{if(!H)return;if(H.z!==Z||P.dead||!U8.on()||!P.rig){birak();return;}if((H.t-=dt)<=0){birak(1);msg(T6('Uzuv elinde küle döndü.','The limb turned to ash in your hand.'));return;}
   try{tak();}catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('861',x);}}
