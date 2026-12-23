@@ -1,0 +1,62 @@
+name: Dövüş 770 kabul
+on:
+  push:
+    branches: ['claude/dovus-770']
+concurrency:
+  group: dovus770-${{ github.sha }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kabul:
+    strategy:
+      fail-fast: false
+      matrix:
+        is: [k-cadi, k-sovalye, b-cadi-1, b-cadi-2, b-sovalye-1, b-sovalye-2, g-cadi, kural-cadi, kural-sovalye, hiz-cadi, hiz-sovalye]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Dene
+        run: |
+          mkdir -p qa_out; T="timeout 1100 python3 -u tools/tests/dovus770_web.py index.html qa_out --log"
+          case "${{ matrix.is }}" in
+            k-*) I="${{ matrix.is }}"; $T --mod=kalabalik --sinif=${I#k-} --eski; $T --mod=kalabalik --sinif=${I#k-} ;;
+            b-cadi-1) $T --mod=beceri --sinif=cadi --parca=1/2 ;;
+            b-cadi-2) $T --mod=beceri --sinif=cadi --parca=2/2 ;;
+            b-sovalye-1) $T --mod=beceri --sinif=sovalye --parca=1/2 ;;
+            b-sovalye-2) $T --mod=beceri --sinif=sovalye --parca=2/2 ;;
+            kural-*) I="${{ matrix.is }}"; $T --mod=kural --sinif=${I#kural-} --eski || true; $T --mod=kural --sinif=${I#kural-} ;;
+            iz-*) I="${{ matrix.is }}"; $T --mod=iz --sinif=${I#iz-} ;;
+            hiz-*) I="${{ matrix.is }}"; $T --mod=hiz --sinif=${I#hiz-} --eski; $T --mod=hiz --sinif=${I#hiz-} ;;
+            g-cadi) $T --mod=gorunur --sinif=cadi --eski; $T --mod=gorunur --sinif=cadi ;;
+          esac
+  yan-etki:
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ['qa.py --quick', tests/ad764.py, 'tests/ad764.py cadi', 'tests/ad750.py --parca=1', 'tests/ad750.py --parca=3 cadi', tests/audio580.py, tests/storm589.py, tests/kor579.py, tests/game_cadi_agirlik466.py]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROMIUM=$C" >> $GITHUB_ENV; echo "KM_CHROME=$C" >> $GITHUB_ENV
+      - name: Dalda dene, kırılırsa main ile karşılaştır
+        run: |
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN dal temiz: ${{ matrix.test }}"; exit 0; fi
+          echo "YAN dal kırık: ${{ matrix.test }}"
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN main temiz, YENİ HATA: ${{ matrix.test }}"; exit 1; else echo "YAN main de kırık: ${{ matrix.test }}"; fi

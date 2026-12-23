@@ -55,3 +55,11 @@
 - `689_zirh_ihtisam.js`: iki sınıf için kendi üretimimiz zırh, miğfer, eldiven, çizme, kemer; nadirlik 0–6 arttıkça parça ve işleme eklenir. Yuva başına tek çizim. Eski 424/223/553/672 kaplamaları bu yuvalarda katmandan çıkar. Koleksiyon görünümleri (183, 520, elle seçilen 540) korunur; 628'in cadıya otomatik başlık seçmesi kapandı. LOW'da kabartma yok. Geri dönüş `SET.zirh689=false` ya da `?zirh689=0`.
 - `688_canta_poz.js`: portre oyundaki andan değil sabit vitrin duruşundan çizilir; iskelete bağlı olmayan ağlar o karede gizlenir (üst üste ikinci figür buydu), her şey geri konur. 678 loşluğu portrede kapalı.
 - Kalan: silah ağları hâlâ az çokgenli, bu işte değişmedi. Cihazda ölçülmedi.
+
+## 690 · Karakter okunurluğu, çanta dönmesi, 63 tabanı (23 Ara)
+- Çanta: 688 portre pozu dönüşü `quaternion.copy` ile geri yüklüyordu; |y|>90° iken Euler (π, π−y, π) oluyor, oyun yalnız `rotation.y` yazdığı için gövde ters dönüp zeminin altına iniyordu. Artık Euler ve quaternion ayrı ayrı geri konur.
+- Beyazlık: toplamalı ışık hüzmeleri kahramanın önüne biniyordu (iniş kafesi +32,7 parlaklık → +6,7). 690 hüzmeyi kahramanın çevresinde gölgelendiricide söndürür. İkinci Nefes, hayalet takla ve fix16 gövde malzemesine dokunmaz; gösterge yerde halkadır.
+- Tuzak: `hide170` kahraman kökünün altındaki her düz ağı kapatır; göstergeler `scene`'e eklenir.
+- Hız: 674 §6 `T63`. Ekran >63 Hz ise hedef 63 altına inmez, yetişmezse 3B tampon 1→.56 iner (Ultra dahil), toparlanınca çıkar. 60 Hz ekranda taban 58,5. Kapatma `SET.taban63=false`. Cihazda ölçülmedi.
+- Kalan: toplu pusu doğuşu (spawnEnemy zinciri) tek karede 15-30 ms (yavaş kapta); şehirde drawMap 8-10 ms.
+- Test: `tools/tests/canta_netlik690.py [sovalye|cadi] [canta,netlik,huzme,taban]`.

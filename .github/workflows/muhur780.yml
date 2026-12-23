@@ -1,0 +1,48 @@
+name: Mühür 780 kabul
+on:
+  push:
+    branches: ['claude/muhur-780']
+  workflow_dispatch:
+concurrency:
+  group: muhur780-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kabul:
+    strategy:
+      fail-fast: false
+      matrix:
+        is: [tel-sovalye, tel-cadi-en, kucuk-tel, masa, kapi, qa, web, hud-android-yatay, hud-kucuk-android, hud-iphone-yatay, hud-ipad-yatay, hud-masaustu, hud-dikey-mobil, hud-donus]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Kurulum
+        if: matrix.is != 'kapi' && matrix.is != 'web'
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROME=$C" >> $GITHUB_ENV
+          sudo mkdir -p /opt/pw-browsers/chromium-1; sudo ln -s "$(dirname "$C")" /opt/pw-browsers/chromium-1/chrome-linux64
+      - name: Dene
+        run: |
+          sed -i "s#/index.html')#/index.html',timeout=180000,wait_until='domcontentloaded')#" tools/qa.py
+          T="python3 -u tools/tests/muhur780_web.py qa_out"
+          case "${{ matrix.is }}" in
+            tel-sovalye) $T ;;
+            tel-cadi-en) $T --sinif=cadi --dil=en ;;
+            kucuk-tel) $T --ekran=740x360 --sinif=cadi ;;
+            masa) $T --masa ;;
+            kapi) python3 tools/build.py --verify --check && python3 tools/kanca_gocu.py --kapi && python3 tools/repo_links.py ;;
+            qa) python3 tools/qa.py --quick ;;
+            hud-*) I="${{ matrix.is }}"; python3 -u tools/hud.py "${I#hud-}" ;;
+            web) node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'muhur780-${{ matrix.is }}', path: qa_out, if-no-files-found: ignore, retention-days: 5 }
