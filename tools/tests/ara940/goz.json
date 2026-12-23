@@ -1,0 +1,824 @@
+{
+"kf_tel": {
+"ekran": "tel",
+"dur": 600,
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"kafes",
+4
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"inis"
+],
+[
+"adim",
+55,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"durdu"
+],
+[
+"adim",
+62,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"tirman"
+],
+[
+"adim",
+22,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"tirman2"
+],
+[
+"adim",
+75,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"bindiler"
+],
+[
+"adim",
+70,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+300,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga"
+],
+[
+"adim",
+500,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga2"
+],
+[
+"olc",
+"s",
+"return [Z.k941.faz,Z.k941.dalga,Z.k941.dus,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+],
+[
+"ev",
+"for(const e of Z.enemies)if(!e.dead){e.hp=0;killEnemy(e);}Z.k941.kuy=[];Z.k941.dalga=4;1"
+],
+[
+"adim",
+60,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"son"
+]
+]
+},
+"kf_masa": {
+"ekran": "masa",
+"dur": 600,
+"sv": 40,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"kafes",
+34
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"inis"
+],
+[
+"adim",
+55,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"durdu"
+],
+[
+"adim",
+62,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"tirman"
+],
+[
+"adim",
+22,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"tirman2"
+],
+[
+"adim",
+75,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"bindiler"
+],
+[
+"adim",
+70,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+300,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga"
+],
+[
+"adim",
+500,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga2"
+],
+[
+"olc",
+"s",
+"return [Z.k941.faz,Z.k941.dalga,Z.k941.dus,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+],
+[
+"ev",
+"for(const e of Z.enemies)if(!e.dead){e.hp=0;killEnemy(e);}Z.k941.kuy=[];Z.k941.dalga=4;1"
+],
+[
+"adim",
+60,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"son"
+]
+],
+"kapali": 1
+},
+"ck_tel": {
+"ekran": "tel",
+"dur": 600,
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"coken",
+8
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"bas"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"adim",
+150,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const C=Z.m943,m=C.D[Math.floor(P.z)*Z.W+Math.floor(P.x)];const k=C.yol.find(q=>C.D[q]>=m+1.2);if(k!=null){const x=k%Z.W+.5,z=((k/Z.W)|0)+.5,d=Math.hypot(x-P.x,z-P.z)||1,v=.11;INP.mv.x=(x-P.x)/d;INP.mv.z=(z-P.z)/d;P.face=Math.atan2(x-P.x,z-P.z);moveEnt(P,(x-P.x)/d*Math.min(d,v),(z-P.z)/d*Math.min(d,v),.3);}}"
+],
+[
+"kare",
+"kos1"
+],
+[
+"adim",
+150,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const C=Z.m943,m=C.D[Math.floor(P.z)*Z.W+Math.floor(P.x)];const k=C.yol.find(q=>C.D[q]>=m+1.2);if(k!=null){const x=k%Z.W+.5,z=((k/Z.W)|0)+.5,d=Math.hypot(x-P.x,z-P.z)||1,v=.10;INP.mv.x=(x-P.x)/d;INP.mv.z=(z-P.z)/d;P.face=Math.atan2(x-P.x,z-P.z);moveEnt(P,(x-P.x)/d*Math.min(d,v),(z-P.z)/d*Math.min(d,v),.3);}}"
+],
+[
+"kare",
+"kos2"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"yakala"
+],
+[
+"olc",
+"s",
+"return [Z.m943.mesafe,Z.m943.on,Z.m943.tut,ARA940.S.hata,renderer.info.render.calls]"
+],
+[
+"adim",
+900,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const C=Z.m943,m=C.D[Math.floor(P.z)*Z.W+Math.floor(P.x)];const k=C.yol.find(q=>C.D[q]>=m+1.2);if(k!=null){const x=k%Z.W+.5,z=((k/Z.W)|0)+.5,d=Math.hypot(x-P.x,z-P.z)||1,v=.16;INP.mv.x=(x-P.x)/d;INP.mv.z=(z-P.z)/d;P.face=Math.atan2(x-P.x,z-P.z);moveEnt(P,(x-P.x)/d*Math.min(d,v),(z-P.z)/d*Math.min(d,v),.3);}}"
+],
+[
+"kare",
+"son"
+],
+[
+"olc",
+"s2",
+"return [Z.m943.vardi,Z.m943.mesafe,Z.m943.son]"
+]
+],
+"kapali": 1
+},
+"ck_masa": {
+"ekran": "masa",
+"dur": 600,
+"sv": 50,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"coken",
+57
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"bas"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"adim",
+150,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const C=Z.m943,m=C.D[Math.floor(P.z)*Z.W+Math.floor(P.x)];const k=C.yol.find(q=>C.D[q]>=m+1.2);if(k!=null){const x=k%Z.W+.5,z=((k/Z.W)|0)+.5,d=Math.hypot(x-P.x,z-P.z)||1,v=.11;INP.mv.x=(x-P.x)/d;INP.mv.z=(z-P.z)/d;P.face=Math.atan2(x-P.x,z-P.z);moveEnt(P,(x-P.x)/d*Math.min(d,v),(z-P.z)/d*Math.min(d,v),.3);}}"
+],
+[
+"kare",
+"kos1"
+],
+[
+"adim",
+150,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const C=Z.m943,m=C.D[Math.floor(P.z)*Z.W+Math.floor(P.x)];const k=C.yol.find(q=>C.D[q]>=m+1.2);if(k!=null){const x=k%Z.W+.5,z=((k/Z.W)|0)+.5,d=Math.hypot(x-P.x,z-P.z)||1,v=.10;INP.mv.x=(x-P.x)/d;INP.mv.z=(z-P.z)/d;P.face=Math.atan2(x-P.x,z-P.z);moveEnt(P,(x-P.x)/d*Math.min(d,v),(z-P.z)/d*Math.min(d,v),.3);}}"
+],
+[
+"kare",
+"kos2"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"yakala"
+],
+[
+"olc",
+"s",
+"return [Z.m943.mesafe,Z.m943.on,Z.m943.tut,ARA940.S.hata,renderer.info.render.calls]"
+],
+[
+"adim",
+900,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const C=Z.m943,m=C.D[Math.floor(P.z)*Z.W+Math.floor(P.x)];const k=C.yol.find(q=>C.D[q]>=m+1.2);if(k!=null){const x=k%Z.W+.5,z=((k/Z.W)|0)+.5,d=Math.hypot(x-P.x,z-P.z)||1,v=.16;INP.mv.x=(x-P.x)/d;INP.mv.z=(z-P.z)/d;P.face=Math.atan2(x-P.x,z-P.z);moveEnt(P,(x-P.x)/d*Math.min(d,v),(z-P.z)/d*Math.min(d,v),.3);}}"
+],
+[
+"kare",
+"son"
+],
+[
+"olc",
+"s2",
+"return [Z.m943.vardi,Z.m943.mesafe,Z.m943.son]"
+]
+]
+},
+"zf_tel": {
+"ekran": "tel",
+"dur": 600,
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"zifiri",
+13
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"kara"
+],
+[
+"ev",
+"const c=Z.k942.can[0];P.x=c.x;P.z=c.z+1.5;P.face=Math.PI;1"
+],
+[
+"adim",
+6,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"ev",
+"nearestInter().act();1"
+],
+[
+"adim",
+22,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"dalga1"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"dalga2"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"dalga3"
+],
+[
+"ev",
+"const c=Z.k942.can[2]||Z.k942.can[1];P.x=c.x;P.z=c.z+1.5;1"
+],
+[
+"adim",
+10,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"ev",
+"nearestInter().act();1"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"oda"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"olc",
+"s",
+"return [Z.k942.cal,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+]
+]
+},
+"zf_masa": {
+"ekran": "masa",
+"dur": 600,
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"zifiri",
+21
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"kara"
+],
+[
+"ev",
+"const c=Z.k942.can[0];P.x=c.x;P.z=c.z+1.5;P.face=Math.PI;1"
+],
+[
+"adim",
+6,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"ev",
+"nearestInter().act();1"
+],
+[
+"adim",
+22,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"dalga1"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"dalga2"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"dalga3"
+],
+[
+"ev",
+"const c=Z.k942.can[2]||Z.k942.can[1];P.x=c.x;P.z=c.z+1.5;1"
+],
+[
+"adim",
+10,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"ev",
+"nearestInter().act();1"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"oda"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"olc",
+"s",
+"return [Z.k942.cal,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+]
+],
+"kapali": 1
+},
+"vg_tel": {
+"ekran": "tel",
+"dur": 600,
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"vagon",
+16
+],
+[
+"sanal"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"bas"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"ev",
+"window.vk=0;1"
+],
+[
+"adim",
+150,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"makas"
+],
+[
+"adim",
+140,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol"
+],
+[
+"adim",
+300,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol2"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol3"
+],
+[
+"ev",
+"Z.k944.cevir();1"
+],
+[
+"adim",
+130,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol4"
+],
+[
+"olc",
+"s",
+"return [Z.k944.faz,Z.k944.t,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+],
+[
+"adim",
+1500,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"son"
+],
+[
+"olc",
+"s2",
+"return [Z.k944.faz,Z.k944.yol]"
+]
+],
+"kapali": 1
+},
+"vg_masa": {
+"ekran": "masa",
+"dur": 600,
+"sv": 40,
+"adimlar": [
+[
+"basla"
+],
+[
+"kasaba"
+],
+[
+"olay",
+"vagon",
+46
+],
+[
+"sanal"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"bas"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"ev",
+"window.vk=0;1"
+],
+[
+"adim",
+150,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"makas"
+],
+[
+"adim",
+140,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol"
+],
+[
+"adim",
+300,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol2"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol3"
+],
+[
+"ev",
+"Z.k944.cevir();1"
+],
+[
+"adim",
+130,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"yol4"
+],
+[
+"olc",
+"s",
+"return [Z.k944.faz,Z.k944.t,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+],
+[
+"adim",
+1500,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"son"
+],
+[
+"olc",
+"s2",
+"return [Z.k944.faz,Z.k944.yol]"
+]
+]
+}
+}
