@@ -3,7 +3,7 @@ on:
   push:
     branches: ['claude/kemik-mahkemesi-865']
 concurrency:
-  group: mahkeme865-${{ github.ref }}
+  group: mahkeme865-${{ github.sha }}
   cancel-in-progress: true
 permissions:
   contents: read

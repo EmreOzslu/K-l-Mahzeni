@@ -104,15 +104,15 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
   const kf=new Ag();kf.ek(KF,mt(0,0,0),KE,0);
   return S.G={yapi:Y.geo(),kol:K.geo(),kefe:Q.geo(),tok:TK.geo(),kafa:kf.geo()};}
  /* ---- yer: oyuncunun hemen kuzeyi, iki ölçekten sığanı; kaburgalar ve arka sıra duvara girebilir ---- */
- function yer(z){const cx=Math.floor(P.x),cy=Math.floor(P.z),dolu=[];for(const b of z.brk||[])if(!b.dead)dolu.push([b.x,b.z,b.br?.2:.45]);for(const i of z.inter||[])if(!i.used&&!i.hidden)dolu.push([i.x,i.z,.9]);
-  for(const o of[1,.86]){const w=2.9*o,k=2.85*o,g=1.95*o;let en=null,ep=99;for(let v=-8;v<=5;v++)for(let u=-6;u<=6;u++){const x=cx+u+.5,y=cy+v+.5,p=Math.hypot(x-P.x,y+1.6-P.z);if(p>=ep||p>7)continue;let ok=1;for(let j=Math.floor(y-k);j<=Math.floor(y+g)&&ok;j++)for(let i=Math.floor(x-w);i<=Math.floor(x+w);i++)if(cellAt(z,i,j)!==0){ok=0;break;}
+ function yer(z){const cx=Math.floor(P.x),cy=Math.floor(P.z),dolu=[],d7=z.ds767&&z.ds767.o,K7=d7&&d7.kalp,K7r=K7?(d7.kr||2.4)+5.5:0;/* katın anıtına yanaşmaz */for(const b of z.brk||[])if(!b.dead)dolu.push([b.x,b.z,b.br?.2:.45]);for(const i of z.inter||[])if(!i.used&&!i.hidden)dolu.push([i.x,i.z,.9]);
+  for(const o of[1,.86]){const w=2.9*o,k=2.85*o,g=1.95*o;let en=null,ep=99;for(let v=-8;v<=5;v++)for(let u=-6;u<=6;u++){const x=cx+u+.5,y=cy+v+.5,p=Math.hypot(x-P.x,y+1.6-P.z);if(p>=ep||p>7||K7&&Math.hypot(x-K7[0],y-K7[1])<K7r)continue;let ok=1;for(let j=Math.floor(y-k);j<=Math.floor(y+g)&&ok;j++)for(let i=Math.floor(x-w);i<=Math.floor(x+w);i++)if(cellAt(z,i,j)!==0){ok=0;break;}
     if(!ok)continue;const h=gY10(x,y)||0;for(const[a,b]of[[-w,0],[w,0],[0,-k],[0,g]])if(Math.abs((gY10(x+a,y+b)||0)-h)>.14){ok=0;break;}if(!ok)continue;for(const q of dolu)if(Math.abs(q[0]-x)<w+q[2]*.3&&q[1]>y-k-q[2]*.3&&q[1]<y+g){ok=0;break;}if(!ok||!losClear(P.x,P.z,x,y+.9))continue;ep=p;en={x,y,o};}
    if(en)return en;}
   return null;}
  /* ---- ruh gövdesi: oyunun kendi düşmanı, sayımdan hemen çıkar ---- */
  function beden(t,x,z,sc,el,yon){let e=null;const Lz=Z.lights&&Z.lights.length;try{e=spawnEnemy(Z,t,x,z,0,{summon:1,xpm:0});}catch(q){console.warn('866',q);}if(!e)return null;
-  const i=Z.enemies.indexOf(e);if(i>=0)Z.enemies.splice(i,1);e.dead=9;const r=e.rig,m=mat(1);if(Lz!=null&&Z.lights.length>Lz)Z.lights.length=Lz;
-  if(r.root.parent)r.root.parent.remove(r.root);const at=[];r.root.traverse(q=>{if(q.isSprite||q.isLine||q.isPoints||q.isLight){at.push(q);return;}if(!q.isMesh)return;const mm=Array.isArray(q.material)?q.material[0]:q.material;if(q===e.bar||mm===blobMat||q.userData.ol||q.userData.ol17||mm.side===THREE.BackSide||q.geometry===FXG.ring||q.geometry===FXG.plane||mm.transparent&&mm.depthWrite===false||mm.visible===false){at.push(q);return;}q.material=m;q.castShadow=q.receiveShadow=false;q.frustumCulled=false;});
+  if(typeof FPS17!=='undefined'&&FPS17.rigs){const q=FPS17.rigs.indexOf(e.rig);if(q>=0)FPS17.rigs.splice(q,1);}const i=Z.enemies.indexOf(e);if(i>=0)Z.enemies.splice(i,1);e.dead=9;const r=e.rig,m=mat(1);if(Lz!=null&&Z.lights.length>Lz)Z.lights.length=Lz;
+  if(r.root.parent)r.root.parent.remove(r.root);const at=[];r.root.traverse(q=>{if(q.isSprite||q.isLine||q.isPoints||q.isLight){at.push(q);return;}if(!q.isMesh)return;const mm=Array.isArray(q.material)?q.material[0]:q.material;if(q===e.bar||mm===blobMat||q.userData.ol&&!q.userData.sk17||q.userData.ol17||mm.side===THREE.BackSide||q.geometry===FXG.ring||q.geometry===FXG.plane||mm.transparent&&mm.depthWrite===false||mm.visible===false){at.push(q);return;}q.material=m;q.userData.dyn17=q.userData.own=1;q.castShadow=q.receiveShadow=false;q.frustumCulled=false;});
   for(const q of at)if(q.parent)q.parent.remove(q);const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yon;g.scale.setScalar(sc);r.root.position.set(0,0,0);r.yaw.rotation.y=0;g.add(r.root);r.root.userData.keep12=1;
   m.uniforms.el.value.set(...(ELR[el]||ELR.phys));let bo=1.9;try{const b=new THREE.Box3().setFromObject(r.root);bo=cl(b.max.y-b.min.y,.7,3.2);}catch(q){}
   return{e,r,m,g,x,z,bo,k:0,c:0,f:Math.random()*9,an:0};}
@@ -123,7 +123,7 @@ void main(){vec3 N=normalize(vN),E=normalize(vE);if(!gl_FrontFacing)N=-N;vec3 L=
   /* jüri: her ölüye bir kafatası */
   const n=Math.min(LOW?24:44,Math.max(10,J.n)),I=S.ju=new THREE.InstancedMesh(G.kafa,mat(0),n);I.material.uniforms.hl.value=.15;I.frustumCulled=false;const D=new THREE.Object3D();let i=0;
   for(let q=0;i<n&&q<48;q++){const e=q%2?1:-1,j=Math.floor(q/2)%3,s=Math.floor(q/6),v=s<8?s:7,x=e*(1.68+v*.30+(j%2)*.13),z=-2.22-j*.40+(v*.30-.1)*.30;D.position.set(x,.29+j*.27+.03*Math.sin(q*7),z);D.rotation.set(.16+.10*Math.sin(q*3),Math.atan2(-x,1.6-z)*.9+.22*Math.sin(q*5),.10*Math.sin(q*11));D.scale.setScalar(.155+.022*Math.sin(q*13));D.updateMatrix();I.setMatrixAt(i++,D.matrix);}
-  I.count=i;g.add(I);Z.group.add(g);try{S.de=decal(TEX.scorch,J.x,J.zz-.6*o,7.4*o,0xffffff,.55,1e9,false,Z);}catch(e){}
+  I.count=i;g.add(I);g.userData.keep12=g.userData.dyn=g.userData.dyn17=1;g.traverse(q=>{q.userData.keep12=q.userData.dyn=q.userData.dyn17=1;});scene.add(g);try{S.de=decal(TEX.scorch,J.x,J.zz-.6*o,7.4*o,0xffffff,.55,1e9,false,Z);}catch(e){}
   /* gövdeler teker teker doğar: kare başına bir */
   S.kuy=[()=>S.yg=koy(J.j.t,0,-2.72,1.18,J.j.e,0,3)];J.W.forEach((w,q)=>S.kuy.push(()=>koy(w.t,YER[q][0],YER[q][1],.94,w.el,YER[q][2],q)));S.bk=.55;ses('yuksel');shake(.22);}
  function koy(t,x,z,sc,el,yon,no){const o=S.J.ol,f=beden(t,x,z,1,el,yon);if(!f)return null;const hd=no===3?1.7:1.62,q=cl(hd/f.bo,.62,1.3)*sc;f.g.scale.setScalar(q);f.g.position.y=no===3?.92:0;f.no=no;f.boy=f.bo*q*o;f.m.uniforms.boy.value=f.boy;f.m.uniforms.y0.value=S.h+(no===3?.92*o-.15*f.boy:0);S.g.add(f.g);S.L.push(f);return f;}
