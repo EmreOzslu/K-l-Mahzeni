@@ -4,7 +4,7 @@
    Bekleyen köşe: duvarın içine giren kısmı duvar örter. LOW ve FGOV ≥3'te kapalı. Kapatma: SET.golge691=false, ?c691=0. */
 const GOLGE691=(()=>{
  const off=/[?&]c691=0\b/.test(location.search),MAX=40,S={m:null,z:null,t:0,L:[],A:[],n:0,err:0};
- const on=()=>!off&&!LOW&&CEHRE678.on()&&SET.golge691!==false&&FGOV.lv<3;
+ const on=()=>!off&&!LOW&&CEHRE678.on()&&SET.golge691!==false&&!(typeof GLG831!=='undefined'&&GLG831.acik())&&FGOV.lv<3;
  function kur(){
   const g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1,1,1);g.index=q.index;g.attributes.position=q.attributes.position;
   S.a=new Float32Array(MAX*4);S.b=new Float32Array(MAX*4);S.ia=new THREE.InstancedBufferAttribute(S.a,4);S.ib=new THREE.InstancedBufferAttribute(S.b,4);S.c=new Float32Array(MAX*2);S.ic=new THREE.InstancedBufferAttribute(S.c,2);

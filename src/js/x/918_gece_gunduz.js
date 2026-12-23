@@ -1,13 +1,13 @@
 /* 918 · Kasabada gece ve gündüz (gece 10/10): halkın günlük programını süren saat (clk29, 24 dk'lık gün) artık gökte de görünür.
- Şafak ve akşam: sıcak turuncu ışık; gece: mavi, kısık ışık, meşale ve fener havuzları (904) iki kat parlar; öğle: yansız.
+ Şafak ve akşam: sıcak turuncu ışık; gece: sıcak, kısık ışık (Emre mavi süzgeç istemiyor), meşale ve fener havuzları (904) iki kat parlar; öğle: yansız.
  Görüntü 900'ün tek son işlem geçişinde (ek geçiş yok), bulut gölgesi (914) gece söner. Yalnız kasabada; zindan kendi ışığında kalır.
  Geceye geçerken bir kez kısa not ("Kale'ye gece çöktü"), pop-up yığını yok. Kapatma: ?c918=0. */
 const GUN918=(()=>{
  const off=/[?&]c918=0/.test(location.search);
  const S={h:12,ex:1,t:[1,1,1],nt:1,last:'',err:0};
  const T=(a,b)=>typeof T16==='function'?T16(a,b):a;
- const K=[[0,.72,[.8,.87,1.12],2.1],[4.5,.73,[.8,.87,1.1],2.0],[6,.86,[1.14,.9,.74],1.3],[7.5,1,[1.04,.99,.94],1],[12,1.03,[1,1,1],1],[16.5,1,[1.03,.99,.95],1],
-  [18.5,.88,[1.16,.88,.7],1.35],[20,.78,[.88,.86,1.05],1.8],[21.5,.72,[.8,.87,1.12],2.1],[24,.72,[.8,.87,1.12],2.1]];
+ const K=[[0,.72,[1.06,.95,.80],2.1],[4.5,.73,[1.06,.95,.80],2.0],[6,.86,[1.14,.9,.74],1.3],[7.5,1,[1.04,.99,.94],1],[12,1.03,[1,1,1],1],[16.5,1,[1.03,.99,.95],1],
+  [18.5,.88,[1.16,.88,.7],1.35],[20,.78,[1.08,.94,.78],1.8],[21.5,.72,[1.06,.95,.80],2.1],[24,.72,[1.06,.95,.80],2.1]];
  function at(h){for(let i=1;i<K.length;i++)if(h<=K[i][0]){const a=K[i-1],b=K[i],u=(h-a[0])/(b[0]-a[0]||1),s=u*u*(3-2*u);
    return [a[1]+(b[1]-a[1])*s,[0,1,2].map(j=>a[2][j]+(b[2][j]-a[2][j])*s),a[3]+(b[3]-a[3])*s];}return [1,[1,1,1],1];}
  const vakit=h=>h<5||h>=21?'gece':h<7.5?'safak':h<18.5?'gun':'aksam';

@@ -9,7 +9,7 @@ const UCURUM692=(()=>{
  const off=/[?&]c692=0\b/.test(location.search),S={z:null,g:null,L:[],K:[],px:1e9,pz:0,err:0,n:0},MAXK=[34,22,30];
  const on=()=>!off&&!LOW&&SET.ucurum692!==false;
  /* diyar başına: sis (derinin rengi), taş, pencere */
- const TON={mahzen:[[.058,.029,.0125],[.058,.042,.028],[1.15,.45,.12]],bahce:[[.04,.036,.015],[.038,.036,.024],[.95,.52,.14]],buz:[[.046,.04,.034],[.048,.046,.042],[1.1,.56,.22]],kor:[[.066,.016,.005],[.045,.024,.017],[1.4,.32,.06]],bosluk:[[.047,.029,.034],[.04,.032,.038],[1,.42,.24]]};/* doğrusal renk */
+ const TON={mahzen:[[.030,.0145,.006],[.058,.042,.028],[1.15,.45,.12]],bahce:[[.04,.036,.015],[.038,.036,.024],[.95,.52,.14]],buz:[[.046,.04,.034],[.048,.046,.042],[1.1,.56,.22]],kor:[[.066,.016,.005],[.045,.024,.017],[1.4,.32,.06]],bosluk:[[.047,.029,.034],[.04,.032,.038],[1,.42,.24]]};/* doğrusal renk */
  const U={t:{value:0},sis:{value:new THREE.Color()},tas:{value:new THREE.Color()},pen:{value:new THREE.Color()},gz:{value:new THREE.Vector4(0,0,0,0)}};
  const hx=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
  /* ---------- örgü kurucu ---------- */
@@ -81,10 +81,11 @@ const UCURUM692=(()=>{
   const ic=o=>{const dx=Math.abs(o.x-P.x),dz=o.z-P.z,u=20-o.h-dz*.55;return dz<9&&dz>-52&&dx<u*.68+7;};
   /* yakından uzağa: sınır dolarsa ufuktakiler düşer */const sr=(a,b)=>b.z-a.z;for(const o of S.L.filter(ic).sort(sr))ko(o.t,o,o.s,o.s);for(const o of S.K.filter(ic).sort(sr))ko(2,o,o.l,1);
   S.im.forEach((I,i)=>{I.count=n[i];I.instanceMatrix.needsUpdate=true;I.userData.iv.needsUpdate=true;});S.n=n[0]+n[1]+n[2];S.d.position.set(P.x,-29,P.z-30);}
- const uy=z=>z&&z.kind==='dungeon'&&z.W&&z.grid&&!z.world&&z.group;
+ const uy=z=>z&&z.kind==='dungeon'&&z.W&&z.grid&&!z.world&&z.group&&(z.floor%2===0||!kor832(z));
+ /* 832'nin kor denizi açıksa tek katlar onun, çift katlar şehrin */const kor832=z=>typeof UCR832!=='undefined'&&SB830.acik(832)&&SB830.on()&&SB830.zindan(z);
  {const _b=buildTiles;buildTiles=function(z){const r=_b.apply(this,arguments);if(on()&&uy(z))z.hh671=1;/* 671'in taslağı kurulmasın */return r;};}
  XTICK.push(dt=>{if(!uy(Z)||!on()||S.err)return;
   try{if(S.z!==Z)kur(Z);U.t.value+=dt;if(U.t.value>3000)U.t.value=0;const c=FGOV.lv;if(S.lv!==c||Math.abs(P.x-S.px)+Math.abs(P.z-S.pz)>5){S.lv=c;sec();}
   }catch(e){S.err=1;console.warn('c692',e);if(S.g)S.g.visible=false;ort(Z,true);}});
- return {S,U,on,GL,orgu:()=>[kule(),katedral(),kopru()]};
+ return {S,U,on,GL,sehir:z=>!!(on()&&!S.err&&uy(z)),orgu:()=>[kule(),katedral(),kopru()]};
 })();

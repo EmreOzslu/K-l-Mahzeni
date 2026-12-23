@@ -41,10 +41,10 @@ const ISLAK697=(()=>{
   g.position.set(x,0,z);g.userData.terFixed285=1;TOWN.group.add(g);S.kx=x;S.kz=z;}
  XTICK.push(dt=>{if(S.err||!Z||!P||MODE!=='play'){if(S.m)S.m.visible=false;return;}
   try{const a=yn();U.t.value+=dt;if(U.t.value>2000)U.t.value=0;
-   if(Z===TOWN&&S.ky===null&&on()&&typeof K21!=='undefined'&&K21.on)kuyu();
+   if(Z===TOWN&&S.ky===null&&on()&&!(typeof KUY837!=='undefined'&&SB830.acik(837)&&SB830.on())&&typeof K21!=='undefined'&&K21.on)kuyu();
    if(S.ky)S.ky.visible=Math.abs(P.x-S.kx)<30&&Math.abs(P.z-S.kz)<30;
    if(!a||!Z.grid){if(S.m)S.m.visible=false;return;}if(!S.m)kur();S.t-=dt;
-   if(S.z!==Z){S.z=Z;izKur(Z);S.t=0;U.gu.value=Z.kind==='town'?1.15:.8;U.yg.value=Z.kind==='town'?1:0;}
+   if(S.z!==Z){S.z=Z;izKur(Z);S.t=0;const hv=typeof HAVUZ904!=='undefined'?.62:1;U.gu.value=(Z.kind==='town'?1.15:.8)*hv;U.yg.value=Z.kind==='town'?1:0;}
    if(S.t<=0||Math.abs(P.x-S.px)+Math.abs(P.z-S.pz)>4){S.t=1;sec();}S.m.visible=S.n>0;
   }catch(e){S.err=1;console.warn('c697',e);if(S.m)S.m.visible=false;}});
  return {S,U,on};
