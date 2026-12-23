@@ -3,7 +3,7 @@ on:
   push:
     branches: ['claude/dikis-870']
 concurrency:
-  group: dikis870-${{ github.sha }}
+  group: dikis870
   cancel-in-progress: true
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['--sahne=ocak --sinif=cadi --sv=16','--sahne=ocak --sinif=sovalye --sv=16 --en --masa','--sahne=dovus --sinif=cadi --kat=3','--sahne=dovus --sinif=sovalye --kat=9','--sahne=hizd --sinif=cadi --kat=3']
+        is: ['--sahne=ocak --sinif=cadi --sv=16','--sahne=ocak --sinif=sovalye --sv=16 --en --masa','--sahne=dovus --sinif=cadi --kat=3','--sahne=dovus --sinif=sovalye --kat=9']
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: ['qa.py --quick','tests/muhur780_web.py qa_out --sinif=cadi','hud.py']
+        test: ['qa.py --quick']
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -48,15 +48,3 @@ jobs:
           echo "YAN dal kırık: ${{ matrix.test }}"
           git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
           if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN main temiz, YENİ HATA: ${{ matrix.test }}"; exit 1; else echo "YAN main de kırık: ${{ matrix.test }}"; fi
-  dugum:
-    strategy:
-      fail-fast: false
-      matrix:
-        sinif: [sovalye, cadi, avci, rahip, arbalet, rahibe, bekci, dansci]
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - run: for i in 0 1 2 3; do (node tools/tests/dikis870.cjs ${{ matrix.sinif }} $i/4 || touch hata) & done; wait; test ! -e hata

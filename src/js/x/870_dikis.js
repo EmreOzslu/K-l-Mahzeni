@@ -74,11 +74,14 @@ const DIKIS870=(()=>{
     /* kaynakların soluğu da harcanır: aynı beceri iki tuştan üst üste atılmaz */
     P.cds[q.a]=Math.max(q.a0,kd(q.a));if(P.cds[q.a]>q.a0)P.cdMax[q.a]=P.cds[q.a];const b0=P.cds[q.b]||0,b1=kd(q.b);if(b1>b0){P.cds[q.b]=b1;P.cdMax[q.b]=b1;}S.at++;}
    else P.cds[q.a]=q.a0;}};
+ /* 865 Kemik Mahkemesi: kullanım taşıyana değil dikişe yazılır; kaynağı mühürlü dikiş de susar */
+ const muhurlu=k=>typeof MAH865!=='undefined'&&MAH865.uyar(k),sayac=(a,k)=>{try{const c=typeof MAH865!=='undefined'&&P.mah865&&P.mah865.r&&P.mah865.r.c;if(c&&c[a]>0){c[k]=(c[k]||0)+1;if(--c[a]<1)delete c[a];}}catch(e){}};
  if(AK){
   ON.add('preSkill',i=>{if(AT)birak(false);const k=P&&P.load&&P.load[i];if(!mi(k)||!SKILLS[k]||!Z||Z.kind==='town'||P.cds[k]>0||P.busy>0||P.dead)return;
-   const[a,b]=ayir(k),A=_si(a),B=_si(b);AT={i,k,a,b,p:P,n:P.load.length,a0:P.cds[a]||0,bedel:Math.round((A.cost+B.cost)*.85),acik:1,ip:iplik(k,A,B)};P.cds[a]=0;P.load[i]=a;P.load.push(k);/* 773 paketi yuvadaki anahtardan tanır */},1e6,'dikis870');
+   const[a,b]=ayir(k),mu=muhurlu(a)?a:muhurlu(b)?b:null;if(mu){P.cds[k]=P.cdMax[k]=1;msg(T16('Dikişin yarısı mühürlü: ','Half of the stitch is sealed: ')+'<b>'+esc(SKILLS[mu].n)+'</b>');return;}
+   const A=_si(a),B=_si(b);AT={i,k,a,b,p:P,n:P.load.length,a0:P.cds[a]||0,bedel:Math.round((A.cost+B.cost)*.85),acik:1,ip:iplik(k,A,B)};P.cds[a]=0;P.load[i]=a;P.load.push(k);/* 773 paketi yuvadaki anahtardan tanır */},1e6,'dikis870');
   ON.add('postSkill',(i,r)=>{if(!AT||AT.i!==i)return;if(!r)birak(false);},-1e6,'dikis870');
-  ON.add('skill',i=>{if(AT&&AT.i===i){const ip=AT.ip;birak(true);ip.basla();}},-1e6,'dikis870');
+  ON.add('skill',i=>{if(AT&&AT.i===i){const{ip,k,a}=AT;birak(true);ip.basla();sayac(a,k);}},-1e6,'dikis870');
   XTICK.push(()=>{if(AT)birak(false);if(CIFT.length)cift();if(IZ.length||izM&&izM.count)izle();});
  }
 
