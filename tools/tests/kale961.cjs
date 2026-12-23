@@ -28,5 +28,14 @@ const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname
   j("P.x=5;P.z=45");await S.kos(1500);assert.equal(j("return P.vit964.g.length"),4,'yeni cam görülene dek bekler');j("P.x=50;P.z=21");await S.kos(1800);assert.equal(j("return P.vit964.g.length"),5);
   const r=j("const a=ST.maxHp;const no=VIT964.al(4),ok=VIT964.al(0);return [no,ok,ST.maxHp>a]");assert.deepEqual(r,[false,true,true],'yalnız yanan camın ışığı alınır');
   await S.kat(3,9);assert.equal(j("return P.vit964.isik.n"),3);await S.kat(4,9);await S.kat(5,9);assert.equal(j("return P.vit964.isik.n"),1);await S.kat(6,9);assert.equal(j("return P.vit964.isik"),null,'ışık üç kat sürer');await S.kasaba();});
+ await bol('silah',async()=>{await S.kat(7,9);await S.kos(600);
+  const r=j(`const H=HUY965,it=P.eq.weapon;it.rar=1;delete it.hz965;const ol=n=>{for(let i=0;i<n;i++)ON.emit('kill',{x:P.x,z:P.z,t:'zombie',rar:0});};ol(29);const a=!!it.hz965;ol(1);const b=!!it.hz965&&H.AD.includes(it.hz965.n)&&[...Array(400)].every((_,i)=>{const o={id:'g'+i*7919};H.uyan(o);return H.AD.includes(o.hz965.n)&&H.HY[o.hz965.h];}),h=it.hz965;const m=()=>{calcStats();return ST.dmgMul||1;};
+   h.h='kan';H.S.it=it;H.S.id=it.id;H.dile('yakin');ol(9);const c=[h.w.c,h.y];ol(1);const d=[h.w,h.y,h.s];H.kus();const k=[h.kus,h.y];ol(20);const f=h.kus;
+   const son={};for(const i in H.DL){h.h=H.DL[i].h;h.w=null;h.son=null;h.kus=0;H.dile(i);son[i]=!!h.w&&h.w.g>0&&H.DL[i].t(h.w).length>8;}h.w=null;
+   h.h='kib';H.dile('temiz');ol(4);const t0=h.w.c;ON.reduce('hurt',5,{});const t1=h.w.c;h.w=null;H.dile('iksirsiz');H.ilerle(H.DL.iksirsiz.tick(.2,h.w));ol(3);P.fl[0]--;H.ilerle(H.DL.iksirsiz.tick(.2,h.w));const x=h.w.c;h.w=null;h.h='kor';H.dile('mola');H.ilerle(3);const y=h.w.c;h.w=null;
+   return{a,b,c,d,k,f,son,t0,t1,x,y,ip:tipHTML(it).includes('hz965t')}`);
+  assert.deepEqual([r.a,r.b],[false,true],'30 düşmanda uyanır');assert.deepEqual(r.c,[9,0]);assert.deepEqual(r.d,[null,1,1],'dilek yapılınca bağ artar');assert.deepEqual(r.k,[20,0],'küsünce bağ düşer');assert.equal(r.f,0,'20 düşman sonra affeder');for(const k in r.son)assert.ok(r.son[k],k+' dileği kurulur');assert.deepEqual([r.t0,r.t1,r.x],[4,0,0],'hasar ve iksir baştan saydırır');assert.ok(r.ip);
+  j("const h=P.eq.weapon.hz965;h.h='obu';h.w=null;h.kus=0;h.y=3;HUY965.dile('tabak')");await S.kat(8,9);assert.equal(j("return P.eq.weapon.hz965.w.k"),1);await S.kat(9,9);assert.deepEqual(j("const h=P.eq.weapon.hz965;return [h.w,h.kus,h.y]"),[null,20,2],'iki katta yapılmazsa küser');
+  assert.equal(j("const h=P.eq.weapon.hz965;h.kus=0;h.y=5;calcStats();const f=XSTAT.length;let s=0;for(const g of XSTAT)try{g((k,v)=>{if(k==='allMore'&&v===10)s=1;});}catch(e){}return s"),1,'beş bağ %10');await S.kasaba();});
  assert.deepEqual([...new Set(S.err.slice(h0))],[],'sayfa hatası yok');console.log('961 kale paketi geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
