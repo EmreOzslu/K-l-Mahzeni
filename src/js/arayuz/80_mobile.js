@@ -49,8 +49,9 @@ function sT9(){if(!document.body.classList.contains('mh9'))return;const t=$('#sT
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{sT9();llFit();}catch(e){}return r;};}
 setInterval(sT9,1500);setTimeout(sT9,400);
 /* savaş tuşlarının üstüne düşen dünya etiketleri soluklaşır */
-setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;top=Math.min(top,r.top);left=Math.min(left,r.left);}
- for(const l of document.querySelectorAll('#labels .lbl')){const r=l.getBoundingClientRect();l.classList.toggle('dim9',r.right>left-10&&r.bottom>top-10);}},250);
+setInterval(()=>{if(!document.body.classList.contains('mh9'))return;const E=document.querySelectorAll('#labels .lbl');if(!E.length)return;let top=1e9,left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;top=Math.min(top,r.top);left=Math.min(left,r.left);}
+ /* önce hepsi okunur, sonra yalnız değişen yazılır: aralarda yerleşim yeniden hesaplanmaz */const V=[];for(const l of E){const r=l.getBoundingClientRect();V.push(r.right>left-10&&r.bottom>top-10);}
+ for(let i=0;i<V.length;i++)if(E[i].classList.contains('dim9')!==V[i])E[i].classList.toggle('dim9',V[i]);},250);
 /* mobil bildirim şeridi: satırlar yavaş akar, ~10 sn kalır, üstte yumuşakça silinir */
 {const _ll=llPush;llPush=function(h){if(!document.body.classList.contains('mh9'))return _ll.apply(this,arguments);try{const d=document.createElement('div');d.className='ll ll9';d.innerHTML=h;LLOG.appendChild(d);
  while(LLOG.children.length>14)LLOG.removeChild(LLOG.firstChild);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),900);},10000);}catch(e){}};}
