@@ -112,3 +112,10 @@ if SAHNE=='dipteki':
         ev("DIP839.S.el=null;if(!DIP839.S.a)DIP839.S.a=DIP839.S.ank[0];DIP839.S.t=6;DIP839.S.vur=9;DIP839.uzat(0,P.x+1.5,P.z);for(let i=0;i<4;i++)dogur(ACTS[Z.act].mobs[0],1.5+Math.sin(i*1.6)*1.2,Math.cos(i*1.6)*1.2,{don:1});1");K=[]
         for i in range(9): ev("adim(9,()=>{temiz();tam();});1");K.append((f'{(i+1)*.3:.1f}',kare()))
         levha(f'k{kat}_el',K);coz()
+if SAHNE=='vorhyakin':
+    # Vorh'a yakın çekim: taç, kalkan, gövde. Kamera elle konur.
+    kat_git(katlar[0]);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+6);return 1"%json.dumps(LOAD))
+    ev("adim(70,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=9;});1")
+    print('VORH',json.dumps(fn("const b=Z.bossE,h=b.rig.head,o=[],v=new THREE.Vector3();h.getWorldPosition(v);const t=m=>{let g=1,q=m;while(q){if(!q.visible)g=0;q=q.parent;}return g;};b.rig.root.traverse(m=>{if(m.isMesh)o.push([m.name,m.isSkinnedMesh?1:0,t(m),m.geometry.type,m.geometry.attributes.position.count,m.material.type,m.material.color&&m.material.color.getHexString(),m.parent===h?'bas':m.parent.name||'',m.position.toArray().map(x=>+x.toFixed(2)),m.scale.toArray().map(x=>+x.toFixed(2))]);});return{t:b.t,p760:b.rig.p760,bas:v.toArray().map(x=>+x.toFixed(2)),b:[b.x,b.z],bs:h.getWorldScale(new THREE.Vector3()).x,o}"),ensure_ascii=False),flush=True)
+    for i,(a,y,d) in enumerate([(0,.6,3.2),(1.57,.6,3.2),(3.14,.6,3.2),(0,2.6,2.6)]):
+        fn("const b=Z.bossE,v=new THREE.Vector3();b.rig.head.getWorldPosition(v);const f=(b.rig.yaw?b.rig.yaw.rotation.y:0)+%s;camera.position.set(v.x+Math.sin(f)*%s,v.y+%s,v.z+Math.cos(f)*%s);camera.lookAt(v.x,v.y-.2,v.z);camera.updateMatrixWorld();return 1"%(a,d,y,d));tek(f'y{i}')
