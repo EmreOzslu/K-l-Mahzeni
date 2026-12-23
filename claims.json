@@ -358,7 +358,8 @@
       "id": "dot-pol49-report-20261223",
       "paths": [
         "docs/qa/polish49-2026-12-23.md",
-        "tools/tests/critical_regression.cjs"
+        "tools/tests/critical_regression.cjs",
+        "tools/tests/pol49_paired_perf.py"
       ]
     },
     "DOT-POL49-SESSION": {
