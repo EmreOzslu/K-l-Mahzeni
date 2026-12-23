@@ -59,5 +59,6 @@ const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname
   assert.deepEqual(j("const k=TEZ968.S.k;k.tip='cimri';const f=TEZ968.fiyat(k);TEZ968.hamle('sat');return [P.gold-gA===f,P.inv.length,TEZ968.S.raf.length,TEZ968.S.st]"),[true,2,2,'son']);await S.kos(300);
   assert.deepEqual(j("TEZ968.bitir();BOON_OPEN=false;modalClose();return [P.inv.length,TEZ968.S.on,P.tez968.h,TEZ968.S.rig,TEZ968.ac(TEZ968.uygun())]"),[2,0,0,null,false],'satılmayan çantada kalır, günde bir');
   await S.kat(3,9);assert.equal(j("return P.tez968.h"),1,'inişten sonra yeniden açılır');await S.kasaba();});
+ await bol('demirci',async()=>{assert.deepEqual(j("P.gold=5e4;P.mats.demir=99;P.mats.ruh=99;P.mats.kor=99;const r=[pay({gold:100,demir:1}),P.gold,P.mats.demir,pay({g:50}),P.gold,pay({gold:1e9}),P.gold];return r"),[true,49900,98,true,49850,false,49850],'demirci altınla ödenir');});
  assert.deepEqual([...new Set(S.err.slice(h0))],[],'sayfa hatası yok');console.log('961 kale paketi geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
