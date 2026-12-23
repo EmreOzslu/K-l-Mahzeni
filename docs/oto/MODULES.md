@@ -773,6 +773,18 @@
 | `x/808_canli_kapak.js` | 808 · Canlı Kapak: açılış ekranındaki tablo durağan resim değil artık. Şövalyenin pelerini rüzgârda dalgalanır, ışık hüzmesi süzülür, sis kemerlerin arasından geçer, | 14 |
 | `x/809_el.js` | 809 · El: dipteki yalnız bakmaz. İkinci kattan sonra, dövüş kızışınca kuyunun içinden kor çatlaklı dev bir kol yükselir, avucu odanın üstünde bir an asılı kalır, | 13 |
 | `x/810_inis.js` | 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar, | 3 |
+| `x/830_ortak.js` | 830 · Sabah paketi ortak çekirdeği (23 Ara 2026): Mahzen artık bir uçurumun üstünde asılı. | 5 |
+| `x/831_golge.js` | 831 · Gerçek gölge: elindeki meşale ve yanındaki ateşler duvarları, sütunları, düşmanları ve seni aydınlatır; arkaları karanlık kalır, gölgeler sen yürüdükçe döner. | 10 |
+| `x/832_ucurum.js` | 832 · Uçurum: mahzen boşlukta asılı durur. Duvarların dışı aşağı iner, kırık kayaya dönüşür; dipte bölgenin rengiyle akan kor/su/kül denizi, | 12 |
+| `x/833_ates.js` | 833 · Canlı ateş: koni ve top alevlerin yerine kıvrılan, dili kopan alev; çevresinde ısı halesi, yerde titreyen ışık gölü. | 5 |
+| `x/834_mimari.js` | 834 · Mahzen mimarisi: boşluğa bakan kuzey ve yan duvarlar 5 metrelik gotik cepheye döner. Payanda, sivri kemerli kurşunlu cam, kör nişte kukuletalı nöbetçi, uzun duvarda gül pencere, kırık tepe. | 11 |
+| `x/835_iz.js` | 835 · Zemin hatırlar: yerdeki kül örtüsü ayağının altında ezilir, takla ve devrilen beden kürer, patlama yerinde kızgın çatlaklı krater bırakıp soğur. | 8 |
+| `x/836_ucurma.js` | 836 · Uçuruma at: boşluğa yakın düşmana ağır vur ya da takla atıp göm: duvarın üstünden, pencereyse camı kırarak uçurumdan düşer. | 6 |
+| `x/837_kuyu.js` | 837 · Kül Kuyusu: kaledeki pembe tabak yerine gerçek bir ağız. Taş örgü boğaz karanlığa iner, duvarına dolanan basamaklar ve fenerler derinliği söyler, | 7 |
+| `x/838_arena.js` | 838 · Çöken arena: patronun her fazında arenanın dış halkası kızarır, titrer ve uçuruma dökülür. Savaş alanı gerçekten daralır (%62, sonra %45). | 12 |
+| `x/839_dipteki.js` | 839 · Dipteki: mahzeni sırtında taşıyan kül devi. Başına kırık sütunlar saplı, ağzı demir mühürle kapalı. Arada bir kor denizinden doğrulur, gözleri seni izler; | 11 |
+| `x/840_kul.js` | 840 · Külden küle: ölünce beden kor çizgisiyle aşağı doğru küle döner, rüzgârla savrulur; ekran kararıp mühür çatlar, kart sonra gelir. Dirilince aynı kül yerden toplanıp bedeni kurar. | 5 |
+| `x/841_et.js` | 841 · Et ve kumaş: düşman gövdeleri alçı gibi soluk durmasın. Dokunun açık grisi koyulaşır, köşe renginin kendi tonu (kan, küf, kor, is) öne çıkar; | 5 |
 | `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 7 |
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 10 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |

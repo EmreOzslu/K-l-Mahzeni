@@ -6,8 +6,8 @@ const GUN918=(()=>{
  const off=/[?&]c918=0/.test(location.search);
  const S={h:12,ex:1,t:[1,1,1],nt:1,last:'',err:0};
  const T=(a,b)=>typeof T16==='function'?T16(a,b):a;
- const K=[[0,.6,[.72,.84,1.18],2.1],[4.5,.62,[.74,.84,1.16],2.0],[6,.86,[1.14,.9,.74],1.3],[7.5,1,[1.04,.99,.94],1],[12,1.03,[1,1,1],1],[16.5,1,[1.03,.99,.95],1],
-  [18.5,.88,[1.16,.88,.7],1.35],[20,.7,[.86,.84,1.06],1.8],[21.5,.6,[.72,.84,1.18],2.1],[24,.6,[.72,.84,1.18],2.1]];
+ const K=[[0,.72,[.8,.87,1.12],2.1],[4.5,.73,[.8,.87,1.1],2.0],[6,.86,[1.14,.9,.74],1.3],[7.5,1,[1.04,.99,.94],1],[12,1.03,[1,1,1],1],[16.5,1,[1.03,.99,.95],1],
+  [18.5,.88,[1.16,.88,.7],1.35],[20,.78,[.88,.86,1.05],1.8],[21.5,.72,[.8,.87,1.12],2.1],[24,.72,[.8,.87,1.12],2.1]];
  function at(h){for(let i=1;i<K.length;i++)if(h<=K[i][0]){const a=K[i-1],b=K[i],u=(h-a[0])/(b[0]-a[0]||1),s=u*u*(3-2*u);
    return [a[1]+(b[1]-a[1])*s,[0,1,2].map(j=>a[2][j]+(b[2][j]-a[2][j])*s),a[3]+(b[3]-a[3])*s];}return [1,[1,1,1],1];}
  const vakit=h=>h<5||h>=21?'gece':h<7.5?'safak':h<18.5?'gun':'aksam';
@@ -16,6 +16,6 @@ const GUN918=(()=>{
    const v=vakit(h);if(S.last&&v!==S.last&&v==='gece')msg(T('Kale\u2019ye gece çöktü · fenerler yandı','Night falls on the keep · lanterns lit'));S.last=v;}else S.last='';
   const k=Math.min(1,dt*1.5);S.ex+=(ex-S.ex)*k;for(let j=0;j<3;j++)S.t[j]+=(tt[j]-S.t[j])*k;S.nt+=(nt-S.nt)*k;
   SIN900.U.ex.value=S.ex;SIN900.U.tod.value.set(S.t[0],S.t[1],S.t[2]);if(typeof HAVUZ904!=='undefined')HAVUZ904.S.nt.value=S.nt;
-  if(typeof ATM914!=='undefined'&&ATM914.S.U&&town)ATM914.S.U.k.value*=Math.min(1,S.ex>.8?1:(S.ex-.55)*4);}catch(e){if(++S.err<3)console.warn('gun918',e);}});
+  if(typeof ATM914!=='undefined'&&ATM914.S.U&&town)ATM914.S.U.k.value*=Math.min(1,S.ex>.85?1:Math.max(.2,(S.ex-.7)*6));}catch(e){if(++S.err<3)console.warn('gun918',e);}});
  return {S,at,vakit};
 })();

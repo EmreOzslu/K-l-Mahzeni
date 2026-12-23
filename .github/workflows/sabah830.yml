@@ -1,0 +1,65 @@
+name: Sabah 830 kabul
+on:
+  push:
+    branches: ['claude/sabah-830']
+concurrency:
+  group: sabah830-${{ github.sha }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tur: ${{ steps.p.outputs.tur }}
+      yan: ${{ steps.p.outputs.yan }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "tur=$(jq -c .tur tools/tests/sabah830.json)" >> $GITHUB_OUTPUT
+          echo "yan=$(jq -c .yan tools/tests/sabah830.json)" >> $GITHUB_OUTPUT
+  tur:
+    needs: plan
+    if: needs.plan.outputs.tur != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        is: ${{ fromJSON(needs.plan.outputs.tur) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Dene
+        run: mkdir -p qa_out; timeout 1200 python3 -u tools/tests/sabah830_web.py index.html qa_out --log ${{ matrix.is }}
+  yan:
+    needs: plan
+    if: needs.plan.outputs.yan != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.plan.outputs.yan) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROMIUM=$C" >> $GITHUB_ENV; echo "KM_CHROME=$C" >> $GITHUB_ENV
+      - name: Dalda dene, kırılırsa main ile karşılaştır
+        run: |
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN dal temiz: ${{ matrix.test }}"; exit 0; fi
+          echo "YAN dal kırık: ${{ matrix.test }}"
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN main temiz, YENİ HATA: ${{ matrix.test }}"; exit 1; else echo "YAN main de kırık: ${{ matrix.test }}"; fi
