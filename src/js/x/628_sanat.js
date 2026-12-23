@@ -193,8 +193,17 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
   if(r>.4)lv=0;
   if(n>lv){lv=n;el.classList.remove('f');void el.offsetWidth;el.classList.add('f');S628.n.parla=(S628.n.parla||0)+1;}
   try{const S=MR584.S;if(S.beatLow&&S.beatN>=1&&S.beatN<6)S.beatN=6;}catch(e){}
-  const a=document.getElementById('lvN')?.getBoundingClientRect(),b=document.getElementById('plate')?.getBoundingClientRect();
-  if(a&&b&&b.width>0&&a.width>0){R.style.setProperty('--x628',Math.round(a.left)+'px');R.style.setProperty('--y628',Math.round(b.bottom+2)+'px');R.style.setProperty('--w628',Math.max(40,Math.round(b.right-a.left-4))+'px');}
+  // These positions are consumed only by the mobile HUD. Do not make a
+  // desktop layout read or invalidate style with an unchanged CSS value.
+  if(document.body.classList.contains('hud-mob')){
+   const a=document.getElementById('lvN')?.getBoundingClientRect(),b=document.getElementById('plate')?.getBoundingClientRect();
+   if(a&&b&&b.width>0&&a.width>0){
+    const x=Math.round(a.left)+'px',y=Math.round(b.bottom+2)+'px',w=Math.max(40,Math.round(b.right-a.left-4))+'px',s=R.style;
+    if(s.getPropertyValue('--x628')!==x)s.setProperty('--x628',x);
+    if(s.getPropertyValue('--y628')!==y)s.setProperty('--y628',y);
+    if(s.getPropertyValue('--w628')!==w)s.setProperty('--w628',w);
+   }
+  }
   return lv;}
  setInterval(()=>{try{can628();}catch(e){}},150);
  window.__s628.can=()=>({esik:can628(),parla:S628.n.parla||0,az:az()});}

@@ -18,7 +18,7 @@ const HAMLE850=(()=>{
   o.src&&(o.src.boss||o.src.lord||o.src.mid||o.src.elite||o.src.guard||o.src.rar>=2)&&!(o.src.dead&&o.cancelOnDeath));}
  const inside=o=>teleHits(o,P.x,P.z);
  function reset(){
-  S.z=Z;S.p=P;S.shown=null;S.watch.clear();S.due.length=0;S.exits.length=0;S.last=null;S.resultT=0;S.inside=0;S.t=0;
+  S.z=Z;S.p=P;S.shown=null;S.watch.clear();S.due.length=0;S.exits.length=0;S.last=null;S.resultT=0;S.inside=0;S.t=0;hide();
  }
  let dom=null,card,lead,sub,time,bar,arrow,result;
  const write=(el,k,v)=>{if(el[k]!==v){el[k]=v;S.writes++;}};

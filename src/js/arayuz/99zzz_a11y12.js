@@ -29,16 +29,28 @@ const KB12=[['Yukarı','KeyW'],['Sol','KeyA'],['Aşağı','KeyS'],['Sağ','KeyD'
  ['Hepsini topla','KeyZ'],['Çöpü sat','KeyJ'],['Çanta','KeyI'],['Beceriler','KeyK'],['Pasifler','KeyP']];
 function kbMap12(){const m=SET.kb12||{};const fwd={},dead=new Set();for(const[,d]of KB12){const u=m[d];if(u&&u!==d){fwd[u]=d;dead.add(d);}}for(const u in fwd)dead.delete(u);return{fwd,dead};}
 let KBM12=kbMap12(),KBCAP12=null;
-function kbRe12(e,type){if(e.__kb12||KBCAP12)return;const t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName||''))return;const to=KBM12.fwd[e.code];
+function kbCaptureLive12(){
+ if(!KBCAP12)return false;const o=$('#rcO');
+ if(!o||o.classList.contains('hide')||!o.querySelector('button.pri[data-kb12]')){KBCAP12=null;return false;}
+ return true;
+}
+function kbRefresh12(){KBM12=kbMap12();if(P?.load&&MODE==='play')try{refreshSkillBtns();}catch(_){}}
+function kbRe12(e,type){if(e.__kb12||kbCaptureLive12())return;const t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName||''))return;const to=KBM12.fwd[e.code];
+ // Native browser/editor shortcuts must not become movement/casts. For a
+ // keyup, still release an already-active remapped key even with a modifier.
+ if(type==='keydown'&&(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)&&(to||KBM12.dead.has(e.code))){e.stopImmediatePropagation();return;}
  if(to){e.stopImmediatePropagation();e.preventDefault();const n=new KeyboardEvent(type,{code:to,key:e.key,repeat:e.repeat,shiftKey:e.shiftKey,bubbles:true,cancelable:true});n.__kb12=1;window.dispatchEvent(n);return;}
  if(KBM12.dead.has(e.code)){e.stopImmediatePropagation();}}
 addEventListener('keydown',e=>kbRe12(e,'keydown'),true);addEventListener('keyup',e=>kbRe12(e,'keyup'),true);
-addEventListener('keydown',e=>{if(!KBCAP12)return;e.preventDefault();e.stopImmediatePropagation();if(e.code!=='Escape'){SET.kb12=SET.kb12||{};for(const d in SET.kb12)if(SET.kb12[d]===e.code)delete SET.kb12[d];SET.kb12[KBCAP12]=e.code;saveSet();KBM12=kbMap12();}KBCAP12=null;kbOpen12();},true);
+addEventListener('keydown',e=>{if(!kbCaptureLive12())return;e.stopImmediatePropagation();
+ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||/^(Control|Alt|Meta)/.test(e.code))return;
+ e.preventDefault();if(e.repeat)return;
+ if(e.code!=='Escape'){SET.kb12=SET.kb12||{};for(const d in SET.kb12)if(SET.kb12[d]===e.code)delete SET.kb12[d];SET.kb12[KBCAP12]=e.code;saveSet();kbRefresh12();}KBCAP12=null;kbOpen12();},true);
 const kn12=c=>String(c||'').replace(/^Key/,'').replace(/^Digit/,'').replace('ShiftLeft','Shift').replace('Space','Boşluk');
 function kbOpen12(){const m=SET.kb12||{};modal(`<div class="rcw" style="max-width:560px;width:94vw;max-height:84vh;overflow:auto;text-align:left"><small>AYARLAR</small><h3>Tuş atamaları</h3>
  <div style="display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px">${KB12.map(([n,d])=>`<span>${n}</span><button class="btn sm${KBCAP12===d?' pri':''}" data-kb12="${d}">${KBCAP12===d?'Bir tuşa bas… (Esc vazgeç)':kn12(m[d]||d)}</button>`).join('')}</div>
  <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-kb12r>Varsayılana dön</button><button class="btn sm" data-kb12x>Kapat</button></div><small style="opacity:.7">Yön okları ve kumanda her zaman çalışır.</small></div>`,o=>{
- o.querySelectorAll('[data-kb12]').forEach(b=>b.onclick=()=>{KBCAP12=b.dataset.kb12;kbOpen12();});o.querySelector('[data-kb12r]').onclick=()=>{SET.kb12={};saveSet();KBM12=kbMap12();kbOpen12();};o.querySelector('[data-kb12x]').onclick=modalClose;});}
+ o.querySelectorAll('[data-kb12]').forEach(b=>b.onclick=()=>{KBCAP12=b.dataset.kb12;kbOpen12();});o.querySelector('[data-kb12r]').onclick=()=>{KBCAP12=null;SET.kb12={};saveSet();kbRefresh12();kbOpen12();};o.querySelector('[data-kb12x]').onclick=()=>{KBCAP12=null;modalClose();};});}
 /* ---- ayarlar paneli satırları ---- */
 {const _sh=setHTML;setHTML=function(){const pct=(a,v)=>Math.round(a11yScale12(a,v)*100)+'%';
  return _sh.apply(this,arguments)+`<div class="clw"><div class="sub">Erişilebilirlik</div>

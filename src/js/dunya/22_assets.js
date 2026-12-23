@@ -9,9 +9,12 @@ function fixMat(m){if(!m)return m;if(PHMAT.has(m))return PHMAT.get(m);let n=m;
  if(!HIGH){n=new THREE.MeshPhongMaterial({color:m.color,map:m.map,normalMap:LOW?null:m.normalMap,shininess:m.metalness>.5?40:8,specular:m.metalness>.5?0x4a4a4a:0x101010,transparent:m.transparent,alphaTest:m.alphaTest,side:m.side});if(m.metalness>.5)n.color.multiplyScalar(1.15);}
  else{n.envMapIntensity=1.2;if(m.metalness>.6&&!scene.environment)n.metalness=.55;}
  if(n.map)n.map.anisotropy=4;PHMAT.set(m,n);return n;}
-function loadGLB(name){if(GLBC[name])return GLBC[name];const L=glbLoader();if(!L)return GLBC[name]=Promise.reject('noloader');
- GLBC[name]=new Promise(ok=>GORSEL744.iste('glb:'+name,(tm,no)=>L.load(GORSEL744.yol(ASSET_BASE+name+'.glb'),tm,undefined,no),g=>{const s=g.scene;s.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(fixMat):fixMat(o.material);o.castShadow=false;o.receiveShadow=false;}});
-  s.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(s);GLBW[name]={scene:s,box:b};ok(GLBW[name]);}));return GLBC[name];}
+function loadGLB(name){if(GLBC[name]){if(!GLBW[name]){const q=GORSEL744.isler.get('glb:'+name);if(q?.st===4)GORSEL744.iste(q.k,q.bas);}return GLBC[name];}const L=glbLoader();if(!L)return Promise.reject('noloader');
+ GLBC[name]=new Promise(ok=>GORSEL744.iste('glb:'+name,(tm,no)=>L.load(GORSEL744.yol(ASSET_BASE+name+'.glb'),g=>{
+  // Validate and prepare before the shared loader marks this asset ready; processing failures retry too.
+  try{const s=g.scene;s.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(fixMat):fixMat(o.material);o.castShadow=false;o.receiveShadow=false;}});
+   s.updateMatrixWorld(true);tm({scene:s,box:new THREE.Box3().setFromObject(s)});}catch(e){no(e);}
+ },undefined,no),a=>{GLBW[name]=a;ok(a);}));return GLBC[name];}
 /* bir GLB'yi g grubuna yerleştir: tabanı y=0'a, ortası 0,0'a; ölçek: 'h' hedef yükseklik ya da 'k' çarpan */
 function placeGLB(g,name,o,cb){o=o||{};let geri=null;const put=A=>{if(geri)geri();if(!g.parent&&!o.force&&g.userData.dropped)return;const c=A.scene.clone(true);const b=A.box,sz=new THREE.Vector3();b.getSize(sz);
   const k=o.h?o.h/Math.max(.001,sz.y):o.len?o.len/Math.max(sz.x,sz.y,sz.z):(o.k||1);c.scale.setScalar(k);
@@ -81,5 +84,5 @@ XTICK.push(dt=>{for(let i=RATS.length-1;i>=0;i--){const a=RATS[i];if(a.z!==Z){if
   if(a.t<=0||dp<2.2){a.t=R(1,4);let tx=a.x,ty=a.y;for(let k=0;k<8;k++){const q=randIn(Z,a.r,1);if(!q)continue;if(dp<2.2&&Math.hypot(q.x-P.x,q.z-P.z)<dp+1)continue;tx=q.x;ty=q.z;break;}a.tx=tx;a.ty=ty;a.run=dp<2.2?1.8:1;}
   const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy);if(d>.05){const s=Math.min(d,a.sp*(a.run||1)*dt);a.x+=dx/d*s;a.y+=dy/d*s;a.g.rotation.y=Math.atan2(dx,dy);a.g.position.y=Math.abs(Math.sin(performance.now()/40))*.015;}else a.g.position.y=0;a.g.position.x=a.x;a.g.position.z=a.y;}});
 /* önceden ısıt: sık kullanılanları arka planda yükle */
-setTimeout(()=>{if(LOW)return;['antique_estoc','wooden_handle_saber','Barrel_01','antique_ceramic_vase_01','wooden_crate_01','kite_shield','wooden_candlestick','street_rat'].forEach(n=>loadGLB(n));},1500);
+setTimeout(()=>{if(LOW)return;['antique_estoc','wooden_handle_saber','Barrel_01','antique_ceramic_vase_01','wooden_crate_01','kite_shield','wooden_candlestick','street_rat'].forEach(n=>loadGLB(n).catch(()=>{}));},1500);
 window.__as={loadGLB,GLBW,PBRT,RATS};

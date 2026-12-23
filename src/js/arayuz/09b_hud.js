@@ -53,22 +53,43 @@ const SLOTIDS=['s0','s1','s2','s3','s4','sR','sT'];
 let HMODE="",HUDS=1;
 /* 476 · Android APK: dokunmatik; web: son gerçek oyun girdisi. İlk açılışta
    işaretçi yeteneklerini kullanır; tabletleri pencere genişliğine göre dışlamaz. */
-let hudInput476='';
+let hudInput476='',hudSource476='',hudPointer476='';
+function hudDefault476(){return matchMedia('(pointer:coarse)').matches||(MOBILE&&!matchMedia('(pointer:fine)').matches)?'mob':'pc';}
 function hudMode(){
  if(APK10)return 'mob';
- if(PAD&&(PAD.active||PAD.on))return 'pc';
+ if(hudSource476==='pad'&&!PAD.active&&!PAD.on)return hudPointer476||hudDefault476();
  if(hudInput476)return hudInput476;
- return matchMedia('(pointer:coarse)').matches||(MOBILE&&!matchMedia('(pointer:fine)').matches)?'mob':'pc';
+ if(PAD.active||PAD.on)return 'pc';
+ return hudDefault476();
 }
+function hudPadGlyph09b(){return !!PAD.glyph&&(APK10||!hudSource476||hudSource476==='pad');}
 function hudInputAllowed476(e){
  return !APK10&&e.isTrusted&&MODE==='play'&&P&&!P.dead&&!PANEL&&
   !e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])');
 }
-function hudSetInput476(mode){
- if(hudInput476===mode)return;
- hudInput476=mode;
- if(HMODE!==hudMode())hudLayout();
+function hudSetInput476(mode,source='pointer'){
+ if(hudInput476===mode&&hudSource476===source)return;
+ const glyph=hudPadGlyph09b();hudInput476=mode;hudSource476=source;
+ if(source!=='pad')hudPointer476=mode;
+ if(HMODE!==hudMode()||glyph!==hudPadGlyph09b())hudLayout();
 }
+// Reuse the controller engine's consumed button/aim state. No new getGamepads
+// polling; a stationary held stick/button doesn't defeat a subsequent touch.
+{const _up=updatePad;let bits=0,x=0,z=0,aim=false,face=0;
+ updatePad=function(){
+  const r=_up.apply(this,arguments);if(APK10)return r;
+  if(!PAD.active&&!PAD.on){
+   bits=0;x=z=0;aim=false;
+   if(hudSource476==='pad'){hudSource476='pointer';hudInput476=hudPointer476;if(HMODE!==hudMode())hudLayout();}
+   return r;
+  }
+  if(!PAD.active){bits=0;x=z=0;aim=false;return r;}
+  let next=0;for(let i=0;i<PAD.prev.length&&i<31;i++)if(PAD.prev[i])next|=1<<i;
+  const nx=INP.pad?.x||0,nz=INP.pad?.y||0,na=!!INP.padAim,nf=na?P?.face||0:0;
+  const live=!!(next&~bits)||(nx||nz)&&(Math.abs(nx-x)>.15||Math.abs(nz-z)>.15)||na&&(!aim||Math.abs(nf-face)>.18);
+  bits=next;x=nx;z=nz;aim=na;face=nf;
+  if(live&&MODE==='play'&&P&&!P.dead)hudSetInput476('pc','pad');return r;
+ };}
 addEventListener('pointerdown',e=>{
  if(!hudInputAllowed476(e))return;
  if(e.pointerType==='touch'||e.pointerType==='pen')hudSetInput476('mob');
@@ -89,10 +110,19 @@ function hudLayout(){const mode=hudBodyCls(),hud=$('#hud');hud.classList.toggle(
  if(HGRING.on!==mode){HGRING.on=mode;for(const id in HGRING){if(id==='on')continue;const e=$('#'+id);if(e)HGRING[id].split(' ').forEach(c=>e.classList.toggle(c,mode==='mob'));}}
  HTH=null;HUDS=1;refreshSkillBtns();}
 /* tek yeniden düzen yolu: tüm resize/orientation/viewport tetikleyicileri buraya birleşir; en geç istenen gecikme kazanır, rAF'te bir kez çalışır (mobLayout önce) */
-let RFT=0,RFD=0;function reflowHud(d){d=d==null?60:d;const due=performance.now()+d;if(RFT&&due<=RFD)return;clearTimeout(RFT);RFD=due;RFT=setTimeout(()=>{RFT=0;requestAnimationFrame(()=>{try{if(typeof mobLayout==='function')mobLayout();}catch(e){}hudLayout();});},d);}
+let RFT=0,RFD=0,RFS=0,RFA=0;function reflowHud(d){
+ d=d==null?60:d;const now=performance.now();if(!RFT)RFS=now;
+ // Continuous orientation/address-bar resize must not postpone layout forever.
+ const due=Math.min(now+d,RFS+350);if(RFT&&due<=RFD)return;clearTimeout(RFT);RFD=due;
+ RFT=setTimeout(()=>{RFT=RFD=RFS=0;if(RFA)return;RFA=requestAnimationFrame(()=>{RFA=0;try{if(typeof mobLayout==='function')mobLayout();}catch(e){}hudLayout();});},Math.max(0,due-now));
+}
 addEventListener('resize',()=>reflowHud(60));addEventListener('orientationchange',()=>reflowHud(260));
+window.visualViewport?.addEventListener('resize',()=>reflowHud(60),{passive:true});
 
-function padKey(i){return PAD.glyph?['✕','□','△','R1','R2','○','↓'][i]:(HMODE==='mob'?'':['Spc','1','2','3','4','⇧','T'][i]);}
+const HUDCODES09b=['Space','Digit1','Digit2','Digit3','Digit4','ShiftLeft','KeyT'];
+function hudKey09b(code,fallback){const k=SET.kb12?.[code];if(typeof k!=='string'||!k)return fallback;
+ return k==='Space'?'Spc':k==='ShiftLeft'||k==='ShiftRight'?'⇧':k.replace(/^Key|^Digit/,'');}
+function padKey(i){return hudPadGlyph09b()?['✕','□','△','R1','R2','○','↓'][i]:(HMODE==='mob'?'':hudKey09b(HUDCODES09b[i],['Spc','1','2','3','4','⇧','T'][i]));}
 function nextLocked(i){if(!P||!CLASSES[P.cls])return null;const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)>P.lvl&&!P.load.includes(k)).sort((x,y)=>SKILLS[x].lvl-SKILLS[y].lvl);let n=0;for(let j=0;j<i;j++)if(!P.load[j])n++;return L[n]||null;}
 function skillBtnHTML(i){const key=P.load[i];const sk=key&&SKILLS[key];const nl=!sk&&nextLocked(i);const ic=sk?ICON[sk.ic]:nl?ICON[SKILLS[nl].ic]||ICON.empty:ICON.empty;
  return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i><span class="chain277" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}`;}
@@ -108,20 +138,23 @@ function hudHTML09b(el,html){
  return true;
 }
 function hudText09b(el,v){if(el&&el.textContent!==v)el.textContent=v;}
+function hudLabel09b(el,v){if(el&&el._label09b!==v){el._label09b=v;el.setAttribute('aria-label',v);}}
 function refreshSkillBtns(){try{autoLoad();}catch(e){}hud09RememberSkills(P);
  for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;
   if(hudHTML09b(b,skillBtnHTML(i))){HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
   b.classList.toggle('empty',!P.load[i]);
+  hudLabel09b(b,SKILLS[P.load[i]]?.n||T16('Boş beceri yuvası ','Empty skill slot ')+(i+1));
   const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el,ec=c?ELC[c]:'#f0d9b0';
   if(b.style.getPropertyValue('--ec')!==ec)b.style.setProperty('--ec',ec);
   const color=HMODE==='mob'&&i>0?(c==='cold'?'vio':c==='light'?'grn':'red'):'';
   for(const k of HUDCOL09b)b.classList.toggle(k,k===color);
  }
  hudText09b($('#sR .k'),padKey(5));hudText09b($('#sT .k'),padKey(6));
- const fk=PAD.glyph?['L1','L2','oto','oto']:(HMODE==='mob'?['','','','']:['Q','E','oto','oto']);for(let i=0;i<4;i++)hudText09b($('#f'+i+' .k'),fk[i]);
- hudText09b($('#bInv .k'),PAD.glyph||HMODE==='mob'?'':'I');
- hudText09b($('#bSk .k'),PAD.glyph||HMODE==='mob'?'':'K');
- hudText09b($('#bPas .k'),PAD.glyph||HMODE==='mob'?'':'P');
+ const glyph=hudPadGlyph09b(),fk=glyph?['L1','L2','oto','oto']:(HMODE==='mob'?['','','','']:[hudKey09b('KeyQ','Q'),hudKey09b('KeyE','E'),'oto','oto']);for(let i=0;i<4;i++)hudText09b($('#f'+i+' .k'),fk[i]);
+ hudLabel09b($('#f0'),T16('Can iksiri','Health flask'));hudLabel09b($('#f1'),T16('Kaynak iksiri','Resource flask'));
+ hudText09b($('#bInv .k'),glyph||HMODE==='mob'?'':hudKey09b('KeyI','I'));
+ hudText09b($('#bSk .k'),glyph||HMODE==='mob'?'':hudKey09b('KeyK','K'));
+ hudText09b($('#bPas .k'),glyph||HMODE==='mob'?'':hudKey09b('KeyP','P'));
  const ic=$('#pIco');if(ic&&P){
   hudHTML09b(ic,EMBLEM[P.cls]||'');
   const v=CLASSES[P.cls]?CLASSES[P.cls].rc:'#f3c070',state=HUDVIEW09b.get(ic);
@@ -193,7 +226,7 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
   setS('#s'+i,'--hg-lv',f.toFixed(2));setS('#s'+i+' .cd','background',f>0?`conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 ${(f*360).toFixed(0)}deg,transparent 0)`:'none');setT('#s'+i+' .ct',cd>0?(cd>=3?Math.ceil(cd):(Math.ceil(cd*10)/10).toFixed(1)):'');
   const c=SKILLS[key].cost*ST.costMul;const ok=ST.bloodMagic?P.hp>c*1.2:P.mp>=c;if(el.classList.contains('no')===ok)el.classList.toggle('no',!ok);}
  setS('#sR','--hg-lv',Math.min(1,P.rollCd/.6).toFixed(2));setS('#sR .cd','background',P.rollCd>0?`conic-gradient(rgba(0,0,0,.66) ${(P.rollCd/.6*360).toFixed(0)}deg,transparent 0)`:'none');
- const tpOff=Z&&Z.kind==='town'&&!DZ;const st=$('#sT');if(st.disabled!==!!tpOff)st.disabled=!!tpOff;{const _t=Z&&Z.kind==='town'?(DZ?'Zindana dön':'Portal'):'Kasabaya portal';if(st.title!==_t)st.title=_t;}
+ const tpOff=Z&&Z.kind==='town'&&!DZ;const st=$('#sT');if(st.disabled!==!!tpOff)st.disabled=!!tpOff;{const _t=Z&&Z.kind==='town'?(DZ?T16('Zindana dön','Return to dungeon'):T16('Portal','Portal')):T16('Kasabaya portal','Town portal');if(st.title!==_t)st.title=_t;hudLabel09b(st,_t);}
  for(let i=0;i<2;i++){setS('#f'+i,'--f',(P.fl[i]/P.flMax).toFixed(3));setT('#f'+i+' b',P.fl[i]);const e=$('#f'+i);if(e.classList.contains('out')!==(P.fl[i]<1))e.classList.toggle('out',P.fl[i]<1);}
  for(let i=0;i<2;i++){const c=P.charms[i],ok=i<ST.charm&&c;setS('#f'+(i+2),'--f',ok?P.charmCh[i].toFixed(3):'0');setT('#f'+(i+2)+' b',ok?c.name.slice(0,2):'');const e=$('#f'+(i+2));{const _t=ok?c.name:(i<ST.charm?'Boş tılsım yuvası':'Kilitli');if(e.title!==_t)e.title=_t;}e.classList.toggle('out',!ok);}
  {const n=partyN();$('#bNet').classList.toggle('on',n>1);setT('#netN',n>1?n:'');}

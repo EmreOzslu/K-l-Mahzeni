@@ -43,6 +43,14 @@ const suites = [
   game + 'boss-bars.cjs',
   game + 'combat_atlas787.cjs',
   game + 'pol46_world.cjs',
+  game + 'pol47_assets.cjs',
+  game + 'pol47_visual_lifecycle.cjs',
+  game + 'pol47_forge960.cjs',
+  game + 'pol47_world.cjs',
+  account + 'glb-bounds-checks.mjs',
+  game + 'pol47_perf952.cjs',
+  game + 'hud_memo498.cjs',
+  account + 'rank-forecast.test.mjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };
