@@ -760,6 +760,8 @@
 | `x/780_muhur.js` | 780 · Mühür dili: paneller ve HUD tek dil konuşur (damga seti: 781_damga.js, görünüş: src/css/780_muhur.css). | 27 |
 | `x/781_damga.js` | 781 · Damga seti: oyunun tek ikon dili. Kural: eldeki şey boyalıdır (assets/ic12), eylem ve sayı damgadır. | 16 |
 | `x/800_goz.js` | 800 · Göz: gece turunun ortak gölgelendirici eki. 678'in tek bloğuna (GOV) ve renk aşamasına parça takar; yeni geçiş, yeni gerçek ışık yok. | 3 |
-| `x/801_dipsiz_kuyu.js` | 801 · Dipsiz Kuyu: odaların dışındaki düz gri boşluk aşağı inen gerçek bir kuyuya döner. | 13 |
+| `x/801_dipsiz_kuyu.js` | 801 · Dipsiz Kuyu: odaların dışındaki düz gri boşluk aşağı inen gerçek bir kuyuya döner. | 16 |
 | `x/802_canli_golge.js` | 802 · Canlı Gölge: fener ve ateşlerin önündeki her şey yere gölge düşürür. Sen yürüdükçe düşmanların gölgesi uzar, sütunlar ışığı böler, | 5 |
 | `x/803_kul_ortusu.js` | 803 · Kül Örtüsü: mahzenin zemini külle kaplı ve her şeyi hatırlar. Sen ve düşmanlar ayak izi bırakır, savuruş külü yay yay süpürür, ağır darbe halka açar, | 11 |
+| `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 9 |
+| `x/805_dipteki.js` | 805 · Dipteki: kuyunun nefesinin bir sahibi var. Fenerler kısıldığında odaların altından taçlı, çok kollu, dev bir gövde geçer; durur, gözlerini açar ve sana bakar. | 2 |

@@ -65,7 +65,7 @@ void main(){float r=length(v),a=0.,e=0.,b=0.;
   const D=KG800.D,z=Z,ac=on()&&KG800.mahzen(z);S.on=ac;if(!ac){D[15]=0;return;}
   if(!RT)kur();
   if(S.z!==z){S.z=z;S.q.length=0;S.tem=1;S.cx=Math.floor(P.x);S.cz=Math.floor(P.z);ox=P.x;oz=P.z;S.k803=null;S.inis=.01;
-   const pr=z.pr678||CEHRE678.profil(z),R=CEHRE678.PR,c=pr===R.buz?[.60,.66,.72,1]:pr===R.kor?[.30,.27,.25,1]:pr===R.bahce?[.34,.35,.25,.8]:pr===R.bosluk?[.34,.31,.37,.95]:[.40,.385,.36,.95];KG800.v4(3,...c);D[36]=pr===R.kor?1:0;}
+   const pr=z.pr678||CEHRE678.profil(z),R=CEHRE678.PR,c=pr===R.buz?[.60,.66,.72,1]:pr===R.kor?[.30,.27,.25,1]:pr===R.bahce?[.34,.35,.25,.8]:pr===R.bosluk?[.34,.31,.37,.95]:[.385,.385,.38,1];KG800.v4(3,...c);D[36]=pr===R.kor?1:0;}
   D[15]=KG800.D[15]||.95;KG800.v4(2,P.x,P.z,1/W,W/2-1.2);
   /* pencere kaydı: yeni görünen şerit silinir */
   const L=[],nx=Math.floor(P.x),nz=Math.floor(P.z),h=W/2;
@@ -90,9 +90,9 @@ void main(){float r=length(v),a=0.,e=0.,b=0.;
  KG800.ekle('renk',`#ifdef KUL803
 if(y8>.6&&d800[3].w>0.){vec2 p=w8.xz,q=abs(p-d800[2].xy);float n8=n678(p*.31+3.),m8=n678(p*1.55),f8=n678(p*8.),a8=smoothstep(.30,.66,n8*.62+m8*.38),dk=0.;vec4 k=vec4(0.);
  if(h8<.55&&max(q.x,q.y)<d800[2].w){vec2 u=p*d800[2].z;k=texture2D(k800,u);vec2 l=normalize(d800[1].xy-p+vec2(.01,-1.2));dk=texture2D(k800,u+l*.055*d800[2].z).r-k.r;}
- a8=clamp(a8*.86+.14+k.b*.35,0.,1.)*(1.-k.r*.94);
- vec3 c8=d800[3].xyz*(.70+.42*f8)*(1.+clamp(dk*1.5,-.55,.95)+k.b*.4);
- diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.35*k.r),c8,a8*.80*d800[3].w);ka8=a8;ko8=k.g+d800[9].x*k.r*smoothstep(.45,.62,n678(p*2.3+9.))*.5;}
+ a8=clamp(a8*.72+.28+k.b*.5,0.,1.)*(1.-k.r*.96);
+ vec3 c8=d800[3].xyz*(.70+.42*f8)*(1.+clamp(dk*1.9,-.62,1.15)+k.b*.55);
+ diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.62*k.r),c8,a8*.90*d800[3].w);ka8=a8;ko8=k.g+d800[9].x*k.r*smoothstep(.45,.62,n678(p*2.3+9.))*.5;}
 #endif`);
  KG800.ekle('son',`if(ko8>.01)c6+=vec3(1.,.24,.035)*ko8*ko8*1.5+vec3(1.,.62,.22)*ko8*ko8*ko8*ko8*1.1;`);
  }

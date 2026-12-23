@@ -52,13 +52,31 @@ void kat(inout vec3 c,inout float g,vec3 o,vec3 d,float h,float k,vec2 of,float 
  /* odaların yan duvarı: aynı plan biraz aşağıda bir daha okunur, taş kütle kalınlık kazanır */
  if(yb>0.)for(int i=1;i<=YAN801;i++){float e=float(i)*yb;s=pl(o,d,h-e,k,of,ay,q);a=smoothstep(.24,.32,s.g);c+=g*a*mix(pus*(.36-e*.03)+vec3(1.,.40,.11)*s.r*.1*il,hava(h),f*.85);g*=1.-a;}
  float m=smoothstep(.36,.68,texture2D(tx,p*.0075+vec2(t*.0032,-t*.0021)+of).a)*.7;c+=g*m*hava(h-6.)*1.35;g*=1.-m;}
+/* 805 · dipteki: taçlı, çok kollu, sürünen bir gövde. dv yer ve yön, dk (evre, göz, boy, derinlik), gz.x varlık */
+float sg(vec2 p,vec2 a,vec2 b,float r,float q){vec2 u=p-a,v=b-a;float h=clamp(dot(u,v)/dot(v,v),0.,1.);return length(u-v*h)-mix(r,q,h);}
+float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+void dev(inout vec3 c,inout float g,vec3 o,vec3 d){
+ vec2 r=(kes(o,d,dk.w)-dv.xy)/dk.z,f=dv.zw,p=vec2(dot(r,vec2(-f.y,f.x)),dot(r,f));if(p.x*p.x+(p.y+8.)*(p.y+8.)>1900.)return;
+ float ph=dk.x,ku=smoothstep(12.,-34.,p.y);p.x+=sin(p.y*.13+ph)*(.7+3.6*ku);float k=p.x<0.?-1.:1.;vec2 a=vec2(abs(p.x),p.y);
+ float w=sg(p,vec2(0.,-36.),vec2(0.,-8.),.15,3.4);w=min(w,1e3);w=sm(w,sg(p,vec2(0.,-8.),vec2(0.,9.),3.4,5.4),2.);w=sm(w,sg(p,vec2(0.,9.),vec2(0.,17.),4.8,3.),3.);
+ w=sm(w,length((p-vec2(0.,20.))*vec2(1.,.78))-3.3,1.5);
+ w=min(w,sg(a,vec2(2.,21.),vec2(5.4,29.),1.,.08));w=min(w,sg(a,vec2(2.8,19.5),vec2(8.6,24.5),.85,.08));w=min(w,sg(a,vec2(.0,22.),vec2(1.3,27.5),.7,.06));
+ for(int i=0;i<3;i++){float e=float(i),s=sin(ph*1.6+e*2.1+(k>0.?0.:3.14)),y=9.-8.5*e;vec2 A=vec2(2.6,y),B=vec2(13.-e*1.3,y+5.5+s*3.),H=vec2(19.-e*2.,y+14.+s*7.-e*3.5);
+  w=sm(w,sg(a,A,B,2.2,1.35),1.6);w=sm(w,sg(a,B,H,1.35,.7),.8);w=min(w,sg(a,H,H+vec2(2.8,2.6),.6,.06));w=min(w,sg(a,H,H+vec2(.9,4.4),.65,.06));w=min(w,sg(a,H,H+vec2(-1.3,3.2),.55,.06));}
+ float n=texture2D(tx,p*.021+dv.xy*.001).a,n2=texture2D(tx,p*.075).a,m=smoothstep(.35,-.35,w)*gz.x,hz=clamp(.08+(-dk.w-7.)*.05+smoothstep(-4.,-30.,p.y)*.55+(n-.5)*.7,0.,.93);
+ /* kenar ışığı tek yandan: fenerlerden; alttan dipteki kor sızar. Sırtta omur ve kaburga */
+ float ic=max(0.,-w),kr=exp(-ic*1.9),om=smoothstep(.5,.9,sin(p.y*1.35+abs(p.x)*.55))*smoothstep(4.6,.6,a.x)*smoothstep(-26.,-8.,p.y)*smoothstep(15.,10.,p.y),om2=smoothstep(.9,.2,a.x)*smoothstep(-30.,-10.,p.y)*smoothstep(16.,12.,p.y);
+ vec3 q=pus*(.10+.35*n2*n2)+kr*(pus*(1.1+3.4*smoothstep(-.4,.9,-p.x*.08+.3))+dip*.055)+om*(pus*1.2+dip*.03)*(.4+n2)+om2*pus*1.3;
+ vec2 E=vec2(a.x-1.25,p.y-20.4);E=vec2(E.x+E.y*.35,E.y-E.x*.35);float ey=exp(-(E.x*E.x*2.6+E.y*E.y*mix(60.,9.,dk.y)))*dk.y,hl=exp(-(a.x*a.x*.10+(p.y-20.4)*(p.y-20.4)*.13))*dk.y;
+ vec3 ko=vec3(1.,.40,.09)*(ey*3.2+hl*.30)+vec3(1.,.8,.5)*ey*ey*2.;
+ c+=g*m*(mix(q,hava(dk.w-14.)*1.1,hz)+ko);g*=1.-m;c+=g*ko*.35*gz.x;}
 void main(){vec3 o=cameraPosition,d=normalize(vW-o);d.y=min(d.y,-.08);vec3 c=vec3(0.);float g=1.;
  /* odaların ışığı hemen altındaki pusa taşar */
  vec2 p0=kes(o,d,-3.4);float od=ao.z>.5?texture2D(al,p0*ao.xy).r:0.,m0=texture2D(tx,p0*.012+vec2(-t*.004,t*.0026)).a;
  float mm=smoothstep(.44,.78,m0)*.34+od*.3;c+=g*mm*(pus*1.25+vec3(.04,.02,.009)*od);g*=1.-mm;
+ if(gz.x>.01)dev(c,g,o,d);
  kat(c,g,o,d,-13.,0.,vec2(.13,.41),.0205,.85,.9);
  kat(c,g,o,d,-28.,.017,vec2(.57,.22),.0180,.62,0.);
- /*DEV*/
  kat(c,g,o,d,-52.,.011,vec2(.31,.77),.0145,.45,0.);
  /* en dip: kor ışığı kahramanın önünde, uzakta */
  vec2 p=kes(o,d,-88.),r=p-mz.xy;float n=texture2D(tx,p*.004+vec2(t*.004,t*.003)).a,n2=texture2D(tx,p*.011-vec2(t*.006,-t*.004)).a;
