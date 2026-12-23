@@ -81,6 +81,16 @@ with sync_playwright() as p:
     GRUP="""window.__grup=()=>{const G={},ad=o=>{let x=o;while(x){if(x.name&&!/^(Scene|scene|mesh|Mesh|Object|RootNode|node)/.test(x.name))return x.name.slice(0,22);x=x.parent;}return (o.isInstancedMesh?'inst:':'')+(o.material?.type||'')+':'+(o.geometry?.type||'')+(o.material?.transparent?':saydam':'');};
      scene.traverseVisible(o=>{if((o.isMesh||o.isPoints||o.isSprite||o.isLine)&&o.layers.test(camera.layers))(G[ad(o)]=G[ad(o)]||[]).push(o);});return G;};
     window.__ren=n=>{const g=renderer.getContext(),b=new Uint8Array(4),t=[];for(let i=0;i<n;i++){const a=performance.now0();render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);t.push(performance.now0()-a);}t.sort((a,b)=>a-b);return t[n>>1];};1"""
+    if os.getenv('KM_KISA'):
+        for k in AD.split(','):
+            k=int(k);t=time.time();ev(f"enterFloor({k},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={k}\")&&{W}",timeout=170000)
+            print('YUKLEME',os.getenv('KM_HTML','sonra'),k,round(time.time()-t,1),'sn',json.dumps(ev("(()=>{const S=AKICI754.S;return [S.toplam,S.asama]})()")),flush=True)
+        if os.getenv('KM_SIRA'):
+            pg.wait_for_timeout(1500);sanal();ev("adim(20,()=>{temiz();tam()});1");ev(GRUP)
+            print('SIRA [eski sıra, yeni sıra] ms',json.dumps(ev("""(()=>{const F=Z.group.children.filter(o=>o.isInstancedMesh&&o.geometry.type==='BoxGeometry'&&o.geometry.parameters.height===.6),C=Z.group.children.filter(o=>o.isInstancedMesh&&o.userData.ch12);
+              const ters=()=>{for(const o of C){const a=o.instanceMatrix.array,n=o.count,b=a.slice(0,n*16);for(let i=0;i<n;i++)a.set(b.subarray((n-1-i)*16,(n-i)*16),i*16);o.instanceMatrix.needsUpdate=true;}};
+              const R=[];for(let i=0;i<4;i++){for(const o of F)o.renderOrder=0;ters();__ren(1);const a=__ren(5);for(const o of F)o.renderOrder=30;ters();__ren(1);R.push([Math.round(a),Math.round(__ren(5))]);}return [F.length,C.length,R]})()""")),flush=True)
+        b.close();sys.exit()
     if os.getenv('KM_TANI'):
         k=int(AD.split(',')[0]);STK="const yer=()=>{const L=(new Error().stack||'').split('\\n').slice(3,7).map(x=>{const m=/:(\\d+):(\\d+)\\)?$/.exec(x);return m?+m[1]:0});return L.join(',')};"
         def cev(o):

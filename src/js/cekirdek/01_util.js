@@ -147,7 +147,7 @@ function makeTextures(){
  {const S=128,c=cnv(S,S),x=c.getContext('2d'),d=x.createImageData(S,S);for(let y=0;y<S;y++)for(let X=0;X<S;X++){const dx=X-64,dy=y-64,r=Math.hypot(dx,dy)/64,a=Math.atan2(dy,dx);const v=clamp(.5+.5*Math.sin(a*3+r*14),0,1)*(1-r)*(r<1?1:0);const o=(y*S+X)*4;d.data[o]=d.data[o+1]=d.data[o+2]=255;d.data[o+3]=v*255;}x.putImageData(d,0,0);TEX.swirl=ctex(c);}
 }
 function clothTex(col,emb){
- const c=cnv(64,128),x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,64,128);const d=x.getImageData(0,0,64,128);
+ const c=cnv(64,128),x=c.getContext('2d',{willReadFrequently:true});/* ekran kartından geri okuma beklemesi yok */x.fillStyle=col;x.fillRect(0,0,64,128);const d=x.getImageData(0,0,64,128);
  for(let y=0;y<128;y++)for(let X=0;X<64;X++){const o=(y*64+X)*4,n=.75+fbm(X/6,y/6,2,emb)*.45,ed=Math.min(X,63-X)<3?.6:1;d.data[o]*=n*ed;d.data[o+1]*=n*ed;d.data[o+2]*=n*ed;
   if(y>104){const cut=104+fbm(X/4,1,2,emb+3)*24;if(y>cut)d.data[o+3]=0;}}
  x.putImageData(d,0,0);x.strokeStyle='#c8a050';x.fillStyle='#c8a050';x.lineWidth=2.5;
