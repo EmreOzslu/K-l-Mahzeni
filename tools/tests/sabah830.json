@@ -1,1 +1,1 @@
-{"tur": ["--sahne=arena --kat=50 --hudsuz", "--sahne=dipteki --kat=1,4 --hudsuz", "--sahne=dipteki --kat=8,14 --hudsuz", "--sahne=savas --kat=1 --sinif=cadi", "--sahne=sehir"], "yan": []}
+{"tur": ["--sahne=ucurma --kat=6", "--sahne=ucurma --kat=23", "--sahne=kat --kat=11,16 --hudsuz", "--sahne=kat --kat=21,7 --sinif=cadi --hudsuz"], "yan": []}

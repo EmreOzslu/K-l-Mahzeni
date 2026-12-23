@@ -9,7 +9,7 @@ const UCM836=(()=>{
  function yol(z,x,y,dx,dz,uz){const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;let en=null,ep=1e9;
   for(const p of z.pen834||[]){const a=p.x-x,b=p.z-y,d=Math.hypot(a,b);if(d>uz+1.1||d<.2)continue;const k=(a*dx+b*dz)/d;if(k<.45)continue;const q=d*(1.6-k);if(q<ep){ep=q;en={x:p.x,z:p.z,h:2.75,p,dx:a/d,dz:b/d};}}
   if(en)return en;
-  for(const s of[0,.45,-.45,.85,-.85]){const c=Math.cos(s),n=Math.sin(s),u=dx*c-dz*n,v=dx*n+dz*c;let t=.3,w=-1;for(;t<=uz;t+=.2){const k=h(z,x+u*t,y+v*t);if(k===2)return null;if(k===1){w=t;break;}}
+  for(const s of[0,.45,-.45,.85,-.85]){const c=Math.cos(s),n=Math.sin(s),u=dx*c-dz*n,v=dx*n+dz*c;let t=.3,w=-1;for(;t<=uz;t+=.2){const k=h(z,x+u*t,y+v*t);if(k===2){/* dipsiz çukur (767): kenardan doğrudan düşer; su, buz ve lav çukuru tutar */if(z.dip767&&h(z,x+u*(t+.7),y+v*(t+.7))===2)return{x:x+u*(t+.6),z:y+v*(t+.6),h:.75,p:null,dx:u,dz:v};return null;}if(k===1){w=t;break;}}
    if(w<0)continue;const wx=x+u*(w+.5),wz=y+v*(w+.5);if(z.dolu834&&z.dolu834.has(Math.floor(wz)*z.W+Math.floor(wx))||z.pil&&z.pil.has(Math.floor(wz)*z.W+Math.floor(wx)))continue;let ok=0;for(let q=w+1;q<=w+2.6;q+=.3){const k=h(z,x+u*q,y+v*q);if(k===0||k===2){ok=0;break;}if(bosta(z,x+u*q,y+v*q)){ok=1;break;}}
    if(ok)return{x:wx,z:wz,h:1.95,p:null,dx:u,dz:v};}
   return null;}

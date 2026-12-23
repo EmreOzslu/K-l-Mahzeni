@@ -59,7 +59,7 @@ if SAHNE=='kuyu':
 if SAHNE=='ucurma':
     kat_git(katlar[0]);print('PENCERE',json.dumps(fn("return[Z.mim834||0,(Z.pen834||[]).slice(0,40).map(p=>[p.x,p.z,p.dx,p.dz,p.i])]")),flush=True)
     # 1: pencereye takla, 2: güney kenardan ağır vuruş
-    for ad,sec in(('cam',"(Z.pen834||[]).find(p=>p.dz===-1&&p.i>=0)||(Z.pen834||[]).find(p=>p.i>=0)"),('kenar',"(()=>{for(let y=3;y<Z.H-3;y++)for(let x=3;x<Z.W-3;x++){if(cellAt(Z,x,y)!==0||cellAt(Z,x,y-2)!==0||blocked(x+.5,y+.5,.4))continue;const q=UCM836.yol(Z,x+.5,y+.5,0,1,1.4);if(q&&!q.p)return{x:x+.5,z:y+2,dx:0,dz:1};}return null})()")):
+    for ad,sec in(('cam',"(Z.pen834||[]).find(p=>p.dz===-1&&p.i>=0)||(Z.pen834||[]).find(p=>p.i>=0)"),('kenar',"(()=>{for(let y=3;y<Z.H-3;y++)for(let x=3;x<Z.W-3;x++){if(cellAt(Z,x,y)!==0||cellAt(Z,x,y-2)!==0||blocked(x+.5,y+.5,.4))continue;const q=UCM836.yol(Z,x+.5,y+.5,0,1,1.4);if(q&&!q.p)return{x:x+.5,z:y+2,dx:0,dz:1};}return null})()"),('cukur',"Z.dip767?(()=>{for(let y=5;y<Z.H-5;y++)for(let x=4;x<Z.W-4;x++){let k=1;for(let a=-1;a<=1&&k;a++){for(let b=0;b<5;b++)if(cellAt(Z,x+a,y-b)!==0||blocked(x+a+.5,y-b+.5,.4))k=0;for(let b=1;b<4;b++)if(cellAt(Z,x+a,y+b)!==2)k=0;}if(k)return{x:x+.5,z:y+1.5,dx:0,dz:1};}return null})():null")):
         r=fn(f"const p={sec};if(!p)return null;bos();window.pp=p;git(p.x-p.dx*3.6,p.z-p.dz*3.6);tam();adim(25,()=>temiz());for(const k of[-.7,0,.7]){{const e=dogur(ACTS[Z.act].mobs[0],0,0,{{can:3,don:1}});if(e){{e.x=p.x-p.dx*1.7+(p.dz?k:0);e.z=p.z-p.dz*1.7+(p.dx?k:0);e.rig.root.position.set(e.x,0,e.z);}}}}adim(3,()=>temiz());return[p.x,p.z,Z.enemies.length]")
         print('UÇURMA',ad,r,flush=True)
         if not r: continue
