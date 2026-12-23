@@ -83868,7 +83868,7 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
   {const _w=w5Dress;w5Dress=function(z){return z&&z.seed?seeded(z.seed+5,()=>_w(z)):_w(z);};ON.add('floor',()=>{if(NET.on&&Z&&!Z.w5&&Z.kind==='dungeon')try{w5Dress(Z);}catch(e){}},-140,'koltuk733');}
   /* The host publishes only existing gate state; the guest never creates a lord,
      an interactive bossdoor, an arena or any reward. Its route is local to its position. */
-  {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null;
+  {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null,reactionPending=null,reactionZone=null,reactionSeq=0,reactionSig='',reactionPacket=null;
    const validPoint=(z,a)=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<z.W&&a[1]>=0&&a[1]<z.H;
    function gateState(){const z=Z,l=z?.lord;if(!z||z.kind!=='dungeon')return null;
     if(!l||l.dead||z.lordArena)return {zone:zoneKey(z),phase:'none'};
@@ -83896,6 +83896,23 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
    function applyPool(){const m=poolPending;if(!m||!guestNet()||m.peer!==NET.peers[0]||m.zone!==zoneKey()||Z.kind!=='dungeon')return;
     if(TEP764.S.z!==Z||!TEP764.S.m)return;
     poolPending=null;TEP764.partyApply(Z,m);
+   }
+   function syncReaction(peer){if(!NET.on||!NET.host||!NET.peers.some(p=>p.open)||!Z||Z.kind!=='dungeon')return;
+    const data=TEP764.partyReaction(Z);if(!data)return;
+    const key=JSON.stringify(data);
+    if(reactionZone!==Z||key!==reactionSig){reactionZone=Z;reactionSig=key;reactionPacket={k:'react733',zone:zoneKey(),seq:++reactionSeq,...data};bcast(reactionPacket);}
+    else if(peer&&reactionPacket)sendP(peer,reactionPacket);
+   }
+   function receiveReaction(p,m){if(!guestNet()||p!==NET.peers[0]||!p.open||typeof m.zone!=='string'||!Number.isSafeInteger(m.seq)||m.seq<1||
+      (m.zone!==zoneKey()&&m.zone!==NET.hostKey)||!TEP764.partyReactionValid(m.zone===zoneKey()?Z:null,m))return;
+    const old=reactionPending?.peer===p&&reactionPending.zone===m.zone?reactionPending:Z?.partyReaction733;
+    if(old?.peer===p&&old.zone===m.zone&&old.seq>=m.seq)return;
+    reactionPending={peer:p,zone:m.zone,seq:m.seq,version:m.version,pools:m.pools,dead:m.dead,steam:m.steam};applyReaction();
+   }
+   function applyReaction(){const m=reactionPending;if(!m)return;
+    if(!guestNet()||m.peer!==NET.peers[0]||(m.zone!==zoneKey()&&m.zone!==NET.hostKey)){reactionPending=null;return;}
+    if(m.zone!==zoneKey()||Z.kind!=='dungeon'||!Z.partySync764||TEP764.S.z!==Z||!TEP764.S.m)return;
+    reactionPending=null;if(TEP764.partyReactionApply(Z,m))Z.partyReaction733={peer:m.peer,zone:m.zone,seq:m.seq};
    }
    function removePreview(){if(!preview)return;const {z,g,label}=preview;g.parent?.remove(g);
     const i=z.labels.indexOf(label);if(i>=0)z.labels.splice(i,1);
@@ -83927,9 +83944,9 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
      preview={z,g,label,x,y,color:m.color,peer:m.peer};
     }
    }
-   const _open=onPeerOpen;onPeerOpen=function(p){const r=_open.apply(this,arguments);syncGate(p);syncPool(p);return r;};
-   const _nr=netRecv;netRecv=function(p,m){if(m?.k==='gate733'){receiveGate(p,m);return;}if(m?.k==='pool733'){receivePool(p,m);return;}return _nr.apply(this,arguments);};
-   const _ng=navGoal11;navGoal11=function(z){if(guestNet()&&z===Z){applyGate();applyPool();const m=z.partyGate733;
+   const _open=onPeerOpen;onPeerOpen=function(p){const r=_open.apply(this,arguments);syncGate(p);syncPool(p);syncReaction(p);return r;};
+   const _nr=netRecv;netRecv=function(p,m){if(m?.k==='gate733'){receiveGate(p,m);return;}if(m?.k==='pool733'){receivePool(p,m);return;}if(m?.k==='react733'){receiveReaction(p,m);return;}return _nr.apply(this,arguments);};
+   const _ng=navGoal11;navGoal11=function(z){if(guestNet()&&z===Z){applyGate();applyPool();applyReaction();const m=z.partyGate733;
      if(m?.peer===NET.peers[0]&&m.zone===zoneKey(z)&&m.phase!=='none'){
       if(!m.target||!P||P.dead)return null;
       const now=performance.now(),old=routeMemo;
@@ -83940,9 +83957,9 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
        pin={x,z:y,name,marker:m.phase,lordRoute11:true,guide96:1};}
       routeMemo={m,owner:P,until:now+520,x:P.x,y:P.z,pin};return pin;
      }}return _ng.apply(this,arguments);};
-   XTICK.push(()=>{if(NET.on&&NET.host){const now=performance.now();if(now-lastGate>=250){lastGate=now;syncGate();syncPool();}}
-    else{if(pending||preview)applyGate();if(poolPending)applyPool();}});
-   const _leave=netLeave;netLeave=function(){pending=null;poolPending=null;poolZone=null;routeMemo=null;removePreview();sig='';packet=null;return _leave.apply(this,arguments);};
+   XTICK.push(()=>{if(NET.on&&NET.host){const now=performance.now();if(now-lastGate>=250){lastGate=now;syncGate();syncPool();syncReaction();}}
+    else{if(pending||preview)applyGate();if(poolPending)applyPool();if(reactionPending)applyReaction();}});
+   const _leave=netLeave;netLeave=function(){pending=null;poolPending=null;poolZone=null;routeMemo=null;reactionPending=null;reactionZone=null;reactionSig='';reactionPacket=null;removePreview();sig='';packet=null;return _leave.apply(this,arguments);};
   }
   const _pg=peerGone;peerGone=function(p){if(p&&!p.gone)tut(p);return _pg.apply(this,arguments);};
   const _nl=netLeave;netLeave=function(){H.clear();pay.clear();return _nl.apply(this,arguments);};
@@ -86548,7 +86565,7 @@ gl_FragColor=vec4(c,k*al*w.x);
 
  /* ---------- tepkimeler ---------- */
  const buhar=(h,x,z)=>{if(h.bt>0)return;h.bt=4;sfx('ice');smoke(x,.5,z,LOW?5:11,[.50,.53,.55],1.15,2.2,.5);soyle('buhar',x,z);S.bu.push({x,z,r:h.r+.8,t:3.2});P.ail.ign=0;};
- function yak(h,der){if(h.yan>0)return;h.yan=4.2;h.tik=0;if(!der)soyle('tutustu',h.x,h.z);sfx('fire');fireBurst(h.x,.3,h.z,h.r*.6);ringFx(h.x,h.z,0xc85018,.3,h.r+.5,.4);
+ function yak(h,der){if(h.yan>0)return;if(guestNet())h.hostReaction764=false;h.yan=4.2;h.tik=0;if(!der)soyle('tutustu',h.x,h.z);sfx('fire');fireBurst(h.x,.3,h.z,h.r*.6);ringFx(h.x,h.z,0xc85018,.3,h.r+.5,.4);
   after(.12,()=>{if(Z===S.z)breakAt(h.x,h.z,h.r*.8);});
   if((der||0)<4)for(const o of S.L)if(o!==h&&o.k===YAG&&!o.yan&&d2(o.x,o.z,h.x,h.z)<(o.r+h.r+.9)**2)after(.35,()=>{if(Z===S.z)yak(o,(der||0)+1);});}
  function carp(h){if(h.zt>0)return;h.zt=1.5;h.sv=1;sfx('zap');sparks(h.x,.2,h.z,C_LIT,LOW?6:14,5,.35,.1);soyle('carpti',h.x,h.z);let n=0;
@@ -86628,7 +86645,7 @@ gl_FragColor=vec4(c,k*al*w.x);
    const yv=h.yan>0?1:0,sv=h.zt>1?1:0,bv=h.buz>0?1:0,gor=h.omur>0?Math.min(1,h.omur/2):0,q=Math.min(1,dt*7);
    if(Math.abs(h.yv-yv)+Math.abs(h.sv-sv)+Math.abs(h.bv-bv)+Math.abs(h.gor-gor)>.004){h.yv+=(yv-h.yv)*q;h.sv+=(sv-h.sv)*q;h.bv+=(bv-h.bv)*q;h.gor+=(gor-h.gor)*Math.min(1,dt*9);kirli=1;}
    if(h.yan>0){h.yan-=dt;if(chance((LOW?.25:.6)*QF)&&d2(h.x,h.z,P.x,P.z)<250){const a=R(0,6.28),r=Math.sqrt(Math.random())*h.r*.85;PA.emit(h.x+Math.cos(a)*r,.1,h.z+Math.sin(a)*r,0,R(.9,2),0,R(.3,.6),R(.16,.32),pick(C_FIRE),-.5,1,-.4);}
-    if((h.tik-=dt)<=0){h.tik=.5;const s=guc('fire');for(const e of Z.enemies.slice())if(canli(e)&&icinde(e,h))vur(e,s,.5,h.x,h.z);
+    if((h.tik-=dt)<=0){h.tik=.5;if(!guestNet()||!h.hostReaction764){const s=guc('fire');for(const e of Z.enemies.slice())if(canli(e)&&icinde(e,h))vur(e,s,.5,h.x,h.z);}
      if((Z.ff||Z.floor)>=3&&!P.dead&&d2(P.x,P.z,h.x,h.z)<h.r*h.r*.8)enemyHitPlayer(null,ST.maxHp*.025,'fire','aoe');}
     if(h.yan<=0){h.k===YAG&&(h.omur=Math.min(h.omur,2));decal(TEX.scorch,h.x,h.z,h.r*2.1,0xffffff,.7,40);}}
    if(h.omur<=0&&h.gor<.02){const son=S.L.length-1;if(i<son){S.L[i]=S.L[son];yer(i,S.L[i]);}S.L.pop();S.m.count=S.L.length;kirli=1;}}
@@ -86666,7 +86683,45 @@ gl_FragColor=vec4(c,k*al*w.x);
   });
   z.partySync764=true;return true;
  }
- return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf,partyLayout,partyLayoutValid,partyApply};
+ /* Relative lifetimes, not host clock times. The receiver never calls kir,
+    deg, soyle or vur; no enemy damage, reward or character counter is copied. */
+ const stateKey=a=>a[0]+','+a[1]+','+a[4],jarKey=a=>a[0]+','+a[1]+','+a[2];
+ function partyReaction(z){if(!NET.host||S.z!==z||!S.m||!z?.tepL)return null;
+  return {version:1,pools:S.L.map(h=>[h.x,h.z,h.r,h.k,h.tohum,Math.max(0,h.omur),Math.max(0,h.yan),Math.max(0,h.buz),Math.max(0,h.zt),Math.max(0,h.bt),h.yv,h.sv,h.bv,h.gor]),
+   dead:z.brk.filter(b=>b.kind==='testi764'&&b.dead).map(b=>[b.x,b.z,b.k]),
+   steam:S.bu.slice(-MAX).map(b=>[b.x,b.z,b.r,Math.max(0,b.t)])};
+ }
+ function partyReactionValid(z,m){
+  if(m?.version!==1||!Array.isArray(m.pools)||m.pools.length>MAX||!Array.isArray(m.dead)||m.dead.length>48||!Array.isArray(m.steam)||m.steam.length>MAX)return false;
+  const point=a=>Number.isFinite(a[0])&&Number.isFinite(a[1])&&a[0]>=0&&a[1]>=0&&(!z||a[0]<z.W&&a[1]<z.H&&cellAt(z,Math.floor(a[0]),Math.floor(a[1]))===0);
+  const within=(v,hi)=>Number.isFinite(v)&&v>=0&&v<=hi;
+  if(!m.pools.every(a=>Array.isArray(a)&&a.length===14&&point(a)&&a[2]>=1&&within(a[2],2.3)&&[YAG,SU].includes(a[3])&&within(a[4],1)&&
+    (a[5]===1e9||within(a[5],20))&&within(a[6],4.2)&&within(a[7],9)&&within(a[8],1.5)&&within(a[9],4)&&a.slice(10).every(v=>within(v,1)))||
+    !m.dead.every(a=>Array.isArray(a)&&a.length===3&&point(a)&&['su','yag','ayaz','kivilcim'].includes(a[2]))||
+    !m.steam.every(a=>Array.isArray(a)&&a.length===4&&point(a)&&a[2]>=1&&within(a[2],3.2)&&within(a[3],3.2)))return false;
+  return new Set(m.pools.map(stateKey)).size===m.pools.length&&new Set(m.dead.map(jarKey)).size===m.dead.length;
+ }
+ function partyReactionApply(z,m){
+  if(!guestNet()||S.z!==z||!S.m||!z.partySync764||!partyReactionValid(z,m))return false;
+  const dead=new Set(m.dead.map(jarKey));
+  for(const b of z.brk)if(b.kind==='testi764'&&!b.dead&&dead.has(jarKey([b.x,b.z,b.k]))){b.dead=1;b.g?.parent?.remove(b.g);}
+  // Reuse matching pool records; static, temporary and expired host pools
+  // are reconciled without RNG, local reaction callbacks or jar reconstruction.
+  const old=S.L.slice(),byId=new Map(old.map(h=>[stateKey([h.x,h.z,h.r,h.k,h.tohum]),h]));
+  S.L.length=m.pools.length;
+  for(let i=0;i<m.pools.length;i++){
+   const a=m.pools[i],[x,y,r,k,tohum,omur,yan,buz,zt,bt,yv,sv,bv,gor]=a;
+   const h=byId.get(stateKey(a))||{x,z:y,r,k,tohum,tik:.5};
+   const visualMoved=old[i]!==h||h.r!==r;
+   // Locally ticking an old replicated pool cannot deal a second hit to an enemy.
+   Object.assign(h,{x,z:y,r,k,tohum,omur,yan,buz,zt,bt,yv,sv,bv,gor,hostReaction764:true});
+   S.L[i]=h;if(visualMoved)yer(i,h);
+  }
+  S.m.count=S.L.length;boya();
+  S.bu=m.steam.map(([x,z,r,t])=>({x,z,r,t}));
+  return true;
+ }
+ return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf,partyLayout,partyLayoutValid,partyApply,partyReaction,partyReactionValid,partyReactionApply};
 })();
 
 /* 765 · Kafese as (Emre, 23 Ara). Zorluk menüden değil kuyunun başında seçilir: Kademe taşı, Mühür (sözleşme), Kâbus taşı ve Lanet taşları

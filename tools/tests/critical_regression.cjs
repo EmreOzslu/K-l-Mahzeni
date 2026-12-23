@@ -64,6 +64,10 @@ const suites = [
   account + 'economy1054.test.mjs',
   account + 'weekly1055.test.mjs',
   account + 'v10-c5-routes.test.mjs',
+  account + 'character1056.test.mjs',
+  account + 'generation_guard1057.test.mjs',
+  account + 'character1056.test.mjs',
+  account + 'generation_guard1057.test.mjs',
   game + 'v10_c9_switches.cjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.

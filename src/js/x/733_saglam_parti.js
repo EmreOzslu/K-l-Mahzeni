@@ -25,7 +25,7 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
   {const _w=w5Dress;w5Dress=function(z){return z&&z.seed?seeded(z.seed+5,()=>_w(z)):_w(z);};ON.add('floor',()=>{if(NET.on&&Z&&!Z.w5&&Z.kind==='dungeon')try{w5Dress(Z);}catch(e){}},-140,'koltuk733');}
   /* The host publishes only existing gate state; the guest never creates a lord,
      an interactive bossdoor, an arena or any reward. Its route is local to its position. */
-  {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null;
+  {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null,reactionPending=null,reactionZone=null,reactionSeq=0,reactionSig='',reactionPacket=null;
    const validPoint=(z,a)=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<z.W&&a[1]>=0&&a[1]<z.H;
    function gateState(){const z=Z,l=z?.lord;if(!z||z.kind!=='dungeon')return null;
     if(!l||l.dead||z.lordArena)return {zone:zoneKey(z),phase:'none'};
@@ -53,6 +53,23 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
    function applyPool(){const m=poolPending;if(!m||!guestNet()||m.peer!==NET.peers[0]||m.zone!==zoneKey()||Z.kind!=='dungeon')return;
     if(TEP764.S.z!==Z||!TEP764.S.m)return;
     poolPending=null;TEP764.partyApply(Z,m);
+   }
+   function syncReaction(peer){if(!NET.on||!NET.host||!NET.peers.some(p=>p.open)||!Z||Z.kind!=='dungeon')return;
+    const data=TEP764.partyReaction(Z);if(!data)return;
+    const key=JSON.stringify(data);
+    if(reactionZone!==Z||key!==reactionSig){reactionZone=Z;reactionSig=key;reactionPacket={k:'react733',zone:zoneKey(),seq:++reactionSeq,...data};bcast(reactionPacket);}
+    else if(peer&&reactionPacket)sendP(peer,reactionPacket);
+   }
+   function receiveReaction(p,m){if(!guestNet()||p!==NET.peers[0]||!p.open||typeof m.zone!=='string'||!Number.isSafeInteger(m.seq)||m.seq<1||
+      (m.zone!==zoneKey()&&m.zone!==NET.hostKey)||!TEP764.partyReactionValid(m.zone===zoneKey()?Z:null,m))return;
+    const old=reactionPending?.peer===p&&reactionPending.zone===m.zone?reactionPending:Z?.partyReaction733;
+    if(old?.peer===p&&old.zone===m.zone&&old.seq>=m.seq)return;
+    reactionPending={peer:p,zone:m.zone,seq:m.seq,version:m.version,pools:m.pools,dead:m.dead,steam:m.steam};applyReaction();
+   }
+   function applyReaction(){const m=reactionPending;if(!m)return;
+    if(!guestNet()||m.peer!==NET.peers[0]||(m.zone!==zoneKey()&&m.zone!==NET.hostKey)){reactionPending=null;return;}
+    if(m.zone!==zoneKey()||Z.kind!=='dungeon'||!Z.partySync764||TEP764.S.z!==Z||!TEP764.S.m)return;
+    reactionPending=null;if(TEP764.partyReactionApply(Z,m))Z.partyReaction733={peer:m.peer,zone:m.zone,seq:m.seq};
    }
    function removePreview(){if(!preview)return;const {z,g,label}=preview;g.parent?.remove(g);
     const i=z.labels.indexOf(label);if(i>=0)z.labels.splice(i,1);
@@ -84,9 +101,9 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
      preview={z,g,label,x,y,color:m.color,peer:m.peer};
     }
    }
-   const _open=onPeerOpen;onPeerOpen=function(p){const r=_open.apply(this,arguments);syncGate(p);syncPool(p);return r;};
-   const _nr=netRecv;netRecv=function(p,m){if(m?.k==='gate733'){receiveGate(p,m);return;}if(m?.k==='pool733'){receivePool(p,m);return;}return _nr.apply(this,arguments);};
-   const _ng=navGoal11;navGoal11=function(z){if(guestNet()&&z===Z){applyGate();applyPool();const m=z.partyGate733;
+   const _open=onPeerOpen;onPeerOpen=function(p){const r=_open.apply(this,arguments);syncGate(p);syncPool(p);syncReaction(p);return r;};
+   const _nr=netRecv;netRecv=function(p,m){if(m?.k==='gate733'){receiveGate(p,m);return;}if(m?.k==='pool733'){receivePool(p,m);return;}if(m?.k==='react733'){receiveReaction(p,m);return;}return _nr.apply(this,arguments);};
+   const _ng=navGoal11;navGoal11=function(z){if(guestNet()&&z===Z){applyGate();applyPool();applyReaction();const m=z.partyGate733;
      if(m?.peer===NET.peers[0]&&m.zone===zoneKey(z)&&m.phase!=='none'){
       if(!m.target||!P||P.dead)return null;
       const now=performance.now(),old=routeMemo;
@@ -97,9 +114,9 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
        pin={x,z:y,name,marker:m.phase,lordRoute11:true,guide96:1};}
       routeMemo={m,owner:P,until:now+520,x:P.x,y:P.z,pin};return pin;
      }}return _ng.apply(this,arguments);};
-   XTICK.push(()=>{if(NET.on&&NET.host){const now=performance.now();if(now-lastGate>=250){lastGate=now;syncGate();syncPool();}}
-    else{if(pending||preview)applyGate();if(poolPending)applyPool();}});
-   const _leave=netLeave;netLeave=function(){pending=null;poolPending=null;poolZone=null;routeMemo=null;removePreview();sig='';packet=null;return _leave.apply(this,arguments);};
+   XTICK.push(()=>{if(NET.on&&NET.host){const now=performance.now();if(now-lastGate>=250){lastGate=now;syncGate();syncPool();syncReaction();}}
+    else{if(pending||preview)applyGate();if(poolPending)applyPool();if(reactionPending)applyReaction();}});
+   const _leave=netLeave;netLeave=function(){pending=null;poolPending=null;poolZone=null;routeMemo=null;reactionPending=null;reactionZone=null;reactionSig='';reactionPacket=null;removePreview();sig='';packet=null;return _leave.apply(this,arguments);};
   }
   const _pg=peerGone;peerGone=function(p){if(p&&!p.gone)tut(p);return _pg.apply(this,arguments);};
   const _nl=netLeave;netLeave=function(){H.clear();pay.clear();return _nl.apply(this,arguments);};

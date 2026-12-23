@@ -40,13 +40,16 @@ def main():
   threading.Thread(target=server.serve_forever,daemon=True).start()
   url=f'http://127.0.0.1:{server.server_port}/'
   with p.chromium.launch(executable_path=CHROME,args=['--no-sandbox','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as browser:
-   pages=[];contexts=[];errors=[]
-   for name,cls,w,h,mob in [('Host','sovalye',1000,640,False),('Guest','cadi',851,393,True)]:
+   pages=[];contexts=[];errors=[];trajectory=os.getenv('KM_C7_TRAJECTORY_ONLY')=='1'
+   profiles=[('Host','sovalye',1000,640,False),('Guest','cadi',851,393,True)]
+   for name,cls,w,h,mob in profiles[:1] if trajectory else profiles:
     ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=mob,is_mobile=mob,service_workers='block');contexts.append(ctx)
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
     ctx.route_web_socket('**/*',lambda _:None)
     pg=ctx.new_page();pages.append(pg);pg.on('pageerror',lambda e:errors.append(str(e)))
     pg.add_init_script(INIT)
+    if os.getenv('KM_C7_HTML'):
+     pg.route(url+'index.html?lang=tr&c754=0',lambda r:r.fulfill(body=Path(os.environ['KM_C7_HTML']).read_text(),content_type='text/html; charset=utf-8'))
     pg.goto(url+'index.html?lang=tr&c754=0',wait_until='domcontentloaded',timeout=150000)
     pg.wait_for_function("()=>!!window.__ev&&typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
     ev=lambda s:pg.evaluate('s=>__ev(s)',s)
@@ -60,13 +63,50 @@ def main():
       NET.peers=[];NET.remote={{}};window.peer7={{mq:1,open:true,pid:{1 if name=='Host' else 0},cid:'qaGuest'}};1""")
     if name=='Guest':
      ev("""window.poolAudits7=[];const originalPool7=TEP764.partyApply;TEP764.partyApply=function(z,m){const before=JSON.stringify(Object.fromEntries(PERSIST.map(k=>[k,P[k]]))),raw=localStorage.getItem(SAVEK);const r=originalPool7.apply(this,arguments);poolAudits7.push({applied:r,same:before===JSON.stringify(Object.fromEntries(PERSIST.map(k=>[k,P[k]])))&&raw===localStorage.getItem(SAVEK)});return r;};1""")
+     ev("""window.reactionAudits7=[];const originalReaction7=TEP764.partyReactionApply;TEP764.partyReactionApply=function(z,m){const before=JSON.stringify(Object.fromEntries(PERSIST.map(k=>[k,P[k]]))),raw=localStorage.getItem(SAVEK),hp=Z.enemies.map(e=>e.hp);const r=originalReaction7.apply(this,arguments);reactionAudits7.push({applied:r,same:before===JSON.stringify(Object.fromEntries(PERSIST.map(k=>[k,P[k]])))&&raw===localStorage.getItem(SAVEK)&&hp.every((h,i)=>h===Z.enemies[i].hp)});return r;};1""")
     print(name,'native town initialized',flush=True)
-   host,guest=pages
+   host=pages[0]
    def ev(pg,s):return pg.evaluate('s=>__ev(s)',s)
    def ready(pg,n):
     pg.wait_for_function('n=>__ev("Z.kind===\'dungeon\'&&Z.floor==="+n)',arg=n,timeout=120000)
     pg.wait_for_function("()=>{const e=document.querySelector('#kmWellLoad297');return !e||e.hidden}",timeout=120000)
     ev(pg,CLEAN)
+   if trajectory:
+    traces={}
+    for mode in ('host','solo'):
+     enabled=str(mode=='host').lower()
+     ev(host,f'NET.on={enabled};NET.host={enabled};NET.peers=[];NET.lock=1;enterFloor(2,4242);NET.lock=0;1')
+     ready(host,2)
+     if mode=='host':ev(host,'NET.peers=[peer7];onPeerOpen(peer7);q7.length=0;1')
+     trace=ev(host,"""(()=>{
+       const h=Z.tepL.find(h=>h.k===1),j=Z.brk.find(b=>b.kind==='testi764'&&!b.dead&&b.k==='su')||Z.brk.find(b=>b.kind==='testi764'&&!b.dead);
+       const count=P.testi764||0,freeze=P.tep764?.buz||0,step=XTICK.find(f=>String(f).includes('h.yan')&&String(f).includes('S.bu'));
+       seeded(733,()=>{breakProp(j);TEP764.deg('cold',h.x,h.z,.01);});const timers=[h.buz];
+       for(let i=0;i<4;i++){step(.25);timers.push(h.buz);}
+       return {jar:!!j.dead,jarDelta:(P.testi764||0)-count,freezeDelta:(P.tep764?.buz||0)-freeze,timers};
+     })()""")
+     assert trace=={'jar':True,'jarDelta':1,'freezeDelta':1,'timers':[9,8.75,8.5,8.25,8]},trace
+     traces[mode]=trace
+     if mode=='host' and ev(host,"typeof TEP764.partyReaction==='function'"):
+      metrics=ev(host,"""(()=>{
+       const tick=XTICK.find(f=>String(f).includes('lastGate')),step=XTICK.find(f=>String(f).includes('h.yan')&&String(f).includes('S.bu'));
+       const nativeNow=performance.now.bind(performance),base=nativeNow()+1000;let now=base,checks=0,rng=0;const frames=[],sizes=[];
+       const snap=()=>JSON.stringify({p:Object.fromEntries(PERSIST.map(k=>[k,P[k]])),raw:localStorage.getItem(SAVEK),pools:TEP764.S.L,enemy:Z.enemies.map(e=>e.hp)});
+       const capture=()=>{const state=snap(),random=Math.random;Math.random=()=>{rng++;return random();};try{tick();}finally{Math.random=random;}if(state!==snap())throw Error('host publication changed state');checks++;for(const raw of q7.splice(0))if(JSON.parse(raw).k==='react733'){frames.push(now-base);sizes.push(new TextEncoder().encode(raw).length);}};
+       const own=Object.getOwnPropertyDescriptor(performance,'now');Object.defineProperty(performance,'now',{value:()=>now,configurable:true});
+       try{
+        q7.length=0;for(let i=0;i<=120;i++){now=base+i*1000/60;step(1/60);capture();}
+        const active=frames.length,largest=Math.max(...sizes),smallest=Math.min(...sizes),gaps=frames.slice(1).map((x,i)=>x-frames[i]);
+        for(let i=1;i<=5;i++){now=base+2000+i*250;capture();}
+        return {active,unchanged:frames.length-active,largest,smallest,minGap:Math.min(...gaps),checks,rng};
+       }finally{if(own)Object.defineProperty(performance,'now',own);else delete performance.now;}
+      })()""")
+      assert 7<=metrics['active']<=9 and metrics['unchanged']==0 and metrics['minGap']>=249.999 and metrics['rng']==0 and metrics['checks']==126,metrics
+      print('REACTION_CADENCE',metrics,flush=True)
+    assert not errors,errors
+    print('NATIVE_HOST_SOLO_TRAJECTORY',json.dumps(traces,separators=(',',':')),flush=True)
+    return
+   guest=pages[1]
    def bridge(source,destination):
     packets=ev(source,'q7.splice(0)')
     for payload in packets:
@@ -108,7 +148,71 @@ def main():
     assert ev(guest,'Z===zoneBefore7&&NET.pid===1'), 'same floor rebuilt or changed identity'
     assert ev(guest,SNAP)==b,'duplicate welcome altered native floor'
     print('REJOIN',floor,'same player number and same native floor object',flush=True)
+    if floor==2:
+     # Act on a native host pool and jar (not synthetic replacement geometry).
+     dyn="""(()=>({pools:Z.tepL.map(h=>[h.x,h.z,h.r,h.k,h.tohum,h.omur,h.yan,h.buz,h.zt,h.bt]),jars:Z.brk.filter(b=>b.kind==='testi764').map(b=>[b.x,b.z,b.k,!!b.dead]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])}))()"""
+     preHost,preGuest=ev(host,dyn),ev(guest,dyn)
+     assert preHost==preGuest, 'initial static state not equal'
+     before=ev(guest,"JSON.stringify(Object.fromEntries(PERSIST.map(k=>[k,P[k]])))")
+     hostAction=ev(host,"(()=>{const j=Z.brk.find(b=>b.kind==='testi764'&&!b.dead&&b.k==='su')||Z.brk.find(b=>b.kind==='testi764'&&!b.dead);const h=Z.tepL.find(h=>h.k===1);const before=P.testi764||0;breakProp(j);TEP764.deg('cold',h.x,h.z,.1);return {jar:[j.x,j.z,j.k],dead:!!j.dead,frozen:h.buz,count:(P.testi764||0)-before};})()")
+     assert hostAction['dead'] and hostAction['frozen']>0 and hostAction['count']==1,hostAction
+     host.wait_for_timeout(300)
+     ev(host,"XTICK.find(f=>String(f).includes('lastGate'))();1")
+     dynamicPackets=bridge(host,guest)
+     postHost,postGuest=ev(host,dyn),ev(guest,dyn)
+     resultDyn={'act':hostAction,'jarEqual':postHost['jars']==postGuest['jars'],'poolEqual':postHost['pools']==postGuest['pools'],'packetTypes':[m['k'] for m in dynamicPackets],'guestApplySame':ev(guest,'reactionAudits7.every(a=>a.same)')}
+     print('DYNAMIC',json.dumps(resultDyn,separators=(',',':')),flush=True)
+     if os.getenv('KM_C7_DYNAMIC_BASELINE')=='1':
+      assert not resultDyn['jarEqual'] and not resultDyn['poolEqual'],resultDyn
+      return
+     assert resultDyn['jarEqual'] and resultDyn['poolEqual'] and resultDyn['guestApplySame'],resultDyn
+     msg=next(m for m in dynamicPackets if m['k']=='react733')
+     # Wrong sender, wrong zone, stale, unsupported version, malformed relative
+     # duration and host-side spoof must not change world or player state.
+     packet=json.dumps(msg)
+     bad=ev(guest,"(()=>{const m="+packet+",prior=Z.partyReaction733,old=JSON.stringify(TEP764.S.L);netRecv({open:true,pid:0},{...m,seq:m.seq+1,pools:[]});netRecv(peer7,{...m,zone:'f777:777',seq:m.seq+1,pools:[]});netRecv(peer7,{...m,seq:m.seq-1,pools:[]});netRecv(peer7,{...m,version:2,seq:m.seq+1,pools:[]});const p=m.pools.map(a=>a.slice());p[0][7]=999;netRecv(peer7,{...m,seq:m.seq+1,pools:p});return [prior===Z.partyReaction733,old===JSON.stringify(TEP764.S.L)];})()")
+     assert bad==[True,True],bad
+     beforeHost=ev(host,dyn);ev(host,"netRecv(peer7,{..."+packet+",seq:999999,pools:[],dead:[]});1");assert ev(host,dyn)==beforeHost
+     # Reconnect to the same floor: consumed host jar stays dead and no new reward.
+     beforeCount=ev(guest,'P.testi764||0')
+     ev(host,'onPeerOpen(peer7);1');bridge(host,guest)
+     assert ev(guest,dyn)==postHost and ev(guest,'P.testi764||0')==beforeCount
+     # A real host oil ignition is mirrored visually, but a recipient does not
+     # send a second enemy-damage packet from its replicated burning tick.
+     oil=ev(host,"(()=>{const h=Z.tepL.find(h=>h.k===0);if(!h)return null;TEP764.deg('fire',h.x,h.z,.01);return [h.x,h.z,h.yan];})()")
+     assert oil and oil[2]>0,oil
+     host.wait_for_timeout(300);ev(host,"XTICK.find(f=>String(f).includes('lastGate'))();1");bridge(host,guest)
+     resultBurn=ev(guest,"(()=>{const h=Z.tepL.find(q=>q.k===0&&q.x==="+str(oil[0])+"&&q.z==="+str(oil[1])+"),e=Z.enemies.find(e=>!e.dead&&!e.ally&&e.nid!=null);if(!h||!e)return null;e.x=h.x;e.z=h.z;const before=e.hp;h.tik=0;q7.length=0;XTICK.find(f=>String(f).includes('h.yan')&&String(f).includes('S.bu'))(.51);return {owned:h.hostReaction764,burn:h.yan,unchanged:e.hp===before,damage:q7.map(JSON.parse).filter(m=>m.k==='dm').length};})()")
+     assert resultBurn and resultBurn['owned'] and resultBurn['burn']>0 and resultBurn['unchanged'] and resultBurn['damage']==0,resultBurn
+     print('DYNAMIC_GUARDS',bad,'BURN_NO_DUPLICATE',resultBurn,'RECONNECT_NO_REWARD',beforeCount,flush=True)
+     # Preserve legitimate local guest accounting but never let a local-only
+     # consumed jar become a fresh host-snapshot object/reward.
+     localJar=ev(guest,"(()=>{const j=Z.brk.find(b=>b.kind==='testi764'&&!b.dead);if(!j)return null;const n=P.testi764||0;breakProp(j);return [j.x,j.z,j.k,!!j.dead,(P.testi764||0)-n];})()")
+     assert localJar and localJar[3:] == [True,1],localJar
+     assert ev(host,"Z.brk.some(b=>b.kind==='testi764'&&!b.dead&&b.x==="+str(localJar[0])+"&&b.z==="+str(localJar[1])+")")
+     localCount=ev(guest,'P.testi764||0')
+     transitions=ev(host,"(()=>{const h=Z.tepL.find(h=>h.k===1&&h.buz>0);if(!h)return null;TEP764.deg('fire',h.x,h.z,.01);TEP764.deg('light',h.x,h.z,.01);return [h.x,h.z,h.buz,h.bt,h.zt,TEP764.S.bu.length];})()")
+     assert transitions and transitions[2]==0 and transitions[3]>0 and transitions[4]>0 and transitions[5]>0,transitions
+     host.wait_for_timeout(300);ev(host,"XTICK.find(f=>String(f).includes('lastGate'))();1");lastDynamic=next(m for m in bridge(host,guest) if m['k']=='react733')
+     assert ev(host,dyn)['pools']==ev(guest,dyn)['pools']
+     assert ev(host,'TEP764.S.bu.map(b=>[b.x,b.z,b.r,b.t])')==ev(guest,'TEP764.S.bu.map(b=>[b.x,b.z,b.r,b.t])')
+     assert ev(guest,"(P.testi764||0)==="+str(localCount)+"&&Z.brk.some(b=>b.kind==='testi764'&&b.dead&&b.x==="+str(localJar[0])+"&&b.z==="+str(localJar[1])+")")
+     # Advance actual host reaction tick in bounded native 250ms steps;
+     # temporary water/oil and steam expire, the recipient must drop them,
+     # never recreate either consumed jar or a previous expired effect.
+     elapsed=ev(host,"(()=>{const step=XTICK.find(f=>String(f).includes('h.yan')&&String(f).includes('S.bu'));const before=Z.tepL.filter(h=>h.omur<1e8).length;for(let i=0;i<92;i++)step(.25);return [before,Z.tepL.filter(h=>h.omur<1e8).length,TEP764.S.bu.length];})()")
+     assert elapsed[1:]==[0,0],elapsed
+     host.wait_for_timeout(300);ev(host,"XTICK.find(f=>String(f).includes('lastGate'))();1");lastDynamic=next(m for m in bridge(host,guest) if m['k']=='react733')
+     assert ev(host,dyn)['pools']==ev(guest,dyn)['pools']
+     assert ev(guest,'TEP764.S.bu.length')==0
+     assert ev(guest,"(P.testi764||0)==="+str(localCount)+"&&Z.brk.some(b=>b.kind==='testi764'&&b.dead&&b.x==="+str(localJar[0])+"&&b.z==="+str(localJar[1])+")")
+     print('STEAM_ELECTRIC',transitions,'EXPIRED',elapsed,'LOCAL_JAR_NOT_RESURRECTED',localCount,flush=True)
     if floor==5:
+     # A previous-floor snapshot cannot overwrite the new floor, even with
+     # a valid peer and larger sequence number.
+     newBefore=ev(guest,dyn)
+     ev(guest,"netRecv(peer7,{..."+json.dumps(lastDynamic)+",seq:999999});1")
+     assert ev(guest,dyn)==newBefore
      # Native host creates the actual visual gate; the guest receives a
      # read-only representation, no local interactive bossdoor/reward.
      ev(host,'lordSpawn(Z);1')
@@ -139,6 +243,8 @@ def main():
    print('SEATS',state,flush=True)
    audit=ev(guest,'poolAudits7');assert sum(a['applied'] for a in audit)==3 and all(a['same'] for a in audit),audit
    print('POOL_APPLY_AUDIT',audit,flush=True)
+   reactions=ev(guest,'reactionAudits7');assert sum(a['applied'] for a in reactions)>=5 and all(a['same'] for a in reactions),reactions
+   print('REACTION_APPLY_AUDIT',reactions,flush=True)
    assert not errors,errors
    failures=[(v['floor'],key) for v in findings for key in ('grid','start','water','jars','exit','lord','door') if not v[key]]
    print('MATCHING_FAILURES',failures,flush=True)
