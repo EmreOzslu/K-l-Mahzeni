@@ -374,6 +374,17 @@
         "docs/plan/not",
         "docs/plan/sonek"
       ]
+    },
+    "P45-05-COLLECTION": {
+      "agent": "codex",
+      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
+      "branch": "dot/p45-05-collection",
+      "id": "dot-p45-05-collection",
+      "paths": [
+        "src/js/x/958_ekipman_setleri.js",
+        "tools/tests/p45_05_collection.cjs",
+        "docs/qa/p45-05-collection.md"
+      ]
     }
   },
   "version": 1
