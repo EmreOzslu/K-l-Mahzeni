@@ -5098,6 +5098,73 @@ body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10
 .dc14 b{text-align:right;color:#ffb090;font-weight:600}
 .dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}
 
+/* 950 · Savaşta içerik öne çıkar, eski pirinç çizgiler ve dokunma yerleri kalır.
+   Never move, hide or disable native action buttons; keep their hitboxes and cooldown labels. */
+html body.hud-mob.savas950 #hud #slots .hs:not(.empty),
+html body.hud-mob.savas950 #hud :is(#f0,#f1,#hgm,#ctx,#bb,#buffs),
+html body.hud-mob.savas950 :is(#mpot,#mpot2,#pka,#drwb10){
+ opacity:.96!important;
+}
+/* Existing phone art applies an id-specific .60 opacity. Beat it only in battle,
+   and keep the native unavailable-resource treatment distinct. CSS layers reverse
+   priority for important declarations, so join the original layer. */
+@layer km218{
+html:root body.hud-mob.savas950 #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607:not(.empty):not(.no):not(.lack10){opacity:1!important}
+html:root body.hud-mob.savas950 #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607:is(.no,.lack10):not(.empty){opacity:.76!important}
+html:root body.hud-mob.savas950 #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607.empty{opacity:.43!important}
+}
+html:root body.hud-mob.savas950 #hud :is(#f0,#f1,#hgm){opacity:1!important}
+html:root body.hud-mob.savas950 #drwb10{opacity:1!important}
+html body.hud-mob.savas950 #hud #slots .hs.empty{opacity:.43!important}
+html body.hud-mob.savas950 #hud #slots #s0:not(.empty){opacity:1!important}
+html body.hud-mob.savas950 #hud #hgm #mbH.critical582,
+html body.hud-mob.savas950 #hud #hgm #mbH.uyari395{color:#fff5d8}
+html body.hud-mob.savas950 #hud #hgm .hg-row>span{color:#fff4dd!important;font-weight:800!important;text-shadow:0 1px 2px #090603,0 0 1px #090603!important}
+html body.hud-mob.savas950 #hud #hgm .hg-row>em{color:#f6e3c8!important}
+html body.hud-mob.savas950 #hud #plate{opacity:.66!important}
+html body.hud-mob.savas950 #hud #plate :is(#lvC,#lvS,#pXp){opacity:.35}
+html body.hud-mob.savas950 #hud #plate:is(:active,:focus-within){opacity:1!important}
+html body.hud-mob.savas950 #hud #plate:is(:active,:focus-within) :is(#lvC,#lvS,#pXp){opacity:1}
+html body.hud-mob.savas950 #hud #mmw{opacity:.86!important}
+html body.hud-mob.savas950 #hud #mmw::before{opacity:.34}
+html body.hud-mob.savas950 #hud #mmw #info{opacity:.48!important}
+html body.hud-mob.savas950 #hud #mmw #info #gold{opacity:.76!important}
+html body.hud-mob.savas950 :is(#kmver,#fps,#pxy,#xqt,#ml17,#ntm10){opacity:.24!important}
+html body.hud-mob.savas950 :is(#xqt,#ml17,#ntm10):is(:active,:focus-within){opacity:1!important}
+html body.hud-mob.savas950 :is(#lootlog,#streak,#upq.on){opacity:.84!important}
+html body.hud-mob.savas950 #lootlog :is(.ll,.ll9):nth-last-child(n+3){filter:brightness(.48)}
+html body.hud-mob.savas950 #labels .lbl.npc:not(.pl):not(.hl126){opacity:.38!important}
+html body.hud-mob.savas950 #labels .lbl.npc.hl126{opacity:1!important}
+html body.hud-mob.savas950 #hud #hamle850{opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+ html body.hud-mob.savas950 :is(#hud,#hud *,#drwb10,#lootlog,#streak,#upq,#ml17,#kmver,#labels .lbl){transition-duration:0s!important}
+}
+
+/* 951 · Only when chosen in Settings: one secondary visual channel, colors unchanged. */
+.renk951set{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px;color:#e9d4b0;font-size:12px}
+.renk951set small{width:100%;font:11px/1.4 system-ui,sans-serif;color:#bcb1a2}
+.renk951set button{min-height:44px;min-width:52px}
+body.renk951 #hamle850 .h850-card[data-danger="1"]{border-left:3px solid #ecd4ae}
+body.renk951 #hamle850 .h850-card[data-danger="0"]{border-style:dashed}
+body.renk951 #hamle850 .h850-card[data-shape] .h850-title::before{
+ content:"";display:inline-block;width:9px;height:9px;box-sizing:border-box;margin-right:5px;vertical-align:0;
+ border:1.5px solid currentColor;flex:none
+}
+body.renk951 #hamle850 .h850-card[data-shape="circle"] .h850-title::before{background:currentColor;border-radius:50%}
+body.renk951 #hamle850 .h850-card[data-shape="ring"] .h850-title::before{border-radius:50%;background:transparent}
+body.renk951 #hamle850 .h850-card[data-shape="cone"] .h850-title::before{border:none;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+body.renk951 #hamle850 .h850-card[data-shape="line"] .h850-title::before{height:3px;width:10px;background:currentColor;vertical-align:2px}
+body.renk951 #hamle850 .h850-result[data-kind="hit"]::before{content:"!";font-weight:900;padding-right:5px}
+body.renk951 #hamle850 .h850-result[data-kind="ward"]::before{content:"";display:inline-block;width:7px;height:9px;border:1.4px solid currentColor;border-radius:2px 2px 50% 50%;margin-right:5px;vertical-align:-1px}
+body.renk951 #hamle850 .h850-result:is([data-kind="escape"],[data-kind="perfect"],[data-kind="evade"])::before{content:"";display:inline-block;width:8px;height:5px;border-style:solid;border-width:0 0 2px 2px;border-color:currentColor;transform:rotate(-45deg);margin-right:5px;vertical-align:1px}
+body.renk951 #labels .lbl:not(.pick612):is(.r1,.r2,.r3,.r4,.r5,.r6)::before{display:inline-block;margin-right:3px;font-size:.85em}
+body.renk951 #labels .lbl.r1:not(.pick612)::before{content:"◇"}
+body.renk951 #labels .lbl.r2:not(.pick612)::before{content:"△"}
+body.renk951 #labels .lbl.r3:not(.pick612)::before{content:"◆"}
+body.renk951 #labels .lbl.r4:not(.pick612)::before{content:"⬟"}
+body.renk951 #labels .lbl.r5:not(.pick612)::before{content:"✧"}
+body.renk951 #labels .lbl.r6:not(.pick612)::before{content:"✦"}
+
 /* DV95 · Geliştirici Stüdyosu — kül, toprak, pirinç, turkuaz, kor; Cinzel + Inter (tabular-nums); emoji yok */
 #dv95{--kul:#1d1b19;--kul2:#2a2724;--kul3:#3a3632;--toprak:#5a4632;--pirinc:#c8a050;--turk:#3fc0b0;--kor:#e2603a;--yazi:#e8dfd0;--mut:#a39a8c;
  position:fixed;z-index:9000;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:min(360px,46vw);
@@ -21678,8 +21745,13 @@ const AIM311=(()=>{
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
  const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3(),aimScreen311=[0,0,false];
  const clamp01=x=>Math.max(0,Math.min(1,x));
- const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden;
- const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i];
+ // 954 · One touch owns one pending intent. A later explicit action or a
+ // different character/skill/weapon invalidates it, not the native lockout.
+ const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden&&
+   !(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!(typeof OD127!=='undefined'&&OD127.on)&&
+   !(typeof DLG!=='undefined'&&DLG.on&&!(typeof dlgPassive146==='function'&&dlgPassive146()))&&
+   !(P.tpCast>0)&&!(P.mountCast>0)&&!(P.tpBack>0);
+ const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i]&&q.weapon===P.eq?.weapon;
  function shape(sk){
   if(!sk||!directional.has(sk.a)||sk.a==='ground'&&sk.p?.self)return null;
   const p=sk.p||{},kind=sk.a,grounded=(placed.has(kind)&&!(kind==='wall'&&p.line))||kind==='dash'&&p.blink;
@@ -21733,7 +21805,11 @@ const AIM311=(()=>{
   AIMO.grab=null;AIMO.on=false;AIMO.i=-1;AIMO.id=null;INP.skillAim311=false;
   show(false);if(q){clearTimeout(q.timer);q.b.classList.remove('on');}
  }
- function cancelAll(){clear();AIMO.queue=null;}
+ function clearQueue(){
+  const q=AIMO.queue;if(!q)return;
+  q.b?.classList.remove('aimWait954');AIMO.queue=null;
+ }
+ function cancelAll(){clear();clearQueue();}
  function preview(q){
   if(q.preview||!q.model)return;
   q.preview=true;show(true,q);draw(q);
@@ -21776,7 +21852,7 @@ const AIM311=(()=>{
   draw(q);
  }
  function ready(q){
-  return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||(P.cds[q.key]||0)>0);
+  return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||P.ail?.stunned>0||(P.cds[q.key]||0)>0);
  }
  function cast(q,a){
   const prevPad=INP.padAim,stamp=P.actStamp;
@@ -21789,9 +21865,12 @@ const AIM311=(()=>{
  }
  function runTap(){
   const q=AIMO.queue;if(!q)return;
-  if(!valid(q)||performance.now()>q.until){AIMO.queue=null;return;}
+  // A newer native cast/dodge supersedes this waiting touch. Expiry is
+  // absolute wall time; paused/slow rendering cannot extend its lifetime.
+  if(!valid(q)||performance.now()>q.until||q.stamp!==P.actStamp||
+    (P.rollCd||0)>q.rollCd+.035||(P.roll||0)>q.roll+.035){clearQueue();return;}
   if(!ready(q))return;
-  AIMO.queue=null;cast(q,q.aim);
+  clearQueue();cast(q,q.aim);
  }
  function staffCast(){
   const q=AIMO.grab;
@@ -21809,12 +21888,15 @@ const AIM311=(()=>{
  }
  function repeat(q,now){
   if(now<q.holdAt)return;
-  q.repeating=true;
   if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
   // Native useSkill still owns resources, cooldowns and active animations.
   // A refused cast (e.g. insufficient resource) is not retried each frame.
-  const aim=q.drag?q.aim:null;
-  q.retryAt=now+((q.staff?staffShot(q,aim,now):cast(q,aim))?38:145);
+  const aim=q.drag?q.aim:null;q.attempted=true;
+  const fired=q.staff?staffShot(q,aim,now):cast(q,aim);
+  // Holding long enough to cross the repeat threshold is not itself a cast.
+  // Keep a denied, still-unattempted gesture until the player releases it.
+  if(fired)q.repeating=true;
+  q.retryAt=now+(fired?38:145);
  }
  function press(e,i,b){
   if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
@@ -21823,12 +21905,12 @@ const AIM311=(()=>{
   if(AIMO.grab)return;
   const k=P.load[i],sk=SKILLS[k];if(!sk)return;
   auInit();
-  AIMO.queue=null;
+  clearQueue();
   const r=b.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.5;
   const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
   const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
   const staff=isStaffCast(k)&&!P.riding;
-  const q={p:P,zone:Z,key:k,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
+  const q={p:P,zone:Z,key:k,weapon:P.eq?.weapon,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
    cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
   AIMO.grab=q;
   if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
@@ -21836,14 +21918,14 @@ const AIM311=(()=>{
   try{b.setPointerCapture(e.pointerId);}catch(_){}
   // Witch staff fires on contact when ready; release won't duplicate that cast.
   if(staff&&ready(q)){
-   const now=performance.now();
+   const now=performance.now();q.attempted=true;
    if(staffShot(q,null,now))q.repeating=true;
    else q.retryAt=now+145;
   }
  }
  function move(e){
   const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
-  e.preventDefault();if(!valid(q)){clear();return;}updateDrag(q,e);
+  e.preventDefault();if(!valid(q)){cancelAll();return;}updateDrag(q,e);
  }
  function end(e){
   const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
@@ -21851,7 +21933,13 @@ const AIM311=(()=>{
   e.preventDefault();updateDrag(q,e);
   const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
   clear();if(cancelled){sfx('ui_close');return;}
-  if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+ttl};runTap();}
+  // A long touch in recovery may never have been able to attempt its skill.
+  // Preserve exactly that one release, but never add a second cast after a
+  // successful repeat (or retry a resource-refused native attempt on lift).
+  if(!q.repeating&&!q.attempted){
+   AIMO.queue={...q,aim,stamp:P.actStamp,rollCd:P.rollCd||0,roll:P.roll||0,until:performance.now()+ttl};
+   q.b.classList.add('aimWait954');runTap();
+  }
  }
  function targeted(range){
   const a=AIMO.fire;if(!a)return null;
@@ -21877,6 +21965,14 @@ const AIM311=(()=>{
   b.addEventListener('pointerdown',e=>press(e,i,b),true);
   b.addEventListener('lostpointercapture',end);
  }
+ // A deliberate dodge/portal supersedes a waiting or dragging skill; the
+ // independent joystick is untouched. Keyboard/pad/mouse behavior is intact.
+ addEventListener('pointerdown',e=>{
+  if((e.pointerType==='touch'||e.pointerType==='pen')&&(e.target?.closest?.('#sR,#sT')||e.target?.id==='sR'||e.target?.id==='sT'))cancelAll();
+ },true);
+ if(document.head){const style=document.createElement('style');
+  style.textContent='html body.hud-mob #hud #slots .aimWait954:is(#s0,#s1,#s2,#s3,#s4):not(#sR,#sT,:focus-visible){outline:2px dotted #e3c992!important;outline-offset:2px!important}';
+  document.head.appendChild(style);}
  addEventListener('pointermove',move,{capture:true,passive:false});
  addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
  for(const evt of ['blur','pagehide','orientationchange','resize'])addEventListener(evt,cancelAll);
@@ -89281,6 +89377,109 @@ const YUCE931=(()=>{
   if(k>=2&&ok&&!LOW&&!P.riding){const dx=P.x-S.x,dz=P.z-S.z,d=dx*dx+dz*dz;if(d>.55){if(d<9&&!P.roll){const a=Math.atan2(dx,dz);S.y*=-1;bas(P.x+Math.cos(a)*.15*S.y,P.z-Math.sin(a)*.15*S.y,.21+.02*k,0,k,a);}S.x=P.x;S.z=P.z;}}
  }catch(e){S.err=1;if(S.m)S.m.visible=false;console.warn('931',e);}});
  return{S,U,kademe,toren,bas,E9};
+})();
+
+/* 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez.
+   Mevcut Ayarlar → Savaşta ikincil arayüzü soldur seçeneğine uyar. ?d950=0 eski görünüm. */
+const HUD950=(()=>{
+ const enabled=!/[?&]d950=0(?:&|$)/.test(location.search),S={t:0,hold:0,on:false,z:null};
+ function eligible(){return enabled&&SET.cbt67!==false&&MODE==='play'&&P&&!P.dead&&!PANEL&&Z&&Z.kind==='dungeon'&&!BOON_OPEN&&!(typeof MAP114!=='undefined'&&MAP114.on)&&!(typeof DRW10!=='undefined'&&DRW10.on)&&!document.hidden&&document.body.classList.contains('hud-mob')&&!document.body.classList.contains('km-landscape-blocked');}
+ function threat(){
+  // 770 already maintains the authoritative, line-of-sight aware battle timer.
+  // The legacy nearby mode is only a fallback when 770 itself is disabled.
+  return (typeof DVS770!=='undefined'&&DVS770.acik?DVS770.dovuste():document.body.classList.contains('cbt67'))
+    ||!!(P.act||P.whirl||P.leap||P.dashS||P.roll>0);
+ }
+ function mode(on){if(S.on!==on){S.on=on;document.body.classList.toggle('savas950',on);}}
+ function tick(dt){
+  if(!eligible()){S.hold=S.t=0;S.z=null;mode(false);return;}
+  if(S.z!==Z){S.z=Z;S.hold=S.t=0;mode(false);}
+  S.t-=dt;if(S.t>0)return;const elapsed=Math.min(.5,.10-S.t);S.t=.10;
+  if(threat())S.hold=.85;else S.hold=Math.max(0,S.hold-elapsed);
+  mode(S.hold>0);
+ }
+ addEventListener('pagehide',()=>{S.hold=0;mode(false);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){S.hold=0;mode(false);}});
+ XTICK.push(tick);return{tick,eligible,threat,S};
+})();
+
+/* 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır.
+   Aynı harita projeksiyonu ve aynı 18 m düşman sınırı; yeni bilgi açmaz. */
+const RENK951=(()=>{
+ const enabled=!/[?&]d951=0(?:&|$)/.test(location.search),S={t:0,on:false};
+ const on=()=>enabled&&SET.renk951===true;
+ const sync=()=>{const value=on();if(value!==S.on){S.on=value;document.body.classList.toggle('renk951',value);}};
+ function marks(g,z,p,zoom){
+  if(!z||z.kind==='town'||!p||p.dead)return;
+  const s=4.2*(zoom>1.1?.8:1),ox=100-p.x*s,oy=100-p.z*s;
+  g.save();g.beginPath();g.arc(100,100,89,0,2*Math.PI);g.clip();g.beginPath();
+  // Hostile = a short diagonal slash over the existing colored dot.
+  // Elite/boss already has an outlined diamond from 782; leave it untouched.
+  for(const e of z.enemies||[]){
+   if(e.dead||e.gone||e.ally||e.boss||e.lord||e.rar>=2)continue;
+   const dx=e.x-p.x,dz=e.z-p.z;if(dx*dx+dz*dz>=324)continue;
+   const x=ox+e.x*s,y=oy+e.z*s;g.moveTo(x-2.5,y+2.5);g.lineTo(x+2.5,y-2.5);
+  }
+  // Ally = plus, not only green. Never show an ally outside the already rendered map.
+  for(const a of z.allies||[]){if(a.dead)continue;const x=ox+a.x*s,y=oy+a.z*s;g.moveTo(x-2.7,y);g.lineTo(x+2.7,y);g.moveTo(x,y-2.7);g.lineTo(x,y+2.7);}
+  g.lineWidth=2.35;g.strokeStyle='#171311';g.stroke();
+  g.lineWidth=1;g.strokeStyle='#f8ead1';g.stroke();g.restore();
+ }
+ if(enabled){const old=drawMap;drawMap=function(){const r=old.apply(this,arguments);if(on())marks(mmc,Z,P,cam.zoom);return r;};}
+ function settings(){
+  if(PANEL!=='set')return;
+  const b=$('#pBody'),parent=b?.querySelector('.ok67');
+  if(!parent||parent.querySelector('.renk951set'))return;
+  const d=document.createElement('div');d.className='renk951set';
+  const label=document.createElement('span');label.textContent=T16('Renk dışı savaş işaretleri','Non-color combat symbols');
+  const btn=document.createElement('button');btn.type='button';btn.className='btn sm';btn.setAttribute('aria-label',label.textContent);btn.setAttribute('aria-describedby','renk951info');
+  const status=()=>{btn.textContent=on()?T16('Açık','On'):T16('Kapalı','Off');btn.setAttribute('aria-pressed',String(on()));};
+  btn.onclick=()=>{SET.renk951=!on();saveSet();sync();status();};
+  const info=document.createElement('small');info.id='renk951info';info.textContent=T16('Haritada çizgi: düşman, artı: dost. Saldırı şekli ve güvenli alan desenleri.','Map slash: hostile, plus: ally. Attack and safe-area patterns.');
+  d.append(label,btn,info);parent.appendChild(d);status();
+ }
+ function tick(dt){S.t-=dt;if(S.t>0)return;S.t=.20;sync();if(enabled)settings();}
+ XTICK.push(tick);sync();return{marks,on,tick,S};
+})();
+
+/* 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç.
+   HUD, F, A / × ve 612 vurgusu aynı native nearestInter sonucunu kullanır.
+   Kafes, çıkış, kilit, riskli sunak, görev ve diğer özel öncelikler korunur. */
+const SEC952=(()=>{
+ const enabled=!/[?&]d952=0(?:&|$)/.test(location.search);
+ const safe=it=>!!it&&!it.used&&!it.hidden&&(!it.g||it.g.visible!==false)&&typeof it.act==='function'&&!!it.label
+   &&(/^(?:npc2?|chest|gchest)$/.test(it.kind||'')||it.kind==='npc3'&&/·\s*(?:konuş|talk)\s*$/i.test(it.label))
+   &&!it.pactAltar13&&!it.cursed&&!it.locked&&!it.risk&&!it.well21;
+ const d2=(x,z)=>x*x+z*z;
+ function choose(native,z,p,clear){
+  if(!native||!safe(native)||!z?.inter||!p||p.dead||!z.inter.includes(native))return native;
+  const x=native.x-p.x,y=native.z-p.z,dd=Math.hypot(x,y);
+  // Don't replace a clear, deliberate action or a native special out-of-range action.
+  if(dd<.12||dd>=native.r)return native;
+  const fx=Math.sin(p.face||0),fz=Math.cos(p.face||0),f0=(x*fx+y*fz)/dd;
+  let best=null,score=-Infinity;
+  for(const it of z.inter){
+   if(it===native||!safe(it)||!Number.isFinite(it.r)||it.r<=0)continue;
+   const dx=it.x-p.x,dz=it.z-p.z,lim=Math.min(it.r,dd+.48);
+   if(Math.abs(dx)>=lim||Math.abs(dz)>=lim)continue;
+   const q=d2(dx,dz);if(q>=lim*lim||q<.0144)continue;
+   const d=Math.sqrt(q),f=(dx*fx+dz*fz)/d;
+   // Clearly faced alternative only: never silently jump to a side/behind or distant target.
+   if(f<.80||f-f0<.52)continue;
+   const k=f-d*.24;if(k>score){score=k;best=it;}
+  }
+  if(!best)return native;
+  // A target just ahead of a wall cannot steal a reachable native target.
+  // Only the highest-scoring candidate needs a path check, keeping hot HUD queries bounded.
+  if(!clear(p.x,p.z,best.x,best.z))return native;
+  return best;
+ }
+ if(enabled){const previous=nearestInter;nearestInter=function(){
+  const r=previous.apply(this,arguments);
+  if(SET.akilli952===false||MODE!=='play'||PANEL||!P||!Z||Z===TOWN&&r===TOWN.back||typeof REH96!=='undefined'&&REH96.on||BOON_OPEN)return r;
+  return choose(r,Z,P,(x,y,a,b)=>typeof walkLine==='function'?walkLine(x,y,a,b):losClear(x,y,a,b));
+ };}
+ return{choose,safe};
 })();
 
 })();
