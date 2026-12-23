@@ -6,7 +6,7 @@ const OKU842=(()=>{
  const AK=SB830.acik(842),TK=0x4ff0dc,S={ort:0,n:0,kok:null,L:[],t:0};
  const patron=()=>{if(!AK||!SB830.on()||!Z||Z.kind!=='dungeon'||typeof BOSS11==='undefined')return null;const b=BOSS11.b;return b&&!b.dead&&!b.gone?b:null;};
  /* hamle kutusu patronun üstünü örtmez: canın hemen üstünde, yalnız gerçekten alanın içindeyken */
- if(AK){const st=document.createElement('style');st.textContent='body.patron842 #hamle850{top:auto!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%) scale(.82)!important;transform-origin:50% 100%}body.patron842 #hamle850 .h850-card[data-danger="0"]{display:none!important}';document.head.appendChild(st);}
+ if(AK){const st=document.createElement('style');st.textContent='body.patron842 #hamle850{top:auto!important;left:32%!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%) scale(.82)!important;transform-origin:50% 100%}body.patron842 #hamle850 .h850-card[data-danger="0"]{display:none!important}';document.head.appendChild(st);}
  let halka=null,mX=null;
  function kur(){if(halka)return;const sh=[],ha=(a,b,t0,t1,n)=>{for(let i=0;i<n;i++){const p=t0+(t1-t0)*i/n,q=t0+(t1-t0)*(i+1)/n,k=(r,t)=>[Math.sin(t)*r,0,Math.cos(t)*r];sh.push(...k(a,p),...k(b,p),...k(b,q),...k(a,p),...k(b,q),...k(a,q));}};
   ha(.54,.635,.42,Math.PI*2-.42,34);sh.push(-.17,0,.64,.17,0,.64,0,0,.93);/* önde yön ucu */

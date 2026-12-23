@@ -129,6 +129,9 @@ if SAHNE=='vorh':
       const ux=x-P.x,uz=z-P.z,l=Math.hypot(ux,uz);if(l>.05&&P.busy<=0){const k=Math.min(l,.17)/l;const nx=P.x+ux*k,nz=P.z+uz*k;if(!blocked(nx,nz,.3))git(nx,nz);P.face=Math.atan2(b.x-P.x,b.z-P.z);}
       if(P.busy<=0&&!P.whirl&&!P.pend&&(window.sn=(window.sn||0)+1)%14===0)useSkill(0);};window.tabanhp=.97;1""")
     ev("adim(75,dov);1");tek('0_sakin')
+    BOY="const r=Z.bossE.rig,o={};for(const k of['root','yaw','body','hips','chest','head'])if(r[k])o[k]=r[k].scale.toArray().map(x=>+x.toFixed(2));o.bs=Z.bossE.bs;o.sc=r.sc;o.p760=r.p760;return o"
+    print('YASSI',json.dumps(fn("const A=Z.arena,o=[],b=new THREE.Box3();const g=[...Z.group.children,...scene.children];for(const m of g){if(!m.visible||m===Z.group||!(m.isMesh||m.isLine||m.isGroup))continue;b.setFromObject(m);const w=b.max.x-b.min.x,h=b.max.y-b.min.y;if(h>.6||w<8||w>60)continue;o.push([m.name,m.type,m.geometry&&m.geometry.type,m.material&&m.material.type,m.material&&m.material.color&&m.material.color.getHexString(),+w.toFixed(1),+b.min.y.toFixed(2),[+(m.position.x-A.x).toFixed(1),+(m.position.z-A.z).toFixed(1)],m.userData.dec17?1:0]);}return o"),ensure_ascii=False),flush=True)
+    print('BOY',json.dumps(fn(BOY)),flush=True)
     TOP=[]
     for ad,k,kad in (('1',.97,0),('2',.6,0),('3',.3,0),('4',.12,3)):
         ev(f"window.tabanhp={k};P.tier={kad};Z.bossE.hp=Z.bossE.max*{k};aci={'2.6' if ad=='3' else '.4'};1");K=[]
@@ -137,7 +140,7 @@ if SAHNE=='vorh':
             TOP.append(fn("return[Z.tele.filter(o=>o.own==='e').length,OKU842.S.ort]"))
             if i in (7,11): yolla(f'{ad}_{i}',K[-1][1].resize((1280,int(K[-1][1].height*1280/K[-1][1].width)),Image.LANCZOS),76)
         levha('e'+ad,K);print('EVRE',ad,json.dumps(fn("const b=Z.bossE;return[BOSS11.ph,+(b.hp/b.max).toFixed(2),Z.arena.r,ARN838.S.katman.map(q=>q.s),blocked(P.x,P.z,.3),!!(b.bm&&b.bm.sh&&b.bm.sh.visible),OKU842.S.L.length,OKU842.S.n]")),flush=True)
-    print('YÜK',TOP,flush=True)
+    print('YÜK',TOP,flush=True);print('BOY son',json.dumps(fn(BOY)),flush=True)
 if SAHNE=='arenayuk':
     # patron arenasında parça parça çizim süresi (çöküş bitmiş, 2. evre)
     kat_git(katlar[0]);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+4.5);return 1"%json.dumps(LOAD))

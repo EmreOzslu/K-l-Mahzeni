@@ -38,6 +38,7 @@ const ARN838=(()=>{
   const hal=(x,y)=>{const d=Math.hypot(x-A.x,y-A.z);return d>K.r1+.2&&d<K.r0+1.6&&z.grid[Math.floor(y)*W+Math.floor(x)]===2;};
   const koru=new Set();for(const g of z.ground)koru.add(g.g);for(const e of z.enemies)if(e.rig)koru.add(e.rig.root);for(const t of z.inter)if(t.g)koru.add(t.g);
   for(const o of z.group.children){if(o.isInstancedMesh||koru.has(o)||!o.visible||/83\d$/.test(o.name)||o.userData.vm14||o.userData.vd34||!hal(o.position.x,o.position.z)||K.P.length>70)continue;K.P.push({o,y:o.position.y,rx:o.rotation.x,g:.25+rr()*.6,m:o.matrixAutoUpdate});o.matrixAutoUpdate=true;}
+  /* salonun ortasına çizilmiş büyük yassı halkalar boşlukta asılı kalmasın */K.GZ=[];{const bx=new THREE.Box3();for(const o of z.group.children){if(!o.visible||o.isInstancedMesh||!(o.isMesh||o.isLine)||/83\d$/.test(o.name)||Math.hypot(o.position.x-A.x,o.position.z-A.z)>1.5)continue;bx.setFromObject(o);if(bx.max.y-bx.min.y<.5&&bx.max.x-bx.min.x>K.r1*2+.6&&bx.max.x-bx.min.x<K.R*2+6){o.visible=false;K.GZ.push(o);}}}
   K.sil={};for(const k of['emit','lights','anim']){K.sil[k]=[];if(!z[k])continue;for(let i=z[k].length-1;i>=0;i--){const q=z[k][i];let x=q.x,y=q.z;if(k==='anim'){if(!(q.t==='flame'||q.t==='flick')||!q.o||!q.o.isObject3D)continue;const v=q.o.getWorldPosition(new THREE.Vector3());x=v.x;y=v.z;}if(x!=null&&y!=null&&hal(x,y))K.sil[k].push(z[k].splice(i,1)[0]);}}
   for(const b of z.brk||[])if(!b.dead&&!b.broken&&hal(b.x,b.z)){b.dead=1;b.broken=1;}
   const ice=(o,p)=>{const dx=o.x-A.x,dy=o.z-A.z,d=Math.hypot(dx,dy)||1,k=(K.r1-(p||1.6))/d;if(k<1){o.x=A.x+dx*k;o.z=A.z+dy*k;return 1;}return 0;};
@@ -54,7 +55,7 @@ const ARN838=(()=>{
   if(K.u){K.z.group.remove(K.u);K.u.geometry.dispose();K.u.material.dispose();K.u=null;}if(!K.s)return;const z=K.z;
   if(!an&&K.im&&!K.geri){K.geri=1;K.t=0;K.im.visible=true;return;}
   for(const i of K.H)if(z.grid[i]===2)z.grid[i]=0;const D=new Set();for(const[o,i,m]of K.M){o.setMatrixAt(i,m);D.add(o);}for(const o of D)o.instanceMatrix.needsUpdate=true;
-  for(const p of K.P){p.o.visible=true;p.o.position.y=p.y;p.o.rotation.x=p.rx;p.o.updateMatrix();p.o.matrixAutoUpdate=p.m;}for(const k in K.sil)for(const q of K.sil[k])z[k].push(q);
+  for(const p of K.P){p.o.visible=true;p.o.position.y=p.y;p.o.rotation.x=p.rx;p.o.updateMatrix();p.o.matrixAutoUpdate=p.m;}for(const o of K.GZ||[])o.visible=true;for(const k in K.sil)for(const q of K.sil[k])z[k].push(q);
   for(const o of[K.im,K.e])if(o){z.group.remove(o);o.dispose();}K.s=9;z.arena.r=K.R;z.sur831=(z.sur831||0)+1;}
  function hepsi(an){for(const K of S.katman.slice().reverse())geriAl(K,an);if(an||!S.katman.some(k=>k.geri&&k.s!==9)){S.katman=[];S.is=null;S.b=null;S.ph=0;S.R0=0;}}
  if(AK){

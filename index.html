@@ -85711,6 +85711,7 @@ const ARN838=(()=>{
   const hal=(x,y)=>{const d=Math.hypot(x-A.x,y-A.z);return d>K.r1+.2&&d<K.r0+1.6&&z.grid[Math.floor(y)*W+Math.floor(x)]===2;};
   const koru=new Set();for(const g of z.ground)koru.add(g.g);for(const e of z.enemies)if(e.rig)koru.add(e.rig.root);for(const t of z.inter)if(t.g)koru.add(t.g);
   for(const o of z.group.children){if(o.isInstancedMesh||koru.has(o)||!o.visible||/83\d$/.test(o.name)||o.userData.vm14||o.userData.vd34||!hal(o.position.x,o.position.z)||K.P.length>70)continue;K.P.push({o,y:o.position.y,rx:o.rotation.x,g:.25+rr()*.6,m:o.matrixAutoUpdate});o.matrixAutoUpdate=true;}
+  /* salonun ortasına çizilmiş büyük yassı halkalar boşlukta asılı kalmasın */K.GZ=[];{const bx=new THREE.Box3();for(const o of z.group.children){if(!o.visible||o.isInstancedMesh||!(o.isMesh||o.isLine)||/83\d$/.test(o.name)||Math.hypot(o.position.x-A.x,o.position.z-A.z)>1.5)continue;bx.setFromObject(o);if(bx.max.y-bx.min.y<.5&&bx.max.x-bx.min.x>K.r1*2+.6&&bx.max.x-bx.min.x<K.R*2+6){o.visible=false;K.GZ.push(o);}}}
   K.sil={};for(const k of['emit','lights','anim']){K.sil[k]=[];if(!z[k])continue;for(let i=z[k].length-1;i>=0;i--){const q=z[k][i];let x=q.x,y=q.z;if(k==='anim'){if(!(q.t==='flame'||q.t==='flick')||!q.o||!q.o.isObject3D)continue;const v=q.o.getWorldPosition(new THREE.Vector3());x=v.x;y=v.z;}if(x!=null&&y!=null&&hal(x,y))K.sil[k].push(z[k].splice(i,1)[0]);}}
   for(const b of z.brk||[])if(!b.dead&&!b.broken&&hal(b.x,b.z)){b.dead=1;b.broken=1;}
   const ice=(o,p)=>{const dx=o.x-A.x,dy=o.z-A.z,d=Math.hypot(dx,dy)||1,k=(K.r1-(p||1.6))/d;if(k<1){o.x=A.x+dx*k;o.z=A.z+dy*k;return 1;}return 0;};
@@ -85727,7 +85728,7 @@ const ARN838=(()=>{
   if(K.u){K.z.group.remove(K.u);K.u.geometry.dispose();K.u.material.dispose();K.u=null;}if(!K.s)return;const z=K.z;
   if(!an&&K.im&&!K.geri){K.geri=1;K.t=0;K.im.visible=true;return;}
   for(const i of K.H)if(z.grid[i]===2)z.grid[i]=0;const D=new Set();for(const[o,i,m]of K.M){o.setMatrixAt(i,m);D.add(o);}for(const o of D)o.instanceMatrix.needsUpdate=true;
-  for(const p of K.P){p.o.visible=true;p.o.position.y=p.y;p.o.rotation.x=p.rx;p.o.updateMatrix();p.o.matrixAutoUpdate=p.m;}for(const k in K.sil)for(const q of K.sil[k])z[k].push(q);
+  for(const p of K.P){p.o.visible=true;p.o.position.y=p.y;p.o.rotation.x=p.rx;p.o.updateMatrix();p.o.matrixAutoUpdate=p.m;}for(const o of K.GZ||[])o.visible=true;for(const k in K.sil)for(const q of K.sil[k])z[k].push(q);
   for(const o of[K.im,K.e])if(o){z.group.remove(o);o.dispose();}K.s=9;z.arena.r=K.R;z.sur831=(z.sur831||0)+1;}
  function hepsi(an){for(const K of S.katman.slice().reverse())geriAl(K,an);if(an||!S.katman.some(k=>k.geri&&k.s!==9)){S.katman=[];S.is=null;S.b=null;S.ph=0;S.R0=0;}}
  if(AK){
@@ -85901,7 +85902,7 @@ const OKU842=(()=>{
  const AK=SB830.acik(842),TK=0x4ff0dc,S={ort:0,n:0,kok:null,L:[],t:0};
  const patron=()=>{if(!AK||!SB830.on()||!Z||Z.kind!=='dungeon'||typeof BOSS11==='undefined')return null;const b=BOSS11.b;return b&&!b.dead&&!b.gone?b:null;};
  /* hamle kutusu patronun üstünü örtmez: canın hemen üstünde, yalnız gerçekten alanın içindeyken */
- if(AK){const st=document.createElement('style');st.textContent='body.patron842 #hamle850{top:auto!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%) scale(.82)!important;transform-origin:50% 100%}body.patron842 #hamle850 .h850-card[data-danger="0"]{display:none!important}';document.head.appendChild(st);}
+ if(AK){const st=document.createElement('style');st.textContent='body.patron842 #hamle850{top:auto!important;left:32%!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%) scale(.82)!important;transform-origin:50% 100%}body.patron842 #hamle850 .h850-card[data-danger="0"]{display:none!important}';document.head.appendChild(st);}
  let halka=null,mX=null;
  function kur(){if(halka)return;const sh=[],ha=(a,b,t0,t1,n)=>{for(let i=0;i<n;i++){const p=t0+(t1-t0)*i/n,q=t0+(t1-t0)*(i+1)/n,k=(r,t)=>[Math.sin(t)*r,0,Math.cos(t)*r];sh.push(...k(a,p),...k(b,p),...k(b,q),...k(a,p),...k(b,q),...k(a,q));}};
   ha(.54,.635,.42,Math.PI*2-.42,34);sh.push(-.17,0,.64,.17,0,.64,0,0,.93);/* önde yön ucu */
