@@ -49,7 +49,8 @@ const ARA940=(()=>{
  let dis=0;
  XTICK.push(dt=>{const z=Z;if(!z||!z.ara940||MODE!=='play')return;if(typeof NEFES804!=='undefined'){NEFES804.S.t=99;}
   /* kendi dibi olan bölgede uçurumdaki şehir (692) görünmesin */if(z.yok692){const g=z.group.children.find(o=>o.name==='ucurum692');if(g){g.visible=false;z.yok692=0;}}
-  if(P.dead)return;dt=Math.min(dt,.1);z.t940+=dt;
+  if(P.dead){hud('');return;}/* biri partiye katılırsa olay kapanır, asıl kata inilir */if(NET.on&&NET.peers&&NET.peers.length&&!z.bit940){bitir(z);return;}
+  dt=Math.min(dt,.1);z.t940+=dt;
   /* boşlukta kalan oyuncu geri alınır; beceri atlayışı dışarı düşürse bile */
   if(cellAt(z,Math.floor(P.x),Math.floor(P.z))!==0&&!(P.leap||P.dashS||P.roll>0)){if((dis+=dt)>.25){dis=0;const p=freeSpot(z,P.x,P.z),k=cellAt(z,Math.floor(p.x),Math.floor(p.z))===0?p:z.start;P.x=k.x;P.z=k.z;}}else dis=0;
   if(z.bit940)return;const t=TUR[z.ara940];
