@@ -106,7 +106,7 @@ gl_FragColor=vec4(c,k*al*w.x);
   if(b.k==='yag'){const h=ekle(YAG,x,y,1.7,20);if(h&&(S.L.some(q=>q!==h&&q.yan>0&&d2(q.x,q.z,x,y)<(q.r+h.r+.5)**2)||z.hazards.some(q=>q.kind==='fire'&&d2(q.x,q.z,x,y)<(q.r+h.r)**2)))after(.25,()=>{if(Z===z)yak(h);});return;}
   const el=b.k==='ayaz'?'cold':'light',buz=el==='cold';ringFx(x,y,buz?0xa8d8ec:0xb8a8ff,.3,3,.4);if(buz)frostBurst(x,.3,y,1.7);else{sfx('zap');sparks(x,.6,y,C_LIT,LOW?8:18,7,.4,.1);}
   after(.02,()=>{if(Z!==z)return;if(!guestNet())alan(x,y,2.5,el,1.5,e=>{if(buz)e.ail.frozen=Math.max(e.ail.frozen||0,e.boss?.5:e.islak764>S.t?2.4:1.4);else e.ail.shock=Math.max(e.ail.shock,4);},2);deg(el,x,y,2.1);});}
- if(AK){const _bp=breakProp;breakProp=function(b){if(b&&b.kind==='testi764'){if(!b.dead)kir(b);return;}return _bp.apply(this,arguments);};}
+ if(AK){const _bp=breakProp;breakProp=function(b){if(b&&b.kind==='testi764'){if(!b.dead&&!(typeof KOLTUK733!=='undefined'&&KOLTUK733.waterIntent(b)))kir(b);return;}return _bp.apply(this,arguments);};}
 
  /* ---------- yerleştirme: birikinti düşmanın durduğu yere, testi onun bir iki adım yanına ---------- */
  const DIYAR={buz:[SU,SU,YAG],kor:[YAG,YAG,SU],bahce:[SU,YAG],bosluk:[YAG,SU],mahzen:[YAG,SU]};
@@ -149,6 +149,18 @@ gl_FragColor=vec4(c,k*al*w.x);
   if(!P.ipu764)for(const b of Z.brk)if(b.kind==='testi764'&&!b.dead&&d2(b.x,b.z,P.x,P.z)<30){P.ipu764=1;msg(`<b style="color:#e8c890">${T('Testiye vur.','Strike the jar.')}</b> ${b.k==='ayaz'?T('Ayaz suyu ve içindekini dondurur.','Frost freezes the water and whoever stands in it.'):T('Kıvılcım yağı tutuşturur, suyu çarptırır.','Sparks ignite oil and electrify water.')}`);break;}});
  /* Party initial layout is host-authored. No host RNG, reaction, damage or
     reward change. Reconnect never recreates an already used guest object. */
+ // A nearby guest may spill a plain water jar only. The host owns the
+ // world transition, not the player's local achievements, ailments or gear.
+ // Burning overlaps are refused (native steam would alter host P.ail/tep).
+ function partyWater(z,b){
+  if(!NET.on||!NET.host||z!==Z||S.z!==z||!S.m||!b||b.dead||b.kind!=='testi764'||b.k!=='su'||!z.brk.includes(b)||S.L.length>=MAX||
+     S.L.some(h=>h.yan>0&&d2(h.x,h.z,b.x,b.z)<(h.r+1.6)**2))return false;
+  const h=seeded(z.seed^Math.round(b.x*1000)^Math.imul(Math.round(b.z*1000),31),()=>ekle(SU,b.x,b.z,1.7,16));
+  if(!h)return false;
+  b.dead=1;b.g?.parent?.remove(b.g);
+  for(const e of z.enemies)if(canli(e)&&d2(e.x,e.z,b.x,b.z)<7)e.islak764=S.t+7;
+  return true;
+ }
  function partyLayout(z){if(!NET.host||S.z!==z||!S.m||!z?.tepL)return null;
   return {pools:z.tepL.filter(h=>h.omur>=1e8&&(h.k===YAG||h.k===SU)).map(h=>[h.x,h.z,h.r,h.k,h.tohum]),
    jars:z.brk.filter(b=>b.kind==='testi764'&&!b.dead).map(b=>[b.x,b.z,b.k])};
@@ -212,5 +224,5 @@ gl_FragColor=vec4(c,k*al*w.x);
   S.bu=m.steam.map(([x,z,r,t])=>({x,z,r,t}));
   return true;
  }
- return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf,partyLayout,partyLayoutValid,partyApply,partyReaction,partyReactionValid,partyReactionApply};
+ return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf,partyWater,partyLayout,partyLayoutValid,partyApply,partyReaction,partyReactionValid,partyReactionApply};
 })();
