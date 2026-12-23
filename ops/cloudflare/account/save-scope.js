@@ -53,7 +53,10 @@
   set(t,k,v){if(Reflect.has(t,k)||typeof k!=='string')return Reflect.set(t,k,v);t.setItem(k,v);return true;},
   deleteProperty(t,k){if(Reflect.has(t,k))return Reflect.deleteProperty(t,k);t.removeItem(k);return true;},
   ownKeys(t){return [...new Set([...Reflect.ownKeys(t).filter(k=>!Reflect.getOwnPropertyDescriptor(t,k)?.configurable),...keys()])];},
-  getOwnPropertyDescriptor(t,k){return Reflect.getOwnPropertyDescriptor(t,k)||(typeof k==='string'&&t.getItem(k)!==null?{configurable:true,enumerable:true,writable:true,value:t.getItem(k)}:undefined);}
+  getOwnPropertyDescriptor(t,k){
+   const d=Reflect.getOwnPropertyDescriptor(t,k);if(d||typeof k!=='string')return d;
+   const value=t.getItem(k);return value===null?undefined:{configurable:true,enumerable:true,writable:true,value};
+  }
  });
  try{
   Object.defineProperty(window,'localStorage',{configurable:false,enumerable:true,get:()=>store});
@@ -62,7 +65,11 @@
   if(canonical)Object.defineProperty(window,'__kmCloudRecovery145',{value:Object.freeze({
   put(k,raw){if(/^km-cloud145-recovery:(?:0|[1-9]|1[0-5]):[a-f0-9-]{36}$/.test(k)&&typeof raw==='string')native.set(prefix+k,raw);},
   remove(k){if(/^km-cloud145-recovery:(?:0|[1-9]|1[0-5]):[a-f0-9-]{36}$/.test(k))native.del(prefix+k);},
-  pending:()=>keys().filter(k=>k.startsWith('km-cloud145-recovery:')).length
+  pending:()=>{
+   const recoverPrefix=prefix+'km-cloud145-recovery:';let count=0;
+   for(let i=0,n=native.len();i<n;i++)if(native.key(i)?.startsWith(recoverPrefix))count++;
+   return count;
+  }
  })});
  Object.defineProperty(window,'__kmRestoreSafety',{value:Object.freeze({
    mayRestore, restore:(k,data)=>{if(canonical||!mayRestore(k)||typeof data!=='string')return false;native.set(prefix+k,data);dispatchEvent(new Event('km-beta-slots-changed'));return native.get(prefix+k)===data;},

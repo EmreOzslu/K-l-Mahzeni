@@ -269,14 +269,14 @@ function drawMap(){if(!Z)return;const W=Z.W,H=Z.H,cw=200,s=Math.min(cw/30,4.2)*(
  /* 700: zemin karoları ayrı tuvalde birikir (karo başına 4 px); yalnız yeni görülen ya da değişen karo çizilir, her çağrıda tek görüntü basılır */
  let L=Z.mm700;if(!L||L.g!==Z.grid||L.a!==Z.act){const c=document.createElement('canvas');c.width=W*4;c.height=H*4;L=Z.mm700={c,x:c.getContext('2d'),d:new Uint8Array(W*H),g:Z.grid,a:Z.act};}
  const accent=Z.act===2?'rgba(255,90,20,.7)':'rgba(40,160,150,.7)',D=L.d,sn=Z.seen,gr=Z.grid;
- for(let y=y0;y<y1;y++)for(let x=x0,k=y*W+x0;x<x1;x++,k++){const c=gr[k],v=!sn[k]?0:c===0?1:c===2?2:0;if(D[k]===v)continue;D[k]=v;L.x.clearRect(x*4,y*4,4,4);if(v){L.x.fillStyle=v===1?'rgba(190,172,142,.82)':accent;L.x.fillRect(x*4,y*4,4,4);}}
+ let tileStyle=0;for(let y=y0;y<y1;y++)for(let x=x0,k=y*W+x0;x<x1;x++,k++){const c=gr[k],v=!sn[k]?0:c===0?1:c===2?2:0;if(D[k]===v)continue;D[k]=v;L.x.clearRect(x*4,y*4,4,4);if(v){if(v!==tileStyle){L.x.fillStyle=v===1?'rgba(190,172,142,.82)':accent;tileStyle=v;}L.x.fillRect(x*4,y*4,4,4);}}
  if(x1>x0&&y1>y0)mmc.drawImage(L.c,x0*4,y0*4,(x1-x0)*4,(y1-y0)*4,ox+x0*s,oy+y0*s,(x1-x0)*s,(y1-y0)*s);
  mmc.strokeStyle='rgba(20,12,6,.9)';mmc.lineWidth=1;
- for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;mmc.fillStyle=Z.lord&&lordExitBlocked46(Z,it)?'#8d7166':it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
+ for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;if(!Number.isFinite(it.x)||!Number.isFinite(it.z)||it.x<0||it.z<0||it.x>=W||it.z>=H)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;if(X< -8||X>cw+8||Y< -8||Y>cw+8)continue;mmc.fillStyle=Z.lord&&lordExitBlocked46(Z,it)?'#8d7166':it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
   mmc.save();mmc.translate(X,Y);mmc.rotate(Math.PI/4);mmc.fillRect(-3.5,-3.5,7,7);mmc.strokeRect(-3.5,-3.5,7,7);mmc.restore();}
  // Reject the distant square first, retain the exact circular cutoff for nearby dots.
  for(const e of Z.enemies)if(!e.dead&&Math.abs(e.x-P.x)<18&&Math.abs(e.z-P.z)<18&&dist(e.x,e.z,P.x,P.z)<18){mmc.fillStyle=e.rar===3?'#ff8a24':e.rar===2?'#ffef6a':e.rar===1?'#8f8fff':'#d04030';const r=e.rar>=2?3.2:2;mmc.beginPath();mmc.arc(ox+e.x*s,oy+e.z*s,r,0,7);mmc.fill();}
- if(Z.allies)for(const a of Z.allies)if(!a.dead){mmc.fillStyle='#7fe0a0';mmc.fillRect(ox+a.x*s-1.5,oy+a.z*s-1.5,3,3);}
+ if(Z.allies)for(const a of Z.allies)if(!a.dead){const X=ox+a.x*s,Y=oy+a.z*s;if(X< -2||X>cw+2||Y< -2||Y>cw+2)continue;mmc.fillStyle='#7fe0a0';mmc.fillRect(X-1.5,Y-1.5,3,3);}
  try{mmParty(ox,oy,s);}catch(e){}try{mmX(ox,oy,s);}catch(e){}
  mmc.save();mmc.translate(100,100);mmc.rotate(-P.face+Math.PI);mmc.fillStyle='#fff4d8';mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(0,-7);mmc.lineTo(5,6);mmc.lineTo(0,3);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();mmc.restore();
  mmc.drawImage(mmShade275,0,0);}

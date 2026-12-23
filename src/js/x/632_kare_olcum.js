@@ -7,7 +7,7 @@
  Bölge (P108): enterFloor/goTown/switchZone çağrısı, eşzamanlı kurulum süresi, ilk çizilen kare ve sonraki 10 kare. Bellek (P113): renderer.info.
  Girdi (P119): tuş/dokunma → kabul edilen beceri (ON 'skill') → ilk çizim. Mana/bekleme reddi örneğe girmez, ayrı sayılır.
  Ses (P123): decodeAudioData süresi ve eşzamanlı çözme tepe sayısı. Kendi maliyeti (P124) rapora girer. */
-const KO632={on:false,v:1,N:36000,i:0,t0:0,last:0,refresh:1000/60,stage:'',tag:'',
+const KO632={on:false,run:0,v:1,N:36000,i:0,t0:0,last:0,refresh:1000/60,stage:'',tag:'',
  dt:null,cpu:null,lg:null,pr:null,dm:null,rd:null,gp:null,st:null,cur:null,
  own:0,orig:null,zones:[],zoneOpen:null,inp:[],inpPend:[],inpRej:0,inpCancel:0,inpOverflow:0,acc:null,aud:{n:0,ms:[],live:0,peak:0},gpu:{ok:false,why:'',q:[],ext:null,gl:null,drop:0,rezerve:0},
  mem:[],heap:{n:0,max:0,prev:0,drops:0},stages:[],last10:null,last:null};
@@ -41,7 +41,7 @@ function koGpuPoll632(){const G=KO632.gpu;if(!G.ok||!G.q.length)return;const gl=
   try{const ns=gl.getQueryParameter(q.q,gl.QUERY_RESULT);if(!Number.isFinite(ns)||ns<=0)G.drop++;else if(q.i<KO632.N)KO632.gp[q.i]+=ns/1e6;}catch(e){G.drop++;}finally{try{gl.deleteQuery(q.q);}catch(e){}}}}
 function koExpireInput632(K,now){while(K.inpPend.length&&now-K.inpPend[0].ts>500){K.inpPend.shift();K.inpRej++;}}
 function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefined')return false;const K=KO632;
- if(!K.dt)koAlloc632();K.on=true;K.i=0;K.t0=koNow632();K.last=0;K.own=0;K.orig=[];K.zones=[];K.zoneOpen=null;K.zoneDepth=0;K.inp=[];K.inpPend=[];K.inpRej=0;K.inpCancel=0;K.inpOverflow=0;K.acc=null;
+ if(!K.dt)koAlloc632();K.run++;K.on=true;K.i=0;K.t0=koNow632();K.last=0;K.own=0;K.orig=[];K.zones=[];K.zoneOpen=null;K.zoneDepth=0;K.inp=[];K.inpPend=[];K.inpRej=0;K.inpCancel=0;K.inpOverflow=0;K.acc=null;
  K.visDoc=typeof document!=='undefined'?document:null;K.onVisibility=()=>{K.last=0;};K.visDoc?.addEventListener('visibilitychange',K.onVisibility);
  K.aud={n:0,ms:[],live:0,peak:0};K.mem=[];K.heap={n:0,max:0,prev:0,drops:0};K.stages=o.stage?[{name:koRedact632(o.stage),i:0}]:[];K.stage=o.stage||'';K.tag=koRedact632(o.tag||'');K.last10=null;
  const hz=typeof HZ64!=='undefined'?HZ64.disp:0;K.refresh=Number.isFinite(o.refresh)&&o.refresh>0?o.refresh:Number.isFinite(hz)&&hz>0?1000/hz:1000/60;K.cur={lg:0,pr:0,dm:0,rd:0,r:0};K.skip=0;K.inFrame=false;K.gp.fill(0);
@@ -89,17 +89,17 @@ function koMem632(why){try{const m=renderer.info.memory,pg=renderer.info.program
 /* aşama etiketi: tezgâh rota adımlarını ayırır (kale/mahzen1/mahzen5) */
 function koStage632(name){const K=KO632;if(!K.on)return;K.stages.push({name:koRedact632(name),i:K.i});K.stage=name;}
 /* Ölçüm biterken henüz hazır olmayan GPU sorguları sahte süreye çevrilmez. */
-function koGpuStop632(){
- koGpuPoll632();const G=KO632.gpu,gl=G.gl,pending=G.q.splice(0);
+function koGpuStop632(discard=false){
+ if(!discard)koGpuPoll632();const G=KO632.gpu,gl=G.gl,pending=G.q.splice(0);
  for(const entry of pending)try{gl?.deleteQuery(entry.q);}catch(e){}
  G.drop+=pending.length;
 }
-function koStop632(){const K=KO632;if(!K.on)return null;koGpuStop632();koZoneEnd632('olcum-bitti');
+function koStop632(options){const K=KO632,o=options||{};if(!K.on||(o.run!=null&&o.run!==K.run))return null;koGpuStop632(!!o.discard);koZoneEnd632('olcum-bitti');
  for(let j=K.orig.length-1;j>=0;j--){const r=K.orig[j];try{if(r.length===3){const [n,f,g]=r;if(eval(n)===g)eval(n+'=f');}else{const [o,m,f,g]=r;if(o[m]===g)o[m]=f;}}catch(e){}}
  K.visDoc?.removeEventListener('visibilitychange',K.onVisibility);K.visDoc=null;
  removeEventListener('pointercancel',K.onCancel,true);removeEventListener('blur',K.onBlur);
  removeEventListener('keydown',K.onKey,true);removeEventListener('pointerdown',K.onKey,true);try{ON.off('skill','ko632');}catch(e){}
- koMem632('bitis');K.on=false;const R=koReport632();K.lastR=R;return R;}
+ K.on=false;K.orig=[];if(o.discard)return null;koMem632('bitis');const R=koReport632();K.lastR=R;return R;}
 /* rapor: aşama başına özet; ilk kare (her aşamanın 0. karesi geçiş karesidir) ayrı tutulur */
 function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?K.stages.map((s,j)=>({name:s.name,a:Math.min(n,s.i),b:j+1<K.stages.length?Math.min(n,K.stages[j+1].i):n})):[{name:K.stage||'tum',a:0,b:n}];
  if(bounds.length&&bounds[0].a>0)bounds.unshift({name:'',a:0,b:bounds[0].a});
@@ -124,7 +124,7 @@ function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?
 function koCsv632(){const K=KO632,n=Math.min(K.i,K.N),names=K.stages.map(({name})=>/[",\r\n]/.test(name)?'"'+name.replace(/"/g,'""')+'"':name);const L=['kare,asama,aralik_ms,islemci_ms,mantik_ms,hazirlik_ms,dom_ms,cizim_ms,gpu_ms,tampon_dpr,sahne_olcek,sahne_taban,hedef_hz'];
  for(let i=0;i<n;i++){const s=K.st[i]?(names[K.st[i]-1]||''):'';L.push([i,s,K.dt[i].toFixed(3),K.cpu[i].toFixed(3),K.lg[i].toFixed(3),K.pr[i].toFixed(3),K.dm[i].toFixed(3),K.rd[i].toFixed(3),K.gp[i]?K.gp[i].toFixed(3):'',K.dpr632[i]||'',K.s632[i].toFixed(3),K.floor632[i]||'',K.hz632[i]||''].join(','));}
  return L.join('\n');}
-window.KO632={get on(){return KO632.on;},start:koStart632,stop:koStop632,stage:koStage632,get last(){return KO632.lastR||null;},csv:koCsv632,report:koReport632,pct:koPct632,stats:koStats632,miss:koMiss632,redact:koRedact632};
+window.KO632={get on(){return KO632.on;},get run(){return KO632.run;},start:koStart632,stop:koStop632,stage:koStage632,get last(){return KO632.lastR||null;},csv:koCsv632,report:koReport632,pct:koPct632,stats:koStats632,miss:koMiss632,redact:koRedact632};
 /* ?kare: eski otomatik başlangıç; ?kare=mahzen: mahzen + görünür + yükleme kapalı + 2,5 sn kararlılık. */
 function koReady632(mahzen){try{if(typeof MODE==='undefined'||MODE!=='play')return false;if(!mahzen)return true;
  return typeof Z!=='undefined'&&Z?.kind==='dungeon'&&!(typeof P!=='undefined'&&P?.dead)&&!document.hidden&&!(typeof PANEL!=='undefined'&&PANEL)&&!document.getElementById('kmWellLoad297')?.getClientRects().length;
@@ -132,8 +132,8 @@ function koReady632(mahzen){try{if(typeof MODE==='undefined'||MODE!=='play')retu
 try{if(/[?&]kare\b/.test(location.search)){const mahzen=/[?&]kare=mahzen(?:&|$)/.test(location.search);let since=null,zoneAt=null;
  const w=setInterval(()=>{if(!koReady632(mahzen)){since=null;zoneAt=null;return;}const z0=typeof Z!=='undefined'?Z:null;if(since===null||(mahzen&&zoneAt!==z0)){since=koNow632();zoneAt=z0;return;}if(koNow632()-since<2500||KO632.on)return;clearInterval(w);
  const zone=typeof Z!=='undefined'&&Z?Z.kind:'oyun';if(!koStart632({stage:zone,tag:mahzen?'?kare=mahzen':'?kare'}))return;
- let invalid=false;const stable=mahzen?setInterval(()=>{if(!koReady632(true)||Z!==zoneAt)invalid=true;},500):null;
- setTimeout(()=>{if(stable!==null)clearInterval(stable);const R=koStop632();if(!R)return;if(mahzen)R.mahzenKesintisi=invalid||!koReady632(true)||Z!==zoneAt;
+ const run=KO632.run;let invalid=false;const stable=mahzen?setInterval(()=>{if(!koReady632(true)||Z!==zoneAt)invalid=true;},500):null;
+ setTimeout(()=>{if(stable!==null)clearInterval(stable);const R=koStop632({run});if(!R)return;if(mahzen)R.mahzenKesintisi=invalid||!koReady632(true)||Z!==zoneAt;
   const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);};
   const stamp=new Date().toISOString().replace(/[:.]/g,'-'),csv=koCsv632(),json=JSON.stringify(R,null,1);
   if(mahzen){const card=document.createElement('aside');card.style.cssText='position:fixed;bottom:12px;left:12px;z-index:2147483647;background:#221e1a;color:#eee;padding:10px;border:1px solid #9f845e;max-width:85vw;font:14px sans-serif';card.id='ko632Export';card.textContent='Kare ölçümü bitti'+(R.mahzenKesintisi?' (mahzen kesintisi)':'')+' · '+R.toplamCizimKaresi+' kare ';
