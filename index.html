@@ -67925,6 +67925,9 @@ const KMART556=(()=>{
  Yalnız gerçek kat inişinde çalışır (ON 'preFloor' işareti + act 0, kat 1-2, patron değil); prolog, antrenman, yarık, kuyu, PvP zonları dokunulmaz.
  Online: harita ve düşmanlar tohumla herkeste aynı kurulur; bekçinin özel saldırıları yalnız host/tek kişide işler (uyarı alanları tele ile misafirlere yayılır),
  mühür yalnız çevrimdışı kapanır. Kapalıyken (EL557.on=0) eski rastgele üretim aynen çalışır. */
+/* kir lekesi: TEX.grime kare ve opaktır, yere serilince beyaz kare görünüyordu; kenarı düzensiz solan sürümü */
+let LEKE557=null;function leke557(){if(LEKE557)return LEKE557;const N=128,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');if(!x||!x.createRadialGradient)return TEX.dot;for(let i=0;i<46;i++){const a=i*2.399,r=Math.sqrt(i/46)*40,w=9+(i*7%13),X=64+Math.cos(a)*r,Y=64+Math.sin(a)*r,g=x.createRadialGradient(X,Y,0,X,Y,w);g.addColorStop(0,'rgba(120,112,96,.30)');g.addColorStop(1,'rgba(120,112,96,0)');x.fillStyle=g;x.fillRect(0,0,N,N);}return LEKE557=new THREE.CanvasTexture(c);}
+
 const EL557={on:1,want:0,err:0};
 function isHand557(z){return !!(EL557.on&&z&&z.kind==='dungeon'&&z.act===0&&!z.boss&&(z.floor===1||z.floor===2)&&!z.prolog10&&!z.train&&!z.kuyu&&!z.pvp&&!z.rift&&!z.world&&!z.sea);}
 /* ---------- kat tarifleri (hücre koordinatı; dünya = hücre + .5) ---------- */
@@ -68075,7 +68078,7 @@ function d1_557(k,z){const M=k.M,Rm=c=>z.rooms.find(r=>r.k557===c),fc=k.fc,bl=TE
  tal(a,'wes',14);brk557(z,'barrel',30.2,75);brk557(z,'barrel',30.9,75.6);brk557(z,'crate',39.7,75);brk557(z,'crate',39.5,75.9);brk557(z,'crate',39.8,82.9);
  glb557(z,'wooden_ladder',29.4,80.2,2.6,Math.PI/2,{fb:[.5,2.6,.1]});k.bones(31.6,82.6,5);k.box(M.cloth,31.4,.04,82.3,.7,.06,.5,.4);
  for(const[x,q]of[[38.8,82.6],[30.4,77.8]])k.B.add(k.T.tor,M.rope,x,.07,q,.28,.28,.55,0,Math.PI/2,0);
- brz(30.5,81.5);brz(39.5,81.5);dc(TEX.grime||TEX.dot,35.5,79.6,4.4,0x6a6050,.5);dc(TEX.crack,32,76,1.8);
+ brz(30.5,81.5);brz(39.5,81.5);dc(leke557(),35.5,79.6,4.4,0x6a6050,.5);dc(TEX.crack,32,76,1.8);
  /* b · Çentik Koridoru: iki duvar boyu gün çentiği, mum dipleri, yarım kalan son çentik */
  const b=Rm('b');tal(b,'we',26);k.candles(34,70.5,3,1);k.candles(36.2,64,2,0);k.candles(34.2,59.6,2,1);k.bones(35.8,68.2,4);k.bones(33.7,60.6,3);dc(bl[0],35,66,1.4,0xffffff,.7);
  lore557(z,34.9,59.4,'Yarım çentik','Son çentik yarım kalmış. Yanına küçük harflerle bir ad kazınmış, okunmuyor.');
@@ -68139,7 +68142,7 @@ function d2_557(k,z){const M=k.M,Rm=c=>z.rooms.find(r=>r.k557===c),fc=k.fc,bl=TE
  /* c · Günler Duvarı: duvar dolusu çentik, keskisiyle ölmüş kazıyıcı */
  const c=Rm('c');tal(c,'en',44);tal(c,'w',10);k.bones(38.5,55.2,4);k.box(M.clothB,38.3,.05,55.5,.6,.08,1,1.2);k.box(M.rust,38.9,.05,56.3,.05,.04,.35,.6);
  lore557(z,38.2,56.4,'Keski','Bir duvar dolusu gün. Sonuncusu yarım. Keski hâlâ elinde.');
- addChest(z,27.3,63.4,false);k.candles(37.9,56.9,3,1);k.candles(27,55,2,1);brz(38.6,63.4);dc(TEX.grime||TEX.dot,38,59,3,0x6a6050,.4);
+ addChest(z,27.3,63.4,false);k.candles(37.9,56.9,3,1);k.candles(27,55,2,1);brz(38.6,63.4);dc(leke557(),38,59,3,0x6a6050,.4);
  /* g · Kazıcı İni: kazma, kürek, balyoz, cevher yığınları, iksa kirişleri */
  glb557(z,'picke_dirty_01',8,37.3,.9,.4,{fb:[.1,.9,.1],fbm:M.wood});glb557(z,'rusted_spade_01',9,37.5,1,-.3,{fb:[.1,1,.1],fbm:M.wood});glb557(z,'sledgehammer_01',13.8,37.4,.8,1.2,{fb:[.1,.8,.1],fbm:M.wood});
  glb557(z,'wooden_bucket_02',14.6,31,.4,0,{fb:[.35,.4,.35]});k.pile(7.2,31.2,7,.5);k.pile(15.3,33.4,6,.4);
