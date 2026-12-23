@@ -46,7 +46,7 @@ async function echoGet8(floor){const c=ECH8.cache[floor];if(c&&Date.now()-c.t<30
  const j=await r.json();const L=(Array.isArray(j)?j:[]).filter(x=>x.document).map(x=>{const F=x.document.fields;return{uid:F.uid&&F.uid.stringValue,u:F.u&&F.u.stringValue,c:F.c&&F.c.stringValue,l:+(F.l&&F.l.integerValue||0),m:F.m&&F.m.stringValue,t:+(F.t&&F.t.integerValue||0)};}).filter(e=>e.uid!==ACC.uid);
  ECH8.cache[floor]={t:Date.now(),L};return L;}catch(e){return[];}}
 function echoMsg8(){let boss=null,elite=null;for(const e of Z.enemies){if(e.dead||dist(e.x,e.z,P.x,P.z)>12)continue;if(e.boss)boss=e;else if(e.rar>=1)elite=e;}
- if(boss)return pick(['Boss burada. Hazırlıksız gelme.','Bu boss iki kere vurur, ben bir kere.',`${boss.name} beni bitirdi.`]);if(elite)return pick([`${elite.name} burada bekliyor.`,'Elite dikkat, yalnız değil.']);
+ if(boss)return pick(['Patron burada. Hazırlıksız gelme.','Bu boss iki kere vurur, ben bir kere.',`${boss.name} beni bitirdi.`]);if(elite)return pick([`${elite.name} burada bekliyor.`,'Seçkine dikkat, yalnız değil.']);
  return pick(['Kalabalık birden geliyor.','İksirini saklama.','Burada takla atmayı unuttum.','Sağ taraf tuzak dolu.','Çok derin indim, kese yandı.']);}
 {const _pd=playerDie;playerDie=function(){const go=P&&!P.dead&&Z&&Z.kind==='dungeon'&&Z.floor;let m='';try{if(go)m=echoMsg8();}catch(e){}const r=_pd.apply(this,arguments);if(go&&m)echoPost8(m);return r;};}
 {const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);setTimeout(async()=>{try{if(!Z||Z.kind!=='dungeon'||!Z.floor||SET.echo7===false)return;const z0=Z;const L=(await echoGet8(Z.floor)).sort(()=>Math.random()-.5).slice(0,5);if(Z!==z0||!L.length)return;
@@ -62,7 +62,7 @@ const QC8={
   {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Garrod\'a öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
  kahya:{n:'Kâhya Velkren',s:[
   {t:'Eski Defter',d:'“Önceki efendinin defteri iki kat aşağıda kaldı. Bul, ama okuma.”',goal:{floors:2},a:['Defteri yak','Kalıcı +%5 tecrübe',{xpP8:5}],b:['Defteri sat','+600 altın',{gold:600}]},
-  {t:'Kayıp Kâtip',d:'“Kâtibim bir boss\'un inine sürüklendi. O boss\'u devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},
+  {t:'Kayıp Kâtip',d:'“Kâtibim bir patronun inine sürüklendi. O patronu devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},
   {t:'Kâhyanın Sırrı',d:'“200 düşman daha… sonra sana bu evin sırrını anlatırım.”',goal:{kills:200},a:['Sırrı sakla','Kalıcı +%3 hareket hızı',{move:3}],b:['Sırrı ifşa et','Kalıcı +%8 ganimet bulma',{wq8:8}]}]}};
 function qs8(k){P.qc8=P.qc8||{};return P.qc8[k]||(P.qc8[k]={s:0,acc:0,k0:0,f0:0,e0:0,b0:0,done:0,perk:{}});}
 function qProg8(k){const q=qs8(k),S=QC8[k].s[q.s];if(!S||!q.acc)return null;const g=S.goal;const k1=(P.kills||0)-q.k0,f1=Math.max(0,(P.maxFloor||0)-q.f0),e1=(P.qe8||0)-q.e0,b1=(P.qb8||0)-q.b0;
