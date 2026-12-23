@@ -1,15 +1,17 @@
 /* 994 · No layout, targeting or pointer changes on action controls. */
 @layer km218{
  html:root body.rest994:not(.savas950) #hud #plate:not(:is(:hover,:focus-within,:active)){opacity:.72!important}
- html:root body.rest994 #hud #plate:not(:is(:hover,:focus-within,:active)) #pTx{opacity:0!important}
+ html:root body.rest994 #hud #plate:not(:is(:hover,:focus-within,:active)) :is(#pTx,#pXp){opacity:0!important}
  html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #mmc{opacity:.65!important}
  html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #info{opacity:.40!important}
  html:root body.rest994 :is(#kmver,#ml17,#xpb):not(:is(:hover,:focus-within,:active)){opacity:.36!important}
  html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active))>div{display:none!important}
  html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active)){opacity:.62!important}
  html:root body.rest994 #labels .lbl.npc:not(.hl126,.pl){opacity:.24!important}
- html:root body.rest994:not(.savas950) #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(:is(:hover,:active,:focus,.cd,.down,.pressed)){opacity:.49!important}
+ html:root body.rest994:not(.savas950) #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(:is(:hover,:active,:focus,.cd,.down,.pressed,.no,.lack10)):not(:has(.ct:not(:empty))){opacity:.49!important}
  html:root body.rest994:not(.savas950) #hud #slots .hs.empty{opacity:.24!important}
+ html:root body.rest994 #hud #slots .hs:has(.ct:not(:empty)){opacity:1!important}
+ html:root body.rest994 #hud #slots .hs .ct:not(:empty){font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
  html:root body.rest994 #joyb:not(:active){opacity:.35!important}
  html:root body.full994 #hud :is(#oH,#oM):not(:is(:hover,:active,:focus-within)){opacity:.62!important}
  html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row{

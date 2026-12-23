@@ -50,7 +50,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as srv,s
       P.x=q[0];P.z=q[1];P.dead=false;P.hp=ST.maxHp;P.mp=ST.maxMp;P.face=0;P.ifr=999;P.lastHit=999;
       cam.x=P.x;cam.z=P.z;cam.px=cam.pz=0;updateCamera(0,true);updatePlayerVisual(.016);hudLayout();hud(.016);hud(.016);render950();1""")
     p.wait_for_timeout(1100)
-    ev("IPEK994.tick();1")
+    ev("updatePlayerVisual(.016);render950();IPEK994.tick();1")
     before=visible_probe(p)
     def shot(phase):
      p.screenshot(path=str(OUT/f'{name}-{phase}.png'),timeout=100000)
