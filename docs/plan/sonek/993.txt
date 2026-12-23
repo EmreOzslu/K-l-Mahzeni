@@ -1,3 +1,3 @@
-dal: ccr-c0d161d3-cnfx3e
+dal: claude/sleepy-euler-yn14sb
 tarih: 2026-12-23
-modül: ana menü vitrini (993) ve iniş paneli (994)
+modül: src/js/x/993_ad.js

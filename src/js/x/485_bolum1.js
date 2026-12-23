@@ -27,7 +27,8 @@ function inst485(){if(BOL485.ok)return;BOL485.ok=1;
 /* Kafes Asansör: 2.–5. bölge satırları kilitli ve "Çok yakında" */
 function wp485(h){const seg=h.split('<div class="wpa');if(seg.length<3)return h;
  for(let ai=1;ai<seg.length-1&&ai<ACTS.length;ai++){const A=ACTS[ai];let b='';for(const ff of [1,5,10,15,20,25,30,35,40,45,50])b+=`<button class="wpn${ff===50?' bs':''} lk" disabled title="${ff}. kat"><span>${ff===50?'☠':ff}</span></button>`;
-  seg[ai+1]=` lk soon485"><div class="wph"><b>${ai+1}. ${esc(A.n)}</b><small>${t485('Çok yakında','Coming soon')}</small><i style="width:0%"></i></div><div class="wpl">${b}</div></div>`;}
+  const so=seg[ai+1].indexOf('</div></div>'),ek=ai===Math.min(seg.length-2,ACTS.length-1)&&so>=0?seg[ai+1].slice(so+12):'';/* son bölgeden sonrası (499: kestirmeler, kat kodu) kesilmesin */
+  seg[ai+1]=` lk soon485"><div class="wph"><b>${ai+1}. ${esc(A.n)}</b><small>${t485('Çok yakında','Coming soon')}</small><i style="width:0%"></i></div><div class="wpl">${b}</div></div>`+ek;}
  return seg.join('<div class="wpa');}
 /* 50. kat patronu: bölüm sonu */
 ON.add('kill',e=>{try{if(!BOL485.on||!e||!e.boss||e.mid||e.lord||!Z||Z.act!==0||Z.ff!==BOL485.max||typeof realFloor!=='function'||!realFloor(Z))return;

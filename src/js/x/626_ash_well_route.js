@@ -232,7 +232,7 @@ const WELL626=(()=>{
  aName=(i)=>typeof semanticLabel473==='function'?semanticLabel473(ACTS[i].n):ACTS[i].n;
  let ui=null;
  const rp=renderPanel,cp=closePanel;
- closePanel=function(){ui=null;document.getElementById('panel')?.classList.remove('well626');if(typeof INIS994!=='undefined')INIS994.kapat();return cp.apply(this,arguments);};
+ closePanel=function(){ui=null;document.getElementById('panel')?.classList.remove('well626');if(typeof INIS997!=='undefined')INIS997.kapat();return cp.apply(this,arguments);};
  function points(section,start){
   return Array.from(section.querySelectorAll('.wpn')).map((b,i)=>({b,f:start+[1,5,10,15,20,25,30,35,40,45,50][i]})).filter(x=>good(x.f,1,MAXFLOOR));
  }
@@ -308,13 +308,13 @@ const WELL626=(()=>{
  }
  renderPanel=function(){
   const p=document.getElementById('panel');
-  if(PANEL!=='npc'||NPCK!=='wp'||!P){ui=null;p?.classList.remove('well626','inis994');return rp.apply(this,arguments);}
+  if(PANEL!=='npc'||NPCK!=='wp'||!P){ui=null;p?.classList.remove('well626','inis997');return rp.apply(this,arguments);}
   // Preserve the original waypoint controls, boss confirmation, and site/APK access gate.
   PTAB=null;
   const result=rp.apply(this,arguments),B=document.getElementById('pBody');
   if(!B||!p)return result;
-  /* 994: yeni iniş paneli; kuramazsa (ya da ?c994=0) aşağıdaki eski yerleşim çizilir */
-  try{if(typeof INIS994!=='undefined'&&INIS994.kur(B,p))return result;p.classList.remove('inis994');}catch(e){INIS994.S.err++;p.classList.remove('inis994');console.warn('994 iniş',e);PTAB=null;rp.apply(this,arguments);}
+  /* 997: yeni iniş paneli; kuramazsa (ya da ?c997=0) aşağıdaki eski yerleşim çizilir */
+  try{if(typeof INIS997!=='undefined'&&INIS997.kur(B,p))return result;p.classList.remove('inis997');}catch(e){INIS997.S.err++;p.classList.remove('inis997');console.warn('997 iniş',e);PTAB=null;rp.apply(this,arguments);}
   try{mount(B,p);}catch(e){p.classList.remove('well626');console.warn('Ash Well route fallback',e);PTAB=null;return rp.apply(this,arguments);}
   return result;
  };

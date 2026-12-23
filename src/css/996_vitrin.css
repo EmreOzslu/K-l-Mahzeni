@@ -1,8 +1,8 @@
-/* 993 · Ana menü vitrini: sağda son kahramanlar. Solun taş ve pirinç dilini sürdürür; sahnedeki kahramanın kartı köz rengiyle yanar. */
-html body #startO#startO .v993{position:absolute;z-index:3;right:calc(var(--sr,0px) + clamp(18px,3.4vw,58px));top:calc(var(--st,0px) + 92px);bottom:calc(var(--sb,0px) + 46px);width:clamp(210px,21.5vw,318px);display:flex;flex-direction:column;justify-content:center;gap:8px;pointer-events:none;font-family:var(--ft76),Cinzel,Georgia,serif}
-html body #startO#startO .v993[hidden]{display:none}
-html body #startO#startO .v993>*{pointer-events:auto}
-html body #startO#startO .v993 h2{margin:0 0 2px;padding:0 0 8px;font:600 16px/1.1 var(--ft76),Georgia,serif;letter-spacing:.04em;color:#f0dcb4;text-align:right;text-shadow:0 2px 8px #000;border-bottom:1px solid #bc995a66;pointer-events:none}
+/* 996 · Ana menü vitrini: sağda son kahramanlar. Solun taş ve pirinç dilini sürdürür; sahnedeki kahramanın kartı köz rengiyle yanar. */
+html body #startO#startO .v996{position:absolute;z-index:3;right:calc(var(--sr,0px) + clamp(18px,3.4vw,58px));top:calc(var(--st,0px) + 92px);bottom:calc(var(--sb,0px) + 46px);width:clamp(210px,21.5vw,318px);display:flex;flex-direction:column;justify-content:center;gap:8px;pointer-events:none;font-family:var(--ft76),Cinzel,Georgia,serif}
+html body #startO#startO .v996[hidden]{display:none}
+html body #startO#startO .v996>*{pointer-events:auto}
+html body #startO#startO .v996 h2{margin:0 0 2px;padding:0 0 8px;font:600 16px/1.1 var(--ft76),Georgia,serif;letter-spacing:.04em;color:#f0dcb4;text-align:right;text-shadow:0 2px 8px #000;border-bottom:1px solid #bc995a66;pointer-events:none}
 #startO .v9l{display:flex;flex-direction:column;gap:8px;min-height:0}
 #startO .v9l.ac{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#8c744f transparent;padding-left:12px;margin-left:-12px}
 html body #startO#startO .v9k{position:relative;flex:none;box-sizing:border-box;width:100%;min-height:88px;margin:0;padding:10px 14px 10px 96px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;text-align:left;border:1px solid #8c744f80;border-radius:2px;overflow:hidden;background:linear-gradient(100deg,#0d0b0a,#17130ff2 45%,#110f0ed9);color:#f3e4c6;box-shadow:inset 0 1px #fee3a714,0 6px 20px #0008;cursor:pointer;touch-action:pan-y;transition:border-color .18s,transform .22s,box-shadow .22s;animation:v9g .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--k)*70ms)}
@@ -23,22 +23,22 @@ html body #startO#startO .v9a{flex:none;align-self:stretch;min-height:48px;margi
 #startO .v9a>i{width:26px;height:26px;display:grid;place-items:center;border:1px solid #c3a36b;border-radius:50%;font:400 20px/1 Georgia,serif;color:#ffcf8a;padding-bottom:2px;box-sizing:border-box}
 html body #startO#startO .v9a:hover:not(:disabled){border-color:#e7c386;color:#fff0d2}
 html body #startO#startO .v9a:disabled{opacity:.5}
-html body #startO#startO .v993 button:focus-visible{outline:2px solid #f9dfa9;outline-offset:2px}
+html body #startO#startO .v996 button:focus-visible{outline:2px solid #f9dfa9;outline-offset:2px}
 /* canlı sahne kapalıysa (düşük kalite) seçili kahramanın resmi, yüzü bize dönük, bütün arka planı kaplar */
-#startO.v993v:not(.m698) .fr5w::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0807 32%,#0a08071a 49%,#0a08071a 62%,#0a0807 78%),linear-gradient(0deg,#0a0807,transparent 34%),var(--v9p) 58% 8%/auto 128% no-repeat,#0a0807}
+#startO.v996v:not(.m698) .fr5w::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0807 32%,#0a08071a 49%,#0a08071a 62%,#0a0807 78%),linear-gradient(0deg,#0a0807,transparent 34%),var(--v9p) 58% 8%/auto 128% no-repeat,#0a0807}
 /* alçak pencere */
 @media (max-height:680px){
- html body #startO#startO .v993{top:calc(var(--st,0px) + 78px);gap:6px}#startO .v9l{gap:6px}
+ html body #startO#startO .v996{top:calc(var(--st,0px) + 78px);gap:6px}#startO .v9l{gap:6px}
  html body #startO#startO .v9k{min-height:74px;padding-block:7px;padding-left:84px}#startO .v9k>i{width:88px}
 }
 @media (orientation:landscape) and (max-height:475px){
- html body #startO#startO.fr5.v993v .fr5l{width:min(43vw,372px)}
- html body #startO#startO.fr5.v993v .fr5m .fr5i:not(.hide):not(.fr5c){font-size:14px;padding:4px 7px;grid-template-columns:24px minmax(0,1fr);gap:0 6px}
- html body #startO#startO.fr5.v993v .fr5m .fr5i:is(#bNew,#bSlots,#bAcc)::after{display:none}
- html body #startO#startO .v993{top:calc(var(--st,0px) + 62px);bottom:calc(var(--sb,0px) + 10px);right:calc(var(--sr,0px) + 14px);width:clamp(156px,26vw,226px);gap:5px;justify-content:flex-start}
- html body #startO#startO .v993 h2{display:none}
+ html body #startO#startO.fr5.v996v .fr5l{width:min(43vw,372px)}
+ html body #startO#startO.fr5.v996v .fr5m .fr5i:not(.hide):not(.fr5c){font-size:14px;padding:4px 7px;grid-template-columns:24px minmax(0,1fr);gap:0 6px}
+ html body #startO#startO.fr5.v996v .fr5m .fr5i:is(#bNew,#bSlots,#bAcc)::after{display:none}
+ html body #startO#startO .v996{top:calc(var(--st,0px) + 62px);bottom:calc(var(--sb,0px) + 10px);right:calc(var(--sr,0px) + 14px);width:clamp(156px,26vw,226px);gap:5px;justify-content:flex-start}
+ html body #startO#startO .v996 h2{display:none}
  #startO .v9l{gap:5px}
- html body #startO#startO.fr5.v993v .fr5ver{right:auto;left:calc(var(--sl,0px) + clamp(30px,6vw,70px))}
+ html body #startO#startO.fr5.v996v .fr5ver{right:auto;left:calc(var(--sl,0px) + clamp(30px,6vw,70px))}
  html body #startO#startO .v9k{min-height:min(58px,calc((100dvh - 146px)/4));padding:3px 9px 3px 60px}
  html body #startO#startO .v9k.on{transform:translateX(-6px)}
  #startO .v9k>i{width:62px}
@@ -49,14 +49,14 @@ html body #startO#startO .v993 button:focus-visible{outline:2px solid #f9dfa9;ou
  #startO .v9a>i{width:22px;height:22px;font-size:17px}
 }
 @media (orientation:landscape) and (max-height:475px) and (max-width:700px){
- html body #startO#startO.fr5.v993v .fr5m .fr5i:not(.hide):not(.fr5c){font-size:12px;letter-spacing:0;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;overflow-wrap:normal}
- html body #startO#startO.fr5.v993v .fr5m .fr5i:not(.hide):not(.fr5c)::before{display:none}
+ html body #startO#startO.fr5.v996v .fr5m .fr5i:not(.hide):not(.fr5c){font-size:12px;letter-spacing:0;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;overflow-wrap:normal}
+ html body #startO#startO.fr5.v996v .fr5m .fr5i:not(.hide):not(.fr5c)::before{display:none}
  html body #startO#startO .v9k{padding-left:52px;padding-right:4px}#startO .v9k>i{width:54px}#startO .v9k em{letter-spacing:-.01em}
 }
 /* dikey tablet: kadro altta yatay şerit */
 @media (orientation:portrait){
- html body #startO#startO .v993{top:auto;left:14px;right:14px;width:auto;bottom:calc(var(--sb,0px) + 14px)}
- html body #startO#startO .v993 h2{display:none}
+ html body #startO#startO .v996{top:auto;left:14px;right:14px;width:auto;bottom:calc(var(--sb,0px) + 14px)}
+ html body #startO#startO .v996 h2{display:none}
  #startO .v9l,#startO .v9l.ac{flex-direction:row;overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
  html body #startO#startO .v9k{width:auto;flex:1 0 170px}html body #startO#startO .v9k.on{transform:none}
 }

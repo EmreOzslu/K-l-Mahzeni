@@ -133,10 +133,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as serve
             assert s['f']==5 and s['al']==ev('floorAlvl(5)') and s['hp']==ev('TIERS[P.tier].hp') and s['res']==ev("['fire','cold','light'].map(k=>[k,Math.round(ST.res[k]*100)/100])")
             p.locator('.sf962').scroll_into_view_if_needed();p.screenshot(path=str(OUT/f'preview-{cls}-{w}x{h}.png'))
             # Native cage tier control remains original and preview reflects the new real tier.
+            press(p.locator('[data-t997="zo"]'));p.wait_for_timeout(250)
             plus=p.locator('[data-k765="t:1"]')
             assert plus.count()==1 and plus.is_enabled(),'native tier increase unavailable'
             if plus.count() and plus.is_enabled():
                 old=ev('P.tier');press(plus);p.wait_for_function("()=>qa962('P.tier')==="+str(old+1))
+                press(p.locator('[data-t997="in"]'));p.wait_for_timeout(250)
                 p.locator('.sf962').wait_for(state='visible')
                 if not p.locator('.sf962').evaluate('(e)=>e.open'):press(p.locator('.sf962>summary'))
                 assert p.locator('.sf962tier').inner_text().find('×1.55')>=0

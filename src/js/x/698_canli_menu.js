@@ -94,7 +94,7 @@ const MENU698=(()=>{
   g.updateMatrixWorld(true);u.bq=by.head.quaternion.clone();}
  /* çevirme: S.dn sapma (rad), S.dv hız. Sürüklerken doğrudan, bırakınca savrulur, dört saniye sonra yüzünü döner */
  const ON=-.2,TAM=Math.PI*2,EY=new T.Vector3(0,1,0),EX=new T.Vector3(1,0,0),qa=new T.Quaternion(),qb=new T.Quaternion(),qc=new T.Quaternion();
- const bosmu=e=>S.kh&&acik()&&!e.target.closest('button,a,input,select,label,.fr5l,.v993,.modal,#accO');
+ const bosmu=e=>S.kh&&acik()&&!e.target.closest('button,a,input,select,label,.fr5l,.v996,.modal,#accO');
  const birak=()=>{if(!S.tut)return;S.tut=0;S.bek=0;st.classList.remove('tut698');};
  st.addEventListener('pointerdown',e=>{if(S.tut||e.button>0||!bosmu(e))return;S.tut=1;S.tid=e.pointerId;S.tx=e.clientX;S.dv=0;S.dk=1;st.classList.add('tut698');});
  addEventListener('pointermove',e=>{if(!S.tut||e.pointerId!==S.tid)return;const d=(e.clientX-S.tx)*Math.min(.012,5.5/innerWidth);S.tx=e.clientX;S.dn+=d;S.dv=S.dv*.6+d*24;},{passive:true});
@@ -106,7 +106,7 @@ const MENU698=(()=>{
   if(u.bas&&u.bas.parent){const y=Math.max(0,Math.cos(S.dn-k*1.5));qa.setFromAxisAngle(EY,(S.px*.34+.05*Math.sin(S.t*.4))*y);qb.setFromAxisAngle(EX,(S.py*.13+.015*ne)*y);qa.multiply(qb);
    u.bas.parent.getWorldQuaternion(qb);g.getWorldQuaternion(qc);qb.premultiply(qc.invert());/* üst kemik, gövde uzayında */qc.copy(qb).invert();u.bas.quaternion.copy(qc.multiply(qa).multiply(qb).multiply(u.bq));}}
  /* kadraj: kahraman menü ile kadronun ortasındaki boşlukta durur */
- function kadraj(){const l=st.querySelector('.fr5l'),v=st.querySelector('.v993'),a=l?l.getBoundingClientRect():null,b=v&&v.offsetWidth?v.getBoundingClientRect():null,w=innerWidth,dik=w<innerHeight;const L=a&&a.width&&!dik?a.right:0,R=b&&!dik?b.left:w;S.hx=Math.max(-.2,Math.min(.62,((L+R)/2/w)*2-1));}
+ function kadraj(){const l=st.querySelector('.fr5l'),v=st.querySelector('.v996'),a=l?l.getBoundingClientRect():null,b=v&&v.offsetWidth?v.getBoundingClientRect():null,w=innerWidth,dik=w<innerHeight;const L=a&&a.width&&!dik?a.right:0,R=b&&!dik?b.left:w;S.hx=Math.max(-.2,Math.min(.62,((L+R)/2/w)*2-1));}
  const HX=1.12,im=new T.Matrix4();let son=0,yv=0;
  function kare(now){requestAnimationFrame(kare);if(!on())return;if(!acik()){if(S.r&&MODE!=='title'&&MODE!=='create')kap();return;}
   if(MOBILE&&now-son<15)return;const dt=Math.min(.05,(now-son)/1000);son=now;

@@ -1,9 +1,9 @@
-/* 994 · İniş paneli: kuyunun kendisi menüdür. Solda duvar, zincir ve seçilen kata inen kafes; kontrol noktaları kuyunun ışıklı pencereleri.
+/* 997 · İniş paneli: kuyunun kendisi menüdür. Solda duvar, zincir ve seçilen kata inen kafes; kontrol noktaları kuyunun ışıklı pencereleri.
    Sağda dört sekme (İniş, Zorluk, Özel inişler, Sıralama) ve her zaman yerinde duran tek büyük "in" düğmesi.
    Kural, kilit ve kayıt eskisi gibi: kontrol noktalarının özgün düğmeleri (626) gizli durur ve onlara basılır; zorluk ve koşular 765'in kapılarından geçer.
-   626'nın renderPanel'i çağırır, yeni sarmalayıcı yok. Çizim yalnız panel açılınca ve seçim değişince. Kapatma: ?c994=0 (626 + 765 görünüşü) */
-const INIS994=(()=>{
- const AK=acik710(994),T=(a,b)=>T16(a,b),U={owner:null,sek:'in',f:0,on:0,kay:0,old:false,ac:false,s:''},S={n:0,err:0};
+   626'nın renderPanel'i çağırır, yeni sarmalayıcı yok. Çizim yalnız panel açılınca ve seçim değişince. Kapatma: ?c997=0 (626 + 765 görünüşü) */
+const INIS997=(()=>{
+ const AK=acik710(997),T=(a,b)=>T16(a,b),U={owner:null,sek:'in',f:0,on:0,kay:0,old:false,ac:false,s:''},S={n:0,err:0};
  const DUR=[1,5,10,15,20,25,30,35,40,45,50],pad=v=>String(v).padStart(2,'0'),K=()=>typeof KAFES765!=='undefined'&&KAFES765.on()&&!guestNet()?KAFES765:null;
  const I={
   in:'<path d="M12 3v13M6.5 11 12 16.5 17.5 11M5 20.5h14"/>',yuk:'<path d="M8 8a4 4 0 1 1 8 0M5.5 8h13l2 12.5h-17z"/>',ozel:'<path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.6 6.6 19.6l1.2-6L3.300 9.400l6.100-.8z"/>',tab:'<path d="M4 20.500V11h5v9.500M9.500 20.500V4.500h5v16M15 20.500V8.500h5v12"/>',
@@ -46,9 +46,9 @@ const INIS994=(()=>{
   return h;}
  /* ---------- sekme: özel inişler ---------- */
  function ozel(k){const L=Object.keys(k.KOSU),ac=L.filter(x=>k.KOSU[x].ok());if(!ac.includes(k.U.k))k.U.k=ac[0]||'';const q=k.KOSU[k.U.k];
-  let h=`<div class="q4kz">${L.map(x=>{const o=k.KOSU[x],a=ac.includes(x);if(!a&&!o.kilit)return'';return `<button type="button" class="q4kr${k.U.k===x?' on':''}" data-k994="${x}" ${a?'':'disabled'} aria-pressed="${k.U.k===x}">${ic(a?x:'kilit','q4bi')}<b>${o.n}</b><small>${a?o.d:o.kilit}</small></button>`;}).join('')}</div>`;
+  let h=`<div class="q4kz">${L.map(x=>{const o=k.KOSU[x],a=ac.includes(x);if(!a&&!o.kilit)return'';return `<button type="button" class="q4kr${k.U.k===x?' on':''}" data-k997="${x}" ${a?'':'disabled'} aria-pressed="${k.U.k===x}">${ic(a?x:'kilit','q4bi')}<b>${o.n}</b><small>${a?o.d:o.kilit}</small></button>`;}).join('')}</div>`;
   if(q){const o=q.sec(),i=q.bilgi();if(!o.some(a=>a[0]===U.s&&!a[2]))U.s=(o.find(a=>!a[2])||[''])[0];
-   h+=`<div class="q4sc">${i?`<p>${i}</p>`:''}${o.length?`<div class="q4sg">${o.map(([v,n,x])=>`<button type="button" data-s994="${v}" class="${U.s===v?'on':''}" aria-pressed="${U.s===v}" ${x?'disabled':''}>${n}</button>`).join('')}</div>`:''}${q.yaris&&(ch25().nm||k.rec().l.length)?`<small>${T('Bu yarışta Kâbus ve lanet taşları sayılmaz.','Nightmare and curse stones do not count in this race.')}</small>`:''}${q.tablo?dug('b','1',ic('tab')+T('Tabloyu aç','Open the board'),'q4tb'):''}</div>`;}
+   h+=`<div class="q4sc">${i?`<p>${i}</p>`:''}${o.length?`<div class="q4sg">${o.map(([v,n,x])=>`<button type="button" data-s997="${v}" class="${U.s===v?'on':''}" aria-pressed="${U.s===v}" ${x?'disabled':''}>${n}</button>`).join('')}</div>`:''}${q.yaris&&(ch25().nm||k.rec().l.length)?`<small>${T('Bu yarışta Kâbus ve lanet taşları sayılmaz.','Nightmare and curse stones do not count in this race.')}</small>`:''}${q.tablo?dug('b','1',ic('tab')+T('Tabloyu aç','Open the board'),'q4tb'):''}</div>`;}
   return h;}
  /* ---------- sekme: sıralama ---------- */
  function sira(){const d=dpX17(),R=DPLB17.rows.filter(r=>r&&typeof r.n==='string'&&Number.isFinite(+r.s));
@@ -60,7 +60,7 @@ const INIS994=(()=>{
  function alt(k){let ad,kl=false,oz=U.sek==='oz'&&k&&k.KOSU[k.U.k];if(oz){ad=oz.n;kl=!!(oz.bitti&&oz.bitti());}else ad=kat(U.f);
   const e=k&&k.etki(),N=v=>k.N(v);
   return `<div class="q4et">${e?`<span title="${T('Düşman canı','Enemy life')}">${ic('can')}<small>${T('Can','Life')}</small><b>×${N(e.hp)}</b></span><span title="${T('Düşman vuruşu','Enemy blows')}">${ic('vur')}<small>${T('Vuruş','Blows')}</small><b>×${N(e.dmg)}</b></span><span class="q4g" title="${T('Ganimet','Loot')}">${ic('gan')}<small>${T('Ganimet','Loot')}</small><b>×${N(e.drop)}</b></span>`:''}</div>
-   <button type="button" class="q4git" ${oz?'data-g994="1"':'data-w626-go="1"'} ${kl||!U.f&&!oz?'disabled':''}><small>${oz?T('Başlat','Start'):T('Mahzene in','Descend')}</small><b>${esc(ad)}</b>${ic('in')}</button>`;}
+   <button type="button" class="q4git" ${oz?'data-g997="1"':'data-w626-go="1"'} ${kl||!U.f&&!oz?'disabled':''}><small>${oz?T('Başlat','Start'):T('Mahzene in','Descend')}</small><b>${esc(ad)}</b>${ic('in')}</button>`;}
  /* ---------- kurulum ---------- */
  function kur(B,panel){
   if(!AK||!P||!B)return false;const g0=B.querySelector('.w626legacy');let O=g0;if(!O){O=document.createElement('div');O.className='w626legacy';while(B.firstChild)O.appendChild(B.firstChild);}
@@ -72,24 +72,24 @@ const INIS994=(()=>{
   const D=DUR.map(ff=>{const f=U.b*FLOORS_PER_ACT+ff;return{ff,f,ok:!!kap(f)};});if(!D.some(d=>d.ok&&d.f===U.f))U.f=(D.filter(d=>d.ok).pop()||{f:0}).f;if(!U.f)return geri(B,O);
   const k=K(),dolu=!!(k&&k.acikP());if(!dolu&&(U.sek==='zo'||U.sek==='oz'))U.sek='in';if(k&&k.U.iste){U.sek='oz';k.U.iste=0;}
   const yk=dolu?k.etki().yuk:0,SK=[['in',T('İniş','Descent'),''],...(dolu?[['zo',T('Zorluk','Difficulty'),yk||''],['oz',T('Özel inişler','Special runs'),'']]:[]),['sr',T('Sıralama','Rankings'),'']],SI={in:'in',zo:'yuk',oz:'ozel',sr:'tab'};
-  const w=document.createElement('div');w.className='k994 w626';/* w626/w627route: 962 hazırlık özeti buraya takılır */w.dataset.sek=U.sek;
-  w.innerHTML=kuyu(D)+`<section class="q4sg0"><nav role="tablist">${SK.map(([x,n,r])=>`<button type="button" role="tab" data-t994="${x}" aria-selected="${U.sek===x}">${ic(SI[x])}<span>${n}</span>${r!==''?`<em>${r}</em>`:''}</button>`).join('')}</nav><div class="q4ic0" role="tabpanel">${U.sek==='zo'?zorluk(k):U.sek==='oz'?ozel(k):U.sek==='sr'?sira():inis(D)}</div><footer>${alt(dolu?k:null)}</footer></section>`;
+  const w=document.createElement('div');w.className='k997 w626';/* w626/w627route: 962 hazırlık özeti buraya takılır */w.dataset.sek=U.sek;
+  w.innerHTML=kuyu(D)+`<section class="q4sg0"><nav role="tablist">${SK.map(([x,n,r])=>`<button type="button" role="tab" data-t997="${x}" aria-selected="${U.sek===x}">${ic(SI[x])}<span>${n}</span>${r!==''?`<em>${r}</em>`:''}</button>`).join('')}</nav><div class="q4ic0" role="tabpanel">${U.sek==='zo'?zorluk(k):U.sek==='oz'?ozel(k):U.sek==='sr'?sira():inis(D)}</div><footer>${alt(dolu?k:null)}</footer></section>`;
   const gz=document.createElement('div');gz.hidden=true;gz.className='q4gz';const es=w.querySelector('.q4es');
   /* özgün düğmeler: kestirme ve kod "Kestirmeler"de görünür, durak listesi gizli kalır */
   (es||gz).appendChild(O);if(!es){gz.innerHTML='<div class="w627route"></div>';w.appendChild(gz);}O.querySelectorAll('.wpa,.deep76,.wpc10,.firstWell234').forEach(x=>{x.hidden=true;x.style.display='none';});{const s=O.querySelector('.sub');if(s&&!/kod|code|Kestirme|Shortcut/i.test(s.textContent))s.style.display='none';}
   const kaf=w.querySelector('.q4kf'),y1=kaf.style.getPropertyValue('--y');if(U.y0&&U.y0!==y1){kaf.style.setProperty('--y',U.y0);requestAnimationFrame(()=>requestAnimationFrame(()=>kaf.style.setProperty('--y',y1)));}else if(!U.y0){kaf.style.setProperty('--y','-14%');requestAnimationFrame(()=>requestAnimationFrame(()=>kaf.style.setProperty('--y',y1)));}U.y0=y1;
-  B.replaceChildren(w);panel.classList.remove('well626');panel.classList.add('inis994');panel.classList.toggle('kafes765',dolu);S.n++;if(k)k.U.son=[w];
+  B.replaceChildren(w);panel.classList.remove('well626');panel.classList.add('inis997');panel.classList.toggle('kafes765',dolu);S.n++;if(k)k.U.son=[w];
   const ic0=w.querySelector('.q4ic0');if(U.kay&&U.ks===U.sek)ic0.scrollTop=U.kay;U.ks=U.sek;ic0.addEventListener('scroll',()=>{U.kay=ic0.scrollTop;},{passive:true});
   if(es)es.ontoggle=()=>{U.old=es.open;};
   const yeni=()=>renderPanel();
-  w.querySelectorAll('[data-t994]').forEach(b=>b.onclick=()=>{if(U.sek===b.dataset.t994)return;U.sek=b.dataset.t994;U.kay=0;ses();yeni();document.querySelector(`#pBody [data-t994="${U.sek}"]`)?.focus({preventScroll:true});});
+  w.querySelectorAll('[data-t997]').forEach(b=>b.onclick=()=>{if(U.sek===b.dataset.t997)return;U.sek=b.dataset.t997;U.kay=0;ses();yeni();document.querySelector(`#pBody [data-t997="${U.sek}"]`)?.focus({preventScroll:true});});
   w.querySelectorAll('[data-w626-f]:not([disabled])').forEach(b=>b.onclick=()=>{const f=+b.dataset.w626F;if(f===U.f&&U.sek==='in')return;U.f=f;if(U.sek!=='zo')U.sek='in';U.kay=0;ses('chain');yeni();});
   w.querySelectorAll('[data-k765]').forEach(b=>b.onclick=()=>{const s=b.dataset.k765,i=s.indexOf(':');k.bas(s.slice(0,i),s.slice(i+1));});
-  w.querySelectorAll('[data-k994]').forEach(b=>b.onclick=()=>{k.U.k=b.dataset.k994;U.s='';ses();yeni();});
-  w.querySelectorAll('[data-s994]').forEach(b=>b.onclick=()=>{U.s=b.dataset.s994;ses();yeni();});
+  w.querySelectorAll('[data-k997]').forEach(b=>b.onclick=()=>{k.U.k=b.dataset.k997;U.s='';ses();yeni();});
+  w.querySelectorAll('[data-s997]').forEach(b=>b.onclick=()=>{U.s=b.dataset.s997;ses();yeni();});
   w.querySelectorAll('[data-w626-go]').forEach(g=>g.onclick=()=>{const b=kap(U.f);if(!b||b.disabled)return;const f=U.f;if(b.dataset.wpc10){/* patron katı: 10'un kartındaki "Mahzene Gir" ile aynı düğme */const h=document.createElement('div');h.innerHTML=wpCard10(f);gz.appendChild(h);if(!gz.isConnected)w.appendChild(gz);bindNpc(h);h.querySelector('[data-wp]').click();}else b.click();});
-  w.querySelectorAll('[data-g994]').forEach(o=>o.onclick=()=>k.in_(k.U.k,U.s));
+  w.querySelectorAll('[data-g997]').forEach(o=>o.onclick=()=>k.in_(k.U.k,U.s));
   return true;}
  function geri(B,O){while(O.firstChild)B.appendChild(O.firstChild);O.remove();return false;}
- function kapat(){U.y0=null;U.kay=0;U.sek='in';U.f=0;U.b=null;const p=document.getElementById('panel');if(p)p.classList.remove('inis994');}
+ function kapat(){U.y0=null;U.kay=0;U.sek='in';U.f=0;U.b=null;const p=document.getElementById('panel');if(p)p.classList.remove('inis997');}
  return{AK,U,S,kur,kapat,DUR};})();
