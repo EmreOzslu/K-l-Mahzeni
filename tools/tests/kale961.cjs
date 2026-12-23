@@ -20,5 +20,13 @@ const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname
    return{kotu,orta,dusuk,ayni,tam,ucret:O.ucret(it).gold,ip:tipHTML(it).includes('iz963'),kayit:cop.iz963.v,buyur:kos>a,seri:Object.keys(O.EZ).map(k=>O.EZ[k].L.length)}`);
   assert.equal(r.kotu[0],0,'kötü ritim iz bırakmaz');assert.ok(!r.kotu[3]);assert.equal(r.orta[0],2);assert.ok(r.ayni,'daha kötüsü izi bozmaz');assert.deepEqual([r.tam[0],r.tam[1]],[3,true],'hepsi kusursuz');assert.ok(r.tam[3].v>r.orta[3].v&&r.tam[3].a!=null);assert.equal(r.tam[2],r.ucret);assert.ok(r.ip&&r.buyur&&r.kayit===r.tam[3].v);assert.ok(r.seri.every(n=>n>=14),'ezgiler dolu');
   assert.equal(j("P.gold=0;return ORS963.basla(P.eq.weapon,'agir')"),false,'para yoksa örs yanmaz');});
+ await bol('vitray',async()=>{
+  assert.deepEqual(j("P.acts=0;P.lords={};delete P.vit964;return VIT964.acik()"),[],'yeni kayıtta cam yanmaz');
+  assert.deepEqual(j("P.acts=2;P.lords={'0:5':{t:0},'1:10':{t:1}};return VIT964.acik()"),['b0','b1','l0:5','l1:10'],'eski kayıttaki patronlar camda');await S.kos(2600);
+  assert.equal(j("return P.vit964.g.length"),4,'eskiler sessizce görülmüş sayılır');assert.equal(j("return !!(VIT964.G.g&&VIT964.G.g.parent)&&TOWN.inter.some(i=>i.kind==='vit964')"),true);
+  j("const e={lord:LD_LORDS.find(l=>l.id==='0:15'),x:0,z:0};VIT964.kayit('l0:15');P.lords['0:15']={t:0}");assert.equal(j("return P.vit964.d['l0:15'][1]"),20);
+  j("P.x=5;P.z=45");await S.kos(1500);assert.equal(j("return P.vit964.g.length"),4,'yeni cam görülene dek bekler');j("P.x=50;P.z=21");await S.kos(1800);assert.equal(j("return P.vit964.g.length"),5);
+  const r=j("const a=ST.maxHp;const no=VIT964.al(4),ok=VIT964.al(0);return [no,ok,ST.maxHp>a]");assert.deepEqual(r,[false,true,true],'yalnız yanan camın ışığı alınır');
+  await S.kat(3,9);assert.equal(j("return P.vit964.isik.n"),3);await S.kat(4,9);await S.kat(5,9);assert.equal(j("return P.vit964.isik.n"),1);await S.kat(6,9);assert.equal(j("return P.vit964.isik"),null,'ışık üç kat sürer');await S.kasaba();});
  assert.deepEqual([...new Set(S.err.slice(h0))],[],'sayfa hatası yok');console.log('961 kale paketi geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
