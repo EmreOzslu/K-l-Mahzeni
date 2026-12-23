@@ -89963,7 +89963,7 @@ const DIKIS870=(()=>{
  const KALAN={wall:1,rain:1,totem:1,trap:1,orbit:1,whirl:1};/* süren öz bir atışta en çok iki kez açılır */
  function iplikAyar(A,B){let q=IP[A.a];if(A.a==='proj'){const n=A.proj||1,d=(A.pierce||0)+(A.bounce||0);q=A.p.expl&&n<2&&!d?[1,1,1,0]:n<2&&!d?[1,1,1,0]:[3,.9,.45,0];}q=q.slice();if(KALAN[B.a])q[0]=Math.min(2,q[0]);return q;}
  /* çift ayarı: [taşıyan, öz]. Yalnız ölçüde iki beceriyi art arda atmaktan belirgin güçlü çıkanlar; davranış ve açılış sayısı aynı, vuruş azalır */
- const PAY={},pay=k=>PAY[k]||BIR,BIR=[1,1];
+ const PAY={dk_c_tesla__c_buzmizrak:[.92,.65],dk_c_yorunge__c_sifir:[1,.74],dk_s_totem__s_kiyamet:[1,.9],dk_s_kasirga__s_kiyamet:[1,.9],dk_s_kilic__s_kiyamet:[1,.9],dk_a_isaret__a_patlayici:[1,.62],dk_a_isaret__a_duman:[1,.65],dk_a_duman__a_patlayici:[1,.72],dk_a_dans__a_duman:[1,.73],dk_r_curume__r_kangolu:[1,.77],dk_r_curume__r_mizrak:[1,.92],dk_b_harpun__b_havan:[1,.81],dk_b_isaret__b_sacma:[1,.86],dk_b_isaret__b_harpun:[1,.94],dk_y_damga__y_ayna:[1,.88],dk_y_damga__y_yarik:[1,.89]},pay=k=>PAY[k]||BIR,BIR=[1,1];
  let AT=null;/* şu an atılan dikiş */
  const kaynak=k=>{const q=ayir(k);return[_si(q[0]),_si(q[1])];};
  const _si=skillInst;

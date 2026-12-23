@@ -1,5 +1,5 @@
 /* 870 Dikişli Beceri: 8 sınıfın bütün çiftleri atılır; öz açılır, hasar verir, yuva ve soluk doğru döner, kayıt bozulmaz (DOM'suz sahne) */
-const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname,'../..');
+const assert=require('node:assert/strict'),yol=process.env.KOK||require('path').resolve(__dirname,'../..');
 const SINIF=(process.argv[2]||'sovalye,cadi,avci,rahip,arbalet,rahibe,bekci,dansci').split(','),DOK=process.argv.includes('--dok'),[PI,PN]=(process.argv.find(a=>/^\d+\/\d+$/.test(a))||'0/1').split('/').map(Number);/* 0/4: çiftlerin dörtte biri */
 (async()=>{const S=await require('./sahne766.cjs').bas(yol,{query:'?c703=0'}),j=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())'));
  {const g=S.document.getElementById,yok=new Set();S.document.getElementById=i=>{if(S.byId[i])return S.byId[i];if(yok.has(i))return null;const e=g(i);if(!e)yok.add(i);return e;};}/* olmayan kimlik her karede 10 MB'ı taramasın */
@@ -40,9 +40,9 @@ function SKILLSn(S,k){return S.ev(`SKILLS['${k}'].n`);}
 /* --denge: dikişin bir atışı, iki kaynağın aynı düşmanlara art arda (iki sırayla, iyisi; biri ötekini kesiyorsa tek başına olanı) atılmasına oranla ne vurur.
    Taban art arda atıştır, çünkü 751'in element birleşimleri (aşırı yük, plazma…) iki kaynak yan yana gelince de patlar; ayrı ayrı ölçüm bunu dikişe yazıyordu.
    Yarısı önde küme, yarısı çevrede halka; süren beceri bitene dek beklenir; kritik kapalı. Sütunlar: oran, taşıyan, öz, dikiş, a→b, b→a, özün payı, dikişte birleşim payı.
-   --tekrar=4, --json=dosya, --cift=a+b,c+d */
+   --tekrar=4, --json=dosya, --cift=a+b,c+d, --kritik (kritikler açık); KOK=başka derleme klasörü */
 async function denge(S,j,L,c){
- S.ev("{const f=skillInst;skillInst=function(){const s=f.apply(this,arguments);if(s)s.crit=-1e3;return s;};}ST.luckyChain=0;window.can8=Math.round(ENEMY.zombie.hp*zoneMul({...Z,floor:38,alvl:40}).hp);window.v8=0;window.o8=0;window.c8=0;window.k8={};ON.add('hit',(e,s,d)=>{if(!k8[s.key])return;v8+=d;if(s.oz870)o8+=d;if(s.call)c8+=d;},0,'qa8');1");
+ if(!process.argv.includes('--kritik'))S.ev("{const f=skillInst;skillInst=function(){const s=f.apply(this,arguments);if(s)s.crit=-1e3;return s;};}ST.luckyChain=0;1");S.ev("window.can8=Math.round(ENEMY.zombie.hp*zoneMul({...Z,floor:38,alvl:40}).hp);window.v8=0;window.o8=0;window.c8=0;window.k8={};ON.add('hit',(e,s,d)=>{if(!k8[s.key])return;v8+=d;if(s.oz870)o8+=d;if(s.call)c8+=d;},0,'qa8');1");
  const arg=(a,v)=>(process.argv.find(x=>x.startsWith('--'+a+'='))||'='+v).replace(/^.*?=/,''),TEK=+arg('tekrar',4);
  const at=async(...K)=>{const R=[0,0,0];for(let n=0;n<TEK;n++){
    j(`P.load=[null,'${K[0]}',${K[1]?`'${K[1]}'`:'null'},null,null];P.skLock=1;kur8();if(${n%2})Z.enemies.forEach((e,i)=>{const r=[1.9,2.7,2.9,3.8][i],a=i*1.571;e.x=P.x+Math.sin(a)*r;e.z=P.z+Math.cos(a)*r;});for(const e of Z.enemies){e.ux=e.x;e.uz=e.z;}try{TER.length=0;}catch(e){}for(const e of Z.enemies){e.max=can8;e.hp=1e9;}v8=o8=c8=0;k8={'${K[0]}':1,'${K[1]||''}':1};window.ik8=${K[1]?1:0};return useSkill(1)`);
