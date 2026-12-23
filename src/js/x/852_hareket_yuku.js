@@ -8,6 +8,30 @@ const HAREKET852=(()=>{
  const right=V(),front=V(),turn=Q(),world=Q(),inv=Q();
  const scratch=V(),scale=V(),sample=V(),mountDelta=new THREE.Matrix4(),mountInv=new THREE.Matrix4(),mountLocal=new THREE.Matrix4(),weights=[.30,.34,.36,-.34,-.38];
  const smooth=(a,b,dt,rate)=>a+(b-a)*(1-Math.exp(-dt*rate));
+ // 955 · Külün Ağırlığı. Qualitative, authored load profiles, not kilograms
+ // or stat buffs. Read equipment base family (not rarity/rolled defense).
+ // Reference-cache per real rig so lookup is only paid on equipment change.
+ const ARM955={arm:.80,armes:.22,eva:-.35,es:-.75};
+ const WPN955={sword:.12,great:.85,axe:.46,mace:.66,hammer:1,spear:.35,blades:-.55,flail:.62,
+   wand:-.40,twand:-.48,staff:.32,lstaff:.90,orb:.28,tome:.20,scepter:.65,athame:-.60,dagger:-.60};
+ function base955(it){return it&&typeof baseOf==='function'?baseOf(it.km222?.from||it.base):null;}
+ function armor955(it){if(!it)return 0;
+  const d=base955(it)?.d;if(d&&Object.hasOwn(ARM955,d))return ARM955[d];
+  // Legacy bases use their own base defenses, never affix or ST totals.
+  const f=it.def;return f?.armor>0?(f.es>0?ARM955.armes:ARM955.arm):
+    f?.eva>0?ARM955.eva:f?.es>0?ARM955.es:0;
+ }
+ function load955(s,r,p){
+  if(SET.yuk955===false)return 0;
+  const eq=p.eq||{},a=eq.armor,h=eq.helm,g=eq.gloves,b=eq.boots,w=eq.weapon,m=w?(w.m||r.wm10||base955(w)?.m):'';
+  if(s.a955!==a||s.h955!==h||s.g955!==g||s.b955!==b||s.w955!==w||s.m955!==m||s.mass955==null){
+   s.a955=a;s.h955=h;s.g955=g;s.b955=b;s.w955=w;s.m955=m;
+   s.armor955=armor955(a)*.60+armor955(h)*.10+armor955(g)*.12+armor955(b)*.18;
+   s.weapon955=Object.hasOwn(WPN955,m)?WPN955[m]:0;
+   s.mass955=clamp(s.armor955*.56+s.weapon955*.44,-.75,.87);
+  }
+  return s.mass955;
+ }
  function gate(r,K,p){
   return p===P&&r===p?.rig&&K===r?.kg170&&K?.s?.visible&&K.s.parent===r.body&&
    (p.cls==='sovalye'||p.cls==='cadi')&&(Z?.kind==='town'||Z?.kind==='dungeon')&&gate180(p,r)&&
@@ -89,17 +113,21 @@ const HAREKET852=(()=>{
   // Delayed torso follows only real velocity. A key held at a wall supplies
   // no forward load. Convert the lag to the visible facing frame; direction
   // changes bank the torso without rotating the player's movement vector.
-  s.vx=smooth(s.vx,vx,dt,9);s.vz=smooth(s.vz,vz,dt,9);
+  const mass=load955(s,r,p),follow=9*(1-.22*mass),settle=17*(1-.24*mass);
+  s.vx=smooth(s.vx,vx,dt,follow);s.vz=smooth(s.vz,vz,dt,follow);
   const yaw=r.yaw.rotation.y,c=Math.cos(yaw),sin=Math.sin(yaw);
   const ax=vx-s.vx,az=vz-s.vz,fore=ax*sin+az*c,lateral=ax*c-az*sin;
-  const heavy=p.cls==='sovalye'?1:.80,forward=vx*sin+vz*c;
-  const pitch=clamp((fore*.055+clamp(forward,0,5)*.012)*heavy,-.135,.165);
+  const heavy=(p.cls==='sovalye'?1:.80)*(1+.22*mass),forward=vx*sin+vz*c;
+  // A loaded dungeon guard settles forward slightly; light cloth and a
+  // small weapon stay freer. The arms, hand IK, root and gait are untouched.
+  const brace=Z.kind==='dungeon'&&p.eq?.weapon?Math.max(0,mass)*.045*(1-unit180(speed/.85)):0;
+  const pitch=clamp((fore*.055+clamp(forward,0,5)*.012)*heavy+brace,-.135,.165);
   const bank=clamp(-lateral*.060*heavy,-.16,.16);
   // Knight town already owns authored 417/577 turns and 687 gait; an
   // extra torso bank there would feed its old procedural yaw limiter.
   // Keep its choreography intact, but still solve the final foot contacts.
   if(p.cls==='sovalye'&&Z.kind==='town')s.pitch=s.bank=0;
-  else{s.pitch=smooth(s.pitch,pitch,dt,17);s.bank=smooth(s.bank,bank,dt,17);}
+  else{s.pitch=smooth(s.pitch,pitch,dt,settle);s.bank=smooth(s.bank,bank,dt,settle);}
   if(Math.abs(s.pitch)<.0001)s.pitch=0;if(Math.abs(s.bank)<.0001)s.bank=0;
   s.speed=speed;
   let low=Infinity;
@@ -191,5 +219,5 @@ const HAREKET852=(()=>{
   u170=function(r){const out=draw.apply(this,arguments);if(r===P?.rig&&P.cls==='sovalye')retain(r);return out;};
   updatePlayerVisual=function(){if(P?.cls==='sovalye')restore(P.rig);return step.apply(this,arguments);};
  }
- return {pose,gate,retain,restore};
+ return {pose,gate,retain,restore,load955};
 })();

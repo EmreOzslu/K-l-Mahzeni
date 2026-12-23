@@ -1,0 +1,3 @@
+dal: dot/selected-town
+tarih: 2026-12-23
+modül: src/js/x/963_kale_rehberi.js
