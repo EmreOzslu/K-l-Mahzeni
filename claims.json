@@ -446,7 +446,8 @@
       "id": "3a327f70d58f4ab8914243ed06e985db",
       "paths": [
         ".github/workflows/km-beta-stage.yml",
-        "tools/tests/critical_regression.cjs"
+        "tools/tests/critical_regression.cjs",
+        "tools/tests/polish_delete_web.py"
       ]
     }
   },
