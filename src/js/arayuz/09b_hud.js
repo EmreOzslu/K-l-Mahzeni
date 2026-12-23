@@ -27,11 +27,12 @@ function hud09BossName(t){
  return h.bossHTML;
 }
 function hud09BossAff(t){
- const h=hud09Memo,a=t.aff,k=h.aff,st=t.ail.stunned>0;
- let dirty=!h.affReady||h.stunned!==st||k.length!==a.length*2;
- for(let i=0;i<a.length;i++){const d=ELITE[a[i]],j=i*2;if(k[j]!==d.c||k[j+1]!==d.n){k[j]=d.c;k[j+1]=d.n;dirty=true;}}
+ const h=hud09Memo,a=t.aff,k=h.aff,st=t.ail?.stunned>0;let j=0;
+ let dirty=!h.affReady||h.stunned!==st;
+ if(a)for(let i=0;i<a.length;i++){const d=ELITE[a[i]];if(!d||typeof d.n!=='string')continue;if(k[j]!==d.c||k[j+1]!==d.n){k[j]=d.c;k[j+1]=d.n;dirty=true;}j+=2;}
+ if(k.length!==j)dirty=true;
  if(dirty){
-  h.affReady=true;h.stunned=st;k.length=a.length*2;
+  h.affReady=true;h.stunned=st;k.length=j;
   let v='';for(let i=0;i<k.length;i+=2)v+=(i?' · ':'')+`<span style="color:${k[i]}">${k[i+1]}</span>`;
   h.affHTML=v+(st?' <b style="color:#fff0b0">SERSEMLEDİ</b>':'');
  }
@@ -216,9 +217,9 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
    setS('#bbA','marginTop',dock?'4px':'');
   }
  }
- let tg=columns?lord:Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
+ let tg=!P.dead&&columns?lord:!P.dead&&Z?.bossE&&!Z.bossE.dead&&!Z.bossE.gone&&!Z.bossE.ally?Z.bossE:null;if(!tg&&!P.dead&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&!e.gone&&!e.ally&&!e.hidden&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
  if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',columns?'<span style="display:inline-block;padding:0 5px;border-radius:2px;background:#171412ed;color:#f6e6c7;font:700 11px/14px var(--fb76),sans-serif">'+T16('Mühür sütunlarını yık','Break the seal pillars')+' · '+(lord.bm.pil.length-columns)+'/'+lord.bm.pil.length+'</span>':hud09BossAff(tg));
-  const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');}else setS('#bb','display','none');
+  const hp=Number.isFinite(tg.hp)&&Number.isFinite(tg.max)&&tg.max>0?clamp(tg.hp/tg.max,0,1):0,hf=(hp*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(Number.isFinite(HC.bbg)?HC.bbg:100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(clamp(Number.isFinite(tg.ail?.stunB)?tg.ail.stunB:0,0,1)*100).toFixed(1)+'%');}else{HC.bbt=null;setS('#bb','display','none');}
  const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');
 }
 /* flask / orb feedback */

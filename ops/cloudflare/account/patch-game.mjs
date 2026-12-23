@@ -162,7 +162,7 @@ const once=(re,label)=>{const n=[...s.matchAll(new RegExp(re.source,re.flags.inc
 // Replace only the WebAudio lifecycle. Keep the game's graph, volume and track state.
 const oldWake=once(/const wake10=\{page:false,native:false,job:null,retry:0,attempts:0\};[\s\S]*?(?=\/\* ---------- boot ---------- \*\/)/,'WebAudio lifecycle');
 s=s.replace(oldWake[0],()=>audioWake+'\n');
-for(const needle of ["banner('Görev tamamlandı',esc(q.n.replace('{x}',q.x))+` · +${g} altın`);","banner('Haftalık görevler tamam','+30 Kül Kristali');"]){
+for(const needle of ["banner(T16('Görev tamamlandı','Quest complete'),esc(questTitle13(q))+T16(` · +${g} altın`,` · +${g} gold`));","banner('Haftalık görevler tamam','+30 Kül Kristali');"]){
  if(s.split(needle).length!==2)throw new Error('Expected one secondary quest notice');
  s=s.replace(needle,()=>needle.replace('banner(', 'ashSideNotices.post('));
 }
@@ -263,7 +263,7 @@ const ashBuffRules=[["function buffSlot09(row,index,name,col,t,mx){\n let node=r
 for(const [before,after] of ashBuffRules){if(s.split(before).length!==2)throw Error('Status HUD anchor changed: '+before.slice(0,55));s=s.replace(before,()=>after);}
 const ashOrbRules=[["function orbSet(id,f,prev){const o=$(id);","function orbSet(id,f,o=$(id)){"],[" orbSet('#oH',hpFrac);"," const ashLifeOrb=$('#oH');orbSet('#oH',hpFrac,ashLifeOrb);"],["$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);","ashLifeOrb.classList.toggle('low',low);lifeBar.classList.toggle('low',low);ashLifeOrb.classList.toggle('heal',P.hot>0);"],["orbSet('#oM',mf);","const ashManaOrb=$('#oM');orbSet('#oM',mf,ashManaOrb);"],[" $('#oM').classList.toggle('heal',P.mot>0);"," ashManaOrb.classList.toggle('heal',P.mot>0);"],["HC.orbCls=P.cls;$('#oM').style.setProperty","HC.orbCls=P.cls;ashManaOrb.style.setProperty"]];
 for(const [before,after] of ashOrbRules){if(s.split(before).length!==2)throw Error('HUD node reuse anchor changed: '+before);s=s.replace(before,()=>after);}
-const bossBarsOriginal="const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');";
+const bossBarsOriginal="const hp=Number.isFinite(tg.hp)&&Number.isFinite(tg.max)&&tg.max>0?clamp(tg.hp/tg.max,0,1):0,hf=(hp*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(Number.isFinite(HC.bbg)?HC.bbg:100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(clamp(Number.isFinite(tg.ail?.stunB)?tg.ail.stunB:0,0,1)*100).toFixed(1)+'%');";
 if(s.split(bossBarsOriginal).length!==2)throw new Error('Boss bars hook changed');
 s=s.replace(bossBarsOriginal,()=>"ashBossBars(HC,tg,dt,setS);");
 const mapReveal=once(/const cx=Math\.floor\(P\.x\),cz=Math\.floor\(P\.z\);if\(Z\.seen\)for\(let a=-8;a<=8;a\+\+\)for\(let b=-8;b<=8;b\+\+\)\{[^\n]+?Z\.seen\[j\*Z\.W\+i\]=1;\}/,'map visibility stencil');
