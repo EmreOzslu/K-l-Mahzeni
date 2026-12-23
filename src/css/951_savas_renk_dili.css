@@ -1,0 +1,24 @@
+/* 951 · Only when chosen in Settings: one secondary visual channel, colors unchanged. */
+.renk951set{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px;color:#e9d4b0;font-size:12px}
+.renk951set small{width:100%;font:11px/1.4 system-ui,sans-serif;color:#bcb1a2}
+.renk951set button{min-height:44px;min-width:52px}
+body.renk951 #hamle850 .h850-card[data-danger="1"]{border-left:3px solid #ecd4ae}
+body.renk951 #hamle850 .h850-card[data-danger="0"]{border-style:dashed}
+body.renk951 #hamle850 .h850-card[data-shape] .h850-title::before{
+ content:"";display:inline-block;width:9px;height:9px;box-sizing:border-box;margin-right:5px;vertical-align:0;
+ border:1.5px solid currentColor;flex:none
+}
+body.renk951 #hamle850 .h850-card[data-shape="circle"] .h850-title::before{background:currentColor;border-radius:50%}
+body.renk951 #hamle850 .h850-card[data-shape="ring"] .h850-title::before{border-radius:50%;background:transparent}
+body.renk951 #hamle850 .h850-card[data-shape="cone"] .h850-title::before{border:none;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+body.renk951 #hamle850 .h850-card[data-shape="line"] .h850-title::before{height:3px;width:10px;background:currentColor;vertical-align:2px}
+body.renk951 #hamle850 .h850-result[data-kind="hit"]::before{content:"!";font-weight:900;padding-right:5px}
+body.renk951 #hamle850 .h850-result[data-kind="ward"]::before{content:"";display:inline-block;width:7px;height:9px;border:1.4px solid currentColor;border-radius:2px 2px 50% 50%;margin-right:5px;vertical-align:-1px}
+body.renk951 #hamle850 .h850-result:is([data-kind="escape"],[data-kind="perfect"],[data-kind="evade"])::before{content:"";display:inline-block;width:8px;height:5px;border-style:solid;border-width:0 0 2px 2px;border-color:currentColor;transform:rotate(-45deg);margin-right:5px;vertical-align:1px}
+body.renk951 #labels .lbl:not(.pick612):is(.r1,.r2,.r3,.r4,.r5,.r6)::before{display:inline-block;margin-right:3px;font-size:.85em}
+body.renk951 #labels .lbl.r1:not(.pick612)::before{content:"◇"}
+body.renk951 #labels .lbl.r2:not(.pick612)::before{content:"△"}
+body.renk951 #labels .lbl.r3:not(.pick612)::before{content:"◆"}
+body.renk951 #labels .lbl.r4:not(.pick612)::before{content:"⬟"}
+body.renk951 #labels .lbl.r5:not(.pick612)::before{content:"✧"}
+body.renk951 #labels .lbl.r6:not(.pick612)::before{content:"✦"}
