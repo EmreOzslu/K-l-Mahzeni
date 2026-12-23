@@ -7,6 +7,7 @@
    preHit(e,s,C)          vuruş öncesi; C={m:çarpan,crit:zorla kritik,nocrit:kritiği kapat,add:düz ek hasar}
    hit(e,s,dmg,crit,o)    hasar verildikten sonra (dmg>0)
    hurt(dmg,src,el,kind)  oyuncuya hasar gelmeden; yeni dmg döndür (undefined = aynı). 0/negatif → hasar iptal
+   hurtSon(src,kayıp)     oyuncuya vuruş işlendikten sonra; kayıp = eksilen can + enerji kalkanı (0 olabilir)
    roll()                 başarılı takla sonrası
    skill(idx)             başarılı beceri sonrası
    preSkill(idx)          beceri denemesinden önce (başarısız da olabilir); postSkill(idx,r) her denemenin sonunda, r=sonuç
@@ -33,7 +34,7 @@ const ON={_:{},err:{},cf:0,
   if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
-{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}return _eh.call(this,src,dmg,el,kind);};}
+{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}const olc=P&&ON.has('hurtSon'),h=olc?P.hp+(P.es||0):0,r=_eh.call(this,src,dmg,el,kind);if(olc&&P)ON.emit('hurtSon',src,h-P.hp-(P.es||0));return r;};}
 {const _dr=doRoll;doRoll=function(){if(!ON.has('roll'))return _dr.apply(this,arguments);const ok=!(P.dead||P.roll>0||P.rollCd>0||(P.ail&&P.ail.frozen>0));const r=_dr.apply(this,arguments);if(ok&&P.roll>0)ON.emit('roll');return r;};}
 {const _us=useSkill;useSkill=function(idx){const H=ON._.preSkill;if(!(H&&H.length)){const r=_us.apply(this,arguments);if(r)ON.emit('skill',idx);return r;}
   ON.emit('preSkill',idx);let r;try{r=_us.apply(this,arguments);}finally{ON.emit('postSkill',idx,r);}if(r)ON.emit('skill',idx);return r;};}
