@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [k-cadi, k-sovalye, b-cadi-1, b-cadi-2, b-sovalye-1, b-sovalye-2, g-cadi, kural-cadi, kural-sovalye, hiz]
+        is: [k-cadi, k-sovalye, b-cadi-1, b-cadi-2, b-sovalye-1, b-sovalye-2, g-cadi, kural-cadi, kural-sovalye, hiz-cadi, hiz-sovalye]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -34,6 +34,6 @@ jobs:
             b-sovalye-1) $T --mod=beceri --sinif=sovalye --parca=1/2 ;;
             b-sovalye-2) $T --mod=beceri --sinif=sovalye --parca=2/2 ;;
             kural-*) I="${{ matrix.is }}"; $T --mod=kural --sinif=${I#kural-} --eski || true; $T --mod=kural --sinif=${I#kural-} ;;
-            hiz) for s in cadi sovalye; do $T --mod=hiz --sinif=$s --eski; $T --mod=hiz --sinif=$s; done ;;
+            hiz-*) I="${{ matrix.is }}"; $T --mod=hiz --sinif=${I#hiz-} --eski; $T --mod=hiz --sinif=${I#hiz-} ;;
             g-cadi) $T --mod=gorunur --sinif=cadi ;;
           esac

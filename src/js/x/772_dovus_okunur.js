@@ -12,7 +12,7 @@ const OKU772=(()=>{
  if(DVS770.acik){kenar628=function(m){if(!m||HAZIR.has(m)||KR628.set.has(m)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial))return;
   HAZIR.add(m);KR628.set.add(m);const prev=m.onBeforeCompile,key=m.customProgramCacheKey;if(prev&&prev.kr628)return;
   m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);if(sh.fragmentShader.includes('uDol772;'))return;sh.uniforms.uRim628=U.rim;sh.uniforms.uDol772=U.dol;
-   sh.fragmentShader='uniform vec3 uRim628;\nuniform float uDol772;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n {vec3 n772=normalize(normal);float k628=1.-clamp(abs(dot(n772,normalize(vViewPosition))),0.,1.);totalEmissiveRadiance+=uRim628*(k628*k628*(.35+.65*k628))+diffuseColor.rgb*uDol772*(.45+.55*clamp(n772.y*.6+.5,0.,1.));}');};
+   sh.fragmentShader='uniform vec3 uRim628;\nuniform float uDol772;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n {vec3 n772=normalize(normal);float k628=1.-clamp(abs(dot(n772,normalize(vViewPosition))),0.,1.);totalEmissiveRadiance+=uRim628*(k628*k628*(.35+.65*k628))+diffuseColor.rgb*uDol772*clamp(1.3-2.*dot(diffuseColor.rgb,vec3(.3,.55,.15)),.18,1.)*(.45+.55*clamp(n772.y*.6+.5,0.,1.));}');};
   m.onBeforeCompile.kr628=1;if(prev&&prev.y671)m.onBeforeCompile.y671=prev.y671;
   m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|kr628d772';};m.needsUpdate=true;};}
  /* karakter modeli geç yüklenir ya da malzemesi sonradan değişir: kare başına bir düşman yeniden taranır */

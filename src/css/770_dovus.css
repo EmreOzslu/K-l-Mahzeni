@@ -1,7 +1,7 @@
 /* 770 · Can uyarısı ve yönlü vuruş. Yalnız opacity/transform oynar; ekranın ortası hep açık kalır. */
 html.d770 body #lowhp,html.d770 body #lo628{display:none!important}
 #can770,#vur770{position:fixed;pointer-events:none;opacity:0}
-#can770{inset:0;z-index:1;transition:opacity .35s;background:radial-gradient(ellipse 72% 76% at 50% 48%,transparent 62%,rgba(96,8,6,.42) 84%,rgba(58,2,4,.86) 100%)}
+#can770{inset:0;z-index:1;transition:opacity .35s;background:radial-gradient(ellipse 72% 76% at 50% 48%,transparent 58%,rgba(150,16,8,.50) 82%,rgba(104,6,6,.94) 100%)}
 #can770>i{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 64% 66% at 50% 48%,transparent 60%,rgba(190,22,12,.55) 82%,rgba(120,4,6,.95) 100%)}
 #can770.gir{animation:gir770 .5s ease-out 1}
 html[data-can="2"] #can770>i{animation:kritik770 .78s ease-in-out infinite}

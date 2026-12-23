@@ -41,8 +41,8 @@ const DVS770=(()=>{
   if(lv!==S.lv){const art=lv>S.lv;S.lv=lv;dom();R.dataset.can=lv;R.classList.toggle('az770',!!sakin());
    if(art){S.atim=lv===2?0:9;halka.classList.remove('gir');void halka.offsetWidth;halka.classList.add('gir');if(lv===1){try{sfx('beat');}catch(e){}}try{if(lv===2)hap(40);}catch(e){}}}
   if(!lv){if(S.op!==0&&halka){S.op=0;halka.style.opacity=0;}return;}
-  /* 1. kademede can azaldıkça halka koyulaşır: %60'ta .42, %20'de .8 */
-  const op=lv===2?1:Math.round((.42+.38*clamp((CFG.uyari-f)/(CFG.uyari-CFG.kritik),0,1))*20)/20;if(op!==S.op){S.op=op;halka.style.opacity=op;}
+  /* 1. kademede can azaldıkça halka koyulaşır: %60'ta .72, %20'de 1 */
+  const op=lv===2?1:Math.round((.72+.28*clamp((CFG.uyari-f)/(CFG.uyari-CFG.kritik),0,1))*20)/20;if(op!==S.op){S.op=op;halka.style.opacity=op;}
   if(lv===2){S.atim-=dt;if(S.atim<=0){S.atim=.78;HC.beat=5;try{BEAT=1;sfx('beat');}catch(e){}finally{BEAT=0;}}}
  }
  let BEAT=0;
