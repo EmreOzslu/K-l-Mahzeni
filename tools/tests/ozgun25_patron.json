@@ -603,7 +603,8 @@
     "s",
     "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect();return [q.left|0,q.top|0,q.width|0,getComputedStyle(b).display]};return [r('hm980'),r('fk952'),FEN952.S.on]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "h_masa": {
   "ekran": "masa",
@@ -644,6 +645,7 @@
     "s",
     "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect();return [q.left|0,q.top|0,q.width|0,getComputedStyle(b).display]};return [r('hm980'),r('fk952'),FEN952.S.on]"
    ]
-  ]
+  ],
+  "kapali": 1
  }
 }

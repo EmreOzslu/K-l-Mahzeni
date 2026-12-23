@@ -5503,6 +5503,7 @@ body.oyun961>:not(#wrap):not(.kat961):not(#banner):not(#vig):not(#lootlog),body.
 .kat961 .o9c>small{color:#b9a68a}
 .kat961 .o9c .row{display:flex;gap:10px;justify-content:center;margin-top:4px}
 .kat961 .o9c .btn{position:static}
+@media(max-height:480px){#panel .o963e small{display:none}#panel .o963r p{margin:0}}
 @media(max-width:900px){#panel .o963e .xwo{min-height:0}#panel .o963{gap:10px}}
 @media(max-width:620px){#panel .o963,#panel .o963e{grid-template-columns:1fr}}
 /* 964 · vitray */
@@ -5572,6 +5573,33 @@ body.don967r #wrap>canvas{animation:don967 3s ease-out}
 @keyframes don967{0%{filter:grayscale(1) contrast(1.16)}35%{filter:saturate(2.2) brightness(1.15)}100%{filter:saturate(1)}}
 body.duyu-harita :is(#mmw,#map114,.eo113.goal,.edg.ex){visibility:hidden!important;pointer-events:none!important}
 @media(max-height:480px){#du967{top:140px;font-size:13px}}
+/* 968 · kendi tezgâhın */
+#tez968{background:linear-gradient(180deg,transparent 45%,#0a0705b8 78%)}
+#tez968 .t9x{left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top))}
+.t968{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1080px,96vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(300px,1fr);gap:14px;padding:14px 16px 26px;background:#17110dee;border-top:2px solid #b08a4e;touch-action:auto;font:500 15px/1.35 'Alegreya Sans',system-ui,sans-serif;color:#e4d7bd}
+.t968 .t9i{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-content:start}
+.t968 .t9i small{display:block;color:#b9a68a}
+.t968 ul{margin:4px 0 0;padding:0;list-style:none;font-size:13.5px;color:#cbb991}
+.t968 .t9m b{font:700 16px/1.2 Cinzel,serif;color:#ffdca6;margin-right:10px}
+.t968 .t9s{display:inline-flex;gap:4px;vertical-align:middle}
+.t968 .t9s i{width:8px;height:8px;transform:rotate(45deg);background:#352b23}
+.t968 .t9s i.d{background:#ffb45a}
+.t968 .t9m p{margin:6px 0 0;font-size:18px;line-height:1.35;color:#f4e9d2}
+.t968 .t9o{display:grid;gap:6px;margin-top:8px}
+.t968 .btn{position:static;min-height:44px;white-space:normal}
+.t968 .t9o .btn{text-align:left;font:500 15px/1.25 'Alegreya Sans',system-ui,sans-serif;min-height:40px;padding:6px 12px}
+.t968 .t9b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.t968 .t9f{display:flex;align-items:baseline;gap:8px;grid-column:1/-1}
+.t968 .t9f small{color:#b9a68a}
+.t968 .t9f strong{font:700 22px/1.1 Cinzel,serif;color:#ffd98a}
+.t968 .btn.yok{opacity:.45}
+.t968 .t9k{position:absolute;left:16px;bottom:6px;color:#9d8b72}
+#panel .t968p p{margin:0 0 10px;color:#d9ccb4;font:500 16px/1.45 'Alegreya Sans',system-ui,sans-serif}
+#panel .t968p .row{display:flex;align-items:center;gap:14px;margin:12px 0 6px}
+@media(max-height:480px){.t968{padding:8px 12px 20px;gap:10px;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(250px,1fr);font-size:13px}.t968 .t9i{grid-template-columns:48px minmax(0,1fr);gap:8px}.t968 .t9m p{font-size:15px;margin-top:3px}.t968 ul{font-size:12px}.t968 .btn{padding:4px 8px;min-height:40px}.t968 .t9o .btn{font-size:13px;min-height:34px;padding:3px 9px}.t968 .t9f strong{font-size:18px}.t968 .t9k{font-size:11.5px;bottom:4px}}
+.t9e p{margin:8px 0}
+.t9e .t9u{color:#b9a68a;font-size:14px}
+@media(max-height:480px){.t968 .t9b{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.t968 .t9b .btn{font-size:12.5px;padding:3px 4px}.t968 ul li:nth-child(n+3){display:none}}
 
 /* Preparation dossier in the native Well route; never hides or replaces controls. */
 #panel .sf962{box-sizing:border-box;width:100%;margin:9px 0;border:1px solid #493b2d;border-radius:3px;background:linear-gradient(155deg,#201912,#171412);color:#e4d3b8}
@@ -91409,7 +91437,7 @@ const SEC952=(()=>{
            Seçkinin canının yarısı gider, sersemler. Üst üste sessiz indirmeler sayılır: her biri biraz can, beşinci ve onuncu ganimet verir. Fark edilince sayı düşer.
    Parlat  En az bir nefes kısık kaldıktan sonra feneri açarsan parlar: beş adım içindekiler kör olup sersemler (12 sn'de bir).
    Bekçi, patron, çağrılan ve kaçkın eskisi gibi görür. Ortak fener ışığına (LANT) dokunmaz, yalnız kısıkken üst sınır koyar. Fenerli diyarda kısık fener yağ yakmaz.
-   Tuş: C (Esc'in altındaki tuş 980'in), kumandada sol çubuğa bas, dokunmatikte soldaki fener. Misafirde yalnız ışık kısılır. Kapatma: Ayarlar ya da ?c952=0 */
+   Tuş: Büyük harf (Caps Lock), kumandada sol çubuğa bas, dokunmatikte soldaki fener. Misafirde yalnız ışık kısılır. Kapatma: Ayarlar ya da ?c952=0 */
 const FEN952=(()=>{
  const T=KSF950.T,on=()=>KSF950.acik(952);
  KSF950.ayar(952,['Feneri kısma','Dim the lantern'],['Işığını kısıp uyuyanlara arkadan yaklaşırsın.','Dim your light and slip up behind sleepers.']);
@@ -91467,8 +91495,11 @@ const FEN952=(()=>{
  function dugme(){let b=S.b;const g=izin();if(!b){if(!g)return;b=S.b=document.createElement('button');b.id='fk952';b.type='button';b.setAttribute('aria-label',T('Feneri kıs','Dim lantern'));b.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 4.5h6M12 2.2v2.3M8.2 7h7.6l1.2 11.5H7zM6.6 21h10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path class="al" d="M12 9.4c1.7 2.1 2.3 3.3 2.3 4.5a2.3 2.3 0 0 1-4.6 0c0-1.2.6-2.4 2.3-4.5z" fill="currentColor"/></svg><span class="k"></span>';
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();gec(!S.on);});document.getElementById('hud').appendChild(b);}
   const w=(g?1:0)+(S.on?2:0)+(S.cd>0?4:0);if(b._w!==w){b._w=w;b.classList.toggle('hide',!g);b.classList.toggle('kis',S.on);b.classList.toggle('bek',S.cd>0);b.setAttribute('aria-pressed',S.on?'true':'false');}}
- addEventListener('keydown',e=>{if(e.code!=='KeyC'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||MODE!=='play'||typeof PANEL!=='undefined'&&PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;e.preventDefault();gec(!S.on);});
- if(on()&&typeof KB12!=='undefined')KB12.push([T('Feneri kıs','Dim lantern'),'KeyC']);
+ /* Büyük harf tuşu (sol elin altında, oyunda boştu; ayarlardan değişir). Mac'te bu tuş her basışta yalnız bir olay yollar: yanarken keydown, sönerken keyup */
+ const mac=/Mac/.test(navigator.platform||'');
+ const tus=e=>{if(e.code!=='CapsLock'||e.repeat||MODE!=='play'||typeof PANEL!=='undefined'&&PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;e.preventDefault();gec(!S.on);};
+ addEventListener('keydown',tus);addEventListener('keyup',e=>{if(mac&&!e.__kb12)tus(e);});
+ if(typeof KB12!=='undefined'&&on())KB12.push([T('Feneri kıs','Dim the lantern'),'CapsLock']);
  let padE=0;function pad(){if(!navigator.getGamepads||MOBILE&&!INP.pad)return;const L=navigator.getGamepads();let v=0;for(const p of L)if(p&&p.connected&&p.buttons[10]&&p.buttons[10].pressed)v=1;if(v&&!padE&&!PANEL)gec(!S.on);padE=v;}
  /* ---------- kare ---------- */
  const V=new THREE.Vector3();
@@ -93231,6 +93262,81 @@ const DUYU967=(()=>{
  return{S,D,su,ver,geri,uygula,sesVar};
 })();
 
+/* 968 · Kendi tezgâhın: Çarşı'nın önünde altı eşyalık bir tezgâh kurarsın; alıcılar tek tek gelir, pazarlığı sen yaparsın.
+   Altı huy: cimri, aceleci, süslü, bilirkişi, yoksul, kalpazan. Sözlerinden huyunu anla: diren, eşya hakkında doğruyu söyle, parayı ısır ya da sat.
+   Ölçü: demircinin verdiği fiyat (itemValue) 1 sayılır; akıllı pazarlık ortalama 1,05–1,12 getirir, tavan 1,25. Mahzene her inişten sonra bir kez açılır.
+   Gerçek para ya da çevrimiçi satış yok; oyuncular arası pazar (734) ayrıdır. Satılmayan eşya çantadan hiç çıkmaz. Kayıt P.tez968={h,u,n,g}. Kapatma: ?c968=0 */
+const TEZ968=(()=>{
+ const T=KB961.T,AK=acik710(968),Y={x:21.5,z:44};PERSIST.push('tez968');
+ const R0=()=>{const r=P.tez968||(P.tez968={h:1});r.u=r.u||0;r.n=r.n||0;r.g=r.g||0;return r;};
+ const AD=['Audun','Thora','Ketil','Embla','Sten','Ulla','Viggo','Astrid','Orm','Signe','Trygve','Dalla','Ivar','Solveig','Hakon','Freydis'];
+ /* ilk teklif, tavan aralığı, sabır */
+ const TI={
+  cimri:{i:.55,m:[.95,1.08],s:5,c:[0x4a4a3a,0x3a3a30],w:20,gel:[['Şuna bir bakayım. Bakmak bedava mı?','Let me have a look. Looking is free, yes?'],['Komşumda bunun aynısı yarı fiyatına.','My neighbour has the same thing for half.']],dir:[['Kesemin ağzı paslanmış, açılmıyor.','My purse has rusted shut.'],['Bir gümüş daha. O da içim yanarak.','One more silver. It burns me to say it.']],al:[['Al, al. Akşam aç yatarım.','Take it. I shall go to bed hungry.']],git:[['Bu paraya koyun alırım ben.','I could buy a sheep for that.']]},
+  acele:{i:.9,m:[1.12,1.25],s:1,c:[0x7a3a22,0x5a2a1a],w:16,gel:[['Kafes kalkıyor. Şunu ver, hemen!','The cage is leaving. That one, quickly!'],['Vaktim yok, kaç para?','No time. How much?']],dir:[['Tamam! Al, daha fazla. Oldu mu?','Fine! More, then. Done?']],al:[['Üstü kalsın!','Keep the change!']],git:[['Kaçırdım kafesi senin yüzünden!','You made me miss the cage!']]},
+  sus:{i:.72,m:[.98,1.08],s:3,c:[0x5a2a5a,0x8a6a2a],w:16,gel:[['Bana yakışır mı? Dürüst ol. Ama çok da olma.','Would it suit me? Be honest. Not too honest.'],['Bunu takarsam adımı sorarlar mı?','If I wear this, will they ask my name?']],dir:[['Güzelliğin bir bedeli var, biliyorum.','Beauty has its price, I know.']],al:[['Herkes görecek. Herkes!','Everyone will see. Everyone!']],git:[['Rengi soldurdu beni.','It makes me look pale.']]},
+  bilir:{i:.86,m:[1.06,1.16],s:3,c:[0x2a3a4a,0x22303a],w:16,gel:[['Dövülüşüne bakayım. Hm. Hm.','Let me see how it was struck. Hm. Hm.'],['Ne olduğunu biliyorum. Sen biliyor musun?','I know what this is. Do you?']],dir:[['Makul. Çeliğin hakkını verelim.','Reasonable. Let us give the steel its due.']],al:[['Doğru fiyat. Nadir şeydir.','The right price. A rare thing.']],git:[['Ne sattığını bilmeyenden mal alınmaz.','I do not buy from those who do not know their goods.']]},
+  yoksul:{i:.48,m:[.66,.8],s:4,c:[0x5a5048,0x3a342e],w:16,gel:[['Oğlum yarın ilk kez iniyor. Eli boş inmesin.','My child goes down tomorrow for the first time. Not empty handed.'],['Param az. Biliyorum. Yine de sordum.','I have little. I know. I had to ask.']],dir:[['Bunu da ekleyeyim. Annemin yüzüğüydü, dün sattım.','Then this too. It was my mother’s ring. I sold it yesterday.']],al:[['Seni unutmayacak. Ben de.','You will not be forgotten. Not by either of us.']],git:[['Haklısın. Kolay gelsin.','You are right. Good day to you.']]},
+  kalp:{i:1.18,m:[1.3,1.4],s:2,c:[0x26262c,0x1a1a20],w:12,gel:[['Fiyatı sen söyle, ben öderim. Çabuk olsun yeter.','Name it and I pay. Just be quick.'],['Pahalı mı? Ne gam. Kimse geliyor mu arkamdan?','Costly? No matter. Is anyone behind me?']],dir:[['Daha mı? Olur. Nasılsa bende çok var.','More? Fine. I have plenty of these.']],al:[['Sayma. Güven bana.','No need to count. Trust me.']],git:[['Görmedin beni.','You never saw me.']]}};
+ /* eşya hakkında söylenebilecekler */
+ const SO={keskin:[/^(phys|crit|bleed|stun|leech)/,T('Kemik keser, eti fark etmez.','It cuts bone and does not notice the flesh.')],can:[/^(life|regen|mana|es$)/,T('Takan yorulmaz.','Whoever wears it does not tire.')],hizli:[/^(aspd|cspd|move|cdr)/,T('Tüy gibi, elinde yokmuş sanırsın.','Light as a feather, you forget you hold it.')],buyu:[/^(spell|minion|area)|^(fire|cold|light)(?!Res)/,T('İçinde bir büyü uyuyor.','A spell sleeps inside it.')],saglam:[/(armor|eva|Res$|block)/,T('Darbeyi yemez, içer.','It does not take a blow, it drinks it.')]};
+ const S={on:0,raf:[],q:0,k:null,st:'',e:null,top:0,ref:0,sat:0,once:null,rig:null,sec:new Set(),yz:''};
+ const deger=it=>Math.max(1,itemValue(it));
+ const uygun=()=>P.inv.filter(i=>i&&i.kind==='gear'&&!i.unid&&!i.lock&&!i.fav&&!i.shop47);
+ function mod(it){const L=[];if(Array.isArray(it.imp))L.push(...it.imp);else if(it.imp)for(const k in it.imp)L.push({k,v:it.imp[k]});for(const m of it.mods||[])if(m&&m.k)L.push(m);if(it.iz963)L.push(it.iz963);return L;}
+ function iddia(it){const L=mod(it).filter(m=>(Array.isArray(m.v)?m.v[1]:m.v)>0).map(m=>m.k),V=[],F=[];for(const k in SO)(L.some(x=>SO[k][0].test(x))?V:F).push(k);const kar=a=>a.sort(()=>Math.random()-.5);const o=[];if(it.iz963||it.hz965)o.push([it.hz965?T('Bazen konuşur. Çoğu zaman haklıdır.','It talks at times. It is mostly right.'):T('Bunu örste kendi elimle dövdüm.','I struck this myself at the anvil.'),1]);else if(V.length)o.push([SO[kar(V)[0]][1],1]);else o.push([T('Sade, dürüst bir parça. Fazlası yok.','A plain, honest piece. Nothing more.'),1]);for(const k of kar(F).slice(0,2))o.push([SO[k][1],0]);return kar(o);}
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ /* ---------- pazarlık kuralları (saf) ---------- */
+ function musteri(tip,it){const t=TI[tip],u=R0().u;return{tip,it,v:deger(it),o:t.i*rnd(.95,1.05),m:Math.min(tip==='kalp'?1.4:1.25,rnd(...t.m)+(tip==='kalp'?0:u*.0004)),s:t.s,ov:0,ad:AD[Math.random()*AD.length|0],soz:'',isir:0,id:iddia(it)};}
+ function diren(k){if(--k.s<0)return 'git';k.o+=(k.m-k.o)*rnd(.4,.62);return 'dir';}
+ function ovgu(k,d){if(k.ov)return 'yok';k.ov=1;if(k.tip==='sus'){k.m=Math.min(1.2,k.m+.1);k.o+=.07;return 'iyi';}if(d){k.m=Math.min(1.25,k.m+(k.tip==='bilir'?.07:.04));k.o+=.05;return 'iyi';}k.s-=k.tip==='bilir'?2:1;return k.s<0?'git':'kotu';}
+ function isir(k){if(k.isir)return 'yok';k.isir=1;if(k.tip==='kalp')return 'kalp';return --k.s<0?'git':'saf';}
+ const fiyat=k=>Math.max(1,Math.round(k.v*Math.min(k.o,k.m)));
+ /* ---------- sahne ---------- */
+ const G={z:null,g:null,mal:null};
+ function kur(){const z=TOWN;if(!z||!z.group||!z.k21||!z.inter||G.z===z&&G.g&&G.g.parent)return;G.z=z;const g=G.g=new THREE.Group();g.position.set(Y.x,0,Y.z);g.userData.k21=1;g.userData.keep12=1;const W=0x5a4230,W2=0x6e5138,C1=0x7a2f22,C2=0xb39a72,L=[[RG.box,0,.86,0,2.7,.09,.95,W2],[RG.box,0,.44,.02,2.5,.8,.78,W],[RG.box,0,.93,0,2.2,.03,.7,0x40241c]];
+  for(const s of[-1,1])L.push([RG.box,s*1.42,1.35,.5,.11,2.7,.11,W],[RG.box,s*1.42,1.5,-.5,.11,3.0,.11,W]);for(let i=0;i<7;i++)L.push([RG.box,-1.32+i*.44,2.86,.02,.44,.05,1.55,i%2?C1:C2,-.2]);for(let i=0;i<7;i++)L.push([RG.box,-1.32+i*.44,2.55,.79,.44,.26,.04,i%2?C1:C2]);
+  L.push([RG.box,-2.7,.3,.0,.7,.6,.6,W2,0,0,.3],[RG.box,-2.65,.8,-.05,.5,.4,.45,W,0,0,-.2],[RG.cyl,-1.95,.35,.15,.34,.7,.34,W],[RG.tor,-1.95,.55,.15,.35,.35,.5,0x2c2824,1.57],[RG.box,-.95,1.1,-.1,.05,.36,.05,0x8a7440],[RG.box,-.95,1.26,-.1,.5,.03,.03,0x8a7440],[RG.cyl,-1.18,1.06,-.1,.12,.03,.12,0x8a7440],[RG.cyl,-.72,1.12,-.1,.12,.03,.12,0x8a7440]);
+  const m=new THREE.Mesh(KB961.boya(L,.6),KIR718.mt());m.castShadow=true;g.add(m);G.mal=new THREE.InstancedMesh(RG.box,new THREE.MeshLambertMaterial({color:0xffffff}),6);G.mal.frustumCulled=false;g.add(G.mal);const f=new THREE.Mesh(RG.sph,new THREE.MeshBasicMaterial({color:0xffb45a}));f.scale.set(.09,.13,.09);f.position.set(1.42,2.45,.62);g.add(f);z.group.add(g);
+  z.inter.push({kind:'tez968',x:Y.x,z:Y.z+1.35,r:1.5,g,label:T('Kendi Tezgâhın','Your Own Stall'),get hidden(){return S.on||(P.maxFloor||1)<2;},act(){sfx('ui_open');openX('tez968');}});mal();}
+ const M4=new THREE.Matrix4(),CL=new THREE.Color();function mal(){if(!G.mal)return;for(let i=0;i<6;i++){const it=S.on?S.raf[i]:null;M4.makeScale(it?.24:1e-4,it?.12:1e-4,it?.3:1e-4);M4.setPosition(-.45+i*.3,1.0,.08);G.mal.setMatrixAt(i,M4);G.mal.setColorAt(i,CL.set(it?itemCol(it):'#000'));}G.mal.instanceMatrix.needsUpdate=true;if(G.mal.instanceColor)G.mal.instanceColor.needsUpdate=true;}
+ function gelen(k){gonder();const c=TI[k.tip].c,s={rig:'hum',col:c[0],skin:[0xc89a78,0xb08060,0xd8b090,0x9a7050][Math.random()*4|0],eye:0x222222};if(k.tip==='kalp'||k.tip==='yoksul')s.hood=c[1];if(k.tip==='sus'||k.tip==='bilir')s.cloak=c[1];const r=buildRig(s),o=new THREE.Group();o.userData.k21=1;o.userData.keep12=1;o.add(r.root);o.position.set(Y.x+3.5+Math.random()*2.5,0,Y.z-6);G.g.parent.add(o);S.rig={r,o,git:0,hx:Y.x+2.2,hz:Y.z+.25,ok:0};}
+ function gonder(sil){if(!S.rig)return;const q=S.rig;if(sil||q.git){q.o.parent&&q.o.parent.remove(q.o);try{disposeRig(q.r);}catch(e){}S.rig=null;}else{q.git=1;q.hx=Y.x+3+Math.random()*4;q.hz=Y.z-7;}}
+ function yuru(dt){const q=S.rig;if(!q)return;const dx=q.hx-q.o.position.x,dz=q.hz-q.o.position.z,d=Math.hypot(dx,dz);let v=0;if(d>.08){v=q.git?3.4:2.9;const s=Math.min(d,v*dt);q.o.position.x+=dx/d*s;q.o.position.z+=dz/d*s;q.o.rotation.y=Math.atan2(dx,dz);}else if(q.git){gonder(true);return;}else{q.o.rotation.y=Math.atan2(P.x-q.o.position.x,P.z-q.o.position.z);if(!q.ok){q.ok=1;if(S.st==='gel'){S.st='pz';soyle('gel');}}}
+  animRig(q.r,dt,{spd:v,act:null,hurt:0,T:performance.now()/1000});}
+ /* ---------- oyun akışı ---------- */
+ function ac(L){if(S.on||!L.length||!R0().h||Z!==TOWN)return false;closePanel();R0().h=0;S.on=1;S.raf=L.slice(0,6);S.q=5+Math.min(3,R0().u/30|0);S.top=S.ref=S.sat=0;S.once=null;P.x=Y.x;P.z=Y.z+1.25;P.moving=0;INP.mx=INP.my=0;mal();
+  S.el=KB961.katman('tez968',`<div class="t968" data-serbest961="1"></div><button type="button" class="btn t9x" data-kapat961>${T('Tezgâhı kapat','Close the stall')}</button>`,{kapat:()=>bitir(),tus:e=>{const b=S.el&&S.el.querySelector(`[data-t9="${{Digit1:'sat',Digit2:'dir',Digit3:'ov',Digit4:'isir',Digit5:'yok'}[e.code]||'-'}"]`);if(b&&!b.disabled){b.click();return true;}return false;}});sfx('ui_ok');sirada();return true;}
+ function sirada(){if(!S.on)return;if(!S.raf.length||S.q<=0){bitir();return;}S.q--;let w=0;const K=Object.keys(TI);for(const i of K)if(i!==S.once)w+=TI[i].w;let x=Math.random()*w,tip=K[0];for(const i of K){if(i===S.once)continue;if((x-=TI[i].w)<0){tip=i;break;}}S.once=tip;const L=S.raf.slice().sort((a,b)=>deger(a)-deger(b)),it=tip==='yoksul'?L[0]:tip==='kalp'?L[L.length-1]:L[Math.random()*L.length|0];
+  S.k=musteri(tip,it);S.st='gel';S.sozler=0;gelen(S.k);ciz();}
+ function soyle(k,s){const c=S.k;if(!c)return;c.soz=s||T(...TI[c.tip][k][Math.random()*TI[c.tip][k].length|0]);const f={cimri:170,acele:230,sus:250,bilir:120,yoksul:150,kalp:95}[c.tip];KB961.ses(()=>{for(let i=0;i<4;i++)tone(f*(1+i%3*.12),.06,'triangle',.05,f*.85,i*.09);});ciz();}
+ function son(k,s){S.st='son';soyle(k,s);gonder();after(1.9,()=>{if(S.on)sirada();});}
+ function sat(){const k=S.k,f=fiyat(k),r=R0();if(!P.inv.includes(k.it)){son('git');return;}let g=f;if(k.tip==='kalp'&&!k.isir)g=Math.round(k.v*.3);P.inv.splice(P.inv.indexOf(k.it),1);S.raf.splice(S.raf.indexOf(k.it),1);P.gold+=g;S.top+=g;S.ref+=k.v;S.sat++;r.n++;r.g+=g;mal();sfx('coins');hap(14);
+  if(k.tip==='kalp'){son('al',T('Paraların çoğu kurşun çıktı. Adam çoktan köşeyi dönmüş.','Most of the coins were lead. The buyer is already round the corner.'));return;}if(k.tip==='yoksul')r.u=Math.min(100,r.u+7);else r.u=Math.min(100,r.u+2);son('al');}
+ function hamle(h,i){if(S.st!=='pz'||!S.on)return;const k=S.k;if(h==='sat'){sat();return;}if(h==='yok'){son('git');return;}
+  if(h==='dir'){const r=diren(k);sfx('ui_tab');if(r==='git'){R0().u=Math.max(0,R0().u-1);son('git');}else soyle('dir');return;}
+  if(h==='ov'){S.sozler=!S.sozler;ciz();return;}
+  if(h==='soz'){S.sozler=0;const r=ovgu(k,k.id[i][1]);if(r==='iyi')soyle('',k.tip==='sus'?T('Evet! Tam olarak bu! Devam et.','Yes! Exactly that! Go on.'):T('Doğru. Gördüm onu. Biraz daha veririm.','True. I see it. I will give a little more.'));else if(r==='git')son('git');else soyle('',T('Eşyada öyle bir şey yok. Beni ne sandın?','There is no such thing on it. What do you take me for?'));return;}
+  if(h==='isir'){const r=isir(k);if(r==='kalp'){const g=Math.round(k.v*.12);P.gold+=g;S.top+=g;R0().u=Math.min(100,R0().u+4);son('git',T(`Dişin iz bıraktı: kurşun. Kaçarken ${PARA728.yaz(g)} düşürdü, eşya sende.`,`Your teeth left a mark: lead. The buyer fled and dropped ${PARA728.yaz(g)}. You keep the item.`));sfx('rare');}else if(r==='git')son('git');else soyle('',T('Param sağlam. Ayıp ettin.','My coin is good. That was rude.'));}}
+ function ciz(){const E=S.el&&S.el.querySelector('.t968');if(!E||!S.k)return;const k=S.k,pz=S.st==='pz',it=k.it,M=mod(it).slice(0,4),f=fiyat(k),d=(name,l,o)=>`<button type="button" class="btn ${o||''}" data-t9="${name}" ${pz?'':'disabled'}>${l}</button>`;
+  E.innerHTML=`<div class="t9i">${cellHTML(it,'',false)}<div><b class="${rarCls(it)}">${esc(it.name)}</b><small>${T('Demirci verir','The smith gives')}: ${PARA728.yaz(k.v)}</small><ul>${M.map(m=>`<li>${esc(modText(m.k,Array.isArray(m.v)?m.v[1]:m.v))}</li>`).join('')}</ul></div></div>
+   <div class="t9m"><b>${esc(k.ad)}</b><span class="t9s" aria-label="${T('Sabır','Patience')}">${[0,1,2,3,4].map(i=>`<i class="${i<=k.s?'d':''}"></i>`).join('')}</span><p>${S.st==='gel'?T('Biri yaklaşıyor…','Someone is coming…'):esc(k.soz)}</p>${S.sozler?`<div class="t9o">${k.id.map((q,i)=>`<button type="button" class="btn" data-soz="${i}">${esc(q[0])}</button>`).join('')}</div>`:''}</div>
+   <div class="t9b"><div class="t9f"><small>${T('Teklif','Offer')}</small><strong>${S.st==='gel'?'…':PARA728.yaz(f)}</strong></div>${d('sat',T('Sat','Sell'),'pri')}${d('dir',T('Diren','Hold out'))}${d('ov',T('Öv','Praise it'),k.ov?'yok':'')}${d('isir',T('Parayı ısır','Bite the coin'),k.isir?'yok':'')}${d('yok',T('Gönder','Send away'))}</div>
+   <small class="t9k">${T('Kazanç','Earned')} ${PARA728.yaz(S.top)} · ${T('tezgâhta','on the stall')} ${S.raf.length} · ${T('sırada','waiting')} ${S.q}</small>`;
+  E.querySelectorAll('[data-t9]').forEach(b=>b.onclick=()=>hamle(b.dataset.t9));E.querySelectorAll('[data-soz]').forEach(b=>b.onclick=()=>hamle('soz',+b.dataset.soz));}
+ function bitir(){if(!S.on)return;S.on=0;S.k=null;S.st='';gonder(true);KB961.katmanKapat();S.el=null;mal();save();if(P.dead)return;const r=R0();if(!S.sat){msg(T('Tezgâhı topladın. Bugün satış olmadı.','You packed up. No sales today.'));return;}const f=Math.round((S.top/Math.max(1,S.ref)-1)*100);BOON_OPEN=true;
+  modal(`<div class="rcw k962m t9e"><h2>${T('Günün hesabı','The day’s takings')}</h2><p>${S.sat} ${T('eşya sattın','items sold')} · <b>${PARA728.yaz(S.top)}</b></p><p>${f>0?T(`Demircinin vereceğinden %${f} fazla.`,`${f}% more than the smith would pay.`):f<0?T(`Demircinin vereceğinden %${-f} az. Yarın daha iyi dinle.`,`${-f}% less than the smith would pay. Listen closer tomorrow.`):T('Demircinin vereceği kadar.','Just what the smith would pay.')}</p><p class="t9u">${T('Ün','Name')} ${r.u}/100 · ${T('Ünün arttıkça alıcı çoğalır.','As your name grows, more buyers come.')}</p><div class="row"><button type="button" class="btn pri" data-ok="1">${T('Tamam','Done')}</button></div></div>`,m=>{m.querySelector('[data-ok]').onclick=()=>{BOON_OPEN=false;modalClose();};});}
+ /* ---------- seçim paneli ---------- */
+ XP.tez968={get t(){return T('Kendi Tezgâhın','Your Own Stall');},html(){const r=R0(),L=uygun();for(const id of[...S.sec])if(!L.some(i=>i.id===id))S.sec.delete(id);const v=L.filter(i=>S.sec.has(i.id)).reduce((a,i)=>a+deger(i),0);
+   return `<div class="t968p"><p>${r.h?T('Altı eşyaya kadar seç, tezgâhı aç. Alıcılar tek tek gelir; kiminin ağzı sıkı, kiminin parası sahte.','Pick up to six items and open the stall. Buyers come one at a time. Some are tight-lipped, some pay in lead.'):T('Bugünlük müşteri kalmadı. Mahzene bir kez in, dönünce yenileri gelir.','No buyers left today. Go down once and new ones will come.')}</p>${L.length?`<div class="grid">${L.slice(0,60).map(i=>cellHTML(i,`data-tez="${i.id}"`,S.sec.has(i.id))).join('')}</div>`:`<p class="xnote">${T('Çantanda satılacak eşya yok. Kilitli ve tanımlanmamış eşyalar tezgâha çıkmaz.','Nothing to sell in your bag. Locked and unidentified items stay off the stall.')}</p>`}
+    <div class="row"><button type="button" class="btn pri" data-tezac ${r.h&&S.sec.size?'':'disabled'}>${T('Tezgâhı aç','Open the stall')}</button><span>${S.sec.size}/6${v?` · ${T('demircide','at the smith')} ${PARA728.yaz(v)}`:''}</span></div><small>${T('Ün','Name')} ${r.u}/100${r.n?` · ${r.n} ${T('satış','sales')}`:''}</small></div>`;},
+  bind(B){B.querySelectorAll('[data-tez]').forEach(b=>b.onclick=()=>{const i=uygun().find(x=>String(x.id)===b.dataset.tez);if(!i)return;if(S.sec.has(i.id))S.sec.delete(i.id);else if(S.sec.size<6)S.sec.add(i.id);else{sfx('ui_err');return;}sfx('ui_tab');renderPanel();});const a=B.querySelector('[data-tezac]');if(a)a.onclick=()=>{const L=uygun().filter(i=>S.sec.has(i.id));S.sec.clear();ac(L);};}};
+ try{MUHUR780.PAN['x:tez968']='terazi';MUHUR780.TUR.tez968='terazi';}catch(e){}
+ if(AK){let t=1.6;XTICK.push(dt=>{const d=dt||.016;if(S.rig)yuru(d);if(S.on&&(Z!==TOWN||P.dead||Math.hypot(P.x-Y.x,P.z-Y.z)>4)){bitir();return;}if((t-=d)>0)return;t=1.2;if(P&&Z===TOWN)try{kur();}catch(e){t=1e9;console.warn('968',e);}});
+  ON.add('floor',()=>{if(S.on)bitir();if(S.rig)gonder(true);if(P&&realFloor(Z))R0().h=1;},0,'tez968');}
+ return{S,TI,G,Y,R0,ac,sirada,musteri,diren,ovgu,isir,fiyat,hamle,bitir,iddia,uygun,mod};
+})();
+
 /* 970 · Güç Damarı: her beşinci kattaki patronun üç gücü, ondan önceki üç kata gömülü birer kalpten beslenir. Kalpten çıkan kor damar taşın üstünde atar ve seni ona götürür.
  Kırarsan patron o güç olmadan gelir. Bırakırsan kalp dövüşte patronun çevresinde döner, düşünce ganimete dönüşür.
    2., 7., 12. … kat  Mühür Kalkanı (sütunlu dokunulmazlık yok)   3., 8. …  Yer Yaran (evre saldırıları ve kül yağmuru yok)   4., 9. …  Son Öfke (çıldırma ve son halka yok)
@@ -93554,7 +93660,7 @@ const SIRT972=(()=>{
  y(typeof GUC970!=='undefined','Patronu yolda zayıflat','Weaken the boss on the way','patrondan önceki üç katta yerdeki damarı izle, kalbi kır; patron o gücü olmadan gelir. Sağlam kalan kalp daha iyi ganimet verir.','on the three floors before a boss follow the vein in the ground and break the heart; the boss arrives without that power. A heart left whole gives better loot.');
  y(typeof BAG971!=='undefined','Bağışla ya da bitir','Spare or finish','canı biten patron diz çöker. Bağışlarsan ganimeti gider, ama bir gün ölmek üzereyken borcunu ödemeye iner.','a beaten boss kneels. Spare it and its loot is gone, but one day, when you are about to die, it comes to repay the debt.');
  y(typeof KAN950!=='undefined','Mahzen kanaryası','Dungeon canary','ötüşü seni gizli odaya götürür; sustuğunda pusu yakındır.','its song leads you to a hidden room; when it falls silent, an ambush is near.');
- y(typeof FEN952!=='undefined','Feneri kıs','Dim the lantern','ışığını kısıp (fener düğmesi ya da C) uyuyanların arkasına sokul, tek darbede sessizce indir.','dim your light, slip up behind sleepers and drop them in one quiet blow.');
+ y(typeof FEN952!=='undefined','Feneri kıs','Dim the lantern','ışığını kısıp (fener düğmesi ya da Caps Lock) uyuyanların arkasına sokul, tek darbede sessizce indir.','dim your light, slip up behind sleepers and drop them in one quiet blow.');
  y(typeof AV954!=='undefined','Büyük av','The great hunt','insan boyunda ayak izlerini üç kat boyunca izle, devi yatağında kıstır.','follow man-sized tracks for three floors and corner the beast in its lair.');
  y(typeof ESK955!=='undefined','Külden önceki kat','The floor before the ash','tertemiz bir kapıdan mahzenin yanmadan önceki hâline gir; aldığın eşya ne kadar taze kalırsa o kadar değerlidir.','step through a clean door into the dungeon before it burned; the fresher you keep what you take, the more it is worth.');
  y(typeof OLTA962!=='undefined','Kuyu oltası','Fishing in the well','3. kattan sonra kaledeki kuyunun çıkrığından ip salla; eser, mektup ya da yukarı çekmek istemeyeceğin bir şey gelir.','after floor 3 lower a rope from the winch at the castle well; up comes a relic, a letter, or something you would rather not pull up.');
@@ -93563,6 +93669,7 @@ const SIRT972=(()=>{
  y(typeof HUY965!=='undefined','Huysuz silah','A weapon with moods','yeterince düşman deviren büyülü silahın uyanır, adını söyler, dilek tutar; dinlemezsen küser.','a magic weapon that has slain enough wakes up, tells you its name and makes wishes; ignore it and it sulks.');
  y(typeof YDK966!=='undefined','Yanlış duyan kuyu','The well that mishears','kuyuya bir dilek fısılda; üç kat sonra gerçek olur, ama tam istediğin gibi değil.','whisper a wish into the well; three floors later it comes true, just not quite as you meant.');
  y(typeof DUYU967!=='undefined','Duyunu takas et','Trade a sense','rengi, sesi ya da yönü kuyuya bırak; beş kat boyunca güç alırsın, sonra duyun geri gelir.','leave colour, sound or direction in the well; five floors of power, then the sense returns.');
+ y(typeof TEZ968!=='undefined','Kendi tezgâhın','Your own stall','2. kattan sonra Çarşı önündeki kırmızı çizgili tezgâhta ganimetini kendin sat, alıcının huyunu anla, pazarlık et.','after floor 2 sell your loot at the red-striped stall by the market; read each buyer and haggle.');
  if(s&&L.length)s.insertAdjacentHTML('beforebegin',`<div class="s yen979">${T('Kuyunun Dibinden','From the Bottom of the Well')}</div><ul class="yen979">${L.join('')}</ul>`);}}catch(e){}return r;};}
 
 /* 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026).
