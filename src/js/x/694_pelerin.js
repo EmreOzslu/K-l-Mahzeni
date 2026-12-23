@@ -4,7 +4,7 @@
    Mesh sahneye eklenir (hide170 rig içindeki düz ağları gizler). 9×12 parçacık, 3 tur gevşetme; kare başına `new` yok.
    Kapatma: SET.pelerin694=false ya da ?c694=0. */
 const PELERIN694=(()=>{
- const off=/[?&]c694=0\b/.test(location.search),NX=9,NY=12,N=NX*NY,S={m:null,rig:null,rar:-1,cls:'',x:0,z:0,ac:0,err:0,sk:null,n:0,kz:0,ilk:1};
+ const off=/[?&]c694=0\b/.test(location.search),NX=9,NY=12,N=NX*NY,S={m:null,rig:null,rar:-1,cls:'',x:0,z:0,ac:0,err:0,sk:null,n:0,kz:0,ilk:1,yw:0,ol:1};
  const on=()=>!off&&SET.pelerin694!==false&&!(LOW);
  const X=new Float32Array(N*3),O=new Float32Array(N*3),B=[],TX=new Map(),v=new THREE.Vector3(),L=new THREE.Vector3(),R=new THREE.Vector3(),C3=new THREE.Vector3(),PV=new THREE.Vector3(),NK=new THREE.Vector3();
  /* nadirlik: kumaş, gölge kumaş, sırma, ışık · boy, en */
@@ -43,16 +43,18 @@ const PELERIN694=(()=>{
  function pin(){const s=S.sk;kn(s.l,L);kn(s.r,R);kn(s.g,C3);kn(s.p,PV);
   /* sırt yönü: omuz çizgisine dik, yatay; öne bakan yüze göre işaretlenir */
   let bx=-(R.z-L.z),bz=R.x-L.x;const d=Math.hypot(bx,bz)||1;bx/=d;bz/=d;const a=P.rig.yaw.rotation.y;if(bx*Math.sin(a)+bz*Math.cos(a)>0){bx=-bx;bz=-bz;}S.bx=bx;S.bz=bz;
-  const ex=(L.x+R.x)/2,ey=(L.y+R.y)/2,ez=(L.z+R.z)/2,kd=S.cls==='cadi';for(let i=0;i<NX;i++){const t=i/(NX-1)-.5,k=i*3,q=1-Math.pow(Math.abs(t)*2,2);const ge=kd?.92:1.02,ge2=.1+q*(kd?.05:.075);X[k]=ex+(R.x-L.x)*t*ge+bx*ge2;X[k+1]=ey+(R.y-L.y)*t+.045+q*.05;X[k+2]=ez+(R.z-L.z)*t*ge+bz*ge2;O[k]=X[k];O[k+1]=X[k+1];O[k+2]=X[k+2];}}
+  const ex=(L.x+R.x)/2,ey=(L.y+R.y)/2,ez=(L.z+R.z)/2,kd=S.cls==='cadi';for(let i=0;i<NX;i++){const t=i/(NX-1)-.5,k=i*3,q=1-Math.pow(Math.abs(t)*2,2);const ge=kd?.98:1.02,ge2=(kd?.145:.1)+q*(kd?.06:.075);X[k]=ex+(R.x-L.x)*t*ge+bx*ge2;X[k+1]=ey+(R.y-L.y)*t+.045+q*.05;X[k+2]=ez+(R.z-L.z)*t*ge+bz*ge2;O[k]=X[k];O[k+1]=X[k+1];O[k+2]=X[k+2];}}
+ /* beden dönünce kumaş gövdeye sarılmasın: dönüşün yarısından fazlasını birlikte yapar */
+ function don(a){const c=Math.cos(a),s=Math.sin(a),x=C3.x,z=C3.z;for(const A of [X,O])for(let k=NX*3;k<N*3;k+=3){const u=A[k]-x,w=A[k+2]-z;A[k]=x+u*c+w*s;A[k+2]=z-u*s+w*c;}}
  function sifir(){for(let j=1;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*3,q=i*3,s=j/(NY-1),t=i/(NX-1)-.5;X[k]=O[k]=X[q]+S.bx*s*.12+S.bz*t*-s*.35;X[k+1]=O[k+1]=X[q+1]-s*S.boy;X[k+2]=O[k+2]=X[q+2]+S.bz*s*.12+S.bx*t*s*.35;}}
  function adim(h,T,yer){const g=-9.2*h*h,hv=Z.kind==='town'?1.5:1,sr=.972;
   for(let k=NX*3;k<N*3;k+=3){const j=(k/3/NX)|0,i=(k/3)%NX,px=X[k],py=X[k+1],pz=X[k+2],w=Math.sin(T*1.7+px*.9+j*.42)+.6*Math.sin(T*3.9+i*.8-j*.7),u=(.55+.45*w)*hv*j/(NY-1);
    X[k]+=(px-O[k])*sr+(S.bx*1.5*u+.5*Math.cos(T*1.1+j*.3)*u)*h*h*1.6;X[k+1]+=(py-O[k+1])*sr+g+u*h*h*.8;X[k+2]+=(pz-O[k+2])*sr+(S.bz*1.5*u+.35*Math.sin(T*.9+i*.5)*u)*h*h*1.6;O[k]=px;O[k+1]=py;O[k+2]=pz;}
   const gx=C3.x,gz=C3.z,qx=PV.x,qz=PV.z,ty=C3.y+.1,by=PV.y;
   for(let n=0;n<3;n++){
-   for(let b=0;b<B.length;b+=4){const i=B[b]*3,j=B[b+1]*3,dx=X[j]-X[i],dy=X[j+1]-X[i+1],dz=X[j+2]-X[i+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,fi=B[b]<NX,fj=B[b+1]<NX;if(fi&&fj)continue;const f=(d-B[b+2])/d*B[b+3],a=fi?0:fj?1:.5,c=1-a;X[i]+=dx*f*a;X[i+1]+=dy*f*a;X[i+2]+=dz*f*a;X[j]-=dx*f*c;X[j+1]-=dy*f*c;X[j+2]-=dz*f*c;}
+   for(let b=0;b<B.length;b+=4){const i=B[b]*3,j=B[b+1]*3,dx=X[j]-X[i],dy=X[j+1]-X[i+1],dz=X[j+2]-X[i+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,fi=B[b]<NX,fj=B[b+1]<NX;if(fi&&fj)continue;const f=(d-B[b+2]*S.ol)/d*B[b+3],a=fi?0:fj?1:.5,c=1-a;X[i]+=dx*f*a;X[i+1]+=dy*f*a;X[i+2]+=dz*f*a;X[j]-=dx*f*c;X[j+1]-=dy*f*c;X[j+2]-=dz*f*c;}
    for(let k=NX*3;k<N*3;k+=3){/* gövde ve bacak silindiri: kumaş bedenin içine girmez, önüne de geçmez */
-    const t=Math.max(0,Math.min(1,(X[k+1]-by)/(ty-by||1))),cx=qx+(gx-qx)*t,cz=qz+(gz-qz)*t,r=t>0?.225:.25;let dx=X[k]-cx,dz=X[k+2]-cz;const d=Math.hypot(dx,dz);if(d<r&&d>1e-5){X[k]=cx+dx/d*r;X[k+2]=cz+dz/d*r;}
+    const t=Math.max(0,Math.min(1,(X[k+1]-by)/(ty-by||1))),cx=qx+(gx-qx)*t,cz=qz+(gz-qz)*t,r=S.cls==='cadi'?(t>0?.27:.27+Math.min(.13,(by-X[k+1])*.2)):t>0?.225:.25;let dx=X[k]-cx,dz=X[k+2]-cz;const d=Math.hypot(dx,dz);if(d<r&&d>1e-5){X[k]=cx+dx/d*r;X[k+2]=cz+dz/d*r;}
     const o=(X[k]-cx)*S.bx+(X[k+2]-cz)*S.bz;if(o<.02){X[k]+=S.bx*(.02-o)*.5;X[k+2]+=S.bz*(.02-o)*.5;}if(X[k+1]<yer){X[k+1]=yer;O[k]+=(X[k]-O[k])*.5;O[k+2]+=(X[k+2]-O[k+2])*.5;}}}}
  function normal(){const n=S.na.array;for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=(j*NX+Math.max(0,i-1))*3,b=(j*NX+Math.min(NX-1,i+1))*3,c=(Math.max(0,j-1)*NX+i)*3,d=(Math.min(NY-1,j+1)*NX+i)*3,ux=X[b]-X[a],uy=X[b+1]-X[a+1],uz=X[b+2]-X[a+2],vx=X[d]-X[c],vy=X[d+1]-X[c+1],vz=X[d+2]-X[c+2];let x=vy*uz-vz*uy,y=vz*ux-vx*uz,z=vx*uy-vy*ux;const l=Math.hypot(x,y,z)||1,k=(j*NX+i)*3;n[k]=x/l;n[k+1]=y/l;n[k+2]=z/l;}S.na.needsUpdate=S.pa.needsUpdate=true;}
  let kare=0,son=-1,DT=0,TT=0;
@@ -65,6 +67,6 @@ const PELERIN694=(()=>{
   }catch(e){S.err=1;console.warn('c694',e);if(S.m)S.m.visible=false;}});
  /* kumaş son pozdan sonra, çizim listesinden önce çözülür: omuzdan bir kare geride kalmaz (71 ve 678 ile aynı kanca) */
  const obr=scene.onBeforeRender;scene.onBeforeRender=function(){obr.apply(this,arguments);if(!S.m||!S.m.visible||son===kare||S.err)return;son=kare;
-  try{pin();const j=Math.hypot(P.x-S.x,P.z-S.z);S.x=P.x;S.z=P.z;if(S.ilk||j>1.6){sifir();S.ilk=0;}S.ac=Math.min(.05,S.ac+DT);DT=0;let n=0;while(S.ac>=1/90&&n++<4){S.ac-=1/90;adim(1/90,TT,S.y+.03);}normal();}catch(e){S.err=1;console.warn('c694',e);S.m.visible=false;}};
+  try{pin();const j=Math.hypot(P.x-S.x,P.z-S.z);S.x=P.x;S.z=P.z;const yw=P.rig.yaw.rotation.y;let da=yw-S.yw;da-=Math.round(da/6.28318)*6.28318;S.yw=yw;if(S.ilk||j>1.6){sifir();S.ilk=0;}else if(Math.abs(da)>.002)don(da*.62);S.ac=Math.min(.05,S.ac+DT);DT=0;let n=0;while(S.ac>=1/90&&n++<4){S.ac-=1/90;adim(1/90,TT,S.y+.03);}normal();}catch(e){S.err=1;console.warn('c694',e);S.m.visible=false;}};
  return {S,on,doku,BO};
 })();
