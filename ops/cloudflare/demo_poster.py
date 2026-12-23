@@ -57,4 +57,11 @@ def apply_demo_poster(page, output):
     assert page.count(old_focus)==1
     page=page.replace(old_focus,"  heading.focus({preventScroll:true});",1)
     css=Path(__file__).with_name("demo-poster.css").read_text()
+    # Shared presentation controls run in the game's closure, before CSP hashes are generated.
+    src=Path(__file__).resolve().parents[2]/"src"
+    css+="\n"+(src/"css/932_konfor.css").read_text(encoding="utf-8")
+    controls=(src/"js/x/932_konfor.js").read_text(encoding="utf-8")
+    boundary="\n})();\n</script>\n</body>"
+    assert page.count(boundary)==1 and "</script" not in controls.lower() and "</style" not in css.lower()
+    page=page.replace(boundary,"\n"+controls+boundary,1)
     return page.replace("</head>",f"<style>{css}</style></head>",1)
