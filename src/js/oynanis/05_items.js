@@ -35,7 +35,7 @@ function makeUnique(il,slot,forceId){
 function makeCharm(il){const ck=pick(Object.keys(CHARMS));return{id:UID++,kind:'charm',ck,rar:0,il,name:CHARMS[ck].n,uses:chance(.25)?2:1,dur:RI(0,30)};}
 function makeSupport(sk){sk=sk||pick(Object.keys(SUPP));return{id:UID++,kind:'support',sk,rar:1,il:1,name:SUPP[sk].n+' Desteği'};}
 function makeWaystone(tier,rar){const it={id:UID++,kind:'waystone',tier,rar:rar||0,il:20+tier*2,mods:[],unid:false,cor:false,name:'Geçit Taşı · Kademe '+tier};const n=rar===1?RI(1,2):rar===2?RI(3,4):0;for(let i=0;i<n;i++)addRandMod(it);return it;}
-function modText(k,v){const a=AFFK[k];if(a){const t=a.t;return v<0?t.replace('artırılmış','azaltılmış').replace('{v}',fmt(-v)):t.replace('{v}',fmt(v));}
+function modText(k,v){const a=AFFK[k];if(a){const t=a.t;if(typeof v==='string')return t.replace('{v}',v);/* tezgâh listeleri '#' yollar */return v<0?t.replace('artırılmış','azaltılmış').replace('{v}',fmt(-v)):t.replace('{v}',fmt(v));}
  if(SPT[k])return SPT[k].replace('{v}',fmt(v));const w=WMODS.find(x=>x.k===k);if(w)return w.t.replace('{v}',fmt(v));return k+' '+v;}
 function itemValue(it){if(it.kind==='support')return 25;if(it.kind==='charm')return 15;if(it.kind==='waystone')return 30*it.tier;return Math.round([1,4,10,22,30,400][it.rar]*(1+it.il*.25));}
 /* İşçilik, eşya seviyesinden okunur. Kayda, zar havuzuna ve satış değerine yazılmaz. */

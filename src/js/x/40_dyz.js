@@ -67,7 +67,7 @@ if(typeof ON!=='undefined')ON.add('enemies',()=>{DYZ40.tok=DYZ40.tokN;DYZ40.tokN
 XTICK.push(()=>{if(!DYZ40.on||!P||!P.act||P.actStamp===DYZ40.stamp||!Z||!Z.enemies)return;DYZ40.stamp=P.actStamp;
  const fx=Math.sin(P.face),fz=Math.cos(P.face),now=performance.now();
  for(const e of Z.enemies){if(e.dead||!e.aggro||e.act||!melee40(e))continue;if(!(DYZ40.AGI[e.d.ai]||e.d.rig==='skel'||e.d.rig==='wraith'))continue;
-  const vx=e.x-P.x,vz=e.z-P.z,dd=Math.hypot(vx,vz);if(dd>3.2||dd<.01||(vx*fx+vz*fz)/dd<.5)continue;
+  const vx=e.x-P.x,vz=e.z-P.z;if(Math.abs(vx)>3.2||Math.abs(vz)>3.2)continue;const dd=Math.hypot(vx,vz);if(dd>3.2||dd<.01||(vx*fx+vz*fz)/dd<.5)continue;
   if(now-(e.dgT40||0)<3000||!chance(.22))continue;e.dgT40=now;const sd=chance(.5)?1:-1;e.dgx40=fz*sd*.8+vx/dd*.5;e.dgz40=-fx*sd*.8+vz/dd*.5;e.dg40=.28;
   try{smoke(e.x,.1,e.z,2,[.15,.12,.1]);}catch(x){}}});
 

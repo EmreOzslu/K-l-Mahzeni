@@ -44,7 +44,7 @@ async function sfBoard(w){const n=await sfIssue(w,false);if(!n)return[];let all=
  const best={};for(const c of all){const m=/```kmsefer\n(.+?)\n```/s.exec(c.body||'');if(!m)continue;try{const o=JSON.parse(m[1]);if(o.w!==w||!(o.sc>0)||o.sc>60000)continue;o.u=c.user.login;if(!best[o.u]||o.sc>best[o.u].sc)best[o.u]=o;}catch(e){}}
  return Object.values(best).sort((a,b)=>b.sc-a.sc);}
 async function sfLoad(force){if(!force&&Date.now()-SFLB.t<120000&&SFLB.w===sfWeek())return;SFLB.t=Date.now();SFLB.w=sfWeek();SFLB.err='';
- try{SFLB.rows=await sfBoard(sfWeek());SFLB.last=await sfBoard(sfWeek()-1);}catch(e){SFLB.err=e.message;}if(PANEL==='x'&&XK==='sefer')renderPanel();sfClaimCheck();}
+ try{SFLB.rows=await sfBoard(sfWeek());SFLB.last=await sfBoard(sfWeek()-1);}catch(e){SFLB.err=e instanceof TypeError?T16('Bağlantı yok, sonra yenile','No connection, refresh later'):e.message;}if(PANEL==='x'&&XK==='sefer')renderPanel();sfClaimCheck();}
 let SF_ME=null;async function sfMe(){if(SF_ME||!CL.tok)return SF_ME;try{SF_ME=(await sfGH('/user')).login;}catch(e){}return SF_ME;}
 async function sfClaimCheck(){const L=SFLB.last;if(!L||!L.length||!P)return;const me=await sfMe();if(!me)return;const S=SFS();const pw=sfWeek()-1;if(S.claimed[pw])return;const rank=L.findIndex(r=>r.u===me);if(rank<0||rank>2)return;
  S.claimed[pw]=1;const R3=[{n:'1.',my:1,kr:150,g:6000,leg:3},{n:'2.',my:0,kr:80,g:3000,leg:2},{n:'3.',my:0,kr:50,g:1500,leg:1}][rank];
@@ -55,7 +55,7 @@ XP.sefer={t:'Haftalık Sefer',html(){const w=sfWeek(),S=SFS();sfLoad();const row
  <div class="sfi"><span>Haftalık rekorun <b>${S.best||'—'}</b></span><span>Deneme <b>${S.runs}</b></span><span>Şampiyonluk <b>${S.wins||0}</b></span></div>
  <small class="sfr">Puan: temizlik (en çok 6000) + hız (temizlikle çarpılır) + hasar (DPS, en çok 4000) · her ölüm ×0,82. Merdivenden inmek ya da “Bitir” seferi kapatır. Haftanın ilk 3’ü: 1. MİTİK + 3 efsanevi + 6000 altın + 150 kristal · 2. 2 efsanevi · 3. 1 efsanevi. Ödül, yeni hafta oyuna girince otomatik gelir.</small>
  <div class="sub">Bu haftanın tablosu ${SFLB.err?'· <span style="color:#ff6a5a">'+esc(SFLB.err)+'</span>':''}</div><div class="sflb">`;
- if(!rows.length)h+=`<small style="opacity:.7">${SFLB.t?'Henüz skor yok. İlk sen ol.':'Yükleniyor…'}</small>`;
+ if(!rows.length)h+=`<small style="opacity:.7">${SFLB.err?'':SFLB.t?'Henüz skor yok. İlk sen ol.':'Yükleniyor…'}</small>`;
  rows.slice(0,25).forEach((r,i)=>{h+=`<div class="sfrow${i<3?' t'+i:''}"><em>${i+1}</em><b>${esc(r.n)}</b><small>${esc((CLASSES[r.c]||{}).n||r.c)} · Sv ${r.l} · @${esc(r.u)}</small><span>%${r.clr} · ${Math.floor(r.t/60)}:${String(r.t%60).padStart(2,'0')} · ☠${r.d}</span><i>${r.sc}</i></div>${i<10&&r.b?`<details class="sfb8"><summary>Build'i incele</summary><div><b>Beceriler:</b> ${(r.b.sk||[]).map(esc).join(' · ')}</div><div>${(r.b.eq||[]).map(q=>`<span class="${rarCls({rar:q.r,kind:'gear'})}">${esc(q.n)}</span>`).join(' · ')}</div></details>`:''}`;});
  h+=`</div>${SFLB.last&&SFLB.last[0]?`<div class="sub">Geçen hafta şampiyonu</div><div class="sfrow t0"><em>1</em><b>${esc(SFLB.last[0].n)}</b><small>@${esc(SFLB.last[0].u)}</small><span></span><i>${SFLB.last[0].sc}</i></div>`:''}
  ${CL.tok?'':`<small class="sfr">Skor göndermek için GitHub anahtarı lazım (Ayarlar → Bulut Kayıt). <a href="https://github.com/settings/tokens/new?scopes=gist,public_repo&description=Kul%20Mahzeni" target="_blank" rel="noopener">gist + public_repo izinli anahtar oluştur</a>. Tabloyu görmek için gerekmez.</small>`}<button class="btn sm" data-sfre="1">Yenile</button></div>`;return h;},

@@ -15,8 +15,9 @@ const AVCI964=(()=>{
   return {goals:g,all:raw?.all===true};
  }
  function match(it,c){
-  if(!c?.goals?.length||!it||it.kind!=='gear'||it.unid||!Array.isArray(it.mods))return 0;
-  let n=0;for(const g of c.goals)if(it.mods.some(m=>m&&m.k===g.k&&typeof m.v==='number'&&Number.isFinite(m.v)&&m.v>=g.v))n++;
+  if(!c?.goals?.length||!it||it.kind!=='gear'||it.unid)return 0;
+  const mods=it.mods;if(!Array.isArray(mods))return 0;
+  let n=0;for(const g of c.goals)for(const m of mods)if(m&&m.k===g.k&&typeof m.v==='number'&&Number.isFinite(m.v)&&m.v>=g.v){n++;break;}
   return c.all&&n!==c.goals.length?0:n;
  }
  let cacheRaw,cacheClass,cache={goals:[],all:false};
@@ -33,8 +34,9 @@ const AVCI964=(()=>{
  function name(k){return String(AFFK[k]?.t||k).replace('{v}','…');}
  function el(t,cl,tx){const a=document.createElement(t);if(cl)a.className=cl;if(tx!=null)a.textContent=tx;return a;}
  function btn(tx,cb){const a=el('button','btn sm',tx);a.type='button';a.addEventListener('click',cb);return a;}
- const marker=new Set(),next=new Set();let acc=0,opened=false;
- function mark(a,n){if(n){if(a.dataset.av964!==String(n))a.dataset.av964=String(n);}else if(a.dataset.av964!=null)delete a.dataset.av964;}
+ const marker=new Set(),next=new Set();let acc=0,opened=false,refreshTimer=0;
+ const stopRefresh=()=>{if(refreshTimer)clearTimeout(refreshTimer);refreshTimer=0;};
+ function mark(a,n){if(n){const v=String(n);if(a.dataset.av964!==v)a.dataset.av964=v;}else if(a.dataset.av964!=null)delete a.dataset.av964;}
  function ground(){
   next.clear();const c=conf();
   if(on&&c.goals.length&&MODE==='play'&&P&&!P.dead&&Z&&LF117?.on){
@@ -48,21 +50,28 @@ const AVCI964=(()=>{
  }
  function tick(dt){if(!on)return;if((acc+=dt)<.35)return;acc=0;if(conf().goals.length||marker.size)ground();}
  XTICK.push(tick);
- function inventoryCells(body,c){
-  const items=[];
+ function inventoryCells(body,c,previous=null){
+  // Compare the actual visible hit identities and counts. On an unchanged
+  // watch tick, reuse the previous list instead of allocating hits + a stamp.
+  let items=previous?null:[],at=0;
   for(const b of body.querySelectorAll('.bag5 [data-i]')){
    const i=Number(b.dataset.i),it=P.inv[i],n=Number.isInteger(i)?match(it,c):0;
-   mark(b,n);if(n)items.push({i,it,n,b});
+   mark(b,n);
+   if(n){
+    const old=previous?.[at];
+    if(!items&&(!old||old.i!==i||old.it!==it||old.id!==it.id||old.n!==n))items=previous.slice(0,at);
+    if(items)items.push({i,it,n,id:it.id});
+    at++;
+   }
   }
-  return items;
+  return items||(at===previous.length?previous:previous.slice(0,at));
  }
- function make(body,inBag,expand,draft){
+ function make(body,inBag,expand,draft,scanned){
+  stopRefresh();
   if(!on||!P)return;
   const parent=inBag?body.querySelector('.bagw'):body;if(!parent)return;
   const prior=body.querySelector('#av964');if(prior)prior.remove();
-  const c=conf(),hits=inBag?inventoryCells(body,c):P.inv.flatMap((it,i)=>{const n=match(it,c);return n?[{it,i,n}]:[];});
-  const stamp=items=>items.map(h=>h.i+':'+h.n+':'+h.it.id).join('|');
-  const before=stamp(hits);
+  const owner=P,c=conf(),hits=inBag?(scanned||inventoryCells(body,c)):P.inv.flatMap((it,i)=>{const n=match(it,c);return n?[{it,i,n}]:[];});
   const d=el('details','av964');d.id='av964';d.open=expand===undefined?!inBag||opened:!!expand;
   d.addEventListener('toggle',()=>{if(inBag&&d.isConnected)opened=d.open;});
   const summary=el('summary','avSummary964');summary.append(el('span','',tr('ÖZELLİK AVCISI','AFFIX HUNTER')),el('small','',hits.length+' '+tr('hedef eşya','matching items')));d.append(summary);
@@ -99,17 +108,20 @@ const AVCI964=(()=>{
   // Native identification can occur on a timer while the panel is paused;
   // update the shortlist only when actual visible item matches have changed.
   if(inBag&&c.goals.length){const refresh=()=>{
-   if(!d.isConnected||PANEL!=='inv'||body.querySelector('#av964')!==d)return;
-   if(stamp(inventoryCells(body,conf()))!==before){
-    const top=box.scrollTop;make(body,true,d.open,{key:sel.value,min:min.value});
+   refreshTimer=0;
+   if(!P||!d.isConnected||PANEL!=='inv'||body.querySelector('#av964')!==d)return;
+   const current=conf(),found=inventoryCells(body,current,hits);
+   if(found!==hits||current!==c||P!==owner){
+    const top=box.scrollTop;make(body,true,d.open,{key:sel.value,min:min.value},found);
     const b=body.querySelector('#av964 .avBody964');if(b)b.scrollTop=top;return;
    }
-   setTimeout(refresh,500);
-  };setTimeout(refresh,500);}
+   refreshTimer=setTimeout(refresh,500);
+  };refreshTimer=setTimeout(refresh,500);}
  }
  function sync(){
   if(!on||!P)return;const body=document.getElementById('pBody');if(!body)return;
   const bag=PANEL==='inv',filt=PANEL==='x'&&XK==='filt';
+  if(!bag)stopRefresh();
   if((bag||filt)&&!body.querySelector('#av964'))make(body,bag);
  }
  if(on){

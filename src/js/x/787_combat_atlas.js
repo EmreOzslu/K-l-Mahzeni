@@ -17,8 +17,11 @@ const ATLAS787=(()=>{
  }
  function snapshot(s){
   const v={};for(const e of Object.keys(names))if(finite(s?.pk?.[e]))v[e]=s.pk[e];
-  const cost=finite(s?.cost)?(ST.bloodMagic&&s.cost>0?s.cost*1.2:s.cost):null;
-  return {damage:v,cost,resource:ST.bloodMagic?T16('Can','Life'):CLASSES[P.cls].res};
+  const priest=P.cls==='rahip'&&typeof RAHIP711!=='undefined'&&typeof RAHIP711.pct==='function';
+  const free=!!(priest&&RAHIP711.S.ruh>=100);
+  const cost=finite(s?.cost)?(priest?(free?0:RAHIP711.pct(s.cost)):ST.bloodMagic&&s.cost>0?s.cost*1.2:s.cost):null;
+  return {damage:v,cost,resource:priest||ST.bloodMagic?T16('Can','Life'):CLASSES[P.cls].res,free};
+
  }
  function supportCount(sk){
   if(!Array.isArray(P.inv))return 0;
@@ -53,12 +56,12 @@ const ATLAS787=(()=>{
    const head=el('header','head787'),sig=el('span','sig787'),name=el('div','name787');
    sig.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[s.ic]||ICON.empty)+'</svg>';
    name.append(el('b','',s.n),el('small','',one(names,s.el)+' · '+one(roleNames,x.role)));
-   head.append(sig,name,el('span','badge787',slot>=0?slotName(slot):ok?T16('AÇIK','OPEN'):T16('SV ','LV ')+(s.lvl||1)));
+   head.append(sig,name,el('span','badge787',ok?(slot>=0?slotName(slot):T16('AÇIK','OPEN')):((slot>=0?slotName(slot)+' · ':'')+T16('KİLİTLİ · SV ','LOCKED · LV ')+(s.lvl||1))));
    card.append(head,el('p','desc787',s.d));
    const chips=el('div','chips787'),add=(t,v)=>{const q=el('span');q.append(el('small','',t),el('strong','',v));chips.append(q)};
    const resource=CLASSES[P.cls].res;
-   if(f&&f.cost!=null)add(T16('Güncel bedel','Current cost'),num(f.cost)+' '+f.resource);
-   else add(T16('Taban bedel','Base cost'),num(finite(s.cost)?s.cost:0)+' '+resource);
+   if(f&&f.cost!=null)add(T16('Panel bedeli','Panel cost'),f.free?T16('Sıradaki bedelsiz','Next skill free'):num(f.cost)+' '+f.resource);
+   else add(T16('Taban bedel','Base cost'),num(finite(s.cost)?s.cost:0)+' '+(ST.bloodMagic?T16('birim','units'):resource));
    if(s.gen)add(T16('Taban üretim','Base generation'),'+'+num(s.gen)+' '+resource);
    add(T16('Taban bekleme','Base cooldown'),s.cd?num(s.cd)+' '+T16('sn','s'):T16('Yok','None'));
    if(x.supports!=null)add(T16('Uyumlu çanta taşları','Compatible bag gems'),String(x.supports));
@@ -88,7 +91,7 @@ const ATLAS787=(()=>{
    host.append(card);
   }
  }
- function mount(){
+ function mount(remember){
   const body=document.getElementById('pBody'),load=body?.querySelector('.sk5>.ld5');
   if(!load||body.querySelector('.atlas787')||!P||!CLASSES[P.cls])return;
   if(lastOwner!==P){lastOwner=P;opened=null;filters={element:'all',role:'all',state:'all'};}
@@ -105,9 +108,17 @@ const ATLAS787=(()=>{
    select('role',T16('Rol','Role'),[['all',all],...Object.keys(roleNames).map(k=>[k,one(roleNames,k)])]),
    select('state',T16('Durum','Status'),[['all',all],['available',T16('Açık','Available')],['equipped',T16('Takılı','Equipped')],['locked',T16('Kilitli','Locked')]]));
   const stat=el('div','atlasStat787'),host=el('div','atlasGrid787');stat.setAttribute('aria-live','polite');
-  controls.addEventListener('change',e=>{const k=e.target.dataset.filter787;if(Object.prototype.hasOwnProperty.call(filters,k)){filters[k]=e.target.value;cards(host,stat);}});
-  root.append(intro,controls,stat,host,el('p','atlasFoot787',T16('Taban verileri destek, donanım, mühür ve geçici etkilerden önceki değerdir. Ham paket anlık native panel ölçümüdür; hedef direnci, temas sayısı veya gerçekleşen hasar değildir.','Base values precede supports, equipment, seals and temporary effects. Raw packet is the native panel snapshot, not target resistance, hit count or actual damage.')));
+  host.tabIndex=0;host.setAttribute('role','region');host.setAttribute('aria-label',T16('Savaş Atlası beceri listesi','Combat Atlas skill list'));
+  controls.addEventListener('change',e=>{const k=e.target.dataset.filter787;if(Object.prototype.hasOwnProperty.call(filters,k)){filters[k]=e.target.value;cards(host,stat);host.scrollTop=0;}});
+  root.append(intro,controls,stat,host,el('p','atlasFoot787',T16('Taban verileri destek, donanım, mühür ve geçici etkilerden önceki değerdir. Ham paket ve bedel panel anlık değeridir; yemin, ücretsiz hamle ve hedef koşulları ödeme/hasarı değiştirebilir.','Base values precede supports, equipment, seals and temporary effects. Raw packet and cost are panel snapshots; vows, free casts and target conditions can change payment/damage.')));
   load.after(root);cards(host,stat);
+  if(remember&&remember.owner===P){
+   host.scrollTop=remember.scroll;
+   if(remember.focus&&document.activeElement===document.body){
+    const target=remember.focus==='summary'?head:remember.focus==='grid'?host:controls.querySelector('[data-filter787="'+remember.focus+'"]');
+    target?.focus({preventScroll:true});
+   }
+  }
  }
  const style=document.createElement('style');style.textContent=`
  #panel .atlas787{margin:9px 0 13px;padding:0 10px 8px;min-width:0;border:1px solid #907047;border-radius:3px;background:linear-gradient(150deg,#2e241c,#171514 65%);color:#dccbb2}
@@ -134,18 +145,30 @@ const ATLAS787=(()=>{
  #panel .packParts787{display:flex;gap:5px;flex-wrap:wrap;font-size:10px}
  #panel .pick787{display:block;min-height:44px;margin:7px 0 0;width:100%;white-space:normal}
  #panel .atlasFoot787,#panel .empty787{font-size:10px;margin:7px 0 0;line-height:1.45;color:#b1a498}
- @media(pointer:coarse){#panel .filter787 select{min-height:44px}#panel .atlasGrid787{max-height:min(410px,58vh)}}
+ @media(pointer:coarse){
+ #panel .atlasHead787{min-height:calc(48px / var(--pz,1))}
+ #panel .atlasFilters787{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(116px / var(--pz,1))),1fr))}
+ #panel .filter787 select,#panel .pick787{min-height:calc(44px / var(--pz,1));font-size:calc(13px / var(--pz,1))}
+ #panel .atlasGrid787{max-height:min(calc(410px / var(--pz,1)),calc(58vh / var(--pz,1)))}
+ #panel .atlas787 :is(.atlasLabel787>small,.atlasCounts787,.intro787,.filter787>span,.atlasStat787,.name787>small,.badge787,.desc787,.chips787 small,.packCap787,.packParts787,.atlasFoot787,.empty787){font-size:calc(12px / var(--pz,1))}
+ #panel .atlas787 :is(.name787>b,.chips787 strong){font-size:calc(13px / var(--pz,1))}
+ }
  `;document.head.append(style);
  queueMicrotask(()=>{
   const old=renderPanel;
   renderPanel=function(){
    if(PANEL!=='skills')return old.apply(this,arguments);
+   const prior=document.querySelector?.('#pBody .atlas787'),active=document.activeElement,remember=prior&&lastOwner===P?{
+    owner:P,scroll:prior.querySelector('.atlasGrid787')?.scrollTop||0,
+    focus:active===prior.querySelector('.atlasHead787')?'summary':active===prior.querySelector('.atlasGrid787')?'grid':prior.contains(active)?active?.dataset.filter787:''
+   }:null;
+   if(remember)opened=prior.open; // native toggle is asynchronous; an immediate redraw must read the actual state
    frames=new Map();const original=skillInst;
    const tap=function(){const s=original.apply(this,arguments);if(s&&typeof arguments[0]==='string')frames.set(arguments[0],snapshot(s));return s;};
    skillInst=tap;
    let ans;
    try{ans=old.apply(this,arguments);}finally{if(skillInst===tap)skillInst=original;}
-   if(PANEL==='skills')mount();return ans;
+   if(PANEL==='skills')mount(remember);return ans;
   };
  });
  return {role,snapshot,entries,supportCount};

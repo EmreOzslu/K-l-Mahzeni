@@ -21,13 +21,21 @@ function upDo160(it){
 function upList160(){const L=[];for(const s of EQS)if(P.eq[s]&&P.eq[s].kind==='gear')L.push({it:P.eq[s],eq:1});for(const it of P.inv)if(it&&it.kind==='gear'&&!it.unid)L.push({it});return L;}
 function upHTML160(){
  const L=upList160();let it=(L.find(x=>x.it.id===UG160.id)||L[0]||{}).it;
- let h=`<div class="ug160"><div class="xepk ugl">${L.map(x=>`<button class="ic5 r${x.it.rar}${it&&x.it===it?' sel':''}" style="--rc:${itemCol(x.it)}" data-ug="${x.it.id}" title="${esc(x.it.name||x.it.base)}">${iconSVG(x.it)}${upOf160(x.it)?`<i>+${upOf160(x.it)}</i>`:''}</button>`).join('')||'<small>Eşya yok</small>'}</div>`;
- if(it){const u=upOf160(it),n=u+1,c=upCost160(n);
-  h+=`<div class="ugh"><b class="${rarCls(it)}">${u?'+'+u+' ':''}${esc(it.name||it.base)}</b><span>Güçlendirme +${u} · taban ×${upMul160(it).toFixed(2)}</span></div>`;
-  if(!upCan160(it))h+=`<p class="ugn">${it.cor?'Bozulmuş eşya güçlendirilemez.':u>=10?'En üst seviye (+10).':'Bu eşya güçlendirilemez.'}</p>`;
-  else{const ok=upHave160(c);h+=`<div class="ugn">Sonraki: <b>+${n}</b> · Başarı <b>%${upChance160(it)}</b>${it.upF?` <small>(+%${it.upF} telafi)</small>`:''}<br>Maliyet: ${c.gold} altın, ${c.demir} demir${c.ruh?', '+c.ruh+' ruh':''}${c.kor?', '+c.kor+' kor':''}<br><small>Malzeme: ${P.mats.demir||0} demir, ${P.mats.ruh||0} ruh, ${P.mats.kor||0} kor. Başarısızlıkta eşya bozulmaz, maliyetin yarısı iade edilir.</small></div><button class="btn pri ugb" data-ugo="1" ${ok?'':'disabled'}>Güçlendir</button>`;}
+ const name=x=>x.unid?T16('Tanımlanmamış eşya','Unidentified item'):(x.name||x.base);
+ const uOf=x=>x&&!x.unid?upOf160({...x}):0;
+ const percent=v=>T16('%'+String(v).replace('.',','),String(v)+'%');
+ const balance=k=>{const h=P.mats?.[k]??0;return Number.isFinite(h)?String(h):'—';};
+ let h=`<div class="ug160"><div class="xepk ugl">${L.map(x=>{const u=uOf(x.it),label=esc(name(x.it));return `<button class="ic5 r${x.it.rar}${it&&x.it===it?' sel':''}" style="--rc:${itemCol(x.it)}" data-ug="${x.it.id}" title="${label}" aria-label="${label}${u?' +'+u:''}">${x.it.unid?'<span aria-hidden="true">?</span>':iconSVG(x.it)}${u?`<i>+${u}</i>`:''}</button>`;}).join('')||'<small>Eşya yok</small>'}</div>`;
+ if(it&&it.unid){
+  h+=`<div class="ugh"><b>${esc(name(it))}</b></div><p class="ugn">${T16('Önce eşyayı tanımla.','Identify the item first.')}</p>`;
+ }else if(it){
+  const display={...it},u=upOf160(display),n=u+1,c=upCost160(n);
+  h+=`<div class="ugh"><b class="${rarCls(it)}">${u?'+'+u+' ':''}${esc(name(it))}</b><span>Güçlendirme +${u} · taban ×${upMul160(display).toFixed(2)}</span></div>`;
+  if(!upCan160(display))h+=`<p class="ugn">${it.cor?'Bozulmuş eşya güçlendirilemez.':u>=10?'En üst seviye (+10).':'Bu eşya güçlendirilemez.'}</p>`;
+  else{const ok=upHave160(c),ch=Math.max(0,Math.min(100,upChance160(display))),bonus=Number.isFinite(display.upF)&&display.upF>0?display.upF:0;
+   h+=`<div class="ugn">Sonraki: <b>+${n}</b> · Başarı <b>${percent(ch)}</b>${bonus?` <small>(+${percent(bonus)} telafi)</small>`:''}<br>Maliyet: ${c.gold} altın, ${c.demir} demir${c.ruh?', '+c.ruh+' ruh':''}${c.kor?', '+c.kor+' kor':''}<br><small>Malzeme: ${balance('demir')} demir, ${balance('ruh')} ruh, ${balance('kor')} kor. ${ch===0?T16('Bu deneme başarılı olamaz; maliyetin yarısı iade edilir.','This attempt cannot succeed; half the cost is refunded.'):ch<100?'Başarısızlıkta eşya bozulmaz, maliyetin yarısı iade edilir.':T16('Bu deneme garantili.','This attempt is guaranteed.')}</small></div><button class="btn pri ugb" data-ugo="1" ${ok?'':'disabled'}>Güçlendir</button>`;}
  }
- h+=`<div class="ugt">${UP160.map((t,i)=>t?`<div${it&&upOf160(it)+1===i?' class="on"':''}><b>+${i}</b><span>%${t.p}</span><span>${t.g} altın</span><span>${t.d}d${t.r?' '+t.r+'r':''}${t.k?' '+t.k+'k':''}</span></div>`:'').join('')}</div></div>`;
+ h+=`<div class="ugt">${UP160.map((t,i)=>t?`<div${it&&!it.unid&&uOf(it)+1===i?' class="on"':''}><b>+${i}</b><span>${percent(t.p)}</span><span>${t.g} altın</span><span>${t.d}d${t.r?' '+t.r+'r':''}${t.k?' '+t.k+'k':''}</span></div>`:'').join('')}</div></div>`;
  return h;}
 try{if(typeof XP!=='undefined'&&XP.tezgah){XP.tezgah.tabs=[['t','Tezgâh'],['u','Güçlendir']];
  const _h=XP.tezgah.html;XP.tezgah.html=function(){if(PTAB==='u')return upHTML160();return _h.apply(this,arguments);};
@@ -40,5 +48,5 @@ try{if(typeof XP!=='undefined'&&XP.tezgah){XP.tezgah.tabs=[['t','Tezgâh'],['u',
    if(r.ok){sfx('anvil');msg((it.name||it.base)+' +'+r.n+' oldu');}else if(r.fail){sfx('ui_err');msg('Güçlendirme başarısız; eşya sağlam, maliyetin yarısı iade edildi');}else if(r.why)msg(r.why);
    try{save();}catch(e){}renderPanel();};}return;}
   return _b?_b.apply(this,arguments):undefined;};}}catch(e){}
-(function(){const _t=tipHTML;tipHTML=function(it){let h=_t.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.up&&!it.unid){const u=upOf160(it);if(u){h=h.replace(/(<h3 class="[^"]*">)/,'$1+'+u+' ');h=h.replace(/<div class="bs">/,`<div class="bs" style="color:#d8b86a">Güçlendirme +${u} · taban ×${upMul160(it).toFixed(2)}</div><div class="bs">`);}}}catch(e){}return h;};
- const _c=cellHTML;cellHTML=function(it){let h=_c.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.up){const u=upOf160(it);if(u)h=h.replace(/<\/button>$/,`<b class="up160">+${u}</b></button>`);}}catch(e){}return h;};})();
+(function(){const _t=tipHTML;tipHTML=function(it){let h=_t.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.up&&!it.unid){const copy={...it},u=upOf160(copy);if(u){h=h.replace(/(<h3 class="[^"]*">)/,'$1+'+u+' ');h=h.replace(/<div class="bs">/,`<div class="bs" style="color:#d8b86a">Güçlendirme +${u} · taban ×${upMul160(copy).toFixed(2)}</div><div class="bs">`);}}}catch(e){}return h;};
+ const _c=cellHTML;cellHTML=function(it){let h=_c.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.up&&!it.unid){const u=upOf160({...it});if(u)h=h.replace(/<\/button>$/,`<b class="up160">+${u}</b></button>`);}}catch(e){}return h;};})();

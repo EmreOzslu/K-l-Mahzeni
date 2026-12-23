@@ -22,11 +22,11 @@ const KMART556=(()=>{
     return [f.tier<2?'knight:armor:eva':'knight:armor:arm:plate'];
    }
   }
-  const d=base.d,name=clean(it.base);
+  const d=base.d;
   if(slot==='armor'){
    if(!cls||!['arm','armes','eva','es'].includes(d))return [];
    if(d==='arm'||d==='armes'){
-    const shape=/zincir|pul/.test(name)?'chain':/plaka|levha|plak|dovme/.test(name)?'plate':null;
+    const name=clean(it.base),shape=/zincir|pul/.test(name)?'chain':/plaka|levha|plak|dovme/.test(name)?'plate':null;
     if(d==='armes'&&cls==='witch')return /\bayin\b/.test(name)?['witch:armor:armes']:[];
     const allowed=shape?[cls+':armor:'+d+':'+shape,'armor:'+d+':'+shape]:[];
     if(d==='armes'&&cls==='knight'&&shape!=='chain')allowed.push('knight:armor:armes');
@@ -36,14 +36,18 @@ const KMART556=(()=>{
   }
   if(slot==='helm'){
    if(cls==='knight'&&d==='arm')return ['knight:helm:arm'];
-   if(cls==='witch'&&d==='es'&&/tac|hale/.test(name))return ['witch:helm:crown'];
-   if(cls==='witch'&&['es','eva'].includes(d)&&/\b(?:boyunluk|atki|yakal(?:ik|i))\b/.test(name))return ['witch:helm:cowl'];
-   if(cls==='witch'&&['es','eva'].includes(d)&&/kukule|baslik|kapuson|post/.test(name))return ['witch:helm:hood'];
+   if(cls==='witch'&&['es','eva'].includes(d)){
+    const name=clean(it.base);
+    if(d==='es'&&/tac|hale/.test(name))return ['witch:helm:crown'];
+    if(/\b(?:boyunluk|atki|yakal(?:ik|i))\b/.test(name))return ['witch:helm:cowl'];
+    if(/kukule|baslik|kapuson|post/.test(name))return ['witch:helm:hood'];
+   }
    return [];
   }
   if((slot==='boots'||slot==='gloves')&&['arm','eva','es'].includes(d))return [slot+':'+d];
   if(slot==='belt')return ['belt:all'];
   if(slot==='ring'){
+   const name=clean(it.base);
    if(/yakut|lal /.test(name))return ['ring:ruby'];
    if(/safir/.test(name))return ['ring:sapphire'];
    if(/topaz/.test(name))return ['ring:topaz'];
@@ -54,6 +58,7 @@ const KMART556=(()=>{
    if(/altin/.test(name))return ['ring:gold'];
   }
   if(slot==='amulet'){
+   const name=clean(it.base);
    if(/ay tasi/.test(name))return ['amulet:moon'];
    if(/yildiz/.test(name))return ['amulet:star'];
    if(/kehribar/.test(name))return ['amulet:amber'];
@@ -61,8 +66,8 @@ const KMART556=(()=>{
   }
   return [];
  }
- function find(it){
-  const base=baseOf(it.base),key=group(it,base).find(k=>Object.hasOwn(album.groups,k));
+ function find(it,base=baseOf(it.base)){
+  const key=group(it,base).find(k=>Object.hasOwn(album.groups,k));
   if(!key)return null;
   const rows=album.groups[key];
   const rar=Math.max(0,Math.min(6,it.rar|0));

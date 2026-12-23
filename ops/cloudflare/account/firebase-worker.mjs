@@ -1,5 +1,6 @@
 export { BrorestPresence } from './brorest.mjs';
 import { createSavesWorker } from './saves.mjs';
+import { createV10C5Routes } from './v10-c5-routes.mjs';
 const project='kul-mahzeni', owner='emrecanozuslu@gmail.com';
 const jwks='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const cname='__Host-kmbeta', te=new TextEncoder(), td=new TextDecoder();
@@ -90,6 +91,9 @@ async function session(req,env){
  }catch{return;}
 }
 const saves=createSavesWorker(session);
+// V10 C5: existing verified session only. No trusted character resolver or
+// earned-provenance producer is wired: routes fail closed even with flags.
+const v10C5=createV10C5Routes({identify:session});
 const sameOrigin=req=>req.headers.get('origin')===new URL(req.url).origin;
 async function smallJson(req) {
  if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||'')||!req.body||Number(req.headers.get('Content-Length')||0)>2048)return;
@@ -126,6 +130,7 @@ const publicSignInArt=p=>/^\/signin-art\/(wordmark\.svg|class-(arbalet|avci|bekc
 export default {async fetch(req,env){
  const url=new URL(req.url),p=url.pathname;
  try {
+  if(p.startsWith('/api/v10/'))return v10C5.fetch(req,env);
   if(p==='/api/brorest'){
    if(req.method!=='GET'||req.headers.get('Upgrade')?.toLowerCase()!=='websocket')return j({error:'upgrade_required'},426);
    if(!sameOrigin(req))return j({error:'origin'},403);

@@ -51,7 +51,7 @@ const MIM834=(()=>{
    void main(){float x=(v.x-.5)*2.,y=v.y,b=texture2D(n,vec2(t*.013+r,r*3.1-t*.02)).r;float g=.55+.75*b;
     if(v.z<.5){float to=texture2D(n,vec2(v.x*.55+r*3.,y*.16-t*.012)).r,iz=.5+.5*sin(x*9.+r*11.+to*3.);float a=(1.-smoothstep(.55,1.,abs(x)))*(1.-y)*(1.-y*.55)*(.35+.65*to)*(.6+.4*iz);gl_FragColor=vec4(vec3(1.,.56,.24)*a*g*.17,1.);}
     else{vec2 p=vec2(x*.8,1.5+y*2.9);float hw=.8*(1.-smoothstep(.52,1.02,y)*.9);if(abs(p.x)>hw+.06)discard;float ic=1.-smoothstep(hw-.10,hw+.05,abs(p.x));vec2 k=p*vec2(1.,.8)*3.1;k=mat2(.707,.707,-.707,.707)*k;vec2 h=floor(k),f=fract(k);float d=min(min(f.x,1.-f.x),min(f.y,1.-f.y));
-     vec3 c=camRenk(h,r)*(.35+.65*smoothstep(.02,.2,d))*(1.-.75*(1.-smoothstep(.04,.10,abs(p.x))));gl_FragColor=vec4(c*ic*g*smoothstep(0.,.06,y)*(.40-.20*y)*(.6+.5*texture2D(n,w.xz*.21).g),1.);}}`});}
+     vec3 c=camRenk(h,r)*(.35+.65*smoothstep(.02,.2,d))*(1.-.75*(1.-smoothstep(.04,.10,abs(p.x))));gl_FragColor=vec4(c*ic*g*smoothstep(0.,.06,y)*(.31-.16*y)*(.6+.5*texture2D(n,w.xz*.21).g),1.);}}`});}
  /* payanda duvarın dış yüzünde, uçurum tarafında: kaya gölgelendiricisinin ucuz hâli yeter */
  let mT=null;const tas=M=>{if(typeof UCR832==='undefined'||!SB830.acik(832))return M.wall;if(!mT){const k=UCR832.kaya();mT=k.clone();mT.uniforms=k.uniforms;mT.vertexColors=true;SB830.boya(mT);}return mT;};
  function kur(z){if(!AK||!SB830.on()||LOW||!SB830.zindan(z)||z.mim834)return;z.mim834=1;z.pen834=[];z.dolu834=new Set();geo();malz();

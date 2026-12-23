@@ -16,7 +16,8 @@ const OKU772=(()=>{
   m.onBeforeCompile.kr628=1;if(prev&&prev.y671)m.onBeforeCompile.y671=prev.y671;
   m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|kr628d772';};m.needsUpdate=true;};}
  /* karakter modeli geç yüklenir ya da malzemesi sonradan değişir: kare başına bir düşman yeniden taranır */
- let sr=0;function tara(){const E=Z.enemies;if(!E.length)return;const e=E[sr++%E.length];if(e&&!e.dead&&!e.gone&&e.rig)kenarE628(e);}
+ let sr=0;function tara(){const E=Z.enemies;if(!E.length)return;const e=E[sr++%E.length];if(!e||e.dead||e.gone||!e.rig)return;/* yeni malzeme yoksa kahramanın bütün ağacı boşuna gezilmez */
+  const p=G671.pr===P.rig?G671.ps:null;let y=!p;if(p)e.rig.root.traverse(o=>{if(y||!o.isMesh||!o.material)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(!KR628.set.has(m)&&!p.has(m)&&(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial)){y=true;break;}});if(y)kenarE628(e);}
  let gv=-1;function govde(){const v=on('govde772')?1:0;if(v===gv)return;gv=v;U.dol.value=v?.62:0;U.rim.value.copy(v?RIM:KR628.u.value);}
  /* --- ayak izi --- */
  const N=64,o4=new THREE.Matrix4(),RENK={gor:[.93,.27,.13],uyku:[.62,.56,.47],secki:[1,.74,.2],buz:[.2,.7,1],ates:[1,.42,.06],simsek:[.66,.38,1],sersem:[.95,.86,.42]};

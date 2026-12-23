@@ -12,7 +12,7 @@ if(!P674.off)for(const ad of ['innerWidth','innerHeight']){try{
  Object.defineProperty(window,ad,{configurable:true,enumerable:true,get(){if(performance.now()-son>1000)yeni();return v;},set:d.set?x=>d.set.call(window,x):undefined});
 }catch(e){}}
 /* 2 · Son düşman ölünce program siliniyor, sonraki düşmanda baştan derleniyordu: derlenen program oturum boyunca tutulur */
-function tut674(){const L=renderer.info.programs;if(!L)return;for(const p of L)if(!p.tut674&&P674.tut<420){p.tut674=1;p.usedTimes++;P674.tut++;}}
+function tut674(){if(P674.tut>=420)return;const L=renderer.info.programs;if(!L)return;for(const p of L)if(!p.tut674&&P674.tut<420){p.tut674=1;p.usedTimes++;P674.tut++;}}
 /* Ön ısıtma, gerçek sahne hedefinin renk uzayında yapılmalı. Composer dışında
    138'in mobil netlik geçişi de doğrusal HalfFloat hedefe çizer; 3001 ekran ve
    3000 hedef üç.js r147'de farklı shader programlarıdır. Yalnız oyun kamerası
@@ -85,12 +85,30 @@ if(!P674.off&&typeof fgApply==='function'){const f0=fgApply;
 const SC674=new THREE.Scene();SC674.matrixAutoUpdate=false;
 function isit674(cok){
  if(typeof lights17!=='function')return;const t0=performance.now();let n=0,isik=null;
- for(const e of Z.enemies){const r=e.rig&&e.rig.root;if(!r||e.dead)continue;
-  r.traverse(o=>{if(n>=cok||!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(m.transparent)return;
+ // Within this one synchronous pass, shared materials frequently repeat the
+ // very same warmed signature. Only default keys/fixed x671 wrappers qualify.
+ // Every dynamic key or actual compile invalidates the local observation.
+ // Eight dynamic misses without a reuse disable memoization for this pass only.
+ let seen=new Map(),miss=0;const nativeKey=THREE.Material.prototype.customProgramCacheKey,nativeString=nativeKey.toString;
+ const uncached=o=>{if(n>=cok||!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(m.transparent)return;
    const k=[m.type,m.customProgramCacheKey?.().length>90?m.customProgramCacheKey().slice(0,90):m.customProgramCacheKey?.(),!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.roughnessMap,m.vertexColors,m.side,m.flatShading,!!o.isSkinnedMesh,!!o.receiveShadow].join('|');
    if(P674.gor.has(k))return;P674.gor.add(k);n++;if(!isik){isik=lights17();SC674.fog=scene.fog;SC674.environment=scene.environment;}
    const yer=o.children;o.children=[];SC674.children=isik.concat([o]);
    try{m.transparent=true;renderer.compile(SC674,camera);tut674();}catch(x){}finally{m.transparent=false;try{renderer.compile(SC674,camera);}catch(x){}o.children=yer;SC674.children=[];}
+   P674.isin++;};
+ for(const e of Z.enemies){const r=e.rig&&e.rig.root;if(!r||e.dead)continue;
+  r.traverse(!seen?uncached:o=>{if(n>=cok||!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(m.transparent)return;
+   let fn,stable=false,bit=0,v,same=false,hook;
+   if(seen){fn=m.customProgramCacheKey;stable=fn&&(fn.sabit671===true||fn===nativeKey&&typeof m.onBeforeCompile==='function'&&m.onBeforeCompile.toString===nativeString);
+   if(stable){hook=m.onBeforeCompile;bit=1<<((o.isSkinnedMesh?2:0)+(o.receiveShadow?1:0));v=seen.get(m);
+    same=v&&v.fn===fn&&v.hook===hook&&v.type===m.type&&v.map===!!m.map&&v.normal===!!m.normalMap&&v.emissive===!!m.emissiveMap&&v.rough===!!m.roughnessMap&&v.vc===m.vertexColors&&v.side===m.side&&v.flat===m.flatShading;
+    if(same&&(v.mask&bit)){miss=0;return;}
+   }else{if(seen.size)seen.clear();if(++miss>=8)seen=null;}}
+   const k=[m.type,m.customProgramCacheKey?.().length>90?m.customProgramCacheKey().slice(0,90):m.customProgramCacheKey?.(),!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.roughnessMap,m.vertexColors,m.side,m.flatShading,!!o.isSkinnedMesh,!!o.receiveShadow].join('|');
+   if(P674.gor.has(k)){if(stable){if(same)v.mask|=bit;else seen.set(m,{fn,hook,type:m.type,map:!!m.map,normal:!!m.normalMap,emissive:!!m.emissiveMap,rough:!!m.roughnessMap,vc:m.vertexColors,side:m.side,flat:m.flatShading,mask:bit});}return;}
+   P674.gor.add(k);n++;if(!isik){isik=lights17();SC674.fog=scene.fog;SC674.environment=scene.environment;}
+   const yer=o.children;o.children=[];SC674.children=isik.concat([o]);
+   try{m.transparent=true;renderer.compile(SC674,camera);tut674();}catch(x){}finally{m.transparent=false;try{renderer.compile(SC674,camera);}catch(x){}o.children=yer;SC674.children=[];if(seen)seen.clear();}
    P674.isin++;});
   if(n>=cok)break;}
  if(n)P674.ms+=performance.now()-t0;}

@@ -1,0 +1,4 @@
+/* 1000 · Ruh seçimi açıkken konuşma balonu ve kat duyuruları kartların üstüne binmesin; oyun duruyor, kapanınca geri gelirler. */
+html body:has(#boonO:not(.hide)) :is(#dlg,#banner,#w1title,#xtip,.tst5,.ph5,.ach5):not(#k):not(#k2){visibility:hidden!important;pointer-events:none!important}
+/* Masaüstünde alt satır çerçevenin dışına taşıyordu */
+html body:not(.mob) #boonO .bo-t{box-sizing:border-box;width:max-content;max-width:94vw;padding-left:56px;padding-right:56px}

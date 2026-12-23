@@ -15,8 +15,10 @@ check(item(2,[{k:'life',v:14,fx:1},{k:'custom',v:14},{k:'invalid',v:NaN}]),r=>{a
 check(item(2,[{k:'life',v:14}],{unid:true}),r=>assert.equal(r.length,0));
 check(item(2,[{k:'life',v:14}],{kind:'support'}),r=>assert.equal(r.length,0));
 ctx.it=item();const before=JSON.stringify(ctx.it);ctx.SEL={it:ctx.it};assert.match(run('tipHTML(it)'),/ORIGINAL<details class="forge786"/);assert.equal(JSON.stringify(ctx.it),before);
+assert.match(run('FORGE786.markup(it,true)'),/<details class="forge786" open/);
+assert.doesNotMatch(run('FORGE786.markup(it)'),/<details class="forge786" open/);
 ctx.SEL={it:{...ctx.it}};assert.equal(run('tipHTML(it)'),'ORIGINAL');
 ctx.SEL={it:ctx.it};ctx.PANEL='npc';assert.equal(run('tipHTML(it)'),'ORIGINAL');
 ctx.PANEL='inv';ctx.it.unid=true;assert.equal(run('tipHTML(it)'),'ORIGINAL');
 ctx.it=item(2,[{k:'<evil>',v:42}]);ctx.SEL={it:ctx.it};assert.match(run('tipHTML(it)'),/&lt;evil>/);assert.doesNotMatch(run('tipHTML(it)'),/<evil>/);
-console.log('786: numeric reference bands, no secret/hidden/other-panel exposure, read-only native tooltip — 19 cases');
+console.log('786: numeric reference bands, no secret/hidden/other-panel exposure, read-only native tooltip — 21 cases');

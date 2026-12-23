@@ -2,7 +2,7 @@
 const MOBILE_COMBAT_READ611=(()=>{
  const mobileDevice=/Android|iPad|iPhone|Mobile/.test(navigator.userAgent), touchDevice='ontouchend' in document&&navigator.maxTouchPoints>0;
  const mobile=()=> (typeof IS_APK!=='undefined'&&IS_APK)||mobileDevice||(touchDevice&&innerWidth<1400);
- let circle,mark,markGeo,badgeGeo;
+ let circle,mark,markGeo,badgeGeo;const badgeMat={};
  const poly=(g,pts)=>{const p=new THREE.Shape();p.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)p.lineTo(...pts[i]);p.closePath();g.push(p);};
  function ribbon(shapes,a,b,w){
   const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
@@ -67,6 +67,8 @@ const MOBILE_COMBAT_READ611=(()=>{
   // Reuse the rarity ring's draw slot and its material. Its visibility follows the existing health label.
   badgeGeo ||= new THREE.CircleGeometry(.11,4);
   m.geometry=badgeGeo;m.rotation.set(0,0,0);m.scale.set(.78,1,1);m.position.set(-.16,.005,.01);
+  /* aynı kademedeki seçkinler tek malzemeyi paylaşır: her biri ayrı çizim ve her katta yeni havuz açmaz */
+  if(badgeMat[e.rar])m.material=badgeMat[e.rar];else badgeMat[e.rar]=m.material;
   m.material.opacity=.88;m.renderOrder=e.fg.renderOrder+1;
   e.bar.add(m);
   return e;

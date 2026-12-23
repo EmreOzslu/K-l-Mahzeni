@@ -1,0 +1,35 @@
+name: Ferah gözü
+on:
+  push:
+    branches: ['claude/ferah-akici-goruntu', 'claude/ferah-akici-goruntu-*']
+    paths: ['tools/tests/ferah_calis.json']
+concurrency: { group: 'ferah-${{ github.ref }}', cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: { ad: '${{ steps.a.outputs.ad }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: a
+        run: echo "ad=$(jq -c . tools/tests/ferah_calis.json)" >> "$GITHUB_OUTPUT"
+  goz:
+    needs: liste
+    strategy: { fail-fast: false, matrix: { is: '${{ fromJSON(needs.liste.outputs.ad) }}' } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 40 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium-headless-shell chromium >/dev/null
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+          git show 8bd310b48dbf8ffaa3d317b84d2c17c19f5ec8ff:index.html > onc.html || true
+      - name: Dene
+        env: { IS: '${{ matrix.is }}' }
+        run: timeout 780 bash -c "$IS"

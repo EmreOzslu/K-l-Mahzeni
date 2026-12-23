@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const prefix=`
-const nodes={}, base=()=>{const c=new Set;return {firstChild:true,dataset:{},classList:{contains:k=>c.has(k),toggle:(k,v)=>{v?c.add(k):c.delete(k);},remove:k=>c.delete(k),add:k=>c.add(k)},style:{setProperty(){}}};};
-const $=k=>nodes[k]||=(k==='#buffs'?{childElementCount:0}:base());
+const ariaWrites=[],nodes={}, base=id=>{const c=new Set,attrs={};return {firstChild:true,dataset:{},attrs,setAttribute(k,v){attrs[k]=v;ariaWrites.push([id,k,v]);},classList:{contains:k=>c.has(k),toggle:(k,v)=>{v?c.add(k):c.delete(k);},remove:k=>c.delete(k),add:k=>c.add(k)},style:{setProperty(){}}};};
+const $=k=>nodes[k]||=(k==='#buffs'?{childElementCount:0}:base(k));
 const HC={}, a={c:'#111',n:'Kül'}, b={c:'#222',n:'Islak'}, c={c:'#222',n:'Islak'}, ELITE={a,b,c}, ILAHN=['','İLAH I','İLAH II'];
 const CLASSES={cad:{res:'ikSir',n:'Cadı'}, sov:{res:'öfke',n:'Şövalye'}}, SKILLS={l:{a:'arc',cost:5},k:{a:'proj',cost:6}};
 const P={cls:'sov',name:'<Emre>',load:['l','k',null,null,null],lvl:1,xp:5,x:0,z:0,hp:95,mp:25,es:10,gold:41,cds:{},cdMax:{},fl:[2,3],flMax:3,charms:[],charmCh:[],buff:{},ail:{}}; const ST={maxHp:100,maxMp:100,maxEs:20,costMul:1,charm:0};
@@ -10,7 +10,7 @@ const Z={name:'Mahzen',kind:'dungeon',bossE:boss,enemies:[elite]}; let DZ=false,
 let track=[], recording=true;
 const record=(...x)=>{if(recording)track.push(x);};
 const setH=(...a)=>record('H',...a),setT=(...a)=>record('T',...a),setS=(...a)=>record('S',...a);
-const fmtN=String, clamp=(v,a,b)=>Math.min(b,Math.max(v,a)),T16=(t,e)=>t,orbSet=(...a)=>record('orb',...a),dist=Math.hypot;
+let lang='tr';const fmtN=String, clamp=(v,a,b)=>Math.min(b,Math.max(v,a)),T16=(t,e)=>lang==='en'?e:t,orbSet=(...a)=>record('orb',...a),dist=Math.hypot;
 const xpNeed=()=>100,ilahNeed=()=>100,hasM=()=>false,partyN=()=>1,sfx=(...a)=>record('sfx',...a),nearestInter=()=>null;
 const counts={esc:0,join:0,map:0,uppercase:0,refresh:0};
 const esc=s=>{counts.esc++;return s.replaceAll('<','&lt;').replaceAll('>','&gt;');};
@@ -23,8 +23,11 @@ const legacy="let HUDSIG='';\n\n/* ================= HUD v5\nfunction refreshSki
 function instantiate(source){
  const memo=source.slice(source.indexOf(source.includes('const hud09Memo')?'// Keep live':'let HUDSIG'),source.indexOf('/* ================= HUD v5'));
  const hud=source.slice(source.indexOf('function hud(dt)'),source.indexOf('/* flask / orb feedback */'));
+ // Use the production accessibility dirty-write helper, not a no-op shim.
+ const labelAt=source.indexOf('function hudLabel09b(');
+ const label=labelAt<0?'':source.slice(labelAt,source.indexOf('function refreshSkillBtns()',labelAt));
  const refresh=source.match(/function refreshSkillBtns\(\)\{try\{autoLoad\(\);\}catch\(e\)\{\}([^\n]*)/)[1];
- return vm.runInNewContext(prefix+memo+hud+`
+ return vm.runInNewContext(prefix+memo+label+hud+`
  function refreshSkillBtns(){counts.refresh++; ${refresh} $('#s0').firstChild=true; record('buttons',...P.load);}
  function change(i){
   if(i%11===0){P.pc=(i/11)%3;P.combo=P.pc;P.comboT=.2;P.cds.k=i%22?1.8:0;P.rollCd=i%22?.4:0;P.hp=10+(i%90);}
@@ -44,7 +47,13 @@ function instantiate(source){
   if(i%91===0)boss.name=boss.name==='Elf'?'Balrog':'Elf';
   if(i%97===0)elite.dead=!elite.dead;
  }
- ({trace(n){for(let i=0;i<n;i++){change(i);hud(1/60);}return JSON.stringify(track);}, counters(n){recording=false;for(let i=0;i<n;i++)hud(1/60);return JSON.stringify(counts);}})
+ ({trace(n){for(let i=0;i<n;i++){change(i);hud(1/60);}return JSON.stringify(track);}, counters(n){recording=false;for(let i=0;i<n;i++)hud(1/60);return JSON.stringify(counts);},
+ aria(){return JSON.stringify(ariaWrites);}, portalTransitions(){const o=$('#sT'),states=[],from=ariaWrites.length;
+  for(const [kind,dz,language] of [['town',false,'tr'],['town',true,'tr'],['dungeon',false,'tr'],['dungeon',false,'en']]){
+   Z.kind=kind;DZ=dz;lang=language;for(let i=0;i<120;i++)hud(1/60);states.push([o.title,o.attrs['aria-label'],!!o.disabled]);
+  }
+  return JSON.stringify({states,writes:ariaWrites.slice(from)});
+ }})
  `);
 }
 const old=process.argv[2]?fs.readFileSync(process.argv[2],'utf8'):legacy;
@@ -54,4 +63,8 @@ const oldTrace=a.trace(2400), newTrace=b.trace(2400); assert(oldTrace===newTrace
 const c1=instantiate(old),c2=instantiate(now);
 const x=JSON.parse(c1.counters(3600)), y=JSON.parse(c2.counters(3600));
 assert.equal(x.refresh,y.refresh);for(const k of ['esc','join','map','uppercase'])assert(y[k]<=2 && x[k]>=3600);
-console.log(JSON.stringify({parityFrames:2400, tracedOperations:JSON.parse(oldTrace).length, stableFrames:3600,before:x,after:y}));
+const stableAria=JSON.parse(c2.aria());assert.deepEqual(stableAria,[['#sT','aria-label','Kasabaya portal']]);
+const transitions=JSON.parse(c2.portalTransitions());
+assert.deepEqual(transitions.states,[['Portal','Portal',true],['Zindana dön','Zindana dön',false],['Kasabaya portal','Kasabaya portal',false],['Town portal','Town portal',false]]);
+assert.deepEqual(transitions.writes,['Portal','Zindana dön','Kasabaya portal','Town portal'].map(v=>['#sT','aria-label',v]));
+console.log(JSON.stringify({parityFrames:2400, tracedOperations:JSON.parse(oldTrace).length, stableFrames:3600,before:x,after:y,stableAriaWrites:stableAria.length,portalTransitionFrames:480,portalAriaWrites:transitions.writes.length}));

@@ -9,10 +9,10 @@ const KMART554=(()=>{
  const clean=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
  const at=(list,i)=>list[Math.min(list.length-1,Math.floor(i*list.length/10))];
  const suffix=(prefix,n)=>prefix+'-'+String(n).padStart(2,'0');
- function id(it){
-  const base=baseOf(it.base),cls=it.cls||base?.cls||P?.cls;
+ function id(it,base=baseOf(it.base)){
+  const cls=it.cls||base?.cls||P?.cls;
   if(!base||!['sovalye','cadi'].includes(cls))return null;
-  const slot=it.slot,d=base.d,name=clean(it.base);
+  const slot=it.slot,d=base.d;
   const level=Math.max(1,Math.min(100,it.il|0)),tier=Math.max(0,Math.min(4,(it.bt??base.t)|0));
   const rarity=Math.max(0,Math.min(3,it.rar|0));
   const grade=Math.min(6+rarity,Math.max(tier*2,Math.floor((level-1)/10)));
@@ -31,25 +31,29 @@ const KMART554=(()=>{
     if(cls==='sovalye'&&['arm','armes'].includes(d))return suffix('knight-armor',grade);
     if(cls==='cadi'&&['eva','es','armes'].includes(d))return suffix('witch-armor',grade);
     return null;
-   case 'helm':
+   case 'helm':{
     if(cls==='sovalye'&&d==='arm')return suffix('knight-helm',grade);
     if(cls!=='cadi')return null;
+    const name=clean(it.base);
     if(/tac|hale/.test(name)&&d==='es')return suffix('witch-helm',Math.max(4,grade));
     return ['es','eva'].includes(d)&&/kukule|baslik|kapuson|post/.test(name)?
      suffix('witch-helm',Math.min(3,Math.floor(grade*.45))):null;
+   }
    case 'boots':
     return d==='arm'?suffix('travel-gear',grade>=4?7:1):d==='eva'?suffix('travel-gear',at([0,1,6],grade)):d==='es'?suffix('travel-gear',at([0,6],grade)):null;
    case 'gloves':
     return d==='arm'?suffix('travel-gear',at([4,5,8,9],grade)):d==='eva'||d==='es'?suffix('travel-gear',at([2,3],grade)):null;
    case 'belt':
     return suffix('travel-belt',at([0,1,2,3,4,5,6],grade));
-   case 'amulet':
+   case 'amulet':{
+    const name=clean(it.base);
     return name==='ay tasi kolye'?'travel-belt-08':name==='yildiz kolye'?'travel-belt-09':null;
+   }
    default:return null;
   }
  }
  /* seçim koşulları (tam görünüm, eşsiz, kimliksiz) 744'te; burada yalnız aile resmi */
- const find=it=>{const k=id(it);return k!=null&&Object.hasOwn(coords,k)?k:null;};
+ const find=(it,base)=>{const k=id(it,base);return k!=null&&Object.hasOwn(coords,k)?k:null;};
  function draw(key,it,siluet){
   const [i,x,y]=coords[key],page=pages[i];
   return GORSEL744.kare(GORSEL744.sayfa(page[0],640,page[1]),{x:64*x,y:64*y,w:64,h:64},siluet,{ad:'boyali:'+key,css:'--g744-kenar:'+tint[Math.max(0,Math.min(3,it.rar|0))]});

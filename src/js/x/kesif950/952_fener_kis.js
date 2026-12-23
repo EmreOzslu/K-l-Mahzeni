@@ -68,7 +68,7 @@ const FEN952=(()=>{
  const tus=e=>{if(e.code!=='CapsLock'||e.repeat||MODE!=='play'||typeof PANEL!=='undefined'&&PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;e.preventDefault();gec(!S.on);};
  addEventListener('keydown',tus);addEventListener('keyup',e=>{if(mac&&!e.__kb12)tus(e);});
  if(typeof KB12!=='undefined'&&on())KB12.push([T('Feneri kıs','Dim the lantern'),'CapsLock']);
- let padE=0;function pad(){if(!navigator.getGamepads||MOBILE&&!INP.pad)return;const L=navigator.getGamepads();let v=0;for(const p of L)if(p&&p.connected&&p.buttons[10]&&p.buttons[10].pressed)v=1;if(v&&!padE&&!PANEL)gec(!S.on);padE=v;}
+ let padE=0;function pad(){if(!navigator.getGamepads||MOBILE&&!INP.pad)return;const L=navigator.getGamepads();let v=0;for(const p of L)if(p&&p.connected&&p.buttons[10]&&p.buttons[10].pressed)v=1;if(v&&!padE&&!PANEL&&!(typeof FERAH994!=='undefined'&&FERAH994.on()))gec(!S.on);padE=v;}/* 994 açıkken L3'ü o yönetir: kısa basış fener, uzun basış sanal imleç */
  /* ---------- kare ---------- */
  const V=new THREE.Vector3();
  function kare(dt){

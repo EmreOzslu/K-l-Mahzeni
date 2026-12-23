@@ -52,7 +52,7 @@ const METIN755=(()=>{
  ['yoldas','e',c=>c.lvl>=5,'Düşen yoldaş','A fallen companion','Yoldaşın düşerse yirmi saniyen var. Yanında iki üç saniye durursan ayağa kalkar.','If your companion falls you have twenty seconds. Stand beside them for a few and they get up.'],
  ['yuk','e',c=>c.lvl>=5,'Fazla yük','Extra load','Çantan dolunca sekiz eşyayı yoldaşın taşır. Kaybolursa yük de onunla gider; bulursan geri gelir.','When your bag is full your companion carries eight items. Lose them and you lose the load, until you find them again.'],
  ['muhur','e',c=>c.lvl>=12,'Güç mührü','Power seal','Efsun Masası eşsiz bir eşyanın gücünü söküp başka eşyaya mühürler. Eşsiz eşya yok olur, geri dönüşü yoktur.','The Enchanting Table can tear out a unique’s power and seal it into another item. The unique is destroyed for good.'],
- ['demirci','e',c=>c.lvl<20,'Demirci Aldrek','Aldrek the smith','İşine yaramayan ekipmanı Aldrek’e sök, çıkanla elindekini güçlendir.','Have Aldrek salvage gear you do not need, and use what you get to upgrade what you wear.'],
+ ['demirci','e',c=>c.lvl<20,'Demirhane','The Smithy','İşine yaramayan ekipmanı Demirhane’de sök, çıkanla elindekini güçlendir.','Salvage gear you do not need at the Smithy, and use what you get to upgrade what you wear.'],
  ['kosu','e',c=>c.lvl>=10,'Kendi hayaletin','Your own ghost','Hız koşusunda kat herkese aynı kurulur. Yanında koşan gölge, senin en iyi koşundur.','In a speed run the floors are the same for everyone. The shade beside you is your own best run.'],
  ['sonsuz','e',c=>c.max>=45,'Dibin altı','Below the bottom','Ellinci kattan sonra iniş bitmez. Her beş katta bir lanet seçersin ve koşu boyunca taşırsın.','The descent does not end at floor fifty. Every five floors you choose a curse and carry it for the run.'],
  ['lkul','l',()=>1,'İki kül','Two kinds of ash','Kuyudan çıkan kül sıcaktır, gökten inen soğuk. Kül Kalesi’nde ikisi aynı avuçta birikir.','Ash from the well is warm; ash from the sky is cold. In Ash Keep both settle in the same palm.'],
@@ -64,7 +64,7 @@ const METIN755=(()=>{
  ['lmum','l',c=>c.max>=10,'Mum Galerisi','Candle Gallery','Eski kayıtlarda iniş on beşinci katta biter. Ondan aşağısını yazan olmamış.','In the old records the descent ends at the fifteenth floor. No one wrote down what lay below.'],
  ['lkoy','l',c=>c.max>=15,'Boş Köyler','The Empty Villages','Boş Köyler yağmuru çoktan unuttu. Sarnıçta hâlâ birinin göğe baktığı söylenir.','The Empty Villages forgot the rain long ago. They say someone in the cistern still watches the sky.'],
  ['lkeman','l',c=>c.max>=25,'Kör Kemancı','The Blind Fiddler','Kemancının teli mührün titreşimini tutar. Tel koparsa duvarlar aynı notayı söyler.','The fiddler’s string holds the seal’s vibration. If it breaks, the walls sing the same note.'],
- ['lsig','l',c=>c.max>=35,'Sigvald','Sigvald','Antlaşma’nın son mühürcüsü Sigvald, otuz yedinci katta kırk gün kaldı.','Sigvald, last sealkeeper of the Covenant, spent forty days on the thirty-seventh floor.']
+ ['lsig','l',c=>c.max>=35,'Sigvald','Sigvald','Sigvald otuz yedinci katta, Antlaşma’nın son mühürcüsünün diyarında kırk gün kaldı.','Sigvald spent forty days on the thirty-seventh floor, in the realm of the Covenant’s last sealkeeper.']
  ];
  const S={ix:-1,L:[],t:0,dt:0,zaman:0,yer:null,c:null,gordu:null,el:null,q:null};
  const oku=()=>{if(S.gordu)return S.gordu;try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');S.gordu=Array.isArray(a)?a.filter(x=>typeof x==='string').slice(-90):[];}catch(e){S.gordu=[];}return S.gordu;};
