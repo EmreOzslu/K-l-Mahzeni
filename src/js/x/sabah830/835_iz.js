@@ -49,5 +49,5 @@ const IZ835=(()=>{const API={dur:0};
   {const _f=flashFx;flashFx=function(x,y,z,c,r){const v=_f.apply(this,arguments);if(S.z&&r>.9&&y<1.7){_c.set(c||0xffffff);const s=_c.r>.6&&_c.b<.45?Math.min(.7,.25+r*.2):0;damga(x,z,Math.min(1.9,r*.62),.85,s,s*.7,0,-1-Math.random());}return v;};}
   ON.add('kill',(e,s,i)=>{if(e&&S.z){const k=e.d&&e.d.sc||1;damga(e.x,e.z,(e.boss?1.8:.62)*k,1,0,0,Math.random()*6,.7);}},-60,'iz835');
  }
- return Object.assign(API,{S,damga,U});
+ return Object.assign(API,{S,damga,U,zemin});
 })();

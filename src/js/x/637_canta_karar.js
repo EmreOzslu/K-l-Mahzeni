@@ -63,6 +63,7 @@ queueMicrotask(()=>{
    if(old.focus&&document.activeElement===document.body)(old.focus==='fold'?f?.querySelector('summary'):read)?.focus({preventScroll:true});
   }
  }
+ let kaydi=true;body.addEventListener('scroll',()=>{kaydi=true;},{passive:true});
  renderPanel=function(){
   const yes=bagMode(),same=yes&&previousOwner===P&&previousTab===ITAB&&!body.closest('#panel')?.classList.contains('hide');
   const read=body.querySelector('.read637'),fold=read?.querySelector('details.fold637'),focused=document.activeElement;
@@ -77,15 +78,14 @@ queueMicrotask(()=>{
    // Preserve only the same hero and filter; a hidden old owner's DOM is not a fresh bag.
    const list=body.querySelector('.bagw'),grid=body.querySelector('.bag5');
    if(old&&old.owner===P&&old.filter===ITAB){
-    if(list)list.scrollTop=old.list;
-    if(grid)grid.scrollTop=old.grid;
-    if(body.scrollTop!==old.body)body.scrollTop=old.body;
+    /* yeni kurulan listenin kaydırması zaten sıfırdır: boşuna yazmak ya da okumak bütün paneli o anda ölçtürüyordu (1014) */
+    if(list&&old.list)list.scrollTop=old.list;
+    if(grid&&old.grid)grid.scrollTop=old.grid;
+    if(old.body||kaydi)body.scrollTop=old.body;
    }else{
-    if(list)list.scrollTop=0;
-    if(grid)grid.scrollTop=0;
-    if(body.scrollTop)body.scrollTop=0;
+    if(kaydi)body.scrollTop=0;
    }
-   body.dataset.lastTab637=ITAB;previousItem=SEL?.it||null;previousOwner=P;previousTab=ITAB;
+   kaydi=false;body.dataset.lastTab637=ITAB;previousItem=SEL?.it||null;previousOwner=P;previousTab=ITAB;
   }else reset();
   return result;
  };

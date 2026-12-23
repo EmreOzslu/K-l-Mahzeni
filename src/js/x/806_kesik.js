@@ -48,8 +48,12 @@ const KESIK806=(()=>{
  const orta=(P0,W)=>{let x=0,y=0,z=0,n=0,ym=99;for(let i=0;i<W.length;i++){const w=W[i]*3,q=P0[w+1];if(q<ym)ym=q;if(i%7===0){x+=P0[w];y+=q;z+=P0[w+2];n++;}}n=n||1;return [x/n,y/n,z/n,ym];};
  const RENK={flesh:[[2.1,.62,.18],[.75,.07,.03]],bone:[[1.2,.95,.6],[.5,.42,.32]],stone:[[1.6,.55,.12],[.35,.12,.05]],mist:[[.5,1,1.3],[.1,.3,.4]]};
  const tur=e=>{const r=e.d?.rig||e.rig?.kind||'';return r==='skel'?'bone':r==='golem'?'stone':r==='wraith'?'mist':'flesh';};
- function bol(e,info){
-  const r=e.rig,t0=performance.now();if(!r?.root?.visible||e.gone)return false;const T1=topla(r);if(T1.say<60||T1.say>110000)return false;
+ /* ölüm karesi zaten en dolu karedir: duruş toplama bir sonraki kareye, kesme ondan sonrakine kalır; aynı anda ölenler sırayla kesilir (1014) */
+ const KQ=[];
+ function sirala(e,j){if(!e.rig?.root?.visible||e.gone)return false;e.gone=1;/* ceset kaydı bunun kesileceğini bilsin */j.dx=j.dx||e.x-P.x;j.dz=j.dz||e.z-P.z;KQ.push({e,j,z:Z,n:0,T1:null});return true;}
+ function sira(){const q=KQ[0];const e=q.e,k=e.rig?.root;if(q.z!==Z||!k?.visible){KQ.shift();return;}if(q.n++===0)return;if(!q.T1){q.T1=topla(e.rig);return;}KQ.shift();e.gone=0;if(!bol(e,q.j,q.T1)){e.gone=1;k.visible=false;}}
+ function bol(e,info,hazir){
+  const r=e.rig,t0=performance.now();if(!r?.root?.visible||e.gone)return false;const T1=hazir||topla(r);if(T1.say<60||T1.say>110000)return false;
   /* kesim düzlemi: savuruşa dik değil, savuruşla aynı; insansıda bel ile göğüs arası, dört ayaklıda gövdenin ortasından dik */
   let y0=99,y1=-99;for(let i=1;i<T1.n*3;i+=3){const y=T1.P0[i];if(y<y0)y0=y;if(y>y1)y1=y;}
   const dx=info.dx||e.x-P.x,dz=info.dz||e.z-P.z,l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l,yan=(S.n%2?1:-1),hay=r.kind==='beast',eg=hay?1.12:.28+Math.random()*.5;
@@ -81,7 +85,7 @@ const KESIK806=(()=>{
  const GEC=.13;
  /* ilk kesikte takılma olmasın: program kata girerken bir kez derlenir */
  let IS=null;function isit(){if(IS&&IS.parent)IS.parent.remove(IS);const g=geo({p:[0,0,0,.01,0,0,0,.01,0],n:[0,1,0,0,1,0,0,1,0],c:[0,0,0,0,0,0,0,0,0]},0,0,0);IS=new THREE.Group();const a=new THREE.Mesh(g,mat()),b=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false}));a.frustumCulled=b.frustumCulled=false;IS.add(a,b);IS.position.set(P.x,-3,P.z);scene.add(IS);after(1.2,()=>{if(IS){scene.remove(IS);g.dispose();IS=null;}});}
- XTICK.push(dt=>{
+ XTICK.push(dt=>{if(KQ.length)try{sira();}catch(x){KQ.shift();if(!S.err){S.err=String(x&&x.stack||x);console.warn('806',x);}}
   if(S.zz!==Z&&P&&P.rig){S.zz=Z;if(on()&&Z&&Z.kind==='dungeon'&&!IS)isit();}
   for(let i=S.L.length-1;i>=0;i--){const o=S.L[i];if(o.z!==Z){at(i);continue;}o.t+=dt;const t=o.t;
    if(o.cz){const u=t/.24;if(u>=1){scene.remove(o.cz);o.cz.material.dispose();o.cz=null;}else{o.cz.scale.y=.11*(1-u)*(1-u)+.004;o.cz.material.opacity=1-u*u;}}
@@ -111,8 +115,8 @@ const KESIK806=(()=>{
  if(!off){const _k=killFX;killFX=function(e,info){
   try{const i=info||{};if(on()&&e&&e.rig&&!e.rig.gm&&!e.at836&&!(i.force===1.2&&i.over===.05)/* 836 onu uçuruma atıyor: gövde bütün kalsın */&&!e.boss&&!e.lord&&!e.gone&&e.pvp==null&&!e.ally&&!e.summon&&!(e.ail?.frozen>0)&&(!i.el||i.el==='phys')&&Math.hypot(e.x-P.x,e.z-P.z)<11){
    const fin=typeof ZINCIR436!=='undefined'&&ZINCIR436.near(e),ya=Math.hypot(e.x-P.x,e.z-P.z)<4.6,ag=fin||i.crit||i.big||(+i.over||0)>.3;
-   if(ya&&T-S.son>.09&&Math.random()<(ag?.8:.3)*(e.rar>=2?1.25:1)){S.son=T;const j=Object.assign({},i);if(fin)j.fin437=1;if(bol(e,j)){/* ceset yine sayılır: Kan Rahibi'nin becerileri aç kalmaz */Z.corpses.push({x:e.x,z:e.z,max:e.max,col:e.d.col,t:10,rig:null});if(ag&&!S.kam){S.kam=1;after(.4,()=>S.kam=0);shake(.16);}return;}}}
+   if(ya&&T-S.son>.09&&Math.random()<(ag?.8:.3)*(e.rar>=2?1.25:1)){S.son=T;const j=Object.assign({},i);if(fin)j.fin437=1;if(sirala(e,j)){/* ceset yine sayılır: Kan Rahibi'nin becerileri aç kalmaz */Z.corpses.push({x:e.x,z:e.z,max:e.max,col:e.d.col,t:10,rig:null});if(ag&&!S.kam){S.kam=1;after(.4,()=>S.kam=0);shake(.16);}return;}}}
   }catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('806',x);}}
   return _k.apply(this,arguments);};}
- return {S,isit(){if(on())isit();},bol,on,topla,kes,mat,at,cizgi};
+ return {S,KQ,isit(){if(on())isit();},bol,on,topla,kes,mat,at,cizgi};
 })();
