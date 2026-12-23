@@ -120,7 +120,7 @@
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
-| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 27 |
+| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 29 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 26 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
@@ -821,5 +821,6 @@
 | `x/950_mobil_savas_hudu.js` | 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez. | 1 |
 | `x/951_savas_renk_dili.js` | 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır. | 2 |
 | `x/952_akilli_etkilesim.js` | 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç. | 2 |
-| `x/980_iscilik.js` | 980 · İşçilik: mahzende birim küp, silindir ve küreden kurulu kalan ne varsa taş ustasının elinden geçer. | 14 |
-| `x/981_ganimet_yuz.js` | 981 · Ganimetin yüzü: sandık, yerdeki eşya, kurumaya başlayan kan ve kat sonu özeti. | 10 |
+| `x/980_iscilik.js` | 980 · İşçilik: mahzende birim küp, silindir ve küreden kurulu kalan ne varsa taş ustasının elinden geçer. | 18 |
+| `x/981_ganimet_yuz.js` | 981 · Ganimetin yüzü: sandık, yerdeki eşya, kurumaya başlayan kan ve kat sonu özeti. | 12 |
+| `x/982_arayuz_ince.js` | 982 · Arayüzde ince işçilik. | 8 |

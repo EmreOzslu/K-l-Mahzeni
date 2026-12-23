@@ -97,7 +97,7 @@ const PAL29={guard:[[0x3a3e48,0x5a5a62],[0x30343c,0x6a6a72],[0x403830,0x5a5048]]
 const JOBCOL29={vaiz:[0x24222a,0x18161c],mumin:[0x3a3a42,0x2a2a30],konsey:[0x2a3a5a,0x1e2a40],tellal:[0x7a2a1a,0],avci:[0x4a3a2a,0x3a2e22],deger:[0x4a2a4a,0],katip:[0x2a3a5a,0],sig:[0x2e2a26,0x1e1a16],kacak:[0x223038,0x1a2228],ebe:[0x6a5a5a,0x4a3a3a],asci:[0x8a7a62,0],garson:[0x7a4a3a,0]};
 function mk29(row,i){const[n,t,kind,home,job,org,mot,sta,trait,g]=row;const o={h29:1,i:1000+i,n,title:t,kind,home,job,org,mot,sta,trait,g,x:30,z:38,tx:0,tz:0,st:'idle',t:0,spd:1,ph:hash2(i,7,29)*6,stuck:0,acc:0,lod:0,
   rig:null,root:null,seg:-1,m:'new',path:null,pi:0,gx:0,gz:0,hid:false,vis:false,a:'idle',fx:0,fz:0,pl:'',seat:-1,chat:null,k:0,ji:0,cd:0,dw:0,carry:0,sit:0,nm28b:n,nm28:n};
- o.spd=(kind==='kid'?1.35:job==='yasli'?.7:kind==='guard'?1.2:1.1)*(.92+hash2(i,5,3)*.16);return o;}
+ o.spd=(kind==='kid'?1.35:job==='yasli'?.7:kind==='guard'?1.2:1.1)*(.84+hash2(i,5,3)*.32);return o;}
 function init29(){if(HK29.list.length)return;const cnt={};HALK29.forEach((row,i)=>{const o=mk29(row,i);o.ji=cnt[o.job]=(cnt[o.job]||0);cnt[o.job]++;o.k=i;HK29.list.push(o);HK29.by[o.n]=o;});}
 /* iskelet: buildRig + parça birleştirme (≈7 çağrı) */
 function mat29(){if(!HK29.mat){const SM=typeof HIGH!=='undefined'&&HIGH?THREE.MeshStandardMaterial:THREE.MeshLambertMaterial;const o={vertexColors:true,color:0xd8d0c4};if(TEX&&TEX.grime)o.map=TEX.grime;if(HIGH){o.roughness=.9;o.metalness=0;}HK29.mat=new SM(o);}return HK29.mat;}
@@ -109,16 +109,19 @@ function merge29(g){const ms=g.children.filter(c=>c.isMesh&&c.geometry&&c.materi
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('color',new THREE.BufferAttribute(col,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));G.computeBoundingSphere();
  const M=new THREE.Mesh(G,mat29());M.userData.k29=1;for(const m of ms)g.remove(m);g.add(M);}
 function rig29(o){if(o.rig)return;const L=PAL29[o.kind]||PAL29.work,p=JOBCOL29[o.job]||L[o.k%L.length];
- const skin=[0xc89a78,0xb08060,0xd8b090,0x9a7050,0xc8a080][o.k%5];
+ const skin=[0xc89a78,0xb08060,0xd8b090,0x9a7050,0xc8a080,0x8a5c40,0xe0bc9c][o.k%7];
  const spec={rig:'hum',col:p[0],skin,eye:0x222222};
  if(o.kind==='guard'){spec.helm=o.job==='talim'?null:0x5a5a62;spec.pads=p[1]||0x6a6a72;}
  if(o.kind==='ref'||o.job==='vaiz'||o.job==='mumin'||o.job==='sig')spec.hood=p[1]||0x3a3430;
  if(o.job==='konsey'||o.job==='vaiz'||o.job==='sig'||o.job==='kacak')spec.cloak=p[1]||0x2a2a30;
  if(o.job==='avci')spec.pads=0x4a4038;
  if(o.g==='f'&&!spec.hood&&!spec.helm&&o.k%2)spec.hood=[0x6a4a3a,0x5a5a4a,0x7a6a5a,0x4a3a4a][o.k%4];
+ /* 980 · kılık çeşidi: giysi tonu, kemer, atkı/başlık ve omuz örtüsü kişiye göre (aynı işten iki kişi aynı görünmez); parçalar gövde kurucunun kendi parçaları */
+ if(o.kind!=='guard'&&!JOBCOL29[o.job]){const h=n=>hash2(o.k,n,29),c=new THREE.Color([0x5a4630,0x4a3a2a,0x3a4a3a,0x6a3a2a,0x46402e,0x34485a,0x5a3a56,0x7a6238,0x2e4a46,0x62584a][Math.floor(h(2)*10)]);c.multiplyScalar(.82+h(3)*.4);spec.col=c.getHex();
+  if(h(4)<.6)spec.beltC=[0x3a2616,0x5a3a20,0x241a12][Math.floor(h(5)*3)];if(!spec.cloak&&h(6)<.3)spec.cloak=[0x4a2a22,0x2a3a44,0x3e4430,0x54442c][Math.floor(h(7)*4)];if(!spec.hood&&o.g!=='f'&&h(8)<.22)spec.hood=[0x4a3a2a,0x3a4440,0x5a4a3a][Math.floor(h(9)*3)];}
  const r=buildRig(spec);
  try{for(const g of [r.chest,r.head,r.armL,r.armR,r.legL,r.legR,r.hips,r.body])if(g)merge29(g);}catch(e){console.warn('halk29 birleştirme',e);}
- const sc=(o.kind==='kid'?.66:o.g==='f'?.93:1)*(.95+hash2(o.k,11,2)*.1);r.root.scale.setScalar(sc);
+ const sc=(o.kind==='kid'?.66:o.g==='f'?.93:1)*(.95+hash2(o.k,11,2)*.1);{const en=o.job==='yasli'?.92:.93+hash2(o.k,7,5)*.2;r.root.scale.set(sc*en,sc,sc*en);}
  /* iş eşyası: sandık, olta, süpürge (tek çağrı, gerektiğinde görünür) */
  if(o.job==='hamal'||o.job==='odun'||o.job==='avci'||o.job==='otaci'||o.job==='multeci'||o.job==='garson'){if(!HK29.boxM)HK29.boxM=mkMat(0x6a4a2a);const b=new THREE.Mesh(RG.box,HK29.boxM);b.scale.set(.42,.3,.3);b.position.set(0,.22,.36);b.visible=false;r.chest.add(b);o.box=b;}
  if(o.job==='balik'||o.job==='supur'){if(!HK29.rodM)HK29.rodM=mkMat(0x5a3a26);const t=new THREE.Mesh(RG.cyl,HK29.rodM);t.scale.set(.025,o.job==='balik'?1.9:1.2,.025);t.position.set(0,-.1,o.job==='balik'?.7:.2);t.rotation.x=o.job==='balik'?1.15:.35;t.visible=false;r.handR.add(t);o.tool=t;}
