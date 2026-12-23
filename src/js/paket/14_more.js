@@ -105,7 +105,7 @@ function deathRecap(){const box=$('#deadO>div');if(!box)return;let r=box.querySe
  r.innerHTML=L.length?`<b>Son darbeler</b>${L.map(h=>`<div><span style="color:${ELC[h.el]||'#ddd'}">●</span>${esc(h.n)}<i style="width:${h.d/tot*100}%;background:${ELC[h.el]||'#c33'}"></i><u>${fmtN(h.d)}</u></div>`).join('')}<small>${({fire:'Ateş direncine bak.',cold:'Soğuk direncine bak.',light:'Yıldırım direncine bak.',phys:'Zırh ya da kaçınma işe yarar.'})[L[0].el]||''}</small>`:'';}
 /* ===== YENİ 10) CANLI DPS ===== */
 const DPS={w:[],v:0};
-{const _dh=dealHit;dealHit=function(e,s,mult,o){const h0=e&&!e.dead?e.hp:0;const r=_dh(e,s,mult,o);if(e&&h0>e.hp&&!(s&&s.cosm)){DPS.w.push([performance.now(),h0-Math.max(0,e.hp)]);}return r;};}
+{const _dh=dealHit;dealHit=function(e,s,mult,o){const h0=e&&!e.dead?e.hp:0;const r=_dh(e,s,YUM994(e,s,mult),o);if(e&&h0>e.hp&&!(s&&s.cosm)){DPS.w.push([performance.now(),h0-Math.max(0,e.hp)]);}return r;};}
 XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>4000)DPS.w.shift();const sum=DPS.w.reduce((a,b)=>a+b[1],0);DPS.v=DPS.w.length?sum/4:0;if(DPS.v>(P.dpsBest||0)&&DPS.w.length>6){P.dpsBest=Math.round(DPS.v);}xhud(dt);});
 /* ---------- kancalar ---------- */
 {const _ef3=enterFloor;enterFloor=function(f,s){const b=Z;_ef3(f,s);if(Z!==b&&inDungeon()){placeGrave();champRoll();}};}

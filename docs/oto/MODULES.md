@@ -875,3 +875,5 @@
 | `x/991_ganimet_yuz.js` | 991 · Ganimetin yüzü: sandık, yerdeki eşya, kurumaya başlayan kan ve kat sonu özeti. | 12 |
 | `x/992_arayuz_ince.js` | 992 · Arayüzde ince işçilik. | 8 |
 | `x/993_sahne.js` | 993 · Sahne tasarrufu: görüntü aynı, işlemci işi az. Yavaş telefonda kare süresinin yarısı, ekranda olmayan ya da hiç kımıldamayan | 6 |
+| `x/994_akis.js` | 994 · Akış: zaman, sarsıntı ve çarpanlar için ortak bütçe (Emre, 23 Ara: "ekstra mekanik yok, daha akan daha rahat"). | 3 |
+| `x/995_tempo.js` | 995 · Tempo: kat olaylarının ortak takvimi (Emre, 23 Ara). Yedi ayrı paket kendi meydan sunağını, on paket kendi bahsini koyuyordu; birbirlerini | 3 |

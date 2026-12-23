@@ -33,7 +33,7 @@ const ON={_:{},err:{},cf:0,
   const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
   let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
   let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
+  ON.mz=mult==null?1:mult;ON.me=e;ON.ms=s;/* 994: ilk çarpan */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
   if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}

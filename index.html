@@ -18836,7 +18836,7 @@ function deathRecap(){const box=$('#deadO>div');if(!box)return;let r=box.querySe
  r.innerHTML=L.length?`<b>Son darbeler</b>${L.map(h=>`<div><span style="color:${ELC[h.el]||'#ddd'}">●</span>${esc(h.n)}<i style="width:${h.d/tot*100}%;background:${ELC[h.el]||'#c33'}"></i><u>${fmtN(h.d)}</u></div>`).join('')}<small>${({fire:'Ateş direncine bak.',cold:'Soğuk direncine bak.',light:'Yıldırım direncine bak.',phys:'Zırh ya da kaçınma işe yarar.'})[L[0].el]||''}</small>`:'';}
 /* ===== YENİ 10) CANLI DPS ===== */
 const DPS={w:[],v:0};
-{const _dh=dealHit;dealHit=function(e,s,mult,o){const h0=e&&!e.dead?e.hp:0;const r=_dh(e,s,mult,o);if(e&&h0>e.hp&&!(s&&s.cosm)){DPS.w.push([performance.now(),h0-Math.max(0,e.hp)]);}return r;};}
+{const _dh=dealHit;dealHit=function(e,s,mult,o){const h0=e&&!e.dead?e.hp:0;const r=_dh(e,s,YUM994(e,s,mult),o);if(e&&h0>e.hp&&!(s&&s.cosm)){DPS.w.push([performance.now(),h0-Math.max(0,e.hp)]);}return r;};}
 XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>4000)DPS.w.shift();const sum=DPS.w.reduce((a,b)=>a+b[1],0);DPS.v=DPS.w.length?sum/4:0;if(DPS.v>(P.dpsBest||0)&&DPS.w.length>6){P.dpsBest=Math.round(DPS.v);}xhud(dt);});
 /* ---------- kancalar ---------- */
 {const _ef3=enterFloor;enterFloor=function(f,s){const b=Z;_ef3(f,s);if(Z!==b&&inDungeon()){placeGrave();champRoll();}};}
@@ -19698,6 +19698,8 @@ const POOLS=[];XTICK.push(dt=>{for(let i=POOLS.length-1;i>=0;i--){const p=POOLS[
 /*9 son nefes*/ let LBT=0;XTICK.push(dt=>{LBT-=dt;if(inDungeon()&&!P.dead&&P.hp<ST.maxHp*.15&&LBT<=0){LBT=60;hitstop(.6);P.ifr=1.5;BUFF.red=Math.max(BUFF.red||0,5);calcStats();bigMsg('SON NEFES','#ff4a4a');sfx('myth');document.body.classList.add('tstop');setTimeout(()=>document.body.classList.remove('tstop'),900);}});
 /*10 tutuşan düşman ölünce ateş yayar (domino)*/ {const _kd2=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead,ign=e&&e.ail&&e.ail.ign>0;_kd2(e,s,i);if(!e||w||!ign||!inDungeon())return;for(const o of Z.enemies)if(!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<3){o.ail.ign=Math.max(o.ail.ign||0,3);o.ail.ignD=Math.max(o.ail.ignD||0,(e.max||100)*.02);}fireBurst(e.x,.4,e.z,.6);};}
 /* ===== KAT OLAYLARI (her katta 1-3 tanesi) ===== */
+/* 766'nın az ama dayanıklı düşmanı zaten ×2,3'e kadar can taşır: olay çarpanı onun üstüne değil, yerine geçer (ikisi çarpılınca ×11'i buluyordu) */
+const kat21=(e,k)=>e.pay766>1?Math.max(1.25,k/Math.min(2.3,Math.pow(e.pay766,.8))):k;
 const FEV={
  /*11*/ altinFici(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;inter(z,p.x,p.z,'gbar','Altın Fıçı · kır',0x8f7148,function(){this.used=true;this.g.visible=false;sfx('break');for(let k=0;k<10;k++)after(k*.04,()=>dropGold(Math.round(R(15,30)*(1+z.alvl*.4)),p.x+R(-1.5,1.5),p.z+R(-1.5,1.5)));},g=>legacyProp533(g,'keg'));}},
  /*12*/ kurban(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'sac','Kurban Taşı · canının %15\'i',0xc01030,function(){this.used=true;P.hp=Math.max(1,P.hp-ST.maxHp*.15);const B=pick([{n:'Kan Gücü',st:{allMore:60}},{n:'Kan Hızı',st:{aspd:50,cspd:50,move:25}},{n:'Kan Derisi',st:{lifeP:50,allRes:20}}]);BUFF.sac={t:45,st:B.st};calcStats();bigMsg(B.n+' · 45 sn','#ff3a5a');sfx('myth');});},
@@ -19706,14 +19708,14 @@ const FEV={
  /*15*/ kosanSandik(z){const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'goblin',p.x,p.z,2,{});if(!e)return;e.gob=25;e.max*=4;e.hp=e.max;e.name='Koşan Sandık';e.chestRun=1;if(e.rig){const g=chestMesh(false);g.scale.setScalar(1.3);g.position.set(0,1.1,-.35);e.rig.root.add(g);}msg('<b style="color:#ffd040">Koşan Sandık</b> görüldü!');},
  /*16*/ totem(z){const p=rndSpot(z);if(!p)return;const it=inter(z,p.x,p.z,'totem','Öfke Totemi · yakınında kal',0xff6a20,function(){});it.totem=1;},
  /*17*/ dikenTuzak(z){for(let i=0;i<4;i++){const p=rndSpot(z);if(!p)continue;const g=new THREE.Group();g.position.set(p.x,0,p.z);for(let k=0;k<6;k++){const a=k/6*6.28;mesh(RG.cone,propMats().metal,g,Math.cos(a)*.4,.15,Math.sin(a)*.4,.08,.3,.08);}z.group.add(g);TRAPS.push({x:p.x,z:p.z,t:0,zz:z,g});}},
- /*18*/ kizilAy(z){after(1,()=>{if(Z!==z)return;for(const e of z.enemies)if(!e.dead&&!e.boss&&e.rar<2){e.rar=2;e.max*=2.5;e.hp=e.max;}z.redMoon=1;banner('● KIZIL AY','Bütün düşmanlar elit · ganimet 2 kat');document.body.classList.add('redmoon');});},
- /*19*/ uclu(z){z.keys3=0;for(let i=0;i<3;i++)after(2,()=>{const L=z.enemies.filter(e=>!e.dead&&!e.boss&&e.rar<2);if(!L.length)return;const e=pick(L);e.rar=2;e.max*=3;e.hp=e.max;e.keyHolder=1;e.name='Anahtar Taşıyıcı';});const p=rndSpot(z);if(p){const it=inter(z,p.x,p.z,'vault3','Üç Kilitli Kasa · 3 anahtar',0x7fe0ff,function(){if((z.keys3||0)<3){msg('Anahtar: '+(z.keys3||0)+'/3');return;}this.used=true;lidOpen&&lidOpen(this);sfx('chest');for(let k=0;k<4;k++)after(.2*k,()=>dropItem(makeGear(z.alvl+2,k?3:4),p.x+R(-1,1),p.z+R(.5,1.5)));if(chance(.1))after(1,()=>dropItem(makeMythic(z.alvl),p.x,p.z+1));},g=>{const c=chestMesh(false);c.scale.setScalar(1.6);g.add(c);});}msg('<b style="color:#7fe0ff">Üç Kilitli Kasa</b>: anahtar taşıyan 3 elit var');},
+ /*18*/ kizilAy(z){after(1,()=>{if(Z!==z)return;for(const e of z.enemies)if(!e.dead&&!e.boss&&e.rar<2){e.rar=2;e.max*=kat21(e,2.5);e.hp=e.max;}z.redMoon=1;banner('● KIZIL AY','Bütün düşmanlar elit · ganimet 2 kat');document.body.classList.add('redmoon');});},
+ /*19*/ uclu(z){z.keys3=0;for(let i=0;i<3;i++)after(2,()=>{const L=z.enemies.filter(e=>!e.dead&&!e.boss&&e.rar<2);if(!L.length)return;const e=pick(L);e.rar=2;e.max*=kat21(e,3);e.hp=e.max;e.keyHolder=1;e.name='Anahtar Taşıyıcı';});const p=rndSpot(z);if(p){const it=inter(z,p.x,p.z,'vault3','Üç Kilitli Kasa · 3 anahtar',0x7fe0ff,function(){if((z.keys3||0)<3){msg('Anahtar: '+(z.keys3||0)+'/3');return;}this.used=true;lidOpen&&lidOpen(this);sfx('chest');for(let k=0;k<4;k++)after(.2*k,()=>dropItem(makeGear(z.alvl+2,k?3:4),p.x+R(-1,1),p.z+R(.5,1.5)));if(chance(.1))after(1,()=>dropItem(makeMythic(z.alvl),p.x,p.z+1));},g=>{const c=chestMesh(false);c.scale.setScalar(1.6);g.add(c);});}msg('<b style="color:#7fe0ff">Üç Kilitli Kasa</b>: anahtar taşıyan 3 elit var');},
  /*20*/ lanetliKafatasi(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'skull','Lanetli Kafatası · al (20 sn\'de 25 öldür)',0x9aff40,function(){this.used=true;this.g.visible=false;z.skull={t:20,k:0};bigMsg('LANET BAŞLADI','#9aff40');sfx('phase');});},
  /*21*/ ozan(z){const p=rndSpot(z);if(!p)return;const rig=buildRig({rig:'skel',col:0xd8ccb0,eye:0x9aff40});rig.root.position.set(p.x,0,p.z);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});inter(z,p.x,p.z,'bard','İskelet Ozan · şarkı iste',0x9aff40,function(){this.used=true;say('İskelet Ozan',[pick(['♪ Kül yağar, kemik dans eder...','♪ Bir kahraman geçti buradan, kimse hatırlamaz...','♪ Ölüm geçici, şan kalıcı!'])],'#9aff40');buffOn('totem',60);bigMsg('OZAN ŞARKISI · 60 sn','#9aff40');},g=>{});},
  /*22*/ ejderha(z){after(R(8,20),()=>{if(Z!==z||P.dead)return;banner('♆ Ejderha geçiyor!','Ateş hattından kaç');sfx('roar');const a=R(0,6.28);const x0=P.x-Math.cos(a)*14,z0=P.z-Math.sin(a)*14;for(let k=0;k<10;k++)after(.6+k*.1,()=>{const t=k/9;const x=lerp(x0,P.x+Math.cos(a)*14,t),zz=lerp(z0,P.z+Math.sin(a)*14,t);tele({shape:'circle',x,z:zz,r:1.8,delay:.6,dmg:ST.maxHp*.2,el:'fire',own:'e',src:null,net:1,col:0xff5a1a,onRes:()=>{fireBurst(x,.5,zz,1.2);const s=uS();if(s)for(const e of Z.enemies)if(!e.dead&&Math.hypot(e.x-x,e.z-zz)<1.8)dealHit(e,Object.assign({},s,{call:1}),2,{});}});});});},
  /*23*/ kristal(z){const ps=[0,1,2].map(()=>rndSpot(z)).filter(Boolean);if(ps.length<3)return;const order=shuffle([0,1,2]);z.cr={i:0,order};const cols=[0xff3a3a,0x3aff6a,0x3a8aff];ps.forEach((p,i)=>inter(z,p.x,p.z,'cry','Kristal · sırayla dokun ('+['Kırmızı','Yeşil','Mavi'][i]+')',cols[i],function(){if(z.cr.done)return;if(z.cr.order[z.cr.i]===i){z.cr.i++;sfx('ui_tab');ringFx(p.x,p.z,cols[i],.3,1.6,.4);if(z.cr.i>=3){z.cr.done=1;bigMsg('BULMACA ÇÖZÜLDÜ','#fff');for(let k=0;k<3;k++)dropItem(makeGear(z.alvl+1,3),P.x+R(-1,1),P.z+1);gemGive();}}else{z.cr.i=0;sfx('ui_err');msg('Yanlış sıra! İpucu: '+z.cr.order.map(o=>['K','Y','M'][o]).join('').slice(0,1)+'...');}}));msg('<b>Kristal bulmacası</b>: 3 kristale doğru sırayla dokun');},
  /*24*/ gokkusagi(z){if(!chance(.25))return;after(2,()=>{if(Z!==z)return;EV.goblin(z,z.start.x+R(-4,4),z.start.z+R(-4,4));const e=z.enemies[z.enemies.length-1];if(e&&e.gob){e.rainbow=1;e.name='Gökkuşağı Goblini';e.max*=2;e.hp=e.max;}});},
- /*25*/ duello(z){after(4,()=>{if(Z!==z)return;const L=z.enemies.filter(e=>!e.dead&&e.champ);const e=L[0]||pick(z.enemies.filter(e=>!e.dead&&!e.boss));if(!e)return;e.duel=1;if(!e.champ){e.max*=5;e.hp=e.max;e.name='Meydan Okuyan '+(e.d.n);}msg(`<b style="color:#ff8a3a">⚔ ${esc(e.name)}</b> seni düelloya çağırıyor: yenersen 3 kat ganimet`);});},
+ /*25*/ duello(z){after(4,()=>{if(Z!==z)return;const L=z.enemies.filter(e=>!e.dead&&e.champ);const e=L[0]||pick(z.enemies.filter(e=>!e.dead&&!e.boss));if(!e)return;e.duel=1;if(!e.champ){e.max*=kat21(e,5);e.hp=e.max;e.name='Meydan Okuyan '+(e.d.n);}msg(`<b style="color:#ff8a3a">⚔ ${esc(e.name)}</b> seni düelloya çağırıyor: yenersen 3 kat ganimet`);});},
  /*26*/ hirsiz(z){after(5,()=>{if(Z!==z)return;const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'goblin',p.x,p.z,2,{});if(!e)return;e.gob=30;e.thief=1;e.name='Cüzdan Hırsızı';const st=Math.min(P.gold,Math.round(P.gold*.05));P.gold-=st;e.stolen=st;msg(`<b style="color:#ff6a6a">Cüzdan Hırsızı</b> ${st} altınını çaldı! Yakala, 2 katını al.`);sfx('coins');});},
  /*27*/ mantar(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;const g=new THREE.Group();g.position.set(p.x,0,p.z);legacyProp533(g,'pad');z.group.add(g);PADS.push({x:p.x,z:p.z,zz:z,cd:0,g});}},
  /*28*/ bombaBocek(z){after(1.5,()=>{if(Z!==z)return;for(let i=0;i<6;i++){const p=rndSpot(z);if(!p)continue;const e=spawnEnemy(z,ENEMY.bomber?'bomber':pick(ACTS[z.act].mobs),p.x,p.z,0,{});if(e){e.bug=1;e.name='Kül Böceği';e.max=Math.max(1,e.max*.3);e.hp=e.max;}}});}};
@@ -22883,7 +22885,7 @@ let OVK=0;{const _dh=dealHit;dealHit=function(e,s,m,o){if(!e||e.dead||OVK||P.lvl
 {const _dh=dealHit;dealHit=function(e,s,m,o){try{if(e&&!e.dead&&e.face!=null&&!e.boss){const ax=P.x-e.x,az=P.z-e.z,l=Math.hypot(ax,az)||1;const fx=Math.sin(e.face),fz=Math.cos(e.face);if((ax*fx+az*fz)/l<-.45){m=(m||1)*1.4;if(!(e.bsT>performance.now())){e.bsT=performance.now()+600;v5Float(e.x,e.z,'ARKADAN','#ffb070');}}}}catch(x){}return _dh.call(this,e,s,m,o);};}
 /* 4) Kritik zinciri: art arda kritikler şansı artırır; 5'te altın titreşim, 10'da kritik fırtınası */
 const CCH={n:0,t:0};{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){const r=_dn.apply(this,arguments);try{if(type!=='hurt'&&typeof v==='number'){const now=performance.now();if(crit){if(now-CCH.t>1500)CCH.n=0;CCH.n++;CCH.t=now;if(CCH.n===5){document.body.classList.add('cc5');setTimeout(()=>document.body.classList.remove('cc5'),400);sfx('crit');}if(CCH.n===10&&P.lvl>=35){buff('kfirtina',4,'Kritik Fırtınası','#ffd070');inv5Toast('KRİTİK FIRTINASI','4 sn kritik hasarı +%60','#ffd070');CCH.n=0;}}}}catch(e){}return r;};}
-{const _cs=calcStats;calcStats=function(){const r=_cs.apply(this,arguments);try{if(P.buff&&P.buff.kfirtina>0){ST.crit=(ST.crit||0)+25;ST.critM=(ST.critM||0)+60;}if(P.buff&&P.buff.ofke>0){ST.aspd*=1.6;ST.cspd=(ST.cspd||1)*1.6;ST.move*=1.15;ST.more.all*=1.25;}}catch(e){}return r;};}
+{const _cs=calcStats;calcStats=function(){const r=_cs.apply(this,arguments);try{if(P.buff&&P.buff.kfirtina>0){ST.crit=(ST.crit||0)+25;ST.critM=(ST.critM||1.5)+.6;/* çarpan (1,5 = %150): önce +60 yazıyordu, kritik ×61 vuruyor, Sv 35 üstünde patron tek darbede ölüyordu */}if(P.buff&&P.buff.ofke>0){ST.aspd*=1.6;ST.cspd=(ST.cspd||1)*1.6;ST.move*=1.15;ST.more.all*=1.25;}}catch(e){}return r;};}
 /* 5) Ruh emme: seçkin/boss ölünce ruh sana akar → kısa güç */
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&(e.rar>=2||e.boss||e.lord)){const sx=e.x,sz=e.z,col=e.boss||e.lord?0xffd070:0x9fe8ff;let k=0;const tk=()=>{k+=.06;if(k>=1||!P){if(P){buff(e.boss||e.lord?'ruhB':'ruhE',6,e.boss||e.lord?'Ruh Ziyafeti':'Ruh Emme','#9fe8ff');P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.08);flashFx(P.x,1.2,P.z,col,1.2,.3);sfx('drink');}return;}
   const x=lerp(sx,P.x,k*k),z=lerp(sz,P.z,k*k),y=1+Math.sin(k*Math.PI)*2.2;flashFx(x,y,z,col,.35,.18);requestAnimationFrame(tk);};setTimeout(tk,250);}}catch(x){}return r;};}
@@ -28218,7 +28220,7 @@ const ON={_:{},err:{},cf:0,
   const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
   let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
   let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
+  ON.mz=mult==null?1:mult;ON.me=e;ON.ms=s;/* 994: ilk çarpan */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
   if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
@@ -94835,6 +94837,70 @@ const SAHNE993=(()=>{
  {const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');if(!S.off&&d&&d.set&&d.configurable)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:d.enumerable,get:d.get,set(v){if(typeof v!=='boolean'||d.get.call(this)!==v)d.set.call(this,v);}});}
  return S;
 })();
+
+/* 994 · Akış: zaman, sarsıntı ve çarpanlar için ortak bütçe (Emre, 23 Ara: "ekstra mekanik yok, daha akan daha rahat").
+   Yirmiden fazla modül aynı vuruşta kendi duraklamasını, ağır çekimini ve sarsıntısını yazıyordu. Tek tek kısa, üst üste gelince dövüşün
+   %11–35'i yavaşlamış geçiyordu (sınama: tools/tests/ferah994.cjs, otomatik oyuncu). Hiçbir an silinmedi; yalnız sıraya girdiler.
+   • Ağır çekim: küçük anlar (kırılma, bitirici, kıl payı, nihai) ortak kovadan harcar; kova boşsa an görüntüsüyle geçer, zaman akar.
+     Büyük anlar (patron ölümü, diz çökme, kat lordu, ruhunla dönüş) tam oynar; iki büyük an arasında 5 sn. Takla ve yeni beceri küçük ağır çekimi keser.
+   • Duraklama: ilk temaslar tam ağırlığında, kalabalıkta art arda gelenler incelir.
+   • Kamera: küçük sarsıntılar toplamda .5'i, itişler .6'yı geçmez; büyükler eskisi gibi.
+   • YUM994: patron, seçkin ve bekçide bütün fırsat çarpanlarının (karşı vuruş ×2, zayıf nokta ×3, sersem, infaz ×4…) çarpımı ×4'e kadar aynen,
+     üstünün onda biri, en çok ×8. 729'un aynı işi yalnız ON kancasındakileri görüyordu; eski dealHit katmanları dışarıda kalıyor ve ×100'ü aşıyordu
+     (Vorh'un canının iki, üç katı tek vuruş). Tek başına her fırsat yazdığı kadar vurur.
+   Hasar dışında oynanış ve kayıt değişmez. Kapatma: ?c994=0 */
+const AKIS994=(()=>{
+ const AK=acik710(994),K={yav:.34,yavD:.09,dur:.15,durD:.085,buyuk:.55,ara:5000,son:1,tam:4,ust:8},S={k:K.yav,h:K.dur,sl:0,hs:0,b:-1e9,bh:-1e9,t:0,n:0,kis:0};
+ if(AK){
+  XTICK.push(()=>{const now=performance.now(),dr=Math.min(.05,Math.max(0,(now-S.t)/1000));S.t=now;S.k=Math.min(K.yav,S.k+dr*K.yavD);S.h=Math.min(K.dur,S.h+dr*K.durD);
+   {const e=Math.max(0,S.sl),a=SLOW-e;if(a>.004){S.n++;
+     if(SLOW>=K.buyuk){if(SLOW>=K.son||now-S.b>K.ara)S.b=now;else{SLOW=Math.max(e,.18);S.kis++;}}
+     else{const z=S.k<.07?0:Math.min(a,S.k);S.k-=z;if(z<a){SLOW=e+z;S.kis++;}}}}
+   {const e=Math.max(0,S.hs),a=HS-e;if(a>.002){
+     if(HS>=.25){if(now-S.bh>2500||HS>=.4)S.bh=now;else HS=Math.max(e,.1);}
+     else{const z=S.h<.012?0:Math.min(a,S.h);S.h-=z;if(z<a)HS=e+z;}}}
+   S.sl=SLOW;S.hs=HS;
+   const l=Math.hypot(cam.px,cam.pz);if(l>.6&&now-S.b>1500){cam.px*=.6/l;cam.pz*=.6/l;}});
+  const kes=t=>{if(SLOW>t&&performance.now()-S.b>1600)SLOW=S.sl=t;};
+  ON.add('roll',()=>kes(0),1e5,'akis994');ON.add('skill',()=>kes(.05),1e5,'akis994');
+  {const _s=shake;shake=function(a){if(a<.45&&SET.shake!==false&&cam.shake+a>.5)a=Math.max(0,.5-cam.shake);return a>0?_s.call(this,a):undefined;};}
+ }
+ return{AK,K,S};})();
+/* 14_more (en içteki dealHit katmanı) çağırır; ilk çarpanı ON (99zzzzzz_on) bırakır */
+function YUM994(e,s,m){if(!AKIS994.AK||!e||!s||!s.key||ON.me!==e||ON.ms!==s)return m;ON.me=null;if(!(e.boss||e.lord||e.mid||e.guard||e.rar>=2)||e.pvp!=null||!e.ail||!(ON.mz>0)||!(m>0))return m;
+ const K=AKIS994.K,k=m/ON.mz*EGRI729.durum(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
+
+/* 995 · Tempo: kat olaylarının ortak takvimi (Emre, 23 Ara). Yedi ayrı paket kendi meydan sunağını, on paket kendi bahsini koyuyordu; birbirlerini
+   bilmedikleri için aynı kata dört dalga sunağı ve dört bahis düşebiliyor, komşu kat boş kalıyordu. Kat kurulduktan sonra isteğe bağlı olaylar sayılır:
+   en çok iki meydan (dalga, arena, yarık) ve iki pazarlık (zar, kurban, heykel…); katta zaten büyük bir olay varsa (av, eski kat, devin sırtı, Diyar Bekçisi) tek meydan.
+   Kaldırılan olay borç yazılır; hiç olayı olmayan bir kata gelince borçtaki oraya konur (21_fun2 ve 910'un kendi kurucusuyla, katın tohumundan).
+   Hiçbir olay oyundan çıkmaz: en uzun süredir görmediğin kalır, yani her tür sırayla gelir. Görev, hikâye, sandık, dinlenme, anahtar, esir ve elle kurulu katlara dokunmaz.
+   Kat kurulumu ve tohum bozulmaz, yalnız fazlası kaldırılır. Aynı kata dönersen aynı olaylar durur. Ortak oyunda kapalı. Kayıt: P.tempo995. Kapatma: ?c995=0 */
+const TEMPO995=(()=>{
+ const AK=acik710(995),MEY=['w1altar','altar25','rit910','arena499','breach','skull'],PAZ=['bet5','dice','sac','statue25','relic25','totem','bard','w3seal','camp25'],
+  /* borcu geri koyabilen kurucular */KUR={rit910:'rituel910',skull:'lanetliKafatasi',dice:'zar',sac:'kurban',totem:'totem',bard:'ozan'};
+ if(AK)PERSIST.push('tempo995');
+ const buyuk=z=>!!(z.kapi955||z.donum268||(z.inter||[]).some(i=>i.kind==='iz954'||i.kind==='sirt972'));
+ const hash=(a,k)=>{let h=a|0;for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),0x01000193);h^=h>>>15;return(Math.imul(h,0x85ebca6b)>>>0)/4294967296;};
+ function kaldir(z,it){const i=z.inter.indexOf(it);if(i<0)return;z.inter.splice(i,1);it.used=true;it.hidden=true;if(it.g&&it.g.parent)it.g.parent.remove(it.g);
+  const y=o=>o&&Math.abs(o.x-it.x)<.05&&Math.abs((o.z==null?o.y:o.z)-it.z)<.05;
+  if(z.labels)z.labels=z.labels.filter(l=>!y(l));
+  if(it.kind==='breach'){z.lights=z.lights.filter(l=>!(l.c===0xb050ff&&Math.abs(l.x-it.x)<.05&&Math.abs(l.y===1&&l.z!=null?l.z-it.z:0)<.05));z.emit=z.emit.filter(o=>!(o.k==='breach'&&Math.abs(o.x-it.x)<.05&&Math.abs(o.z-it.z)<.05));}}
+ function kur(z){
+  if(!AK||!P||!z||z.kind!=='dungeon'||!realFloor(z)||z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.trial||z.eski955||z.ara940||z.kuyu||NET.on||!z.inter)return null;
+  const R=P.tempo995&&P.tempo995.s?P.tempo995:(P.tempo995={n:0,s:{},g:{}}),ff=z.ff||z.floor,ki=ff+':'+(z.seed|0),yeni=!R.g[ki];
+  const tut=(L,n)=>{const V=[...new Set(z.inter.filter(i=>!i.used&&L.includes(i.kind)).map(i=>i.kind))].filter(k=>!(k==='breach'&&z.mods&&z.mods.breach));if(!V.length)return[];
+   const sira=yeni?V.sort((a,b)=>(R.s[a]||0)-(R.s[b]||0)||hash(z.seed|0,a)-hash(z.seed|0,b)):V.sort((a,b)=>(R.g[ki].includes(b)?1:0)-(R.g[ki].includes(a)?1:0));
+   const kal=sira.slice(0,n);for(const it of z.inter.slice())if(!it.used&&V.includes(it.kind)&&!kal.includes(it.kind))kaldir(z,it);
+   if(yeni)for(const k of sira.slice(n)){const q=KUR[k]?k:MEY.includes(k)?'rit910':'sac';R.b=R.b||{};R.b[q]=Math.min(3,(R.b[q]||0)+1);}return kal;};
+  const b=buyuk(z)?1:0,A=tut(MEY,2-b),B=tut(PAZ,2);
+  /* uzun boş kat: borçtaki olaylardan biri buraya */
+  if(yeni&&!b&&!A.length&&!B.length&&ff>3&&!guestNet()){const D=Object.keys(R.b||{}).filter(k=>R.b[k]>0&&KUR[k]&&FEV[KUR[k]]).sort((x,y)=>(R.s[x]||0)-(R.s[y]||0)||hash(z.seed|0,x)-hash(z.seed|0,y));
+   for(const k of D){const g=Math.random;Math.random=KSF950.RNG(z.seed^0x995);try{FEV[KUR[k]](z);}finally{Math.random=g;}if(z.inter.some(i=>i.kind===k&&!i.used)){R.b[k]--;(MEY.includes(k)?A:B).push(k);break;}}}
+  if(yeni){R.n++;for(const k of A.concat(B))R.s[k]=R.n;R.g[ki]=A.concat(B);const T=Object.keys(R.g);if(T.length>12)delete R.g[T[0]];}
+  return z.tempo995={mey:A,paz:B,buyuk:b};}
+ if(AK)ON.add('floor',()=>{try{kur(Z);}catch(e){console.warn('995',e);}},-990,'tempo995');
+ return{MEY,PAZ,kur,buyuk};})();
 
 })();
 </script>
