@@ -399,6 +399,19 @@
         "tools/tests/p45_04_mobile.cjs",
         "docs/qa/p45-04-mobile.md"
       ]
+    },
+    "P45-04-NET": {
+      "agent": "codex",
+      "base": "b512585f8d8863bfd924a645886d96d63821fcc1",
+      "branch": "dot/p45-04-net",
+      "id": "dot-p45-04-net-20261223",
+      "paths": [
+        "src/js/ag/86_net10.js",
+        "src/js/ag/97_net10.js",
+        "src/js/ag/99zzzzzzzzzz_net18.js",
+        "tools/tests/p45_04_net.cjs",
+        "docs/qa/p45-04-net.md"
+      ]
     }
   },
   "version": 1
