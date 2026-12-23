@@ -14108,11 +14108,7 @@ class PSys{
   PSys.dirty(a.size,start,end);
   if(color)PSys.dirty(a.color,start*3,end*3);
  }
- emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1,readabilitySpark=false){
-  /* çağrıların bir kısmı renk listesi, onaltılık renk ya da eksik boy/ömür veriyor: NaN renk siyah kare çiziyor, NaN ömür parçacığı hiç göstermiyordu */
-  if(typeof col==='number')col=[(col>>16&255)/255,(col>>8&255)/255,(col&255)/255];else if(col&&typeof col[0]!=='number'&&Array.isArray(col[0]))col=pick(col);
-  if(!(size>0))size=size===0?0:.6;if(life!==life)life=1;
-  const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
+ emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1,readabilitySpark=false){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
   this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.baseAlpha[k]=readabilitySpark?-opacity:opacity;this.a[k]=opacity;this.syncSlots(k,k+1,true);
   if(life>0){
@@ -14147,6 +14143,11 @@ class PSys{
   this.geo.setDrawRange(0,0);
  }
 }
+/* çağrıların bir kısmı renk listesi, onaltılık renk ya da eksik boy/ömür veriyor: NaN renk siyah kare çiziyor, NaN ömür parçacığı hiç göstermiyordu.
+   emit'in kendi metni web paketleyicisinin (patch-game.mjs) çapası olduğundan süzgeç dışarıda. */
+{const _em=PSys.prototype.emit;PSys.prototype.emit=function(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity,spark){
+ if(typeof col==='number')col=[(col>>16&255)/255,(col>>8&255)/255,(col&255)/255];else if(col&&typeof col[0]!=='number'&&Array.isArray(col[0]))col=pick(col);
+ return _em.call(this,x,y,z,vx,vy,vz,life===life?life:1,size===0||size>0?size:.6,col,grav,drag,grow,opacity,spark);};}
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;
 const QF=LOW?.45:MID?.7:1,qn=n=>Math.max(1,Math.round(n*QF));
 const C_FIRE=[[1,.55,.15],[1,.75,.3],[1,.35,.08]],C_ICE=[[.6,.9,1],[.85,.97,1],[.4,.75,1]],C_LIT=[[1,.95,.5],[.8,.8,1],[1,1,.8]],C_BLOOD=[.45,.02,.02];
@@ -14156,7 +14157,7 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  PA.sparkCount=(PA.sparkCount||0)+limit;
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0,1,!!MOBILE);}}
 const GROUND_DUST_WHITE334=[1,1,1];
-function smoke(x,y,z,n,col,size=.7,life=.9,opacity=size===.7&&life===.9?.5:1){
+function smoke(x,y,z,n,col,size,life,opacity=1){
  if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=.11;}
  for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}

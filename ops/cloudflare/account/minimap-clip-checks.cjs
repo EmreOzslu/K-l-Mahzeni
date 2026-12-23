@@ -10,13 +10,11 @@ let b=a;
 for(const [old,now] of rules){assert.equal(b.split(old).length,2);b=b.replace(old,()=>now);}
 function run(source,options,steps){
  let seed=6601;const rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const stack=[],seen=[],counters={diamonds:0},ctx={canvas:{width:200,height:200},lineWidth:1,filter:'none',shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,globalCompositeOperation:'source-over',createRadialGradient(){return {addColorStop(){}};},clearRect(){},fillRect(){},strokeRect(){counters.diamonds++;},save(){stack.push([this.fillStyle,this.strokeStyle,this.lineWidth]);},restore(){[this.fillStyle,this.strokeStyle,this.lineWidth]=stack.pop();},
-  translate(){},rotate(){},beginPath(){},arc(){},fill(){},stroke(){},moveTo(){},lineTo(){},closePath(){},getTransform(){return {isIdentity:!options.transformed}},drawImage(){}};
- /* 700: harita zemini ayrı tuvallerde birikir; sahte belge yalnız o tuvalleri verir, işaret boyama denetimi aynı kalır */
- const tuval=()=>({width:0,height:0,getContext:()=>({createRadialGradient(){return {addColorStop(){}};},clearRect(){},fillRect(){},drawImage(){}})});
+ const stack=[],seen=[],counters={diamonds:0},ctx={canvas:{width:200,height:200},lineWidth:1,filter:'none',shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,globalCompositeOperation:'source-over',createRadialGradient(){return {addColorStop(){}};},clearRect(){},fillRect(){},drawImage(){},strokeRect(){counters.diamonds++;},save(){stack.push([this.fillStyle,this.strokeStyle,this.lineWidth]);},restore(){[this.fillStyle,this.strokeStyle,this.lineWidth]=stack.pop();},
+  translate(){},rotate(){},beginPath(){},arc(){},fill(){},stroke(){},moveTo(){},lineTo(){},closePath(){},getTransform(){return {isIdentity:!options.transformed}}};
  Object.assign(ctx,options);
  const W=98,H=90,inter=Array.from({length:155},(_,i)=>({kind:['portal','cchest','breach','shrine','chest'][i%5],x:rng()*W,z:rng()*H,used:i%13===0,hidden:i%19===0,well21:i%31===0}));
- const g={Z:{W,H,act:1,grid:new Uint8Array(W*H),seen:new Uint8Array(W*H).fill(1),inter:options.short?inter.slice(0,10):inter,enemies:[]},P:{},cam:{},dist:(x,z,a,b)=>Math.hypot(x-a,z-b),mmParty:()=>seen.push(ctx.fillStyle),mmX:()=>{},$:()=>({getContext:()=>ctx}),document:{createElement:tuval}};
+ const g={Z:{W,H,act:1,grid:new Uint8Array(W*H),seen:new Uint8Array(W*H).fill(1),inter:options.short?inter.slice(0,10):inter,enemies:[]},P:{},cam:{},dist:(x,z,a,b)=>Math.hypot(x-a,z-b),mmParty:()=>seen.push(ctx.fillStyle),mmX:()=>{},$:()=>({getContext:()=>ctx}),/* zemin katmanı önbellekte: kendi tuvaline çizilir, işaret boyasını etkilemez */document:{createElement:()=>({getContext:()=>({createRadialGradient:ctx.createRadialGradient,clearRect(){},fillRect(){},fillStyle:''})})}};
  vm.createContext(g);vm.runInContext(helper+'\n'+source,g);
  for(let i=0;i<steps;i++){g.P.x=7+rng()*(W-14);g.P.z=7+rng()*(H-14);g.P.face=rng()*6;g.cam.zoom=i%2?1:1.3;g.drawMap();}
  return {fills:seen,diamonds:counters.diamonds};
