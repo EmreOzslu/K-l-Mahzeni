@@ -2,8 +2,11 @@
 const WATER607=(()=>{
  let zone=null,goal=null,owner=null,last=0,px=0,pz=0,points=[],halo=null;
  const gold=0xffdc91,teal=0x87e9dc;
+ /* aynı soru, bütün belgeyi seçiciyle gezmeden: canlı listeler ve kimlikler */
+ const MD=document.getElementsByClassName('modal'),DG=document.getElementsByTagName('dialog'),el=id=>document.getElementById(id);
+ function acikVar(){let e;if(MD.length||el('cin27')||el('shipIntro176')||(e=el('rcO'))&&!e.classList.contains('hide')||(e=el('rcV'))&&!e.classList.contains('hide')||(e=el('map114'))&&e.classList.contains('on')||(e=el('rest457'))&&e.classList.contains('on'))return true;for(const d of DG)if(d.open)return true;return false;}
  let katT=-1e9,kat=false;/* belge taraması 120 ms'de bir: hem halka hem harita sorar */
- function katman(){const n=performance.now();if(n-katT>120){katT=n;kat=!!document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');}return kat;}
+ function katman(){const n=performance.now();if(n-katT>120){katT=n;kat=acikVar();}return kat;}
  function active(){
   return MODE==='play'&&!!Z&&!!P&&!P.dead&&!PANEL&&!BOON_OPEN&&!document.hidden&&
    !PRO10.on&&!PRO10.intro&&!IN27.on&&!(DLG.on&&!dlgPassive146())&&

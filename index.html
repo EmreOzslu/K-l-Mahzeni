@@ -24629,7 +24629,8 @@ function sT9(){if(!document.body.classList.contains('mh9'))return;const t=$('#sT
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{sT9();llFit();}catch(e){}return r;};}
 setInterval(sT9,1500);setTimeout(sT9,400);
 /* savaş tuşlarının üstüne düşen dünya etiketleri soluklaşır */
-setInterval(()=>{if(!document.body.classList.contains('mh9'))return;const E=document.querySelectorAll('#labels .lbl');if(!E.length)return;let top=1e9,left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;top=Math.min(top,r.top);left=Math.min(left,r.left);}
+const TK80={t:-1e9,w:0,h:0,top:1e9,left:1e9};
+setInterval(()=>{if(!document.body.classList.contains('mh9'))return;const E=document.querySelectorAll('#labels .lbl');if(!E.length)return;/* tuşların yeri saniyede bir okunur (yerleşim değişince hemen) */const nw=performance.now();if(nw-TK80.t>1000||TK80.w!==innerWidth||TK80.h!==innerHeight){TK80.t=nw;TK80.w=innerWidth;TK80.h=innerHeight;TK80.top=TK80.left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;TK80.top=Math.min(TK80.top,r.top);TK80.left=Math.min(TK80.left,r.left);}}const top=TK80.top,left=TK80.left;
  /* önce hepsi okunur, sonra yalnız değişen yazılır: aralarda yerleşim yeniden hesaplanmaz */const V=[];for(const l of E){const r=l.getBoundingClientRect();V.push(r.right>left-10&&r.bottom>top-10);}
  for(let i=0;i<V.length;i++)if(E[i].classList.contains('dim9')!==V[i])E[i].classList.toggle('dim9',V[i]);},250);
 /* mobil bildirim şeridi: satırlar yavaş akar, ~10 sn kalır, üstte yumuşakça silinir */
@@ -35201,10 +35202,14 @@ function suOk71(o){if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||Array.isArr
  const lm=o.userData.lm71!=null?o.userData.lm71:o.layers.mask;if(!(lm&camera.layers.mask))return false;
  return _sm71.setFromMatrix4(o.matrixWorld).determinant()>0;}
 function suRestore71(o){if(o.userData.lm71!=null){o.layers.mask=o.userData.lm71;delete o.userData.lm71;}}
-function suOff71(){for(const o of SU71.hid)suRestore71(o);SU71.hid.clear();for(const k of SU71.keys.values()){if(k.im.parent)k.im.parent.remove(k.im);k.im.dispose();}SU71.keys.clear();SU71.on=0;}
+function suOff71(){for(const o of SU71.hid)suRestore71(o);SU71.hid.clear();for(const k of SU71.keys.values()){if(k.im.parent)k.im.parent.remove(k.im);k.im.dispose();}SU71.keys.clear();SU71.on=0;SU71.is=null;}
 /* aday listesini yeniden kur (0,5 sn'de bir; kare başına değil) */
-function suBuild71(){const map=new Map();for(const e of Z.enemies){if(e.dead)continue;const r=suRoot71(e);if(!r)continue;
-  r.updateMatrixWorld(true);r.traverse(o=>{if(!suOk71(o))return;const k=o.geometry.uuid+'|'+o.material.uuid;let a=map.get(k);if(!a)map.set(k,a=[]);a.push(o);});}
+/* aday toplama karelere bölünür: kare başına 6 düşman (eskiden yarım saniyede bir hepsi tek karede) */
+function suTopla71(){const J=SU71.is;if(!J)return;let n=0;while(J.i<J.L.length&&n<6){const e=J.L[J.i++];if(e.dead)continue;const r=suRoot71(e);if(!r)continue;n++;
+  r.updateMatrixWorld(true);r.traverse(o=>{if(!suOk71(o))return;const k=o.geometry.uuid+'|'+o.material.uuid;let a=J.map.get(k);if(!a)J.map.set(k,a=[]);a.push([o,e]);});}
+ if(J.i>=J.L.length){SU71.is=null;suBuild71(J.map);}}
+function suBuild71(M){if(!M){/* yükleme kartı: hepsi bir kerede */SU71.is={L:Z.enemies.slice(),i:0,map:new Map()};while(SU71.is)suTopla71();return;}
+ const map=new Map();for(const [k,l] of M){const a=[];for(const [o,e] of l)if(!e.dead&&suRoot71(e)&&o.material&&k===o.geometry.uuid+'|'+o.material.uuid)a.push(o);if(a.length)map.set(k,a);}
  const keep=new Set();
  for(const [k,list] of map){if(list.length<4)continue;let s=SU71.keys.get(k);
   if(!s||s.cap<list.length){if(s){if(s.im.parent)s.im.parent.remove(s.im);s.im.dispose();}let cap=8;while(cap<list.length)cap*=2;
@@ -35221,12 +35226,13 @@ scene.onBeforeRender=function(){if(!SU71.on||SU71.done===SU71.f)return;SU71.done
   for(const o of s.list){if(!suVis71(o))continue;if(o.userData.lm71==null){o.userData.lm71=o.layers.mask;SU71.hid.add(o);}o.layers.mask=0;o.matrixWorld.toArray(arr,n*16);n++;}
   s.im.count=n;s.im.instanceMatrix.needsUpdate=true;n0+=n;}
  SU71.live=n0;};
-XTICK.push(dt=>{if((SU71.t-=dt)>0)return;SU71.t=.5;
+XTICK.push(dt=>{if(SU71.is){if(SU71.on&&SU71.z===Z)try{suTopla71();}catch(e){console.warn('suru71',e);suOff71();SET.suru71=false;}else SU71.is=null;}
+ if((SU71.t-=dt)>0)return;SU71.t=.5;
  const ok=SET.suru71!==false&&typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind!=='town'&&Z.enemies;
  let n=0;if(ok)for(const e of Z.enemies)if(!e.dead)n++;
  if(SU71.on&&(!ok||n<16||SU71.z!==Z)){suOff71();return;}
  if(!SU71.on&&ok&&n>=24){SU71.on=1;SU71.z=Z;}
- if(SU71.on)try{suBuild71();}catch(e){console.warn('suru71',e);suOff71();SET.suru71=false;}});
+ if(SU71.on&&!SU71.is)SU71.is={L:Z.enemies.slice(),i:0,map:new Map()};});
 
 /* ================= VARLIK72 · Atölye varlıkları: oyun içi kayıt defteri (Varlık Atölyesi · 73_atolye ile tasarlanan .kmvarlik.json) =================
  Kaynaklar: (1) depo: assets/varlik/index.json → listelenen dosyalar (tools/varlik.py ekler); (2) bu cihaz: atölyede "Oyunda dene" denen taslaklar.
@@ -75377,8 +75383,11 @@ const BTN606=(()=>{
 const WATER607=(()=>{
  let zone=null,goal=null,owner=null,last=0,px=0,pz=0,points=[],halo=null;
  const gold=0xffdc91,teal=0x87e9dc;
+ /* aynı soru, bütün belgeyi seçiciyle gezmeden: canlı listeler ve kimlikler */
+ const MD=document.getElementsByClassName('modal'),DG=document.getElementsByTagName('dialog'),el=id=>document.getElementById(id);
+ function acikVar(){let e;if(MD.length||el('cin27')||el('shipIntro176')||(e=el('rcO'))&&!e.classList.contains('hide')||(e=el('rcV'))&&!e.classList.contains('hide')||(e=el('map114'))&&e.classList.contains('on')||(e=el('rest457'))&&e.classList.contains('on'))return true;for(const d of DG)if(d.open)return true;return false;}
  let katT=-1e9,kat=false;/* belge taraması 120 ms'de bir: hem halka hem harita sorar */
- function katman(){const n=performance.now();if(n-katT>120){katT=n;kat=!!document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');}return kat;}
+ function katman(){const n=performance.now();if(n-katT>120){katT=n;kat=acikVar();}return kat;}
  function active(){
   return MODE==='play'&&!!Z&&!!P&&!P.dead&&!PANEL&&!BOON_OPEN&&!document.hidden&&
    !PRO10.on&&!PRO10.intro&&!IN27.on&&!(DLG.on&&!dlgPassive146())&&
@@ -87256,7 +87265,8 @@ const OKU772=(()=>{
   m.onBeforeCompile.kr628=1;if(prev&&prev.y671)m.onBeforeCompile.y671=prev.y671;
   m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|kr628d772';};m.needsUpdate=true;};}
  /* karakter modeli geç yüklenir ya da malzemesi sonradan değişir: kare başına bir düşman yeniden taranır */
- let sr=0;function tara(){const E=Z.enemies;if(!E.length)return;const e=E[sr++%E.length];if(e&&!e.dead&&!e.gone&&e.rig)kenarE628(e);}
+ let sr=0;function tara(){const E=Z.enemies;if(!E.length)return;const e=E[sr++%E.length];if(!e||e.dead||e.gone||!e.rig)return;/* yeni malzeme yoksa kahramanın bütün ağacı boşuna gezilmez */
+  const p=G671.pr===P.rig?G671.ps:null;let y=!p;if(p)e.rig.root.traverse(o=>{if(y||!o.isMesh||!o.material)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(!KR628.set.has(m)&&!p.has(m)&&(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial)){y=true;break;}});if(y)kenarE628(e);}
  let gv=-1;function govde(){const v=on('govde772')?1:0;if(v===gv)return;gv=v;U.dol.value=v?.62:0;U.rim.value.copy(v?RIM:KR628.u.value);}
  /* --- ayak izi --- */
  const N=64,o4=new THREE.Matrix4(),RENK={gor:[.93,.27,.13],uyku:[.62,.56,.47],secki:[1,.74,.2],buz:[.2,.7,1],ates:[1,.42,.06],simsek:[.66,.38,1],sersem:[.95,.86,.42]};
@@ -96795,6 +96805,50 @@ function pumpBackgroundAudio45(){
  if(SESQ1005.head===SESQ1005.q.length){SESQ1005.q.length=0;SESQ1005.head=0;}
 }
 {const native=sndDecode10;sndDecode10=function(){const owner=this,args=arguments;return queueBackgroundAudio45(()=>native.apply(owner,args));};}
+
+/* 1010 · Kalabalıkta işlemci yükü (V10-A1). Görüntü ve oynanış değişmez; yalnız aynı sonucu veren gereksiz iş kalkar.
+   · Kemik dokusu: three r147 her iskelet için her karede tam doku yüklemesi yapar (4 pixelStorei + 4 texParameteri + kare doku). İlk yüklemeden sonra
+     yalnız kullanılan satırlar tek texSubImage2D ile yazılır.
+   · pixelStorei: aynı değeri yeniden yazan çağrı sürücüye gitmez.
+   · Kemik ağacı: tek ağa birleşmiş düşmanın (760) kemiklerinde çizilecek hiçbir şey yoktur; three yine de ana ve gölge geçişinde hepsini gezer.
+     Yalnız çizim süresince gizlenir, matrisler ondan önce hesaplanmıştır; oyun kodu kemikleri hep görünür bulur.
+   Kapatma: ?c1010=0 · __km1010(açık) */
+const KALABALIK1010=(()=>{
+ const S={off:/[?&]c1010=0\b/.test(location.search),on:true,dok:0,tam:0,ps:0,gizli:0,err:null};
+ if(S.off||typeof renderer==='undefined'||!renderer)return S;
+ const gl=renderer.getContext(),W2=renderer.capabilities.isWebGL2,PR=renderer.properties;
+ /* --- pixelStorei --- */
+ const D=new Map([[37440,false],[37441,false],[3317,4],[37443,37444]]),ps0=gl.pixelStorei;/* WebGL başlangıç değerleri */
+ gl.pixelStorei=function(k,v){if(S.on&&D.has(k)&&D.get(k)===v){S.ps++;return;}ps0.call(this,k,v);if(D.has(k))D.set(k,v);};
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{D.set(37440,false);D.set(37441,false);D.set(3317,4);D.set(37443,37444);},true);
+ /* --- kemik dokusu --- */
+ const SK=THREE.Skeleton.prototype,u0=SK.update;
+ SK.update=function(){const T=this.boneTexture;if(!T||!S.on||!W2)return u0.apply(this,arguments);
+  const p=PR.get(T),src=T.source,q=src&&PR.get(src),im=T.image;
+  if(!p.__webglTexture||p.__version!==T.version||!q||q.__version!==src.version||im.data!==this.boneMatrices||T.type!==THREE.FloatType||T.format!==THREE.RGBAFormat||gl.isContextLost()){S.tam++;return u0.apply(this,arguments);}
+  this.boneTexture=null;try{u0.apply(this,arguments);}finally{this.boneTexture=T;}
+  renderer.state.bindTexture(3553,p.__webglTexture);gl.pixelStorei(37440,false);gl.pixelStorei(37441,false);gl.pixelStorei(3317,4);gl.pixelStorei(37443,0);
+  gl.texSubImage2D(3553,0,0,0,im.width,Math.min(im.height,Math.ceil(this.bones.length*4/im.width)),6408,5126,im.data);S.dok++;};
+ /* --- kemik ağacı --- */
+ const O=THREE.Object3D.prototype,ad=O.add;
+ O.add=function(){for(let p=this;p;p=p.parent)if(p._k1010)p._k1010=null;return ad.apply(this,arguments);};
+ const cizilir=o=>{if(o.isMesh||o.isSprite||o.isPoints||o.isLine||o.isLight||o.isLOD)return true;for(const c of o.children)if(cizilir(c))return true;return false;};
+ /* çizilecek şey taşımayan en büyük dallar (elinde silah varsa yalnız o kol gezilir) */
+ const dal=(o,L)=>{for(const c of o.children){if(!cizilir(c))L.push(c);else if(c.children.length)dal(c,L);}};
+ const G=[];
+ function gizle(){if(!S.on||G.length||MODE!=='play'||!Z||!Z.enemies)return;
+  for(const e of Z.enemies){const r=e.rig,R=r&&r.root;if(!R||!r.y760||!R.visible)continue;let L=R._k1010;
+   if(!L){L=[];dal(R,L);R._k1010=L;}
+   for(let i=0;i<L.length;i++){const c=L[i];if(c.visible){c.visible=false;G.push(c);}}}
+  S.gizli=G.length;}
+ const ac=()=>{for(let i=0;i<G.length;i++)G[i].visible=true;G.length=0;};
+ {const b=scene.onBeforeRender,a=scene.onAfterRender;
+  scene.onBeforeRender=function(){const r=b.apply(this,arguments);try{gizle();}catch(x){ac();if(!S.err){S.err=String(x);console.warn('1010',x);}}return r;};
+  scene.onAfterRender=function(){ac();return a.apply(this,arguments);};
+  const _r=render;render=function(){try{return _r.apply(this,arguments);}finally{if(G.length)ac();}};}
+ window.__km1010=v=>{if(v!=null)S.on=!!v;return{on:S.on,dok:S.dok,tam:S.tam,ps:S.ps,gizli:S.gizli,err:S.err};};
+ return S;
+})();
 
 })();
 </script>
