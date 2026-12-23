@@ -6,7 +6,7 @@
                Kat kurulurken kimlik tohumdan gelir, sonra eski değerine döner.
    Kimlik: oda koduna bağlı, sekme başına kalıcı kimlik (cid733). 81_online ve 12b_room bu işlevleri çağırır. Kapatma: ?c733=0 */
 const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid733';
- const H=new Map();const pay=new Map();
+ const H=new Map();const pay=new Map();let waterIntent=()=>false;
  const sil=()=>{const n=Date.now();for(const[c,s]of H)if(s.t<n){H.delete(c);pay.delete(s.pid);}};
  const bos=()=>{sil();return[1,2,3].find(i=>!NET.peers.some(q=>q.pid===i)&&![...H.values()].some(s=>s.pid===i))||-1;};
  function al(cid){sil();const s=AK&&H.get(cid);if(s){H.delete(cid);s.don=1;return s.pid;}return AK?bos():([1,2,3].find(i=>!NET.peers.some(q=>q.pid===i))||-1);}
@@ -25,7 +25,8 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
   {const _w=w5Dress;w5Dress=function(z){return z&&z.seed?seeded(z.seed+5,()=>_w(z)):_w(z);};ON.add('floor',()=>{if(NET.on&&Z&&!Z.w5&&Z.kind==='dungeon')try{w5Dress(Z);}catch(e){}},-140,'koltuk733');}
   /* The host publishes only existing gate state; the guest never creates a lord,
      an interactive bossdoor, an arena or any reward. Its route is local to its position. */
-  {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null,reactionPending=null,reactionZone=null,reactionSeq=0,reactionSig='',reactionPacket=null;
+  {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null,reactionPending=null,reactionZone=null,reactionSeq=0,reactionSig='',reactionPacket=null,waterOffer=null;
+   let waterOffers=new WeakMap(),waterSent=new WeakMap();
    const validPoint=(z,a)=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<z.W&&a[1]>=0&&a[1]<z.H;
    function gateState(){const z=Z,l=z?.lord;if(!z||z.kind!=='dungeon')return null;
     if(!l||l.dead||z.lordArena)return {zone:zoneKey(z),phase:'none'};
@@ -42,8 +43,10 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
    }
    function syncPool(peer){if(!NET.on||!NET.host||!Z||Z.kind!=='dungeon'||(!peer&&poolZone===Z))return;
     const data=TEP764.partyLayout(Z);if(!data)return;
-    const m={k:'pool733',zone:zoneKey(),seq:++poolSeq,...data};if(poolZone!==Z){poolZone=Z;bcast(m);}
-    else if(peer)sendP(peer,m);
+    const m={k:'pool733',zone:zoneKey(),seq:++poolSeq,waterIntent:1,...data};
+    const offer=q=>waterOffers.set(q,{z:Z,seq:m.seq,last:-Infinity});
+    if(poolZone!==Z){poolZone=Z;for(const q of NET.peers)if(q.open)offer(q);bcast(m);}
+    else if(peer){offer(peer);sendP(peer,m);}
    }
    function receivePool(p,m){if(!guestNet()||p!==NET.peers[0]||!p.open||typeof m.zone!=='string'||!Number.isSafeInteger(m.seq)||m.seq<1||
       (m.zone!==zoneKey()&&m.zone!==NET.hostKey)||!TEP764.partyLayoutValid(m.zone===zoneKey()?Z:null,m))return;
@@ -53,6 +56,31 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
    function applyPool(){const m=poolPending;if(!m||!guestNet()||m.peer!==NET.peers[0]||m.zone!==zoneKey()||Z.kind!=='dungeon')return;
     if(TEP764.S.z!==Z||!TEP764.S.m)return;
     poolPending=null;TEP764.partyApply(Z,m);
+    if(Z.partySync764&&(!waterOffer||waterOffer.peer!==m.peer||waterOffer.z!==Z||m.seq>waterOffer.seq))
+      waterOffer=m.waterIntent===1?{peer:m.peer,z:Z,seq:m.seq}:null;
+   }
+   // This is a near-water interaction, not proof of a combat hit. Remote
+   // positions are the existing peer pose protocol, not a server attestation.
+   const waterNear=(x,y,b)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<Z.W&&y<Z.H&&
+    cellAt(Z,Math.floor(x),Math.floor(y))===0&&Math.hypot(x-b.x,y-b.z)<2&&losClear(x,y,b.x,b.z);
+   waterIntent=b=>{
+    const p=NET.peers[0],m=waterOffer;
+    if(!guestNet()||!m||m.peer!==p||m.z!==Z||!p?.open||p.gone||!P||P.dead||b?.k!=='su'||b.dead||
+       !Z.partySync764||!waterNear(P.x,P.z,b))return false;
+    const now=performance.now(),last=waterSent.get(b);
+    if(last==null||now-last>=500){waterSent.set(b,now);sendP(p,{k:'water733',zone:zoneKey(),layout:m.seq,jar:[b.x,b.z,'su']});}
+    return true; // wait for host reaction; no speculative local break
+   };
+   function receiveWater(p,m){
+    if(!NET.on||!NET.host||!p||!NET.peers.includes(p)||!p.open||p.gone||!Number.isInteger(p.pid)||p.pid<1||p.pid>3||!Z||Z.kind!=='dungeon'||
+       Object.keys(m).sort().join(',')!=='jar,k,layout,zone'||m.zone!==zoneKey()||!Number.isSafeInteger(m.layout)||
+       !Array.isArray(m.jar)||m.jar.length!==3||m.jar[2]!=='su'||!m.jar.slice(0,2).every(Number.isFinite))return;
+    const o=waterOffers.get(p),r=NET.remote[p.pid],now=performance.now();
+    if(!o||o.z!==Z||o.seq!==m.layout||!r||r.via!==p||r.i!==p.pid||r.zk!==m.zone||r.alive!==true||r.dead||
+       !Number.isFinite(r.t)||now-r.t<0||now-r.t>1000||now-o.last<150)return;
+    o.last=now;const b=Z.brk.find(b=>b.kind==='testi764'&&b.k==='su'&&!b.dead&&b.x===m.jar[0]&&b.z===m.jar[1]);
+    if(!b||!waterNear(r.tx,r.tz,b))return;
+    TEP764.partyWater(Z,b);
    }
    function syncReaction(peer){if(!NET.on||!NET.host||!NET.peers.some(p=>p.open)||!Z||Z.kind!=='dungeon')return;
     const data=TEP764.partyReaction(Z);if(!data)return;
@@ -102,7 +130,7 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
     }
    }
    const _open=onPeerOpen;onPeerOpen=function(p){const r=_open.apply(this,arguments);syncGate(p);syncPool(p);syncReaction(p);return r;};
-   const _nr=netRecv;netRecv=function(p,m){if(m?.k==='gate733'){receiveGate(p,m);return;}if(m?.k==='pool733'){receivePool(p,m);return;}if(m?.k==='react733'){receiveReaction(p,m);return;}return _nr.apply(this,arguments);};
+   const _nr=netRecv;netRecv=function(p,m){if(m?.k==='water733'){receiveWater(p,m);return;}if(m?.k==='gate733'){receiveGate(p,m);return;}if(m?.k==='pool733'){receivePool(p,m);return;}if(m?.k==='react733'){receiveReaction(p,m);return;}return _nr.apply(this,arguments);};
    const _ng=navGoal11;navGoal11=function(z){if(guestNet()&&z===Z){applyGate();applyPool();applyReaction();const m=z.partyGate733;
      if(m?.peer===NET.peers[0]&&m.zone===zoneKey(z)&&m.phase!=='none'){
       if(!m.target||!P||P.dead)return null;
@@ -116,7 +144,7 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
      }}return _ng.apply(this,arguments);};
    XTICK.push(()=>{if(NET.on&&NET.host){const now=performance.now();if(now-lastGate>=250){lastGate=now;syncGate();syncPool();syncReaction();}}
     else{if(pending||preview)applyGate();if(poolPending)applyPool();if(reactionPending)applyReaction();}});
-   const _leave=netLeave;netLeave=function(){pending=null;poolPending=null;poolZone=null;routeMemo=null;reactionPending=null;reactionZone=null;reactionSig='';reactionPacket=null;removePreview();sig='';packet=null;return _leave.apply(this,arguments);};
+   const _leave=netLeave;netLeave=function(){pending=null;poolPending=null;poolZone=null;routeMemo=null;reactionPending=null;reactionZone=null;reactionSig='';reactionPacket=null;waterOffer=null;waterOffers=new WeakMap();waterSent=new WeakMap();removePreview();sig='';packet=null;return _leave.apply(this,arguments);};
   }
   const _pg=peerGone;peerGone=function(p){if(p&&!p.gone)tut(p);return _pg.apply(this,arguments);};
   const _nl=netLeave;netLeave=function(){H.clear();pay.clear();return _nl.apply(this,arguments);};
@@ -126,7 +154,7 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
   const kac=t=>{let n=0;const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r!==t&&r.alive&&r.zk===zk&&Math.hypot(r.x-t.x,r.z-t.z)<2.4)n++;}return n;};
   /* 13_content'in kaldırma sayacına ek hız; gönderim hâlâ oradan çıkar */
   XTICK.push(dt=>{if(!NET.on||P.dead||!(REV.t>0))return;const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r.zk===zk&&!r.alive&&Math.hypot(r.x-P.x,r.z-P.z)<2.2){const n=kac(r);REV.y=1+n;if(n&&(P.moving||0)<.2)REV.t+=dt*n*.8;return;}}});}
- return{H,pay,al,tut,dondu,bos,AK};})();
+ return{H,pay,al,tut,dondu,bos,AK,waterIntent:b=>waterIntent(b)};})();
 /* sekme başına kimlik: yeniden yüklemede sürer (sessionStorage); uygulama öldürülürse localStorage'dan, başka sekme onu kullanmıyorsa */
 function cid733(code){if(!KOLTUK733.AK)return'';try{const K='km_cid733',n=Date.now();let o=JSON.parse(sessionStorage.getItem(K)||'null');if(!o||o.code!==code){const l=JSON.parse(localStorage.getItem(K)||'null');o=l&&l.code===code&&n-l.t>25000&&n-l.t<3*36e5?l:{code,cid:Math.random().toString(36).slice(2,9)};}
  o.t=n;sessionStorage.setItem(K,JSON.stringify(o));localStorage.setItem(K,JSON.stringify(o));return o.cid;}catch(e){return'';}}

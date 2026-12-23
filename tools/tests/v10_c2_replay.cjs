@@ -1,7 +1,7 @@
 /* C2's trusted, local QA interpreter. Input is validated by the Python driver before
  * this function enters the game's private test evaluator. Never load script from a trace.
  * No rendering, network, persistence or browser event replay is implied. */
-function replayC2(actions) {
+function replayC2(actions, expanded=false) {
   const step = 1 / 60, keys = {north:'KeyW',south:'KeyS',west:'KeyA',east:'KeyD'};
   const n = x => typeof x==='number' && Number.isFinite(x) ? Math.round(x*1e7)/1e7 : null;
   const seq = a => Array.isArray(a) ? a : [];
@@ -18,7 +18,8 @@ function replayC2(actions) {
       inventory:seq(P.inv).map(i=>[i.slot,i.base,i.rar,n(i.lvl),seq(i.mods).length]),
       enemies:Z.enemies.map(e=>[e.t,e.rar,...nums(e,['x','z','hp','max','dead','atk','stun','ifr'])]),
       projectiles:PROJ.map(p=>nums(p,['x','z','vx','vz','life'])),
-      time:nums({T,HS,SLOW},['T','HS','SLOW'])
+      time:nums({T,HS,SLOW},['T','HS','SLOW']),
+      ...(expanded?{reward:JSON.parse(JSON.stringify({eq:P.eq,inv:P.inv,cur:P.cur,mats:P.mats,ground:Z.ground.map(o=>({kind:o.kind,x:n(o.x),z:n(o.z),n:o.n??null,ck:o.ck??null,mk:o.mk??null,ot:o.ot??null,it:o.it??null}))}))}:{})
     };
   };
   const tick = direction => {
