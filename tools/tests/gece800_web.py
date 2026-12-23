@@ -35,7 +35,7 @@ with sync_playwright() as p:
         if u.split('?')[0].endswith('/index.html'): return r.fulfill(body=HTML,content_type='text/html; charset=utf-8')
         r.continue_()
     c.route('**/*',yol);pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append('HATA '+str(e)[:400]))
-    pg.on('console',lambda m:js.append(m.type+': '+m.text[:600]) if m.type=='error' and 'net::' not in m.text and '404' not in m.text else (js.append('gl: '+m.text[:900]) if 'WebGLProgram' in m.text else None))
+    pg.on('console',lambda m:js.append(('HATA GL ' if 'WebGLProgram' in m.text else m.type+': ')+' ¦ '.join(x for x in m.text.split('\n') if 'WebGLProgram' not in m.text or 'ERROR' in x or x.startswith('>'))[:700]) if m.type=='error' and 'net::' not in m.text and '404' not in m.text else (None))
     pg.on('response',lambda r:eks.add(r.url.split('/',3)[-1][:120]) if r.status==404 else None)
     pg.add_init_script(INIT);pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang={S.get('dil','tr')}{S.get('url','')}",wait_until='domcontentloaded',timeout=120000)
     ev=lambda s:pg.evaluate('s=>window.__ev(s)',s);fn=lambda s:ev('(()=>{'+s+'})()')
