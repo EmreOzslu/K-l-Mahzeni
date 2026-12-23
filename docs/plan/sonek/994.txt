@@ -1,0 +1,3 @@
+dal: claude/ferah-dovus-tempo
+tarih: 2026-12-23
+modül: src/js/x/994_akis.js
