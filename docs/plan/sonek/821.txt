@@ -1,0 +1,3 @@
+dal: claude/gece-800
+tarih: 2026-12-23
+modül: gece 10 büyük geliştirme (800–829 bu oturuma ayrıldı; liste docs/plan/gece-800.md)
