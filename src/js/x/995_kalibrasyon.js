@@ -2,9 +2,9 @@
    Gerçek sahne kartın arkasında arka arkaya çizilir, ekran kartının işi bitirmesi beklenir (readPixels) ve kare maliyeti bulunur. Yukarıdan aşağıya
    merdivende 60 FPS'i payıyla tutan İLK basamak seçilir: görüntü mümkün olan en yüksekte başlar, oyunun içinde kademe kademe düşerken takılmaz.
    En alt basamak da 60'a yetmiyorsa hedef 45'e sabitlenir (ekran 90/144 Hz ise tam böleni) ve aynı merdivende 45'i tutan en yüksek basamak seçilir.
-   Sonuç cihaz + çözünürlük başına saklanır; sonraki kartta oradan başlar, bol pay varsa bir basamak çıkmayı dener. Kapatma: ?c995=0 · durum: __km995() */
+   Sonuç cihaz + çözünürlük başına saklanır; sonraki kartta oradan başlar, bol pay varsa bir basamak çıkmayı dener. Kapatma: ?c995kal=0 (yalnız kalibrasyon), ?c995=0 (eski ortak anahtar) · durum: __km995() */
 const KAL995=(()=>{
- const off=/[?&]c995=0\b/.test(location.search)||typeof AKICI706==='undefined'||typeof HZ64==='undefined';
+ const off=/[?&]c995=0\b/.test(location.search)||new URLSearchParams(location.search).get('c995kal')==='0'||typeof AKICI706==='undefined'||typeof HZ64==='undefined';
  const KEY='km_kal995',S={hz:60,i:-1,m:0,c:0,log:[],n:0,ms:0,yt:0,ay:0};
  const B60=11.8,B45=17;/* ms: durağan sahnenin payı; gerisi dövüş efektleri ve oyun mantığı içindir */
  const oto=()=>(SET.hz64||'oto')==='oto'&&!SET.bat&&!SET.bat14;

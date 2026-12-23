@@ -56,7 +56,7 @@ gl_FragColor=vec4(c,k*al*w.x);
 
  /* ---------- tepkimeler ---------- */
  const buhar=(h,x,z)=>{if(h.bt>0)return;h.bt=4;sfx('ice');smoke(x,.5,z,LOW?5:11,[.50,.53,.55],1.15,2.2,.5);soyle('buhar',x,z);S.bu.push({x,z,r:h.r+.8,t:3.2});P.ail.ign=0;};
- function yak(h,der){if(h.yan>0)return;h.yan=4.2;h.tik=0;if(!der)soyle('tutustu',h.x,h.z);sfx('fire');fireBurst(h.x,.3,h.z,h.r*.6);ringFx(h.x,h.z,0xc85018,.3,h.r+.5,.4);
+ function yak(h,der){if(h.yan>0)return;if(guestNet())h.hostReaction764=false;h.yan=4.2;h.tik=0;if(!der)soyle('tutustu',h.x,h.z);sfx('fire');fireBurst(h.x,.3,h.z,h.r*.6);ringFx(h.x,h.z,0xc85018,.3,h.r+.5,.4);
   after(.12,()=>{if(Z===S.z)breakAt(h.x,h.z,h.r*.8);});
   if((der||0)<4)for(const o of S.L)if(o!==h&&o.k===YAG&&!o.yan&&d2(o.x,o.z,h.x,h.z)<(o.r+h.r+.9)**2)after(.35,()=>{if(Z===S.z)yak(o,(der||0)+1);});}
  function carp(h){if(h.zt>0)return;h.zt=1.5;h.sv=1;sfx('zap');sparks(h.x,.2,h.z,C_LIT,LOW?6:14,5,.35,.1);soyle('carpti',h.x,h.z);let n=0;
@@ -136,7 +136,7 @@ gl_FragColor=vec4(c,k*al*w.x);
    const yv=h.yan>0?1:0,sv=h.zt>1?1:0,bv=h.buz>0?1:0,gor=h.omur>0?Math.min(1,h.omur/2):0,q=Math.min(1,dt*7);
    if(Math.abs(h.yv-yv)+Math.abs(h.sv-sv)+Math.abs(h.bv-bv)+Math.abs(h.gor-gor)>.004){h.yv+=(yv-h.yv)*q;h.sv+=(sv-h.sv)*q;h.bv+=(bv-h.bv)*q;h.gor+=(gor-h.gor)*Math.min(1,dt*9);kirli=1;}
    if(h.yan>0){h.yan-=dt;if(chance((LOW?.25:.6)*QF)&&d2(h.x,h.z,P.x,P.z)<250){const a=R(0,6.28),r=Math.sqrt(Math.random())*h.r*.85;PA.emit(h.x+Math.cos(a)*r,.1,h.z+Math.sin(a)*r,0,R(.9,2),0,R(.3,.6),R(.16,.32),pick(C_FIRE),-.5,1,-.4);}
-    if((h.tik-=dt)<=0){h.tik=.5;const s=guc('fire');for(const e of Z.enemies.slice())if(canli(e)&&icinde(e,h))vur(e,s,.5,h.x,h.z);
+    if((h.tik-=dt)<=0){h.tik=.5;if(!guestNet()||!h.hostReaction764){const s=guc('fire');for(const e of Z.enemies.slice())if(canli(e)&&icinde(e,h))vur(e,s,.5,h.x,h.z);}
      if((Z.ff||Z.floor)>=3&&!P.dead&&d2(P.x,P.z,h.x,h.z)<h.r*h.r*.8)enemyHitPlayer(null,ST.maxHp*.025,'fire','aoe');}
     if(h.yan<=0){h.k===YAG&&(h.omur=Math.min(h.omur,2));decal(TEX.scorch,h.x,h.z,h.r*2.1,0xffffff,.7,40);}}
    if(h.omur<=0&&h.gor<.02){const son=S.L.length-1;if(i<son){S.L[i]=S.L[son];yer(i,S.L[i]);}S.L.pop();S.m.count=S.L.length;kirli=1;}}
@@ -147,5 +147,70 @@ gl_FragColor=vec4(c,k*al*w.x);
   if(!LOW)for(const e of Z.enemies)if(e.islak764>S.t&&canli(e)&&chance(.5)&&d2(e.x,e.z,P.x,P.z)<140)PN.emit(e.x+R(-.25,.25),R(.6,1.3),e.z+R(-.25,.25),0,-.3,0,.4,.07,[.25,.5,.55],7,1,0);
   /* ilk karşılaşma: bir kez, tek satır */
   if(!P.ipu764)for(const b of Z.brk)if(b.kind==='testi764'&&!b.dead&&d2(b.x,b.z,P.x,P.z)<30){P.ipu764=1;msg(`<b style="color:#e8c890">${T('Testiye vur.','Strike the jar.')}</b> ${b.k==='ayaz'?T('Ayaz suyu ve içindekini dondurur.','Frost freezes the water and whoever stands in it.'):T('Kıvılcım yağı tutuşturur, suyu çarptırır.','Sparks ignite oil and electrify water.')}`);break;}});
- return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf};
+ /* Party initial layout is host-authored. No host RNG, reaction, damage or
+    reward change. Reconnect never recreates an already used guest object. */
+ function partyLayout(z){if(!NET.host||S.z!==z||!S.m||!z?.tepL)return null;
+  return {pools:z.tepL.filter(h=>h.omur>=1e8&&(h.k===YAG||h.k===SU)).map(h=>[h.x,h.z,h.r,h.k,h.tohum]),
+   jars:z.brk.filter(b=>b.kind==='testi764'&&!b.dead).map(b=>[b.x,b.z,b.k])};
+ }
+ function partyLayoutValid(z,m){
+  if(!m||!Array.isArray(m.pools)||m.pools.length>24||!Array.isArray(m.jars)||m.jars.length>48)return false;
+  const point=a=>Number.isFinite(a[0])&&Number.isFinite(a[1])&&a[0]>=0&&a[1]>=0&&(!z||a[0]<z.W&&a[1]<z.H&&cellAt(z,Math.floor(a[0]),Math.floor(a[1]))===0);
+  if(!m.pools.every(a=>Array.isArray(a)&&a.length===5&&point(a)&&Number.isFinite(a[2])&&a[2]>=1&&a[2]<=2.3&&[YAG,SU].includes(a[3])&&Number.isFinite(a[4])&&a[4]>=0&&a[4]<1)||
+     !m.jars.every(a=>Array.isArray(a)&&a.length===3&&point(a)&&['su','yag','ayaz','kivilcim'].includes(a[2])))return false;
+  const unique=a=>new Set(a.map(b=>b[0]+','+b[1])).size===a.length;
+  return unique(m.pools)&&unique(m.jars);
+ }
+ function partyApply(z,m){
+  if(!guestNet()||S.z!==z||!S.m||z.partySync764||!partyLayoutValid(z,m))return false;
+  // Fail closed rather than undo a reaction or recreate a jar consumed before receipt.
+  if(S.L.some(h=>h.omur<1e8||h.yan||h.buz||h.zt||h.bt)||z.brk.some(b=>b.kind==='testi764'&&b.dead))return false;
+  seeded(z.seed^0x764,()=>{
+   for(let i=z.brk.length-1;i>=0;i--){const b=z.brk[i];if(b.kind==='testi764'){b.g?.parent?.remove(b.g);z.brk.splice(i,1);}}
+   S.L.length=0;S.m.count=0;
+   for(const [x,y,r,k,seed] of m.pools){const h=ekle(k,x,y,r);h.tohum=seed;yer(S.L.length-1,h);}
+   for(const [x,y,k] of m.jars)testi(z,k,x,y);
+   boya();
+  });
+  z.partySync764=true;return true;
+ }
+ /* Relative lifetimes, not host clock times. The receiver never calls kir,
+    deg, soyle or vur; no enemy damage, reward or character counter is copied. */
+ const stateKey=a=>a[0]+','+a[1]+','+a[4],jarKey=a=>a[0]+','+a[1]+','+a[2];
+ function partyReaction(z){if(!NET.host||S.z!==z||!S.m||!z?.tepL)return null;
+  return {version:1,pools:S.L.map(h=>[h.x,h.z,h.r,h.k,h.tohum,Math.max(0,h.omur),Math.max(0,h.yan),Math.max(0,h.buz),Math.max(0,h.zt),Math.max(0,h.bt),h.yv,h.sv,h.bv,h.gor]),
+   dead:z.brk.filter(b=>b.kind==='testi764'&&b.dead).map(b=>[b.x,b.z,b.k]),
+   steam:S.bu.slice(-MAX).map(b=>[b.x,b.z,b.r,Math.max(0,b.t)])};
+ }
+ function partyReactionValid(z,m){
+  if(m?.version!==1||!Array.isArray(m.pools)||m.pools.length>MAX||!Array.isArray(m.dead)||m.dead.length>48||!Array.isArray(m.steam)||m.steam.length>MAX)return false;
+  const point=a=>Number.isFinite(a[0])&&Number.isFinite(a[1])&&a[0]>=0&&a[1]>=0&&(!z||a[0]<z.W&&a[1]<z.H&&cellAt(z,Math.floor(a[0]),Math.floor(a[1]))===0);
+  const within=(v,hi)=>Number.isFinite(v)&&v>=0&&v<=hi;
+  if(!m.pools.every(a=>Array.isArray(a)&&a.length===14&&point(a)&&a[2]>=1&&within(a[2],2.3)&&[YAG,SU].includes(a[3])&&within(a[4],1)&&
+    (a[5]===1e9||within(a[5],20))&&within(a[6],4.2)&&within(a[7],9)&&within(a[8],1.5)&&within(a[9],4)&&a.slice(10).every(v=>within(v,1)))||
+    !m.dead.every(a=>Array.isArray(a)&&a.length===3&&point(a)&&['su','yag','ayaz','kivilcim'].includes(a[2]))||
+    !m.steam.every(a=>Array.isArray(a)&&a.length===4&&point(a)&&a[2]>=1&&within(a[2],3.2)&&within(a[3],3.2)))return false;
+  return new Set(m.pools.map(stateKey)).size===m.pools.length&&new Set(m.dead.map(jarKey)).size===m.dead.length;
+ }
+ function partyReactionApply(z,m){
+  if(!guestNet()||S.z!==z||!S.m||!z.partySync764||!partyReactionValid(z,m))return false;
+  const dead=new Set(m.dead.map(jarKey));
+  for(const b of z.brk)if(b.kind==='testi764'&&!b.dead&&dead.has(jarKey([b.x,b.z,b.k]))){b.dead=1;b.g?.parent?.remove(b.g);}
+  // Reuse matching pool records; static, temporary and expired host pools
+  // are reconciled without RNG, local reaction callbacks or jar reconstruction.
+  const old=S.L.slice(),byId=new Map(old.map(h=>[stateKey([h.x,h.z,h.r,h.k,h.tohum]),h]));
+  S.L.length=m.pools.length;
+  for(let i=0;i<m.pools.length;i++){
+   const a=m.pools[i],[x,y,r,k,tohum,omur,yan,buz,zt,bt,yv,sv,bv,gor]=a;
+   const h=byId.get(stateKey(a))||{x,z:y,r,k,tohum,tik:.5};
+   const visualMoved=old[i]!==h||h.r!==r;
+   // Locally ticking an old replicated pool cannot deal a second hit to an enemy.
+   Object.assign(h,{x,z:y,r,k,tohum,omur,yan,buz,zt,bt,yv,sv,bv,gor,hostReaction764:true});
+   S.L[i]=h;if(visualMoved)yer(i,h);
+  }
+  S.m.count=S.L.length;boya();
+  S.bu=m.steam.map(([x,z,r,t])=>({x,z,r,t}));
+  return true;
+ }
+ return{S,deg,ekle,testi,kir,doseme,uygun,YAG,SU,BUZ,elOf,partyLayout,partyLayoutValid,partyApply,partyReaction,partyReactionValid,partyReactionApply};
 })();
