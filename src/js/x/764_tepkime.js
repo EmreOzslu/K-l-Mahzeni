@@ -122,7 +122,7 @@ gl_FragColor=vec4(c,k*al*w.x);
  function yanina(z,r,h,k,rnd){for(let i=0;i<90;i++){const a=rnd()*6.28,q=i<26?h.r+.35+rnd()*.7:rnd()*(h.r+1),x=h.x+Math.cos(a)*q,y=h.z+Math.sin(a)*q;if(blocked(x,y,.42)||!losClear(h.x,h.z,x,y)||z.inter.some(b=>d2(b.x,b.z,x,y)<1.7)||z.brk.some(b=>!b.dead&&d2(b.x,b.z,x,y)<(i<60?.8:.45)))continue;testi(z,k,x,y);return 1;}return 0;}
  function doseme(z){const rnd=KIR718.RNG((z.seed||1)^0x764),f=z.ff||z.floor||1,ilk=f<=25,D=DIYAR[z.law764||'mahzen'];let i=Math.floor(rnd()*4),n=0;
   for(const r of z.rooms){if(r===z.rooms[0]||r.k713==='v'||r.w<4||r.h<4||S.L.length>=24)continue;if(z.g557&&KIR718.inRoom(r,z.g557.x0,z.g557.z0))continue;
-   const E=z.enemies.some(e=>!e.dead&&KIR718.inRoom(r,e.x,e.z));if(ilk?!E&&rnd()<.6:rnd()<.5)continue;
+   const E=z.enemies.some(e=>!e.dead&&KIR718.inRoom(r,e.x,e.z));if(ilk?!E&&!z.ds767&&rnd()<.6:rnd()<.5)continue;
    const k=D[i%D.length],h=birik(z,r,k,rnd);if(!h)continue;const t=k===YAG?'kivilcim':i%4<2?'kivilcim':'ayaz';if(yanina(z,r,h,t,rnd)||yanina(z,r,h,t,rnd))n++;
    if(rnd()<.45)yanina(z,r,h,k===YAG?'su':rnd()<.5?'yag':'su',rnd);i++;}
   z.tep764=n;}

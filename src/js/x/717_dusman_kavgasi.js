@@ -32,6 +32,6 @@ const KVG717=(()=>{
    for(const s of [a,b])for(const e of s)if(e.d.ai==='slammer'&&e.act==='slam'&&e.tg717&&!e.tg717.dead&&dist(e.x,e.z,e.tg717.x,e.tg717.z)<2.6)wound(e,e.tg717,e.dmg*.5);
    if(!a.length||!b.length){K.st=2;const w=a.length?a:b,won=a.length?0:1;for(const e of w){e.kv717=null;const hot=e.an717||dist(e.x,e.z,P.x,P.z)<9;e.aggro=!!hot;e.tm.al=.3;e.tm.w=0;}
     if(w.length&&d<18)msg(`<b style="color:#e8d0a0">${K.n[won]}</b> ${T('ayakta kaldı, ama yaralı.','still stand, but wounded.')}`);}}});
- ON.add('floor',()=>{const z=Z;if(!AK||!z||z.kind!=='dungeon'||!realFloor(z)||z.boss||z.train||z.pvp||z.hand557||z.prolog10||z.el713||guestNet())return;if(isF(z.ff||z.floor,z.act))try{setup(z);}catch(e){console.warn('717',e);}},-50,'kavga717');
+ ON.add('floor',()=>{const z=Z;if(!AK||!z||z.kind!=='dungeon'||!realFloor(z)||z.boss||z.train||z.pvp||z.hand557||z.prolog10||(z.el713&&!z.ds767)||guestNet())return;if(isF(z.ff||z.floor,z.act))try{setup(z);}catch(e){console.warn('717',e);}},-50,'kavga717');
  return{isF,fight,unite,setup};
 })();

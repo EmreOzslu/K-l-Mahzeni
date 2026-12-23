@@ -1,0 +1,45 @@
+/* Optional route atlas, preserving the original map's layout and quick walk. */
+#map114 .cartToggle854,#map114 .cartGo854{min-height:44px;min-width:44px;border-color:#8c734b;color:#e0c28e;white-space:nowrap}
+#map114 .cartToggle854[aria-pressed=true]{background:#342719;border-color:#d4ba8a}
+#map114 [hidden].cartPanel854,#map114 [hidden].cartGo854,#map114 [hidden].cartToggle854{display:none!important}
+html body #map114.cart854>.m114{display:grid;--cartSide854:min(58vw,66dvh,550px,calc(100dvh - var(--m114-top) - var(--m114-bottom) - 124px),calc(100dvw - 194px - var(--m114-left) - var(--m114-right)));grid-template-columns:minmax(160px,246px) auto;grid-template-rows:auto var(--cartSide854) auto;grid-template-areas:"h h" "a c" "f f";gap:8px;align-items:stretch;width:auto;max-width:100%;box-sizing:border-box}
+#map114.cart854>.m114>.m114h{grid-area:h;margin:0}
+#map114.cart854>.m114>.m114t{display:none!important}
+#map114.cart854>.m114>canvas{grid-area:c;width:var(--cartSide854);justify-self:center;align-self:center}
+#map114.cart854>.m114>.m114f{grid-area:f;justify-content:space-between;margin:0}
+#map114.cart854 [data-m114=go]{display:none!important}
+#map114.cart854 [data-soon221]{display:none!important}
+#map114 .cartPanel854{grid-area:a;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#171412;border:1px solid #3d3731;border-radius:3px;padding:7px;box-sizing:border-box}
+#map114 .cartHead854{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+#map114 .cartHead854>b{font:600 13px Cinzel,Georgia,serif;color:#d4ba8a;white-space:nowrap}
+#map114 .cartHead854 select{font:inherit;min-height:44px;min-width:60px;max-width:105px;color:#efe2cb;background:#211b16;border:1px solid #5c4933;border-radius:2px;padding:3px}
+#map114 .cartStatus854{font:500 12px/1.38 var(--fb76),sans-serif;color:#dfc398;border-bottom:1px solid #554532;padding:5px 0 7px;margin:0 0 5px;min-height:29px;overflow-wrap:anywhere}
+#map114 .cartList854{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#836b49 #1e1914}
+#map114 .cartCount854,#map114 .cartList854>p{display:block;font-size:11px;color:#a99b83;padding:4px;margin:0}
+#map114 .cartList854>button{width:100%;border:1px solid #47392b;background:#201a15;border-radius:2px;color:#e8d9bd;text-align:left;display:flex;align-items:center;gap:8px;padding:5px 6px;margin:0 0 4px;min-height:44px;cursor:pointer;box-sizing:border-box;touch-action:pan-y}
+#map114 .cartList854>button:hover,#map114 .cartList854>button[aria-pressed=true]{background:#392b1c;border-color:#b89b6a}
+#map114 .cartList854>button:focus-visible,#map114 .cartToggle854:focus-visible,#map114 .cartGo854:focus-visible{outline:2px solid #d4ba8a;outline-offset:1px}
+#map114 .cartList854>button:disabled{opacity:.62;cursor:default}
+#map114 .cartList854>button>span{min-width:0;display:block;overflow-wrap:anywhere}
+#map114 .cartList854>button b,#map114 .cartList854>button small{display:block}
+#map114 .cartList854>button b{font:600 12px/1.22 var(--fb76),sans-serif}
+#map114 .cartList854>button small{font-size:10px;color:#b3a48c;margin-top:3px}
+#map114 .cartGlyph854{width:13px;height:13px;flex:0 0 13px;box-sizing:border-box;border:1.5px solid #d8c9b4;transform:rotate(45deg)}
+#map114 .cartGlyph854.gate{transform:none;border-radius:7px 7px 0 0;border-color:#78bcb4}
+#map114 .cartGlyph854.chest{transform:none;height:10px;border-color:#d6b578;box-shadow:inset 0 3px #d6b57835}
+#map114 .cartGlyph854.shrine{border-color:#bc99c8}
+#map114 .cartGlyph854.service{transform:none;border-radius:50%;border-color:#c1c7d8}
+@media(max-width:620px) and (orientation:portrait){
+ html body #map114.cart854>.m114{--cartSide854:min(88vw,39dvh,calc(100dvh - var(--m114-top) - var(--m114-bottom) - 278px));grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--cartSide854) min(31dvh,245px) auto;grid-template-areas:"h" "c" "a" "f";gap:6px;width:min(96vw,480px)}
+ #map114.cart854>.m114>canvas{width:var(--cartSide854)}
+ #map114.cart854>.m114>.cartPanel854{height:min(31dvh,245px)}
+ #map114.cart854 .m114h{gap:4px;flex-wrap:wrap}
+ #map114.cart854 .m114h small{font-size:10px;line-height:1.2}
+}
+@media(max-height:500px) and (orientation:landscape){
+ html body #map114.cart854>.m114{--cartSide854:min(56vw,calc(100dvh - var(--m114-top) - var(--m114-bottom) - 132px));grid-template-columns:minmax(145px,min(29vw,224px)) auto;gap:4px}
+ #map114.cart854>.m114>canvas{width:var(--cartSide854)}
+ #map114 .cartPanel854{padding:4px}
+ #map114 .cartStatus854{font-size:10px;min-height:20px;padding:2px 0 4px}
+ #map114 .cartHead854>b{font-size:11px}
+}

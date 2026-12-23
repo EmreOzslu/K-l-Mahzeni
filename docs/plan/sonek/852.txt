@@ -1,0 +1,3 @@
+dal: dot/night-motion806
+tarih: 2026-12-23
+modül: src/js/x/852_hareket_yuku.js
