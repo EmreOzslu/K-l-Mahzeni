@@ -78582,6 +78582,7 @@ const HASIM677=(()=>{
   8 Parlama         düz beyaz küre yerine yumuşak ışık (03_engine flashFx)
   9 Diyar havası    yağmur, kül, spor, kar, köz: tek çizim, konumu tamamen GPU'da; yağmur birikintiyi halkalandırır
  10 İniş            kata girince kamera yakından açılır, diyarın renginde bir dalga katı aydınlatır
+ 11 Kabartma         yüzeyin eğimi kendi dokusunun açığından koyusundan çıkar: taşın derzi, derinin kırışığı fener ışığında derinleşir (doku okuması yok)
  Yöntem: standart/phong/lambert parça gölgelendiricisine tek blok, tek vec4 dizisi. Yeni gerçek ışık, geçiş, doku okuması yok.
  Tuval üzerindeki CSS süzgeci (17) bu açıkken boşaltılır, kapanınca geri gelir. LOW'da kapalı. Kapatma: SET.c678=false ya da ?c678=0. */
 const CEHRE678=(()=>{
@@ -78613,11 +78614,14 @@ uniform vec4 d678[${N}];
 float h678(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n678(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h678(i),h678(i+vec2(1.,0.)),f.x),mix(h678(i+vec2(0.,1.)),h678(i+vec2(1.,1.)),f.x),f.y);}
 vec3 l678(vec4 L,vec3 c,vec3 w,vec3 n){if(L.w<=0.)return vec3(0.);vec3 q=L.xyz-w;float d=dot(q,q),b=1.-d/144.;if(b<=0.)return vec3(0.);
- vec3 v=q.x*d678[0].xyz+q.y*d678[1].xyz+q.z*d678[2].xyz;return c*(L.w*b*b*(.3+.7*max(0.,dot(n,v)/sqrt(d+.01)))/(.55+d*.26));}
+ vec3 v=q.x*d678[0].xyz+q.y*d678[1].xyz+q.z*d678[2].xyz;return c*(L.w*b*b*(.22+.78*max(0.,dot(n,v)/sqrt(d+.01)))/(.55+d*.26));}
+#if __VERSION__ >= 300
+vec3 k678(vec3 p,vec3 n,float a){vec3 x=dFdx(p),y=dFdy(p),r=cross(y,n),q=cross(n,x);float e=dot(x,r);vec3 g=sign(e)*(clamp(dFdx(a),-.25,.25)*r+clamp(dFdy(a),-.25,.25)*q);return normalize(abs(e)*n-g*.06+n*1e-9);}
+#endif
 `;
  const GOV=`
 if(d678[3].x>0.){
- vec3 v6=-vViewPosition,w6=vec3(dot(d678[0].xyz,v6)+d678[0].w,dot(d678[1].xyz,v6)+d678[1].w,dot(d678[2].xyz,v6)+d678[2].w),c6=gl_FragColor.rgb,N6=geometryNormal;
+ vec3 v6=-vViewPosition,w6=vec3(dot(d678[0].xyz,v6)+d678[0].w,dot(d678[1].xyz,v6)+d678[1].w,dot(d678[2].xyz,v6)+d678[2].w),c6=gl_FragColor.rgb,N6=geometryNormal,K6=N6;
  float tm=d678[3].y,hd=distance(w6.xz,d678[3].zw),hy=w6.y-d678[7].z;
  /* zemin: alçak ve yukarı bakan yüzey. Su lekesi dışındaki pikseller yansıma hesabına girmez */
  if(d678[7].x>0.&&hy<.3&&hd<13.&&dot(d678[1].xyz,N6)>.8){
@@ -78632,8 +78636,11 @@ if(d678[3].x>0.){
  }
  /* ışık alanı: ters kare sönüm, yüzey yönü, 12 birimde yumuşak bitiş. mL: ışığın rengi, kL: 0 karanlık .. 1 fenerin dibi */
  vec3 mL=vec3(0.);
- for(int i=0;i<4;i++){mL+=l678(d678[16+i],d678[20+i].xyz,w6,N6);mL+=l678(d678[30+i],d678[34+i].xyz,w6,N6);}
- mL+=l678(vec4(d678[3].z-.38,d678[7].z+2.5,d678[3].w+.68,.72),vec3(1.,.56,.3),w6,N6);
+#if __VERSION__ >= 300
+ if(d678[22].w>.5&&hd<15.)K6=normalize(mix(N6,k678(v6,N6,sqrt(max(0.,dot(diffuseColor.rgb,vec3(.3,.59,.11))))),1.-smoothstep(9.,15.,hd)));
+#endif
+ for(int i=0;i<4;i++){mL+=l678(d678[16+i],d678[20+i].xyz,w6,K6);mL+=l678(d678[30+i],d678[34+i].xyz,w6,K6);}
+ mL+=l678(vec4(d678[3].z-.38,d678[7].z+2.5,d678[3].w+.68,.72),vec3(1.,.56,.3),w6,K6);
  float eL=max(mL.x,max(mL.y,mL.z)),kL=1.-exp(-eL*2.1);
  float Y=dot(c6,vec3(.2126,.7152,.0722));
  /* seçici doygunluk: sönük soğuk renk toprağa döner, parlak büyü ve sıcak renk kalır */
@@ -78657,7 +78664,7 @@ if(d678[3].x>0.){
  /* zemin sessizleşir, beden rengini korur */
  {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(mix(vec3(q),c6,.88)*.9,c6*(1.+.4*b678+.12*bh+.25*e6),fg);
   /* yumuşak tavan: fener dibi göz almaz; büyü parıltısı geçer */
-  float mx=max(c6.x,max(c6.y,c6.z)),tv=mix(.22,.42,fg);if(mx>tv)c6*=(tv+(mx-tv)*mix(.36,.55,fg))/mx;}
+  float mx=max(c6.x,max(c6.y,c6.z)),tv=mix(.22,.1+.46*sqrt(min(1.,dot(diffuseColor.rgb,vec3(.3,.59,.11)))),fg);/* beden fener dibinde tebeşire dönmez: tavanı kendi dokusunun açığı koyusu belirler */if(mx>tv)c6*=(tv+(mx-tv)*mix(.36,.22,fg))/mx;}
  /* kenar ışığı: kahraman fildişi, düşman kor kırmızısı, seçkin/patron kendi renginde, etkileşimli eşya soluk kemik */
  if(fg>.02||(hy>.1&&hy<4.&&d678[24].w>0.)){
   vec3 k6=vec3(.4,.41,.42)*bh+vec3(.34,.085,.04)*b678*(1.-bh)+vec3(.2,.17,.13)*e6*(1.-max(bh,b678));
@@ -78806,6 +78813,7 @@ S.son=2.5;buyuk();
    const lv=typeof FGOV!=='undefined'?FGOV.lv|0:0;D[28]=lv>=2?0:S.pr.w;D[27]=lv>=3?0:S.pr.mk;if(lv!==S.lv){S.lv=lv;const n=HV[S.pr.hv][6]*(MOBILE?.6:1);S.hava.geometry.instanceCount=Math.ceil(lv>=3?n*.35:lv>=2?n*.6:n);}
    for(let i=0;i<8;i++){const q=S.lit[i],l=q.l,a=i<4?16+i:26+i,b=i<4?20+i:30+i;q.w+=(q.h-q.w)*Math.min(1,dt*4);if(!q.h&&q.w<.02)q.l=null;
     if(l&&q.w>.01){v4(a,l.x,l.y||1.6,l.z,Math.min(1.5,.5+(l.i||1)*.35)*q.w*(SET.nf12?1:1+.045*Math.sin(S.t*8.3+l.x*3)+.03*Math.sin(S.t*13.7+l.z*5)));amb(C.set(l.c||0xffb060).convertSRGBToLinear());D[b*4]=C.r;D[b*4+1]=C.g;D[b*4+2]=C.b;}else D[a*4+3]=0;}
+   D[91]=lv<2?1:0;/* kabartma */
    for(let i=0;i<3;i++){const o=S.el[i],e=o&&o.e;if(e&&!e.dead){v4(24+i,e.x,e.z,Math.max(.8,(e.r||.4)*2.3),e.boss||e.nem?.75:e.rar>=2?.6:.34);C.set(e.nem?0xff4030:e.kul676?0x4fe0c8:e.boss||e.lord?0xffa040:e.rar>=2?0xffb050:0x6aa0ff).convertSRGBToLinear();v4(27+i,C.r,C.g,C.b,0);}else D[(24+i)*4+3]=0;}
    for(let i=0;i<4;i++){const b=S.imp[i];if(b.a<b.l){b.a+=dt;const k=Math.min(1,b.a/b.l);v4(8+i,b.x,b.z,b.r*(1-(1-k)*(1-k)),b.p*(1-k));v4(12+i,b.c.r,b.c.g,b.c.b,0);}else D[(8+i)*4+3]=0;}
    const u=S.hava.material.uniforms;u.t.value=S.t;u.me.value.set(P.x,0,P.z-1);
@@ -79347,6 +79355,8 @@ const NET690={halka:null,kabuk:null,k:{value:new THREE.Vector3(0,1,0)},n:0};
   if(k){if(!k.userData.n690){k.userData.n690=1;k.userData.own=1;k.material.dispose();k.material=kabuk();k.scale.set(.82,1.2,.82);scene.add(k);}
    k.position.set(r.root.position.x,r.root.position.y+1,r.root.position.z);
    if(k.userData.c690!==P.shieldC){k.userData.c690=P.shieldC;kabuk().uniforms.c.value.copy(renk(P.shieldC));}}
+  /* düşmanın kalkanı da krem küre olarak gövdeyi örtüyordu: aynı ince kenar, amber */
+  if(Z&&Z.enemies)for(const e of Z.enemies){const q=e.shieldM;if(q&&q.parent&&!q.userData.n690){q.userData.n690=1;q.material.dispose();q.material=N.kabukE||(N.kabukE=kabuk().clone());N.kabukE.uniforms.c.value.set(0xe0a050);}}
   const h=!P.dead&&((typeof GHZ5!=='undefined'&&!!GHZ5)||P.uinv>0);if(!h&&!N.halka)return;
   const m=halka();if(m.parent!==scene)scene.add(m);m.visible=h;m.position.set(r.root.position.x,r.root.position.y+.05,r.root.position.z);if(h)m.material.opacity=.5+Math.sin(performance.now()*.008)*.2;});
  /* hüzmede kahraman boşluğu: ek çizim yok, köşe başına bir çarpım */
@@ -79373,6 +79383,64 @@ const NET690={halka:null,kabuk:null,k:{value:new THREE.Vector3(0,1,0)},n:0};
    if(seen.has(t)&&t.opacity<.95){t.opacity=1;t.transparent=false;n++;}});
   return n;};
 }
+
+/* 691 · Fener gölgesi: kahraman, düşman ve yoldaşlar en yakın fenerlerden uzayan yumuşak beden gölgesi düşürür.
+   Tek örnekli çizim (en çok 40 gölge). Gölge haritası ve malzeme başına maliyet yok: her beden-fener çifti için yere yatırılmış silüet,
+   fenerin uzaklığına göre uzar, koyuluğu o fenerin yerdeki payı kadardır. Bacak, gövde, omuz, baş ve kol salınımı gölgelendiricide çizilir.
+   Bekleyen köşe: duvarın içine giren kısmı duvar örter. LOW ve FGOV ≥3'te kapalı. Kapatma: SET.golge691=false, ?c691=0. */
+const GOLGE691=(()=>{
+ const off=/[?&]c691=0\b/.test(location.search),MAX=40,S={m:null,z:null,t:0,L:[],A:[],n:0,err:0};
+ const on=()=>!off&&!LOW&&CEHRE678.on()&&SET.golge691!==false&&FGOV.lv<3;
+ function kur(){
+  const g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1,1,1);g.index=q.index;g.attributes.position=q.attributes.position;
+  S.a=new Float32Array(MAX*4);S.b=new Float32Array(MAX*4);S.ia=new THREE.InstancedBufferAttribute(S.a,4);S.ib=new THREE.InstancedBufferAttribute(S.b,4);S.c=new Float32Array(MAX*2);S.ic=new THREE.InstancedBufferAttribute(S.c,2);
+  for(const a of [S.ia,S.ib,S.ic])a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('ga',S.ia);g.setAttribute('gb',S.ib);g.setAttribute('gc',S.ic);
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+   /* ga: x, z, açı, boy (metre) · gb: yarıçap, koyuluk, adım evresi, tür (0 insan, 1 hayvan/kütle) · gc: dip ve uç zemin yüksekliği */
+   vertexShader:`attribute vec4 ga,gb;attribute vec2 gc;varying vec2 v;varying vec4 k;void main(){float u=position.y+.5,w=gb.x*(2.3+u*1.5);vec2 d=vec2(sin(ga.z),cos(ga.z)),s=vec2(d.y,-d.x);
+    v=vec2(position.x*2.,u);k=vec4(gb.y,gb.z,gb.w,ga.w/gb.x);vec2 p=ga.xy+d*(u*ga.w*1.08-gb.x*.35)+s*position.x*w;vec4 q=viewMatrix*vec4(p.x,mix(gc.x,gc.y,u)+.03,p.y,1.);gl_Position=projectionMatrix*q;
+    /* derinlik 40 cm öne: engebeli taş ve moloz gölgeyi delmesin, duvar yine örtsün */q.xyz*=1.-.4/length(q.xyz);vec4 o=projectionMatrix*q;gl_Position.z=o.z/o.w*gl_Position.w;}`,
+   fragmentShader:`varying vec2 v;varying vec4 k;
+    float e(vec2 p,vec2 c,vec2 r,float s){float d=length((p-c)/r);return 1.-smoothstep(1.-s,1.+s,d);}
+    void main(){float u=v.y,x=v.x*(1.+u*.65)*.95,s=.10+u*.55,a;
+     if(k.z<.5){float sw=k.y*.16;
+      a=max(e(vec2(x,u),vec2(-.17-sw*(1.-u*2.),.2),vec2(.17,.27),s+.12),e(vec2(x,u),vec2(.17+sw*(1.-u*2.),.2),vec2(.17,.27),s+.12));
+      a=max(a,e(vec2(x,u),vec2(0.,.56),vec2(.46,.27),s));a=max(a,e(vec2(x,u),vec2(0.,.9),vec2(.2,.11),s+.1));
+      a=max(a,e(vec2(x,u),vec2(-.52,.52+sw),vec2(.13,.24),s+.15)*.8);a=max(a,e(vec2(x,u),vec2(.52,.52-sw),vec2(.13,.24),s+.15)*.8);
+     }else a=max(e(vec2(x,u),vec2(0.,.42),vec2(.72,.46),s),e(vec2(x,u),vec2(.1*k.y,.82),vec2(.34,.2),s+.1));
+     a=max(a,e(vec2(x,u),vec2(0.,.05),vec2(.42,.09),.5));/* ayak dibi */
+     a*=k.x*(1.-u*u*.55);if(a<.012)discard;gl_FragColor=vec4(.012,.009,.008,a);}`});
+  const o=S.m=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=1;o.userData.keep12=1;o.name='golge691';o.matrixAutoUpdate=false;g.instanceCount=0;scene.add(o);
+ }
+ const yak=(a,b)=>a.g691-b.g691;
+ function tara(){/* saniyede 5 kez: en yakın 12 fener, en yakın 13 beden */
+  S.L.length=S.A.length=0;for(const l of Z.lights||[]){if(!isFinite(l.x)||!isFinite(l.z))continue;const q=(l.x-P.x)**2+(l.z-P.z)**2;if(q<300){l.g691=q;S.L.push(l);}}S.L.sort(yak);if(S.L.length>12)S.L.length=12;
+  const ek=e=>{if(!e||e.dead||e===P||!e.rig||!e.rig.root)return;const q=(e.x-P.x)**2+(e.z-P.z)**2;if(q<190){e.g691=q;S.A.push(e);}};
+  for(const e of Z.enemies||[])ek(e);for(const e of Z.allies||[])ek(e);if(Z.kind==='town')for(const e of Z.npcs||[])ek(e);S.A.sort(yak);if(S.A.length>13)S.A.length=13;
+ }
+ const W=[0,0,0,0,0,0,0,0,0,0,0,0];
+ function beden(x,z,r,boy,ev,tur,kat){
+  const L=S.L;let top=.16;for(let i=0;i<L.length;i++){const l=L[i],d=(l.x-x)**2+(l.z-z)**2,b=1-d/144;W[i]=b>0?Math.min(1.5,.5+(l.i||1)*.35)*b*b/(.55+d*.26):0;top+=W[i];}
+  for(let k=0;k<2;k++){/* bedeni en çok etkileyen iki fener */
+   let j=-1;for(let i=0;i<L.length;i++)if(W[i]>.035&&(j<0||W[i]>W[j]))j=i;if(j<0||S.n>=MAX)return;
+   const l=L[j],dx=x-l.x,dz=z-l.z,d=Math.hypot(dx,dz),pay=W[j]/top;W[j]=0;if(d<.12)continue;
+   const ly=Math.max(boy*1.12,(l.y||1.6)+.35,2.7),uz=Math.min(boy*1.9,boy*d/(ly-boy*.72)),al=Math.min(.84,pay*1.6)*kat*Math.min(1,d*1.6);if(al<.05)continue;
+   const q=S.n++*4;S.a[q]=x;S.a[q+1]=z;S.a[q+2]=Math.atan2(dx,dz);S.a[q+3]=Math.max(r*1.6,uz);S.b[q]=r;S.b[q+1]=al;S.b[q+2]=ev;S.b[q+3]=tur;
+   const c=q>>1,yf=typeof gY10==='function';S.c[c]=yf?gY10(x,z):0;S.c[c+1]=yf?gY10(x+dx/d*S.a[q+3],z+dz/d*S.a[q+3]):0;/* rampada gölge eğimi izler */}
+ }
+ XTICK.push(dt=>{
+  if(!on()||!Z||!P||!P.rig||MODE!=='play'){if(S.m)S.m.visible=false;return;}
+  try{
+   if(!S.m)kur();S.m.visible=true;S.t-=dt;if(S.t<=0||S.z!==Z){S.t=.2;S.z=Z;tara();}
+   S.n=0;const y=typeof gY10==='function'?gY10(P.x,P.z):0,now=performance.now()*.001;
+   if(!P.dead){const p=P.rig.root.position,h=Math.max(0,p.y-y),yu=INP&&(P.moving||P.vx||P.vz)?1:.15;beden(p.x,p.z,.33,1.78,Math.sin(now*9)*yu,0,1/(1+h*1.5));}
+   for(let i=0;i<S.A.length;i++){const e=S.A[i];if(e.dead||!e.rig.root.visible)continue;const sc=e.rig.root.scale.x||1,r=Math.max(.24,Math.min(1.5,(e.r||.4)*.8)),kut=e.d&&(e.d.quad||e.rig.q12)?1:0;
+    beden(e.x,e.z,r,Math.min(4.6,kut?r*2.4:Math.max(1.2,1.72*sc)),Math.sin(now*7+i*1.7)*(e.moving||e.aggro?.8:.12),kut,1);}
+   S.m.geometry.instanceCount=S.n;S.ia.needsUpdate=S.ib.needsUpdate=S.ic.needsUpdate=true;
+  }catch(e){if(!S.err++)console.warn('c691',e);S.m&&(S.m.visible=false);}
+ });
+ return {S,on};
+})();
 
 /* 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır.
    Sınıf kuralı: en çok 3 tuzak durur; patlayan tuzak yakalar (kısa sersem) ve yakındaki tuzakları zincirler.

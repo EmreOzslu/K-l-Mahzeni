@@ -11,6 +11,7 @@
   8 Parlama         düz beyaz küre yerine yumuşak ışık (03_engine flashFx)
   9 Diyar havası    yağmur, kül, spor, kar, köz: tek çizim, konumu tamamen GPU'da; yağmur birikintiyi halkalandırır
  10 İniş            kata girince kamera yakından açılır, diyarın renginde bir dalga katı aydınlatır
+ 11 Kabartma         yüzeyin eğimi kendi dokusunun açığından koyusundan çıkar: taşın derzi, derinin kırışığı fener ışığında derinleşir (doku okuması yok)
  Yöntem: standart/phong/lambert parça gölgelendiricisine tek blok, tek vec4 dizisi. Yeni gerçek ışık, geçiş, doku okuması yok.
  Tuval üzerindeki CSS süzgeci (17) bu açıkken boşaltılır, kapanınca geri gelir. LOW'da kapalı. Kapatma: SET.c678=false ya da ?c678=0. */
 const CEHRE678=(()=>{
@@ -42,11 +43,14 @@ uniform vec4 d678[${N}];
 float h678(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n678(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h678(i),h678(i+vec2(1.,0.)),f.x),mix(h678(i+vec2(0.,1.)),h678(i+vec2(1.,1.)),f.x),f.y);}
 vec3 l678(vec4 L,vec3 c,vec3 w,vec3 n){if(L.w<=0.)return vec3(0.);vec3 q=L.xyz-w;float d=dot(q,q),b=1.-d/144.;if(b<=0.)return vec3(0.);
- vec3 v=q.x*d678[0].xyz+q.y*d678[1].xyz+q.z*d678[2].xyz;return c*(L.w*b*b*(.3+.7*max(0.,dot(n,v)/sqrt(d+.01)))/(.55+d*.26));}
+ vec3 v=q.x*d678[0].xyz+q.y*d678[1].xyz+q.z*d678[2].xyz;return c*(L.w*b*b*(.22+.78*max(0.,dot(n,v)/sqrt(d+.01)))/(.55+d*.26));}
+#if __VERSION__ >= 300
+vec3 k678(vec3 p,vec3 n,float a){vec3 x=dFdx(p),y=dFdy(p),r=cross(y,n),q=cross(n,x);float e=dot(x,r);vec3 g=sign(e)*(clamp(dFdx(a),-.25,.25)*r+clamp(dFdy(a),-.25,.25)*q);return normalize(abs(e)*n-g*.06+n*1e-9);}
+#endif
 `;
  const GOV=`
 if(d678[3].x>0.){
- vec3 v6=-vViewPosition,w6=vec3(dot(d678[0].xyz,v6)+d678[0].w,dot(d678[1].xyz,v6)+d678[1].w,dot(d678[2].xyz,v6)+d678[2].w),c6=gl_FragColor.rgb,N6=geometryNormal;
+ vec3 v6=-vViewPosition,w6=vec3(dot(d678[0].xyz,v6)+d678[0].w,dot(d678[1].xyz,v6)+d678[1].w,dot(d678[2].xyz,v6)+d678[2].w),c6=gl_FragColor.rgb,N6=geometryNormal,K6=N6;
  float tm=d678[3].y,hd=distance(w6.xz,d678[3].zw),hy=w6.y-d678[7].z;
  /* zemin: alçak ve yukarı bakan yüzey. Su lekesi dışındaki pikseller yansıma hesabına girmez */
  if(d678[7].x>0.&&hy<.3&&hd<13.&&dot(d678[1].xyz,N6)>.8){
@@ -61,8 +65,11 @@ if(d678[3].x>0.){
  }
  /* ışık alanı: ters kare sönüm, yüzey yönü, 12 birimde yumuşak bitiş. mL: ışığın rengi, kL: 0 karanlık .. 1 fenerin dibi */
  vec3 mL=vec3(0.);
- for(int i=0;i<4;i++){mL+=l678(d678[16+i],d678[20+i].xyz,w6,N6);mL+=l678(d678[30+i],d678[34+i].xyz,w6,N6);}
- mL+=l678(vec4(d678[3].z-.38,d678[7].z+2.5,d678[3].w+.68,.72),vec3(1.,.56,.3),w6,N6);
+#if __VERSION__ >= 300
+ if(d678[22].w>.5&&hd<15.)K6=normalize(mix(N6,k678(v6,N6,sqrt(max(0.,dot(diffuseColor.rgb,vec3(.3,.59,.11))))),1.-smoothstep(9.,15.,hd)));
+#endif
+ for(int i=0;i<4;i++){mL+=l678(d678[16+i],d678[20+i].xyz,w6,K6);mL+=l678(d678[30+i],d678[34+i].xyz,w6,K6);}
+ mL+=l678(vec4(d678[3].z-.38,d678[7].z+2.5,d678[3].w+.68,.72),vec3(1.,.56,.3),w6,K6);
  float eL=max(mL.x,max(mL.y,mL.z)),kL=1.-exp(-eL*2.1);
  float Y=dot(c6,vec3(.2126,.7152,.0722));
  /* seçici doygunluk: sönük soğuk renk toprağa döner, parlak büyü ve sıcak renk kalır */
@@ -86,7 +93,7 @@ if(d678[3].x>0.){
  /* zemin sessizleşir, beden rengini korur */
  {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(mix(vec3(q),c6,.88)*.9,c6*(1.+.4*b678+.12*bh+.25*e6),fg);
   /* yumuşak tavan: fener dibi göz almaz; büyü parıltısı geçer */
-  float mx=max(c6.x,max(c6.y,c6.z)),tv=mix(.22,.42,fg);if(mx>tv)c6*=(tv+(mx-tv)*mix(.36,.55,fg))/mx;}
+  float mx=max(c6.x,max(c6.y,c6.z)),tv=mix(.22,.1+.46*sqrt(min(1.,dot(diffuseColor.rgb,vec3(.3,.59,.11)))),fg);/* beden fener dibinde tebeşire dönmez: tavanı kendi dokusunun açığı koyusu belirler */if(mx>tv)c6*=(tv+(mx-tv)*mix(.36,.22,fg))/mx;}
  /* kenar ışığı: kahraman fildişi, düşman kor kırmızısı, seçkin/patron kendi renginde, etkileşimli eşya soluk kemik */
  if(fg>.02||(hy>.1&&hy<4.&&d678[24].w>0.)){
   vec3 k6=vec3(.4,.41,.42)*bh+vec3(.34,.085,.04)*b678*(1.-bh)+vec3(.2,.17,.13)*e6*(1.-max(bh,b678));
@@ -235,6 +242,7 @@ S.son=2.5;buyuk();
    const lv=typeof FGOV!=='undefined'?FGOV.lv|0:0;D[28]=lv>=2?0:S.pr.w;D[27]=lv>=3?0:S.pr.mk;if(lv!==S.lv){S.lv=lv;const n=HV[S.pr.hv][6]*(MOBILE?.6:1);S.hava.geometry.instanceCount=Math.ceil(lv>=3?n*.35:lv>=2?n*.6:n);}
    for(let i=0;i<8;i++){const q=S.lit[i],l=q.l,a=i<4?16+i:26+i,b=i<4?20+i:30+i;q.w+=(q.h-q.w)*Math.min(1,dt*4);if(!q.h&&q.w<.02)q.l=null;
     if(l&&q.w>.01){v4(a,l.x,l.y||1.6,l.z,Math.min(1.5,.5+(l.i||1)*.35)*q.w*(SET.nf12?1:1+.045*Math.sin(S.t*8.3+l.x*3)+.03*Math.sin(S.t*13.7+l.z*5)));amb(C.set(l.c||0xffb060).convertSRGBToLinear());D[b*4]=C.r;D[b*4+1]=C.g;D[b*4+2]=C.b;}else D[a*4+3]=0;}
+   D[91]=lv<2?1:0;/* kabartma */
    for(let i=0;i<3;i++){const o=S.el[i],e=o&&o.e;if(e&&!e.dead){v4(24+i,e.x,e.z,Math.max(.8,(e.r||.4)*2.3),e.boss||e.nem?.75:e.rar>=2?.6:.34);C.set(e.nem?0xff4030:e.kul676?0x4fe0c8:e.boss||e.lord?0xffa040:e.rar>=2?0xffb050:0x6aa0ff).convertSRGBToLinear();v4(27+i,C.r,C.g,C.b,0);}else D[(24+i)*4+3]=0;}
    for(let i=0;i<4;i++){const b=S.imp[i];if(b.a<b.l){b.a+=dt;const k=Math.min(1,b.a/b.l);v4(8+i,b.x,b.z,b.r*(1-(1-k)*(1-k)),b.p*(1-k));v4(12+i,b.c.r,b.c.g,b.c.b,0);}else D[(8+i)*4+3]=0;}
    const u=S.hava.material.uniforms;u.t.value=S.t;u.me.value.set(P.x,0,P.z-1);
