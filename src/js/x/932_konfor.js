@@ -3,6 +3,8 @@ const KONFOR932=(()=>{
  const key='km_comfort932', root=document.documentElement, tr=(a,b)=>T16(a,b);
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const rows=[
+  ['fixedHud','HUD hep açık','Keep HUD visible','Keşifte de tam arayüz','Full interface while exploring'],
+  ['richFx','Tam efektler','Full effects','Özgün iz ve parçacık yoğunluğu','Original trails and particle density'],
   ['steady','Sabit kamera','Steady camera','Darbe sarsıntısını yumuşat','Soften hit shake'],
   ['flash','Yumuşak ışık','Gentle light','Kritik flaşını kaldır','Skip critical flashes'],
   ['still','Sakin arayüz','Still interface','Nabız ve döngüleri durdur','Pause HUD pulses and loops'],
@@ -153,5 +155,5 @@ const KONFOR932=(()=>{
   cancelAnimationFrame(pending);if(dialog?.open)dialog.close();button?.remove();
   return close.apply(this,arguments);
  };
- return {show};
+ return {show,has:k=>flags.has(k)};
 })();
