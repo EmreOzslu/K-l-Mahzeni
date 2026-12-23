@@ -95839,7 +95839,7 @@ const KAL995=(()=>{
  function uygula(i){const n=performance.now();/* ölçüm sürerken öteki yöneticiler basamağa karışmaz */FGOV.grace=Math.max(FGOV.grace||0,n+3000);FGOV.lockUp=Math.max(FGOV.lockUp||0,n+6000);FGOV.good=FGOV.bad=0;const b=M[i],A=AKICI706.S,z=b[2]?1:0;if(FGOV.lv!==b[0]||(A.zor|0)!==z){kademe(b[0]);A.zor=z;fgApply();}const a=AKICI706.alt();A.s=A.h=a+(1-a)*b[1];A.uyku=0;A.dene=0;A.iyi=0;A.bek=8000;}
  const px=new Uint8Array(4);
  function bekle(){const gl=renderer.getContext();renderer.setRenderTarget(null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);}
- function olcum(){render();bekle();let t=performance.now();render();const c=performance.now()-t;bekle();let m=performance.now()-t;if(m<70){t=performance.now();render();render();render();bekle();m=(performance.now()-t)/3;/* arka planda inen dosyanın gürültüsü sayılmasın */if(m>B60*.94){t=performance.now();render();render();render();bekle();m=Math.min(m,(performance.now()-t)/3);}}S.log.push([S.i,+m.toFixed(1),+c.toFixed(1)]);S.c=c;return S.m=m;}
+ function olcum(){render();bekle();let t=performance.now();render();const c=performance.now()-t;bekle();let m=performance.now()-t;if(m<70){t=performance.now();render();render();render();bekle();m=(performance.now()-t)/3;/* arka planda inen dosyanın gürültüsü sayılmasın */for(let k=0;k<2&&m>B60*.94&&m<40;k++){t=performance.now();render();render();render();bekle();m=Math.min(m,(performance.now()-t)/3);}}S.log.push([S.i,+m.toFixed(1),+c.toFixed(1)]);S.c=c;return S.m=m;}
  const kare=()=>new Promise(r=>requestAnimationFrame(r));
  async function olc(canli){
   if(!acik()||MODE!=='play'||GFX69.lost)return;const t0=performance.now(),dolu=()=>performance.now()-t0>3200;S.log=[];S.n++;
