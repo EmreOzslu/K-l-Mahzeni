@@ -1,0 +1,28 @@
+name: Uzuv 860 kabul
+on:
+  push:
+    branches: ['claude/kopan-uzuv-860']
+concurrency:
+  group: uzuv860-${{ github.sha }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  tur:
+    strategy:
+      fail-fast: false
+      matrix:
+        is: ['--sahne=kural --patron=king,nun,kok', '--sahne=kural --patron=smith,bishop --sinif=cadi', '--sahne=levha --patron=king', '--sahne=levha --patron=kok --sinif=cadi', '--sahne=levha --patron=smith', '--sahne=levha --patron=nun --sinif=cadi', '--sahne=levha --patron=bishop', '--sahne=bekci', '--sahne=akis --patron=king,smith', '--sahne=akis --patron=nun,bishop --sinif=cadi', '--sahne=hiz']
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Dene
+        run: mkdir -p qa_out; timeout 900 python3 -u tools/tests/uzuv860_web.py index.html qa_out --log ${{ matrix.is }}
