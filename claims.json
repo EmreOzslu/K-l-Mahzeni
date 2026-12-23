@@ -397,6 +397,18 @@
         "tools/tests/p45_05_platform_web.py",
         "docs/qa/p45-05-platform.md"
       ]
+    },
+    "DOT-P45-05-GEOMETRY": {
+      "agent": "codex",
+      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
+      "branch": "dot/p45-05-geometry",
+      "id": "dot-p45-05-geometry-20261224",
+      "paths": [
+        "src/js/cekirdek/76_r1.js",
+        "tools/tests/p45_05_geometry.cjs",
+        "tools/tests/p45_05_geometry_web.py",
+        "docs/qa/p45-05-geometry.md"
+      ]
     }
   },
   "version": 1
