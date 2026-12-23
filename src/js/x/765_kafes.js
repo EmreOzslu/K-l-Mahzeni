@@ -54,7 +54,7 @@ const KAFES765=(()=>{
  /* ---------- panel: 626'nın iniş paneline eklenir ---------- */
  const dug=(k,v,t,c,off)=>`<button type="button" class="${c||''}" data-k765="${k}:${v}" ${off?'disabled':''}>${t}</button>`;
  function asHTML(){const e=etki(),t=TIERS[P.tier]||TIERS[0],c=ct63().k,nm=ch25().nm,r=R0(),son=(P.tier||0)+1>=P.tiersOpen,nx=TIERS[(P.tier||0)+1];
-  const kn=(ad,alt,ic,cls)=>`<div class="k765k${cls?' '+cls:''}"><div class="k765b"><b>${ad}</b><small>${alt}</small></div><div class="k765d">${ic}</div></div>`;
+  const kn=(ad,alt,ic)=>`<div class="k765k"><b>${ad}</b><div class="k765d">${ic}</div><small>${alt}</small></div>`;
   let h=`<div class="k765h"><h3>${T('Kafese as','Hang on the cage')}</h3><span>${T('yük','load')} <b>${e.yuk}</b></span></div><div class="k765e"><span>${T('Düşman canı','Enemy life')} <b>×${N(e.hp)}</b></span><span>${T('Vuruşu','Their blows')} <b>×${N(e.dmg)}</b></span><span>${T('Ganimet','Loot')} <b>×${N(e.drop)}</b></span></div>`;
   h+=kn(T('Kademe taşı','Tier stone'),son&&nx?esc(T(nx.rq||'Üst kademe kapalı.','The next tier is still locked.')):`${T('Direnç','Resistance')} ${t.res}% · ${T('tecrübe','experience')} ×${N(t.xp)}`,dug('t','-1','−','k765s',!(P.tier>0))+`<strong>${esc(t.n)}</strong>`+dug('t','1','+','k765s',son||!nx));
   if(muhurOk())h+=kn(T('Mühür','Seal'),c==='yok'?T('Kese her zamanki gibi.','The purse stays as it is.'):`${T('Kese','Purse')} ×${N(CT63[c].kese)} · ${T('ganimet','loot')} +%${CT63[c].wq}${c==='kapak'?' · '+T('ölürsen bulduğunun yarısı yanar','die and half your finds burn'):''}`,[['yok',T('Yok','None')],['konsey',T('Konsey','Council')],['kapak',T('Kapakçı','Lidkeeper')]].map(([k,n])=>dug('m',k,n,c===k?'on':'')).join(''));
@@ -72,7 +72,7 @@ const KAFES765=(()=>{
   U.y=document.getElementById('pBody')?.scrollTop||0;renderPanel();}
  function ekle(B,panel){const core=B.querySelector('.w626core'),deck=B.querySelector('.w626deck');if(!core||!deck)return false;const eskiT=B.querySelector('.w626tier'),eskiR=B.querySelector('.w626race');if(!eskiT||!eskiR)return false;
   const a=document.createElement('section'),b=document.createElement('section');a.className='k765as';b.className='k765in';a.innerHTML=asHTML();b.innerHTML=koHTML();
-  /* haftalık derinlik tablosu en altta, katlı durur */eskiR.classList.add('k765tb');eskiT.remove();deck.insertBefore(a,eskiR);deck.insertBefore(b,eskiR);panel.classList.add('kafes765');U.son=[a,b];const ar=B.querySelector('.w626art');if(ar)ar.insertAdjacentHTML('beforeend',resim());
+  /* haftalık derinlik tablosu en altta, katlı durur */const t=document.createElement('section');t.className='k765tb';eskiT.remove();deck.insertBefore(a,eskiR);deck.insertBefore(b,eskiR);deck.insertBefore(t,eskiR);t.appendChild(eskiR);panel.classList.add('kafes765');U.son=[a,b];const ar=B.querySelector('.w626art');if(ar)ar.insertAdjacentHTML('beforeend',resim());
   for(const s of [a,b])s.querySelectorAll('[data-k765]').forEach(d=>d.onclick=()=>{const i=d.dataset.k765.indexOf(':');bas(d.dataset.k765.slice(0,i),d.dataset.k765.slice(i+1));});return true;}
  /* sıcak renderPanel sarılmaz: kuyu paneli çizilirken npcHTML çağrılır, ek bölüm aynı görevin sonunda (boyamadan önce) takılır */
  let bek=0;function tak(){bek=0;try{const p=document.getElementById('panel'),B=document.getElementById('pBody');if(!p||!B)return;if(!(PANEL==='npc'&&NPCK==='wp'&&p.classList.contains('well626')&&on()&&acikP()&&!guestNet())){p.classList.remove('kafes765');return;}
