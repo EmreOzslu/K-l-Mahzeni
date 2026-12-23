@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-import os
+import os,time
 
 root=Path(os.environ['ASH_PACKAGE'])
 html=(root/'index.html').read_text()
@@ -12,10 +12,11 @@ end=html.rfind('})();',0,html.rfind('</script>',0,html.rfind('<script defer src=
 assert end>0 and 'Content-Security-Policy' in html and 'const KASIF782=' in html
 html=html[:end]+"""
 window.probe782={
+ prep(){renderer.compile=()=>{};SET.k21cin=false},
+ get mode(){return MODE},get zone(){return Z.kind},
  start(){
-  renderer.compile=()=>{};SET.k21cin=false;SHIP176.pass=1;
-  setSlot(0);SELCLS='sovalye';startGame(newPlayer('sovalye','Taro',0),true);
-  SHIP176.pass=0;skip27();end27();switchZone(TOWN,{x:30,z:32.8});
+  if(SHIP176.active)shipFinish176();
+  skip27();end27();switchZone(TOWN,{x:30,z:32.8});
   document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());
   modalClose();drawMap();return [MODE,PANEL,Z.kind];
  },
@@ -38,17 +39,32 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as srv,s
         p=c.new_page();errors=[]
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.route(url,lambda r:r.fulfill(body=html,content_type='text/html; charset=utf-8'))
-        p.add_init_script("""localStorage.setItem('d2v1:km_s1_seen','1');localStorage.setItem('d2v1:km_exp77','3');""")
+        p.add_init_script("""const raf=requestAnimationFrame.bind(window);requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);Element.prototype.requestFullscreen=()=>Promise.reject('test');localStorage.setItem('d2v1:km2set',JSON.stringify({q:'mid',sound:false}));localStorage.setItem('d2v1:km_s1_seen','1');localStorage.setItem('d2v1:km_exp77','3');""")
+        def wait(code,timeout=30000):
+            until=time.monotonic()+timeout/1000
+            while time.monotonic()<until:
+                if p.evaluate(code):return
+                p.wait_for_timeout(150)
+            raise AssertionError((code,errors))
         p.goto(url,wait_until='domcontentloaded',timeout=120000)
-        p.wait_for_function("typeof probe782!=='undefined'")
-        assert p.evaluate('probe782.start()')==['play',None,'town']
+        wait("typeof probe782!=='undefined'")
+        p.evaluate('probe782.prep()')
+        p.locator('#bNew').click(timeout=60000)
+        p.locator('#cName').fill('Taro')
+        p.locator('#clsCards [data-cls=sovalye]').evaluate('e=>e.click()')
+        p.locator('#cGo').click(timeout=60000)
+        wait("['ship176','play'].includes(probe782.mode)",timeout=60000)
+        state=p.evaluate('probe782.start()')
+        print(state,errors,flush=True)
+        assert state[0]=='play' and not state[1] and state[2]=='town'
         p.locator('#mm').tap(timeout=60000)
         assert p.evaluate('probe782.on')
         p.locator('.tools782 button').first.tap()
         p.locator('.atlas782 [data-m114=x]').tap()
         assert not p.evaluate('probe782.on')
-        assert p.evaluate('probe782.floor()')=='dungeon'
-        p.wait_for_function("!document.querySelector('#kmWellLoad297:not([hidden])')",timeout=120000)
+        p.evaluate("probe782.floor()")
+        wait("probe782.zone==='dungeon'",timeout=120000)
+        wait("!document.querySelector('#kmWellLoad297:not([hidden])')",timeout=120000)
         p.locator('#mm').tap(timeout=60000)
         p.locator('.atlas782 nav button').first.tap()
         assert p.evaluate('probe782.on&&probe782.valid')
