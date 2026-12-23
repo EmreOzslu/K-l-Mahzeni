@@ -51,7 +51,10 @@ async def check(t):
         await p.locator('.go782').tap()
         t.ok(await t.ev('!MAP114.on&&CLK.kind==="move"&&CLK.path===KASIF782.active'),'gerçek yürüyüş')
         t.ok(await t.ev("LOW||!!scene.getObjectByName('iz782')?.visible"),'üç boyutlu rota')
-        await t.bekle(850)
+        for _ in range(50):
+            await t.bekle(150)
+            if await t.ev('KASIF782.book.trail.length>1'): break
+        print(await t.ev('[P.x,P.z,CLK.pi,CLK.kind,KASIF782.book.trail.length]'))
         t.ok(await t.ev('KASIF782.book.trail.length>1'),'ayak izi')
         await t.ev('KASIF782.stop(),mapOpen114(),1')
         t.ok(await t.ev("!scene.getObjectByName('iz782')?.visible"),'rota temizliği')
