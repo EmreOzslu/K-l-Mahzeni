@@ -203,18 +203,6 @@
         "ops/cloudflare/account/warm-walk.mjs"
       ]
     },
-    "DOT-P45-ASSETS": {
-      "agent": "codex",
-      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
-      "branch": "dot/p45-assets",
-      "id": "dot-p45-assets-20261223",
-      "paths": [
-        "src/js/dunya/22_assets.js",
-        "src/js/cekirdek/01d_gorsel744.js",
-        "tools/tests/pol50_assets.cjs",
-        "docs/qa/pol50-assets.md"
-      ]
-    },
     "DOT-P45-IDLE": {
       "agent": "codex",
       "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
@@ -227,34 +215,6 @@
         "src/js/x/1050_cihaz_raporu.js",
         "tools/tests/p45_idle_lifecycle.cjs",
         "docs/qa/p45-idle.md"
-      ]
-    },
-    "DOT-P45-MAP": {
-      "agent": "codex",
-      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
-      "branch": "dot/p45-map",
-      "id": "dot-p45-map-20261223",
-      "paths": [
-        "src/js/arayuz/10b_click.js",
-        "src/js/arayuz/09b_hud.js",
-        "src/js/dunya/99y_nav11.js",
-        "tools/tests/pack45_map.cjs",
-        "tools/tests/pack45_map_web.py",
-        "docs/qa/pack45-map.md"
-      ]
-    },
-    "DOT-P45-NET": {
-      "agent": "codex",
-      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
-      "branch": "dot/p45-net",
-      "id": "dot-p45-net-20261223",
-      "paths": [
-        "src/js/ag/12_net.js",
-        "src/js/ag/12b_room.js",
-        "src/js/ag/99zzzzzzzzzz_net18.js",
-        "tools/tests/v11_net_transport.cjs",
-        "tools/tests/v11_net_transport_web.py",
-        "docs/plan/not/V11-DOT-NET.md"
       ]
     },
     "DOT-P45-PANELS": {
@@ -270,19 +230,6 @@
         "tools/tests/pol50_panels_web.py",
         "docs/qa/pol50-panels.md",
         "src/js/x/616_settings_quick_start.js"
-      ]
-    },
-    "DOT-P45-SAVE": {
-      "agent": "codex",
-      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
-      "branch": "dot/p45-save",
-      "id": "dot-p45-save-20261223",
-      "paths": [
-        "ops/cloudflare/account/gameplay-save-canonical.mjs",
-        "ops/cloudflare/account/v10-p45-save-runtime.test.mjs",
-        "ops/cloudflare/account/save-scope.js",
-        "ops/cloudflare/account/scope-checks.mjs",
-        "docs/plan/not/P45-C-SAVE.md"
       ]
     },
     "DOT-TARGET-HUD": {
