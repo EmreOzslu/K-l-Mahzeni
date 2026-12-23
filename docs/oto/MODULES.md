@@ -709,7 +709,7 @@
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
-| `x/713_on_kat.js` | 713 · V9-B04 · On kat elle: birinci bölümün 5, 10, 15 … 50. katları. Her katın planı elle yazıldı, her katta tek unutulmaz sahne var. | 36 |
+| `x/713_on_kat.js` | 713 · V9-B04 · On kat elle: birinci bölümün 5, 10, 15 … 50. katları. Her katın planı elle yazıldı, her katta tek unutulmaz sahne var. | 37 |
 | `x/714_gizli_patron.js` | 714 · V9-B05 · Üç gizli patron. Haritada yok, defterde yok: dokuz iz okunur, ne yapılacağı oradan çıkarılır. | 16 |
 | `x/715_ikinci_perde.js` | 715 · V9-B06 · Bölge patronlarında ikinci perde: can yarıya inince meydan değişir. | 6 |
 | `x/716_uc_soy.js` | 716 · V9-B07 · Üç yeni düşman soyu, her biri üç üye. | 8 |
@@ -749,3 +749,4 @@
 | `x/762_portre_hayvan.js` | 762 · Bestiyar portrelerinden dört ayaklı ve sürüngen tarifleri (760). Ölçüler gövde uzayında; bacak eklemleri 103_dort iskeletinden okunur. | 38 |
 | `x/763_portre_patron.js` | 763 · Yedi patronun bestiyar portresinden yontulan gövdesi (760). Ölçü ve yön kuralları 761 ile aynı; patronlar daha sık örgülü. | 24 |
 | `x/764_tepkime.js` | 764 · Tepkime: elementler mahzenle konuşur (82'nin birikintileri yerine; Emre, 23 Ara: "4'ü yap, ilk 25 kat kusursuz"). | 18 |
+| `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 66 |

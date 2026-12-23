@@ -65,7 +65,7 @@ const KAT713=(()=>{
  ON.add('preFloor',()=>{D.want=1;},999999,'el713-isaret');ON.add('floor',()=>{D.want=0;},999999,'el713-temiz');
  {const _gd=genDungeon;genDungeon=function(z){if(D.want&&el(z)){D.want=0;const keep=z.pil;try{gen(z);return;}catch(e){console.warn('713 plan',e);z.el713=0;z.pil=keep||new Set();z.rooms=[];z.noVar=z.noScale9=0;}}return _gd.apply(this,arguments);};}
  /* geniş salonlar tek oda sayıldığı için düşman payını iki-üç kez alır */
- {const _sz=spawnZone;spawnZone=function(z){if(!z||!z.el713)return _sz.apply(this,arguments);const L=z.rooms;z.rooms=L.filter(r=>r.k713!=='v');for(const r of L)if(r!==L[0]&&r.k713!=='v'&&r!==z.exitRoom){if(r.w*r.h>500)z.rooms.push(r,r,r);else if(r.w*r.h>170)z.rooms.push(r);}try{return _sz.apply(this,arguments);}finally{z.rooms=L;}};}
+ {const _sz=spawnZone;spawnZone=function(z){if(!z||!z.el713)return _sz.apply(this,arguments);const L=z.rooms;z.rooms=L.filter(r=>r.k713!=='v');for(const r of L)if(r!==L[0]&&r.k713!=='v'&&r!==z.exitRoom){if(z.ds767){if(r.w*r.h>300)z.rooms.push(r);}else if(r.w*r.h>500)z.rooms.push(r,r,r);else if(r.w*r.h>170)z.rooms.push(r);}try{return _sz.apply(this,arguments);}finally{z.rooms=L;}};}
  if(typeof terGen10==='function'){const _t=terGen10;terGen10=function(z){if(z&&z.el713){z.h10=null;z.v65=null;return;}return _t.apply(this,arguments);};}
  if(typeof w3Ledge==='function'){const _w=w3Ledge;w3Ledge=function(z){if(z&&z.el713)return;return _w.apply(this,arguments);};}
  {const _dc=decorate;decorate=function(z){const r=_dc.apply(this,arguments);if(z&&z.el713){try{dress(z);}catch(e){console.warn('713 süs',e);}}return r;};}
@@ -218,7 +218,9 @@ const KAT713=(()=>{
    for(const c of C)if(c.won&&!c.out&&P.z<c.q-1.2&&Math.abs(P.x-40)<8){c.out=1;c.g.visible=false;sfx('ash');smoke(c.x,1.9,c.q,2,[.5,.5,.5],.4,.9);line(`${c.n} için.`,`For ${c.n}.`,'#c8b8a0');}};}
  };
  function dress(z){z.pl713=[];z.t713=0;if(z.ds767){D.ek.dress(z);return;}const k=kit557(z);k.fc=ACTS[z.act].flame;z.pl713=[];z.t713=0;
-  for(const c of z.f713.cukur){const m=pm()[c.k],y=c.k==='v'?-.55:-.14;let p;if(c.r)p=flat(z,m,c.r[0]+c.r[2]/2,c.r[1]+c.r[3]/2,c.r[2],c.r[3],y);else p=flat(z,m,c.c[0],c.c[1],c.c[2],c.c[2],y,1);z.pl713.push(p);
+  /* 10, 20, 25: derin kenarlı uçurum (767); 10'da tahtaların altı gerçekten boş */
+  const der=D.ek&&/^(10|20|25)$/.test(z.floor);if(der){if(z.floor===10){const L=[];for(let y=34;y<56;y++)for(let x=38;x<41;x++)if(z.grid[y*z.W+x]===0){z.grid[y*z.W+x]=2;L.push(y*z.W+x);}z.shut713=()=>{for(const i of L)z.grid[i]=0;};}D.ek.ucurum(z);}
+  if(!der)for(const c of z.f713.cukur){const m=pm()[c.k],y=c.k==='v'?-.55:-.14;let p;if(c.r)p=flat(z,m,c.r[0]+c.r[2]/2,c.r[1]+c.r[3]/2,c.r[2],c.r[3],y);else p=flat(z,m,c.c[0],c.c[1],c.c[2],c.c[2],y,1);z.pl713.push(p);
    if(c.k==='w')c.r?flat(z,pm().bed,c.r[0]+c.r[2]/2,c.r[1]+c.r[3]/2,c.r[2],c.r[3],-.6):flat(z,pm().bed,c.c[0],c.c[1],c.c[2],c.c[2],z.floor===5?-.2:-.6,1);}
   /* 5. katta dip taşı suyun hemen altında: su çekilince yürünür zemin görünür */
   if(z.floor===5&&z.pl713[0])z.pl713[0].position.y=-.05;
