@@ -243,6 +243,20 @@
         "docs/plan/not/V11-DOT-NET.md"
       ]
     },
+    "DOT-P45-PANELS": {
+      "agent": "codex",
+      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
+      "branch": "dot/p45-panels",
+      "id": "dot-p45-panels-20261223",
+      "paths": [
+        "src/js/x/120_arama.js",
+        "src/js/arayuz/99zzzzzzzzzzzz_ux26.js",
+        "src/js/x/699_panel_sira.js",
+        "tools/tests/pol50_panels.cjs",
+        "tools/tests/pol50_panels_web.py",
+        "docs/qa/pol50-panels.md"
+      ]
+    },
     "DOT-P45-SAVE": {
       "agent": "codex",
       "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
