@@ -222,6 +222,17 @@
         "docs/plan/not/V10-C5-D1-LOCAL.md"
       ]
     },
+    "DOT-V10-C6-ACTIVE-READS": {
+      "agent": "codex",
+      "base": "234883ce28b3760132f645b7f699b6a09e1fcb83",
+      "branch": "dot/v10-c6-active-reads",
+      "id": "dot-v10-c6-active-reads-20261223",
+      "paths": [
+        "ops/cloudflare/account/v10-c5-routes.mjs",
+        "ops/cloudflare/account/v10-c5-routes.test.mjs",
+        "docs/plan/not/V10-C6-ACTIVE-READS.md"
+      ]
+    },
     "FERAH-456": {
       "agent": "opus",
       "base": "8ee38cb89409fecd850fd3000f669fe21605b9d4",
