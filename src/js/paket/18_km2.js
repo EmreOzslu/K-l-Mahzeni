@@ -165,8 +165,8 @@ XTICK.push(dt=>{if(P.chargeCd>0)P.chargeCd-=dt;});
 
 /* ===== 12) DÜNYA PATRONU ===== */
 let WB_T=900;
-XTICK.push(dt=>{if(!inDungeon()||guestNet()||Z.boss||Z.pvp||Z.train)return;WB_T-=dt;if(WB_T>0)return;WB_T=R(1200,1800);const L=[['Kül Leviathanı','nun',0x6a8aff],['Çanların Efendisi','bishop',0xc070ff],['Kök Tanrıça','kok',0x9fe07a]];const w=pick(L);
- banner('⚠ DÜNYA PATRONU',w[0]+' uyandı!');sfx('vo_boss');shake(.8);const fp=freeSpot(Z,P.x+8,P.z+4);const b=spawnEnemy(Z,w[1],fp.x,fp.z,3,{boss:1,aggro:1});if(b){b.max*=6*partyMul();b.hp=b.max;b.dmg*=1.5;b.champ=w[0];b.name=w[0];b.wboss=1;if(b.rig)b.rig.root.scale.multiplyScalar(1.8);vRune(fp.x,fp.z,'magic_02',w[2],10,3,1);}});
+XTICK.push(dt=>{if(!inDungeon()||guestNet()||Z.boss||Z.pvp||Z.train)return;WB_T-=dt;if(WB_T>0)return;/* V10-B4: 10. kattan önce ve 5'in katlarında (lord, muhafız) beklemede kalır; 2. kattaki oyuncuyu bitiriyordu */if(realFloor(Z)&&(Z.floor<10||Z.ff%5===0))return;WB_T=R(1200,1800);const L=[['Kül Leviathanı','nun',0x6a8aff],['Çanların Efendisi','bishop',0xc070ff],['Kök Tanrıça','kok',0x9fe07a]];const w=pick(L);
+ banner('⚠ DÜNYA PATRONU',w[0]+' uyandı!');sfx('vo_boss');shake(.8);const fp=freeSpot(Z,P.x+8,P.z+4);const b=spawnEnemy(Z,w[1],fp.x,fp.z,3,{boss:1,aggro:1});if(b){const kk=realFloor(Z)?clamp((Z.floor-10)/30,0,1):1;b.max*=(3+3*kk)*partyMul();b.hp=b.max;b.dmg*=.75+.75*kk;b.champ=w[0];b.name=w[0];b.wboss=1;if(b.rig)b.rig.root.scale.multiplyScalar(1.8);vRune(fp.x,fp.z,'magic_02',w[2],10,3,1);}});
 {const _kW=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kW(e,s,i);if(!e||w||!e.wboss)return;banner('Dünya patronu düştü',e.name);for(let k=0;k<5;k++)after(.2*k,()=>dropItem(makeGear(Z.alvl+3,k<2?4:3),e.x+R(-2,2),e.z+R(-2,2)));if(chance(.3))after(1.2,()=>dropItem(makeMythic(Z.alvl),e.x,e.z));X3();P.stt.wboss=(P.stt.wboss||0)+1;};}
 
 /* ===== 13) DÖKÜMHANE (çekiç mini oyunu) ===== */
