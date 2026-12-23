@@ -103,7 +103,7 @@ const SLOP522=(()=>{
   if(typeof html!=='string'||!html.includes('ostrel453'))return html;
   let out=html.replace(/<a\b[^>]*href="https:\/\/emreozslu\.github\.io\/[^"]*"[^>]*>([\s\S]*?)<\/a>/gi,'<strong class="ostrel522t">$1</strong>');
   out=out.replace(/Kül Kalesi’ne dair[^<]*viki[^<]*/gi,'Kül Kalesi Arşivi · Batı Kıyı Yazmaları — mühürlü kütükten derlenmiştir.');
-  out=out.replace(/Records of Ashen Keep[^<]*wiki[^<]*/gi,'Archive of Ashen Keep · West Coast Codices — compiled from the sealed ledger.');
+  out=out.replace(/Records of Ash(?:en)? Keep[^<]*wiki[^<]*/gi,'Archive of Ash Keep · West Coast Codices — compiled from the sealed ledger.');
   return out;
  }
 

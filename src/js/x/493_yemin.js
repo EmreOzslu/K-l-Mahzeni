@@ -287,7 +287,7 @@ Y493.pieceHTML=function(r){const id='y493_'+r[0],S=this.sk(),seen=S.seen.include
  return`<p><b style="color:${wear?'#40e0d0':'#B89B6A'}">${esc(r[5])}</b> · ${esc(this.slotN(r[3]))}${r[2]?` · <span style="opacity:.7">${r[0]==='kapi'?T16('Mahzen 50 · Vorh','Floor 50 · Vorh'):r[2]===2?T16('Mahzen 16 ve sonrası','Floor 16+'):T16('Mahzen 1 ve sonrası','Floor 1+')}</span>`:r[0]==='kapi'?` · <span style="opacity:.7">${T16('Mahzen 50 · Vorh','Floor 50 · Vorh')}</span>`:` · <span style="opacity:.7">${T16('Mahzen 1 ve sonrası','Floor 1+')}</span>`}<br>${esc(r[7])}<br><span style="color:#8a8178">${T16('Bedel','Price')}: ${esc(r[8])}</span>${seen?`<br><i style="opacity:.75">${esc(r[9])}</i>`:''}</p>`;};
 Y493.book=function(){const S=this.sk();let h='';
  if(!S.intro&&S.seen.length){h+=`<div class="nt hot">${T16('Bu eşya bir beceriyi değiştirir. İkinci parçasını bulursan bağ açılır.','This item changes a skill. Find its second piece to open the bond.')}</div>`;S.intro=1;}
- h+=`<div class="nt">${T16('Build sayfaları: beceri yuvaları, onlara bağlı destekler ve giyilen eşyalar. Yalnız dinlenme taşında kaydedilir ve değişir.','Build pages: skill slots, their supports and worn items. Saved and swapped only at the rest stone.')}</div>`;
+ h+=`<div class="nt">${T16('Yapı sayfaları: beceri yuvaları, onlara bağlı destekler ve giyilen eşyalar. Yalnız dinlenme taşında kaydedilir ve değişir.','Build pages: skill slots, their supports and worn items. Saved and swapped only at the rest stone.')}</div>`;
  h+=`<div class="cd"><div class="tx" style="width:100%">`+[0,1,2].map(i=>{const g=S.pg[i];return`<div style="display:flex;gap:6px;align-items:center;margin:3px 0"><b style="flex:1">${esc(g?g.n:T16('Sayfa ','Page ')+(i+1))}</b><button class="btn sm" data-y493="sv:${i}">${T16('Kaydet','Save')}</button>${g?`<button class="btn sm" data-y493="ld:${i}">${T16('Geç','Switch')}</button>`:''}</div>`;}).join('')+`</div></div>`;
  const own=Object.keys(this.Y).filter(y=>this.Y[y].cls===P.cls);
  if(!own.length)h+=`<div class="nt">${T16('Bu sınıfın yeminleri çok yakında.','Oaths for this class are coming soon.')}</div>`;
@@ -308,7 +308,7 @@ Y493.loadPage=function(i){const g=this.sk().pg[i];if(!g)return;let miss=0;
   miss++;if(cur){P.inv.push(cur);delete P.eq[sl];}}
  if(g.load&&P.load)for(let j=0;j<P.load.length&&j<g.load.length;j++){const k=g.load[j];P.load[j]=k&&SKILLS[k]?k:null;}
  calcStats();try{UPC.sig='';}catch(_){}this.sig='-';this.refresh();sfx('buff');
- msg(esc(T16('Build sayfası: ','Build page: ')+g.n)+(miss?esc(T16(` · ${miss} eşya çantada yok, yuvası boş`,` · ${miss} item(s) missing, slot left empty`)):''));};
+ msg(esc(T16('Yapı sayfası: ','Build page: ')+g.n)+(miss?esc(T16(` · ${miss} eşya çantada yok, yuvası boş`,` · ${miss} item(s) missing, slot left empty`)):''));};
 if(typeof DIN457!=='undefined'){
  DIN457.TABS.push(['yem','✧',['Yemin','Oaths']]);
  DIN457.h_yem=function(){return Y493.book();};
