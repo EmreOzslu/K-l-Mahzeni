@@ -324,19 +324,15 @@
         "docs/fikir/DURUM424.md"
       ]
     },
-    "V10-B4": {
-      "agent": "opus",
-      "base": "5a13cccd034055ffa3991865ffb1ad298ad41ea2",
-      "branch": "ccr-c0d161d3-cnfx3e",
-      "id": "2a6a327ef4214caba7825ece53884c95",
+    "P45-05-CLOUD": {
+      "agent": "codex",
+      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
+      "branch": "dot/p45-05-cloud",
+      "id": "dot-p45-05-cloud-20261224",
       "paths": [
-        "src/js/paket/18_km2.js",
-        "src/js/x/egri1032",
-        "src/js/x/729_zorluk_egrisi.js",
-        "tools/tests/ad1032.cjs",
-        "tools/oto.py",
-        "docs/plan/not",
-        "docs/plan/sonek"
+        "ops/cloudflare/account/client.mjs",
+        "ops/cloudflare/account/p45-05-client-checks.mjs",
+        "docs/qa/p45-05-cloud.md"
       ]
     },
     "P45-05-DIALOGUE": {
@@ -362,6 +358,21 @@
         "src/js/dunya/24_layouts.js",
         "tools/tests/p45_05_generation.cjs",
         "docs/qa/p45-05-generation.md"
+      ]
+    },
+    "V10-B4": {
+      "agent": "opus",
+      "base": "5a13cccd034055ffa3991865ffb1ad298ad41ea2",
+      "branch": "ccr-c0d161d3-cnfx3e",
+      "id": "2a6a327ef4214caba7825ece53884c95",
+      "paths": [
+        "src/js/paket/18_km2.js",
+        "src/js/x/egri1032",
+        "src/js/x/729_zorluk_egrisi.js",
+        "tools/tests/ad1032.cjs",
+        "tools/oto.py",
+        "docs/plan/not",
+        "docs/plan/sonek"
       ]
     }
   },
