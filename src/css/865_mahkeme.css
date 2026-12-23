@@ -1,0 +1,21 @@
+#rcO.m865o:has(.m865){background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(4,3,2,.72));place-items:end center;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#rcO .rcw.m865{box-sizing:border-box;width:min(720px,94vw);max-width:94vw;min-width:0;max-height:calc(100dvh - 16px);overflow-y:auto;text-align:left;padding:12px 16px;border-radius:3px;background:rgba(23,20,18,.93);border:1px solid var(--brs0,#8C734B);box-shadow:0 10px 34px #000a}
+#rcO .m865>small{display:block;font:600 12px/1.3 var(--ft76),Cinzel,serif;letter-spacing:.08em;color:var(--brs1,#B89B6A)}
+#rcO .m865>h3{margin:2px 0 4px;font:600 20px/1.2 var(--ft76),Cinzel,serif;color:var(--brs2,#D4BA8A)}
+#rcO .m865>p{margin:5px 0 10px;font:400 max(15px,var(--fb76,15px))/1.45 Inter,"Alegreya Sans",sans-serif;color:#e4d9c4}
+#rcO .m865>p b{color:#f0d8a6;font-weight:600}
+#rcO .m865.ince{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+#rcO .m865.ince>small{grid-column:1/-1}#rcO .m865.ince>p{margin:4px 0 2px}
+.m865s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#rcO .m865b,#rcO .m865i{font-family:inherit;cursor:pointer;background:rgba(14,12,10,.8);border:1px solid var(--line,#3D3731);border-radius:3px;color:#e8dcc4;transition:none}
+#rcO .m865b{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;min-height:64px}
+#rcO .m865b b{font:600 14px/1.25 var(--ft76),Cinzel,serif;color:var(--brs2,#D4BA8A)}
+#rcO .m865b small{font:400 13px/1.35 Inter,"Alegreya Sans",sans-serif;letter-spacing:0;color:#b9ab93}
+#rcO .m865i{min-height:44px;padding:8px 18px;font:600 13px/1.2 var(--ft76),Cinzel,serif;color:var(--brs2,#D4BA8A);white-space:nowrap}
+#rcO .m865.sav>.m865i{margin-top:8px}
+#rcO .m865b:hover,#rcO .m865b:focus-visible,#rcO .m865i:hover,#rcO .m865i:focus-visible{border-color:var(--brs1,#B89B6A);background:rgba(40,33,25,.9);outline:none}
+@media(max-height:460px){#rcO .rcw.m865{padding:8px 12px}#rcO .m865>h3{font-size:17px;margin:0 0 2px}#rcO .m865>p{font-size:14px;margin:2px 0 7px}#rcO .m865b{padding:7px 10px;min-height:56px;gap:2px}#rcO .m865b small{font-size:12px;line-height:1.3}#rcO .m865.sav>.m865i{min-height:40px;margin-top:6px}}
+@media(max-width:560px){.m865s{grid-template-columns:1fr}#rcO .m865.ince{grid-template-columns:1fr}#rcO .m865.ince .m865i{margin-top:6px}}
+/* mühürlü beceri: çapraz iki kemik; bekleme sayısı gizlenir */
+.muh865 .ic{opacity:.22!important;filter:grayscale(1)}.muh865 .ct,.muh865 .cd{opacity:0!important}
+.hs .mu865{position:absolute;inset:14%;z-index:3;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23e0d2b4' stroke='%23171412' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath id='a' d='M10.5 15.5a5.2 5.2 0 1 1 7-7 5.2 5.2 0 0 1 .8 5.4L50 45.7a5.2 5.2 0 0 1 5.400.8 5.2 5.2 0 1 1-7 7 5.2 5.2 0 0 1-.8-5.400L15.900 16.300a5.2 5.2 0 0 1-5.400-.8z'/%3E%3Cpath d='M53.500 15.500a5.2 5.2 0 1 0-7-7 5.2 5.2 0 0 0-.8 5.400L14 45.700a5.2 5.2 0 0 0-5.400.8 5.2 5.2 0 1 0 7 7 5.2 5.2 0 0 0 .8-5.400L48.100 16.300a5.2 5.2 0 0 0 5.400-.8z'/%3E%3C/g%3E%3C/svg%3E")}
