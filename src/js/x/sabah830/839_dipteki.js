@@ -7,9 +7,9 @@ const DIP839=(()=>{
  let bas=null,el=null,kol=null,goz=null,yuk=0;
  const mat=()=>SB830.boya(new THREE.ShaderMaterial({uniforms:U,fog:false,vertexShader:'attribute vec4 renk;varying vec4 c;varying vec3 w,k;void main(){c=vec4(renk.rgb*renk.rgb,renk.a);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;k=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}',
   fragmentShader:`uniform float t,uy;uniform vec3 dip,sis;uniform vec4 isi;varying vec4 c;varying vec3 w,k;
-  void main(){vec3 n=normalize(k);float alt=.5-.5*n.y;vec3 d=isi.xyz-w;float m=length(d);vec3 l=dip*(alt*alt*1.25+.10)*smoothstep(3.,-13.,w.y)+vec3(.085,.10,.135)*(.55+.6*n.y);
-   l+=vec3(1.,.60,.32)*(max(0.,dot(n,d/m))*isi.w/(1.+m*m*.022));vec3 o=c.rgb*l*2.1;float nab=.55+.45*sin(t*1.5+w.y*.7+w.x*.25);o+=(vec3(1.,.27,.045)*(.35+1.35*nab)+vec3(.5,.28,.10)*nab*nab)*c.a*uy;
-   float v=pow(1.-abs(dot(n,normalize(cameraPosition-w))),3.);o+=dip*v*.10*smoothstep(4.,-12.,w.y);o=mix(o,sis*.9,smoothstep(-6.,-15.,w.y)*.55);gl_FragColor=vec4(o,1.);
+  void main(){vec3 n=normalize(k);float alt=.5-.5*n.y;vec3 d=isi.xyz-w;float m=length(d);vec3 l=dip*(alt*alt*1.25+.10)*smoothstep(3.,-13.,w.y)+vec3(.055,.068,.095)*(.55+.6*n.y);
+   l+=vec3(1.,.60,.32)*(max(0.,dot(n,d/m))*isi.w/(1.+m*m*.022));vec3 o=c.rgb*l*1.45;float nab=.55+.45*sin(t*1.5+w.y*.7+w.x*.25);o+=(vec3(1.,.27,.045)*(.35+1.35*nab)+vec3(.5,.28,.10)*nab*nab)*c.a*uy;
+   float v=pow(1.-abs(dot(n,normalize(cameraPosition-w))),3.);o+=dip*v*.10*smoothstep(4.,-12.,w.y);o=mix(o,sis*.9,smoothstep(-6.5,-13.5,w.y)*.92);gl_FragColor=vec4(o,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`}));
@@ -19,7 +19,7 @@ const DIP839=(()=>{
  function yukle(){if(yuk)return;yuk=1;Promise.all(['bas','el'].map(a=>fetch(ASSET_BASE+'sabah830/dipteki_'+a+'.bin').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();}))).then(([a,b])=>{const m=mat();bas=new THREE.Mesh(coz(a),m);bas.name='dipteki839';bas.rotation.order='YXZ';el=new THREE.Mesh(coz(b),m);el.name='dipel839';el.rotation.order='YXZ';
    /* kol: bilekten omuza uzanan lifli gövde */const kg=new THREE.CylinderGeometry(.62,.40,1,11,9),p=kg.attributes.position,rr=SB830.rasgele(839),R=new Uint8Array(p.count*4);for(let i=0;i<p.count;i++){const y=p.getY(i),a=Math.atan2(p.getZ(i),p.getX(i)),s=1+.10*Math.sin(a*4+y*7)+.07*Math.sin(a*9-y*13);p.setX(i,p.getX(i)*s);p.setZ(i,p.getZ(i)*s);const k=rr()*22+(Math.sin(a*4+y*7)>0?96:74);R.set([k+6,k,k-3,Math.sin(a*3+y*15)>.93?190:0],i*4);}kg.computeVertexNormals();kg.setAttribute('renk',new THREE.BufferAttribute(R,4,true));kol=new THREE.Mesh(kg,m);kol.name='dipkol839';
    for(const o of[bas,el,kol]){o.frustumCulled=false;o.visible=false;o.userData.dyn=1;}
-   goz=new THREE.Group();const doku=softTex();for(const x of[-1,1]){const a=new THREE.Sprite(new THREE.SpriteMaterial({map:doku,color:0x54ffe0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));a.position.set(x*.325,.10,.92);a.scale.setScalar(.62);const b=new THREE.Sprite(new THREE.SpriteMaterial({map:doku,color:0xe8fff8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));b.position.copy(a.position);b.scale.set(.24,.17,1);const c=new THREE.Sprite(new THREE.SpriteMaterial({map:doku,color:0x2fbfae,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));c.position.copy(a.position);c.scale.set(2.2,.16,1);goz.add(a,b,c);}bas.add(goz);yuk=2;}).catch(e=>{yuk=3;console.warn('839',e);});}
+   goz=new THREE.Group();const doku=softTex();for(const x of[-1,1]){const a=new THREE.Sprite(new THREE.SpriteMaterial({map:doku,color:0x1f9c88,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));a.position.set(x*.325,.10,.92);a.scale.setScalar(.62);const b=new THREE.Sprite(new THREE.SpriteMaterial({map:doku,color:0x8fd8c8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));b.position.copy(a.position);b.scale.set(.24,.17,1);const c=new THREE.Sprite(new THREE.SpriteMaterial({map:doku,color:0x145a52,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));c.position.copy(a.position);c.scale.set(2.2,.16,1);goz.add(a,b,c);}bas.add(goz);yuk=2;}).catch(e=>{yuk=3;console.warn('839',e);});}
  /* boşlukta gövdeye yer: açık hücrelere 4+ hücre uzak noktalar */
  const YS=-5.2;
  function capa(z){const M=14,W=z.W+M*2,H=z.H+M*2,D=new Uint8Array(W*H).fill(99),Q=[];for(let y=0;y<z.H;y++)for(let x=0;x<z.W;x++){const c=z.grid[y*z.W+x];if(c===0||c===2){const i=(y+M)*W+x+M;D[i]=0;Q.push(i);}}
@@ -49,7 +49,7 @@ const DIP839=(()=>{
  const D0=4.2,DUR=13;
  if(AK){
   ON.add('dibe',()=>{S.yem++;S.lutuf=S.yem>=10?1:0;if(S.yem===3||S.yem===7)msg(T16(`Dipteki kıpırdıyor · ${S.yem}/10 beden`,`It stirs below · ${S.yem}/10 bodies`));if(S.lutuf&&!S.a)S.bek=Math.min(S.bek,1);else if(!S.a&&S.yem%2)S.bek=Math.min(S.bek,4);},0,'dip839');
-  XTICK.push(dt=>{const z=Z;if(S.z!==z){S.z=z;S.a=null;S.el=null;S.ank=[];S.bek=11+Math.random()*7;if(bas)for(const o of[bas,el,kol]){o.visible=false;o.parent&&o.parent.remove(o);}if(z&&z.uc832){yukle();const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.sis.value.setHex(p.sis);try{S.ank=capa(z);}catch(e){}}}
+  XTICK.push(dt=>{const z=Z;if(S.z!==z){S.z=z;S.a=null;S.el=null;S.ank=[];S.bek=11+Math.random()*7;if(bas)for(const o of[bas,el,kol]){o.visible=false;o.parent&&o.parent.remove(o);}if(z&&z.uc832){yukle();const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.sis.value.setHex(p.sis).convertSRGBToLinear().multiplyScalar(1.7);try{S.ank=capa(z);}catch(e){}}}
    if(!z||!z.uc832||yuk!==2||!SB830.on()||!S.ank.length)return;U.isi.value.set(P.x,1.8,P.z,1.5);
    if(!S.a){if(P.dead)return;S.bek-=dt;if(S.bek<=0){const a=sec();if(a)dogrul(a);else S.bek=1.5;}return;}
    const a=S.a;S.t+=dt;const uz=Math.hypot(P.x-a[0],P.z-a[1]);let bit=DUR+(S.lutuf||S.el?6:0);if(uz>24&&S.t>D0&&!S.el)S.t=Math.max(S.t,bit);

@@ -12,14 +12,14 @@ const UCR832=(()=>{
     float r=texture2D(n,k*.021+vec2(-t*.0032,t*.0021)).b,r2=texture2D(n,k*.058+vec2(t*.005,t*.003)).b;
     float d=pow(clamp(r*1.06,0.,1.),7.)*1.25+pow(clamp(r2,0.,1.),9.)*.55*smoothstep(.25,.75,a);
     float nab=.8+.2*sin(t*.5+a*9.);float alan=smoothstep(.22,.72,a);
-    vec3 c=koyu*(.8+1.1*a)+dip*d*nab*(.22+1.15*alan)+dip*alan*alan*.10;c+=vec3(1.,.72,.36)*pow(d*alan,2.)*.45;
+    vec3 c=koyu*(.8+1.1*a)+dip*d*nab*(.22+1.15*alan)+dip*alan*alan*.030;c+=vec3(1.,.72,.36)*pow(d*alan,2.)*.45;
     float u=length(q-pl);c*=mix(1.,.4,smoothstep(20.,50.,u));gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
   SB830.boya(mDip);mSis=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,sis;uniform vec2 pl;varying vec3 w;
    void main(){vec2 q=w.xz;float a=texture2D(n,q*.017+vec2(t*.0045,t*.002)).r,b=texture2D(n,q*.041+vec2(-t*.006,t*.0035)).g;float d=smoothstep(.42,.95,a*.7+b*.45);
-    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,dip*.42,smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.6);
+    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,dip*.12,smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.6);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
@@ -33,7 +33,7 @@ const UCR832=(()=>{
 #endif
  gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`uniform sampler2D n;uniform vec3 dip,sis;uniform vec4 gz;varying vec3 w,k,c;
    void main(){vec3 N=normalize(k);vec2 q=abs(N.y)>.6?w.xz:vec2(w.x+w.z,w.y*1.3);vec4 a=texture2D(n,q*.105),b=texture2D(n,q*.43);float dz=smoothstep(.0,.16,abs(fract(w.y*.85+a.r*.55)-.5));vec3 t=c*vec3(.205,.182,.162)*(.35+.6*a.g+.55*b.r)*(.45+.55*dz)*(1.-.5*smoothstep(.72,.98,b.b));
-    float h=clamp(-w.y/13.,0.,1.),alt=.5-.5*N.y;vec3 l=dip*(alt*(.10+1.5*h)+.10*h)+vec3(.115,.135,.175)*(.35+.65*(1.-h))*(.55+.45*N.y+.25*N.z);
+    float h=clamp(-w.y/13.,0.,1.),alt=.5-.5*N.y;vec3 l=dip*(alt*(.08+.95*h)+.06*h)+vec3(.085,.105,.145)*(.35+.65*(1.-h))*(.55+.45*N.y+.25*N.z);
     vec3 d=vec3(gz.x,1.6,gz.y)-w;float m=dot(d,d);l+=vec3(1.,.68,.44)*(max(0.,dot(N,normalize(d)))+.10)*.8/(1.+m*.10);vec3 o=t*l*1.55;o=mix(o,sis*.8+dip*.05,smoothstep(.5,1.1,h)*.7);gl_FragColor=vec4(o,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
@@ -81,7 +81,7 @@ const UCR832=(()=>{
   if(ZN.length){let n=0;ZN.forEach(o=>n+=o[3]);const im=inst(halkaGeo(),demirM,n,'zincir832');let k=0;ZN.forEach(([x,y,h,l])=>{const e=(r()-.5)*.09,f=(r()-.5)*.09;for(let j=0;j<l;j++){v.set(x+e*j,h-j,y+f*j);q.setFromEuler(new THREE.Euler(f,r()*.3,-e));s.set(1,1,1);m4.compose(v,q,s);im.setMatrixAt(k,m4);const b=1-j/l*.35;c.setRGB(b,b,b);im.setColorAt(k++,c);}});}
   const n=MOBILE?110:200,a=new Float32Array(n*4);for(let i=0;i<n*4;i++)a[i]=r();const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));kg.setAttribute('a',new THREE.BufferAttribute(a,4));
   const kp=new THREE.Points(kg,mKiv);kp.name='kivilcim832';kp.frustumCulled=false;kp.renderOrder=4;z.group.add(kp);}
- function renk(z){const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.koyu.value.setHex(p.koyu);U.sis.value.setHex(p.sis);U.kiv.value.setHex(p.kiv);}
+ function renk(z){const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.koyu.value.setHex(p.koyu).convertSRGBToLinear().multiplyScalar(1.5);U.sis.value.setHex(p.sis).convertSRGBToLinear().multiplyScalar(1.7);U.kiv.value.setHex(p.kiv);}
  if(AK){const _bt=buildTiles;buildTiles=function(z){const x=_bt.apply(this,arguments);try{kur(z);}catch(e){console.warn('832',e);}return x;};
   const _sz=switchZone;switchZone=function(z){const x=_sz.apply(this,arguments);try{if(z&&z.uc832)renk(z);}catch(e){console.warn('832',e);}return x;};
   /* 34'ün y −2,4 düzlemi ve 671'in çizgi sütunları uçurumun üstünü örter: ilk saniyelerde sonradan eklenirler, bulununca gizlenir */
