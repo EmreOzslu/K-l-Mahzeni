@@ -1,0 +1,218 @@
+{
+"kf_tel": {
+"ekran": "tel",
+"dur": 1200,
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+7
+],
+[
+"ev",
+"ARA940.S.zorla='kafes';enterFloor(8,4242);1"
+],
+[
+"bekle",
+9000
+],
+[
+"bak",
+"olay",
+"return Z.ara940==='kafes'"
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"inis"
+],
+[
+"adim",
+70,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"durdu"
+],
+[
+"adim",
+75,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"tirman"
+],
+[
+"adim",
+60,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+420,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga"
+],
+[
+"adim",
+420,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga2"
+],
+[
+"olc",
+"s",
+"return [Z.k941&&Z.k941.faz,Z.k941&&Z.k941.dalga,Z.k941&&Z.k941.dus,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+],
+[
+"ev",
+"for(const e of Z.enemies)if(!e.dead){e.hp=0;killEnemy(e);}Z.k941.kuy=[];Z.k941.dalga=4;1"
+],
+[
+"adim",
+60,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"son"
+],
+[
+"olc",
+"s2",
+"return [Z.k941.faz,ARA940.S.hata]"
+]
+]
+},
+"kf_masa": {
+"ekran": "masa",
+"dur": 1200,
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+32,
+7
+],
+[
+"ev",
+"ARA940.S.zorla='kafes';enterFloor(33,4242);1"
+],
+[
+"bekle",
+9000
+],
+[
+"bak",
+"olay",
+"return Z.ara940==='kafes'"
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"inis"
+],
+[
+"adim",
+70,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"durdu"
+],
+[
+"adim",
+75,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"tirman"
+],
+[
+"adim",
+60,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+420,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga"
+],
+[
+"adim",
+420,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;{const e=Z.enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){const d=Math.hypot(e.x-P.x,e.z-P.z);P.face=Math.atan2(e.x-P.x,e.z-P.z);if(d>1.5)moveEnt(P,(e.x-P.x)/d*.15,(e.z-P.z)/d*.15,.3);if(d<3&&P.busy<=0)useSkill([0,0,1,0,2][i%5]);}}"
+],
+[
+"kare",
+"dalga2"
+],
+[
+"olc",
+"s",
+"return [Z.k941&&Z.k941.faz,Z.k941&&Z.k941.dalga,Z.k941&&Z.k941.dus,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
+],
+[
+"ev",
+"for(const e of Z.enemies)if(!e.dead){e.hp=0;killEnemy(e);}Z.k941.kuy=[];Z.k941.dalga=4;1"
+],
+[
+"adim",
+60,
+"temiz();P.hp=ST.maxHp;P.mp=ST.maxMp"
+],
+[
+"kare",
+"son"
+],
+[
+"olc",
+"s2",
+"return [Z.k941.faz,ARA940.S.hata]"
+]
+]
+}
+}
