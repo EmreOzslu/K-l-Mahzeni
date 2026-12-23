@@ -24,12 +24,13 @@ const KAN950=(()=>{
  function kur(){const g=geo(),kok=new THREE.Group(),as=new THREE.Group(),ku=new THREE.Group();KM=KM||new THREE.MeshBasicMaterial({vertexColors:true,color:0xffffff});
   const sm=KIR718.mt(),a=new THREE.Mesh(g.sr,sm),b=new THREE.Mesh(g.kf,sm),c=new THREE.Mesh(g.ks,KM);for(const m of[a,b,c]){m.userData.keep12=1;m.castShadow=false;}
   /* sırık sırtta sola yatık; kafes omzun dışında, baş hizasında */
-  kok.scale.x=-1;kok.position.set(-.16,1.42,-.27);as.position.set(.47,.64,0);ku.position.set(0,-.38,0);as.scale.setScalar(1.12);ku.add(c);as.add(b,ku);kok.add(a,as);S.m={kok,as,ku,c};return S.m;}
+  kok.scale.set(-1.25,1.25,1.25);kok.name='kanarya950';as.position.set(.47,.64,0);ku.position.set(0,-.38,0);as.scale.setScalar(1.25);ku.scale.setScalar(1.3);ku.add(c);as.add(b,ku);kok.add(a,as);S.m={kok,as,ku,c};return S.m;}
  const tasir=()=>!!(P&&P.kan950&&on()&&P.rig&&P.rig.yaw);
- function tak(){if(!tasir()){if(S.m&&S.m.kok.parent)S.m.kok.parent.remove(S.m.kok);return false;}const m=S.m||kur();if(m.kok.parent!==P.rig.yaw)P.rig.yaw.add(m.kok);return true;}
+ function tak(){if(!tasir()){if(S.m&&S.m.kok.parent)S.m.kok.parent.remove(S.m.kok);return false;}const m=S.m||kur(),r=P.rig.root,y=P.rig.yaw.rotation.y,s=Math.sin(y),c=Math.cos(y);if(m.kok.parent!==scene)scene.add(m.kok);/* sahnede durur, omzu izler: beden birleştirme ve anahat geçişleri kafese karışmaz */
+  m.kok.visible=r.visible&&!P.dead&&!P.riding;m.kok.position.set(r.position.x-.16*c-.25*s,r.position.y+1.5,r.position.z+.16*s-.25*c);m.kok.rotation.y=y;return true;}
  /* ---------- gizli oda ---------- */
  function sec(z){/* tohumla: duvar içinde 5×4 boşluk, bir hücre payla */
-  const r=KSF950.RNG((z.seed||1)^0x950950),W=z.W,H=z.H,g=z.grid,D=[[0,-1],[1,0],[-1,0],[0,1]];if(r()>.72)return null;
+  const r=KSF950.RNG((z.seed||1)^0x950950),W=z.W,H=z.H,g=z.grid,D=[[0,-1],[1,0],[-1,0],[0,1]];if(r()>.85||ACTS[z.act]&&ACTS[z.act].outdoor)return null;
   const O=z.rooms.filter(q=>q!==z.rooms[0]&&q!==z.exitRoom&&q.w>=4&&q.h>=4&&q.k713!=='v');if(!O.length)return null;
   for(let t=0;t<260;t++){const q=O[Math.floor(r()*O.length)],[nx,ny]=D[Math.floor(r()*4)],px=-ny,py=nx;
    const x=nx?(nx>0?q.x+q.w-1:q.x):q.x+1+Math.floor(r()*(q.w-2)),y=ny?(ny>0?q.y+q.h-1:q.y):q.y+1+Math.floor(r()*(q.h-2));
@@ -115,9 +116,9 @@ const KAN950=(()=>{
    if(S.h){KSF950.ileri(z,FL.get(S.h),P.x,P.z,5);let dx=KSF950.IL[0]-P.x,dz=KSF950.IL[1]-P.z;if(S.d<4){dx=S.h.x-P.x;dz=S.h.z-P.z;}const l=Math.hypot(dx,dz)||1;S.ox=dx/l;S.oz=dz/l;m.hy=-(Math.atan2(S.ox,S.oz)-(P.rig.yaw.rotation.y||0));}}
   /* kafesin dünya konumu */
   if(sus||ot||S.hop>0){m.as.getWorldPosition(V);}
-  if(sus){const nab=.72+.28*Math.sin(S.st*7);KSF950.surekli(2,V.x,V.y+.42,V.z,.62,0xff5a3a,nab);if(S.tk!==TK.k){S.tk=TK.k;}
+  if(sus){const nab=.72+.28*Math.sin(S.st*7);KSF950.surekli(2,V.x,V.y+.5,V.z,1.05,0xff4a2a,nab);if(S.tk!==TK.k){S.tk=TK.k;}
    if((S.nt-=dt)<=0){S.nt=.55;/* gömülünün üstünden incecik kül kalkar: susan kuş sana yeri de söyler */if(TK.k==='gomulu'&&TK.d<8)smoke(TK.x+R(-.4,.4),.12,TK.z+R(-.4,.4),LOW?1:2,[.55,.2,.12],.55,.9);else if(TK.k==='zemin')smoke(TK.x+R(-.8,.8),.1,TK.z+R(-.8,.8),1,[.5,.3,.15],.5,.9);}}
-  else if(ot){const y=clamp(1-S.d/menzil(),0,1);if((S.nt-=dt)<=0){S.nt=lerp(1.15,.3,y);S.n=(S.n||0)+1;const h=1.6+y*1.5;KSF950.isaret(S.n&1,V.x+S.ox*.25,V.y-.1,V.z+S.oz*.25,.44+y*.12,y>.8?0xfff0a0:0xffd23a,1.35,S.ox*h,.32,S.oz*h,.07);
+  else if(ot){const y=clamp(1-S.d/menzil(),0,1);if((S.nt-=dt)<=0){S.nt=lerp(1.15,.3,y);S.n=(S.n||0)+1;const h=1.6+y*1.5;KSF950.isaret(S.n&1,V.x+S.ox*.25,V.y-.1,V.z+S.oz*.25,.62+y*.16,y>.8?0xfff0a0:0xffd23a,1.35,S.ox*h,.32,S.oz*h,.07);
     if(S.n%(y>.7?4:3)===1)sakI(3+Math.round(y*4),y,.035+y*.03);
     if(S.d<5&&!LOW)PN.emit(S.h.x+R(-.5,.5),R(.4,1.5),S.h.z+R(-.5,.5),0,R(.2,.6),0,.8,.05,GOLD,0,.1,0);}}
   else if(S.hal==='bos'&&(S.nt-=dt)<=0){S.nt=R(11,19);S.hop=.5;sakI(2,.1,.02);}}

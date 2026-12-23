@@ -60,12 +60,12 @@
    [
     "olc",
     "s",
-    "return [KAN950.S.hal,KAN950.S.err]"
+    "const v=KAN950.S.m.kok;return [KAN950.S.hal,KAN950.S.err,v.visible,v.position.toArray(),P.x,P.z]"
    ]
   ]
  },
  "kn2": {
-  "ekran": "masa",
+  "ekran": "tel",
   "adimlar": [
    [
     "basla"
@@ -76,8 +76,8 @@
    ],
    [
     "kat",
-    8,
-    105
+    7,
+    640
    ],
    [
     "sanal"
