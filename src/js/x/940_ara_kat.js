@@ -26,7 +26,7 @@ const ARA940=(()=>{
  function kur(k,f,seed,git){const oz=Z,t=TUR[k],a0=floorAct(f),z=newZone('dungeon',{act:ACTS[a0].outdoor?0:a0,alvl:floorAlvl(f),floor:f});
   z.ara940=k;z.act940=a0;z.seed=seed+940;z.ff=floorFF(f);z.depth=Math.pow(1.022,z.ff-1);z.git940=git;z.don940={z:oz,x:P.x,z0:P.z};z.t940=0;
   /* kat süsleyicileri ve kat olayları bu bölgeyi atlar */
-  Object.assign(z,{w1:1,ev7:1,k499:{on:0},noVar:1,noScale9:1,noW46:1,p2:1,w5:1,dc152:1,lt154:1,w2p:1,pop25:1,p268:1,p623:1,layout:'rooms',reg9:null});
+  Object.assign(z,{w1:1,ev7:1,k499:{on:0},noVar:1,noScale9:1,noW46:1,p2:1,w5:1,dc152:1,lt154:1,w2p:1,pop25:1,p268:1,p623:1,clrDone:1,layout:'rooms',reg9:null});
   seeded(z.seed,()=>t.kur(z));z.seen=z.seen||new Uint8Array(z.W*z.H);z.netReady=1;z.name=T(t.ad[0],t.ad[1]);
   P.ret=null;switchZone(z,z.start);S.n++;const y=kayit();y[k]=(y[k]||0)+1;try{save();}catch(e){}
   banner(z.name,T(t.alt[0],t.alt[1]));sfx('portal');if(t.gir)t.gir(z);return z;}

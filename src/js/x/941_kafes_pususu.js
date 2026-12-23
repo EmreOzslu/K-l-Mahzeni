@@ -92,7 +92,7 @@ function tik(z,dt){const K=z.k941;K.t+=dt;U.t.value=z.t940;U.gz.value.set(P.x,1.
  if(K.faz==='in'){if(K.t>2.5){K.faz='dur';K.t=0;K.hiz=0;shake(.95);sfx('slam');sfx('clang');flashFx(C,5,C,0xffb070,2,.2);banner(T('Zincir durdu','The chain has stopped'),T('Aşağıdan tırmanıyorlar','They are climbing from below'));for(let i=0;i<10;i++)smoke(R(20.5,28.5),.2,R(20.5,28.5),1,[.3,.26,.2],.7,.7);}}
  else if(K.faz==='dur'){if(K.t>1.5){K.faz='dalga';dalga(z,1);if(!P.ip941){P.ip941=1;ARA940.satir('Zincirdeyken vur: düşerler. Kenardakine takla at.','Hit them while they hang: they fall. Roll into those at the edge.');}}}
  else if(K.faz==='dalga'){K.bek-=dt;if(K.kuy.length&&K.bek<=0){const[t,r]=K.kuy.shift();K.bek=r===2?1.2:.45+Math.random()*.5;tirman(z,t,r);}
-  ARA940.hud(T('Kafes pususu · dalga ','Cage ambush · wave ')+K.dalga+'/4',(K.dalga-1+(K.kuy.length?0:1-Math.min(1,sag/6)))/4);
+  if((K.hd=(K.hd||0)-dt)<=0){K.hd=.12;ARA940.hud(T('Kafes pususu · dalga ','Cage ambush · wave ')+K.dalga+'/4',(K.dalga-1+(K.kuy.length?0:1-Math.min(1,sag/6)))/4);}
   /* ulaşılamayan düşman dövüşü kilitlemesin */
   if(!K.kuy.length&&sag){K.bos+=dt;if(K.bos>4){K.bos=0;for(const e of z.enemies)if(!e.dead&&!e.tir941&&!e.uc836&&cellAt(z,Math.floor(e.x),Math.floor(e.z))!==0){const p=freeSpot(z,C+R(-2,2),C+R(-2,2));e.x=p.x;e.z=p.z;}}}
   if(!K.kuy.length&&(!sag||K.dalga<4&&sag<=1&&!z.enemies.some(e=>!e.dead&&e.rar>=1))){

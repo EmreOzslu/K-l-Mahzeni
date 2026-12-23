@@ -1,5 +1,5 @@
 /* 943 · Çöken Kat: uçurumun üstünde ince bir geçit. Ayağını bastığın andan az sonra arkandaki taşlar dökülmeye başlar; çıkışa koşarsın.
-   Sandıklar yan kollarda: girip almak süre ister. Düşecek taş önce sarsılır ve kor gibi ağarır. Yetişilen oyuncu canının beşte birini kaybeder, ileriye tutunur ve çöküş bir an durur.
+   Sandıklar yan kollarda: girip almak süre ister. Düşecek taş önce sarsılır ve kor gibi ağarır. Yetişilen oyuncu canından bir parça kaybeder, ileriye tutunur ve çöküş bir an durur.
    Hız sana göre ayarlanır: çok önde olanı sıkıştırır, arkada kalanı ezmez. Yere düşen ganimet taşla birlikte düşmez, son taşta toplanır.
    Geçit tohumla kurulur ve hep yukarı uzar. Taşlar katın kendi örnekli taşlarıdır; yeni çizim yalnız alt kaya. Kapatma: ?c943=0 */
 {
@@ -75,10 +75,10 @@ function tikC(z,dt){const C=z.m943;if(!C.harita)haritala(z);const wi=z.W,pk=Math
  if(hc===2&&!(P.leap||P.dashS||P.roll>0)&&C.D[pk]>=0)tutun(z);
  const kal=Math.max(0,C.son-C.mesafe);
  if(C.i1>=C.L.length||kal<6&&C.mesafe>=C.son-6){if(!C.vardi&&inR(z)){C.vardi=1;sfx('shrine');banner(T('Son taş tuttu','The last stone held'),C.kurt.length?T('Kurtardıkların burada','What you saved is here'):T('Arkanda yol kalmadı','No road left behind you'));ARA940.odul(z,C.ds[C.nn-1][0]+.5,C.ds[C.nn-1][1]+.5,2,1);}}
- if(!C.vardi)ARA940.hud(T('Çöken kat · çıkışa ','Collapsing floor · way out ')+Math.round(kal/2)*2,clamp((ara-2)/22,0,1));else ARA940.hud('');}
+ if((C.hd=(C.hd||0)-dt)>0)return;C.hd=.12;if(!C.vardi)ARA940.hud(T('Çöken kat · çıkışa ','Collapsing floor · way out ')+Math.round(kal/2)*2,clamp((ara-2)/22,0,1));else ARA940.hud('');}
 const inR=z=>{const r=z.exitRoom;return P.x>r.x-.2&&P.x<r.x+r.w+.2&&P.z>r.y-.2&&P.z<r.y+r.h+.2;};
 function tutun(z){const C=z.m943;C.tut++;const h=C.on>C.mesafe-3?Math.max(C.on,C.mesafe)+11:C.mesafe+1;let k=C.yol[C.yol.length-1];for(const q of C.yol)if(C.D[q]>=h){k=q;break;}
- const v=ST.maxHp*.2;sfx('hurt');shake(.7);C.dur=2.4;P.lastKiller=T('Uçurum','The abyss');P.hp-=v;if(P.hp<=0){P.hp=0;playerDie();return;}
+ const v=ST.maxHp*.16;sfx('hurt');shake(.7);C.dur=2.4;P.lastKiller=T('Uçurum','The abyss');P.hp-=v;if(P.hp<=0){P.hp=0;playerDie();return;}
  flashFx(P.x,.4,P.z,0xffc080,1.4,.2);P.x=k%z.W+.5;P.z=((k/z.W)|0)+.5;P.roll=0;P.ifr=Math.max(P.ifr||0,1.5);C.mesafe=C.D[k];ringFx(P.x,P.z,0xffc080,.4,2.4,.5);
  ARA940.satir('Kenara tutundun. Çöküş bir nefes durdu.','You caught the edge. The fall holds its breath.','#ff9a6a');}
 function girC(z){const C=z.m943,ya=ARA940.turler(z,e=>/melee|flank|leaper/.test(e.ai)),uz=ARA940.turler(z,e=>e.ai==='ranged');
