@@ -63,7 +63,7 @@ def bas(P):
     b=smin(b,elips(M,(2.55,-2.45,-.45),(1.02,.98,1.02)),.45);b=smin(b,elips(M,(.95,-2.85,.10),(1.25,.75,.72)),.5)
     b=smin(b,kap(M,(.16,-2.02,.38),(1.95,-1.86,.18),.17,.14),.14)                 # köprücük
     for i in range(3):b=smin(b,boru(M,[(.12,-2.42-.30*i,.80),(.9,-2.36-.30*i,.86),(1.65,-2.62-.30*i,.42)],.10,.08),.09)
-    s=np.sin(M[...,1]*9+4*gur(P,1.3,2)*3+M[...,0]*3);b+=.035*s*np.clip(1.4-np.abs(M[...,0])*.35,0,1)+.10*(fbm(P,1.4,3)-.5)
+    s=np.sin(M[...,1]*9+4*gur(P,1.3,2)*3+M[...,0]*3);b+=.035*s*np.clip(1.4-np.abs(M[...,0])*.35,0,1)+.16*(fbm(P,1.4,4)-.5);b+=.06*np.clip(1-cat/.035,0,1)-.05*np.clip(gur(P,3.1,2)*2-1.1,0,1)
     # kök sakal
     for i,(x,z,l) in enumerate(((.05,.62,.95),(.20,.58,.75),(.36,.46,1.05),(.50,.28,.8))):
         b=np.minimum(b,smin(b,boru(M,[(x,-1.0,z),(x*1.25,-1.0-l*.4,z+.10),(x*1.15+.05*i,-1.0-l*.75,z+.02),(x*1.4,-1.0-l,z+.10)],.085,.018),.05))
@@ -88,7 +88,7 @@ def bas(P):
             R=rot(0,(i%2)*1.57)@rot(1,.9*t0);qq=(M-A(*c))@R;d=np.minimum(d,np.sqrt((np.sqrt((qq[...,0]/1.25)**2+qq[...,1]**2)-.055)**2+qq[...,2]**2)-.022)
     al=np.abs(L((P-A(0,.62,-.08))*A(1,.0,1)/A(1,1,1))-0);ce=np.sqrt((np.sqrt((P[...,0]/.80)**2+((P[...,2]+.08)/.86)**2)-.98)**2*.7+((P[...,1]-.60)*.8)**2)-.055;d=np.minimum(d,ce)
     d+=.012*(gur(P,9.,1)-.5)
-    D=np.stack([ko,b,d,t],-1);m=D.argmin(-1);v=smin(ko,b,.10);v=np.minimum(np.minimum(v,d),t);return v,m,np.clip(1-cat/.05,0,1)*(m==0)
+    D=np.stack([ko,b,d,t],-1);m=D.argmin(-1);v=smin(ko,b,.10);v=np.minimum(np.minimum(v,d),t);return v,m,np.clip(1-cat/.05,0,1)*(m<=1)
 def el(P):
     """sağ el: avuç aşağı (-y), parmaklar +z, kol -z. Boy ~3.4"""
     b=elips(P,(0,0,0),(.62,.30,.66));b=smin(b,kap(P,(-.42,.02,.40),(.42,.02,.42),.24,.24),.18);b=smin(b,kap(P,(0,.02,-.45),(.04,.10,-2.6),.36,.46),.25)
@@ -125,7 +125,7 @@ def boya(fn,V,N):
 def main():
     import bpy
     out=sys.argv[1];ne=sys.argv[2] if len(sys.argv)>2 else 'bas';on='--onizle' in sys.argv
-    fn,lo,hi,n,uc=((bas,(-3.7,-3.5,-1.9),(3.7,2.3,1.6),250,11000) if ne=='bas' else (el,(-1.6,-1.6,-2.9),(1.6,1.0,2.1),190,5200))
+    fn,lo,hi,n,uc=((bas,(-3.7,-3.5,-1.9),(3.7,2.3,1.6),250,15000) if ne=='bas' else (el,(-1.6,-1.6,-2.9),(1.6,1.0,2.1),190,5200))
     v,f=yontu(fn,lo,hi,n);print('ham',len(v),len(f),flush=True)
     bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new(ne);B=np.stack([v[:,0],-v[:,2],v[:,1]],1);me.from_pydata(B.tolist(),[],f[:,::-1].tolist());o=bpy.data.objects.new(ne,me);bpy.context.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
     d=o.modifiers.new('d','DECIMATE');d.ratio=uc/len(f);bpy.ops.object.modifier_apply(modifier='d');me=o.data
@@ -135,6 +135,11 @@ def main():
     C,K=boya(fn,V,N);ca=me.color_attributes.new('Color','FLOAT_COLOR','POINT');ca.data.foreach_set('color',np.concatenate([C,K[:,None]],1).astype(F).ravel());me.color_attributes.active_color=ca
     m=bpy.data.materials.new('kul');m.use_nodes=True;nt=m.node_tree;vc=nt.nodes.new('ShaderNodeVertexColor');vc.layer_name='Color';bs=nt.nodes.get('Principled BSDF');nt.links.new(vc.outputs['Color'],bs.inputs['Base Color']);nt.links.new(vc.outputs['Alpha'],bs.inputs['Emission Strength']);bs.inputs['Emission Color'].default_value=(1,.3,.05,1);bs.inputs['Roughness'].default_value=.85;me.materials.append(m)
     np.savez_compressed(f'{out}/{ne}.npz',v=V,n=N,c=C,k=K,f=np.array([p.vertices[:] for p in me.polygons],np.int32));print('son',n0,len(me.polygons),flush=True)
+    # oyunun okuduğu sıkı biçim: u32 köşe, u32 üçgen, f32 alt[3], f32 ölçek[3], i16 konum×4, i8 normal×4, u8 renk×4, u16 dizin
+    T=np.array([p.vertices[:3] for p in me.polygons],np.int64);a0=V.min(0);sc=(V.max(0)-a0);nn=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]])
+    if (nn*N[T[:,0]]).sum()<0:T=T[:,::-1]
+    q=np.zeros((n0,4),np.uint16);q[:,:3]=np.round((V-a0)/sc*65535);nq=np.zeros((n0,4),np.int8);nq[:,:3]=np.round(N*127);cq=np.round(np.clip(np.concatenate([np.sqrt(np.clip(C,0,1)),K[:,None]],1),0,1)*255).astype(np.uint8)
+    open(f'{out}/dipteki_{ne}.bin','wb').write(np.array([n0,len(T)],np.uint32).tobytes()+np.concatenate([a0,sc]).astype(np.float32).tobytes()+q.tobytes()+nq.tobytes()+cq.tobytes()+T.astype(np.uint16).tobytes())
     if on:
         s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=24;s.cycles.use_denoising=False;s.render.resolution_x=620;s.render.resolution_y=560;w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.10,.11,.13,1)
         import math;from mathutils import Vector

@@ -10,7 +10,7 @@ if SAHNE=='kat':
         ev("adim(40,()=>temiz());1");tek(f'k{kat}_giris')
         fn("genis();git(orta[0],orta[1]);adim(50,()=>{temiz();tam();for(const e of Z.enemies){e.cd=9;e.spd=0;}});return 1");tek(f'k{kat}_oda')
         fn("const r=Z.rooms[Math.floor(Z.rooms.length*.6)];const q=freeSpot(Z,r.cx??(r.x+r.w/2),r.cy??(r.y+r.h/2));git(q.x,q.z);adim(50,()=>{temiz();tam();for(const e of Z.enemies){e.cd=9;e.spd=0;}});return 1");tek(f'k{kat}_oda2')
-        print('BİLGİ',kat,json.dumps(fn("const i=renderer.info;return{ad:Z.name,act:Z.act,biom:Z.biome5&&(Z.biome5.n||Z.biome5.k),duzen:Z.layout,cagri:i.render.calls,ucgen:i.render.triangles,prog:i.programs.length,mod:typeof mode132==='function'&&mode132(),mob:MOBILE,ql:QL,pr:renderer.getPixelRatio(),kl:KL138.ok,comp:!!composer,dusman:Z.enemies.length}")),flush=True)
+        print('BİLGİ',kat,json.dumps(fn("const i=renderer.info;return{ad:Z.name,act:Z.act,biom:Z.biome5&&(Z.biome5.n||Z.biome5.k),duzen:Z.layout,cagri:i.render.calls,ucgen:i.render.triangles,prog:i.programs.length,mod:typeof mode132==='function'&&mode132(),mob:MOBILE,ql:QL,pr:renderer.getPixelRatio(),kl:KL138.ok,comp:!!composer,dusman:Z.enemies.length,yer:[P.x,P.z,cam.x,cam.z,camera.position.x,camera.position.y,camera.position.z,Z.id,P.dead]}")),flush=True)
         coz()
 if SAHNE=='savas':
     kat_git(katlar[0])
@@ -91,3 +91,17 @@ if SAHNE=='isin':
     tek('0')
     print('IŞIN',json.dumps(fn("render();const rc=new THREE.Raycaster(),o={};for(const[a,b]of[[-.95,-.9],[.95,-.9],[-.95,.2],[.95,.2],[0,.97],[-.6,.97],[-.5,-.7],[.6,.6]]){rc.setFromCamera(new THREE.Vector2(a,b),camera);const h=[];try{for(const x of rc.intersectObjects(scene.children,true)){let v=x.object,g=1;while(v){if(!v.visible)g=0;v=v.parent;}h.push([x.object.name||x.object.geometry.type,x.object.material.type,x.object.material.color?x.object.material.color.getHexString():'',+x.distance.toFixed(1),+x.point.y.toFixed(1),g,x.object.material.transparent?+(x.object.material.opacity).toFixed(2):1,x.instanceId]);if(h.length>9)break;}}catch(e){h.push(String(e))}o[a+','+b]=h;}return o"),ensure_ascii=False),flush=True)
     print('DOM',json.dumps(fn("return[...document.body.children].filter(e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>.02&&e.getBoundingClientRect().width>600}).map(e=>[e.tagName,e.id,e.className&&String(e.className).slice(0,40),getComputedStyle(e).opacity,getComputedStyle(e).backgroundImage.slice(0,120),getComputedStyle(e).boxShadow.slice(0,80)])"),ensure_ascii=False),flush=True)
+if SAHNE=='dipteki':
+    for kat in katlar:
+        kat_git(kat);pg.wait_for_timeout(3000)
+        print('HAZIR',kat,fn("return[DIP839.hazir,DIP839.S.ank.length]"),flush=True)
+        r=fn("let b=null,k=1e9;const o=[];for(let y=3;y<Z.H-3;y+=1)for(let x=3;x<Z.W-3;x+=1){if(cellAt(Z,x,y)!==0||blocked(x+.5,y+.5,.45))continue;P.x=x+.5;P.z=y+.5;const a=DIP839.sec();if(!a)continue;const q=Math.abs(a[0]-P.x)+Math.abs(a[1]-P.z+5);if(q<k){k=q;b=[x+.5,y+.5,a];}}if(!b)return null;bos();git(b[0],b[1]);tam();adim(40,()=>temiz());DIP839.S.bek=0;adim(3,()=>temiz());return b")
+        print('YER',r,flush=True)
+        if not r: coz();continue
+        K=[]
+        for i in range(9): ev("adim(24,()=>{temiz();tam();});1");K.append((f'{(i+1)*.8:.1f}',kare()))
+        levha(f'k{kat}_a',K);tek(f'k{kat}_yakin')
+        if kat!=katlar[0]: coz();continue
+        ev("DIP839.S.el=null;DIP839.S.t=6;DIP839.S.vur=9;DIP839.uzat(0,P.x+1.5,P.z);for(let i=0;i<4;i++)dogur(ACTS[Z.act].mobs[0],1.5+Math.sin(i*1.6)*1.2,Math.cos(i*1.6)*1.2,{don:1});1");K=[]
+        for i in range(9): ev("adim(9,()=>{temiz();tam();});1");K.append((f'{(i+1)*.3:.1f}',kare()))
+        levha(f'k{kat}_el',K);coz()
