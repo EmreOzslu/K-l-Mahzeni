@@ -103,4 +103,28 @@ for(const cls of ['sovalye','cadi']){
  for(let i=0;i<50;i++){const r=a.step(i>30?.04:0,i>30?0:.05,i*.16);peak=Math.max(peak,...r.pose.slice(1,6).map((q,k)=>q.angleTo(r.base[k+1])));plant=Math.max(plant,...r.feet.map((p,k)=>p.distanceTo(r.raw[k])));}
  assert.ok(plant>.004);assert.ok(cls==='sovalye'?peak<1e-7:peak>.01);
 }
+// 955: actual item-family weights must differ, not stat values or name.
+// Cached equipment references invalidate when gear switches.
+for(const cls of ['sovalye','cadi']){
+ const h=rig(cls,60),l=rig(cls,60),n=rig(cls,60);
+ for(const a of [h,l,n])a.C.baseOf=base=>({Plate:{d:'arm'},Cloth:{d:'es'}}[base]);
+ const heavy=cls==='sovalye'?'hammer':'lstaff',light=cls==='sovalye'?'blades':'wand';
+ h.P.eq={armor:{base:'Plate',def:{armor:1}},helm:{base:'Plate'},gloves:{base:'Plate'},boots:{base:'Plate'},weapon:{m:heavy}};
+ l.P.eq={armor:{base:'Cloth',def:{es:99999}},helm:{base:'Cloth'},gloves:{base:'Cloth'},boots:{base:'Cloth'},weapon:{m:light}};
+ n.P.eq=h.P.eq;n.C.SET.yuk955=false;
+ let hp=0,lp=0,hb=0,lb=0;
+ for(let i=0;i<150;i++){
+  const dz=i<24||i>=114?0:.05,dx=i>=80&&i<114?.04:0;
+  const H=h.step(dx,dz,i*.16),L=l.step(dx,dz,i*.16),N=n.step(dx,dz,i*.16);
+  assert.equal(h.P.x,l.P.x);assert.equal(h.P.z,n.P.z);
+  hp=Math.max(hp,Math.abs(H.state.pitch));lp=Math.max(lp,Math.abs(L.state.pitch));
+  hb=Math.max(hb,Math.abs(H.state.bank));lb=Math.max(lb,Math.abs(L.state.bank));
+ }
+ const H=h.K.hareket852,L=l.K.hareket852;
+ assert.ok(H.mass955>.65&&L.mass955<-.4,[cls,H.mass955,L.mass955]);
+ assert.ok(hp>lp+.015&&hb>lb+.012,[cls,hp,lp,hb,lb]);
+ assert.ok(H.pitch>.015&&Math.abs(L.pitch)<.003,[cls,H.pitch,L.pitch]);
+ h.P.eq={...l.P.eq};h.step(0,0,0);assert.equal(H.mass955,L.mass955);
+ console.log('955',cls,'load',H.mass955.toFixed(3),'pitch heavy/light',hp.toFixed(3),lp.toFixed(3),'bank',hb.toFixed(3),lb.toFixed(3));
+}
 console.log('852: two classes / three rates, skinned floor, mounted shield isolation, preserved knight town torso, 14 gate cuts and 3 discontinuities passed');
