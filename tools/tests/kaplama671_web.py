@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""671 · Aynı türden ikinci düşmanın gövdesi çiziliyor mu? Her düşman ve patron türünden üç tane, oyundaki kaplama/birleştirme sırasıyla
-doğurur ve derlenmeyen malzemeyi arar.
+"""671 · Aynı türden ikinci düşmanın gövdesi çiziliyor mu? Her düşman ve patron türünden üç tane doğurur, gövdelerini savaştaki gibi
+yeniden birleştirtir ve derlenmeyen malzemeyi arar.
 Kullanım: kaplama671_web.py oyun.html çıktı_klasörü [--onc]   --onc: eski sürümde yalnız ölçer ve görüntü alır (kıyas)."""
 import functools,http.server,json,os,sys,threading
 from playwright.sync_api import sync_playwright
@@ -11,9 +11,10 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,director
 # derlenmeyen malzemeli parçalar: [parça adı, üçgen]; toplam görünür üçgen
 OLC="""window.OLC671=e=>{const gl=renderer.getContext(),R={kotu:0,top:0,hata:[]};e.rig.root.traverse(o=>{if(!o.isMesh||!o.visible||!(o.layers.mask&1)||o.userData.ol||o.userData.ol17&&1)if(!(o.userData&&o.userData.sk17))return;
  const g=o.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3;for(const m of [].concat(o.material)){const p=renderer.properties.get(m).currentProgram;if(!p)continue;R.top+=n;if(!gl.getProgramParameter(p.program,gl.LINK_STATUS)){R.kotu+=n;const v=gl.getShaderInfoLog(p.vertexShader)||'',f=gl.getShaderInfoLog(p.fragmentShader)||'';const h=(v+f).match(/'(\\w+)' : redefinition/g);R.hata.push(h?h.join():(v+f).slice(0,80));}}});return R};
-window.UC671=(t,boss)=>{const L=[];for(let i=0;i<3;i++){const e=spawnEnemy(Z,t,P.x+(i-1)*1.7,P.z-2.4,0,{boss:!!boss});if(!e)return null;e.rise10=null;e.rig.root.position.y=0;e.act=null;e.spd=0;e.dmg=0;e.rig.root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});e.rig.z674=1;
- /* oyundaki sıra: girişte önce 671 kaplar, sonra 674 birleştirir; sonradan doğanda 674 iki karede birleştirir, 671 yarım saniyeye kadar sonra kaplar */
- if(!i)dusman671(e);if(!e.rig.sk17&&!e.rig.gm)birles674(e.rig);if(i)dusman671(e);renderer.compile(scene,camera);L.push(e);}return L};
+window.UC671=(t,boss)=>{const L=[];for(let i=0;i<3;i++){const e=spawnEnemy(Z,t,P.x+(i-1)*1.7,P.z-2.4,0,{boss:!!boss});if(!e)return null;e.rise10=null;e.rig.root.position.y=0;e.act=null;e.spd=0;e.dmg=0;e.rig.root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});e.rig.z674=1;dusman671(e);if(!e.rig.sk17&&!e.rig.gm)birles674(e.rig);L.push(e);}
+ /* savaştaki sıra: yaralanan ya da parçası oynayan düşmanın birleşik gövdesi yeniden kurulur (fps17, 604), 754 yeni gövdeyi 671'e bir daha gösterir */
+ for(const e of L){const r=e.rig;if(!r.s17)continue;const B=new Map();for(const q of r.s17)if(!B.has(q.m.material))B.set(q.m.material,q.m);unsk17(r);for(const m of B.values())m.userData.dyn17=1;sk17(r);}
+ isit674(1);renderer.compile(scene,camera);return L};
 window.SIL671T=L=>{for(const e of L){Z.group.remove(e.rig.root);const i=Z.enemies.indexOf(e);if(i>=0)Z.enemies.splice(i,1);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}};1"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],executable_path=os.getenv('KM_CHROME') or None)
