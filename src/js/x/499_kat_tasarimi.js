@@ -265,7 +265,7 @@ const KAT499=(()=>{
   if(risk&&chance(.5))dropCur(rollCurrency(),x,y+1);
  }
  function setSeal(o,on,risk){if(!Z)return;if(S.seal&&S.seal.g){Z.group.remove(S.seal.g);S.seal=null;}if(!on){msg(T('Kapılar açıldı','The doors open'));sfx('door');return;}
-  const g=new THREE.Group(),m=mat('seal',0xff3020,{e:0xff3020,ei:1.4,nomap:1,t:1,op:.45});for(const d of o.op){const w=Math.max(1.4,d.n+.6);mesh(RG.box,m,g,d.x,1.1,d.y,d.ox?.15:w,2.2,d.ox?w:.15);}Z.group.add(g);
+  const oy=typeof ISCILIK990!=='undefined'&&ISCILIK990.AK,g=oy?ISCILIK990.engel(o.op):new THREE.Group();if(!oy){const m=mat('seal',0xff3020,{e:0xff3020,ei:1.4,nomap:1,t:1,op:.45});for(const d of o.op){const w=Math.max(1.4,d.n+.6);mesh(RG.box,m,g,d.x,1.1,d.y,d.ox?.15:w,2.2,d.ox?w:.15);}}Z.group.add(g);
   S.seal={o,g,t:0,inside:inR(o.r,P.x,P.z,.2)};sfx('slam');shake(.25);msg(risk?T('<b style="color:#ff5040">Arena mühürlendi</b>','<b style="color:#ff5040">Arena sealed</b>'):T('<b style="color:#ff5040">Kapılar kapandı</b> · dalgaları yen','<b style="color:#ff5040">Doors sealed</b> · beat the waves'));}
 
  /* ---------- 29 · yükselen kül sisi + 30 parti ölçeği + 26 uyuyan/devriye (lider) ---------- */

@@ -22,7 +22,8 @@ with sync_playwright() as p:
     ev("setInterval(()=>{FGOV.grace=Infinity;P.hp=ST.maxHp;P.ifr=9},150);1")
     if kat:ev(f"P.maxFloor={kat};enterFloor({kat},5);1");pg.wait_for_function("()=>__ev(\"Z.kind==='dungeon'&&MODE==='play'\")",timeout=60000)
     pg.wait_for_timeout(3000)
-    try:pg.wait_for_function("()=>__ev('__km993().dis>0')",timeout=25000)
+    HAT="(()=>{let n=0,k=0;P.rig.root.traverseVisible(m=>{if(m.name.startsWith('yg_')){n++;if(m.children.some(c=>c.name==='hat708'))k++}});return __km993().dis>0&&n>3&&n===k})()"
+    try:pg.wait_for_function('h=>window.__ev(h)',arg=HAT,timeout=25000)
     except Exception:pass
     s=json.loads(ev("JSON.stringify(__km993())"));ok('sahne katmanı hatasız çalışıyor',s['acik'] and not s['err'],s)
     ok('ekran dışı gruplar eleniyor',s['dis']>0,s['dis'])
