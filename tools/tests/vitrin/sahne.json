@@ -5870,11 +5870,11 @@
 ],
 [
 "ev",
-"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.DZ=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.EK=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};EK();ada(30)"
+"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.arkaya9=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.diz9=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};diz9();ada(30)"
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -5883,7 +5883,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -5892,7 +5892,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -5901,7 +5901,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -5910,7 +5910,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -5919,7 +5919,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -5928,7 +5928,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -5937,7 +5937,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -5946,7 +5946,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -5955,7 +5955,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -5964,7 +5964,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -5973,7 +5973,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -5982,7 +5982,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -5991,7 +5991,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6000,7 +6000,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6009,7 +6009,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.6;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6043,11 +6043,11 @@
 ],
 [
 "ev",
-"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.DZ=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.EK=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};EK();ada(30)"
+"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.arkaya9=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.diz9=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};diz9();ada(30)"
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6056,7 +6056,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6065,7 +6065,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6074,7 +6074,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6083,7 +6083,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6092,7 +6092,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6101,7 +6101,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6110,7 +6110,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6119,7 +6119,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6128,7 +6128,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6137,7 +6137,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6146,7 +6146,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6155,7 +6155,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6164,7 +6164,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6173,7 +6173,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6182,7 +6182,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6216,11 +6216,11 @@
 ],
 [
 "ev",
-"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.DZ=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.EK=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};EK();ada(30)"
+"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.arkaya9=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.diz9=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};diz9();ada(30)"
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6229,7 +6229,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6238,7 +6238,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6247,7 +6247,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6256,7 +6256,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6265,7 +6265,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6274,7 +6274,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6283,7 +6283,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6292,7 +6292,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6301,7 +6301,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6310,7 +6310,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6319,7 +6319,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6328,7 +6328,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6337,7 +6337,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6346,7 +6346,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6355,7 +6355,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6389,11 +6389,11 @@
 ],
 [
 "ev",
-"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.DZ=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.EK=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};EK();ada(30)"
+"ada(20);bos();genisyer();yerSil();gizle9(0);window.G0={x:P.x,z:P.z};window.arkaya9=()=>{for(const e of Z.enemies.slice())if(!e.dead&&(e.z>G0.z-.6)){e.x=G0.x+(Math.random()-.5)*7;e.z=G0.z-2.5-Math.random()*2.5}};window.diz9=()=>{bos();[[-3,-1.6],[-1.8,-3.4],[1.6,-3.6],[3.2,-1.9],[4.4,-3.6],[-4.6,-3.2],[0,-5]].forEach(([x,z],i)=>{dogur(['knight','cultist','brute','archer','caster','fiend','zombie'][i],G0.x-P.x+x,G0.z-P.z+z,{don:1,can:90})})};diz9();ada(30)"
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[0%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6402,7 +6402,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[1%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6411,7 +6411,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[2%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6420,7 +6420,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[3%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6429,7 +6429,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[4%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6438,7 +6438,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[5%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6447,7 +6447,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[6%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6456,7 +6456,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[7%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6465,7 +6465,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[8%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6474,7 +6474,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[9%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6483,7 +6483,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[10%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
@@ -6492,7 +6492,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[11%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(2)});yerSil()"
 ],
 [
 "kare",
@@ -6501,7 +6501,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.35,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[12%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(3)});yerSil()"
 ],
 [
 "kare",
@@ -6510,7 +6510,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.4,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[13%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(4)});yerSil()"
 ],
 [
 "kare",
@@ -6519,7 +6519,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(7,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[14%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(0)});yerSil()"
 ],
 [
 "kare",
@@ -6528,7 +6528,7 @@
 ],
 [
 "ev",
-"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();DZ();if(Z.enemies.filter(e=>!e.dead).length<4)EK();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
+"P.x=G0.x;P.z=G0.z;P.cds={};P.mp=ST.maxMp;P.busy=0;P.act=null;P.pend=null;yerSil();arkaya9();if(Z.enemies.filter(e=>!e.dead).length<4)diz9();kam(-0.15,.17,5.2,0,1.1,0);KM.ox=G0.x;KM.oz=G0.z;KM.sabit=1;ada(9,j=>{P.x=G0.x;P.z=G0.z;const e=Z.enemies.filter(e=>!e.dead)[15%3];if(e){INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z)*0.75;}if(j<2)useSkill(1)});yerSil()"
 ],
 [
 "kare",
