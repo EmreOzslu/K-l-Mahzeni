@@ -5786,6 +5786,56 @@ html:root body #hud #slots#slots .hs.empty:has(.gl992) .lkv{z-index:1;text-shado
 /* kısa pencerede (fareyle) olay yazısı kürenin ve panel düğmelerinin üstüne binmesin */
 @media (max-height:480px){html:root body.hud-pc #lootlog#lootlog{top:140px!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;max-width:30vw!important}}
 
+/* 994 · No layout, targeting or pointer changes on action controls. */
+@layer km218{
+ html:root body.rest994:not(.savas950) #hud #plate:not(:is(:hover,:focus-within,:active)){opacity:.72!important}
+ html:root body.rest994 #hud #plate:not(:is(:hover,:focus-within,:active)) :is(#pTx,#pXp){opacity:0!important}
+ html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #mmc{opacity:.65!important}
+ html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #info{opacity:.40!important}
+ html:root body.rest994 :is(#kmver,#ml17,#xpb):not(:is(:hover,:focus-within,:active)){opacity:.36!important}
+ html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active))>div{display:none!important}
+ html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active)){opacity:.62!important}
+ html:root body.rest994 #labels .lbl.npc:not(.hl126,.pl){opacity:.24!important}
+ html:root body.rest994:not(.savas950) #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(:is(:hover,:active,:focus,.cd,.down,.pressed,.no,.lack10)):not(:has(.ct:not(:empty))){opacity:.49!important}
+ html:root body.rest994:not(.savas950) #hud #slots .hs.empty{opacity:.24!important}
+ html:root body.rest994 #hud #slots .hs:has(.ct:not(:empty)){opacity:1!important}
+ html:root body.rest994 #hud #slots .hs .ct:not(:empty){font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+ html:root body.rest994 #joyb:not(:active){opacity:.35!important}
+ html:root body.full994 #hud :is(#oH,#oM):not(:is(:hover,:active,:focus-within)){opacity:.62!important}
+ html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row{
+   clip-path:polygon(0 50%,4% 25%,96% 25%,100% 50%,96% 75%,4% 75%);
+   background:#17120f!important;box-shadow:none!important;
+ }
+ html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row>:is(span,em){opacity:0!important}
+ html:root body.full994 #hud #hgm .hg-row::after{display:none!important}
+ html:root body.full994 #hud #hgm #mbH>i{background:linear-gradient(90deg,#692623,#d9765f 47%,#f3b593 50%,#d9765f 53%,#692623)!important}
+ html:root body.full994 #hud #hgm #mbM>i{background:linear-gradient(90deg,#244252,#539098 47%,#bbe4da 50%,#539098 53%,#244252)!important}
+ html:root body.rest994 #hud :is(#f0,#f1):not(:is(:hover,:active,:focus)){opacity:.72!important}
+ html:root body.risk994:not(.km932-flash) #critfx{filter:opacity(.16)}
+ html:root body.risk994 :is(#streak,#cmbfx){filter:opacity(.38)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.km932-still) body.rest994 :is(#plate,#mmc,#info,#kmver,#ml17,#xpb,#pTx,#oH,#oM,#xqt){transition:opacity .52s ease-out}
+ html:not(.km932-still) body.full994 #hud #hgm .hg-row{transition:clip-path .42s ease-out}
+}
+html:root:not(.km932-fixedHud) body.ipek994:not(.km-landscape-blocked) #lootlog .ll:not(.out),
+html:root:not(.km932-fixedHud) body.ipek994 #msgs .msg{
+ border-inline-start:2px solid #b89b6aab;
+ background:linear-gradient(90deg,#100f0ee0,#151412aa 78%,transparent)!important;
+ text-shadow:0 1px 2px #000;line-height:1.32;
+}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll:not(.out):nth-last-child(n+3){opacity:.58}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll:last-child{border-inline-start-color:#8cbcb0}
+
+html:root body.risk994 #hamle850 .h850-card[data-danger="1"]{
+ background:linear-gradient(110deg,#351c16fa,#17110ff5 76%);border-color:#db9563;
+ box-shadow:inset 3px 0 #d98149,0 2px 8px #0007}
+html:root body.risk994 #hamle850 .h850-card[data-urgent="1"]{
+ border-color:#f5ce92;box-shadow:inset 3px 0 #ffdc94,0 2px 8px #0009}
+html:root body.risk994 #hamle850 .h850-time{font-variant-numeric:tabular-nums;color:#fff1d0}
+html:root body.risk994 #hamle850 .h850-track i{background:linear-gradient(90deg,#cd6a38,#ffdb8f)}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll .x68{font-variant-numeric:tabular-nums;color:#a3d5bf}
+
 /* N01 · HUD'u tasarım ekranlarına dizme (docs/tasarim, Stitch referansı; oyunun gotik diline uyarlanmış)
    1) Dikey mobil: seçili düşman/patron çubuğu (#bb) oyuncu çubuğunun (#pst10, y 40–53) ÜSTÜNE biniyordu → altına; etkiler (#buffs)
       sayaçlar + can çubuğu ile kesişiyordu → çubukların altına, patron çubuğu açıksa onun da altına. Yatayda #buffs can çubuğunu kesiyordu.
@@ -22905,7 +22955,7 @@ let OVK=0;{const _dh=dealHit;dealHit=function(e,s,m,o){if(!e||e.dead||OVK||P.lvl
 {const _dh=dealHit;dealHit=function(e,s,m,o){try{if(e&&!e.dead&&e.face!=null&&!e.boss){const ax=P.x-e.x,az=P.z-e.z,l=Math.hypot(ax,az)||1;const fx=Math.sin(e.face),fz=Math.cos(e.face);if((ax*fx+az*fz)/l<-.45){m=(m||1)*1.4;if(!(e.bsT>performance.now())){e.bsT=performance.now()+600;v5Float(e.x,e.z,'ARKADAN','#ffb070');}}}}catch(x){}return _dh.call(this,e,s,m,o);};}
 /* 4) Kritik zinciri: art arda kritikler şansı artırır; 5'te altın titreşim, 10'da kritik fırtınası */
 const CCH={n:0,t:0};{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){const r=_dn.apply(this,arguments);try{if(type!=='hurt'&&typeof v==='number'){const now=performance.now();if(crit){if(now-CCH.t>1500)CCH.n=0;CCH.n++;CCH.t=now;if(CCH.n===5){document.body.classList.add('cc5');setTimeout(()=>document.body.classList.remove('cc5'),400);sfx('crit');}if(CCH.n===10&&P.lvl>=35){buff('kfirtina',4,'Kritik Fırtınası','#ffd070');inv5Toast('KRİTİK FIRTINASI','4 sn kritik hasarı +%60','#ffd070');CCH.n=0;}}}}catch(e){}return r;};}
-{const _cs=calcStats;calcStats=function(){const r=_cs.apply(this,arguments);try{if(P.buff&&P.buff.kfirtina>0){ST.crit=(ST.crit||0)+25;ST.critM=(ST.critM||0)+60;}if(P.buff&&P.buff.ofke>0){ST.aspd*=1.6;ST.cspd=(ST.cspd||1)*1.6;ST.move*=1.15;ST.more.all*=1.25;}}catch(e){}return r;};}
+{const _cs=calcStats;calcStats=function(){const r=_cs.apply(this,arguments);try{if(P.buff&&P.buff.kfirtina>0){ST.crit=(ST.crit||0)+25;ST.critM=(ST.critM||0)+.6;/* çarpan: yazı +%60 der, +60 kritiği 61 kat vurduruyordu */}if(P.buff&&P.buff.ofke>0){ST.aspd*=1.6;ST.cspd=(ST.cspd||1)*1.6;ST.move*=1.15;ST.more.all*=1.25;}}catch(e){}return r;};}
 /* 5) Ruh emme: seçkin/boss ölünce ruh sana akar → kısa güç */
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&(e.rar>=2||e.boss||e.lord)){const sx=e.x,sz=e.z,col=e.boss||e.lord?0xffd070:0x9fe8ff;let k=0;const tk=()=>{k+=.06;if(k>=1||!P){if(P){buff(e.boss||e.lord?'ruhB':'ruhE',6,e.boss||e.lord?'Ruh Ziyafeti':'Ruh Emme','#9fe8ff');P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.08);flashFx(P.x,1.2,P.z,col,1.2,.3);sfx('drink');}return;}
   const x=lerp(sx,P.x,k*k),z=lerp(sz,P.z,k*k),y=1+Math.sin(k*Math.PI)*2.2;flashFx(x,y,z,col,.35,.18);requestAnimationFrame(tk);};setTimeout(tk,250);}}catch(x){}return r;};}
@@ -51860,13 +51910,16 @@ const TRACE271=(()=>{
     uv=new THREE.Float32BufferAttribute(new Float32Array((N-1)*24),2).setUsage(THREE.DynamicDrawUsage);
   geom.setAttribute('position',pos);geom.setAttribute('uv',uv);
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
-   uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
+   uniforms:{clarity:typeof IPEK994==='undefined'?{value:0}:IPEK994.edge,tint:{value:new THREE.Color()},punch:{value:0}},
    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
+   fragmentShader:`uniform vec3 tint;uniform float punch,clarity;varying vec2 v;
     void main(){
      float age=1.-v.x;
      float ridge=.89-.10*age*age;
      float d=abs(v.y-ridge);
+     // Preserve the hot contact ridge. Let the inner gauze and echo cool first.
+     float clean=min(1.,clarity*2.4);
+     d*=1.+clean*(.46+.54*age)*(1.-.52*min(1.,punch));
      float hot=1.-smoothstep(.006,.038+.026*punch,d);
      float glow=exp(-9.*d);
      // Two cooling filaments separate from the bright edge behind the tip.
@@ -51877,6 +51930,7 @@ const TRACE271=(()=>{
      float fade=smoothstep(0.,.80,v.x);
      vec3 ink=tint*(.68+.84*glow+.46*lines)+vec3(1.,.86,.68)*hot*(.5+punch);
      float a=(.17*veil+.34*glow+.58*hot+.39*lines)*fade*(.47+.66*punch);
+     a*=1.-clean*(.20+.50*age+.16*(1.-hot));
      gl_FragColor=vec4(ink,min(.97,a));
     #include <tonemapping_fragment>
     #include <encodings_fragment>
@@ -90338,13 +90392,15 @@ const DIKIS870=(()=>{
  const IP={arc:[3,.9,.45,0],line:[3,.9,.45,0],cone:[3,.9,.45,0],circle:[3,.85,.45,0],chain:[3,.8,.45,0],dash:[3,.85,.45,0],whirl:[3,.6,.35,.5],rain:[3,.6,.35,.5],orbit:[4,.55,.35,.9],totem:[4,.55,.35,1.1],wall:[3,.6,.35,.8],curse:[3,.7,.5,0],trap:[1,1,1,0],ground:[1,1,1,0],leap:[1,1,1,0]};
  const KALAN={wall:1,rain:1,totem:1,trap:1,orbit:1,whirl:1};/* süren öz bir atışta en çok iki kez açılır */
  function iplikAyar(A,B){let q=IP[A.a];if(A.a==='proj'){const n=A.proj||1,d=(A.pierce||0)+(A.bounce||0);q=A.p.expl&&n<2&&!d?[1,1,1,0]:n<2&&!d?[1,1,1,0]:[3,.9,.45,0];}q=q.slice();if(KALAN[B.a])q[0]=Math.min(2,q[0]);return q;}
+ /* çift ayarı: [taşıyan, öz]. Yalnız ölçüde iki beceriyi art arda atmaktan belirgin güçlü çıkanlar; davranış ve açılış sayısı aynı, vuruş azalır */
+ const PAY={dk_c_tesla__c_buzmizrak:[1,.8],dk_c_yorunge__c_sifir:[1,.74],dk_s_totem__s_kiyamet:[1,.9],dk_s_kasirga__s_kiyamet:[1,.9],dk_s_kilic__s_kiyamet:[1,.9],dk_a_isaret__a_patlayici:[1,.62],dk_a_isaret__a_duman:[1,.65],dk_a_duman__a_patlayici:[1,.72],dk_a_dans__a_duman:[1,.73],dk_r_curume__r_kangolu:[1,.77],dk_r_curume__r_mizrak:[1,.92],dk_b_harpun__b_havan:[1,.9],dk_b_isaret__b_sacma:[1,.86],dk_b_isaret__b_harpun:[1,.94],dk_b_zincir__b_havan:[1,.75],dk_b_isaret__b_zincir:[1,.82],dk_a_isaret__a_yildirim:[1,.9],dk_y_damga__y_ayna:[1,.88],dk_y_damga__y_yarik:[1,.89]},pay=k=>PAY[k]||BIR,BIR=[1,1];
  let AT=null;/* şu an atılan dikiş */
  const kaynak=k=>{const q=ayir(k);return[_si(q[0]),_si(q[1])];};
  const _si=skillInst;
  skillInst=function(key){
-  if(AT&&key===AT.a&&AT.acik){const s=_si.apply(this,arguments);if(!s)return s;s.key=AT.k;s.pk=olcek(s,WA);s.total=topla(s.pk);s.cost=AT.bedel;s.dk870=AT.ip;AT.cdM=s.cdM||1;return s;}
+  if(AT&&key===AT.a&&AT.acik){const s=_si.apply(this,arguments);if(!s)return s;s.key=AT.k;s.pk=olcek(s,WA*pay(AT.k)[0]);s.total=topla(s.pk);s.cost=AT.bedel;s.dk870=AT.ip;AT.cdM=s.cdM||1;return s;}
   if(!mi(key)||!SKILLS[key])return _si.apply(this,arguments);
-  const[A,B]=kaynak(key),q=iplikAyar(A,B),s=Object.assign({},A);s.key=key;s.sk=SKILLS[key];s.pk={};for(const e of ELS)s.pk[e]=(A.pk[e]||0)*WA+(B.pk[e]||0)*WB*q[1];s.total=topla(s.pk);s.cost=Math.round((A.cost+B.cost)*.85);s.A870=A;s.B870=B;return s;};
+  const[A,B]=kaynak(key),q=iplikAyar(A,B),y=pay(key),s=Object.assign({},A);s.key=key;s.sk=SKILLS[key];s.pk={};for(const e of ELS)s.pk[e]=(A.pk[e]||0)*WA*y[0]+(B.pk[e]||0)*WB*y[1]*q[1];s.total=topla(s.pk);s.cost=Math.round((A.cost+B.cost)*.85);s.A870=A;s.B870=B;return s;};
 
  /* ---------- atış: yuva bir anlığına taşıyan olur ---------- */
  const birak=ok=>{const q=AT;AT=null;if(!q)return;if(q.p===P){if(P.load.length>q.n)P.load.length=q.n;if(P.load[q.i]===q.a)P.load[q.i]=q.k;
@@ -90366,9 +90422,9 @@ const DIKIS870=(()=>{
  /* ---------- iplik ---------- */
  const on773=()=>typeof DIL773!=='undefined'&&DIL773.on();
  const bicim=o=>{try{if(on773())DIL773.koy(o);}catch(e){}},halka=(x,z,r,el,o)=>{try{if(on773())DIL773.halka(x,z,r,el,o);else ringFx(x,z,ELFX[el],.4,r,.4);}catch(e){}};
- function iplik(k,A,B){const q=iplikAyar(A,B),d={k,A,B,ax:P.x,az:P.z,z:Z,p:P,n:0,t:-9,son:null,yer:[],merkez:/^(ground|leap|curse)$/.test(A.a),
+ function iplik(k,A,B){const q=iplikAyar(A,B),y=pay(k),d={k,A,B,ax:P.x,az:P.z,z:Z,p:P,n:0,t:-9,son:null,yer:[],merkez:/^(ground|leap|curse)$/.test(A.a),
   vur(e){if(d.merkez||d.n>=q[0]||d.z!==Z||T0()-d.t<(d.n?q[3]:0)||q[3]<.3&&(e===d.son||d.yer.some(w=>dist(w[0],w[1],e.x,e.z)<1.5)))return;d.son=e;d.patla(e.x,e.z,Math.atan2(e.x-P.x,e.z-P.z),e);},
-  patla(x,z,yon,e){if(d.n>=q[0]||d.z!==Z||!P||P.dead)return;const m=(d.n?q[2]:q[1])*WB,bek=.07+(q[3]<.3?d.n*.09:0);d.n++;d.t=T0();d.yer.push([x,z]);S.oz++;iz(A.a==='proj'||A.a==='chain'||A.a==='ground'?d.ax:P.x,A.a==='proj'||A.a==='chain'||A.a==='ground'?d.az:P.z,x,z,A.sk.el,B.sk.el);
+  patla(x,z,yon,e){if(d.n>=q[0]||d.z!==Z||!P||P.dead)return;const m=(d.n?q[2]:q[1])*WB*y[1],bek=.07+(q[3]<.3?d.n*.09:0);d.n++;d.t=T0();d.yer.push([x,z]);S.oz++;iz(A.a==='proj'||A.a==='chain'||A.a==='ground'?d.ax:P.x,A.a==='proj'||A.a==='chain'||A.a==='ground'?d.az:P.z,x,z,A.sk.el,B.sk.el);
    after(bek,()=>{if(d.z!==Z||!P||P.dead)return;const s=Object.assign({},B,{key:k,pk:olcek(B,m),echo:0,combo:null,oz870:1});s.total=topla(s.pk);try{OZ[B.a](s,x,z,yon||0,e||null,Math.sqrt(s.area||1));}catch(err){S.err++;console.warn('dikis870 öz',B.a,err);}});},
   /* kimseye değmese de dikiş boşa gitmez: öz taşıyanın bittiği yerde açılır */
   basla(){d.ax=P.x;d.az=P.z;const f=P.face,g=aimTarget(A.range||12),p=A.p,al=Math.sqrt(A.area||1),bos=(t,x,z)=>after(t,()=>{if(!d.n){const X=typeof x==='function'?x():[x,z];if(X)d.patla(X[0],X[1],f,null);}}),ileri=r=>[P.x+Math.sin(f)*r,P.z+Math.cos(f)*r];
@@ -91256,6 +91312,8 @@ const KONFOR932=(()=>{
  const key='km_comfort932', root=document.documentElement, tr=(a,b)=>T16(a,b);
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const rows=[
+  ['fixedHud','HUD hep açık','Keep HUD visible','Keşifte de tam arayüz','Full interface while exploring'],
+  ['richFx','Tam efektler','Full effects','Özgün iz ve parçacık yoğunluğu','Original trails and particle density'],
   ['steady','Sabit kamera','Steady camera','Darbe sarsıntısını yumuşat','Soften hit shake'],
   ['flash','Yumuşak ışık','Gentle light','Kritik flaşını kaldır','Skip critical flashes'],
   ['still','Sakin arayüz','Still interface','Nabız ve döngüleri durdur','Pause HUD pulses and loops'],
@@ -91406,7 +91464,7 @@ const KONFOR932=(()=>{
   cancelAnimationFrame(pending);if(dialog?.open)dialog.close();button?.remove();
   return close.apply(this,arguments);
  };
- return {show};
+ return {show,has:k=>flags.has(k)};
 })();
 
 /* 940 · Ara katlar: iki katın arasında kalan, numarası olmayan yerler. Aşağı inerken yol bazen kesilir ve olay orada geçer:
@@ -95214,6 +95272,126 @@ const SAHNE993=(()=>{
  /* aynı değeri yeniden yazan gizle/göster çağrısı bütün sayfanın stilini kirletmesin */
  {const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');if(!S.off&&d&&d.set&&d.configurable)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:d.enumerable,get:d.get,set(v){if(typeof v!=='boolean'||d.get.call(this)!==v)d.set.call(this,v);}});}
  return S;
+})();
+
+/* 994 · Idle HUD and effect hierarchy. Never write combat, telegraph or save state.
+   The same module runs in the restricted demo. */
+const IPEK994=(()=>{
+ const body=document.body,off=/[?&]c994=0\b/.test(location.search);
+ const edge={value:0},state={rest:false,full:false,danger:false,pressure:0,trimmed:0};
+ let zone,owner,until=0,hp=0,mp=0,scan=0,enabled=false,high=false;
+ const stationary=()=>KONFOR932.has('fixedHud')||SET.cbt67===false;
+ function display(rest,full,danger){
+  if(rest!==state.rest){body.classList.toggle('rest994',rest);state.rest=rest;}
+  if(full!==state.full){body.classList.toggle('full994',full);state.full=full;}
+  if(danger!==state.danger){body.classList.toggle('risk994',danger);state.danger=danger;}
+ }
+ function wake(){
+  until=performance.now()+3400;
+  if(state.rest)display(false,false,state.danger);
+ }
+ function clear(){
+  display(false,false,false);edge.value=state.pressure=0;
+  zone=owner=null;enabled=high=false;scan=0;
+ }
+ function tick(){
+  if(MODE!=='play'||!P||P.dead||!Z||PANEL||BOON_OPEN||document.hidden||
+    (typeof MAP114!=='undefined'&&MAP114.on)||(typeof SHIP176!=='undefined'&&SHIP176.active)){
+   if(zone)clear();return;
+  }
+  const now=performance.now();
+  if(zone!==Z||owner!==P){
+   clear();zone=Z;owner=P;hp=P.hp;mp=P.mp;until=now+4200;
+  }
+  const hit=hp>P.hp||mp>P.mp;hp=P.hp;mp=P.mp;
+  if(hit||P.act||P.whirl||P.leap||P.dashS||P.roll>0)wake();
+  if(now<scan&&!hit&&!(state.rest&&Z.tele?.length))return;
+  scan=now+100;
+  let danger=false,near=0;
+  if(Z.kind==='dungeon'){
+   for(const o of Z.tele||[]){
+    if(o.own!=='e'||o.cancelOnDeath&&o.src?.dead)continue;
+    const dx=o.x-P.x,dz=o.z-P.z,reach=(o.len||o.r||0)+6;
+    if(dx*dx+dz*dz<reach*reach||teleHits(o,P.x,P.z)){danger=true;break;}
+   }
+   if(!danger&&Z.hazards?.length)for(const h of Z.hazards){
+    if(h.own!=='e')continue;
+    const dx=h.x-P.x,dz=h.z-P.z;
+    if(dx*dx+dz*dz<(h.r+2)**2){danger=true;break;}
+   }
+   for(const e of Z.enemies){
+    if(e.dead||e.gone||e.ally||e.hidden||!e.aggro)continue;
+    const dx=e.x-P.x,dz=e.z-P.z;
+    if(dx*dx+dz*dz<121&&++near>=7)break;
+   }
+  }
+  const combat=near||danger||body.classList.contains('cbt67')||body.classList.contains('savas950')||
+    (typeof DVS770!=='undefined'&&DVS770.acik&&DVS770.dovuste());
+  enabled=Z.kind==='dungeon'&&!KONFOR932.has('richFx');
+  high=enabled&&(danger||near>=5||PA.alive>PA.n*.34);
+  const pressure=enabled?(danger?1:high?.78:near>=3?.5:.18):0;
+  state.pressure=pressure;edge.value=pressure;
+  if(combat||P.hp<ST.maxHp*.999||stationary()||body.classList.contains('cin27')||
+     body.classList.contains('km-landscape-blocked')||body.classList.contains('pan14'))until=now+2400;
+  const rest=now>=until;
+  display(rest,rest&&P.hp>=ST.maxHp&&P.mp>=ST.maxMp&&!KONFOR932.has('type')&&!KONFOR932.has('ink'),enabled&&danger);
+ }
+ // Only thin secondary sparks. Sampling still happens inside sparks, so the RNG
+ // stream, skill shape, lightning path, projectile and enemy wind-up are untouched.
+ const original=sparks,emit=PA.emit,mist=smoke;
+ let inside=false,used=0,serial=0,stamp=-1;
+ function burst(x,y,z,col,n){
+  if(!enabled||zone!==Z||PANEL)return original.apply(this,arguments);
+  if(stamp!==T){stamp=T;used=serial=0;}
+  const prev=inside;inside=true;
+  try{return original.apply(this,arguments)}finally{inside=prev}
+ }
+ function particle(x,y,z,vx,vy,vz,life,size,col,g,d,gr,alpha=1,marked){
+  if(!inside)return emit.apply(this,arguments);
+  const limit=high?(MOBILE?14:24):(MOBILE?36:60);
+  if(++used>limit){
+   if(++serial%(high?4:2)!==0){state.trimmed++;return;}
+  }
+  const k=used>limit?1:state.pressure;
+  return emit.call(this,x,y,z,vx,vy,vz,life*(1-.34*k),size*(1-.18*k),col,g,d,gr,alpha*(1-.32*k),marked);
+ }
+ function haze(x,y,z,n,col,size,life,opacity=1){
+  if(!enabled||zone!==Z||PANEL)return mist.apply(this,arguments);
+  const k=state.pressure;
+  return mist.call(this,x,y,z,n,col,size*(1-.13*k),life*(1-.32*k),opacity*(1-.63*k));
+ }
+ // Only secondary fireball tails and flare mist. The core, wall, frost outline,
+ // hostile casts, lightning paths and their timing stay in the original renderer.
+ function spellLayer(spell){
+  const trail=spell.trail;
+  spell.trail=function(p){
+   const prev=p?.fire282,r=trail.apply(this,arguments);
+   if(enabled&&zone===Z&&p?.own==='p'&&p.fire282&&p.fire282!==prev){
+    const k=state.pressure,tail=p.fire282;
+    tail.scale.x*=1-.32*k;tail.scale.y*=1-.21*k;
+    const u=tail.material?.uniforms;
+    if(u?.gain)u.gain.value*=1-.34*k;
+   }
+   return r;
+  };
+ }
+ if(!off){
+  if(typeof SPELL282!=='undefined'&&typeof SPELL282.trail==='function')spellLayer(SPELL282);
+  body.classList.add('ipek994');
+  sparks=burst;PA.emit=particle;smoke=haze;
+  XTICK.push(tick);
+  addEventListener('pagehide',clear);
+  document.addEventListener('visibilitychange',clear);
+  document.addEventListener('pointerdown',e=>{
+   if(e.target.closest?.('#hud,#lootlog,#drwb10,#joyb,#reh96'))wake();
+  },{capture:true,passive:true});
+  document.addEventListener('focusin',wake);
+  document.addEventListener('pointerover',e=>{
+   if(e.pointerType==='mouse'&&e.target.closest?.('#plate,#mmw,#slots,#hgm,#oM,#oH,#xqt'))wake();
+  },{passive:true});
+  document.addEventListener('keydown',e=>{if(!e.repeat)wake()},true);
+ }
+ return {edge,state,wake,tick};
 })();
 
 })();
