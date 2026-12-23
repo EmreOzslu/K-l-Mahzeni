@@ -105,7 +105,11 @@ SAHNE_=r'''
                     ev("yanas();1");r=ev("vur(.012,1)");ev("adim(4,()=>{temiz();tam();});1")
                     if sum(u[3] for u in r)>=kez: break
                 K.append((f'{kat} kopus {kez}',kare()));ok(f'kat {kat}: {kez}. uzuv koptu',sum(u[3] for u in r)==kez,str(r))
-                ev("adim(75,()=>{temiz();tam();const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);});1");K.append((f'{kat} yerde {kez}',kare()));ev("const o=UZUV860.S.L[0];if(o){o.t=1;git(o.x1,o.z1);}adim(8,()=>{temiz();tam();});1");ok(f'kat {kat}: ele alındı',bool(durum()['el']),str(durum()));K.append((f'{kat} elde {kez}',kare()))
+                ev("adim(75,()=>{temiz();tam();const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);});1");K.append((f'{kat} yerde {kez}',kare()));ev("const o=UZUV860.S.L[0];if(o){o.t=1;git(o.x1,o.z1);}adim(8,()=>{temiz();tam();});1")
+                for _ in range(3):
+                    if durum()['el']: break
+                    pg.wait_for_timeout(500);ev("HS=Math.min(HS,.1);const o=UZUV860.S.L[0];if(o){o.t=1;git(o.x1,o.z1);}adim(10,()=>{temiz();tam();});1")  # sanal saat gerçek saatin gerisinde kaldıysa HS şişer
+                ok(f'kat {kat}: ele alındı',bool(durum()['el']),str(durum()));K.append((f'{kat} elde {kez}',kare()))
                 for a in range(3): ev("yanas();useSkill(0);adim(9,()=>{temiz();P.hp=ST.maxHp;});1");K.append((f'{kat} savur {kez}',kare()));ev("adim(14,()=>{temiz();P.hp=ST.maxHp;});1")
                 ev("UZSIL861.birak();1")
             # kalan dövüş 40 sn sürer: biten hamle bir daha gelmemeli
