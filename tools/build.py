@@ -148,10 +148,24 @@ def gorsel_surum(name, text):
     return text.replace(GORSEL_IM, json.dumps(surum, separators=(',', ':')))
 
 
+# 01_d_program1013 three.js'e iki noktadan bağlanır: program anahtarı hesaplanmadan önce ve değerler malzemeye bağlanırken.
+THREE_YAMA = (
+    ('o=rt.getParameters(t,r.state,s,e,i)', 'o=self.KM1013(t,rt.getParameters(t,r.state,s,e,i))'),
+    ('function Bt(t,e){const i=K.get(t);', 'function Bt(t,e){const i=K.get(t);void 0!==e.opak1013&&i.uniforms&&i.uniforms.opak1013&&(i.uniforms.opak1013.value=e.opak1013);'),
+)
+
+
 def vendor_script(m):
     url = m.group(1)
     rel = 'build/three.min.js' if url.endswith('three.min.js') else re.split(r'three@[\d.]+/', url)[1]
-    return '<script>' + read(os.path.join(VENDOR, rel)).replace('</script', '<\\/script') + '</script>'
+    js = read(os.path.join(VENDOR, rel))
+    if rel == 'build/three.min.js':
+        for eski, yeni in THREE_YAMA:
+            if js.count(eski) != 1:
+                raise SystemExit('three.min.js yaması tutmadı: ' + eski)
+            js = js.replace(eski, yeni)
+        js = 'self.KM1013=self.KM1013||function(m,p){return p};\n' + js
+    return '<script>' + js.replace('</script', '<\\/script') + '</script>'
 
 
 def build(single=False, *, write_audio=True):
