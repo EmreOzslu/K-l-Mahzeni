@@ -37,7 +37,7 @@ const SINIF=(process.argv[2]||'sovalye,cadi,avci,rahip,arbalet,rahibe,bekci,dans
  console.log('Dikiş 870:',toplam,'çift geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
 function SKILLSn(S,k){return S.ev(`SKILLS['${k}'].n`);}
-/* --denge: dikişin bir atışı, iki kaynağın aynı düşmanlara art arda (iki sırayla, iyisi) atılmasına oranla ne vurur.
+/* --denge: dikişin bir atışı, iki kaynağın aynı düşmanlara art arda (iki sırayla, iyisi; biri ötekini kesiyorsa tek başına olanı) atılmasına oranla ne vurur.
    Taban art arda atıştır, çünkü 751'in element birleşimleri (aşırı yük, plazma…) iki kaynak yan yana gelince de patlar; ayrı ayrı ölçüm bunu dikişe yazıyordu.
    Yarısı önde küme, yarısı çevrede halka; süren beceri bitene dek beklenir; kritik kapalı. Sütunlar: oran, taşıyan, öz, dikiş, a→b, b→a, özün payı, dikişte birleşim payı.
    --tekrar=4, --json=dosya, --cift=a+b,c+d */
@@ -51,6 +51,6 @@ async function denge(S,j,L,c){
  const TC=arg('cift','').split(',').filter(Boolean).map(x=>x.split('+')),tek={};
  const cift=TC.length?TC.filter(([a,b])=>L.includes(a)&&L.includes(b)):L.flatMap((a,i)=>L.slice(i+1).map(b=>[a,b])).filter((_,n)=>(Math.imul(n+1,2654435761)>>>0)%PN===PI).flatMap(([a,b])=>[[a,b],[b,a]]);
  const O=[],yaz=()=>{if(arg('json',''))require('fs').writeFileSync(arg('json',''),JSON.stringify(O));};
- for(const[a,b]of cift){for(const[x,y]of[[a,b],[b,a]])tek[x+y]=tek[x+y]||(await at(x,y))[0];const k=j(`const k=DIKIS870.ac('${a}','${b}',P.cls);P.dikis870=[['${a}','${b}']];DIKIS870.benim();return k`),h=await at(k),t=Math.max(tek[a+b],tek[b+a]);O.push([+(h[0]/(t||1)).toFixed(2),a,b,Math.round(h[0]),Math.round(tek[a+b]),Math.round(tek[b+a]),Math.round(h[1]),Math.round(h[2])]);yaz();}
+ for(const[a,b]of cift){for(const[x,y]of[[a,b],[b,a]])tek[x+y]=tek[x+y]||(await at(x,y))[0];for(const x of[a,b])tek['|'+x]=tek['|'+x]??(await at(x))[0];const k=j(`const k=DIKIS870.ac('${a}','${b}',P.cls);P.dikis870=[['${a}','${b}']];DIKIS870.benim();return k`),h=await at(k),t=Math.max(tek[a+b],tek[b+a],tek['|'+a],tek['|'+b]);O.push([+(h[0]/(t||1)).toFixed(2),a,b,Math.round(h[0]),Math.round(tek[a+b]),Math.round(tek[b+a]),Math.round(h[1]),Math.round(h[2])]);yaz();}
  if(!O.length)return;O.sort((p,q)=>p[0]-q[0]);
  console.log(c,O.length,'çift · oran ortanca',O[O.length>>1][0],'%10',O[Math.floor(O.length*.1)][0],'%90',O[Math.floor(O.length*.9)][0]);O.forEach(o=>console.log('  ',o.join(' ')));}
