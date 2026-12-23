@@ -7,7 +7,7 @@
 #hm930.bek .ic,#hm930.bos .ic{opacity:.42}
 #hm930.ikinci{box-shadow:0 0 0 1px #000,0 0 18px #ff8a3a99;animation:hm930n 1.1s ease-in-out infinite}#hm930.ikinci .ic svg{fill:#ffc27a}#hm930.ikinci .hl{stroke:#ffb35c}
 #hm930.yok{animation:hm930y .22s linear}
-#hm930 kbd{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);min-width:9px;font:600 11px/1 system-ui,sans-serif;color:#f3dcb0;background:#1a100a;border:1px solid #8a6434;border-radius:3px;padding:2px 5px}#hm930 kbd:empty{display:none}
+#hm930 kbd{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);min-width:9px;font:600 11px/1 system-ui,sans-serif;color:#f3dcb0;background:#1a100a;border:1px solid #8a6434;border-radius:3px;padding:2px 5px}#hm930 kbd:empty,body.hud-mob #hm930 kbd,body.hud-mob #hmc930 .h u{display:none}
 @keyframes hm930cd{from{stroke-dashoffset:183}to{stroke-dashoffset:0}}@keyframes hm930n{50%{transform:scale(1.07)}}@keyframes hm930y{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes hm930r{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 #hmc930{display:none;position:fixed;inset:0;z-index:58;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0a0706b3,#0a070638 46%,transparent 70%)}
 #hmc930.yel{background:none}#hmc930.ac{display:block}

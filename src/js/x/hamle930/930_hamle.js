@@ -107,7 +107,7 @@ const HAMLE930=(()=>{
  function pozla(r,K){if(!(KL.R.w>0||KL.L.w>0||BL.y||BL.x))return;const by=K.b930||(K.b930=K.bones.reduce((o,e)=>(o[e.n]=e.b,o),{})),a=r.yaw.rotation.y;
   if((BL.y||BL.x)&&by.spine_02){q1.setFromAxisAngle(UP,BL.y);SX.set(Math.cos(a),0,-Math.sin(a));q2.setFromAxisAngle(SX,BL.x);q1.multiply(q2);dondur(by.spine_02,q1.clone(),1);}
   for(const k in KL){const o=KL[k];if(!(o.w>0))continue;const[u,l,h]=KE[k].map(n=>by[n]);if(!u||!l||!h)continue;const D=q=>SX.copy(q).set(-q.x,q.y,q.z).applyAxisAngle(UP,a);cevir(u,l,D(o.u),o.w);cevir(l,h,D(o.l),o.w);}}
- if(typeof applyStance180==='function'){const _s=applyStance180;applyStance180=function(r,K){const o=_s.apply(this,arguments);try{if(P&&r===P.rig&&MODE==='play')pozla(r,K);}catch(e){if(!S.err.poz){S.err.poz=String(e&&e.stack||e);console.warn('hamle930 poz',e);}}return o;};}
+ if(typeof applyStance180==='function'){const _s=applyStance180;applyStance180=function(r,K){const o=_s.apply(this,arguments);try{if(P&&r===P.rig&&MODE==='play'){pozla(r,K);for(const f of API.cizim)f(r,K);}}catch(e){if(!S.err.poz){S.err.poz=String(e&&e.stack||e);console.warn('hamle930 poz',e);}}return o;};}
  const elYer=(k,o)=>{const K=P.rig.kg170,b=K&&K.b930&&K.b930[KE[k][2]];if(b)return o.setFromMatrixPosition(b.matrixWorld);const h=k==='R'?P.rig.handR:P.rig.handL;if(h){h.updateWorldMatrix(true,false);return o.setFromMatrixPosition(h.matrixWorld);}return o.set(P.x,1.1,P.z);};
 
  /* ---------- şerit: tek örgü, sabit tampon; uçan şeyin ardında yukarı bakan iz ---------- */
@@ -135,6 +135,6 @@ const HAMLE930=(()=>{
  {const _uv=updatePlayerVisual;updatePlayerVisual=function(){const r=_uv.apply(this,arguments);const o=API.isikYer;if(o&&MODE==='play'){torch.position.set(o.x,o.y,o.z);torch.intensity*=o.k;}if(API.gorsel.length)for(const f of API.gorsel)try{f(arguments[0]||0);}catch(e){if(!S.err.gor){S.err.gor=String(e&&e.stack||e);console.warn('hamle930',e);}}return r;};}
  {const _sh=setHTML;setHTML=function(){const a=on();return _sh.apply(this,arguments)+`<div class="li"><span>${T16('Dövüş hamleleri','Combat moves')}<br><small style="opacity:.7">${T16('Silahını çağır, canlı siper, külü savur, feneri fırlat, kül ikizi, ölünün yüzü, ruhunla dön.','Recall your weapon, living shield, throw ash, throw the lantern, ash twin, dead face, return as a soul.')}</small></span><button class="btn sm${a?' pri':''}" data-b930="1">${a?T16('Açık','On'):T16('Kapalı','Off')}</button></div>`;};}
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-b930]')){SET.hamle930=!on();saveSet();S.zn=null;renderPanel();}});
- const API={S,M,AD,on,yer,ekle,kullan,bitti,kayit,bir,vs,renk,uygun,yem,GIZ,rozet,kol,bel,elYer,Serit,ciz,yerles,isikYer:null,gorsel:[],tik:(ad,f)=>TIK.push({ad,f}),aktif,secili,acCark,kapat,bas,birak,secNo,kapali};
+ const API={S,M,AD,on,yer,ekle,kullan,bitti,kayit,bir,vs,renk,uygun,yem,GIZ,rozet,kol,bel,elYer,Serit,ciz,yerles,isikYer:null,cizim:[],gorsel:[],tik:(ad,f)=>TIK.push({ad,f}),aktif,secili,acCark,kapat,bas,birak,secNo,kapali};
  return API;
 })();
