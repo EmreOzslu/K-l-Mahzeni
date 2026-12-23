@@ -94,7 +94,9 @@ const MAH865=(()=>{
   SAH866.kur(J);const it={kind:'mah865',x:y.x,z:y.y+1.35*y.o,r:1.7,label:T('Sanık taşı','The accused’s stone'),act(){if(J.acik||J.bit||!J.haz)return;if(Z.enemies.some(e=>!e.dead&&!e.ally&&!e.hidden&&e.aggro&&Math.hypot(e.x-P.x,e.z-P.z)<10)){msg(T('Mahkeme, dövüşün bitmesini bekliyor.','The court waits for the fight to end.'));return;}J.acik=1;ac(J);}};J.it=it;z.inter.push(it);J.lb={x:it.x,y:1.1,z:it.z,t:T('Sanık taşı','The accused’s stone'),sub:T('duruşman var','you are on trial')};z.labels.push(J.lb);
   banner(T('Kemik Mahkemesi','The Bone Court'),T(`${J.n} ölü davacı`,`${J.n} dead press charges`));return J;}
  const kapat=()=>{const o=document.getElementById('rcO');if(o)o.classList.remove('m865o');BOON_OPEN=false;modalClose();SAH866.durdu(0);};
- const ac_=(h,f)=>{BOON_OPEN=true;SAH866.durdu(1);modal(h,o=>{o.classList.add('m865o');f(o);});};
+ /* seçim düğmeleri ilk 0,35 sn dokunuş almaz: "Sıradaki"ye hızlı basan yanlışlıkla hüküm vermesin */
+ const erken=()=>performance.now()-S.ac<350;
+ const ac_=(h,f)=>{BOON_OPEN=true;S.ac=performance.now();SAH866.durdu(1);modal(h,o=>{o.classList.add('m865o');f(o);});};
  const satir=(kim,soz,alt)=>`<div class="rcw m865 ince" data-dur><small>${esc(kim)}</small><p>${soz}</p><button class="m865i" data-n>${alt}</button></div>`;
  function ac(J){J.it.used=true;J.lb.t='';J.lb.sub='';let i=-1;const L=J.W,b=esc(ad(J.k));
   const ile=()=>{J.adim=++i;if(i===0){SAH866.konus(3);SAH866.ses('tokmak');return ac_(satir(J.j.n+' · '+T('yargıç','the judge'),T(`Beni ${J.j.f}. katta öldürdün, kürsü bana düştü. Suç aleti belli: <b>${b}</b>, ${J.c} kez.`,`You killed me on floor ${J.j.f}, so the bench fell to me. The weapon is known: <b>${b}</b>, ${J.c} times.`),T('Tanıkları dinle','Hear the witnesses')),o=>o.querySelector('[data-n]').onclick=ile);}
@@ -106,9 +108,9 @@ const MAH865=(()=>{
    B(0,T('Boyun eğ','Accept'),T('Mühür bu kat sürer. Sonra beceri 3 kat %30 sert döner.','The seal lasts this floor. Then the skill returns 30% stronger for 3 floors.'))}${
    B(1,T('Yalancıyı göster','Name the liar'),T(`Bilirsen ceza yarıya iner, yalancı eşya bırakır. Bilemezsen ${J.k2?esc(ad(J.k2))+' de yasak':'ceza bir kat uzar'}.`,`Right: half the sentence, and the liar pays in loot. Wrong: ${J.k2?esc(ad(J.k2))+' is sealed too':'one more floor'}.`))}${
    B(2,T('Yargıcı indir','Drag down the judge'),T('Mühür hemen basılır, yargıç kürsüden iner. Devirirsen mühür kırılır, ganimeti senin.','The seal falls now and the judge steps down. Defeat it to break the seal and take its loot.'))}</div></div>`,
-   o=>o.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const s=+x.dataset.s;if(s===1)yalanci(J);else hukum(J,s);}));}
+   o=>o.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{if(erken())return;const s=+x.dataset.s;if(s===1)yalanci(J);else hukum(J,s);}));}
  function yalanci(J){ac_(`<div class="rcw m865 sav" data-dur><small>${T('Kim yalan söyledi?','Who lied?')}</small><div class="m865s">${J.W.map((w,i)=>`<button class="m865b" data-w="${i}"><b>${esc(w.n)}</b><small>${w.s}</small></button>`).join('')}</div><button class="m865i" data-g>${T('Geri dön','Go back')}</button></div>`,
-   o=>{o.querySelector('[data-g]').onclick=()=>savun(J);o.querySelectorAll('[data-w]').forEach(x=>{const i=+x.dataset.w;x.onpointerenter=x.onfocus=()=>SAH866.konus(i);x.onclick=()=>hukum(J,1,i);});});}
+   o=>{o.querySelector('[data-g]').onclick=()=>savun(J);o.querySelectorAll('[data-w]').forEach(x=>{const i=+x.dataset.w;x.onpointerenter=x.onfocus=()=>SAH866.konus(i);x.onclick=()=>{if(!erken())hukum(J,1,i);};});});}
  const canli=()=>Z.enemies.filter(e=>!e.dead&&!e.ally&&!e.summon).length;
  function hukum(J,s,w){if(J.bit)return;J.bit=1;J.s=s;const b=ad(J.k),y=J.W.findIndex(q=>q.yalan);let soz;SAH866.konus(3);SAH866.ses('hukum');SAH866.vur();
   if(s===0){muhurle({k:[J.k],odul:1});soz=T(`Boyun eğdi. <b>${esc(b)}</b> bu kat susacak.`,`The accused submits. <b>${esc(b)}</b> stays silent on this floor.`);}
@@ -134,7 +136,7 @@ const MAH865=(()=>{
   if((S.uy=(S.uy+1)%5)===0)boya();
   /* telefonun geri tuşu pencereyi kapatırsa: karar verilmediyse taş yeniden açılır, verildiyse sonucu işler */
   const J=S.J;if(J&&J.acik&&!BOON_OPEN&&Z===J.z){if(J.bit){if(!J.sn){SAH866.durdu(0);son(J);}}else{J.acik=0;J.it.used=false;SAH866.durdu(0);SAH866.konus(-1);SAH866.tart(0);}}
-  if(J&&!J.bit&&Z===J.z&&J.haz){const d=Math.hypot(P.x-J.x,P.z-J.zz);if(d>13)giyap();else if(d>8&&!J.uz){J.uz=1;msg(`<b style="color:#e0d2b4">${T('Duruşma bitmedi.','The trial is not over.')}</b> ${T('Gidersen gıyabında hüküm verilir.','Leave, and you are judged in absence.')}`);}}
+  if(J&&!J.bit&&Z===J.z&&J.haz){const d=Math.hypot(P.x-J.x,P.z-J.zz);if(d>18)giyap();else if(d>10&&!J.uz){J.uz=1;msg(`<b style="color:#e0d2b4">${T('Duruşma bitmedi.','The trial is not over.')}</b> ${T('Gidersen gıyabında hüküm verilir.','Leave, and you are judged in absence.')}`);}}
  });
  return{S,K,yeni,sozler,tanikSec,sirali,kurul,ac,hukum,giyap,kaldir,muhurle,uygun,sirasi,uyar,boya};
 })();

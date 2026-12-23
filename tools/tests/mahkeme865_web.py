@@ -10,7 +10,7 @@ HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(M
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
 SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf){CAM7.zone=Z;CAM7.z+=(-1.5-CAM7.z)*.1;SAH866.kare(.033);}}};"
 def bas(s):
-    v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);const a0=MAH865.S.J&&MAH865.S.J.adim;b.click();return 'ok '+a0+'>'+(MAH865.S.J&&MAH865.S.J.adim)+' → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
+    v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);const a0=MAH865.S.J&&MAH865.S.J.adim;__vt+=400;b.click();return 'ok '+a0+'>'+(MAH865.S.J&&MAH865.S.J.adim)+' → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
 def oda():
     """yakını boşalt, üç ölü say, odadan odaya gezip mahkemenin kurulduğu yeri bul"""
@@ -82,7 +82,7 @@ if MOD=='kural':
     d=tur(11,51);ok('kuruldu 11',bool(d['haz']));gec();bas('[data-s="2"]');bas('[data-n]');fn(SK+"sk(20);return 1");ok('yargıç indi',fn("return !!Z.enemies.find(e=>e.yar865&&!e.dead)"),str(fn("const e=Z.enemies.find(e=>e.yar865);return e&&[e.name,Math.round(e.hp)]")));tek('yargic_dovus')
     fn(SK+"const e=Z.enemies.find(e=>e.yar865);e.shieldT=0;e.hp=1;killEnemy(e);sk(40);return 1");d=dur();ok('yargıç düşünce mühür kırıldı',not d['ban'],str(d['ban']));coz()
     # 6 gıyap
-    d=tur(12,61);ok('kuruldu 12',bool(d['haz']));fn(SK+"const J=MAH865.S.J;let en=null,b=99;for(const r of Z.rooms){const x=(r.cx??r.x)+.5,z=(r.cy??r.y)+.5,q=Math.hypot(x-J.x,z-J.zz);if(q>15&&q<b){b=q;en=[x,z];}}git(en[0],en[1]);sk(12);return 1");d=dur();ok('gıyabında hüküm',d['ban'] and d['ban']['k']==[K1] and not d['ban'].get('odul'),str(d['ban']));coz()
+    d=tur(12,61);ok('kuruldu 12',bool(d['haz']));fn(SK+"const J=MAH865.S.J;let en=null,b=99;for(const r of Z.rooms){const x=(r.cx??r.x)+.5,z=(r.cy??r.y)+.5,q=Math.hypot(x-J.x,z-J.zz);if(q>20&&q<b){b=q;en=[x,z];}}git(en[0],en[1]);sk(12);return 1");d=dur();ok('gıyabında hüküm',d['ban'] and d['ban']['k']==[K1] and not d['ban'].get('odul'),str(d['ban']));coz()
     # 7 olmaması gereken yerler
     for kat in (5,10,2):
         d=tur(kat,71+kat);ok(f'{kat}. katta mahkeme yok',not d['haz'] and not d['sah']);coz()
