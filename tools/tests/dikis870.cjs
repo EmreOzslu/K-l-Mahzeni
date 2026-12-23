@@ -1,7 +1,7 @@
 /* 870 Dikişli Beceri: 8 sınıfın bütün çiftleri atılır; öz açılır, hasar verir, yuva ve soluk doğru döner, kayıt bozulmaz (DOM'suz sahne) */
 const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname,'../..');
 const SINIF=(process.argv[2]||'sovalye,cadi,avci,rahip,arbalet,rahibe,bekci,dansci').split(','),DOK=process.argv.includes('--dok'),[PI,PN]=(process.argv.find(a=>/^\d+\/\d+$/.test(a))||'0/1').split('/').map(Number);/* 0/4: çiftlerin dörtte biri */
-(async()=>{const S=await require('./sahne766.cjs').bas(yol,{query:''}),j=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())'));
+(async()=>{const S=await require('./sahne766.cjs').bas(yol,{query:'?c703=0'}),j=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())'));
  {const g=S.document.getElementById,yok=new Set();S.document.getElementById=i=>{if(S.byId[i])return S.byId[i];if(yok.has(i))return null;const e=g(i);if(!e)yok.add(i);return e;};}/* olmayan kimlik her karede 10 MB'ı taramasın */
  let toplam=0;
  for(const c of SINIF){
