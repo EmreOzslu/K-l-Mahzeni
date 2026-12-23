@@ -1310,7 +1310,8 @@
     "yer2",
     "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect(),c=getComputedStyle(b);return [q.left|0,q.top|0,q.right|0,q.bottom|0,c.display,c.opacity]};return {hc:r('hc965'),du:r('du967'),fk:r('fk952'),dlg:r('dlg')}"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "du_masa": {
   "ekran": "masa",
@@ -1405,6 +1406,115 @@
     "olc",
     "yer2",
     "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect(),c=getComputedStyle(b);return [q.left|0,q.top|0,q.right|0,q.bottom|0,c.display,c.opacity]};return {hc:r('hc965'),du:r('du967'),fk:r('fk952'),dlg:r('dlg')}"
+   ]
+  ],
+  "kapali": 1
+ },
+ "oc_tel": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kasaba"
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();P.gold=5e5;for(const k in MATS)P.mats[k]=500;P.inv=[];NPCK='smith';openPanel('npc','craft');if(PTAB!=='craft'){PTAB='craft';renderPanel();}1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "ocak"
+   ],
+   [
+    "olc",
+    "p",
+    "return [PANEL,NPCK,PTAB,!!document.querySelector('[data-craft]')]"
+   ],
+   [
+    "ev",
+    "window.g0=P.gold;window.n0=P.inv.length;1"
+   ],
+   [
+    "tikla",
+    "[data-craft]"
+   ],
+   [
+    "bekle",
+    900
+   ],
+   [
+    "kare",
+    "dovuldu"
+   ],
+   [
+    "olc",
+    "uretim",
+    "return [g0-P.gold,P.inv.length-n0,P.inv.length&&P.inv[P.inv.length-1].name]"
+   ],
+   [
+    "bak",
+    "uretildi",
+    "return P.inv.length===n0+1&&P.gold<g0"
+   ]
+  ]
+ },
+ "oc_masa": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kasaba"
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();P.gold=5e5;for(const k in MATS)P.mats[k]=500;P.inv=[];NPCK='smith';openPanel('npc','craft');if(PTAB!=='craft'){PTAB='craft';renderPanel();}1"
+   ],
+   [
+    "bekle",
+    1200
+   ],
+   [
+    "kare",
+    "ocak"
+   ],
+   [
+    "olc",
+    "p",
+    "return [PANEL,NPCK,PTAB,!!document.querySelector('[data-craft]')]"
+   ],
+   [
+    "ev",
+    "window.g0=P.gold;window.n0=P.inv.length;1"
+   ],
+   [
+    "tikla",
+    "[data-craft]"
+   ],
+   [
+    "bekle",
+    900
+   ],
+   [
+    "kare",
+    "dovuldu"
+   ],
+   [
+    "olc",
+    "uretim",
+    "return [g0-P.gold,P.inv.length-n0,P.inv.length&&P.inv[P.inv.length-1].name]"
+   ],
+   [
+    "bak",
+    "uretildi",
+    "return P.inv.length===n0+1&&P.gold<g0"
    ]
   ]
  }
