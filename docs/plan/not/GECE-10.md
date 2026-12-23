@@ -17,3 +17,8 @@ Emre uyurken istendi: soru yok, bitince main'e. Sonekler 900–929 bu oturuma ay
 | 10 | yeni | Kasabada gece ve gündüz: halkın saatine (clk29) bağlı ışık, gece fenerler parlar | 918 |
 
 Ölçüm: yazılım çizicide perf A/B (900–904): yeni 26/88 kare, taban 25/86 kare (kale/zindan, 12 sn); iki ortamda da kapı eşiği altında, gerileme yok. Cihazda ölçülmedi.
+
+Yayın: 1c585710 (paket) → main 2b0a7144; plan kaydı b9de3b96. Kapılar: build ✔, kanca ✔, qa yatay-mobil 0 hata 0 çakışma ✔, HUD 7 ekran ✔, görsel arayüz referansta ✔.
+Denenen (Playwright, yazılım çizici): yağmur/fırtına/kar/kor, şimşek, birikinti ve halkalar, gece/akşam tonu, Kaos Kapısı + seçim kartı, sunak dalgaları (1→2) ve haraç kartları, kamp dinlenme + satış paneli, göktaşı halkaları, gizli oda ödülü.
+Denenmeyen: gerçek cihazda FPS, ses (kapsayıcıda ses yok), kumandayla haraç kartı seçimi.
+Not: b9de3b96 sırasında main'den gelen başka bir oturumun `enemyHitPlayer` sarmalayıcısı kanca kapısını (taban 29 → 30) kırmızıya çeviriyor; bu paketle ilgisi yok, sahibinin ON.add'e taşıması gerekir.
