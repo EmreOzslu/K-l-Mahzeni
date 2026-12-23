@@ -111,13 +111,13 @@ const HAMLE980=(()=>{
  const elYer=(k,o)=>{const K=P.rig.kg170,b=K&&K.b980&&K.b980[KE[k][2]];if(b)return o.setFromMatrixPosition(b.matrixWorld);const h=k==='R'?P.rig.handR:P.rig.handL;if(h){h.updateWorldMatrix(true,false);return o.setFromMatrixPosition(h.matrixWorld);}return o.set(P.x,1.1,P.z);};
 
  /* ---------- şerit: tek örgü, sabit tampon; uçan şeyin ardında yukarı bakan iz ---------- */
- class Serit{constructor(n,ad){this.n=n;this.L=[];const g=this.g=new T3.BufferGeometry();this.p=new Float32Array(n*6);this.c=new Float32Array(n*6);g.setAttribute('position',new T3.BufferAttribute(this.p,3).setUsage(T3.DynamicDrawUsage));g.setAttribute('color',new T3.BufferAttribute(this.c,3).setUsage(T3.DynamicDrawUsage));const I=[];for(let i=0;i<n-1;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2);}g.setIndex(I);
+ class Serit{constructor(n,ad){this.n=n;this.L=[];const g=this.g=new T3.BufferGeometry();this.p=new Float32Array(n*9);this.c=new Float32Array(n*9);g.setAttribute('position',new T3.BufferAttribute(this.p,3).setUsage(T3.DynamicDrawUsage));g.setAttribute('color',new T3.BufferAttribute(this.c,3).setUsage(T3.DynamicDrawUsage));const I=[];for(let i=0;i<n-1;i++){const a=i*3;for(const b of [a,a+1])I.push(b,b+1,b+3,b+1,b+4,b+3);}g.setIndex(I);
    this.m=new T3.Mesh(g,new T3.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:T3.AdditiveBlending,side:T3.DoubleSide,fog:false}));this.m.frustumCulled=false;this.m.renderOrder=6;this.m.name=ad||'serit980';this.m.visible=false;this.m.userData.keep12=1;this.P=Array.from({length:n},()=>({x:0,y:0,z:0,nx:0,nz:0,t:9}));this.i=0;this.r=[1,.5,.15];this.gen=.3;this.om=.25;}
   renk(h){this.r=hexArr(h);return this;}
   ekle(x,y,z){const o=this.P[this.i%this.n],b=this.P[(this.i+this.n-1)%this.n];const dx=x-b.x,dz=z-b.z,l=Math.hypot(dx,dz)||1;o.x=x;o.y=y;o.z=z;o.nx=-dz/l;o.nz=dx/l;o.t=0;this.i++;this.k=1;if(this.m.parent!==scene)scene.add(this.m);}
   sil(){for(const o of this.P)o.t=9;this.m.visible=false;this.i=0;}
-  tik(dt){if(!this.i)return;let c=0,n=Math.min(this.n,this.i);for(let j=0;j<n;j++){const o=this.P[(this.i-1-j)%this.n];o.t+=dt;const k=Math.max(0,1-o.t/this.om);if(k<=0){n=j;break;}const w=this.gen*k,a=j*6;this.p[a]=o.x+o.nx*w;this.p[a+1]=o.y+w*.25;this.p[a+2]=o.z+o.nz*w;this.p[a+3]=o.x-o.nx*w;this.p[a+4]=o.y-w*.25;this.p[a+5]=o.z-o.nz*w;for(let q=0;q<3;q++){this.c[a+q]=this.r[q]*k*k*1.3;this.c[a+3+q]=this.r[q]*k*k*.35;}c++;}
-   this.m.visible=c>1;if(c>1){this.g.setDrawRange(0,(c-1)*6);this.g.attributes.position.needsUpdate=this.g.attributes.color.needsUpdate=true;}else if(!c)this.i=0;}}
+  tik(dt){if(!this.i)return;let c=0,n=Math.min(this.n,this.i);for(let j=0;j<n;j++){const o=this.P[(this.i-1-j)%this.n];o.t+=dt;const k=Math.max(0,1-o.t/this.om);if(k<=0){n=j;break;}const w=this.gen*k*Math.min(1,.12+j*.3),a=j*9,p=this.p,c9=this.c;/* ortası parlak, iki kenarı sönük: düz levha gibi durmaz */p[a]=o.x+o.nx*w;p[a+1]=o.y+w*.35;p[a+2]=o.z+o.nz*w;p[a+3]=o.x;p[a+4]=o.y;p[a+5]=o.z;p[a+6]=o.x-o.nx*w;p[a+7]=o.y-w*.35;p[a+8]=o.z-o.nz*w;for(let q=0;q<3;q++){c9[a+q]=c9[a+6+q]=0;c9[a+3+q]=this.r[q]*k*k*.8;}c++;}
+   this.m.visible=c>1;if(c>1){this.g.setDrawRange(0,(c-1)*12);this.g.attributes.position.needsUpdate=this.g.attributes.color.needsUpdate=true;}else if(!c)this.i=0;}}
 
  /* ---------- kare ---------- */
  const TIK=[];

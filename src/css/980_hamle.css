@@ -25,3 +25,6 @@
 #hmr980.ac{display:block}#hmr980 b{font:600 14px/1.2 system-ui,sans-serif}#hmr980 i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c);transform-origin:0 50%}
 body.pnlo10 #hm980,body.pnlo10 #hmr980,body.pan14 #hm980,body.pan14 #hmr980{display:none!important}
 @media(prefers-reduced-motion:reduce){#hm980.ikinci,#hmc980 .h{animation:none}}
+/* 984: fener elinden çıkınca kenarlar kararır; oyuncu ortada görünür kalır */
+#hmv980{position:fixed;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(4,6,12,0) 20%,rgba(4,6,12,.5) 62%,rgba(3,4,9,.86) 100%)}
+#hmv980.ac{opacity:1;visibility:visible;transition:opacity .35s}
