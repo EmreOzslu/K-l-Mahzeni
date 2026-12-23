@@ -16,7 +16,7 @@ with sync_playwright() as p:
     if IS=='harita':
         s=open(KOK+'/docs/wiki/index.html').read();i=s.find('id="harita"');k=s.find('<svg',i);j=s.find('</svg>',i)
         fonts=''.join(re.findall(r'@font-face\{[^}]+\}',s))
-        pg=b.new_page(viewport={'width':2400,'height':2000});pg.set_content(f'<style>{fonts}body{{margin:0}}.hl{{fill:none!important;stroke:none!important}}</style>'+s[k:j+6],wait_until='load');pg.wait_for_timeout(2500);pg.screenshot(path=OUT+'/harita.png')
+        pg=b.new_page(viewport={'width':2400,'height':2000});pg.set_content(f'<style>{fonts}body{{margin:0}}.hl{{fill:none!important;stroke:none!important}}.kk2{{fill:#ff6a1a22;stroke:#E8551C;stroke-width:7;filter:drop-shadow(0 0 10px #ff7a1e)}}</style>'+s[k:j+6],wait_until='load');pg.wait_for_timeout(2500);pg.screenshot(path=OUT+'/harita.png')
         Image.open(OUT+'/harita.png').convert('RGB').save(OUT+'/harita.jpg',quality=90);log(OUT+'/harita.jpg')
     else:
         css=urllib.request.urlopen('https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.css').read().decode()

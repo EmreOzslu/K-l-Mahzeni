@@ -24,12 +24,14 @@ G.dogur=(t,dx,dz,o)=>{o=o||{};const e=spawnEnemy(Z,t,P.x+dx,P.z+dz,o.rar||0,{agg
 return 1})()"""
 LIB=r"""(()=>{const G=window;
 const st=document.createElement('style');st.id='vtr';st.textContent='#reh96,#dlg,.tst5,#banner,#msgs,#lootlog,#ntf10,.ntf{visibility:hidden!important}body.vtr>*:not([data-vcv]),body.vtr [data-vgz],body.vtr [data-vgz] *{visibility:hidden!important}';document.head.appendChild(st);
-G.gz=0;G.hud=v=>{G.gz=!v;const cv=renderer.domElement;let e=cv;while(e.parentElement&&e.parentElement!==document.body)e=e.parentElement;const L=[...document.body.children].filter(q=>q!==e&&!/^(SCRIPT|STYLE|LINK)$/.test(q.tagName));if(e!==cv)L.push(...[...e.children].filter(q=>!q.contains(cv)));for(const q of L)v?q.style.removeProperty('opacity'):q.style.setProperty('opacity','0','important');return 1;};
+G.gz=0;G.gizle9=v=>{G.gz=!v;const cv=renderer.domElement;let e=cv;while(e.parentElement&&e.parentElement!==document.body)e=e.parentElement;const L=[...document.body.children].filter(q=>q!==e&&!/^(SCRIPT|STYLE|LINK)$/.test(q.tagName));if(e!==cv)L.push(...[...e.children].filter(q=>!q.contains(cv)));for(const q of L)v?q.style.removeProperty('opacity'):q.style.setProperty('opacity','0','important');return 1;};
 /* oyunun kendi fotoğraf kamerası (727), oyunu durdurmadan */
 G.KM=null;G.kam=(yaw,pit,d,dx,y,dz)=>{G.KM=yaw==null?null:{yaw,pit,d,dx:dx||0,y:y==null?1:y,dz:dz||0,ox:P.x,oz:P.z,sabit:0};FOTO727.S.on=G.KM?1:0;G.kamT(0);return 1;};
 G.kamT=()=>{if(!G.KM)return;const S=FOTO727.S,k=G.KM;S.yaw=k.yaw;S.pit=k.pit;S.d=k.d;S.y=k.y;const X=k.sabit?k.ox:P.x,Zz=k.sabit?k.oz:P.z;S.x=X+k.dx;S.z=Zz+k.dz;};
-G.ada=(n,f)=>{const r=adim(n,i=>{temiz();P.ifr=1e6;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.hp=ST.maxHp;f&&f(i);kamT();});temiz();if(G.gz)hud(0);return r;};
+G.ada=(n,f)=>{const r=adim(n,i=>{temiz();P.ifr=1e6;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.hp=ST.maxHp;f&&f(i);kamT();});temiz();if(G.gz)gizle9(0);return r;};
 G.giy=(rar,il)=>{for(const s of ['armor','helm','gloves','boots','belt','weapon']){let g=null;for(let i=0;i<60&&!g;i++){const q=makeGear(il||60,rar,s);if(q&&q.slot===s&&(s!=='weapon'||!q.cls||q.cls===P.cls))g=q;}if(g){g.unid=false;P.eq[s]=g;}}calcStats();P.hp=ST.maxHp;try{setAppearance&&setAppearance(P);}catch(e){}return Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].name);};
+G.dur0=a=>{P.face=a||0;if(P.rig&&P.rig.yaw)P.rig.yaw.rotation.y=a||0;INP.lockE=null;INP.mv.x=INP.mv.z=0;};
+G.kamB=(e,yaw,pit,d,y)=>{kam(yaw,pit,d,e.x-P.x,y,e.z-P.z);KM.sabit=1;return 1;};
 G.genisyer=()=>{let q=null,en=-1;for(let y=4;y<Z.H-4;y++)for(let x=7;x<Z.W-7;x++){let n=0;for(let i=-6;i<=6;i++)for(let j=-5;j<=5;j++)if(cellAt(Z,x+i,y+j)===0&&!blocked(x+i+.5,y+j+.5,.45))n+=Math.abs(i)<5?2:1;if(n>en){en=n;q=[x+.5,y+.5];}}P.x=q[0];P.z=q[1];return [q,en];};
 G.suru=(n,r0,o)=>{const M=[...new Set(ACTS[Z.act].mobs)];const L=[];for(let i=0;i<n;i++){const a=i*2.399+.3,r=(r0||2.4)+Math.sqrt(i)*.8;const e=dogur(M[i%M.length],Math.sin(a)*r,Math.cos(a)*r,Object.assign({ag:1,can:2},o||{}));if(e)L.push(e);}return L;};
 G.si=0;G.dovus=(dz,vh)=>{P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(!e){INP.mv.x=INP.mv.z=0;return;}const d=Math.hypot(e.x-P.x,e.z-P.z);INP.lockE=e;P.face=Math.atan2(e.x-P.x,e.z-P.z);const M=vh||1.7;if(d>M&&P.busy<=0)moveEnt(P,(e.x-P.x)/d*.14,(e.z-P.z)/d*.14,.3);else if(P.busy<=0&&!P.whirl&&!P.pend){const s=dz||[0,0,1,0,2,0,3,0,4];useSkill(s[G.si++%s.length]);}};
@@ -52,8 +54,11 @@ with sync_playwright() as p:
     ev=lambda s:pg.evaluate('s=>window.__ev(s)',s);fn=lambda s:ev('(()=>{'+s+'})()')
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
     n=0
+    def tuval(js2='1'):
+        u=ev("(()=>{"+js2+";render();return renderer.domElement.toDataURL('image/jpeg',.95)})()")
+        return base64.b64decode(u.split(',',1)[1])
     def boy(w,h):
-        if not E[3]: pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(400)
+        if not E[3]: pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(400);ev('try{resize()}catch(e){}1')
     def sanal():
         ev('window.__dur=1,1');pg.wait_for_timeout(500);ev(KUR);ev(LIB);boy(E[0],E[1]);ev('__vt=Math.max(performance.now0(),last||0)+50;last=__vt;try{HS=0;SLOW=0}catch(e){}1')
     def canli(): boy(960,540);ev('window.__dur=0;window.__vt=null;requestAnimationFrame(loop);1')
@@ -63,7 +68,7 @@ with sync_playwright() as p:
         t=time.time();i=a[0]
         try:
             if i=='basla':
-                CL=S.get('sinif','sovalye');ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{CL}','QA',0),true);1");bekleKat("!!P?.rig&&MODE==='play'")
+                CL=S.get('sinif','sovalye');ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{CL}','{S.get("ad","Kor")}',0),true);1");bekleKat("!!P?.rig&&MODE==='play'")
                 ev(f"FGOV.grace=Infinity;ON.add('die',()=>true,9999,'qa');P.lvl={S.get('sv',12)};calcStats();P.atl7={{}};for(let i=0;i<20;i++)P.atl7[i]='katedral';1");ev(KUR);ev(LIB)
             elif i=='kat': ev(f"enterFloor({a[1]},{a[2] if len(a)>2 else 7});1");bekleKat(f"Z?.kind==='dungeon'&&Z.floor==={a[1]}")
             elif i=='olay': ev(f"ARA940.S.zorla='{a[1]}';enterFloor({a[2]},{a[3] if len(a)>3 else 4242});1");bekleKat(f"Z?.ara940==='{a[1]}'")
@@ -87,13 +92,17 @@ with sync_playwright() as p:
             elif i=='klip':
                 ad,nn,kk,js2=a[1],a[2],a[3],a[4];gen=a[5] if len(a)>5 else 960;kd=f'{OUT}/kl_{ad}';shutil.rmtree(kd,ignore_errors=True);os.makedirs(kd)
                 for q in range(nn//kk):
-                    ev(f"ada({kk},i=>{{{js2}}});render();1");open(f'{kd}/{q:04d}.jpg','wb').write(pg.screenshot(type='jpeg',quality=94,timeout=120000))
+                    kod=f"ada({kk},i=>{{{js2}}})"
+                    if ev('window.gz'): veri=tuval(kod)
+                    else: ev(kod+";render();1");veri=pg.screenshot(type='jpeg',quality=94,timeout=120000)
+                    open(f'{kd}/{q:04d}.jpg','wb').write(veri)
                 f=f'{OUT}/{AD}_{ad}.mp4';subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',f'{1000/33/kk:.4f}','-i',kd+'/%04d.jpg','-vf',f'scale={gen}:-2:flags=lanczos','-c:v','libx264','-crf','14','-preset','slow','-pix_fmt','yuv420p',f],check=True)
                 v=base64.b64encode(open(f,'rb').read()).decode();print('clip',ad,len(v)//1365,'KB',flush=True)
                 for k in range(0,len(v),6000): print(f'@@{AD}_{ad}.mp4@@{v[k:k+6000]}',flush=True)
             elif i=='kare':
-                if ev('window.__dur'): ev('render();1')
-                im=Image.open(io.BytesIO(pg.screenshot(type='png',timeout=120000))).convert('RGB');g=a[2] if len(a)>2 else S.get('en',1100)
+                tz=ev('window.gz?1:0')
+                if ev('window.__dur') and not tz: ev('render();1')
+                im=Image.open(io.BytesIO(tuval() if tz else pg.screenshot(type='png',timeout=120000))).convert('RGB');g=a[2] if len(a)>2 else S.get('en',1100)
                 if im.width>g: im=im.resize((g,int(im.height*g/im.width)),Image.LANCZOS)
                 n+=1;f=f'{OUT}/{AD}_{n:02d}_{a[1]}.jpg';im.save(f,quality=S.get('kal',74));v=base64.b64encode(open(f,'rb').read()).decode()
                 for k in range(0,len(v),6000): print(f'@@{AD}_{n:02d}_{a[1]}@@{v[k:k+6000]}',flush=True)
