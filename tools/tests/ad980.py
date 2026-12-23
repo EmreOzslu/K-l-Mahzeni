@@ -18,7 +18,7 @@ async def f(t):
         if kap:
             await t.bekle(2500)
             t.ok(await t.fn("return ISCILIK980.S.n===0&&GANIMET981.S.say===0&&!c1.g.userData.s981&&!document.querySelector('.gl982')"), 'kapalıyken hiçbir şeye dokunulmaz'); return
-        t.ok(await bek(t, "GANIMET981.S.say>=2&&(ISCILIK980.S.say.sunak||0)>=1&&(ISCILIK980.S.say.heykel||0)>=1"), 'sunak, heykel ve sandık yeni biçimini aldı')
+        t.ok(await bek(t, "c1.g.userData.s981&&c2.g.userData.s981&&(ISCILIK980.S.say.sunak||0)>=1&&(ISCILIK980.S.say.heykel||0)>=1"), 'sunak, heykel ve sandık yeni biçimini aldı')
         r = json.loads(await t.fn("return JSON.stringify([c1.g.children.filter(c=>c.isMesh&&c.visible).length,c1.g.children.filter(c=>c.isMesh&&c.geometry===RG.box&&c.visible).length,ISCILIK980.S.err,GANIMET981.S.err])"))
         t.ok(r[0] == 2 and r[1] == 0 and r[2] == 0 and r[3] == 0, f'sandıkta kaba kutu kalmadı {r}')
         await t.fn("openChest(c1);return 1")
@@ -30,6 +30,11 @@ async def f(t):
         t.ok('1:05' in y and '321' in y and '9' in y, 'özette süre, vuruş, düşman: ' + y[:90])
         t.ok(await t.fn("return getComputedStyle(document.querySelector('#ozet981')).pointerEvents==='none'"), 'özet dokunmayı engellemez')
         t.ok(await bek(t, "!document.querySelector('#ozet981.on')", 90), 'özet kendiliğinden kapanır')
+        t.ok(await t.fn("const n=new Set(),y=new Set();let c=0;for(let f=26;f<50;f++){if(f%5===0)continue;const k=DESEN767.cumle(f);c++;n.add(k.n[0]);y.add(k.y[2]);}return c===20&&n.size===20&&y.size===20"), '26–49: her katın adı ve yazıtı yalnız kendisinin')
+        await t.fn("const g=window.gE=ISCILIK980.engel([{x:P.x,y:P.z-3,n:2,ox:0}]);Z.group.add(g);return 1")
+        t.ok(await bek(t, "ISCILIK980.S.engel&&ISCILIK980.S.engel.t===1&&gE.position.y===0"), 'parmaklık iner')
+        await t.fn("Z.group.remove(gE);return 1")
+        t.ok(await bek(t, "!!gE.parent&&gE.position.y>.2") and await bek(t, "!gE.parent&&ISCILIK980.S.engel===null") and await t.ev("ISCILIK980.S.err===0"), 'açılınca tavana çekilir, iz bırakmaz')
         t.ok(await t.fn("const g=ISCILIK980.engel([{x:P.x,y:P.z,n:2,ox:0},{x:P.x+3,y:P.z,n:2,ox:1}]);const b=new THREE.Box3().setFromObject(g);let n=0;g.traverse(o=>{if(o.isMesh)n++});ISCILIK980.S.engel=null;return b.max.x-b.min.x>3&&n<=8"), 'parmaklık açıklığı kapatır, az parçadır')
     else:
         await bek(t, "!(typeof AKICI754!=='undefined'&&AKICI754.S.on)")

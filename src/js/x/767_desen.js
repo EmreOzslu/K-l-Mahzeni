@@ -176,9 +176,30 @@ const DESEN767=(()=>{
   FIIL=['nabiz','koza','isin','mum','nefes','cevir','tokmak'],TASIR=['kilit','el','kristal','kilic','tokmak','firin','goz','kum','ay'],SABIT={zincir:1,balina:1,org:1,yilan:1,sarmal:1,yildiz:1,cark:1,ag:1,terazi:1};
  const YAZIT=[['Taş ustasının işareti',"Mason's mark",'“Yirmi beş kelimeyi öğrettim. Gerisini mahzen kendi söylüyor.”','“I taught it twenty-five words. The rest the vault speaks by itself.”'],['Silinmiş satır','A worn line','“Aynı işareti gördüysen aynı yerde değilsin. Taş hatırlar, tekrar etmez.”','“If you have seen this sign before, you are not in the same place. Stone remembers; it does not repeat.”'],['Yolcu çentiği',"A wayfarer's notch",'“Kolu ara. Her katın bir kestirmesi, her kestirmenin bir bekleyeni var.”','“Look for the lever. Every floor has its shortcut, and every shortcut has something waiting.”'],['Kırık levha','Broken tablet','“Ortadaki anıt kapı değildir. Ama kapıyı ondan sorarlar.”','“The monument at the centre is no door. Yet it is what they ask about the door.”'],['Kömürle yazılmış','Written in coal','“Geniş yere çıkmadan dur. Dar geçit senin, meydan onların.”','“Stop before the wide places. The narrow way is yours, the square is theirs.”']];
  const taban=z=>z&&z.kind==='dungeon'&&!z.boss&&!z.hand557&&!z.prolog10&&!z.train&&!z.kuyu&&!z.pvp&&!z.rift&&!z.world&&!z.sea&&!z.heart&&!z.drill416&&!z.trial&&realFloor(z);
+ /* 26–49: işareti ve mekaniği cumle() kurar; yazıtı her katın kendisine özel (V9-PARLAT) */
+ const YAZ26={26:["Çark dişine kazılı", "Cut into the wheel's tooth", "“Dört kere dokun. Çark, eli değil sabrı sayar.”", "“Touch it four times. The wheel counts patience, not hands.”"],
+  27:["Anahtarın sapında", "On the key's bow", "“Bu anahtar hiçbir kapıya söz geçiremedi. Mumları o yüzden yaktılar.”", "“This key was never obeyed by any door. That is why they lit the candles.”"],
+  28:["Yıldız haritası", "Star chart", "“Adını unuttuğumuz yıldızı taşa çaktık. Çekiç indikçe biri göz kırpıyor.”", "“We nailed the star whose name we lost into the stone. When the hammer falls, one of them blinks.”"],
+  29:["Kaburgadaki yazı", "Writing on the rib", "“Deniz çekildi, balina kaldı. İçinden geçen ışık hâlâ su arıyor.”", "“The sea withdrew, the whale stayed. The light passing through it still looks for water.”"],
+  31:["Kabuğa oyulmuş", "Carved in bark", "“Kar burada erimedi, kök saldı. Kumu çevir, mevsim dönsün.”", "“Snow did not melt here; it took root. Turn the sand and the season turns.”"],
+  32:["Ağ ipine dolanmış not", "A note caught in the web", "“Koza kıpırdarsa geç kaldın demektir. Kıpırdamazsa daha kötü.”", "“If the cocoon stirs, you are late. If it does not, that is worse.”"],
+  33:["Org borusunda", "On the organ pipe", "“Orgu kökler asmış, rüzgâr çalıyor. Nefesini onunla tut.”", "“Roots hung the organ; the wind plays it. Hold your breath when it does.”"],
+  34:["Yosun altındaki satır", "A line under the moss", "“Zaman burada damlıyor, akmıyor. Atışı say, sonra yürü.”", "“Time drips here, it does not flow. Count the beat, then walk.”"],
+  36:["Buza yazılmış", "Written in ice", "“Sarmalın sonuna varan başa döner. Ateşi yanında götür.”", "“Whoever reaches the spiral's end returns to its start. Carry fire with you.”"],
+  37:["Örsün yanında", "Beside the anvil", "“Demirci dondu, çekici durmadı.”", "“The smith froze. The hammer never stopped.”"],
+  38:["Kırağı tutmuş basamak", "A rimed step", "“Aşağı inen her basamak bir ad taşırdı. Işık geçince okunur.”", "“Every step down once bore a name. It can be read when the light passes.”"],
+  39:["Pulların arasında", "Between the scales", "“Yılan uyuyor sanma. Kışı bekliyor, kış da burada bitmez.”", "“Do not think the serpent sleeps. It waits out the winter, and winter does not end here.”"],
+  41:["Fırın ağzında", "At the furnace mouth", "“Yüreği söndüren bulunmadı. Kozasına odun taşıyan çoktu.”", "“No one was found to quench the heart. Many were found to feed its cocoon.”"],
+  42:["Baklaya dövülmüş", "Hammered into a link", "“Pas, zincirin nefesidir. Sıcağını üstünden hissedersen çekil.”", "“Rust is the chain's breath. When you feel its heat on you, step away.”"],
+  43:["Cam gibi erimiş satır", "A line melted to glass", "“Ay bu derinliğe düşerken bile sönmedi; hâlâ atıyor.”", "“Even falling this deep the moon did not go out. It still beats.”"],
+  44:["Kefenin altında", "Beneath the pan", "“Bir kefede cüruf, ötekinde ad. İkisi hâlâ denk.”", "“Slag in one pan, a name in the other. They still weigh the same.”"],
+  46:["Boşluğa bakan taş", "The stone that faces the void", "“Göğü olmayan yerde hilal, bileyilmiş bir bıçaktır.”", "“Where there is no sky, a crescent is only a sharpened blade.”"],
+  47:["Göz kapağında", "On the eyelid", "“Baktığı yere basma. Baktığı yer, artık orası değil.”", "“Do not stand where it looks. Where it looks is no longer that place.”"],
+  48:["Kuyu ağzında", "At the rim of the well", "“Anahtarı attık, düşüş sesini hâlâ bekliyoruz.”", "“We threw the key in. We are still waiting to hear it land.”"],
+  49:["Son levha", "The last tablet", "“Bir kat kaldı. Buraya kadar gelen her ışığın adı şu göğe çakılı.”", "“One floor remains. Every light that came this far is nailed to this sky.”"]};
  function cumle(f){if(KAT[f]){const k=KAT[f];return{i:k[0],fi:k[1],n:[k[2],k[3]],y:k.slice(4),an:AD[k[0]][2],ay:0,o:{},el:1};}
   if(f<=25||f%5===0)return null;const s=(Math.floor((f-26)/5)*4+(f-26)%5),d=Math.floor(s/SIRA.length),i=SIRA[(s*5+d*5)%SIRA.length],D=diyar(f),sf=D.s[(s+d)%4],fi=FIIL[(s*3+d)%FIIL.length];
-  const an=SABIT[i]||s%3===0?AD[i][2]:TASIR[(s*4+d)%TASIR.length];return{i,fi,n:[sf[0]+' '+AD[i][0],'The '+sf[1]+' '+AD[i][1]],y:YAZIT[s%YAZIT.length],an,ay:s&1,o:/^(ag|kar|cark)$/.test(i)?{n:[6,7,8,5][(s+d)%4]}:{},el:0};}
+  const an=SABIT[i]||s%3===0?AD[i][2]:TASIR[(s*4+d)%TASIR.length];return{i,fi,n:[sf[0]+' '+AD[i][0],'The '+sf[1]+' '+AD[i][1]],y:YAZ26[f]||YAZIT[s%YAZIT.length],an,ay:s&1,o:/^(ag|kar|cark)$/.test(i)?{n:[6,7,8,5][(s+d)%4]}:{},el:0};}
  const uygun=z=>!!(AK&&taban(z)&&cumle(z.floor));
  /* ---------- plan ---------- */
  function gen(z){const C=cumle(z.floor),D=diyar(z.floor),c=ISARET767[C.i]((w,h)=>tuval767(w,h,C.ay),C.o).bitir();z.W=c.W;z.H=c.H;z.grid=c.g;z.pil=new Set(c.pil);
