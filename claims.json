@@ -417,7 +417,9 @@
       "paths": [
         "src/js/x/120_arama.js",
         "tools/tests/perf45_search120.cjs",
-        "tools/tests/perf45_ui_web.py"
+        "tools/tests/perf45_ui_web.py",
+        "ops/cloudflare/account/menu-search.mjs",
+        "tools/tests/perf45_menu_web.py"
       ]
     },
     "DOT-PERF45-GPU": {
