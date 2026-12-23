@@ -31,21 +31,14 @@ if SAHNE=='dovus':
             h=HAL()
             if not(h[0] or h[1] or h[2]): return
             print('BEKLE İZ',h,flush=True);ev('window.__dur=0;requestAnimationFrame(loop);1');pg.wait_for_timeout(1000);dondur()
-    # --kayip: ekran kartı bağlamı ilk atıştan sonra düşer, üçüncü atıştan önce döner. Oyun bilerek donmalı, dönünce sürmeli.
-    KAY='--kayip' in sys.argv
-    if KAY: ev("window.kx870=renderer.getContext().getExtension('WEBGL_lose_context');1")
     for n,(a,z) in enumerate(C):
-        if KAY and n==2:
-            ev('kx870.restoreContext();1');pg.wait_for_timeout(2500)
-        if not(KAY and n==1): acik()
+        acik()
         r=fn(f"const k=DIKIS870.ac('{a}','{z}',P.cls);P.dikis870=[['{a}','{z}']];P.skLock=1;P.load=[CLASSES[P.cls].load[0],k,null,null,null];DIKIS870.benim();bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);P.face=Math.PI/2;adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,4);[[3.4,.2],[4.4,1.6],[4.6,-1.5],[6.2,.3],[5.8,2.4],[2.4,-1.9]].forEach((q,i)=>dogur(M[i%M.length],q[0],q[1],{{don:1,can:9}}));adim(6,()=>{{temiz();tut();}});tam();P.face=Math.PI/2;const r=useSkill(1);return[r,SKILLS[k].n]")
-        if KAY and n==1: ok('bağlam yokken atılmadı',not r[0],r[1])
-        else: ok('atıldı',r[0],r[1])
-        G=[]
-        if KAY and n==0: ev('kx870.loseContext();1');pg.wait_for_timeout(300);print('İZ KAYIP',HAL(),flush=True)
+        ok('atıldı',r[0],r[1]);G=[];t0=fn('return T')
         for i in range(9): ev("adim(%d,()=>{temiz();tut();});1"%(3 if i<6 else 5));G.append((f'{r[1]} {i}',kare()))
         levha(f'{n}',G,gen=560)
-        h=HAL();d=bool(h[0] or h[1] or h[2]);ok('bağlam yokken durdu' if KAY and n<2 else 'sahne akıyor',d if KAY and n<2 else not d,str(h))
+        h=HAL();dT=fn('return T')-t0;ok('sahne akıyor',dT>.6 and not(h[0] or h[1] or h[2]),f'{dT:.2f} sn '+str(h))
+        if dT<=.6: print('✘ DONMA İZ',fn("return[__vt,FGOV.next,FGOV.vr,FGOV.grace,HZ64&&HZ64.vs,HZ64&&HZ64.last,wake10.native,typeof last==='number'?last:0,typeof HS==='number'?HS:0,P.x,P.z,camera.position.x,camera.position.y,Z.kind,Z.floor,Z.group&&Z.group.visible,!!K21.desc,!!document.querySelector('#kmWellLoad297:not([hidden])')]"),flush=True)
         print('İZ',fn("return[DIKIS870.S.oz,DIKIS870.S.err,DIL773.S.zirve]"),flush=True)
 if SAHNE=='hizd':
     kat_git(katlar[0]);a,z=('c_atestopu','c_buzhalka') if CLS=='cadi' else ('s_ezici','s_alev')

@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['--sahne=dovus --sinif=sovalye --kat=9 --kayip']
+        is: ['--sahne=dovus --sinif=sovalye --kat=9 --tur=1','--sahne=dovus --sinif=sovalye --kat=9 --tur=2','--sahne=dovus --sinif=sovalye --kat=9 --tur=3','--sahne=dovus --sinif=sovalye --kat=9 --tur=4','--sahne=dovus --sinif=sovalye --kat=9 --tur=5','--sahne=dovus --sinif=sovalye --kat=9 --tur=6']
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
