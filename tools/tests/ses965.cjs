@@ -1,0 +1,25 @@
+const vm=require('node:vm'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'../../src/js/x/965_ses_yonu.js'),'utf8');
+const links=[],sources=[],panners=[],voices=[];
+function unit(type){return{type,connect(to){links.push([type,to.type]);},disconnect(){this.off=true;}}}
+const c={state:'running',currentTime:10,createBufferSource(){const s={...unit('source'),start(...a){this.started=a;},stop(){this.stopped=true;}};sources.push(s);return s;},createGain(){const p={v:[],setValueAtTime(...a){this.v.push(a)},linearRampToValueAtTime(...a){this.v.push(a)}};return {...unit('gain'),gain:p}},createStereoPanner(){const a={...unit('panner'),pan:{value:0}};panners.push(a);return a;}};
+const p={x:0,z:0,hp:100},z={kind:'dungeon',tele:[]},ctx=vm.createContext({T16:(t,e)=>t,location:{search:''},SET:{sound:true,sfxVol:.5},P:p,Z:z,MODE:'play',PANEL:null,BOON_OPEN:false,NET:{},SHIP176:{active:false},IN27:{on:false},audible10:()=>true,AU:{ctx:c,m:{type:'out'}},VOL10:{ok:false},SMP:{field:[{duration:.6}]},camera:{matrixWorld:{elements:[1,0,0]}},teleHits:(o,x,z)=>Math.hypot(x-o.x,z-o.z)<o.r,XTICK:[],setHTML:()=>'<original>',document:{addEventListener(){}},saveSet(){},console});
+vm.runInContext(src,ctx);const run=s=>vm.runInContext(s,ctx),warn=(src,rem=.45,dmg=10)=>({own:'e',shape:'circle',x:0,z:0,r:2,delay:1,t:1-rem,dmg,src});
+const right=warn({x:6,z:0}),left=warn({x:-6,z:0}),boss=warn({x:-6,z:0,boss:true}),later=warn({x:2,z:0},.67),far={...right,x:50},dead=warn({x:1,z:0,dead:true}),friendly={...right,own:'p'},nondamage={...right,dmg:0};
+dead.cancelOnDeath=true;
+Object.assign(ctx,{right,left,boss,later,far,dead,friendly,nondamage});
+assert.equal(run('YON965.pan(right,P,camera.matrixWorld.elements)'),.86);assert.equal(run('YON965.pan(left,P,camera.matrixWorld.elements)'),-.86);
+assert.equal(run('YON965.pan(right,P,[-1,0,0])'),-.86);
+for(const name of ['far','dead','friendly','nondamage','({...right,t:0})','({...right,t:.99})'])assert.equal(run('YON965.valid('+name+',P)'),false,name);
+assert.equal(run('YON965.choose([right,boss,later],P)'),boss);
+ctx.Z.tele=[right,boss,later];const before=JSON.stringify({p,z});
+run('YON965.tick(.1)');assert.equal(sources.length,1);assert.equal(panners[0].pan.value,-.86);assert.deepEqual(sources[0].started,[10,0,.48]);assert.deepEqual(links,[['source','gain'],['gain','panner'],['panner','out']]);assert.equal(run('YON965.S.last.amp'),.105);
+run('YON965.tick(.1)');assert.equal(sources.length,1);
+sources[0].onended();assert.ok(sources[0].off);assert.ok(panners[0].off);c.currentTime+=.5;run('YON965.tick(.1)');assert.equal(sources.length,2);assert.equal(panners[1].pan.value,.86);
+ctx.SET.sound=false;run('YON965.tick(.1)');assert.equal(sources[1].stopped,true);
+ctx.SET.sound=true;ctx.SET.sfxVol=0;run('YON965.tick(.1)');assert.equal(sources.length,2);
+ctx.SET.sfxVol=.5;c.state='suspended';run('YON965.tick(.1)');assert.equal(sources.length,2);
+c.state='running';ctx.PANEL='set';run('YON965.tick(.1)');assert.equal(sources.length,2);ctx.PANEL=null;
+assert.equal(JSON.stringify({p,z}),before);
+assert.match(run('setHTML()'),/<original>.*data-yon965/);
+console.log('965: 23 cases PASS, actual threat timing / source priority / pan / graph / volume / mute / no gameplay writes');
