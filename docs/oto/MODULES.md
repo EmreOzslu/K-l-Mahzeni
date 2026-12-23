@@ -822,3 +822,4 @@
 | `x/965_huysuz_silah.js` | 965 · Huysuz silah: elindeki silahla yeterince düşman devirince uyanır, adını söyler ve bir şeyler istemeye başlar. | 19 |
 | `x/966_yanlis_kuyu.js` | 966 · Yanlış duyan kuyu: Kuyu Başı'nda bir dilek fısılda. Üç kat sonra kabul olur, ama kuyu yanlış duymuştur. | 15 |
 | `x/967_duyu_takasi.js` | 967 · Duyunu takas et: kuyuya bir duyunu bırak, beş kat büyük güç al; beş kat sonra duyun geri gelir. | 5 |
+| `x/968_kendi_tezgah.js` | 968 · Kendi tezgâhın: Çarşı'nın önünde altı eşyalık bir tezgâh kurarsın; alıcılar tek tek gelir, pazarlığı sen yaparsın. | 17 |
