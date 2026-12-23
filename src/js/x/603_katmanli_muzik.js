@@ -10,14 +10,15 @@
  Yukarı anında, aşağı gecikmeli (dövüş→gerilim 5 sn, gerilim→keşif 7 sn).
  Hazır olana dek ve "klasik" seçilince eski müzik (59/59b/76_r1) aynen çalar. Düşük kalitede (LOW) klasik.
  Dosyalar gelmezse (tek dosya dışa aktarımı, ağ hatası) sessizce klasikte kalır.
- Ayar: SET.mus603 'katmanli' (varsayılan) | 'klasik'. Gürlük: AU.mus10 üzerinden müzik kaydırıcısına bağlı. */
+ Ayar: SET.mus603 'klasik' (varsayılan, Emre 2026-12-23) | 'katmanli'. Yalnız düğmeyle yazılır: seçim yapmamış oyuncuda alan boştur, klasik çalar
+ ve katmanlı dosyalar (603, 736) hiç indirilmez. Gürlük: AU.mus10 üzerinden müzik kaydırıcısına bağlı. */
 const KM603=(()=>{
  const PAD=.5,LEN=24,FILES=[0,1,2,3].map(i=>'@assets/muzik/kat603_'+i+'.mp3');
  const MIX={off:[0,0,0,0],explore:[1.4,0,0,0],tension:[1,1,0,0],combat:[.8,1,.9,0],boss:[.5,.7,1,1]};
  const MASTER=.5,HOLD={combat:5,tension:7};
  const S={t:0,tick:0,bufs:null,loading:0,fail:0,src:null,g:null,mg:null,state:'off',want:'off',down:0,lastAct:-99,offT:0,started:0};
  const fn=f=>typeof f==='function';
- const mode=()=>typeof SET!=='undefined'&&SET&&SET.mus603==='klasik'?'klasik':'katmanli';
+ const mode=()=>typeof SET!=='undefined'&&SET&&SET.mus603==='katmanli'?'katmanli':'klasik';
  const low=()=>typeof LOW!=='undefined'&&!!LOW;
  function active(){return mode()==='katmanli'&&(!!S.bufs||!!S.ustOn)&&!low()&&!S.fail;}/* S.ust: 736 diyar müziği */
  function resting(){return typeof DIN457!=='undefined'&&DIN457&&(DIN457.st===1||DIN457.st===2);}

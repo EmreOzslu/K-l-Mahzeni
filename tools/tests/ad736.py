@@ -4,7 +4,7 @@ G = "const wait=ms=>new Promise(r=>setTimeout(r,ms));const bek=async(f,n=200)=>{
 async def f(t):
     J = lambda js: t.pg.evaluate("s=>window.__ev(s)", "(async()=>{" + G + js + "})()")
     await t.pg.mouse.click(5, 5)
-    r = await J("try{audioInit&&audioInit()}catch(e){}try{AU.ctx&&AU.ctx.resume()}catch(e){}SET.sound=true;P.lvl=40;P.ifr=1e5;calcStats();return [!!AU.ctx,AU.ctx&&AU.ctx.state,KM603.mode(),LOW]")
+    r = await J("try{audioInit&&audioInit()}catch(e){}try{AU.ctx&&AU.ctx.resume()}catch(e){}SET.sound=true;SET.mus603='katmanli';P.lvl=40;P.ifr=1e5;calcStats();return [!!AU.ctx,AU.ctx&&AU.ctx.state,KM603.mode(),LOW]")
     if not r[0]: await t.pg.keyboard.press('Space'); r = await J("return [!!AU.ctx,AU.ctx&&AU.ctx.state,KM603.mode(),LOW]")
     t.ok(r[0] and r[1] == 'running' and r[2] == 'katmanli', f'ses açık {r}')
     r = await J("""const o={};for(const k of ['mahzen','buz','bahce','kor','bosluk','vorh','muhafiz','lord']){MUZ736.yukle(k);await bek(()=>Array.isArray(MUZ736.S.b[k])||MUZ736.S.b[k]===null,100);const b=MUZ736.S.b[k];if(!Array.isArray(b)){o[k]=null;continue;}

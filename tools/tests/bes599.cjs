@@ -145,7 +145,9 @@ ok('603 durumlar: keşif, gerilim, dövüş, patron; iniş gecikmeli',()=>{const
  T.run('__boss=true');assert.equal(st(),'boss');T.run('__boss=false');
  T.run(`Z.kind='town'`);assert.equal(st(),'off');});
 (async()=>{
- const T=ctx(['603_katmanli_muzik.js'],enemy+audio);
+ const T0=ctx(['603_katmanli_muzik.js'],enemy+audio+`;var __istek=0;{const f=fetch;fetch=function(){__istek++;return f();};}`);T0.run('tick(.2,5)');await new Promise(r=>setTimeout(r,20));T0.run('tick(.2)');
+ assert.equal(T0.run('KM603.mode()'),'klasik','seçim yapılmadıysa klasik');assert.equal(T0.run('dmusWant()'),true);assert.equal(T0.run('__istek'),0,'klasikte katmanlı dosyalar indirilmez');
+ const T=ctx(['603_katmanli_muzik.js'],enemy+audio);T.run(`SET.mus603='katmanli'`);
  assert.equal(T.run('dmusWant()'),true,'dosyalar gelmeden klasik çalar');
  T.run('tick(.2)');await new Promise(r=>setTimeout(r,20));T.run('tick(.2)');
  assert.equal(T.run('KM603.active()'),true);assert.equal(T.run('dmusWant()'),false,'katmanlı açıkken klasik susar');
@@ -153,9 +155,9 @@ ok('603 durumlar: keşif, gerilim, dövüş, patron; iniş gecikmeli',()=>{const
  assert.ok(T.run(`__src.every(s=>s.loop&&s.loopStart===.5&&s.loopEnd===24.5&&s.o===.5&&s.w===__src[0].w)`),'eş zamanlı başlangıç');
  assert.deepEqual(T.run('KM603.S.g.map(g=>g.gain.value)'),[1.4,0,0,0]);
  T.run(`SET.mus603='klasik'`);assert.equal(T.run('dmusWant()'),true);T.run('tick(.2,20)');assert.ok(T.run('__src.every(s=>s.stopped)'),'klasikte katmanlar durur');
- const T2=ctx(['603_katmanli_muzik.js'],enemy+audio.replace('var __src','LOW=true;var __src'));T2.run('tick(.2)');await new Promise(r=>setTimeout(r,20));
+ const T2=ctx(['603_katmanli_muzik.js'],enemy+audio.replace('var __src','LOW=true;var __src'));T2.run(`SET.mus603='katmanli'`);T2.run('tick(.2)');await new Promise(r=>setTimeout(r,20));
  assert.equal(T2.run('KM603.active()'),false);assert.equal(T2.run('dmusWant()'),true);
- const T3=ctx(['603_katmanli_muzik.js'],enemy+audio.replace('ok:true','ok:false'));T3.run('tick(.2)');await new Promise(r=>setTimeout(r,20));
+ const T3=ctx(['603_katmanli_muzik.js'],enemy+audio.replace('ok:true','ok:false'));T3.run(`SET.mus603='katmanli'`);T3.run('tick(.2)');await new Promise(r=>setTimeout(r,20));
  assert.equal(T3.run('KM603.active()'),false,'dosya yoksa klasikte kalır');assert.equal(T3.run('dmusWant()'),true);
  console.log('✓ 603 eş zamanlı başlangıç, klasik/düşük kalite/dosya yok geri dönüşü');n++;
  console.log(`\n${n} test geçti`);
