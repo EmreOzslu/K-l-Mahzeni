@@ -1,4 +1,4 @@
-name: Ferah gözü
+name: Ferah hata gözü
 on:
   push:
     branches: ['claude/ferah-hata']
