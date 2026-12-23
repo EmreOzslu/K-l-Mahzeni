@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>__ev(\"!!P?.rig?.kg170?.yb686&&MODE==='play'\")",timeout=60000)
     ev("setInterval(()=>{FGOV.grace=Infinity;P.hp=ST.maxHp;P.ifr=9},150);1")
     if kat:ev(f"P.maxFloor={kat};enterFloor({kat},5);1");pg.wait_for_function("()=>__ev(\"Z.kind==='dungeon'&&MODE==='play'\")",timeout=60000)
-    pg.wait_for_timeout(3000)
+    pg.wait_for_timeout(1500);pg.wait_for_function("()=>!(document.querySelector('#kmWellLoad297')?.getClientRects().length)",timeout=60000);pg.wait_for_timeout(1500)
     ev("(()=>{const r=Z.rooms.slice(1).sort((a,b)=>b.w*b.h-a.w*a.h)[0];P.x=r.x+r.w/2;P.z=r.y+r.h/2;const A=ACTS[Z.act].mobs;for(let i=0;i<36;i++){const e=spawnEnemy(Z,A[i%A.length],P.x+Math.cos(i*2.4)*(2+i*.13),P.z+Math.sin(i*2.4)*(2+i*.13),0,{});if(e){e.aggro=1;e.hp=e.mhp=1e9}}})();1")
     pg.wait_for_timeout(5000)
     try:pg.wait_for_function('h=>window.__ev(h)',arg="__km1011().n>=12",timeout=20000)

@@ -174,7 +174,7 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
  Azaltılmış hareket (SET.motion180=false, SET.nf12, sistem ayarı): parlama yok; şekil + KRİTİK yazısı (582) kalır.
  EXP çizgisi (ekranın 0,0 köşesine düşüyordu, konumsuz) sol üstte ad/ikon plakasının altına, ad sütunu hizasında. --- */
 {const st=document.createElement('style');st.textContent=
- 'html.c628 body:has(#oH) #lowhp{opacity:0!important}html.c628 body:has(#oH) #lowhp.h628{opacity:.9!important;transition:none!important}'+
+ 'html.c628 body:not(*):has(#oH) #lowhp{opacity:0!important}html.c628 body:not(*):has(#oH) #lowhp.h628{opacity:.9!important;transition:none!important}'+
  '#lo628{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(170,20,10,.5) 100%)}'+
  'html.c628:not(.r628) #lo628.f{animation:lo628 .45s ease-out 1}@keyframes lo628{0%{opacity:0}25%{opacity:.6}100%{opacity:0}}'+
  'html.c628 body.hud-mob #hud #xpb{position:fixed!important;left:var(--x628,8px)!important;top:var(--y628,66px)!important;bottom:auto!important;width:var(--w628,120px)!important;height:2px!important;translate:none!important;z-index:4}'+

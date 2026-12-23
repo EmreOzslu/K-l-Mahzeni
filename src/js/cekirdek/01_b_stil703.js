@@ -6,7 +6,10 @@
    Sınıfı karede bir, çizimden önce bakan tek döngü yazar (yalnız değişince). Görünüş aynıdır.
    Ayrıca zaten olmayan sınıfı silmek / olanı eklemek artık öznitelik yazımı ve gözlemci uyandırmaz. Kapatma: ?c703=0 */
 const STIL703=(()=>{
- const S={on:!/[?&]c703=0\b/.test(location.search),L:[],R:[],n:0,kalan:0};if(!S.on)return S;
+ const S={on:!/[?&]c703=0\b/.test(location.search),L:[],R:[],n:0,kalan:0};
+ /* derleme gövdeye bağlı kuralı kilitli yazar (tools/build.py GOVDE_HAS): ilk stil hesabı onu denemesin */
+ const KILIT=':not(*):has(',ac=s=>s.split(KILIT).join(':has(');
+ if(!S.on){const coz=R=>{for(const r of R){if(r.selectorText&&r.selectorText.includes(KILIT))r.selectorText=ac(r.selectorText);if(r.cssRules)coz(r.cssRules);}};const f=()=>{for(const s of document.styleSheets)try{coz(s.cssRules);}catch(e){}};f();addEventListener('load',()=>setTimeout(f,0));return S;}
  {const T=DOMTokenList.prototype,r=T.remove,a=T.add;
   T.remove=function(...k){for(const x of k)if(!x||this.contains(x))return r.apply(this,k);};
   T.add=function(...k){for(const x of k)if(!x||!this.contains(x))return a.apply(this,k);};}
@@ -33,7 +36,7 @@ const STIL703=(()=>{
    const y=`:is(.${o.c}${yem?','+yem:''})`;s=s.slice(0,i)+y+s.slice(e+1);i+=y.length;}
   return s;}
  const cevir=s=>{const y=ayir(s).map(parca).join(',');return y.includes('.h703-')?y:null;};
- function gez(R){for(const r of R){if(r.selectorText&&r.selectorText.includes(':has(')){try{const y=cevir(r.selectorText);if(y){const e=r.selectorText;r.selectorText=y;if(r.selectorText===e)S.kalan++;else{S.n++;S.R.push([r,e,r.selectorText]);}}}catch(x){S.kalan++;S.err=String(x);}}if(r.cssRules&&r.cssRules.length)gez(r.cssRules);}}
+ function gez(R){for(const r of R){if(r.selectorText&&r.selectorText.includes(':has(')){try{const e=ac(r.selectorText),y=cevir(e);if(!y&&e!==r.selectorText)r.selectorText=e;if(y){r.selectorText=y;if(r.selectorText===e)S.kalan++;else{S.n++;S.R.push([r,e,r.selectorText]);}}}catch(x){S.kalan++;S.err=String(x);}}if(r.cssRules&&r.cssRules.length)gez(r.cssRules);}}
  const G=new WeakSet();
  S.tara=()=>{for(const s of document.styleSheets){if(G.has(s))continue;try{const R=s.cssRules;if(!R.length)continue;G.add(s);gez(R);}catch(e){G.add(s);}}S.yaz();};
  S.yaz=()=>{const B=document.body;if(!B)return;for(const o of S.L){if(o.kap==='body'){const v=!!B.querySelector(o.q);if(v!==o.v){o.v=v;B.classList.toggle(o.c,v);}}
