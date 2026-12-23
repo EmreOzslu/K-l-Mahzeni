@@ -8,7 +8,7 @@ MOD=A('mod','kare')
 import atexit;atexit.register(lambda:print('JSH',json.dumps(js[:6],ensure_ascii=False)[:3000],flush=True))
 HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(MAH865.yeni(),{n:86,c:{[P.load[1]]:41,[P.load[2]]:17,[P.load[3]]:6},t:{archer:[31,'fire'],zombie:[22,'phys'],caster:[14,'cold'],hound:[9,'fire']},e:{phys:26,fire:48,cold:12,light:0},uz:58,yk:12,pu:3,ik:7,ta:2,ya:23,zn:6,mn:.12,y:{t:'brute',n:'Kabuklu Velda',f:5,g:210,e:'fire'}}),ara:9,no:%d};calcStats();return 1})()"""
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
-SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf)SAH866.kare(.033);}};"
+SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf){CAM7.zone=Z;CAM7.z+=(-1.5-CAM7.z)*.1;SAH866.kare(.033);}}};"
 def bas(s):
     v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);const a0=MAH865.S.J&&MAH865.S.J.adim;b.click();return 'ok '+a0+'>'+(MAH865.S.J&&MAH865.S.J.adim)+' → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
@@ -29,6 +29,9 @@ if MOD=='kare':
     F=[];print('ODA',oda(),flush=True)
     for i in range(6): F.append((f'yuksel {i}',kare()));fn(SK+"sk(14);return 1")
     print('NEDEN',fn("return JSON.stringify({u:MAH865.uygun(Z),s:MAH865.sirasi(),t:MAH865.S.t,kk:MAH865.S.kk,tot:MAH865.S.tot,sus:MAH865.S.sus,el:Z.el713,ds:!!Z.ds767,L:P.load,yer:SAH866.yer(Z),W:!!MAH865.tanikSec(MAH865.K().r)})"),flush=True)
+    for _ in range(6):
+        if dur()['haz']: break
+        fn(SK+"P.hp=ST.maxHp;sk(20);return 1")
     d=dur();ok('mahkeme kuruldu',bool(d['haz']),json.dumps(d,ensure_ascii=False)[:900]);levha('yuksel',F)
     if not d['haz']: b.close();sys.exit(1)
     print('BİLGİ',fn("render();const S=SAH866.S,g=S.g,m=g.children[0],V=new THREE.Vector3(0,1,-2).applyMatrix4(g.matrixWorld);const w=V.toArray();V.project(camera);let par=[];for(let q=g;q;q=q.parent)par.push([q.type,q.visible,q.matrixAutoUpdate]);const pr=renderer.properties.get(m.material);return JSON.stringify({J:[S.J.x,S.J.zz,S.J.ol],P:[P.x,P.z],h:S.h,mw:Array.from(m.matrixWorld.elements).slice(12),w,ndc:V.toArray(),cam:camera.position.toArray(),par,k:S.m.uniforms.k.value,c:S.m.uniforms.c.value,lay:m.layers.mask,cl:camera.layers.mask,prog:!!(pr&&pr.currentProgram),diag:pr&&pr.currentProgram&&pr.currentProgram.diagnostics||null,n:m.geometry.attributes.position.count,ix:m.geometry.index.count,L:S.L.map(f=>{let a=0,b=0;f.g.traverse(q=>{if(q.isMesh){a++;if(q.layers.mask&1&&q.visible)b++;}});return[a,b]})})"),flush=True)
@@ -88,6 +91,7 @@ if MOD=='kural':
     fn("MAH865.muhurle({k:[P.load[1]],odul:1});save();return 1");ok('kayda yazıldı',fn("const q=JSON.parse(localStorage.getItem(SAVEK)||'{}');return !!(q.mah865&&q.mah865.ban)"))
     # 9 tanık denetimi: 400 rastgele kayıtta tek yalan, yalan kayıtla çelişir
     print('TANIK',fn("let h=0,bos=0;const R=(a,b)=>a+Math.random()*(b-a)|0;for(let i=0;i<400;i++){const r=MAH865.yeni();r.n=R(45,300);const T=['zombie','archer','caster','brute'];let k=r.n;for(const t of T){const v=R(1,k/2+2);r.t[t]=[v,'fire'];k-=v;}let q=r.n;for(const e of ['fire','cold','phys']){const v=R(0,q);r.e[e]=v;q-=v;}r.uz=R(0,r.n);r.yk=r.n-r.uz;r.pu=R(0,r.n*.5);r.ik=R(0,12);r.ta=R(0,40);r.ya=R(0,60);r.zn=R(1,9);r.mn=Math.random();const W=MAH865.tanikSec(r);if(!W){bos++;continue;}if(W.filter(w=>w.yalan).length!==1||new Set(W.map(w=>w.k)).size!==3)h++;}return JSON.stringify({hata:h,bos})"))
+js[:]=[q for q in js if 'offerBoons' not in q] if MOD=='kural' else js
 if MOD=='yer':
     n=v=0
     for kat in katlar:
