@@ -3,7 +3,7 @@ const KASIF782=(()=>{
  const M=MAP114, tr=t18, gold='#f4cc83', mint='#8ce1cf', ember='#ff9367', ink='#151413';
  const tiles=['#8c7356','#94795c','#907657','#897254'];
  const books=new WeakMap(), disabled=/(?:^|[?&])(?:c782|kasif782)=0(?:&|$)/.test(location.search);
- let book,zone,owner,ui,choice,path=[],target,active,guard=true,pinning=false,zoom=1,center,drag,points=[],replay=0,frame;
+ let book,zone,owner,ui,choice,path=[],target,active,guard=false,pinning=false,zoom=1,center,drag,points=[],replay=0,frame;
  const cell=(x,z)=>Math.floor(z)*Z.W+Math.floor(x);
  const pos=k=>({x:k%Z.W+.5,z:Math.floor(k/Z.W)+.5});
  const known=(x,z)=>x>=0&&z>=0&&x<Z.W&&z<Z.H&&(Z===TOWN||Z.seen[cell(x,z)]);
@@ -241,13 +241,16 @@ const KASIF782=(()=>{
    del:btn(foot,tr('Sil','Delete'),()=>{book.pins=book.pins.filter(p=>p!==choice);choice=target=null;path=[];collect();refresh();mapDraw114()}),
    go:btn(foot,tr('Yürü','Walk'),walk)};
   ui.info.setAttribute('aria-live','polite');ui.safe.title=tr('Yakındaki düşmanlardan kaçın','Avoid nearby enemies');
-  ui.log.title=tr('Sefer defteri ve kat nişanları','Expedition log and honours');ui.go.className='go782';ui.zoom.setAttribute('aria-label',tr('Yakınlaştır','Zoom'));
+  ui.log.title=tr('Sefer defteri ve kat nişanları','Expedition log and honours');ui.del.className='del782';ui.go.className='go782';ui.zoom.setAttribute('aria-label',tr('Yakınlaştır','Zoom'));
   foot.querySelector('[data-m114=stop]').textContent=tr('Dur','Stop');
   const cv=M.cv;
   cv.addEventListener('pointerdown',e=>{
    // Haritacı kendi imlecini ve onayını kullanır.
    if(M.el.classList.contains('cart854')){drag=null;return;}
    if(!e.isPrimary){e.stopImmediatePropagation();return;}
+   // Birinci ölçekte normal dokunuş 114'ün hızlı yürüme davranışında kalır.
+   // Yakınlaştırırken sürükleme bitmeden veya işaret koyarken yürütme.
+   if(zoom===1&&!pinning&&!replay&&!guard&&!book.pins.length){drag=null;return;}
    if(M.pad){M.pad=null;M.el.classList.remove('pad');}
    e.preventDefault();e.stopImmediatePropagation();
    drag={x:e.clientX,y:e.clientY,c:center,id:e.pointerId};cv.setPointerCapture(e.pointerId);
@@ -274,7 +277,7 @@ const KASIF782=(()=>{
     Object.assign(p,{pin:id,n:tr('İşaret ','Pin ')+id,icon:'⚑',color:mint});book.pins.push(p);collect();plan(p);return;
    }
    const close=points.filter(v=>!v.edge&&near(v,p)*M.s<12*k).sort((u,v)=>near(u,p)-near(v,p))[0];
-   if(!replay&&known(x,z)&&floor(cell(x,z))&&!close?.pin){
+   if(!replay&&!guard&&known(x,z)&&floor(cell(x,z))&&!close?.pin){
     plan(p);if(target&&cell(target.x,target.z)===cell(x,z))walk();
    }
    else if(close)plan(close);
