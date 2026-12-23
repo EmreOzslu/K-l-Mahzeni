@@ -360,6 +360,20 @@
         "docs/qa/polish48-2026-12-23.md",
         "tools/tests/critical_regression.cjs"
       ]
+    },
+    "DOT-POL48-COMBAT": {
+      "agent": "codex",
+      "base": "e43e140e2b784d025df8de1e3b4987b47a761ccd",
+      "branch": "dot/pol48-combat",
+      "id": "dot-pol48-combat-20261223",
+      "paths": [
+        "src/js/gorsel/04b_anim.js",
+        "src/js/x/215_savas_pozu.js",
+        "src/js/gorsel/04_rig.js",
+        "src/js/gorsel/93_anim10.js",
+        "src/js/x/262_beceri_poz_baglari.js",
+        "tools/tests/pol48_pose_sampling.cjs"
+      ]
     }
   },
   "version": 1
