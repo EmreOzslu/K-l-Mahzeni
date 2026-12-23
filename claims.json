@@ -482,6 +482,17 @@
         "ops/cloudflare/account/weekly1055.test.mjs",
         "docs/plan/not/DOT1055.md"
       ]
+    },
+    "DOT-V10-C10": {
+      "agent": "dot",
+      "base": "4fc0d141c99727ed2543d0dd367cccfb3c99487f",
+      "branch": "dot/v10-c10-android",
+      "id": "dot-v10-c10-20261223",
+      "paths": [
+        "tools/tests/v10_c10_android.py",
+        "tools/tests/test_v10_c10_android.py",
+        "docs/plan/not/V10-C10.md"
+      ]
     }
   },
   "version": 1
