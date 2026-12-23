@@ -1,0 +1,3 @@
+dal: claude/kesif-950
+tarih: 2026-12-23
+modül: feneri kıs (15)

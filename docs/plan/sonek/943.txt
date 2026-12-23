@@ -1,0 +1,3 @@
+dal: claude/olay-940
+tarih: 2026-12-23
+modül: ara katlar, 8–11 numaralı istekler (940–949 bu oturuma ayrıldı)
