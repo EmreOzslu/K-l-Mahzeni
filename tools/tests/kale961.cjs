@@ -14,5 +14,11 @@ const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname
   assert.deepEqual(j("P.ifr=0;P.hp=1;playerDie();return [P.dead,P.hp>1,!!OLTA962.S.yar,TOWN.enemies.length,TOWN.alvl]"),[false,true,false,0,1],'kalede ölünmez, yaratık döner');
   await S.kos(300);assert.equal(j("P.busy=0;P.pend=null;P.act=null;useSkill(0);return P.act"),null,'dövüş bitince kalede vurulmaz');
   j("OLTA962.yaratik('ghoul')");await S.kos(300);const ip=S.ev('OLTA962.R0().ip');await S.kat(3,9);assert.deepEqual(j("return [!!OLTA962.S.yar,TOWN.alvl,TOWN.enemies.length,OLTA962.R0().ip]"),[false,1,0,ip+1],'kaleden çıkınca olay kapanır, inişte bir ip döner');await S.kasaba();});
+ await bol('ors',async()=>{
+  const r=j(`const O=ORS963,S=O.S,it=P.eq.weapon;P.gold=5e4;P.mats.demir=50;const cal=(r,f)=>{S.saat=0;SET.ors963=0;const g=P.gold;if(!O.basla(it,r))return null;const L=S.ez.L;for(let i=0;i<L.length;i++){const d=f(i);if(d==null)continue;S.saat=S.t0+L[i]+d;O.kare(L[i]+d-.01);O.vur();}O.kare(L[L.length-1]+1);const q=O.sonuc();O.kapat();return[q.l,q.kus,g-P.gold,it.iz963&&{...it.iz963}];};
+   const kotu=cal('agir',i=>i%3?null:.1),orta=cal('agir',i=>i%4?.02:.12),a=ST.inc.phys,eski=JSON.stringify(it.iz963),dusuk=cal('agir',i=>i<8?null:.02),ayni=JSON.stringify(it.iz963)===eski,tam=cal('agir',()=>.01),kos=ST.inc.phys;const cop=JSON.parse(JSON.stringify(it));S.saat=null;
+   return{kotu,orta,dusuk,ayni,tam,ucret:O.ucret(it).gold,ip:tipHTML(it).includes('iz963'),kayit:cop.iz963.v,buyur:kos>a,seri:Object.keys(O.EZ).map(k=>O.EZ[k].L.length)}`);
+  assert.equal(r.kotu[0],0,'kötü ritim iz bırakmaz');assert.ok(!r.kotu[3]);assert.equal(r.orta[0],2);assert.ok(r.ayni,'daha kötüsü izi bozmaz');assert.deepEqual([r.tam[0],r.tam[1]],[3,true],'hepsi kusursuz');assert.ok(r.tam[3].v>r.orta[3].v&&r.tam[3].a!=null);assert.equal(r.tam[2],r.ucret);assert.ok(r.ip&&r.buyur&&r.kayit===r.tam[3].v);assert.ok(r.seri.every(n=>n>=14),'ezgiler dolu');
+  assert.equal(j("P.gold=0;return ORS963.basla(P.eq.weapon,'agir')"),false,'para yoksa örs yanmaz');});
  assert.deepEqual([...new Set(S.err.slice(h0))],[],'sayfa hatası yok');console.log('961 kale paketi geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});

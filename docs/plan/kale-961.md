@@ -6,5 +6,6 @@ Dal: `claude/esya-kale-960`. Emre'nin 23 Aralık'taki 25 önerisinden 19–25.
 |---|---|---|---|
 | 961 | ortak | Kuyu Başı | Kuyunun güneybatısındaki ip çıkrığı (3. kattan sonra). Kuyuyla ilgili bütün işler tek panelde |
 | 962 | 22 | Kuyu oltası | Kuyu Başı → İp salla. Eser, mektup ya da kalede dövüşülen yaratık |
+| 963 | 21 | Örste ritim | Demirhane'deki örs (ya da demircinin Tavlama sekmesi) → Çekici al. İz eşyanın ipucunda, vuruş vuruş görünür |
 
 **Kapatma** `?c96N=0`; 961 kapanınca kuyudaki üç iş de gider. **Sınama** `node tools/tests/kale961.cjs [olta]`.
