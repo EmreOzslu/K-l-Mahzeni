@@ -75,7 +75,11 @@ const KONFOR932=(()=>{
  const paint=render;
  let nextPaint=0,nextMap=0;
  function paused(){
-  return MODE==='play'&&!NET.on&&(PANEL==='inv'||PANEL==='skills'||PANEL==='set')&&panelOpen();
+  // The ordinary offline menus freeze native simulation already. Extend only
+  // their background paint budget; never slow combat, online play, or 3D feature panels.
+  return MODE==='play'&&!NET.on&&panelOpen()&&(
+   PANEL==='inv'||PANEL==='skills'||PANEL==='set'||PANEL==='pas'||PANEL==='net'||
+   PANEL==='npc'&&Z===TOWN||PANEL==='x'&&typeof XK!=='undefined'&&XK==='hub26');
  }
  render=function(){
   if(PANEL&&paused()){

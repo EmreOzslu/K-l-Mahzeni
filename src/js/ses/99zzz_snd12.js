@@ -4,7 +4,7 @@
 const SN12={b:'assets/sfx12/',map:{hit:'punchM',impact:'impm',kill:'punchX',land:'mland',big_kill:'lowboom',coin:'coins',gem:'chime',ui:'click',step:'stepS',hurt:'softH',revive:'revive12',downed:'down12'},ok:false,mus:null,mg:null};
 /* asıl yükleyici dolu anahtarı atlar (if(SMP[k])continue): varyantlar ancak o anahtarları başlattıktan sonra eklenir */
 function snd12Load(){if(SN12.ok||!AU.ctx||typeof SMP==='undefined'||typeof SND10==='undefined'||!SND10.t0)return;SN12.ok=true;for(const f in SN12.map){const k=SN12.map[f];
- fetch(SN12.b+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>sesCoz10(AU.ctx,b)).then(buf=>{(SMP[k]=SMP[k]||[]).push(buf);}).catch(()=>{});}}
+ queueBackgroundAudio45(()=>fetch(SN12.b+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>sesCoz10(AU.ctx,b)).then(buf=>{(SMP[k]=SMP[k]||[]).push(buf);})).catch(()=>{});}}
 setInterval(()=>{try{if(AU.ctx&&!SN12.ok)snd12Load();}catch(e){}},1500);
 /* yeni ses olayları */
 {const _sf=sfx;sfx=function(k){if((k==='revive12'||k==='down12')&&AU.ctx&&SET.sound){try{playS(k,.8);}catch(e){}return;}return _sf.apply(this,arguments);};}

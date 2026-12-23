@@ -6,15 +6,24 @@ function zoneMul(z){const a=z.alvl-1,Ti=TIERS[P.tier],m=z.mods||{},dp=z.depth||1
 
 /* ---------- flow field ---------- */
 let FLOW=null,flowT=0,flowQueue07=null;
+// Flow field is immutable between rebuilds. Cache direction (not position/vector) in original priority order.
+let flowDirCache07=null,flowDirEpoch07=1,flowDirField07=null,flowDirWidth07=0;
 const flowDX07=[1,-1,0,0,1,1,-1,-1],flowDZ07=[0,0,1,-1,1,-1,1,-1];
-function updateFlow(dt){flowT-=dt;if(flowT>0||!Z||Z.kind==='town')return;flowT=.4;const W=Z.W,H=Z.H;if(!FLOW||FLOW.length!==W*H)FLOW=new Int16Array(W*H);FLOW.fill(9999);
+function updateFlow(dt){flowT-=dt;if(flowT>0||!Z||Z.kind==='town')return;flowT=.4;const W=Z.W,H=Z.H;if(!flowDirCache07||flowDirCache07.length!==W*H)flowDirCache07=new Uint32Array(W*H);if(++flowDirEpoch07===0x10000000){flowDirEpoch07=1;flowDirCache07.fill(0);}if(!FLOW||FLOW.length!==W*H)FLOW=new Int16Array(W*H);FLOW.fill(9999);flowDirField07=FLOW;flowDirWidth07=W;
  const sx=Math.floor(P.x),sy=Math.floor(P.z);if(cellAt(Z,sx,sy)!==0)return;if(!flowQueue07||flowQueue07.length!==W*H)flowQueue07=new Int32Array(W*H);const q=flowQueue07;let h=0,t=0;q[t++]=sy*W+sx;FLOW[sy*W+sx]=0;
  while(h<t){const c=q[h++],cx=c%W,cy=(c/W)|0,d=FLOW[c];if(d>40)continue;
   for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(Z.grid[n]!==0||FLOW[n]<=d+1)continue;
    if(ax&&ay&&(Z.grid[cy*W+nx]!==0||Z.grid[ny*W+cx]!==0))continue;FLOW[n]=d+1;q[t++]=n;}}}
-function flowDir(e){const W=Z.W,cx=Math.floor(e.x),cy=Math.floor(e.z);let best=FLOW?FLOW[cy*W+cx]:9999,bx=0,by=0;
- for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const n=(cy+ay)*W+cx+ax;if(n<0||n>=FLOW.length)continue;if(FLOW[n]<best){best=FLOW[n];bx=ax;by=ay;}}
- if(!bx&&!by)return null;const tx=cx+bx+.5,ty=cy+by+.5,l=Math.hypot(tx-e.x,ty-e.z)||1;return[(tx-e.x)/l,(ty-e.z)/l];}
+function flowDir(e){const W=Z.W,cx=Math.floor(e.x),cy=Math.floor(e.z),cell=cy*W+cx;
+ const ok=flowDirCache07&&FLOW===flowDirField07&&W===flowDirWidth07&&cx>=0&&cx<W&&cy>=0&&cy<Z.H&&cell<FLOW.length;
+ const word=ok?flowDirCache07[cell]:0;let code=0;
+ if(ok&&(word>>>4)===flowDirEpoch07)code=word&15;
+ else{
+  let best=FLOW?FLOW[cell]:9999;
+  for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const n=(cy+ay)*W+cx+ax;if(n<0||n>=FLOW.length)continue;if(FLOW[n]<best){best=FLOW[n];code=k+1;}}
+  if(ok)flowDirCache07[cell]=(flowDirEpoch07<<4)|code;
+ }
+ if(!code)return null;const bx=flowDX07[code-1],by=flowDZ07[code-1],tx=cx+bx+.5,ty=cy+by+.5,l=Math.hypot(tx-e.x,ty-e.z)||1;return[(tx-e.x)/l,(ty-e.z)/l];}
 
 /* ---------- enemies ---------- */
 const barGeo=new THREE.PlaneGeometry(1,.08).translate(.5,0,0),barBg=new THREE.MeshBasicMaterial({color:0x140000,depthTest:false,transparent:true,opacity:.85});

@@ -13,8 +13,8 @@ function ortam(){
 test('resim gelene kadar siluet, gelince tek kural; istek tekildir',()=>{
  const o=ortam(),p=o.G.sayfa('assets/x.png',640,640),h=o.G.kare(p,{x:64,y:0,w:64,h:64},'<svg id="sil"></svg>',{ad:'a'});
  assert.equal((h.match(/g744-b/g)||[]).length,1);assert.equal((h.match(/g744-r/g)||[]).length,1);assert(!h.includes('url('),'hazır olmayan resim istenmez');
- for(let i=0;i<20;i++)o.G.kare(p,{x:0,y:0,w:64,h:64},'');
- assert.equal(o.istek.length,1);assert.equal(o.css.length,0);
+ for(let i=0;i<1000;i++)o.G.kare(p,{x:0,y:0,w:64,h:64},'');
+ assert.equal(o.istek.length,1);assert.equal(o.css.length,0);assert.equal(o.G.isler.get("resim:assets/x.png").cb.length,1);
  o.tamam(0,640,640);assert.equal(o.css.length,1);assert.match(o.css[0],/visibility:visible/);assert.match(o.css[0],/g744-b\{display:none\}/);
  o.G.kare(p,{x:0,y:0,w:64,h:64},'');assert.equal(o.istek.length,1);
 });
@@ -24,12 +24,13 @@ test('düşen ya da yanlış boyutlu indirme artan aralıkla yenilenir, sonra du
  for(let i=0;i<5;i++){assert.equal(o.zaman.length,i+1);o.zaman[i].f();o.istek[i+1].onerror();}
  assert.deepEqual(o.zaman.map(z=>z.ms),[1500,4000,9000,20000,45000]);
  for(let i=0;i<50;i++)o.G.indir(p);assert.equal(o.istek.length,6,'kalıcı hata döngüye girmez');
- o.olay.online();assert.equal(o.istek.length,7);o.tamam(6,640,640);assert.equal(o.css.length,1);
+ assert.equal(o.G.isler.get("resim:assets/x.png").cb.length,1);o.ileri(60001);o.G.indir(p);assert.equal(o.istek.length,7);o.tamam(6,640,640);assert.equal(o.css.length,1);
 });
+test('çevrimiçi olayı kalıcı atlas hatasını da uyandırır',()=>{const o=ortam(),p=o.G.sayfa('assets/x.png',64,64);o.G.indir(p);o.istek[0].onerror();for(let i=0;i<5;i++){o.zaman[i].f();o.istek[i+1].onerror();}o.olay.online();assert.equal(o.istek.length,7);o.tamam(6,64,64);assert.equal(o.css.length,1);});
 test('SVG atlası: hata yeniden denenir, gelince siluet kapanır',()=>{
  const o=ortam(),h=o.G.svgKare('assets/ic12/sk1.webp',(u,a)=>'<svg><image'+a+' href="'+u+'"/></svg>');
  assert.match(h,/data-g744s="0"/);const hedef={getAttribute:()=>'0'};
- o.belge.error({target:hedef});assert.equal(o.istek.length,1);o.tamam(0,5,5);assert.equal(o.css.length,1);
+ for(let i=0;i<1000;i++)o.belge.error({target:hedef});assert.equal(o.istek.length,1);assert.equal(o.G.isler.get("resim:assets/ic12/sk1.webp").cb.length,1);o.tamam(0,5,5);assert.equal(o.css.length,1);
  o.belge.load({target:hedef});assert.equal(o.css.length,1);
 });
 /* ---- eşya resmi: gerçek seçiciler, sahte görünüm kayıtları ---- */

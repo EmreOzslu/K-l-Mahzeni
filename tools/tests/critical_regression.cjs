@@ -26,6 +26,15 @@ const suites = [
   game + 'settings_roundtrip_polish.cjs',
   game + 'item_integrity977.cjs',
   game + 'polish_lifecycle.cjs',
+  game + 'perf45_measure.cjs',
+  game + 'perf45_search120.cjs',
+  game + 'asset_pressure.cjs',
+  game + 'gorsel744.cjs',
+  game + 'asset_ownership.cjs',
+  game + 'perf45_sim_auto.cjs',
+  game + 'perf45_flow_cache.cjs',
+  game + 'perf45_audio_queue.cjs',
+  game + 'perf45_menu_background.cjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };
