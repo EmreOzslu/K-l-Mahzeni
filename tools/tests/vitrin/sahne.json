@@ -73,19 +73,17 @@
 ]
 },
 "h_silah": {
-"ekran": "klip",
-"sv": 30,
 "adimlar": [
 [
 "basla"
 ],
 [
 "ev",
-"return giy(4,70)"
+"return giy(2,30)"
 ],
 [
 "kat",
-2,
+3,
 7
 ],
 [
@@ -93,28 +91,16 @@
 ],
 [
 "ev",
-"ada(20)"
+"ada(20);bos();const r=genisyer();yerSil();window.dizi=(n,dx,dz,o)=>{const L=[];for(let i=0;i<n;i++){const a=i*2.4,r=.35+Math.sqrt(i)*.75;const e=dogur((o&&o.t)||['cultist','archer','knight'][i%3],dx+Math.cos(a)*r,dz+Math.sin(a)*r,Object.assign({ag:1,can:3},o||{}));if(e)L.push(e);}return L;};window.sag=()=>{temiz();P.hp=ST.maxHp;cam.zoomT=cam.zoom=window.ZM||.52;};window.H=HAMLE980;P.hm980={s:'silah',g:{silah:1,siper:1,kul:1,fener:1,ikiz:1,yuzd:1,ruh:1,ilk:1}};P.x-=3;P.face=Math.PI/2;INP.lockE=null;ada(24);gizle9(0);kam(0.1,0.5,9.5,3,1,0);KM.sabit=1;return r"
 ],
 [
 "ev",
-"window.oda=()=>{let b=null,m=-1;const W=Z.W,H=Z.H,g=Z.grid;for(let y=6;y<H-6;y++)for(let x=6;x<W-6;x++){if(g[y*W+x]!==0)continue;let r=0;ara:for(r=1;r<11;r++)for(let a=-r;a<=r;a++)for(const [i,j] of [[a,-r],[a,r],[-r,a],[r,a]]){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H||g[Y*W+X]!==0||blocked(X+.5,Y+.5,.3))break ara;}if(r>m){m=r;b=[x+.5,y+.5];}}P.x=b[0];P.z=b[1];return m;};window.dizi=(n,dx,dz,o)=>{const L=[];for(let i=0;i<n;i++){const a=i*2.4,r=.35+Math.sqrt(i)*.75;const e=dogur((o&&o.t)||['cultist','archer','knight'][i%3],dx+Math.cos(a)*r,dz+Math.sin(a)*r,Object.assign({ag:1,can:3},o||{}));if(e)L.push(e);}return L;};window.sag=()=>{temiz();P.hp=ST.maxHp;cam.zoomT=cam.zoom=window.ZM||.52;};window.H=HAMLE980;const st=document.createElement('style');st.textContent='#reh96,#dlg,.tst5,#banner,#msgs,#lootlog{visibility:hidden!important}';document.head.appendChild(st);bos();const m=oda();P.x-=2.2;P.face=0;INP.lockE=null;P.hm980={s:'silah',g:{silah:1,siper:1,kul:1,fener:1,ikiz:1,yuzd:1,ruh:1,ilk:1}};return m;"
-],
-[
-"ev",
-"ada(24);gizle9(0)"
-],
-[
-"ev",
-"kam(0.1,0.6,8.5,2.4,1,0);KM.sabit=1;return 1"
-],
-[
-"ev",
-"window.L=dizi(7,3.4,0,{don:1,can:14});P.face=Math.PI/2;P.rig.yaw.rotation.y=Math.PI/2;ada(4)"
+"window.L=dizi(8,3.6,0,{don:1,can:60});dur0(Math.PI/2);ada(4,()=>dur0(Math.PI/2))"
 ],
 [
 "klip",
-"silah0",
-6,
+"s0",
+8,
 2,
 "P.hp=ST.maxHp;P.mp=ST.maxMp",
 800
@@ -125,34 +111,22 @@
 ],
 [
 "klip",
-"silah1",
-20,
+"s1",
+18,
 2,
 "P.hp=ST.maxHp;P.mp=ST.maxMp",
 800
 ],
 [
 "ev",
-"P.busy=0;P.x=SILAH981.S.x+.9;P.z=SILAH981.S.z;useSkill(0)"
+"P.busy=0;P.x=SILAH981.S.x+6.2;P.z=SILAH981.S.z;P.face=-Math.PI/2;L.filter(e=>!e.dead).forEach((e,i)=>{e.x=SILAH981.S.x+1.1+i*.62;e.z=P.z+((i%3)-1)*.45;});ada(10,()=>dur0(-Math.PI/2))"
 ],
 [
 "klip",
-"silah2",
-10,
+"s2",
+8,
 2,
-"P.hp=ST.maxHp;P.mp=ST.maxMp",
-800
-],
-[
-"ev",
-"P.x=SILAH981.S.x+5.6;P.z=SILAH981.S.z;P.face=-Math.PI/2;L.forEach((e,i)=>{e.x=P.x-1.3-i*.5;e.z=P.z+((i%3)-1)*.7;});ada(8)"
-],
-[
-"klip",
-"silah3",
-6,
-2,
-"P.hp=ST.maxHp;P.mp=ST.maxMp",
+"P.hp=ST.maxHp;P.mp=ST.maxMp;dur0(-Math.PI/2)",
 800
 ],
 [
@@ -161,13 +135,16 @@
 ],
 [
 "klip",
-"silah4",
-28,
+"s3",
+34,
 2,
 "P.hp=ST.maxHp;P.mp=ST.maxMp",
 800
 ]
-]
+],
+"ekran": "klip",
+"sv": 30,
+"url": "&c940=0"
 },
 "h_siper": {
 "ekran": "klip",
@@ -4598,6 +4575,260 @@
 "sv": 30,
 "en": 1600,
 "kal": 93,
+"url": "&c940=0"
+},
+"h_kul": {
+"adimlar": [
+[
+"basla"
+],
+[
+"ev",
+"return giy(2,30)"
+],
+[
+"kat",
+3,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"ada(20);bos();const r=genisyer();yerSil();window.dizi=(n,dx,dz,o)=>{const L=[];for(let i=0;i<n;i++){const a=i*2.4,r=.35+Math.sqrt(i)*.75;const e=dogur((o&&o.t)||['cultist','archer','knight'][i%3],dx+Math.cos(a)*r,dz+Math.sin(a)*r,Object.assign({ag:1,can:3},o||{}));if(e)L.push(e);}return L;};window.sag=()=>{temiz();P.hp=ST.maxHp;cam.zoomT=cam.zoom=window.ZM||.52;};window.H=HAMLE980;P.hm980={s:'silah',g:{silah:1,siper:1,kul:1,fener:1,ikiz:1,yuzd:1,ruh:1,ilk:1}};P.x-=3;P.face=Math.PI/2;INP.lockE=null;ada(24);gizle9(0);kam(0.1,0.42,9,3.2,1,0);KM.sabit=1;return r"
+],
+[
+"ev",
+"window.L=dizi(9,5.2,0,{ag:1,can:40});KUL983.S.k=100;ada(6)"
+],
+[
+"klip",
+"k0",
+8,
+2,
+"P.hp=ST.maxHp;P.mp=ST.maxMp",
+800
+],
+[
+"ev",
+"INP.lockE=null;P.face=Math.PI/2;H.kullan(H.AD.kul)"
+],
+[
+"klip",
+"k1",
+46,
+2,
+"P.hp=ST.maxHp;P.mp=ST.maxMp;INP.mv.x=INP.mv.z=0",
+800
+]
+],
+"ekran": "klip",
+"sv": 30,
+"url": "&c940=0"
+},
+"h_ikiz": {
+"adimlar": [
+[
+"basla"
+],
+[
+"ev",
+"return giy(2,30)"
+],
+[
+"kat",
+3,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"ada(20);bos();const r=genisyer();yerSil();window.dizi=(n,dx,dz,o)=>{const L=[];for(let i=0;i<n;i++){const a=i*2.4,r=.35+Math.sqrt(i)*.75;const e=dogur((o&&o.t)||['cultist','archer','knight'][i%3],dx+Math.cos(a)*r,dz+Math.sin(a)*r,Object.assign({ag:1,can:3},o||{}));if(e)L.push(e);}return L;};window.sag=()=>{temiz();P.hp=ST.maxHp;cam.zoomT=cam.zoom=window.ZM||.52;};window.H=HAMLE980;P.hm980={s:'silah',g:{silah:1,siper:1,kul:1,fener:1,ikiz:1,yuzd:1,ruh:1,ilk:1}};P.x-=1.5;P.face=Math.PI/2;INP.lockE=null;ada(24);gizle9(0);kam(0.1,0.42,8.5,1.8,1,0);KM.sabit=1;return r"
+],
+[
+"ev",
+"window.L=dizi(9,2.8,0,{ag:1,can:50});ada(100,()=>dovus([0,0,1,0,2],1.7))"
+],
+[
+"ev",
+"H.kullan(H.AD.ikiz)"
+],
+[
+"klip",
+"i1",
+90,
+2,
+"P.hp=ST.maxHp;P.mp=ST.maxMp;dovus([0,0,1,0,2],1.7)",
+800
+]
+],
+"ekran": "klip",
+"sv": 30,
+"url": "&c940=0"
+},
+"h_ruh2": {
+"adimlar": [
+[
+"basla"
+],
+[
+"ev",
+"return giy(2,30)"
+],
+[
+"kat",
+3,
+7
+],
+[
+"sanal"
+],
+[
+"ev",
+"ada(20);bos();const r=genisyer();yerSil();window.dizi=(n,dx,dz,o)=>{const L=[];for(let i=0;i<n;i++){const a=i*2.4,r=.35+Math.sqrt(i)*.75;const e=dogur((o&&o.t)||['cultist','archer','knight'][i%3],dx+Math.cos(a)*r,dz+Math.sin(a)*r,Object.assign({ag:1,can:3},o||{}));if(e)L.push(e);}return L;};window.sag=()=>{temiz();P.hp=ST.maxHp;cam.zoomT=cam.zoom=window.ZM||.52;};window.H=HAMLE980;P.hm980={s:'silah',g:{silah:1,siper:1,kul:1,fener:1,ikiz:1,yuzd:1,ruh:1,ilk:1}};P.x-=1;P.face=Math.PI/2;INP.lockE=null;ada(24);gizle9(0);kam(0.15,0.42,9,1.2,1,0);KM.sabit=1;return r"
+],
+[
+"ev",
+"window.k1=dogur('knight',2.4,0,{rar:1,can:30});window.b1=dogur('cultist',-0.6,2.4,{});window.L=dizi(3,5,-3.4,{can:6,t:'cultist'});Z.sw=0;P.face=Math.PI/2;const od=ON._.die;const q=od&&od.find(h=>h.id==='qa');if(q)ON.off('die','qa');P.es=0;P.shield=0;P.hp=1;for(let i=0;i<60&&!RUH987.S.d;i++){P.ifr=0;enemyHitPlayer(k1,900,'phys','attack');}return [RUH987.S.d,P.dead]"
+],
+[
+"klip",
+"ruh1",
+44,
+2,
+"",
+800
+],
+[
+"ev",
+"P.x=k1.x+1.1;P.z=k1.z+.8;INP.lockE=k1;P.busy=0;useSkill(0)"
+],
+[
+"klip",
+"ruh2",
+12,
+2,
+"",
+800
+],
+[
+"ev",
+"P.busy=0;P.x=b1.x;k1.hp=1;useSkill(0)"
+],
+[
+"klip",
+"ruh3",
+36,
+2,
+"",
+800
+]
+],
+"ekran": "klip",
+"sv": 30,
+"url": "&c940=0"
+},
+"p_bagis2": {
+"adimlar": [
+[
+"basla"
+],
+[
+"ev",
+"return giy(4,70)"
+],
+[
+"kat",
+50,
+7
+],
+[
+"ev",
+"P.guc970=null;P.bag971=null;bossRoomEnter&&Z.lord&&bossRoomEnter(Z);1"
+],
+[
+"sanal"
+],
+[
+"ev",
+"const a=Z.arena;git(a.x,a.z+4);ada(30);window.B=Z.bossE||Z.lord.e;gizle9(0);window.ORTA=()=>{if(!KM)return;const w=B.rig.root.position;KM.sabit=1;KM.dx=KM.dz=0;KM.ox=(KM.ox||P.x)*.85+(w.x*.6+P.x*.4)*.15;KM.oz=(KM.oz||P.z)*.85+(w.z*.6+P.z*.4)*.15;};kam(.12,.42,10.5,0,1.5,0);ada(30,()=>{B.aggro=1;B.inv11=0;B.hp=B.max;for(const e of Z.enemies)if(e!==B&&!e.dead){e.dead=9;e.rig&&(e.rig.root.visible=false)};ORTA()});return [B.name,B.t]"
+],
+[
+"klip",
+"v1",
+90,
+2,
+"B.aggro=1;B.inv11=0;B.hp=B.max;for(const e of Z.enemies)if(e!==B&&!e.dead){e.dead=9;e.rig&&(e.rig.root.visible=false)};P.hp=ST.maxHp;dovus([0,0,1,0,2],2.6);ORTA()",
+960
+],
+[
+"ev",
+"ada(40,()=>{B.aggro=1;B.inv11=0;B.hp=B.max;for(const e of Z.enemies)if(e!==B&&!e.dead){e.dead=9;e.rig&&(e.rig.root.visible=false)};})"
+],
+[
+"ev",
+"kam(-.25,.3,9,0,1.7,0)"
+],
+[
+"klip",
+"v2",
+90,
+2,
+"B.aggro=1;B.inv11=0;B.hp=B.max;for(const e of Z.enemies)if(e!==B&&!e.dead){e.dead=9;e.rig&&(e.rig.root.visible=false)};P.hp=ST.maxHp;dovus([0,3,0,1,0,2],2.6);ORTA()",
+960
+],
+[
+"ev",
+"for(let i=0;i<3;i++){kamB(B,[.2,-.3,.5][i],.14,7.5,2);}ada(3,()=>{B.aggro=1;B.inv11=0;B.hp=B.max;for(const e of Z.enemies)if(e!==B&&!e.dead){e.dead=9;e.rig&&(e.rig.root.visible=false)};})"
+],
+[
+"kare",
+"yuz"
+],
+[
+"ev",
+"const e=B;for(const q of Z.enemies)if(q!==e){q.dead=9;q.rig&&(q.rig.root.visible=false)}e.inv11=0;e.shieldT=0;e.act=null;e.hp=-5;ada(100,()=>{for(const q of Z.enemies)if(q!==e){q.dead=9;q.rig&&(q.rig.root.visible=false)}const D=BAG971.S.d;if(D){const w=D.e.rig.root.position;P.x=w.x+2.1;P.z=w.z+.9;P.face=Math.atan2(w.x-P.x,w.z-P.z);INP.mv.x=INP.mv.z=0}});window.D=BAG971.S.d&&BAG971.S.d.e||e;const w=D.rig.root.position;return [D===e,D.x,D.z,w.x,w.z,P.x,P.z]"
+],
+[
+"ev",
+"kamB(D,.45,.24,6.4,1.2);KM.ox+=.8;ada(2)"
+],
+[
+"kare",
+"diz0"
+],
+[
+"ev",
+"kamB(D,-.3,.2,6,1.2);KM.ox+=.8;ada(2)"
+],
+[
+"kare",
+"diz1"
+],
+[
+"ev",
+"kamB(D,.1,.45,8,1);KM.ox+=.8;ada(2)"
+],
+[
+"kare",
+"diz2"
+],
+[
+"ev",
+"ada(60);kamB(D,.3,.22,6.4,1.2);KM.ox+=.8;ada(2)"
+],
+[
+"kare",
+"diz3"
+]
+],
+"ekran": "klip",
+"sv": 60,
+"en": 1120,
+"kal": 90,
 "url": "&c940=0"
 }
 }
