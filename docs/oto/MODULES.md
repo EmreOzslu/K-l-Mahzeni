@@ -717,7 +717,7 @@
 | `x/695_silah_ocagi.js` | 695 · Silah ocağı: şövalye ile cadının elindeki silah baştan dövülür. Yedi tür (kılıç, iki elli, balta, gürz, asa, değnek, küre) × | 18 |
 | `x/696_suret.js` | 696 · Suret: Tanrı Çağrısı ölçeri dolunca şövalye Kül Devi'ne, cadı Fırtına Ecesi'ne dönüşür (12 sn). | 15 |
 | `x/697_islak_tas.js` | 697 · Islak taş ve yaşayan Kül Kuyusu. | 9 |
-| `x/698_canli_menu.js` | 698 · Canlı menü: giriş ekranındaki sabit resmin yerinde yaşayan bir sahne. Seçili kahraman uçurumun kenarında, yüzü bize dönük, dev ay başının ardında hale gibi; | 27 |
+| `x/698_canli_menu.js` | 698 · Canlı menü: giriş ekranındaki sabit resmin yerinde yaşayan bir sahne. Seçili kahraman uçurumun kenarında, yüzü bize dönük, dev ay başının ardında hale gibi; | 35 |
 | `x/699_panel_sira.js` | 699 · Panel sırası: aynı anda iki seçim penceresi üst üste binmez. Üstte bir pencere (.modal) varken ruh seçimi sırasını bekler. | 0 |
 | `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 4 |
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 3 |
@@ -750,7 +750,7 @@
 | `x/732_haftalik_yasa.js` | 732 · V9-B22 · Haftalık yasa: hafta boyunca herkes için aynı üç kat, aynı iki lanet, tek deneme, tek ödül. | 9 |
 | `x/733_saglam_parti.js` | 733 · V9-B23 · Sağlam parti. | 15 |
 | `x/734_pazar.js` | 734 · V9-B24 · Pazar: oyuncular arası ilan. Hesap gerekir; işlem Firestore'da bölünmez (tek commit, koşullu yazma). | 10 |
-| `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 11 |
+| `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 12 |
 | `x/736_diyar_muzigi.js` | 736 · V9-B26 · Diyar müziği: beş diyarın kendi tonu ve temposu, her birinde üç katman (sakin, gerilim, dövüş); Vorh, bölüm muhafızı ve lordlar için ayrı tema. | 5 |
 | `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 8 |
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 464 |
@@ -897,7 +897,7 @@
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
 | `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 32 |
-| `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 6 |
+| `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 7 |
 | `x/1050_cihaz_raporu.js` | V10 C1 — opt-in 15 s device report. X632 is the sole sampler; no frame hook, | 9 |
 | `x/1070_sefer.js` | D1 · One tutor, real contacts, optional practice. No simulated input or progress. | 3 |
 | `x/1071_dinle.js` | D2–4. 738 owns local narration, 965 owns spatial alerts. No remote speech. | 3 |

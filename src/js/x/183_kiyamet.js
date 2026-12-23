@@ -1,6 +1,6 @@
 /* Tekli ve çift ekipman · tek giydirme kancası. İsim, özellik ve kayıt üretilmez.
    Eşyanın sabit taban adı + nadirliği görünümü seçer; karışık çiftler de bağımsızdır. */
-let hazirla183=null;
+let hazirla183=null,giysi183=null;
 {
  const previous=eq170,gear183=Object.create(null);
  function pair183(prefix,url,armor,helm,min,max,cls='sovalye',strict=false){
@@ -105,6 +105,12 @@ let hazirla183=null;
   if(!L.length){cb();return;}
   let n=L.length,t=0;const son=()=>{if(t===-1)return;clearTimeout(t);t=-1;cb();};
   t=setTimeout(son,2500);for(const p of L)indir183(p,()=>{if(!--n)son();});
+ };
+ /* 698 menüsü: kayıttaki eşyanın oyundaki modeli; yoldaysa inince cb çağrılır */
+ giysi183=function(cls,eq,body,head,cb){
+  const s=gear183[cls],o={};if(!s||!body||!head)return o;
+  for(const y of ['armor','helm']){const pack=paket183(s[y],eq[y]);if(!pack||pack.bad)continue;if(!pack.ready){if(pack.asset)kur183(pack,y==='armor'?body:head);else indir183(pack,cb);}if(pack.ready)o[y]=pack.ready;}
+  return o;
  };
  eq170=function(r,K){
   const result=previous(r,K);

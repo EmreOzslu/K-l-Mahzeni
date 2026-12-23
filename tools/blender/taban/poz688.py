@@ -12,12 +12,12 @@ def cerceve(f,k):f=unit(f);k=unit(np.asarray(k)-f*np.dot(k,f));return R.from_mat
 E=lambda y=0,x=0,z=0:R.from_euler('YXZ',[y,x,z],degrees=True)
 # tut: silahın avuçtaki noktası · f: parmak yönü · yk: silah başparmak (1) ya da serçe (-1) yanından çıkar · dir: dirseğin baktığı yön
 POZ=dict(
- sovalye=dict(sk=SV,kalca=E(0,0,-1.5),govde=E(3,-3,1),bas=E(10,7,-2),
+ sovalye=dict(sk=SV,kalca=E(0,0,-1.5),govde=E(3,-3,1),bas=E(5,1,-1),
   th=dict(l=(.24,-.96,.12),r=(-.24,-.96,.06)),ca=dict(l=(.10,-.98,-.14),r=(-.10,-.98,-.12)),ay=dict(l=22,r=-22),silah=(0,-1,.05),tut=(-.015,1.12,.40),
   el=dict(r=dict(o=(0,0,0),f=(.70,0,.72),yk=-1,dir=(-1,-.35,-.25)),l=dict(o=(.012,.085,-.004),f=(-.70,0,.72),yk=-1,dir=(1,-.35,-.25)))),
- cadi=dict(sk=CD,kalca=E(-8,0,5),govde=E(4,-3,-4),bas=E(12,3,5),
-  th=dict(l=(.17,-.96,.20),r=(-.06,-.99,.02)),ca=dict(l=(.02,-.98,-.20),r=(-.04,-.99,-.10)),ay=dict(l=20,r=-14),silah=(-.05,.99,.06),tut=(-.27,1.10,.30),
-  el=dict(r=dict(o=(0,0,0),f=(.25,0,.95),yk=1,dir=(-.7,-1,-.4)),l=dict(avuc=(.255,1.17,.30),f=(.10,.15,1),n=(-.1,1,-.1),dir=(.7,-1,-.3)))))
+ cadi=dict(sk=CD,kalca=E(-16,0,8),govde=E(10,-6,-6),bas=E(-4,-4,5),
+  th=dict(l=(-.06,-.93,.33),r=(-.05,-1,.0)),ca=dict(l=(-.05,-.97,-.16),r=(.03,-.99,-.12)),ay=dict(l=10,r=-32),silah=(-.10,.99,.06),tut=(-.225,1.13,.31),
+  el=dict(r=dict(o=(0,0,0),f=(.45,0,.9),yk=1,dir=(-1,-.5,-.6)),l=dict(avuc=(.315,1.37,.27),f=(.30,.55,.78),n=(-.35,.85,-.35),dir=(.55,-1,-.1)))))
 def coz(p):
     sk=p['sk'];pos,bind,par=sk.skeleton();bind={k:R.from_quat(v.as_quat()) for k,v in bind.items()};B=sk.BONES;W={par['pelvis']:bind[par['pelvis']]};G={}
     def koy(n,g):G[n]=g;W[n]=g*bind[n]
