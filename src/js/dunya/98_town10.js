@@ -40,7 +40,7 @@ const QG10={
  mira:{n:'Yaralı İzci Myrwen',sub:'Kervan Kapısı',col:0x3a4a2a,skin:0xc89a78,hood:0x2e3a22,x:54,y:22,need:p=>3,goal:'yeni kat in (keşif)',ev:'floor',
   intro:['Keşif ekibim mahzende kayboldu. İzlerini sürmem lazım ama bu bacakla olmaz. Aşağıya in, gördüklerini anlat.'],run:['Her kat bir iz. Devam et.'],end:['Bu izler… ekibimden biri hâlâ yaşıyor olabilir. Teşekkürler.']}};
 function tq10(){if(!P.tq10)P.tq10={};for(const k in QG10)if(!P.tq10[k])P.tq10[k]={s:0,c:0,n:0};return P.tq10;}
-function qgReward10(k){const q=tq10()[k];const g=Math.round((80+P.lvl*30)*(1+q.n*.15)*(k==='ilyas'?1.8:1));P.gold+=g;try{dropItem(makeGear(Math.max(2,P.lvl),2),P.x+R(-.8,.8),P.z+1);}catch(e){}msg(`<span style="color:#ffe0a8">${QG10[k].n}: +${g} altın</span>`);try{sfx('uiOk');}catch(e){}}
+function qgReward10(k){const q=tq10()[k];const g=Math.round((80+P.lvl*30)*(1+Math.min(20,q.n)*.15)*(k==='ilyas'?1.8:1));P.gold+=g;try{dropItem(makeGear(Math.max(2,P.lvl),2),P.x+R(-.8,.8),P.z+1);}catch(e){}msg(`<span style="color:#ffe0a8">${QG10[k].n}: +${g} altın</span>`);try{sfx('uiOk');}catch(e){}}
 function qgTalk10(k){const Q=QG10[k],q=tq10()[k];
  if(q.s===0){q.s=1;q.c=0;say(Q.n,Q.intro.concat([`Görev: ${Q.need(q)} ${Q.goal}.`]),'#e8c890');}
  else if(q.s===1)say(Q.n,[Q.run[0]+` (${q.c}/${Q.need(q)})`],'#e8c890');
@@ -48,7 +48,7 @@ function qgTalk10(k){const Q=QG10[k],q=tq10()[k];
  qgIcons10();try{save();}catch(e){}}
 function qgEvent10(ev,n){if(!P)return;const T=tq10();for(const k in QG10){const Q=QG10[k],q=T[k];if(q.s!==1||Q.ev!==ev)continue;q.c+=n||1;if(q.c>=Q.need(q)){q.s=2;msg(`<span style="color:#7fe0ff">${Q.n}: görev tamam · Kül Kalesi'ne dön</span>`);}}qgIcons10();}
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&Z&&Z.kind!=='town'&&!e.pvp){if(e.boss||e.lord)qgEvent10('boss');else if((e.rar||0)>=1)qgEvent10('elite');}}catch(x){}return r;};}
-{const _ef=enterFloor;enterFloor=function(f){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b&&Z&&Z.kind==='dungeon')qgEvent10('floor');}catch(e){}return r;};}
+{const _ef=enterFloor;enterFloor=function(f){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b&&Z&&Z.kind==='dungeon'&&kesif996(Z.floor))qgEvent10('floor');}catch(e){}return r;};}
 const QIC10={};
 function qIcon10(s){const k=s===0?'n':s===1?'p':'d';if(QIC10[k])return QIC10[k];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='bold 54px Cinzel, Georgia, serif';x.textAlign='center';x.textBaseline='middle';
  x.lineWidth=7;x.strokeStyle='rgba(0,0,0,.85)';const t=s===0?'!':'?';x.strokeText(t,32,35);x.fillStyle=s===0?'#ffd040':s===1?'#c8c8d0':'#7fe0ff';x.fillText(t,32,35);

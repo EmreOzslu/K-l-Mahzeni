@@ -20,4 +20,14 @@ A(g[0]>2&&g[0]<=8*2.2*1.1&&g[1]===0,`gerçek vuruşta bütün fırsatlar (kritik
 /* takvim */
 let mx=0,kal={};for(const f of [33,38,48]){await S.kat(f,f*131+5);const r=J(`JSON.stringify([new Set(Z.inter.filter(i=>!i.used&&TEMPO995.MEY.includes(i.kind)).map(i=>i.kind)).size,new Set(Z.inter.filter(i=>!i.used&&TEMPO995.PAZ.includes(i.kind)).map(i=>i.kind)).size,Z.inter.some(i=>i.kind==='portal'||i.pk),Z.tempo995])`);mx=Math.max(mx,r[0]*10+r[1]);A(r[0]<=(r[3]&&r[3].buyuk?1:2)&&r[1]<=3&&r[2],`${f}. kat: ${r[0]} meydan, ${r[1]} pazarlık, çıkış yerinde`);}
 await S.kat(2,7);A(!ev('Z.tempo995'),'elle kurulu kat dokunulmadı');
+/* 996 · bedava altın döngüleri */
+ev("P.maxFloor=50;P.gold=1e7;P.vlt80={s:0,f:0};1");const gel=ev('PARA728.gelir(10)');
+A(ev('bahis996(.2,1,10)')===gel&&ev('(P.gold=500,bahis996(.2,1,10))')===100,`bahis tavanı: 10 milyonluk keseden ${gel}, 500'lük keseden 100`);
+const kasa=async(L,V)=>{ev(`P.gold=1000;P.vlt80=${JSON.stringify(V)};1`);for(const f of L){if(f)await S.kat(f,f*17+3);else{ev('switchZone(TOWN,{x:TOWN.start.x,z:TOWN.start.z});1');await S.kos(300);}}return ev('P.vlt80.s');};
+A(await kasa([5,0,10],{s:100,f:10,y:0,l:5})===100,'kasa: kafesle atlayınca kazanmaz');
+A(await kasa([5,6,7,8,9,10],{s:100,f:10,y:0,l:5})===0,'kasa: yürüyerek inen kazanır');
+A(await kasa([10],{s:100,f:10})===0,'kasa: süren eski bahis eski kuralla biter');
+await S.kat(8,55);const n=ev('Z.zar996');A(n>5&&ev('zar996(Z)')===true,'zar: dolu katta atılır');ev('let k9=0;for(const e of Z.enemies)if(k9++<Z.enemies.length*.7)e.dead=1;1');A(ev('zar996(Z)')===false,'zar: iş bitmişken atılmaz');
+ev("tq10().mira={s:1,c:0,n:0};1");A(ev('kesif996(45)')&&!ev('(tq10().mira.c=1,kesif996(45))')&&!ev('kesif996(1)')&&ev('(tq10().mira.c=1,kesif996(46))'),'keşif: ayrı ve derin kat sayılır');
+ev('P.dead=false;1');
 A(!S.err.length,'hata yok '+S.err.slice(0,2));A(!S.warn.some(w=>/^99[45]/.test(w)),'uyarı yok');process.exit();})();
