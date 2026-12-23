@@ -87,8 +87,6 @@ if SAHNE=='kirilim':
     R['tam']=fn("return OL(5)")
     for ad,a,b_ in(('831 gölge',"GLG831.dur=1","GLG831.dur=0"),('832 uçurum',"GIZ(/832/,false)","GIZ(/832/,true)"),('833 ateş',"GIZ(/833/,false)","GIZ(/833/,true)"),('834 mimari',"GIZ(/834/,false)","GIZ(/834/,true)"),('835 iz',"IZ835.dur=1","IZ835.dur=0")):
         R[ad+' yok']=fn(a+";OL(1);const r=OL(5);"+b_+";return r")
-    fn("window.PIK=()=>{render();const g=renderer.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,b=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,b);return b;};return 1")
-    R['sıra']=fn("const a=PIK();SIRA843.ac(0);const b=PIK(),c=PIK();OL(1);const t=OL(5);SIRA843.ac(1);const f=(p,q)=>{let n=0;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2])>24)n++;return +(100*n/(p.length/4)).toFixed(3);};return{parca:SIRA843.S.say,sirasiz_ms:t,fark_yuzde:f(a,b),kendi_farki:f(b,c)}")
     R['tam2']=fn("return OL(5)");R['hepsi yok']=fn("GLG831.dur=IZ835.dur=1;GIZ(/83[234]/,false);OL(1);return OL(5)");print('KIRILIM',json.dumps(R,ensure_ascii=False),flush=True)
 if SAHNE=='isin':
     # ekrandaki noktalarda ne çizili: yukarıdan ışın + ekran ışını
@@ -143,10 +141,10 @@ if SAHNE=='vorh':
 if SAHNE=='arenayuk':
     # patron arenasında parça parça çizim süresi (çöküş bitmiş, 2. evre)
     kat_git(katlar[0]);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+4.5);return 1"%json.dumps(LOAD))
-    ev("adim(60,()=>{temiz();tam();if(Z.bossE&&!Z.bossE.aggro)Z.bossE.aggro=1;});Z.bossE&&(Z.bossE.hp=Z.bossE.max*.6);adim(190,()=>{temiz();tam();if(Z.bossE)Z.bossE.hp=Math.max(Z.bossE.hp,Z.bossE.max*.55);});1")
+    ev("adim(60,()=>{temiz();tam();if(Z.bossE&&!Z.bossE.aggro)Z.bossE.aggro=1;});Z.bossE&&(Z.bossE.hp=Z.bossE.max*.6);adim(290,()=>{temiz();tam();if(Z.bossE)Z.bossE.hp=Math.max(Z.bossE.hp,Z.bossE.max*.55);});1")
     fn("window.OL=(n)=>{const gl=renderer.getContext(),b=new Uint8Array(4),T=[];for(let i=0;i<n;i++){const t=performance.now0();render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);T.push(performance.now0()-t);}T.sort((x,y)=>x-y);return +T[n>>1].toFixed(0);};window.GIZ=(re,v)=>{for(const o of Z.group.children)if(re.test(o.name||'')){if(!v){o.g9=o.visible;o.visible=false;}else if(o.g9!=null){o.visible=o.g9;o.g9=null;}}};OL(2);return 1")
     R={'tam':fn("return OL(5)"),'bilgi':fn("render();const i=renderer.info.render;return[i.calls,i.triangles]")}
-    for ad,a,b_ in (('831',"GLG831.dur=1","GLG831.dur=0"),('832',"GIZ(/832/,false)","GIZ(/832/,true)"),('834',"GIZ(/834/,false)","GIZ(/834/,true)"),('835',"IZ835.dur=1","IZ835.dur=0"),('838',"GIZ(/838/,false)","GIZ(/838/,true)")):
+    for ad,a,b_ in (('831',"GLG831.dur=1","GLG831.dur=0"),('832',"GIZ(/832/,false)","GIZ(/832/,true)"),('834',"GIZ(/834/,false)","GIZ(/834/,true)"),('835',"IZ835.dur=1","IZ835.dur=0"),('çit',"GIZ(/muhur838/,false)","GIZ(/muhur838/,true)"),('etek838',"GIZ(/etek838/,false)","GIZ(/etek838/,true)"),('taş',"GIZ(/kopan838/,false)","GIZ(/kopan838/,true)")):
         R[ad+' yok']=fn(a+";OL(1);const r=OL(4);"+b_+";return r")
     R['hepsi yok']=fn("GLG831.dur=IZ835.dur=1;GIZ(/83[2348]/,false);OL(1);return OL(4)");print('ARENAYÜK',json.dumps(R,ensure_ascii=False),flush=True)
 if SAHNE=='yonetici':
@@ -161,3 +159,16 @@ if SAHNE=='yonetici':
         for i in range(n):
             ev(f"yur({int(round(410/ms))},{ms});1");t+=.41;pg.wait_for_timeout(430)
             if i<14 or i%6==5: print(f'  {t:.1f}',json.dumps(fn(durum)),flush=True)
+
+if SAHNE=='tara':
+    # hangi katman ne kadar çizim süresi yiyor: ad ya da geometri+malzeme kümeleri tek tek gizlenir
+    kat_git(katlar[0])
+    if katlar[0]==50: ev("git(Z.arena.x,Z.arena.z+4.5);adim(60,()=>{temiz();tam();if(Z.bossE&&!Z.bossE.aggro)Z.bossE.aggro=1;});Z.bossE&&(Z.bossE.hp=Z.bossE.max*.6);adim(290,()=>{temiz();tam();if(Z.bossE)Z.bossE.hp=Math.max(Z.bossE.hp,Z.bossE.max*.55);});1")
+    else: fn("bos();genis();git(orta[0],orta[1]);adim(40,()=>temiz());return 1")
+    fn("""window.OL=(n)=>{const gl=renderer.getContext(),b=new Uint8Array(4);let m=1e9;for(let i=0;i<n;i++){const t=performance.now0();render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);m=Math.min(m,performance.now0()-t);}return Math.round(m);};
+     window.KUM=new Map();const M=actMats(Z.act),ad=o=>{const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m)return null;const k=M.floor.includes(m)?'zemin':m===M.wall?'duvar':m===M.cap?'duvarüstü':'';return (o.name||k||(o.geometry&&o.geometry.type)+'/'+m.type)+(m.transparent?' s':'')+(o.isInstancedMesh?' i':'');};
+     scene.traverseVisible(o=>{if(!(o.isMesh||o.isPoints||o.isSprite))return;let q=o,r='';while(q){if(q===P.rig.root)r='oyuncu';for(const e of Z.enemies)if(e.rig&&q===e.rig.root)r='düşmanlar';q=q.parent;}const k=r||ad(o);if(!KUM.has(k))KUM.set(k,[]);KUM.get(k).push(o);});OL(2);return 1""")
+    T0=fn("return OL(3)");L=fn("return [...KUM.keys()]");O=[]
+    for i,k in enumerate(L):
+        O.append((T0-fn(f"const L=KUM.get({json.dumps(k)});for(const o of L)o.layers.disableAll();const t=OL(2);for(const o of L)o.layers.enable(0);return t"),k,fn(f"return KUM.get({json.dumps(k)}).length")))
+    print('TARA',katlar[0],'toplam',T0,'son',fn("return OL(2)"),json.dumps(sorted(O,reverse=True)[:22],ensure_ascii=False),flush=True)
