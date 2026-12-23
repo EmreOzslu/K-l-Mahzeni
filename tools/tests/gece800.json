@@ -1,5 +1,386 @@
 {
-"ab": {
+"s1": {
+"ekran": "tel",
+"dur": 800,
+"adimlar": [
+[
+"yeniden",
+""
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"tam1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"tam1d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c812=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"b812",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"b812d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c811=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"h811",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"h811d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c800=0&c804=0&c806=0&c807=0&c810=0&c811=0&c812=0&c813=0&c814=0&c815=0&c816=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"K",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"Kd",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+]
+]
+},
+"s2": {
+"ekran": "tel",
+"dur": 800,
+"adimlar": [
+[
+"yeniden",
+""
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"tam2",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"tam2d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c804=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"n804",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"n804d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c807=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"s807",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"s807d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c814=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"y814",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"y814d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+""
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"tam3",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"tam3d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+]
+]
+},
+"s3": {
 "ekran": "tel",
 "dur": 800,
 "adimlar": [
@@ -12,7 +393,7 @@
 ],
 [
 "ev",
-"window.t9=Date.now();__tohum(87109)"
+"window.t9=Date.now();__tohum(7919)"
 ],
 [
 "kat",
@@ -28,7 +409,7 @@
 ],
 [
 "ev",
-"__tohum(1152019)"
+"__tohum(104729)"
 ],
 [
 "adim",
@@ -36,13 +417,13 @@
 ],
 [
 "olc",
-"K1",
+"K",
 "const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
 "olc",
-"K1d",
-"const H={};scene.traverse(m=>{if((m.isMesh||m.isPoints||m.isSprite)&&m.visible){let q=m,v=1;while(q){if(!q.visible){v=0;break;}q=q.parent;}if(v){const k=m.name||[].concat(m.material)[0].type;H[k]=(H[k]||0)+1;}}});return [Object.values(H).reduce((a,b)=>a+b,0),typeof WX!=='undefined'?JSON.stringify(WX).slice(0,80):'',Z.hava||Z.wx||'',document.querySelectorAll('canvas').length,PA.n||0,PN.n||0,renderer.info.programs.length,Object.entries(H).sort((a,b)=>b[1]-a[1]).slice(0,14)]"
+"Kd",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
 ],
 [
 "yeniden",
@@ -53,7 +434,7 @@
 ],
 [
 "ev",
-"window.t9=Date.now();__tohum(87109)"
+"window.t9=Date.now();__tohum(7919)"
 ],
 [
 "kat",
@@ -69,7 +450,7 @@
 ],
 [
 "ev",
-"__tohum(1152019)"
+"__tohum(104729)"
 ],
 [
 "adim",
@@ -77,13 +458,95 @@
 ],
 [
 "olc",
-"A1",
+"tam4",
 "const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
 "olc",
-"A1d",
-"const H={};scene.traverse(m=>{if((m.isMesh||m.isPoints||m.isSprite)&&m.visible){let q=m,v=1;while(q){if(!q.visible){v=0;break;}q=q.parent;}if(v){const k=m.name||[].concat(m.material)[0].type;H[k]=(H[k]||0)+1;}}});return [Object.values(H).reduce((a,b)=>a+b,0),typeof WX!=='undefined'?JSON.stringify(WX).slice(0,80):'',Z.hava||Z.wx||'',document.querySelectorAll('canvas').length,PA.n||0,PN.n||0,renderer.info.programs.length,Object.entries(H).sort((a,b)=>b[1]-a[1]).slice(0,14)]"
+"tam4d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c815=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"a815",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"a815d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
+],
+[
+"yeniden",
+"&c813=0&c816=0&c806=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now();__tohum(7919)"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"ev",
+"__tohum(104729)"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"d813",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"olc",
+"d813d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
 ],
 [
 "yeniden",
@@ -94,7 +557,7 @@
 ],
 [
 "ev",
-"window.t9=Date.now();__tohum(95028)"
+"window.t9=Date.now();__tohum(7919)"
 ],
 [
 "kat",
@@ -110,7 +573,7 @@
 ],
 [
 "ev",
-"__tohum(1256748)"
+"__tohum(104729)"
 ],
 [
 "adim",
@@ -118,161 +581,13 @@
 ],
 [
 "olc",
-"K2",
+"K5",
 "const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
 "olc",
-"K2d",
-"const H={};scene.traverse(m=>{if((m.isMesh||m.isPoints||m.isSprite)&&m.visible){let q=m,v=1;while(q){if(!q.visible){v=0;break;}q=q.parent;}if(v){const k=m.name||[].concat(m.material)[0].type;H[k]=(H[k]||0)+1;}}});return [Object.values(H).reduce((a,b)=>a+b,0),typeof WX!=='undefined'?JSON.stringify(WX).slice(0,80):'',Z.hava||Z.wx||'',document.querySelectorAll('canvas').length,PA.n||0,PN.n||0,renderer.info.programs.length,Object.entries(H).sort((a,b)=>b[1]-a[1]).slice(0,14)]"
-],
-[
-"yeniden",
-""
-],
-[
-"basla"
-],
-[
-"ev",
-"window.t9=Date.now();__tohum(95028)"
-],
-[
-"kat",
-1,
-7
-],
-[
-"ev",
-"return ['yuk',Date.now()-t9]"
-],
-[
-"sanal"
-],
-[
-"ev",
-"__tohum(1256748)"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"A2",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-],
-[
-"olc",
-"A2d",
-"const H={};scene.traverse(m=>{if((m.isMesh||m.isPoints||m.isSprite)&&m.visible){let q=m,v=1;while(q){if(!q.visible){v=0;break;}q=q.parent;}if(v){const k=m.name||[].concat(m.material)[0].type;H[k]=(H[k]||0)+1;}}});return [Object.values(H).reduce((a,b)=>a+b,0),typeof WX!=='undefined'?JSON.stringify(WX).slice(0,80):'',Z.hava||Z.wx||'',document.querySelectorAll('canvas').length,PA.n||0,PN.n||0,renderer.info.programs.length,Object.entries(H).sort((a,b)=>b[1]-a[1]).slice(0,14)]"
-],
-[
-"yeniden",
-"&c800=0&c804=0&c806=0&c807=0&c810=0&c811=0&c812=0&c813=0&c814=0&c815=0&c816=0"
-],
-[
-"basla"
-],
-[
-"ev",
-"window.t9=Date.now();__tohum(102947)"
-],
-[
-"kat",
-1,
-7
-],
-[
-"ev",
-"return ['yuk',Date.now()-t9]"
-],
-[
-"sanal"
-],
-[
-"ev",
-"__tohum(1361477)"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"K3",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-],
-[
-"olc",
-"K3d",
-"const H={};scene.traverse(m=>{if((m.isMesh||m.isPoints||m.isSprite)&&m.visible){let q=m,v=1;while(q){if(!q.visible){v=0;break;}q=q.parent;}if(v){const k=m.name||[].concat(m.material)[0].type;H[k]=(H[k]||0)+1;}}});return [Object.values(H).reduce((a,b)=>a+b,0),typeof WX!=='undefined'?JSON.stringify(WX).slice(0,80):'',Z.hava||Z.wx||'',document.querySelectorAll('canvas').length,PA.n||0,PN.n||0,renderer.info.programs.length,Object.entries(H).sort((a,b)=>b[1]-a[1]).slice(0,14)]"
-],
-[
-"yeniden",
-""
-],
-[
-"basla"
-],
-[
-"ev",
-"window.t9=Date.now();__tohum(102947)"
-],
-[
-"kat",
-1,
-7
-],
-[
-"ev",
-"return ['yuk',Date.now()-t9]"
-],
-[
-"sanal"
-],
-[
-"ev",
-"__tohum(1361477)"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"A3",
-"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
-],
-[
-"olc",
-"A3d",
-"const H={};scene.traverse(m=>{if((m.isMesh||m.isPoints||m.isSprite)&&m.visible){let q=m,v=1;while(q){if(!q.visible){v=0;break;}q=q.parent;}if(v){const k=m.name||[].concat(m.material)[0].type;H[k]=(H[k]||0)+1;}}});return [Object.values(H).reduce((a,b)=>a+b,0),typeof WX!=='undefined'?JSON.stringify(WX).slice(0,80):'',Z.hava||Z.wx||'',document.querySelectorAll('canvas').length,PA.n||0,PN.n||0,renderer.info.programs.length,Object.entries(H).sort((a,b)=>b[1]-a[1]).slice(0,14)]"
-]
-]
-},
-"ob": {
-"ekran": "tel",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-1,
-7
-],
-[
-"sanal"
-],
-[
-"adim",
-60
-],
-[
-"olc",
-"obj",
-"const g=renderer.getContext(),b=new Uint8Array(4);const ol=()=>{const L=[];for(let i=0;i<4;i++){const t=performance.now0();render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);return Math.round(L[1]);};\nconst o=[];const T=['bocek812','yay814','hatira811','kesik806'];const M={};scene.traverse(m=>{if((m.isMesh||m.isPoints)&&m.visible){let q=m;while(q&&!q.name)q=q.parent;const k=(q&&q.name)||m.geometry.type+'/'+[].concat(m.material)[0].type;(M[k]=M[k]||[]).push(m);}});o.push(['tam',ol()]);\nconst K=Object.keys(M).sort((a,b)=>M[b].length-M[a].length);const T0=Date.now();for(const k of K){if(!/8(0|1)\\d$|812|83\\d|69\\d|Shader|Plane/.test(k))continue;if(Date.now()-T0>420000)break;M[k].forEach(m=>m.visible=false);o.push([k.slice(0,34),M[k].length,ol()]);M[k].forEach(m=>m.visible=true);}\no.push(['tam',ol()]);return o;"
+"K5d",
+"return [renderer.getPixelRatio(),renderer.domElement.width,renderer.domElement.height,!!composer,FGOV.lv,renderer.info.programs.length,Z.hava||'',Object.keys(Z).filter(k=>/wx|hava|yag/i.test(k)).map(k=>k+':'+String(Z[k]).slice(0,20)),scene.children.length]"
 ]
 ]
 }
