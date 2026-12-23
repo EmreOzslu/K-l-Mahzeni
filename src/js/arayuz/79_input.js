@@ -5,8 +5,8 @@ const IN9={ptr:new Set(),last:0};
 const inputHoldKeys9=['Space','Digit1','Digit2','Digit3','Digit4'];
 function relAll9(why,touchOnly=false){try{for(let i=0;i<INP.hold.length;i++){
  // All-fingers-up must not cancel a live keyboard or gamepad hold.
- if(!touchOnly||!INP.pad&&!INP.keys?.[inputHoldKeys9[i]])INP.hold[i]=false;
- }for(let i=0;i<5;i++){const b=$('#s'+i);if(b)b.classList.remove('on');}
+ if(!touchOnly||!padHeld11(i)&&!INP.keys?.[inputHoldKeys9[i]])INP.hold[i]=false;
+ }for(let i=0;i<5;i++){const b=$('#s'+i);if(b&&!INP.hold[i])b.classList.remove('on');}
  if(INP.joy){INP.joy=null;const j=$('#joy');if(j)j.style.display='none';}if(typeof AIMO!=='undefined'&&AIMO.i>=0){clearTimeout(AIMO.t);if(AIMO.on)try{aimShow(false);}catch(e){}AIMO.on=false;AIMO.i=-1;AIMO.fire=false;}
  if(!touchOnly){INP.mDown=false;INP.rDown=false;INP.forceAtk=false;}}catch(e){}}
 // A context interruption invalidates held input, not the character or casts
@@ -15,7 +15,8 @@ function resetTransient9(reason){
  relAll9(reason);
  IN9.ptr.clear();INP.keys={};
  INP.mv.x=INP.mv.z=0;INP.auto0=false;INP.lockE=null;
- INP.pad=null;INP.padAim=false;CLK.kind=null;
+ if(PAD.idx>=0||PAD.active||PAD.on)padRelease11();
+ INP.pad=null;if(INP.padAim)INP.mAim=false;INP.padAim=false;CLK.kind=null;
 }
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')IN9.ptr.add(e.pointerId);IN9.last=performance.now();},true);
 const up9=e=>{IN9.ptr.delete(e.pointerId);};addEventListener('pointerup',up9,true);addEventListener('pointercancel',up9,true);
@@ -37,6 +38,13 @@ addEventListener('pagehide',()=>resetTransient9('pagehide'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTransient9('hidden');});
 document.addEventListener('fullscreenchange',()=>resetTransient9('fs'));
 addEventListener('orientationchange',()=>resetTransient9('rot'));
+// KEYG28 intentionally suppresses window-level key events from text fields.
+// A key released while typing would otherwise stay held after leaving the field.
+document.addEventListener('focusin',e=>{if(!edit28(e.target))return;
+ const k=INP.keys;if(!k||!Object.values(k).some(Boolean))return;
+ for(let i=0;i<5;i++)if(k[inputHoldKeys9[i]]&&!padHeld11(i))INP.hold[i]=false;
+ INP.keys={};if(!INP.joy&&!INP.pad)INP.mv.x=INP.mv.z=0;
+},true);
 /* düğmelerde pointer capture: parmak kaysa da bırakma olayı aynı düğmeye gelir */
 for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){const b=document.getElementById(id);if(!b)continue;b.style.touchAction='none';
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;try{b.setPointerCapture(e.pointerId);}catch(x){}},{capture:true});}
@@ -51,7 +59,7 @@ t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&INP.joy?.id===e
  // Losing the movement finger's capture can precede or replace pointerup/cancel.
  // Do not release a second finger's skill/interact button, or a newer joystick.
  t.addEventListener('lostpointercapture',e=>{if(e.target!==t||e.pointerType==='mouse'||INP.joy?.id!==e.pointerId||t.hasPointerCapture(e.pointerId))return;
-  IN9.ptr.delete(e.pointerId);INP.joy=null;joyEl.style.display='none';
+  IN9.ptr.delete(e.pointerId);INP.joy=null;if(!INP.pad)INP.mv.x=INP.mv.z=0;joyEl.style.display='none';
  });}}
 /* bekçi: parmak yokken basılı kalan beceri/joystick bırakılır (klavye ve kumanda hariç) */
 setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{}).some(Boolean);if(kb||INP.pad||(typeof padGet==='function'&&padGet())||INP.mouse&&INP.mDown)return;
@@ -60,7 +68,7 @@ setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{})
 {const _up=updatePad;let lastTs=0,lastCh=0;updatePad=function(dt){const g=padGet();
  /* Safari zaman damgasını yalnız bir şey değişince günceller: basılı tutulan R1 vb. 'donmuş' sanılıp tüm girdi kesiliyordu (kumanda donması).
     Artık yalnız arka plandan dönüşte, dönüşten önceki eski basılı durum için uygulanır. */
- if(g){const ts=g.timestamp||0;if(ts!==lastTs){if(lastTs)PAD.tsOk=1;lastTs=ts;lastCh=performance.now();}else if(PAD.tsOk&&ts>0&&PAD.visT10&&lastCh<PAD.visT10&&performance.now()-PAD.visT10>1500&&g.buttons.some(b=>b&&b.pressed)){for(let i=0;i<5;i++)INP.hold[i]=false;INP.pad=null;PAD.prev=g.buttons.map(()=>true);return;}}
+ if(g){const ts=g.timestamp||0;if(ts!==lastTs){if(lastTs)PAD.tsOk=1;lastTs=ts;lastCh=performance.now();}else if(PAD.tsOk&&ts>0&&PAD.visT10&&lastCh<PAD.visT10&&performance.now()-PAD.visT10>1500&&g.buttons.some(b=>b&&b.pressed)){padRelease11();return;}}
  try{if(g&&(PANEL||MODE!=='play')){const B=i=>{const b=g.buttons[i];return!!b&&(b.pressed||b.value>.5);};if(B(8)&&!PAD.prev[8]&&PANEL==='pas'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}if(B(17)&&!PAD.prev[17]&&PANEL==='skills'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}}
   return _up.apply(this,arguments);}catch(e){try{if(g)PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));}catch(x){}if(!window.__pe9){window.__pe9=1;console.warn('pad',e);}}};}
 /* bekçi kumandayı engellemesin */
