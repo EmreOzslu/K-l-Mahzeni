@@ -734,7 +734,8 @@
     "s",
     "return [OLTA962.S.st,ORS963.S.err||0,HUY965.S.err||0,TEZ968.S.st]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "kb_tel": {
   "ekran": "tel",
@@ -862,7 +863,8 @@
     "s",
     "return [OLTA962.S.st,ORS963.S.err||0,HUY965.S.err||0,TEZ968.S.st]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "ka_masa": {
   "ekran": "masa",
@@ -950,7 +952,8 @@
     "s",
     "return [OLTA962.S.st,ORS963.S.err||0,HUY965.S.err||0,TEZ968.S.st]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "kb_masa": {
   "ekran": "masa",
@@ -1077,6 +1080,137 @@
     "olc",
     "s",
     "return [OLTA962.S.st,ORS963.S.err||0,HUY965.S.err||0,TEZ968.S.st]"
+   ]
+  ],
+  "kapali": 1
+ },
+ "hu_tel": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    8,
+    9
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();const it=P.eq.weapon;it.rar=Math.max(it.rar||0,2);HUY965.uyan(it);HUY965.S.it=it;HUY965.S.id=it.id;HUY965.dile('yakin');1"
+   ],
+   [
+    "bekle",
+    4500
+   ],
+   [
+    "kare",
+    "balon"
+   ],
+   [
+    "ev",
+    "openX('hz965');1"
+   ],
+   [
+    "bekle",
+    1500
+   ],
+   [
+    "kare",
+    "konus"
+   ],
+   [
+    "ev",
+    "closePanel();1"
+   ],
+   [
+    "ev",
+    "P.dilek966={g:{}};YDK966.gercek('altin',1);1"
+   ],
+   [
+    "bekle",
+    3500
+   ],
+   [
+    "kare",
+    "dilek"
+   ],
+   [
+    "ev",
+    "DUYU967.ver('renk');1"
+   ],
+   [
+    "bekle",
+    1500
+   ],
+   [
+    "kare",
+    "renksiz"
+   ]
+  ]
+ },
+ "hu_masa": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    8,
+    9
+   ],
+   [
+    "ev",
+    "P.lvl=20;calcStats();const it=P.eq.weapon;it.rar=Math.max(it.rar||0,2);HUY965.uyan(it);HUY965.S.it=it;HUY965.S.id=it.id;HUY965.dile('yakin');1"
+   ],
+   [
+    "bekle",
+    4500
+   ],
+   [
+    "kare",
+    "balon"
+   ],
+   [
+    "ev",
+    "openX('hz965');1"
+   ],
+   [
+    "bekle",
+    1500
+   ],
+   [
+    "kare",
+    "konus"
+   ],
+   [
+    "ev",
+    "closePanel();1"
+   ],
+   [
+    "ev",
+    "P.dilek966={g:{}};YDK966.gercek('altin',1);1"
+   ],
+   [
+    "bekle",
+    3500
+   ],
+   [
+    "kare",
+    "dilek"
+   ],
+   [
+    "ev",
+    "DUYU967.ver('renk');1"
+   ],
+   [
+    "bekle",
+    1500
+   ],
+   [
+    "kare",
+    "renksiz"
    ]
   ]
  }
