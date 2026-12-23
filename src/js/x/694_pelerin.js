@@ -1,6 +1,6 @@
 /* 694 · Canlı pelerin: şövalye ile cadının sırtında gerçek kumaş (verlet) dalgalanır; koşunca savrulur, dönünce sarılır, takla atınca havalanır.
    Biçim giyilen zırhın nadirliğini izler: Normal kısa ve lime lime · Büyülü/Nadir uzun, armalı · Eşsiz üstü sırma kenarlı ·
-   Kadim/İlahi uçları kor (cadıda ay ışığı) gibi yanar, köz döker. Zırh yoksa pelerin de yok.
+   Kadim/İlahi uçları kor (cadıda ay ışığı) gibi yanar, köz döker. Zırhsız başlangıçta lime lime olanı.
    Mesh sahneye eklenir (hide170 rig içindeki düz ağları gizler). 9×12 parçacık, 3 tur gevşetme; kare başına `new` yok.
    Kapatma: SET.pelerin694=false ya da ?c694=0. */
 const PELERIN694=(()=>{
@@ -60,9 +60,9 @@ const PELERIN694=(()=>{
  let kare=0,son=-1,DT=0,TT=0;
  XTICK.push(dt=>{kare++;DT+=Math.min(.05,dt);TT+=dt;
   if(S.err||!on()||!P||!P.rig||!Z||MODE!=='play'){if(S.m)S.m.visible=false;return;}
-  try{const K=P.rig.kg170,cls=P.cls==='cadi'?'cadi':P.cls==='sovalye'?'sovalye':'',a=P.eq&&P.eq.armor;if(!K||!cls||!a||!P.rig.root.visible){if(S.m)S.m.visible=false;S.ilk=1;return;}
+  try{const K=P.rig.kg170,cls=P.cls==='cadi'?'cadi':P.cls==='sovalye'?'sovalye':'',a=P.eq&&P.eq.armor;if(!K||!cls||!P.rig.root.visible){if(S.m)S.m.visible=false;S.ilk=1;return;}
    if(!S.m)kur();if(S.rig!==P.rig||!S.sk){S.rig=P.rig;S.sk=iskelet();S.ilk=1;}if(!S.sk){S.m.visible=false;return;}
-   const r=Math.max(0,Math.min(6,a.rar|0));if(r!==S.rar||cls!==S.cls)giy(cls,r);S.m.visible=true;S.y=typeof gY10==='function'?gY10(P.x,P.z):0;
+   const r=a?Math.max(0,Math.min(6,a.rar|0)):0;if(r!==S.rar||cls!==S.cls)giy(cls,r);S.m.visible=true;S.y=typeof gY10==='function'?gY10(P.x,P.z):0;
    if(S.is){S.m.material.emissiveIntensity=S.is*(.6+.2*Math.sin(TT*2.3)+.1*Math.sin(TT*7.1));if(S.rar>=5&&FGOV.lv<2&&typeof PN!=='undefined'){S.kz+=dt*7;while(S.kz>1){S.kz--;const k=((NY-1)*NX+(Math.random()*NX|0))*3,w=ISIK[cls];PN.emit(X[k],X[k+1]+.05,X[k+2],0,.35,0,.9,.055,w,-.3,.6,.3,.9);}}}
   }catch(e){S.err=1;console.warn('c694',e);if(S.m)S.m.visible=false;}});
  /* kumaş son pozdan sonra, çizim listesinden önce çözülür: omuzdan bir kare geride kalmaz (71 ve 678 ile aynı kanca) */
