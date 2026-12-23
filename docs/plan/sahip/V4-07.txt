@@ -1,0 +1,3 @@
+dal: claude/kind-hopper-u681qq
+tarih: 2026-12-23
+madde: **Yol kampı tüccarları:** zindan arasında tamir ve satış
