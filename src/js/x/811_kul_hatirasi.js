@@ -18,7 +18,11 @@ float r811(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 n=vec4(0.,57.
    /* 678'in son satırında: gövde kömür, damarlar ve kenar kor kalır, kalabalık zeminde okunur */h.fragmentShader=h.fragmentShader.replace(' gl_FragColor.rgb=max(c6,vec3(0.));\n}',' {float f8=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));c6=c6*vec3(.17,.17,.19)+vec3(1.35,.40,.06)*(e811*1.5+s811*.95)+vec3(.95,.40,.12)*pow(f8,3.4)*(.55+.25*g811);}gl_FragColor.rgb=max(c6,vec3(0.));\n}');};
   m.customProgramCacheKey=()=>'k811';return m;}
  /* ---- figür ---- */
- function figur(o){const g=o.g,C=CLASSES[g.cls]||CLASSES.sovalye,L=C.look;/* oyunun kendi maceracı bedenleri: sekiz sınıf, kendi silahıyla */
+ /* bedenler havuzda bekler: aynı maceracı sonraki katta yeniden kurulmaz */
+ const HV=new Map(),an9=g=>[g.cls,g.wpn,g.crown||0,g.kul||0].join('|');
+ function geri(f){scene.remove(f.r.root);const k=an9(f.o.g),L=HV.get(k)||[];if(L.length<5)L.push(f);HV.set(k,L);}
+ function figur(o){const hv=HV.get(an9(o.g));if(hv&&hv.length){const f=hv.pop();f.o=o;f.r.root.scale.setScalar((o.g.sc||1)*1.14);f.r.root.visible=true;return f;}
+  const g=o.g,C=CLASSES[g.cls]||CLASSES.sovalye,L=C.look;/* oyunun kendi maceracı bedenleri: sekiz sınıf, kendi silahıyla */
   const r=buildRig({rig:'hum',hero:1,cls:g.cls,col:L.col,skin:L.skin,eye:0x202020,cloak:L.cloak,hood:L.hood,pads:L.pads,helm:L.helm,crown:g.crown}),m=mat();if(g.wpn!==0)try{setWeapon(r,g.wpn||C.wpn[0],0xffd090);}catch(e){}r.root.scale.setScalar((g.sc||1)*1.14);let n=0;const at=[];
   r.root.traverse(x=>{if(!x.isMesh){if(x.isSprite||x.isLine)at.push(x);return;}if(x.material===blobMat||x.geometry===RG.blob||x.userData.ol17||x.material&&(x.material.side===THREE.BackSide||x.material.transparent&&!x.userData.sk17)){at.push(x);return;}x.material=m;x.castShadow=false;n++;});
   for(const x of at)x.visible=false;try{if(typeof sk17==='function')sk17(r);}catch(e){}
@@ -93,7 +97,7 @@ void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(
  function sec(){const f=Z.floor|0;return SAH.find(s=>s.kat===f)||SAH[(f-1)%SAH.length];}
  /* bedenler bölge kartının altında kurulur ve derlenir; sahne başlarken takılma olmaz */
  function hazirla(s){sok();s=s||sec();S.s=s;for(const o of s.g()){const f=figur(o);f.r.root.position.set(P.x,(gY10(P.x,P.z)||0)-26,P.z);scene.add(f.r.root);f.uu=f.m.userData.u811;f.uu.k.value=1;S.F.push(f);}S.isi=.4;S.haz=Z;}
- function sok(){for(const f of S.F){scene.remove(f.r.root);try{f.r.sk17&&unsk17(f.r);f.m.dispose();}catch(e){}}S.F.length=0;S.haz=null;}
+ function sok(){for(const f of S.F)geri(f);S.F.length=0;S.haz=null;}
  function basla(s,y){s=s||sec();y=y||yer();if(!s||!y)return false;if(S.haz!==Z||S.s!==s)hazirla(s);S.y=y;S.t=0;S.v=0;S.n++;S.b=0;S.bi=s.T;S.isi=0;const h=gY10(y.x,y.z)||0;S.h=h;
   for(const f of S.F){f.u=f.v=0;f.u1=0;f.p0=9;f.geri=0;f.cek=0;f.yon=0;f.diz=0;f.ok=0;f.act=null;f.bi=0;f.r.root.visible=true;f.uu.y.value=h;f.uu.b.value=2*(f.o.g.sc||1);f.uu.k.value=0;f.uu.c.value=0;f.uu.g.value=1;}
   yazi(EN12()?s.e:s.y,MOBILE?7.4:8.4,y.x,y.z+2.05);ses(3);return true;}
@@ -120,5 +124,5 @@ void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(
   if(YZ){const u=YZ.material.uniforms;u.s.value=-1;u.k.value=Math.min(1.4,Math.max(0,(t-1.5)/1.9));u.c.value=Math.max(0,Math.min(1,(t-son)/1.5));u.t.value=t;}
   if(t>son+1.8)bitir();
  });
- return {S,on,yaziYap,figur,isit(){if(on()&&KG800.mahzen(Z)&&!Z.boss)hazirla();},basla,bitir,yer,SAH};
+ return {S,on,yaziYap,figur,geri,isit(){if(on()&&KG800.mahzen(Z)&&!Z.boss)hazirla();},basla,bitir,yer,SAH};
 })();

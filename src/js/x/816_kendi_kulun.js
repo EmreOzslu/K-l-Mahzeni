@@ -4,8 +4,8 @@
 const KULUN816=(()=>{
  const off=/[?&]c816=0\b/.test(location.search)||KG800.off,S={z:null,f:null,it:null,t:-1,y:null,n:0,p:0};
  const on=()=>!off&&!LOW&&typeof HATIRA811!=='undefined'&&KG800.on();
- function sil(){if(S.f){scene.remove(S.f.r.root);try{S.f.r.sk17&&unsk17(S.f.r);S.f.m.dispose();}catch(e){}S.f=null;}if(S.y)scene.remove(S.y);S.t=-1;S.it=null;}
- function kur(it){const f=HATIRA811.figur({g:{cls:P.cls}}),r=f.r,u=f.uu=f.m.userData.u811,h=gY10(it.x,it.z)||0;S.f=f;S.it=it;S.h=h;S.n++;
+ function sil(){if(S.f){HATIRA811.geri(S.f);S.f=null;}if(S.y)scene.remove(S.y);S.t=-1;S.it=null;}
+ function kur(it){const f=HATIRA811.figur({g:{cls:P.cls,kul:1}}),r=f.r,u=f.uu=f.m.userData.u811,h=gY10(it.x,it.z)||0;S.f=f;S.it=it;S.h=h;S.n++;
   r.root.position.set(it.x,h,it.z);r.yaw.rotation.y=.35;animRig(r,.016,{spd:0,act:null,actT:0,actDur:1,hurt:0,T:1});
   /* duruş: ayakta, baş önde, iki el önde kabzada; uzaktan heykel gibi okunur */r.root.scale.setScalar(1.36);if(r.legL){r.legL.rotation.x=-.10;r.legR.rotation.x=.12;if(r.kneeL)r.kneeL.rotation.x=r.kneeR.rotation.x=.08;r.chest.rotation.x=.16;r.head.rotation.x=.55;r.armL.rotation.set(-.62,0,.34);r.armR.rotation.set(-.62,0,-.34);if(r.elbowL)r.elbowL.rotation.x=r.elbowR.rotation.x=-.55;if(r.weapon)r.weapon.rotation.set(1.9,0,0);}
   r.root.updateMatrixWorld(true);u.y.value=h;u.b.value=2.4;u.k.value=1;u.c.value=0;u.g.value=1;scene.add(r.root);it.g.visible=false;

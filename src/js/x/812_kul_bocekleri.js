@@ -8,9 +8,9 @@ const BOCEK812=(()=>{
  let M=null,A=null,B=null;const U={p:{value:new THREE.Vector4()},t:{value:0},k:{value:1}};
  /* gövde: karın, göğüs, baş, iki anten, altı bacak. col.r taş tonu, col.g kor, col.b bacak sırası (0 gövde) */
  function geo(){const V=[],C=[],Nn=[];const tri=(a,b,c,r,g,l)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const m=Math.hypot(...n)||1;n=n.map(q=>q/m);for(const p of[a,b,c]){V.push(...p);Nn.push(...n);C.push(r,g,l);}};
-  const kub=(z0,L,w,h,r,yar)=>{const R=6,H=4,P9=[];for(let i=0;i<=H;i++){const t=i/H,q=Math.sin(Math.PI*(.06+.88*t)),z=z0+(t-.5)*L;P9.push(Array.from({length:R+1},(_,j)=>{const a=j/R*Math.PI;return[Math.cos(a)*w*q,.05+Math.sin(a)*h*q,z];}));}
-   for(let i=0;i<H;i++)for(let j=0;j<R;j++){const g=yar&&(j===2||j===3)?1:0;tri(P9[i][j],P9[i+1][j],P9[i+1][j+1],r,g,0);tri(P9[i][j],P9[i+1][j+1],P9[i][j+1],r,g,0);}};
-  kub(-.20,.62,.24,.21,.55,1);kub(.17,.26,.18,.15,.75,0);kub(.36,.20,.12,.10,.45,0);
+  const kub=(z0,L,w,h,r,yar,R,H)=>{const P9=[];for(let i=0;i<=H;i++){const t=i/H,q=Math.sin(Math.PI*(.06+.88*t)),z=z0+(t-.5)*L;P9.push(Array.from({length:R+1},(_,j)=>{const a=j/R*Math.PI;return[Math.cos(a)*w*q,.05+Math.sin(a)*h*q,z];}));}
+   for(let i=0;i<H;i++)for(let j=0;j<R;j++){const g=yar?1:0;tri(P9[i][j],P9[i+1][j],P9[i+1][j+1],r,g,0);tri(P9[i][j],P9[i+1][j+1],P9[i][j+1],r,g,0);}};
+  kub(-.20,.62,.24,.21,.55,1,4,3);kub(.20,.34,.17,.15,.70,0,4,2);
   for(const s of[-1,1]){tri([s*.04,.10,.44],[s*.07,.10,.44],[s*.20,.20,.74],.4,0,0);for(let i=0;i<3;i++){const z=.16-i*.20,y=(1-i)*.16,l=(i+1)+(s>0?3:0);tri([s*.14,.10,z],[s*.14,.10,z+.05],[s*.36,.20,z+y+.02],.35,0,l);tri([s*.36,.20,z+y+.04],[s*.36,.20,z+y],[s*.50,.0,z+y*1.7],.35,0,l);}}
   const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('col',new THREE.Float32BufferAttribute(C,3));return g;}
  function kur(){const g=geo();A=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);B=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);A.setUsage(THREE.DynamicDrawUsage);B.setUsage(THREE.DynamicDrawUsage);g.setAttribute('a1',A);g.setAttribute('a2',B);g.instanceCount=0;
