@@ -14,58 +14,18 @@
 "sanal"
 ],
 [
-"olc",
-"once",
-"const b=new Uint8Array(640*640*4);renderer.readRenderTargetPixels(KUL803.rt(),0,0,640,640,b);let r=0,g=0,c=0;for(let i=0;i<b.length;i+=4){r+=b[i]>30;g+=b[i+1]>30;c+=b[i+2]>30}return {r,g,c,q:KUL803.S.q.length,on:KUL803.S.on,err:KG800.S.err,gl:renderer.getContext().getError(),k3:P.k803&&P.k803.d}"
+"adim",
+10
 ],
 [
-"adim",
-30
+"olc",
+"pr",
+"const gl=renderer.getContext(),L=[];for(const f of ['drawElementsInstanced','drawElements','drawArrays','bindFramebuffer','viewport','clear','blendFunc','blendFuncSeparate','blendEquationSeparate','blendEquation','colorMask','useProgram','scissor','enable','disable']){const o=gl[f];gl[f]=function(...a){if(window.IC)L.push(f+':'+a.map(x=>x===null?'null':typeof x==='object'?'o':x).join(','));return o.apply(this,a)};}\nconst rt=KUL803.rt(),m=KUL803.SC.children;const out={};KUL803.S.q.push([P.x+2,P.z,5,5,0,2,1,.8]);window.IC=1;try{KUL803.ciz([]);}catch(e){out.e=String(e)}window.IC=0;out.L=L.slice(0,60);out.er=gl.getError();\nout.a=Array.from(m[0].geometry.attributes.a1.array.slice(0,8));out.a2=Array.from(m[0].geometry.attributes.a2.array.slice(0,8));out.n=m.map(o=>[o.visible,o.geometry.instanceCount,o.geometry._maxInstanceCount]);\nconst pp=renderer.info.programs.filter(p=>p.vertexShader&&/ShaderMaterial/.test(p.name)).map(p=>p.diagnostics&&p.diagnostics.runnable);out.pp=pp;out.dbg=renderer.debug.checkShaderErrors;out.fr=renderer.info.render.frame;out.ren=String(renderer.render).slice(0,80);return out;"
 ],
 [
 "olc",
 "sonra",
-"const b=new Uint8Array(640*640*4);renderer.readRenderTargetPixels(KUL803.rt(),0,0,640,640,b);let r=0,g=0,c=0;for(let i=0;i<b.length;i+=4){r+=b[i]>30;g+=b[i+1]>30;c+=b[i+2]>30}return {r,g,c,q:KUL803.S.q.length,on:KUL803.S.on,err:KG800.S.err,gl:renderer.getContext().getError(),k3:P.k803&&P.k803.d}"
-],
-[
-"ev",
-"window.yr=(vx,vz)=>{temiz();P.hp=ST.maxHp;P.x+=vx*.12;P.z+=vz*.12;}"
-],
-[
-"adim",
-30,
-"yr(0,-1)"
-],
-[
-"olc",
-"yuru",
-"const b=new Uint8Array(640*640*4);renderer.readRenderTargetPixels(KUL803.rt(),0,0,640,640,b);let r=0,g=0,c=0;for(let i=0;i<b.length;i+=4){r+=b[i]>30;g+=b[i+1]>30;c+=b[i+2]>30}return {r,g,c,q:KUL803.S.q.length,on:KUL803.S.on,err:KG800.S.err,gl:renderer.getContext().getError(),k3:P.k803&&P.k803.d}"
-],
-[
-"kare",
-"y1"
-],
-[
-"ev",
-"KUL803.iz(P.x+2,P.z,5,5,0,2,1,.8);KUL803.iz(P.x-2,P.z+1,4,4,0,1,1,0)"
-],
-[
-"olc",
-"kuyruk",
-"const b=new Uint8Array(640*640*4);renderer.readRenderTargetPixels(KUL803.rt(),0,0,640,640,b);let r=0,g=0,c=0;for(let i=0;i<b.length;i+=4){r+=b[i]>30;g+=b[i+1]>30;c+=b[i+2]>30}return {r,g,c,q:KUL803.S.q.length,on:KUL803.S.on,err:KG800.S.err,gl:renderer.getContext().getError(),k3:P.k803&&P.k803.d}"
-],
-[
-"adim",
-1
-],
-[
-"olc",
-"bir",
-"const b=new Uint8Array(640*640*4);renderer.readRenderTargetPixels(KUL803.rt(),0,0,640,640,b);let r=0,g=0,c=0;for(let i=0;i<b.length;i+=4){r+=b[i]>30;g+=b[i+1]>30;c+=b[i+2]>30}return {r,g,c,q:KUL803.S.q.length,on:KUL803.S.on,err:KG800.S.err,gl:renderer.getContext().getError(),k3:P.k803&&P.k803.d}"
-],
-[
-"kare",
-"y2"
+"const b=new Uint8Array(640*640*4);renderer.readRenderTargetPixels(KUL803.rt(),0,0,640,640,b);let r=0,g=0,c=0;for(let i=0;i<b.length;i+=4){r+=b[i]>30;g+=b[i+1]>30;c+=b[i+2]>30}return {r,g,c,q:KUL803.S.q.length}"
 ]
 ]
 }

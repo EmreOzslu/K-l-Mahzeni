@@ -96,5 +96,5 @@ if(y8>.6&&d800[3].w>0.){vec2 p=w8.xz,q=abs(p-d800[2].xy);float n8=n678(p*.31+3.)
 #endif`);
  KG800.ekle('son',`if(ko8>.01)c6+=vec3(1.,.24,.035)*ko8*ko8*1.5+vec3(1.,.62,.22)*ko8*ko8*ko8*ko8*1.1;`);
  }
- return {S,on,iz,W,rt:()=>RT};
+ return {S,on,iz,W,ciz,rt:()=>RT,get SC(){return SC;}};
 })();
