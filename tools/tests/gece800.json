@@ -116,6 +116,9 @@
 "const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
+"canli"
+],
+[
 "kat",
 8,
 11
@@ -157,6 +160,9 @@
 "olc",
 "fps1",
 "const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"canli"
 ],
 [
 "kat",
