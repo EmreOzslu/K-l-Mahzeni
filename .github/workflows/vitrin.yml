@@ -21,7 +21,7 @@ jobs:
     needs: liste
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix: { ad: '${{ fromJSON(needs.liste.outputs.ad) }}' }
     runs-on: ubuntu-latest
     timeout-minutes: 30
