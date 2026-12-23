@@ -30,6 +30,8 @@ const YAY814=(()=>{
  if(!off)KG800.kare('814',dt=>{if(S.z!==Z){S.z=Z;if(B){for(let i=0;i<N;i++)B.array[i*4+2]=-99;B.needsUpdate=true;}}U.t.value+=dt;if(M)M.visible=on();});
  if(!off){
   {const _a=ARCH.arc;ARCH.arc=function(s){const r=_a.apply(this,arguments);try{if(on()&&s&&s.p){const p=s.p,big=s.combo===2,R=p.r*Math.sqrt(s.area||1)*(big?1.2:1),h=isi(big);for(let i=0;i<Math.min(2,p.hits||1);i++)after(firstSkillImpact07(s)+i*.13,()=>{if(on()&&!P.dead){const[a,b]=fwd();yay(P.x,P.z,Math.atan2(a,b),R,Math.min(3.6,p.arc||1.6),h,big?1.45:1);}});}}catch(e){if(!S.err){S.err=1;console.warn('814',e);}}return r;};}
+  /* kasırga: dönerken üst üste yarım halkalar */
+  {const _w=ARCH.whirl;ARCH.whirl=function(s){const r=_w.apply(this,arguments);try{if(on()&&P.whirl){const w=P.whirl,h=Math.max(.25,isi(0)),R=w.r;for(let i=0;i<4;i++)after(.12+i*.24,()=>{if(P.whirl===w&&on())yay(P.x,P.z,i*2.4,R*(.92+.03*i),3,h,.8);});}}catch(e){}return r;};}
   /* zincir bitişi: tam hilal */
   if(typeof ZINCIR436!=='undefined'){let o=0;XTICK.push(()=>{const n=zincir();if(o>=ZINCIR436.NEED-1&&n===0&&on()){const a=P.face||0;yay(P.x,P.z,a,3.1,4.4,1,2);yay(P.x,P.z,a,2.2,3,.8,1.3);}o=n;});}
   /* közlenen adım */
