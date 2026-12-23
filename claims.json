@@ -291,7 +291,8 @@
       "id": "dot-v10-c7-20261223",
       "paths": [
         "tools/tests/v10_c7_party_web.py",
-        "docs/plan/not/V10-C7.md"
+        "docs/plan/not/V10-C7.md",
+        "src/js/x/733_saglam_parti.js"
       ]
     },
     "DOT-V10-C8": {
