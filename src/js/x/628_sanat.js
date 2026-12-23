@@ -115,9 +115,10 @@ window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);re
  İlk kez görülen düşman türünde bir kez derleme maliyeti olabilir (cihazda ölçülmedi). */
 const KR628={u:{value:new THREE.Color(0x2a3a52)},on:0,set:new WeakSet()};
 function kenar628(m){if(!m||KR628.set.has(m)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial))return;
- KR628.set.add(m);const prev=m.onBeforeCompile,key=m.customProgramCacheKey;
- m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);sh.uniforms.uRim628=KR628.u;
+ KR628.set.add(m);const prev=m.onBeforeCompile,key=m.customProgramCacheKey;if(prev&&prev.kr628)return;/* kopya malzeme kenar ışığını zaten taşıyor */
+ m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);sh.uniforms.uRim628=KR628.u;if(sh.fragmentShader.includes('vec3 uRim628;'))return;
   sh.fragmentShader='uniform vec3 uRim628;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n {float k628=1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.);totalEmissiveRadiance+=uRim628*(k628*k628*k628);}');};
+ m.onBeforeCompile.kr628=1;if(prev&&prev.y671)m.onBeforeCompile.y671=prev.y671;
  m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|kr628';};m.needsUpdate=true;}
 function kenarE628(e){try{const r=e&&e.rig&&e.rig.root;if(!r)return;const pm=new Set();if(P&&P.rig&&P.rig.root)P.rig.root.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>pm.add(m));});
  r.traverse(o=>{if(!o.isMesh||!o.material)return;for(const m of [].concat(o.material))if(!pm.has(m))kenar628(m);});}catch(err){}}
