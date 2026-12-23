@@ -408,6 +408,28 @@
         "tools/tests/gorsel744.cjs",
         "tools/tests/asset_pressure.cjs"
       ]
+    },
+    "DOT-PERF45-UI": {
+      "agent": "codex",
+      "base": "f0b2d5c5810b92795360a048096df07d10d0b3e4",
+      "branch": "dot/perf45-ui",
+      "id": "a16895956c3049b88885a5ff68918357",
+      "paths": [
+        "src/js/x/120_arama.js",
+        "tools/tests/perf45_search120.cjs",
+        "tools/tests/perf45_ui_web.py"
+      ]
+    },
+    "DOT-PERF45-GPU": {
+      "agent": "codex",
+      "base": "f0b2d5c5810b92795360a048096df07d10d0b3e4",
+      "branch": "dot/perf45-gpu",
+      "id": "fca7677352e443d9a80c042e269d1d92",
+      "paths": [
+        "src/js/x/772_dovus_okunur.js",
+        "src/js/x/908_islak.js",
+        "tools/tests/perf45_gpu_ranges.cjs"
+      ]
     }
   },
   "version": 1
