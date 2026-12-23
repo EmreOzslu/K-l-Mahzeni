@@ -8,6 +8,7 @@
 |---|---|---:|
 | `01_a_zaman700.js` | 700 · Zaman orkestrası: oyundaki 120'den fazla zamanlayıcı (setInterval) artık kare ortasına düşmez. | 2 |
 | `01_b_stil703.js` | 703 · Ucuz stil: arayüzde tek sayı değişince bütün sayfanın stili yeniden hesaplanmasın. | 5 |
+| `01_c_nokta706.js` | 706a · Noktalar (kıvılcım, toz, kül) piksel cinsinden boyutlanır; 706 sahneyi daha küçük alana çizince ekranda büyürlerdi. | 1 |
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
 | `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
 | `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 22 |
@@ -352,7 +353,7 @@
 | `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 10 |
 | `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 3 |
 | `x/134_kk.js` | V1-08 · KayKit Dungeon Remastered (CC0) modüler duvar kiti. Zindan/harita duvarı: kutu duvar önce kurulur (çarpışma/görüş/LOW yedeği), parçalar yüklüyse kutular gizlenip | 5 |
-| `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 9 |
+| `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 10 |
 | `x/141_hudtek.js` | V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc / body.hud-mob). Burada: eski yerlesim yazicilari etkisiz, | 2 |
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
@@ -720,6 +721,9 @@
 | `x/699_panel_sira.js` | 699 · Panel sırası: aynı anda iki seçim penceresi üst üste binmez. Üstte bir pencere (.modal) varken ruh seçimi sırasını bekler. | 0 |
 | `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 2 |
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 0 |
+| `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
+| `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
+| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 7 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
@@ -824,15 +828,45 @@
 | `x/930_adli_silah.js` | 930 · Adlı Silahlar: efsanevi ve üstü her silahın içinde bir ruh yaşar. Kor, Ayaz, Yıldırım, Kan, Gölge, Yıldız, Fısıltı, Güneş: | 17 |
 | `x/931_yucelme.js` | 931 · Yücelme: kahraman güçlendikçe görünüşü yücelir. Beş kademe: 10, 25, 50, 75, 100. seviye. | 12 |
 | `x/932_konfor.js` | Konfor: local presentation only. Preserve combat callbacks and existing player settings. | 7 |
+| `x/940_ara_kat.js` | 940 · Ara katlar: iki katın arasında kalan, numarası olmayan yerler. Aşağı inerken yol bazen kesilir ve olay orada geçer: | 9 |
+| `x/941_kafes_pususu.js` | 941 · Kafes Pususu: büyük yük kafesi iki katın arasında durur. Kuyunun duvarı akmayı keser, zincirler gerilir, aşağıdan tırmananlar gelir. | 14 |
+| `x/942_zifiri.js` | 942 · Zifiri Kat: fenerin burada yanmaz, hiçbir şey görünmez. Yol boyunca asılı çanlara vurdukça ses dalgası yayılır; geçtiği yerde duvarların | 12 |
+| `x/943_coken.js` | 943 · Çöken Kat: uçurumun üstünde ince bir geçit. Ayağını bastığın andan az sonra arkandaki taşlar dökülmeye başlar; çıkışa koşarsın. | 12 |
+| `x/944_vagon.js` | 944 · Maden Vagonu: raylı iniş. İki vagon uçurumun üstünde hızla akar; yan rayda yaklaşan vagonlardan üstüne atlarlar. | 20 |
 | `x/950_mobil_savas_hudu.js` | 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez. | 1 |
+| `x/950a_ortak.js` | 950 · Keşif paketi ortağı (12 kanarya, 13 büyük av, 14 külden önceki kat, 15 feneri kıs): ayar satırı, kat uygunluğu, yürüme uzaklığı alanı | 6 |
+| `x/950b_kanarya.js` | 950 · Kanarya (Emre'nin 12. seçimi). Eski madencinin kafesli kuşu omuzdaki sırıkta taşınır. | 19 |
 | `x/951_savas_renk_dili.js` | 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır. | 2 |
 | `x/952_akilli_etkilesim.js` | 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç. | 2 |
+| `x/952_fener_kis.js` | 952 · Feneri kıs (Emre'nin 15. seçimi). Işığını kısarsın; mahzen seni görmez, sen uyuyanların ensesine yürürsün. | 12 |
+| `x/954_buyuk_av.js` | 954 · Büyük av (Emre'nin 13. seçimi). Dev bir yaratık üç kat boyunca kovalanır. | 18 |
+| `x/955_eski_kat.js` | 955 · Külden önceki kat (Emre'nin 14. seçimi). Taşın içinde tertemiz bir kapı: mahzenin yandığı günden önceki, ışıklı hâline açılır. | 20 |
 | `x/956_gizemli_isaret.js` | 956 · Gizemli İşaretler. 916'nın zaten oluşturduğu tek çatlak üzerindeki | 4 |
 | `x/957_yasayan_kalintilar.js` | 957 · Yaşayan Kalıntılar: keşfedilmiş, halen var olan dünya nesnelerinin | 10 |
 | `x/958_ekipman_setleri.js` | 958 · Ekipman setleri. İki yerel şablon; yalnız eldeki tanımlı native eşya, | 14 |
 | `x/959_gelisim_gunlugu.js` | 959 · Gerçek karakter gelişim günlüğü: yalnız ölçülmüş native stat ve kuşanılan | 7 |
 | `x/960_demirci_onizleme.js` | 960 · Gerçek güçlendirme önizlemesi. Native 160 bedeli/şansı ve gerçek | 6 |
+| `x/961_kuyu_basi.js` | 961 · Kuyu başı: kuyunun ağzındaki ip çıkrığı ve ondan açılan tek panel. Kuyuyla ilgili bütün işler (olta, dilek, duyu takası) buraya bölüm olarak takılır; ayrı ayrı istem çıkmaz. | 7 |
+| `x/962_kuyu_oltasi.js` | 962 · Kuyu oltası: çıkrıktan kuyuya ip salınır. Basılı tut iner, bırak bekle; ip kıpırdadığında asıl. Kıpırtının ritmi ne geldiğini söyler: ağır ağır (eser), iki kısa tık (mektup), delice (yaratık). | 23 |
 | `x/962_sefer_hazirligi.js` | 962 · Sefer Hazırlığı: mevcut Kül Kuyusu kat seçiminin salt okunur hazırlık levhası. | 7 |
 | `x/963_kale_rehberi.js` | 963 · Kale Rehberi: sık kullanılan gerçek kale hizmetlerini bul. Menü kartı, | 8 |
+| `x/963_orste_ritim.js` | 963 · Örste ritim: Demirhane'deki örste eşyanı kendin döversin. Notalar soldaki kor çizgiye gelince vur; çekiç de vuruştan önce kalkar, yani ses kapalıyken de gözle çalınır. | 15 |
 | `x/964_ozellik_avcisi.js` | 964 · Özellik Avcısı. Sınıfa göre üç kesin özellik hedefi, bilinen eşyaya | 9 |
+| `x/964_vitray_gunlugu.js` | 964 · Vitray günlüğü: kuyunun doğusundaki yıkık şapel duvarında beş sivri kemerli pencere. Devrilen her bölüm patronu kendi cam sahnesini, her Kat Lordu kendi küçük camını yakar. | 21 |
+| `x/965_huysuz_silah.js` | 965 · Huysuz silah: elindeki silahla yeterince düşman devirince uyanır, adını söyler ve bir şeyler istemeye başlar. | 19 |
 | `x/965_ses_yonu.js` | 965 · Sesin yönü. Gerçek düşman telegraph alanı oyuncuya artık temas | 4 |
+| `x/966_yanlis_kuyu.js` | 966 · Yanlış duyan kuyu: Kuyu Başı'nda bir dilek fısılda. Üç kat sonra kabul olur, ama kuyu yanlış duymuştur. | 15 |
+| `x/967_duyu_takasi.js` | 967 · Duyunu takas et: kuyuya bir duyunu bırak, beş kat büyük güç al; beş kat sonra duyun geri gelir. | 5 |
+| `x/968_kendi_tezgah.js` | 968 · Kendi tezgâhın: Çarşı'nın önünde altı eşyalık bir tezgâh kurarsın; alıcılar tek tek gelir, pazarlığı sen yaparsın. | 17 |
+| `x/970_guc_damari.js` | 970 · Güç Damarı: her beşinci kattaki patronun üç gücü, ondan önceki üç kata gömülü birer kalpten beslenir. Kalpten çıkan kor damar taşın üstünde atar ve seni ona götürür. | 17 |
+| `x/971_bagisla.js` | 971 · Bağışla ya da Bitir: bölge patronu, kat lordu ve bölüm muhafızı son darbede düşmez, diz çöker. Dövüş susar, söz senin. | 13 |
+| `x/972_dev_sirti.js` | 972 · Derindekinin Sırtı: uçurumda dolaşan devin (693) sırtına atlar, o yüzerken üstünde dövüşürsün. | 26 |
+| `x/979_ozgun25_haber.js` | 979 · Yirmi beşlik paketin yenilikler notu: sürüm rozetinden açılan listeye en üste "Kuyunun Dibinden" bölümü eklenir. | 5 |
+| `x/980_hamle.js` | 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 20 |
+| `x/981_silah_cagir.js` | 981 · Silahını çağır: silahını yere saplar, yumrukla dövüşürsün. Çağırınca silah sana döner ve yolundaki herkesi keser. | 10 |
+| `x/982_canli_siper.js` | 982 · Canlı siper: zayıf bir düşmanı ensesinden yakalar, önünde tutarsın. Önden gelen ok ve vuruş ona saplanır; sonra sürünün üstüne fırlatırsın. | 7 |
+| `x/983_kul_savur.js` | 983 · Külü savur: öldürdüklerinin külü avcunda toplanır; savurunca önünde yuvarlanan bir kül dalgası olur, düşmanı kör eder. | 7 |
+| `x/984_fener_firlat.js` | 984 · Feneri fırlat: fener elinden uçar, düştüğü yer yanar. Kahramanın ışığı fenerle gider: düşman ışığa koşar, sen karanlıkta kalırsın. | 7 |
+| `x/985_kul_ikizi.js` | 985 · Kül ikizi: yerden külden bir kopyan kalkar, son dört saniyede yaptıklarını yanında baştan tekrarlar: aynı adımlar, aynı takla, aynı beceriler. | 8 |
+| `x/986_olunun_yuzu.js` | 986 · Ölünün yüzü: ölen seçkinin (sarı isimli, bekçi) miğferi düştüğü yerde kalır. Takınca düşman seni kendinden sanır, ilk vuruşuna kadar. | 6 |
+| `x/987_ruhunla_don.js` | 987 · Ruhunla dön: ölünce ruhun yakındaki bir düşmanın bedenine girer. 14 saniyen var: katilini o bedenle öldürürsen kendi bedeninde dirilirsin (%50 can). | 9 |

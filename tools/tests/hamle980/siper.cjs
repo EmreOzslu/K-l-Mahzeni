@@ -1,0 +1,7 @@
+module.exports=(S,A,J)=>async()=>{const ev=S.ev;ev("temiz();yalniz();acik();P.face=0;INP.lockE=null;HAMLE980.AD.siper.b=0;1");A(!ev("HAMLE980.AD.siper.hazir()"),'yakında düşman yokken siper alınmaz');
+ ev("window.a1=koy(0,1.6,{can:30});window.g1=koy(0,1.4,{rar:2,can:30});1");A(ev("SIPER982.bul()===a1"),'seçkin değil sıradan düşman seçildi');ev("g1.x=1.5;g1.z=1.5;HAMLE980.kullan(HAMLE980.AD.siper)");await S.kos(500);
+ A(ev("SIPER982.S.d===1&&Math.abs(dist(a1.x,a1.z,P.x,P.z)-.82)<.2"),'düşman elde, önünde');
+ let r=J("temiz();const h=a1.hp,p=P.hp;P.ifr=0;for(let i=0;i<8;i++){P.ifr=0;enemyHitPlayer({x:P.x,z:P.z+6,name:'x'},10,'phys','proj');}return [p-P.hp,h-a1.hp]");A(r[0]===0&&r[1]>=79,'önden gelen ok ona saplanır '+r);
+ r=J("const p=P.hp;let v=0;for(let i=0;i<30&&!v;i++){P.ifr=0;P.es=0;P.shield=0;enemyHitPlayer({x:P.x,z:P.z-3,name:'x'},25,'phys','aoe');v=p-P.hp;}return v");A(r>0,'arkadan gelen seni vurur '+r);
+ ev("window.L=[0,1,2,3].map(i=>koy((i-1.5)*.9,6,{can:30}));L.forEach(e=>{e.spd=0;e.cd=99});P.face=0;window.t0=a1.hp;HAMLE980.kullan()");await S.kos(1500);r=J("return [SIPER982.S.d,L.filter(e=>e.hp<e.max).length,t0-a1.hp>0,a1.rig.root.position.y,HAMLE980.AD.siper.b>0]");A(r[0]===0&&r[1]>=2&&r[2]&&r[4],'sürüye çarptı '+JSON.stringify(r));
+ ev("temiz();yalniz();HAMLE980.AD.siper.b=0;window.a2=koy(0,1.5,{can:30});HAMLE980.kullan(HAMLE980.AD.siper)");await S.kos(300);ev("a2.hp=1;P.ifr=0;enemyHitPlayer({x:P.x,z:P.z+5,name:'x'},50,'phys','proj')");await S.kos(100);A(ev("a2.dead>0&&SIPER982.S.d===0"),'siper parçalanır');ev("temiz();yalniz();1");};

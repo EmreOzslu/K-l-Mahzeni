@@ -14,6 +14,9 @@
    kill(e)                düşman bu çağrıda öldüyse (e.owner/summon filtrelemesi dinleyicide)
    cost(c)                beceri bedeli; undefined dışı (true/false) dönen ilk dinleyici sonucu payCost sonucudur
    die()                  oyuncu ölmeden; true dönen ilk dinleyici ölümü iptal eder (iptal etmiyorsan undefined döndür)
+   skillYerine(idx)       beceriden önce; undefined dışı dönen ilk sonuç useSkill'in sonucudur, beceri hiç çalışmaz (583)
+   katYerine(f,tohum)     enterFloor'dan önce; undefined dışı dönerse kata bu çağrıyla inilmez (628)
+   bolgeOnce(yeni,eski) / bolge(yeni,eski)  switchZone öncesi ve sonrası (690)
    enemies(dt)            updateEnemies sonrası (oyun modunda)
  Hata yalıtımı: dinleyici hatası yutulur, konsola bir kez yazılır; diğerleri çalışmaya devam eder. */
 const ON={_:{},err:{},cf:0,

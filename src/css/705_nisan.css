@@ -1,0 +1,29 @@
+/* 705 · nişan yuvası ve levhası: koyu ahşap, dövme demir, sıcak ışık */
+.ds705 .ic5{padding:0;border:0;font:inherit;color:inherit;cursor:pointer;position:relative;display:grid;place-items:center}
+.ds705 .ic5 img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 2px 2px #000)}
+.ds705 .ic5 em{position:absolute;right:3px;bottom:1px;font:700 11px/1 var(--fb76),sans-serif;color:#f0d9a8;text-shadow:0 1px 2px #000,0 0 3px #000}
+.ds705 .ic5.yn{box-shadow:0 0 0 2px #ffae4a,0 0 12px #ff8a2a88}
+#ns705{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:#070403c7;padding:10px;box-sizing:border-box}
+#ns705 .tahta{display:flex;flex-direction:column;width:min(760px,100%);max-height:100%;box-sizing:border-box;padding:10px 14px 12px;color:#e9dcc2;border-radius:3px;
+ background:linear-gradient(#0006,#0000 30%),repeating-linear-gradient(90deg,#0000 0 calc(33.33% - 3px),#0a0503 calc(33.33% - 3px) 33.33%),linear-gradient(#33231a,#21160f);box-shadow:0 0 0 2px #0a0604,0 0 0 5px #4a3826,0 0 0 6px #0a0604,0 18px 50px #000}
+#ns705 header{display:flex;align-items:center;justify-content:space-between;flex:none}
+#ns705 h3{margin:0;font:800 20px/1.2 var(--ft76),serif;color:#f0d9a8;text-shadow:0 2px 3px #000}
+#ns705 .kp{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;color:#d9c7a3;font-size:18px;cursor:pointer}
+#ns705 .ic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:auto;min-height:0;padding:3px}
+#ns705 section{display:flex;flex-direction:column;min-width:0}
+#ns705 h4{margin:0 0 4px;font:700 13px/1.2 var(--fb76),sans-serif;color:#b99d74;text-align:center}
+#ns705 .ana{height:128px;flex:none;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#c9853a4d,#0000 68%),#120b07;box-shadow:inset 0 0 0 1px #0a0604,inset 0 3px 14px #000}
+#ns705 .ana img{width:122px;height:122px;object-fit:contain;filter:drop-shadow(0 6px 5px #000)}
+#ns705 .yz{min-height:66px;padding:7px 2px 6px;text-align:center}
+#ns705 .yz b{display:block;font:700 15px/1.2 var(--ft76),serif;color:#ffe2ae}
+#ns705 .yz p{margin:3px 0 0;font:500 13px/1.32 var(--fb76),sans-serif;color:#d2c3a6}
+#ns705 .bos .yz p{color:#a08c6e}
+#ns705 .raf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:auto}
+#ns705 .raf button,#ns705 .raf .yok{position:relative;width:46px;height:46px;padding:2px;border:0;box-sizing:border-box;background:#170f0a;box-shadow:0 0 0 1px #5a4229,inset 0 2px 6px #000}
+#ns705 .raf button{cursor:pointer}
+#ns705 .raf .yok{opacity:.45}
+#ns705 .raf .on{box-shadow:0 0 0 2px #e0a04c,inset 0 2px 6px #000,0 0 10px #e0a04c55}
+#ns705 .raf img{width:100%;height:100%;object-fit:contain}
+#ns705 .raf em{position:absolute;right:3px;bottom:2px;font:700 11px/1 var(--fb76),sans-serif;color:#ffe2ae;text-shadow:0 1px 2px #000,0 0 3px #000}
+#ns705 button:focus-visible,.ds705 button:focus-visible{outline:2px solid #ffce7a;outline-offset:2px}
+@media(max-height:460px){#ns705{padding:0}#ns705 .tahta{zoom:1.3;width:min(740px,calc(100% - 24px));max-height:calc(100% - 12px);padding:3px 12px 6px}#ns705 .ana{height:78px}#ns705 .ana img{width:76px;height:76px}#ns705 .yz{min-height:50px;padding:3px 0}#ns705 h3{font-size:17px}#ns705 .raf{gap:5px}#ns705 .kp{margin:-4px -8px -10px 0}}

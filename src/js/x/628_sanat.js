@@ -41,7 +41,7 @@ function sancakGeo628(pts,ux,uz){const P3=[],C=[],I=[];
   quad(x-ux*.36,.93,z-uz*.36,x+ux*.36,.93,z+uz*.36,.12,hem);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P3,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g;}
 function esikKur628(z){
- const a=z.arena,s=(z.rooms||[])[0];if(!a||!s)return;
+ const a=z.arena,s=(z.rooms||[])[0];if(!a||!s||z.sirt972)return;
  let dx=s.cx+.5-a.x,dz=s.cy+.5-a.z;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;
  const ring=new THREE.Mesh(esikGeo628(a.r-2.2,56),new THREE.MeshBasicMaterial({color:0xd9ccb4,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}));
  ring.position.set(a.x,.035,a.z);ring.renderOrder=1;ring.frustumCulled=false;
@@ -53,7 +53,7 @@ XTICK.push(dt=>{
  const z=Z;if(!z||!z.arena||!z.group||!P)return;
  if(!on628('esik')){if(z.s628esik){z.s628esik.ring.visible=z.s628esik.ban.visible=false;}return;}
  if(!z.s628esik){try{esikKur628(z);}catch(e){z.s628esik={ring:{visible:0,material:{}},ban:{},hum:1,fade:0,bad:1};}}
- const E=z.s628esik;if(E.bad)return;E.ban.visible=true;
+ const E=z.s628esik;if(!E||E.bad)return;E.ban.visible=true;
  const want=z.sealed||(z.bossE&&z.bossE.dead)||(z.lord&&z.lord.dead)?0:1;
  E.fade+=(want-E.fade)*Math.min(1,dt*4);E.ring.material.opacity=.5*E.fade;E.ring.visible=E.fade>.02;
  if(want&&!E.hum){const r=Math.hypot(P.x-z.arena.x,P.z-z.arena.z)-(z.arena.r-2.2);
@@ -86,7 +86,7 @@ const D628=(()=>{const M={};for(const m of MOODS)if(m)M[m.n]=m;
  return {a:[null,M['Sisli'],M['Buz Nefesi'],M['Zifiri'],mor,M['Altın Toz'],M['Buz Nefesi'],mor],
   b:[mor,kuk,kem,M['Buz Nefesi'],mor,kuk,kem,M['Sisli']]};})();
 function derinSet628(f){const d=((((f|0)||1)-1)%50)+1;if(d<=30)return null;const L=d<=40?D628.a:D628.b,k=d>>2;return L.map((_,i)=>L[(i+k)%L.length]);}
-{const base=enterFloor;enterFloor=function(f,s){const L=on628('derin')?derinSet628(f):null;let eski=null;
+{const base=enterFloor;enterFloor=function(f,s){if(ON.first('katYerine',f,s)!==undefined)return;const L=on628('derin')?derinSet628(f):null;let eski=null;
  if(L&&L.length===MOODS.length){eski=MOODS.slice();for(let i=0;i<L.length;i++)MOODS[i]=L[i];}
  try{return base.apply(this,arguments);}finally{if(eski)for(let i=0;i<eski.length;i++)MOODS[i]=eski[i];}};}
 /* kanıt hattı için: aynı sahnede iki seçimi karşılaştırmak (oyun akışı kullanmaz) */
