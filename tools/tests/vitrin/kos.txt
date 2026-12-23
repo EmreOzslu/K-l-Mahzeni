@@ -1,1 +1,1 @@
-kapak5 kapak6 poz_sovalye poz_cadi poz_avci poz_rahip zirh_sovalye d_sov h_silah h_kul h_fener h_siper h_ruh2 a_kafes a_vagon a_zifiri a_coken p_bagis_tr p_bagis_en p_uzuv kale2 genis2 ors_tr ors_en huy_tr huy_en tez_tr tez_en c_masa c_ipad c_tel
+ors_tr ors_en

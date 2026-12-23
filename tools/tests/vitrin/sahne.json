@@ -5460,7 +5460,7 @@
 ],
 [
 "ev",
-"return new Promise(r=>{const S=ORS963.S,L=S.ez.L;let t=-.3;const f=()=>{t+=.02;for(const x of L)if(t>=x&&t-x<.02){S.saat=S.t0+x;ORS963.vur?.()||document.querySelector('#ors963 canvas')?.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}S.saat=S.t0+t;if(t<L[5]+.05)requestAnimationFrame(f);else r([t,S.h.slice(0,8)]);};f();})"
+"return new Promise(r=>{const S=ORS963.S,L=S.ez.L;let t=-.3;const f=()=>{t+=.02;for(const x of L)if(t>=x&&t-x<.02){S.saat=S.t0+x;ORS963.vur();}S.saat=S.t0+t;if(t<L[5]+.05)requestAnimationFrame(f);else r([t,S.h.slice(0,8)]);};f();})"
 ],
 [
 "kare",
@@ -5665,7 +5665,7 @@
 ],
 [
 "ev",
-"return new Promise(r=>{const S=ORS963.S,L=S.ez.L;let t=-.3;const f=()=>{t+=.02;for(const x of L)if(t>=x&&t-x<.02){S.saat=S.t0+x;ORS963.vur?.()||document.querySelector('#ors963 canvas')?.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}S.saat=S.t0+t;if(t<L[5]+.05)requestAnimationFrame(f);else r([t,S.h.slice(0,8)]);};f();})"
+"return new Promise(r=>{const S=ORS963.S,L=S.ez.L;let t=-.3;const f=()=>{t+=.02;for(const x of L)if(t>=x&&t-x<.02){S.saat=S.t0+x;ORS963.vur();}S.saat=S.t0+t;if(t<L[5]+.05)requestAnimationFrame(f);else r([t,S.h.slice(0,8)]);};f();})"
 ],
 [
 "kare",
