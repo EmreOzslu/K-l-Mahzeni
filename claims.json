@@ -254,7 +254,8 @@
         "src/js/x/699_panel_sira.js",
         "tools/tests/pol50_panels.cjs",
         "tools/tests/pol50_panels_web.py",
-        "docs/qa/pol50-panels.md"
+        "docs/qa/pol50-panels.md",
+        "src/js/x/616_settings_quick_start.js"
       ]
     },
     "DOT-P45-SAVE": {
