@@ -36,7 +36,8 @@ XP.hub26={t:'Menü',html(){const q=HB26.q.toLocaleLowerCase('tr'),B=badges26();
    return `<button type="button" class="hk26${lock?' lk':''}" data-hub26="${id}"><i>${ic}</i><b>${n}${b?`<em>${b}</em>`:''}</b><small>${d}${lock?' · <u>Kalede</u>':''}</small></button>`;}).join('')+'</div></div>';}
  return h+'<div class="hf26">Kısayollar: <b>B</b> menü · <b>M</b> harita · <b>I</b> çanta · <b>K</b> beceri · <b>P</b> gelişim · panelde <b>Q/E</b> sekme · <b>⌫</b> geri · <b>Esc</b> kapat</div>';},
  bind(B){B.querySelectorAll('[data-hub26]').forEach(b=>b.onclick=()=>hubOpen26(b.dataset.hub26));const i=B.querySelector('#hq26');
-  if(i){i.oninput=()=>{HB26.q=i.value;const pos=i.selectionStart;renderPanel();const j=$('#hq26');if(j){j.focus();try{j.setSelectionRange(pos,pos);}catch(e){}}};
+  if(i){i.oninput=e=>{if(e?.isComposing||HB26.q===i.value)return;HB26.q=i.value;const pos=i.selectionStart;renderPanel();const j=$('#hq26');if(j){j.focus();try{j.setSelectionRange(pos,pos);}catch(e){}}};
+   i.addEventListener('compositionend',i.oninput);
    i.onkeydown=e=>{if(e.key==='Enter'){const f=$('#pBody [data-hub26]:not(.lk)');if(f)f.click();}if(e.key==='Escape'){closePanel();}};if(!('ontouchstart' in window))setTimeout(()=>{try{i.focus();}catch(e){}},30);}}};
 function hubToggle26(){if(PANEL==='x'&&XK==='hub26'){closePanel();return;}HB26.q='';openX('hub26');}
 /* ---------- U7 rozetler ---------- */
@@ -45,7 +46,7 @@ function badges26(){const o={};try{if(P){const tp=(P.treePts||0)+(P.ascPts||0);i
 const BG26={s:''};
 setInterval(()=>{try{if(MODE!=='play'||!P)return;const B=badges26();let n=0;for(const k in B)n+=B[k];const s=String(n);if(s===BG26.s)return;BG26.s=s;const e=document.getElementById('bSetN');if(e)e.textContent=n>99?'99+':n||'';const b=document.getElementById('bSet');if(b)b.setAttribute('aria-label',n?T16('Ayarlar ve bildirimler: '+n,'Settings and notifications: '+n):T16('Ayarlar','Settings'));}catch(e){}},1000);
 /* ---------- U1 başlık + U3 geri düğmesi + U6 alt şerit + U4/U5 ayarlar + U8 ---------- */
-function setNorm26(b){b.querySelectorAll('.clw').forEach(c=>{if(c.dataset.n26||c.querySelector('input,textarea,select'))return;const bt=[...c.children].filter(x=>x.tagName==='BUTTON');if(!bt.length)return;c.dataset.n26=1;
+function setNorm26(b){b.querySelectorAll('.clw:not([data-n26])').forEach(c=>{if(c.querySelector('input,textarea,select'))return;const bt=[...c.children].filter(x=>x.tagName==='BUTTON');if(!bt.length)return;c.dataset.n26=1;
  const lb=document.createElement('span');lb.className='lb26';while(c.firstChild&&!(c.firstChild.nodeType===1&&(c.firstChild.tagName==='BUTTON'||c.firstChild.tagName==='SMALL')))lb.appendChild(c.firstChild);
  const g=document.createElement('span');g.className='bg26';for(const x of bt)g.appendChild(x);c.insertBefore(lb,c.firstChild);lb.after(g);c.classList.add('n26');});}
 const SEARCH_ADV26=new WeakMap();
@@ -99,7 +100,7 @@ if(SET.bat14){SET.bat=true;SET.bat14=false;try{saveSet();}catch(e){}}
  const body=$('#pBody');
  if(PANEL==='set'&&body){settingsClick26(body);setNorm26(body);const b14=body.querySelector('.bat14');if(b14)b14.remove();
   if(!body.querySelector('.sq26')){const w=document.createElement('div');w.className='sq26';w.innerHTML='<input placeholder="Ayarlarda ara: ses, titreşim, kalite, kayıt…" autocomplete="off"><span class="nf26" style="display:none">Eşleşen ayar yok</span>';
-   const bar=body.querySelector('.tabs15');if(bar)bar.after(w);else body.prepend(w);const i=w.querySelector('input');i.value=SQ26.q;i.oninput=()=>{SQ26.q=i.value;setFind26(body,i.value);};
+   const bar=body.querySelector('.tabs15');if(bar)bar.after(w);else body.prepend(w);const i=w.querySelector('input');i.value=SQ26.q;i.oninput=e=>{if(e?.isComposing||!body.contains(i)||PANEL!=='set')return;SQ26.q=i.value;setFind26(body,i.value);};i.addEventListener('compositionend',i.oninput);
   }
   if(SQ26.q)setFind26(body,SQ26.q);}
  if(body&&PANEL&&!document.body.classList.contains('mob')&&!PAD.glyph&&!body.querySelector('.kb26')){const n=$('#pTabs')?$('#pTabs').querySelectorAll('[data-tab]').length:0;
