@@ -274,3 +274,7 @@ html:root body.mh780 :is(#bInv,#bSk,#bPas) .dm781{width:22px!important;height:22
 /* duyuru bandı ve beceri kartı */
 html:root body.mh780 #banner#banner.show{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c426,#ffe7c400 40%),#17110de0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 html:root body.mh780 #panel#panel[data-m673] #pBody .skd{border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(#ffe7c41f,#ffe7c400 40%),#1f1813!important}
+/* basılamayan düğme basılabilir görünmesin */
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn.btn.btn:disabled{color:#7d7264!important;background:repeating-linear-gradient(135deg,#ffffff08 0 3px,#0000 3px 7px),#14100d!important;filter:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn.btn.btn:disabled *{color:inherit!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn.btn.btn:disabled .dm781{opacity:.6}

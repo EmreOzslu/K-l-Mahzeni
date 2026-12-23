@@ -90,7 +90,7 @@ const MUHUR780=(()=>{
     if(m=/^([\d.,]+)\s*(s|sn)$/i.exec(x)){n++;return `<span class="bd780">${m[1]}${dmg781('saat')}</span>`;}return esc(x);}).join(' ');if(n){e.title=t;e.innerHTML=h;}}}
  /* eldeki/gereken: "Altın 191/4" → simge 191/4 */
  function gerek(B){for(const c of B.querySelectorAll('.st116c')){if(c.dataset.g780)continue;c.dataset.g780='1';const t=[...c.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(!t)continue;const a=nrm(t.nodeValue),p=paraBul(a),q=kure(a);
-   const h=p?(p[2]?dmg781(p[0]).replace('<svg','<svg style="--kr780:'+p[2]+'"'):boya(p[0])):q!=null?`<i class="by780" style="${ic12Css('cur',q)}"></i>`:/^(çanta|bag)$/.test(a)?dmg781('canta'):'';if(!h)continue;c.title=c.textContent.trim();t.replaceWith(mk(h));}}
+   const h=p?(p[2]?dmg781(p[0]).replace('<svg','<svg style="--kr780:'+p[2]+'"'):boya(p[0])):q!=null?`<i class="by780" style="${ic12Css('cur',q)}"></i>`:/^(çanta|bag)$/.test(a)?dmg781('canta'):'';if(!h)continue;c.title=c.textContent.trim();c.querySelector('.km550-crop')?.remove();t.replaceWith(mk(h));}}
  function kuyu(B){const g=B.querySelector('.w626go');if(g&&!g.querySelector('.dm781')){g.textContent=g.textContent.replace(/^\s*↓\s*/,'').replace(/\s*·\s*(İn|Descend|Enter)\s*$/i,'');g.prepend(mk(dmg781('in')));}
   for(const d of B.querySelectorAll('.w626stats>*')){if(d.dataset.w780)continue;d.dataset.w780='1';const a=d.querySelector('small');if(!a)continue;const s=stat(a.textContent);if(!s)continue;d.title=a.textContent.trim();a.replaceWith(mk(dms(s)));}}
  /* eski tekil simgeler: ayar kartları ve menü */

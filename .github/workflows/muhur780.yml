@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [tel-sovalye, tel-cadi-en, kucuk-tel, masa, kapi, qa, hud, web]
+        is: [tel-sovalye, tel-cadi-en, kucuk-tel, masa, kapi, qa, web, hud-android-yatay, hud-kucuk-android, hud-iphone-yatay, hud-ipad-yatay, hud-masaustu, hud-dikey-mobil, hud-donus]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -40,7 +40,7 @@ jobs:
             masa) $T --masa ;;
             kapi) python3 tools/build.py --verify --check && python3 tools/kanca_gocu.py --kapi && python3 tools/repo_links.py ;;
             qa) python3 tools/qa.py --quick ;;
-            hud) python3 tools/hud.py ;;
+            hud-*) I="${{ matrix.is }}"; python3 -u tools/hud.py "${I#hud-}" ;;
             web) node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA" ;;
           esac
       - uses: actions/upload-artifact@v4
