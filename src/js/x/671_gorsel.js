@@ -80,7 +80,7 @@ function yama671(m,k){if(!m||G671.seen.has(m)||!(m.isMeshStandardMaterial||m.isM
  m.onBeforeCompile.y671=k;if(o.kr628)m.onBeforeCompile.kr628=1;
  m.customProgramCacheKey=function(){return '671'+k+'|'+ok+'|'+ozet671(base?ot:pk.call(this));};m.needsUpdate=true;}
 const YM671=new THREE.Matrix4();
-function tur671(m,M){const g=m.geometry.type;if(!M||M.transparent||M.isMeshBasicMaterial)return null;
+function tur671(m,M){const g=m.geometry.type;if(!M||M.transparent||M.isMeshBasicMaterial||!M.color)return null;
  if(typeof PM!=='undefined'&&PM&&(M===PM.wood||M===PM.woodD))return m.geometry===RG.box?'ahsap':null;
  /* mum, kemik, tebeşir: dokusuz açık renkler ışıkta bembeyaz küp gibi patlıyordu */if(M.color.r*.3+M.color.g*.59+M.color.b*.11>.42&&(!M.map||(M.map.image?.width||0)<=64)&&!M.vertexColors&&!(M.emissive&&M.emissive.getHex()))return 'solgun';
  if(!m.isInstancedMesh)return null;

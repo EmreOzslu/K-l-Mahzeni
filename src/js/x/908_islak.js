@@ -43,7 +43,7 @@ a=min(a,1.)*vA;vec3 c=mix(vec3(.05,.05,.06),vec3(.55,.6,.7),snow);gl_FragColor=v
   const i=S.fi=(S.fi+1)%NF;S.ft.setMatrixAt(i,M);S.ft.instanceMatrix.needsUpdate=true;const bt=S.ft.geometry.attributes.bt;bt.array[i]=S.U.T.value;bt.needsUpdate=true;}
  if(!off)XTICK.push(dt=>{try{const k=on()&&GOK902.S.k||'';if(!k&&!S.rip)return;mk();const U=S.U;const rain=k==='yagmur'||k==='firtina',snow=k==='kar';
   U.wet.value+=((rain?1:0)-U.wet.value)*Math.min(1,dt*.5);U.snow.value+=((snow?1:0)-U.snow.value)*Math.min(1,dt*.5);
-  const vis=U.wet.value>.02||U.snow.value>.02;S.rip.visible=U.wet.value>.02;S.pud.visible=U.wet.value>.02;S.ft.visible=vis&&!P.dead;if(!vis)return;
+  const vis=U.wet.value>.02||U.snow.value>.02;S.rip.visible=U.wet.value>.02;S.pud.visible=U.wet.value>.02&&!(typeof ISLAK697!=='undefined'&&ISLAK697.on());S.ft.visible=vis&&!P.dead;if(!vis)return;
   U.T.value=(U.T.value+dt)%5000;U.C.value.set(P.x,0,P.z);if(Z!==S.z||Math.hypot(P.x-S.cx,P.z-S.cz)>12){S.z=Z;puddles();}
   if(k&&!P.dead)step();}catch(e){if(++S.err<3)console.warn('islak908',e);}});
  return {S,on};

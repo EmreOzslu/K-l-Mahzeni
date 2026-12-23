@@ -57,7 +57,7 @@ const DIP839=(()=>{
  if(AK){
   ON.add('dibe',()=>{S.yem++;S.lutuf=S.yem>=10?1:0;if(S.yem===3||S.yem===7)msg(T16(`Dipteki kıpırdıyor · ${S.yem}/10 beden`,`It stirs below · ${S.yem}/10 bodies`));if(S.lutuf&&!S.a)S.bek=Math.min(S.bek,1);else if(!S.a&&S.yem%2)S.bek=Math.min(S.bek,4);},0,'dip839');
   XTICK.push(dt=>{const z=Z;if(S.z!==z){S.z=z;S.a=null;S.el=null;S.ank=[];S.bek=11+Math.random()*7;if(bas)for(const o of[bas,el,kol]){o.visible=false;o.parent&&o.parent.remove(o);}if(z&&z.uc832){yukle();const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.sis.value.setHex(p.sis).convertSRGBToLinear().multiplyScalar(1.7);try{S.ank=capa(z);}catch(e){}}}
-   if(!z||!z.uc832||yuk!==2||!SB830.on()||!S.ank.length)return;U.isi.value.set(P.x,1.8,P.z,1.5);
+   if(!z||!z.uc832||z.sehir692||yuk!==2||!SB830.on()||!S.ank.length)return;U.isi.value.set(P.x,1.8,P.z,1.5);
    if(!S.a){if(P.dead)return;S.bek-=dt;if(S.bek<=0){const a=sec();if(a)dogrul(a);else S.bek=1.5;}return;}
    const a=S.a;S.t+=dt;const uz=Math.hypot(P.x-a[0],P.z-a[1]);let bit=DUR+(S.lutuf||S.el?6:0);if(uz>24&&S.t>D0&&!S.el)S.t=Math.max(S.t,bit);
    const k=S.t<D0?ez(S.t/D0):S.t<bit?1:1-ez(Math.min(1,(S.t-bit)/3.6));if(S.t>bit+3.6&&!S.el){S.a=null;bas.visible=false;S.bek=38+Math.random()*34;return;}

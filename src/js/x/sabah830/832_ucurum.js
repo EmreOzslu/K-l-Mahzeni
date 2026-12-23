@@ -59,7 +59,8 @@ const UCR832=(()=>{
   for(let i=0;i<13;i++){const k=i/12,x=(k-.5),h=Math.sqrt(Math.max(0,1-Math.pow(Math.abs(x)*2,1.7)))*.34;if(i===8||i===9)continue;Y.ekle(b,mat(x,h-.36,0,.09,.13+r()*.03,1,0,0,-Math.sign(x)*Math.pow(Math.abs(x)*2,1.2)*.75),i%2?0xffffff:0xcac2ba);if(i<8||i>10)Y.ekle(b,mat(x,.03,0,.087,.075,1.1+r()*.1),0xd8d0c6);}
   return kopruG=Y.geo();}
  function halkaGeo(){if(halkaG)return halkaG;const Y=new SB830.Yigin(),t=new THREE.TorusGeometry(.17,.05,4,8);for(let i=0;i<4;i++)Y.ekle(t,mat(0,-i*.25-.125,0,.72,1.05,1,0,i%2?Math.PI/2:0,0),0xffffff);return halkaG=Y.geo();}
- function kur(z){if(!AK||!SB830.on()||LOW||!SB830.zindan(z)||z.uc832)return;malzeme();
+ function kur(z){if(!AK||!SB830.on()||LOW||!SB830.zindan(z)||z.uc832)return;
+  /* çift katlarda aşağıda 692'nin gotik şehri var: uçuruma atma ve ışık rengi aynı, kor denizi kurulmaz */if(typeof UCURUM692!=='undefined'&&UCURUM692.sehir(z)){z.uc832=new THREE.Color(SB830.pal(z).dip);z.sehir692=1;return;}malzeme();
   const W=z.W,H=z.H,g=z.grid,p=SB830.pal(z),r=SB830.rasgele((z.seed||z.id||1)*31+7),M=actMats(z.act);z.uc832=new THREE.Color(p.dip);
   for(const o of z.group.children)if(o.userData.vm14)o.visible=false;
   const ac=(x,y)=>{const c=x<0||y<0||x>=W||y>=H?1:g[y*W+x];return c===0||c===2;},yakin=(x,y,n)=>{for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(ac(x+a,y+b))return true;return false;};
