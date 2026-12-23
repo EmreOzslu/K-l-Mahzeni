@@ -394,6 +394,19 @@
         "tools/tests/p45_03_render_web.py",
         "docs/qa/p45-03-render.md"
       ]
+    },
+    "P45-03-ITEMS": {
+      "agent": "codex",
+      "base": "5dcf095cf3125657491ef61df9f1f64c0f853bd6",
+      "branch": "dot/p45-03-items",
+      "id": "dot-p45-03-items-20261223",
+      "paths": [
+        "src/js/oynanis/99zz_items11.js",
+        "src/js/x/529_ekipman_koleksiyonu.js",
+        "tools/tests/p45_03_items.cjs",
+        "tools/tests/p45_03_items_web.py",
+        "docs/qa/p45-03-items.md"
+      ]
     }
   },
   "version": 1
