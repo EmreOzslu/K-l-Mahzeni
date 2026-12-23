@@ -33,3 +33,8 @@ if SAHNE=='olum':
     K=[]
     for i in range(9): ev("adim(9);1");pg.wait_for_timeout(250);K.append((f'{(i+1)*.3:.1f}',kare()))
     levha('a',K)
+
+if SAHNE=='hiz':
+    kat_git(katlar[0])
+    r=fn("bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,5);for(let i=0;i<%s;i++){const a=i*.7,d=3+(i%%5)*1.1,q=freeSpot(Z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);const e=dogur(M[i%%M.length],q.x-P.x,q.z-P.z,{ag:1,can:60});}adim(10,()=>temiz());const J=[],C=[],D=[],U=[];for(let i=0;i<26;i++){temiz();tam();const t0=performance.now0();adim(1);const t1=performance.now0();render();renderer.getContext().finish();const t2=performance.now0();if(i<4)continue;J.push(t1-t0);C.push(t2-t1);D.push(renderer.info.render.calls);U.push(renderer.info.render.triangles);}const o=(a,q)=>+a.slice().sort((x,y)=>x-y)[Math.floor(a.length*q)].toFixed(2);return{js:[o(J,.5),o(J,.9)],cizim:[o(C,.5),o(C,.9)],cagri:o(D,.5),ucgen:o(U,.5),prog:renderer.info.programs.length,doku:renderer.info.memory.textures}"%A('n','20'))
+    print('HIZ',AD,json.dumps(r),flush=True)
