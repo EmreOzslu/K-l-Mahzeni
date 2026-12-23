@@ -95856,7 +95856,7 @@ const IPEK994=(()=>{
    Kapatma: ?c998=0 */
 const FERAH998=(()=>{
  const off=/[?&]c998=0\b/.test(location.search),S={off,mangal:0,havuz:0};if(off)return S;
- {const D=Document.prototype,q=D.querySelector,L=new Map();
+ if(typeof Document!=='undefined'&&Document.prototype){const D=Document.prototype,q=D.querySelector,L=new Map();
   D.querySelector=function(s){if(this!==document||typeof s!=='string')return q.apply(this,arguments);let f=L.get(s);
    if(f===undefined){f=/^\.[A-Za-z_][\w-]*$/.test(s)?document.getElementsByClassName(s.slice(1)):/^#[A-Za-z_][\w-]*$/.test(s)?s.slice(1):null;if(L.size<400)L.set(s,f);}
    return f===null?q.apply(this,arguments):typeof f==='string'?this.getElementById(f):f[0]||null;};}
