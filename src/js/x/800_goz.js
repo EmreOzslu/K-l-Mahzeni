@@ -44,6 +44,7 @@ ${P8.renk.join('\n')}
  function dip(k){if(typeof UCR832==='undefined'||!Z||!Z.uc832)return;const u=UCR832.U;if(DP.z!==Z||DP.k===1){if(k===1&&DP.z===Z)return;if(DP.z!==Z&&DP.k!==1&&k===1){DP.z=Z;DP.k=1;return;}DP.z=Z;DP.a=[u.dip,u.koyu,u.sis,u.kiv].map(c=>c.value.clone());}
   DP.k=k;[u.dip,u.koyu,u.sis,u.kiv].forEach((c,i)=>c.value.copy(DP.a[i]).multiplyScalar(k));}
  const YM=new WeakSet();
- function isik(k){IS.value=k;if(k===1||!Z||!Z.group)return;for(const o of Z.group.children){if(!/83[34]$/.test(o.name||''))continue;const m=o.material;if(!m||!m.isShaderMaterial||YM.has(m)||m.blending===THREE.NormalBlending)continue;YM.add(m);const i=m.fragmentShader.lastIndexOf('}');if(i<0)continue;m.uniforms.s800=IS;m.fragmentShader='uniform float s800;\n'+m.fragmentShader.slice(0,i)+' gl_FragColor*=s800;}';m.needsUpdate=true;}}
- return {iz,dip,isik,off,on,D,G,v4,S,mahzen,kare:(ad,f)=>ISI.push({ad,f}),ekle(y,g){P8[y].push(g);kur();},kul(t){KT=t;kur();},bag,OZ};
+ function isik(k){IS.value=k;if(k!==1)isikYama();}
+ function isikYama(){if(!Z||!Z.group)return;for(const o of Z.group.children){if(!/83[34]$/.test(o.name||''))continue;const m=o.material;if(!m||!m.isShaderMaterial||YM.has(m)||m.blending===THREE.NormalBlending)continue;YM.add(m);const i=m.fragmentShader.lastIndexOf('}');if(i<0)continue;m.uniforms.s800=IS;m.fragmentShader='uniform float s800;\n'+m.fragmentShader.slice(0,i)+' gl_FragColor*=s800;}';m.needsUpdate=true;}}
+ return {iz,dip,isik,isikYama,off,on,D,G,v4,S,mahzen,kare:(ad,f)=>ISI.push({ad,f}),ekle(y,g){P8[y].push(g);kur();},kul(t){KT=t;kur();},bag,OZ};
 })();

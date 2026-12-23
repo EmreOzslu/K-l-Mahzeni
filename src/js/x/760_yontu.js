@@ -127,7 +127,7 @@ const YONTU760=(()=>{
  const ANA={};function malzeme(tul){const k=tul?1:0;if(!ANA[k]){const m=ANA[k]=new THREE.MeshStandardMaterial({color:0xffffff,map:doku(),vertexColors:true,roughness:.9,metalness:0,side:THREE.DoubleSide,transparent:!!tul,opacity:1,depthWrite:true,alphaTest:tul?.04:0});m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';}
   const m=ANA[k].clone();m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';m.emissiveIntensity=.24;m.clone=kopya760;return m;}
  /* başka modüller (lord, goblin, uyum) malzemeyi kopyalar: kanca kopyaya da geçsin */
- function kopya760(){const c=THREE.Material.prototype.clone.call(this);c.onBeforeCompile=kanca760;c.customProgramCacheKey=()=>'yontu760';c.clone=kopya760;return c;}
+ function kopya760(){const c=THREE.Material.prototype.clone.call(this);c.onBeforeCompile=kanca760;c.customProgramCacheKey=()=>'yontu760';c.clone=kopya760;if(this.onBeforeCompile&&this.onBeforeCompile.kr628&&typeof kenar628==='function')kenar628(c);return c;}
  /* kopan uzuv: 393 ve 604 parçanın altındaki görünür ağları koparır. Her uzuv için görünmez katmanda (31) duran, aynı geometriden süzülmüş vekil ağ */
  const PAR={armL:['armL','elbL','handL'],armR:['armR','elbR','handR'],head:['head']};
  function vekil(K){const o={},G=K.G,ix=G.index.array,si=G.attributes.skinIndex.array,sw=G.attributes.skinWeight.array,P=G.attributes.position.array;for(const n in PAR){const S0=new Set(PAR[n].map(b=>K.B.indexOf(b)).filter(i=>i>=0)),m=new Map(),I=[],ve=[];const ic=v=>{let t=0;for(let k=0;k<4;k++)if(S0.has(si[v*4+k]))t+=sw[v*4+k];return t>.5;};for(let t=0;t<ix.length;t+=3){if(!ic(ix[t])||!ic(ix[t+1])||!ic(ix[t+2]))continue;for(let k=0;k<3;k++){const v=ix[t+k];if(!m.has(v)){m.set(v,ve.length);ve.push(v);}I.push(m.get(v));}}
@@ -149,7 +149,7 @@ const YONTU760=(()=>{
    sm.userData.p760=1;sm.userData.ol=1;sm.name='yontu760';sm.castShadow=!!(typeof HIGH!=='undefined'&&HIGH)&&!T.tul;sm.receiveShadow=false;if(T.tul)sm.renderOrder=2;
    if(K.V&&!e.boss)for(const n in K.V){const v=new THREE.Mesh(K.V[n],M);v.layers.set(31);v.userData.noOl=1;v.name='vekil760';v.frustumCulled=false;v.castShadow=false;B.N[n].add(v);eski.push([v,false]);}
    r.root.add(sm);r.root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(bones,inv),V1);sm.updateMatrixWorld(true);
-   r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);r.m760=M;if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
+   r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);r.m760=M;/* kenar ışığı doğuşta: sonradan eklenince gövde ikinci kez derleniyor, düşman birkaç kare başka görünüyordu */if(typeof kenar628==='function')kenar628(M);if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
    /* eski gövdenin gizli ağları ağaçtan çıkar: matris güncellemesi boşa dönmesin */for(const[o]of eski)if(o.parent&&!o.children.length&&o.name!=='vekil760')o.parent.remove(o);
    S.n++;S.ms+=performance.now()-t0;return true;
   }catch(x){S.hata++;S.err=t+' '+(x.stack||x);console.warn('760',t,x);if(sm&&sm.parent)sm.parent.remove(sm);for(const[o,v]of eski)o.visible=v;return false;}}

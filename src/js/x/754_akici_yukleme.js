@@ -56,7 +56,11 @@ const AKICI754=(()=>{
  /* --- gölgelendiriciler iki aşamada: three.js (r147) her programı kurar kurmaz değişken listesini sorar, sürücü de o derleme bitene dek oyunu durdurur;
     yüzlerce program böylece SIRAYLA derlenirdi. 1) hepsi başlatılır, liste sorulmaz: sürücü çekirdeklerde yan yana derler, kart akar.
     2) biten programlar malzemelere bağlanır. Yarıda kalırsa malzemeler yeniden kurulacak diye işaretlenir. --- */
- async function derle(canli){const L=[],g=new Set(),MT=new Set();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;let ek=0;for(const m of Array.isArray(o.material)?o.material:[o.material]){const k=m.uuid+(o.isSkinnedMesh?'s':'')+(o.isInstancedMesh?'i':'')+(o.receiveShadow?'r':'');if(!g.has(k)&&!m.isShaderMaterial){g.add(k);MT.add(m);ek=1;}}if(ek)L.push(o);});
+ /* Hiç çizilmeyen parça derlenmez: birleştirilen gövdenin kaynak parçaları ve 686'nın çıkardığı eski giysi kamera katmanının dışında,
+    kodla kurulan kahraman gövdesi ise hazır beden takılınca gizli kalır. 760 gövdeleri 1011 yüzünden yalnız çizim anında katman değiştirir. */
+ const cizilmez=o=>!o.layers.test(camera.layers)&&!o.isLight&&!/760/.test(o.name)||GIZ_K.has(o);
+ const GIZ_K=new Set(),gizliKah=()=>{GIZ_K.clear();const r=P&&P.rig;if(r&&r.kg170&&r.sk17)for(const o of r.sk17)if(!o.visible)GIZ_K.add(o);};/* warm17 her şeyi görünür yapar, o yüzden önceden yazılır */
+ async function derle(canli){const L=[],g=new Set(),MT=new Set();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine)||cizilmez(o))return;let ek=0;for(const m of Array.isArray(o.material)?o.material:[o.material]){const k=m.uuid+(o.isSkinnedMesh?'s':'')+(o.isInstancedMesh?'i':'')+(o.receiveShadow?'r':'');if(!g.has(k)&&!m.isShaderMaterial){g.add(k);MT.add(m);ek=1;}}if(ek)L.push(o);});
   const PR=renderer.info.programs,PP=renderer.properties,isik=lights17(),Y=[],n0=PR.length;let faz=1;
   const tek=o=>{const c=o.children;if(!o.parent)return;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=isik.concat([o]);FZ=faz===1?1:0;try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;for(const p of BK)Y.push(p);BK.length=0;}};
   const tur=async(a,b)=>{let i=0;while(i<L.length&&canli()){const t=simdi(),n=PR.length;do tek(L[i++]);while(i<L.length&&simdi()-t<8&&PR.length-n<8);yaz(a+(b-a)*i/L.length);await kare();}return i>=L.length;};
@@ -93,6 +97,8 @@ const AKICI754=(()=>{
  /* bölge değişince oyun döngüsünde malzemeleri yeniden işaretleyen taramalar (671 görsel, 680 dekor): işaret değişince program da değişir, o yüzden derlemeden önce */
  function tara(){const z=Z;try{if(on671()){G671.z=z;G671.scan=0;G671.t=.4;G671.win=null;ton671(z);alan671(z);tara671(z);bosluk671(z);for(const e of z.enemies)if(!e.g671&&!e.dead&&e.rig)dusman671(e);tara671(z);}}catch(e){S.hata=String(e);}
   try{if(DIYAR680.S.z!==z&&DIYAR680.kur){DIYAR680.S.z=z;DIYAR680.S.t=-1;DIYAR680.kur(z);}}catch(e){S.hata=String(e);}}
+ /* oyunun ilk karelerinde eklenen gölgelendirici ekleri (düşman kenar ışığı, külde iz, meşale nefesi) derlemeden önce takılır: yoksa aynı malzeme iki kez derlenir */
+ function yamala(){const z=Z;gizliKah();if(!S.kat)return;try{if(typeof kenarE628==='function')for(const e of z.enemies)if(!e.dead)kenarE628(e);if(typeof IZ835!=='undefined'&&IZ835.zemin&&SB830.on()&&SB830.zindan(z))IZ835.zemin(z);if(typeof KG800!=='undefined'&&KG800.isikYama&&KG800.on())KG800.isikYama();}catch(e){S.hata=String(e);}}
  /* örtülü tıklar: bu sırada çıkan bildirimler kartın arkasında kaybolmasın, perde kalkınca gösterilir */
  const SOZ=[];
  function tik(dt){const b=banner,m=msg;banner=function(){SOZ.push([1,arguments]);};msg=function(){SOZ.push([0,arguments]);};try{for(const f of XTICK)try{f(dt);}catch(e){}}finally{banner=b;msg=m;}}
@@ -142,7 +148,7 @@ const AKICI754=(()=>{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
    say('doku',t);if(!canli()||Z!==z)return;
    /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
-   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();yamala();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
   /* 6 deneme kareleri: üst üste üç kare düzgün ya da birbirine eşit akınca (en çok 1,8 sn) perde kalkar */
@@ -165,7 +171,12 @@ const AKICI754=(()=>{
   const _d=dec17,dn=new WeakMap();dec17=function(z){if(z&&!S.on&&MODE==='play'&&S.sicak.get(z)&&dn.get(z)===S.inen)return;if(z)dn.set(z,S.inen);return _d.apply(this,arguments);};
   /* doğan düşman, malzemesi işaretlendikten sonra bir kez derlenir (önce işaretsiz, sonra işaretli iki kez derleniyordu); kart altındaysa isle() yapar */
   const _is=isit674;isit674=function(){if(on671()&&Z)for(const e of Z.enemies){const r=e.rig;if(r&&!e.dead&&e.m754!==(r.sk17||1)){e.m754=r.sk17||1;dusmanMat671(e);}}return _is.apply(this,arguments);};/* beden sonradan değişince (635) işaret derlemeden önce */
-  let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum)return;return _wr.apply(this,arguments);};
+  /* 56_flow bölge değişince bütün sahneyi bir karede sırayla derletiyordu; kart açıkken aynı işi derle() yan yana ve karelere bölerek yapar */
+  const _rc=renderer.compile;renderer.compile=function(sc){if(sc===scene&&S.on){const g=warmGroup5;if(g&&g.parent===scene){/* warm5: yalnız kendi efekt topları */TS.fog=scene.fog;TS.environment=scene.environment;TS.children=lights17().concat([g]);try{return _rc.call(this,TS,camera);}finally{TS.children=[];}}if(!S.ben){S.atla=(S.atla||0)+1;return;}
+   const L=[];scene.traverse(o=>{if(o.material&&cizilmez(o))L.push(o,o.material);});for(let i=0;i<L.length;i+=2)L[i].material=undefined;try{return _rc.apply(this,arguments);}finally{for(let i=0;i<L.length;i+=2)L[i].material=L[i+1];}}return _rc.apply(this,arguments);};
+  let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum||kah&&!S.sicak.get(Z))return;return _wr.apply(this,arguments);};
+  /* kodla kurulan kahraman gövdesi, hazır beden (170/686) inecekse görünmeden değişir: kart açılmadan ısıtılmaz; inmezse kartın kendi derlemesi zaten görür */
+  let kah=0;const _bp=buildPlayerRig;buildPlayerRig=function(){const c=P&&P.cls,E=typeof KG170!=='undefined'&&KG170.URL[c]&&KG170.C[c],n=E&&(E.st===1||E.st===2)?1:0;kah+=n;try{return _bp.apply(this,arguments);}finally{kah-=n;}};
   const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
   /* gemi girişiyle başlayan yeni oyunda kart yoktur: kalan kasabalılar panel açıkken, ekran dururken birer birer kurulur */
   setInterval(()=>{if(!PANEL||S.on||document.hidden||MODE!=='play'||Z!==TOWN||!P||LOW||HK29.list.filter(o=>o.rig).length>=(HIGH?48:32))return;let k=null,m=1e9;for(const o of HK29.list)if(o.root&&!o.rig&&!o.hid){const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<m){m=d;k=o;}}

@@ -148,10 +148,11 @@ def gorsel_surum(name, text):
     return text.replace(GORSEL_IM, json.dumps(surum, separators=(',', ':')))
 
 
-# 01_d_program1013 three.js'e iki noktadan bağlanır: program anahtarı hesaplanmadan önce ve değerler malzemeye bağlanırken.
+# 01_d_program1013 three.js'e üç noktadan bağlanır: program anahtarı hesaplanmadan önce ve değerler malzemeye bağlanırken.
 THREE_YAMA = (
     ('o=rt.getParameters(t,r.state,s,e,i)', 'o=self.KM1013(t,rt.getParameters(t,r.state,s,e,i))'),
-    ('function Bt(t,e){const i=K.get(t);', 'function Bt(t,e){const i=K.get(t);void 0!==e.opak1013&&i.uniforms&&i.uniforms.opak1013&&(i.uniforms.opak1013.value=e.opak1013);'),
+    ('function Bt(t,e){const i=K.get(t);', 'function Bt(t,e){const i=K.get(t);void 0!==e.opak1013&&i.uniforms&&i.uniforms.opak1013&&(i.uniforms.opak1013.value=e.opak1013),void 0!==e.ton1013&&i.uniforms&&i.uniforms.ton1013&&(i.uniforms.ton1013.value=e.ton1013,i.uniforms.sis1013.value=e.sis1013);'),
+    ('i.vertexTangents=e.vertexTangents,i.toneMapping=e.toneMapping}', 'i.vertexTangents=e.vertexTangents,i.toneMapping=e.toneMapping,e.asil1013&&(i.toneMapping=e.asil1013[0],i.outputEncoding=e.asil1013[1])}'),
 )
 
 
