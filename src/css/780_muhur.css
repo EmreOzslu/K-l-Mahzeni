@@ -1,0 +1,265 @@
+/* 780 · Mühür dili. Tek demir, tek kor, tek damga. Yalnız body.mh780 altında; HUD kuralları km218 katmanında (oradaki !important'ları ancak aynı katman geçer). */
+body.mh780{--kmk:#e8d5ae;--kr780:#ff8238;--kul:#8d8172;--dkoyu:#120c08;--cent:9px}
+.dm781{display:inline-block;width:1.25em;height:1.25em;flex:none;fill:currentColor;vertical-align:-.24em;overflow:visible;pointer-events:none}
+.ct781{fill:#120c08}
+.kr781{fill:var(--kr780,#ff8238)}
+.by780{display:inline-block;width:1.6em;height:1.6em;flex:none;background-repeat:no-repeat;vertical-align:-.45em}
+.pr780{display:inline-flex;align-items:center;gap:.22em;white-space:nowrap;margin-inline-end:.45em;font-variant-numeric:tabular-nums}
+.pr780 .dm781{width:1.15em;height:1.15em;color:#a98a55;vertical-align:0}
+.pr780>b{font-weight:700}
+
+/* Yazı tipi Cinzel kalır (MY98, Emre'nin isteği). Sadeleşme yazıyı değiştirerek değil azaltarak yapılır. */
+/* ---------- levha: köşesi perçinli dövme demir çerçeve ---------- */
+html:root body.mh780 #panel#panel[data-m673]::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;background:none!important;border:calc(26*var(--q)) solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 width=%2290%22 height=%2290%22 viewBox=%220 0 90 90%22%3E%3Cpath d=%22M0 0H90V90H0zM3 3V87H87V3z%22 fill=%22%231a1410%22 fill-rule=%22evenodd%22/%3E%3Cpath d=%22M3 3H87V87H3zM4 4V86H86V4z%22 fill=%22%235a4935%22 fill-rule=%22evenodd%22/%3E%3Cg id=%22a%22%3E%3Cpath d=%22M0 0H30L22 5 14 7 7 14 5 22 0 30z%22 fill=%22%232b231d%22/%3E%3Cpath d=%22M0 0H30L22 5 14 7 7 14 5 22 0 30V26L3.500 20 5.500 12.500 12.500 5.500 20 3.500 26 0z%22 fill=%22%236d5a42%22/%3E%3Cpath d=%22M4.500 2.500h4l1.500 2v3l-2 1.500h-3L3 7.500v-3z%22 fill=%22%230d0907%22/%3E%3Cpath d=%22M4.800 3h3.200l1.200 1.500v2.300L7.800 8H5.200L3.800 6.800V4.500z%22 fill=%22%23b09468%22/%3E%3Cpath d=%22M5 3.200h2.800l.9 1.100H4.300z%22 fill=%22%23e9d3a4%22/%3E%3C/g%3E%3Cuse xlink:href=%22%23a%22 transform=%22matrix%28-1 0 0 1 90 0%29%22/%3E%3Cuse xlink:href=%22%23a%22 transform=%22matrix%281 0 0 -1 0 90%29%22/%3E%3Cuse xlink:href=%22%23a%22 transform=%22matrix%28-1 0 0 -1 90 90%29%22/%3E%3C/svg%3E") 30/1 stretch!important;border-radius:0!important;pointer-events:none;z-index:6}
+
+/* ---------- başlık ---------- */
+html:root body.mh780 #panel#panel[data-m673]>.ph{background:linear-gradient(#000000a6,#00000040 78%,transparent)!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#pTitle{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:calc(9*var(--q));padding:0 0 0 calc(14*var(--q))!important;margin-right:auto!important;background:none!important;color:#f3e2bf!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#pTitle>.bs780{width:calc(27*var(--q));height:calc(27*var(--q));color:var(--kmk);filter:drop-shadow(0 calc(1.5*var(--q)) 0 #000)}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#pTitle>:is(svg:not(.dm781),.kgw){display:none!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#pTitle::before,html:root body.mh780 #panel#panel[data-m673]>.ph>#pTitle::after{display:none!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#pGold{border:0!important;background:none!important;box-shadow:none!important;padding:0 calc(6*var(--q))!important;color:#f0d49a!important;font-size:calc(15*var(--q))!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#pGold .dm781{width:calc(19*var(--q));height:calc(19*var(--q))}
+html:root body.mh780 #panel#panel[data-m673]>.ph>:is(#pHome149,#pClose,#pBack26,#soru780){display:grid;place-items:center;width:var(--t593,44px)!important;height:var(--t593,44px)!important;min-width:var(--t593,44px)!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;clip-path:none!important;color:#bfa983!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>:is(#pHome149,#pClose,#pBack26,#soru780)>.dm781{width:calc(21*var(--q));height:calc(21*var(--q))}
+html:root body.mh780 #panel#panel[data-m673]>.ph>:is(#pHome149,#pClose,#pBack26,#soru780):active{color:#fff0cf!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>:is([hidden],#pBack26[style*="none"]){display:none!important}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph{display:flex!important;align-items:center;gap:calc(2*var(--q))}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>*{order:3}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#pTitle{order:0;flex:0 1 auto;min-width:0;max-width:none!important}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#pTabs{order:1;flex:1 1 0!important;min-width:0!important;justify-content:center;margin:0!important}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#pTabs:empty{display:flex!important}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#pGold{order:2}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#soru780{order:3}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#pHome149{order:4!important}
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph>#pClose{order:5!important}
+/* çok sekmede başlık simgeye iner, sekmeler simge kalır, yalnız açık olanın adı yazar: kapat hep sağ üstte */
+html:root body.mh780.duz593 #panel#panel[data-m673]>.ph.coksek780>#pTitle{display:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pTabs.cok780{justify-content:flex-start!important;-webkit-mask-image:none!important;mask-image:none!important;padding-left:calc(14*var(--q))!important;gap:0!important}
+html:root body.mh780 #panel#panel[data-m673] #pTabs.cok780>.tb780:not(.on)>.ad780{display:none}
+html:root body.mh780 #panel#panel[data-m673] #pTabs.cok780>.tb780{min-width:calc(46*var(--q))!important;padding-inline:calc(10*var(--q))!important}
+
+/* ---------- sekme: seçili olanın altı korlanır ---------- */
+html:root body.mh780 #panel#panel[data-m673] :is(#pTabs,.bt5,.cg25)>.tab:not(.hide){display:inline-flex!important;align-items:center;justify-content:center;gap:calc(6*var(--q));color:#a8977c!important;position:relative;overflow:visible}
+html:root body.mh780 #panel#panel[data-m673] :is(#pTabs,.bt5,.cg25)>.tab .dm781{width:calc(19*var(--q));height:calc(19*var(--q));--kr780:#7a5a3c}
+html:root body.mh780 #panel#panel[data-m673] :is(#pTabs,.bt5,.cg25)>.tab.on{color:#ffeac4!important;box-shadow:none!important;background:radial-gradient(ellipse 60% 55% at 50% 108%,#ff7a2e80,transparent)!important}
+html:root body.mh780 #panel#panel[data-m673] :is(#pTabs,.bt5,.cg25)>.tab.on .dm781{--kr780:#ff8238}
+html:root body.mh780 #panel#panel[data-m673] :is(#pTabs,.bt5,.cg25)>.tab.on::after{content:""!important;display:block!important;position:absolute!important;left:22%!important;right:22%!important;top:auto!important;bottom:0!important;width:auto!important;height:calc(3*var(--q))!important;background:linear-gradient(90deg,transparent,#ff9a4e 20%,#ffd08a 50%,#ff9a4e 80%,transparent)!important;border:0!important;opacity:1!important;transform:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pTabs>.tab>em{font:800 calc(11*var(--q))/calc(16*var(--q)) system-ui,sans-serif!important;min-width:calc(16*var(--q));text-align:center;color:#2a1206!important;background:#ff9a4e!important;border-radius:0!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:calc(3*var(--q)) calc(5*var(--q))!important;margin:0!important;box-shadow:none!important}
+
+/* ---------- düğme: köşesi kırılmış demir; ana eylem korda kızmış demir ---------- */
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.btn,.ib14,summary.btn,.quest13info>button,.home617 .btn):not(.ld5 *,.cur5 *){
+ border:0!important;border-radius:0!important;clip-path:polygon(calc(var(--cent)*.8) 0,100% 0,100% calc(100% - var(--cent)*.8),calc(100% - var(--cent)*.8) 100%,0 100%,0 calc(var(--cent)*.8));
+ color:#e6d3ae!important;text-shadow:0 1px 0 #000!important;box-shadow:none!important;
+ background:linear-gradient(#ffe7c43d,#ffe7c400 calc(1.5*var(--q))),linear-gradient(#3a3029,#221b16 55%,#16110d)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.btn.pri,.btn.hot,.ana673):not(.ld5 *):not(:disabled){color:#fff0d0!important;
+ background:linear-gradient(#ffd9a066,#ffd9a000 calc(1.5*var(--q))),radial-gradient(ellipse 75% 90% at 50% 118%,#ffa24d,#e25a1f 38%,transparent 78%),linear-gradient(#57291a,#7a3218)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.btn,.ib14):active{filter:brightness(1.35);transform:translateY(calc(1.5*var(--q)))!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn:disabled{opacity:1!important;color:#8d8172!important;background:linear-gradient(#1d1815,#130f0c)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.btn,.ib14):is(.ey780,.yv780){display:inline-flex!important;align-items:center;justify-content:center;gap:calc(7*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.btn,.ib14)>.dm781{width:calc(18*var(--q))!important;height:calc(18*var(--q))!important;margin:0!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn.pri:not(:disabled)>.dm781{--kr780:#ffcf7a}
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn:disabled>.dm781{--kr780:#5b4a3a}
+
+/* ---------- kart: kutu değil, dövülmüş levha; kenar çizgisi yok ---------- */
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.card,.xmcc,.xtc,.khf,.yr42,.nsl,.nst,.nmul,.rm9,.xen,.ach,.st116i,.st116p,.s1q,.wq14,.qc8,.xrst,.xrso,.tzr,.tzmod,.rvd74,.guide617,.mst,.y18c,.y18root,.skt,.ili,.links617>button,.soon221 li,.ehg>div,.nerr,.tzi,.sk25s,.kart,details.duel586):not(.ld5 *){
+ border:0!important;border-image:none!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ clip-path:polygon(var(--cent) 0,100% 0,100% calc(100% - var(--cent)),calc(100% - var(--cent)) 100%,0 100%,0 var(--cent));
+ background:linear-gradient(#ffe7c42b,#ffe7c400 calc(1.5*var(--q))),linear-gradient(160deg,#30271fd9,#17110de6 70%)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.card.on,.khf.on,.nsl.on,.st116i.on,.skt.on,.tzi.on,.y18c.on,.mst.on,[aria-selected="true"].st116i,.tc158[style*="ff8a3c"]):not(.ld5 *){
+ background:linear-gradient(#ffd9a05c,#ffd9a000 calc(1.5*var(--q))),radial-gradient(ellipse 80% 62% at 50% 112%,#ff8a3cbf,#c4501f66 45%,transparent 76%),linear-gradient(160deg,#3b2a1e,#1b120d)!important;color:#fff0d2!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.lk,.lk42,.kl780,.un):is(.card,.khf,.yr42,.xrst,.ach,.y18c,.xan,.xwo,.skt,.ili):not(.ld5 *){opacity:1!important;background:repeating-linear-gradient(135deg,#ffffff05 0 calc(2*var(--q)),transparent calc(2*var(--q)) calc(7*var(--q))),linear-gradient(#17120ecc,#0e0a08cc)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.lk,.lk42,.kl780,.un):is(.card,.khf,.yr42,.xrst,.ach,.y18c)>*{opacity:.72}
+html:root body.mh780 #panel#panel[data-m673] #pBody .kl780{position:relative;padding-right:calc(30*var(--q))!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .kl780>.ks780{position:absolute;right:calc(9*var(--q));top:calc(9*var(--q));width:calc(15*var(--q));height:calc(15*var(--q));color:#8d8172;--kr780:#4a3a2c;opacity:1}
+/* seçenek taşı */
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.xwo,.tg){border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(calc(6*var(--q)) 0,100% 0,100% calc(100% - 6*var(--q)),calc(100% - 6*var(--q)) 100%,0 100%,0 calc(6*var(--q)));background:linear-gradient(#ffe7c424,#ffe7c400 calc(1.5*var(--q))),linear-gradient(#2c241de6,#17110de6)!important;color:#d9c7a4!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.xwo,.tg).on{color:#fff0d2!important;background:linear-gradient(#ffd9a05c,#ffd9a000 calc(1.5*var(--q))),radial-gradient(ellipse 85% 80% at 50% 118%,#ff8a3ccc,transparent 78%),#2a1a12!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.xwo,.tg).yv780{display:inline-flex!important;align-items:center;gap:calc(6*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.xwo,.tg).yv780>.dm781{width:calc(19*var(--q));height:calc(19*var(--q))}
+/* yuva levhası: simge büyük, ad küçük */
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116i.yv780{display:grid!important;justify-items:center;align-content:center;gap:calc(2*var(--q));padding:calc(7*var(--q)) calc(4*var(--q))!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116i.yv780>.dm781{width:calc(29*var(--q));height:calc(29*var(--q));color:#cdb88f;--kr780:#8a5a36}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116i.yv780.on>.dm781{color:#ffeac4;--kr780:#ff8238}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116i.yv780>b{font-size:calc(12*var(--q))!important;line-height:1.1!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116i .pr780{margin:0 .15em;font-size:calc(12*var(--q))}
+/* takas: üç küre → bir küre */
+html:root body.mh780 #panel#panel[data-m673] #pBody .tk780{display:flex!important;align-items:center;justify-content:center;gap:calc(5*var(--q));font-size:calc(14*var(--q))!important;line-height:1!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .tk780>.by780{width:calc(30*var(--q));height:calc(30*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody .tk780>.dm781{width:calc(13*var(--q));height:calc(13*var(--q));transform:scaleX(-1);color:#a8977c}
+html:root body.mh780 #panel#panel[data-m673] #pBody .tk780>.ta780{font-size:calc(12*var(--q))}
+/* gövde içi sekmeler (sınıf seçimi vb.) */
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.row,.y18tabs,.tabs)>.tab,html:root body.mh780 #panel#panel[data-m673="parsomen"] #pBody .tab:not(.bt5 *):not(.ld5 *){border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(calc(6*var(--q)) 0,100% 0,100% calc(100% - 6*var(--q)),calc(100% - 6*var(--q)) 100%,0 100%,0 calc(6*var(--q)));background:linear-gradient(#ffe7c424,#ffe7c400 calc(1.5*var(--q))),linear-gradient(#2c241de6,#17110de6)!important;color:#cdb98f!important}
+html:root body.mh780 #panel#panel[data-m673="parsomen"] #pBody .tab.on:not(.bt5 *):not(.ld5 *){color:#fff0d2!important;background:linear-gradient(#ffd9a05c,#ffd9a000 calc(1.5*var(--q))),radial-gradient(ellipse 85% 80% at 50% 118%,#ff8a3ccc,transparent 78%),#2a1a12!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>.cg25{order:1;display:flex!important;position:static!important;gap:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;flex:none}
+html:root body.mh780 #panel#panel[data-m673]>.ph>.cg25>.tab{border:0!important;background:none;min-height:var(--t593,44px)!important}
+/* beceri taşı: resim üstte, ad altında; bedel damgayla */
+html:root body.mh780.hud-mob #panel#panel[data-k02="skills"] #pBody .skt{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:calc(3*var(--q));padding:calc(5*var(--q)) calc(3*var(--q)) calc(6*var(--q))!important;height:auto!important;min-height:calc(92*var(--q))!important}
+html:root body.mh780.hud-mob #panel#panel[data-k02="skills"] #pBody .skt>:is(b,small){position:static!important;margin:0!important;transform:none!important;inset:auto!important}
+html:root body.mh780 #panel#panel[data-k02="skills"] #pBody :is(.skt,.lds,.ili)>.sf{position:relative!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;overflow:hidden!important;clip-path:polygon(18% 0,82% 0,100% 18%,100% 82%,82% 100%,18% 100%,0 82%,0 18%)}
+html:root body.mh780 #panel#panel[data-k02="skills"] #pBody :is(.skt,.lds,.ili)>.sf::before,html:root body.mh780 #panel#panel[data-k02="skills"] #pBody :is(.skt,.lds,.ili)>.sf::after{display:none!important}
+html:root body.mh780 #panel#panel[data-k02="skills"] #pBody :is(.skt,.lds)>.sf>svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;transform:none!important}
+html:root body.mh780.hud-mob #panel#panel[data-k02="skills"] #pBody .skt>.sf{position:relative!important;margin:0!important;transform:none!important;inset:auto!important;width:calc(46*var(--q))!important;height:calc(46*var(--q))!important;flex:none}
+html:root body.mh780.hud-mob #panel#panel[data-k02="skills"] #pBody .skt>b{line-height:1.12!important;max-width:100%;overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal!important;text-align:center;min-height:2.24em;font-size:calc(10.5*var(--q))!important}
+html:root body.mh780 #panel#panel[data-k02="skills"] #pBody .bd780{display:inline-flex;align-items:center;gap:calc(2*var(--q));margin:0 calc(3*var(--q));white-space:nowrap}
+html:root body.mh780 #panel#panel[data-k02="skills"] #pBody .bd780 .dm781{width:calc(12*var(--q));height:calc(12*var(--q));color:#b9a57f}
+html:root body.mh780 #panel#panel[data-m673] #pBody details.skillPart618{box-shadow:none!important;background:linear-gradient(90deg,#00000059,#0000001a)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody details.skillPart618[open]{box-shadow:none!important}
+/* Kül Kuyusu: erik moru yerine kuyunun kendi taşı; iniş mühürleri mum mühür */
+html:root body.mh780 #panel#panel.well626 .w626{--kor:#ff9a4e!important;--korpale:#ffe0b0!important;--korline:#5b4531!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626 :is(.w627route,.w626tier,.w626race,.w626core,.w626deck){border-color:transparent!important;background-color:transparent!important}
+html:root body.mh780 #panel#panel.well626 #pBody :is(.w627route,.w626tier,.w626race){background:linear-gradient(#ffe7c42b,#ffe7c400 1.5px),linear-gradient(160deg,#2a2019e0,#130d0ae6)!important;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+html:root body.mh780 #panel#panel.well626 #pBody .w626step i{color:#f6d9b4!important;background:radial-gradient(circle at 40% 32%,#c2452c,#8c2219 48%,#5b120f 78%)!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626step[disabled] i{color:#a39583!important;background:radial-gradient(circle at 40% 32%,#4a4038,#2c2520 60%,#1c1713)!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626step[aria-pressed=true] i{color:#fff4dc!important;background:radial-gradient(circle at 45% 35%,#ffb45e,#e8621f 45%,#8c2a12 85%)!important;filter:drop-shadow(0 0 6px #ff7a2e90)!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626path::before{background:linear-gradient(90deg,#e8621f,#5b4531 22%,#3a2d23)!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626go{border:0!important;color:#fff0d0!important;text-shadow:0 1px 0 #000!important;display:inline-flex!important;align-items:center;gap:8px;filter:none!important;box-shadow:none!important;background:linear-gradient(#ffd9a066,#ffd9a000 1.5px),radial-gradient(ellipse 75% 90% at 50% 118%,#ffa24d,#e25a1f 38%,transparent 78%),linear-gradient(#57291a,#7a3218)!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626go .dm781{width:20px;height:20px;--kr780:#ffcf7a}
+html:root body.mh780 #panel#panel.well626 #pBody :is(.w626refresh,.w626tier summary){border:0!important;background:linear-gradient(#ffe7c43d,#ffe7c400 1.5px),linear-gradient(#3a3029,#1b1511)!important;color:#ecd9b4!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626stats>*{border:0!important;display:flex!important;align-items:center;gap:5px;padding:0!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626stats .dm781{width:18px;height:18px;color:#d8c49c}
+html:root body.mh780 #panel#panel.well626 #pBody .w626art{border:0!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116c{border:0!important;background:none!important;box-shadow:none!important;display:inline-flex!important;align-items:center;gap:calc(5*var(--q));padding:0 calc(10*var(--q)) 0 0!important;font-size:calc(14*var(--q))!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116c.no>b{color:#ff7a5a!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .st116c>:is(.dm781,.by780){width:calc(20*var(--q));height:calc(20*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody .tip:has(>.tip0:only-child),html:root body.mh780 #panel#panel[data-m673] #pBody .tip0{border:0!important;outline:0!important;background:none!important;box-shadow:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .tzmod{display:flex!important;align-items:center;justify-content:flex-start!important;gap:calc(9*var(--q));text-align:left!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .tzmod>:last-child:not(.dm781){margin-left:auto}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xti{width:auto!important;height:auto!important;border:0!important;background:none!important;color:#e0cda4!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xti>.dm781{width:calc(32*var(--q));height:calc(32*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody .yb42>i>.dm781{width:calc(27*var(--q));height:calc(27*var(--q));color:#e0cda4}
+html:root body.mh780 #panel#panel[data-m673] #pBody .yb42 em{border-radius:0!important;color:#2a1206!important;background:#ff9a4e!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:calc(3*var(--q)) calc(6*var(--q))!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.xqi>b,.wq14 span)>.dm781{width:calc(18*var(--q));height:calc(18*var(--q));margin-right:calc(7*var(--q));color:#c9b58c}
+/* atlas: düğüm bir taş, komşusuna yolla bağlı */
+html:root body.mh780 #panel#panel[data-m673] #pBody .xan{border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%);background:radial-gradient(circle at 50% 30%,#4a3a2c,#1b1410 75%)!important;color:#ecd9b4!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xan:not(.lk):not(:disabled){background:radial-gradient(ellipse 85% 80% at 50% 110%,#ff8a3ccc,transparent 78%),#2f1d13!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xan>i>.dm781{width:calc(24*var(--q));height:calc(24*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xan.lk{opacity:.8!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xan.lk .dm781{--kr780:#6d4b33;color:#a4937a}
+/* çark: pasta grafiği değil, dövme demir çark */
+html:root body.mh780 #panel#panel[data-m673] #pBody .xwhw{position:relative}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xwhd{border:0!important;filter:saturate(.85) brightness(.52) contrast(1.12);box-shadow:none!important;-webkit-mask:radial-gradient(circle,transparent 15%,#000 15.6% 68%,transparent 69%);mask:radial-gradient(circle,transparent 15%,#000 15.6% 68%,transparent 69%)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xwhw::before{content:""!important;position:absolute!important;inset:0;border-radius:50%;pointer-events:none;z-index:1;border:0!important;background:radial-gradient(circle,#3a2d22 0 4%,#d8a95f 4.6% 6%,#2a2019 6.6% 14.500%,#8a6b45 15% 16%,transparent 16.500% 62%,#0d0907 63% 64%,#4a3929 64.600% 67%,#221a14 67.600%,transparent 69%),repeating-conic-gradient(from -1.200deg,#120c08 0 2.400deg,transparent 2.400deg 45deg)!important;-webkit-mask:radial-gradient(circle,#000 69%,transparent 69.500%);mask:radial-gradient(circle,#000 69%,transparent 69.500%)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xwhp{color:#ffb45e!important;z-index:2;filter:drop-shadow(0 2px 1px #000)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xwhr em{border-radius:0!important;transform:rotate(45deg) scale(.8);filter:saturate(.7) brightness(.85)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xheart,html:root body.mh780 #panel#panel[data-m673] #pBody :is([style*="#ff5d8f"],[style*="ff6"]):is(i,span){color:#c8452c!important}
+/* kuyu sahnesi: kendi taşı */
+html:root body.mh780 #panel#panel.well626 #pBody{background:#140f0c!important}
+html:root body.mh780 #panel#panel.well626 #pBody .w626core{background:linear-gradient(0deg,#15100d 2%,#15100d12 68%),linear-gradient(90deg,#15100de0 0%,#15100d70 30%,#15100d10 70%,#15100d95 100%),linear-gradient(#5a341c4d,#5a341c4d),var(--well-art) center 48%/cover no-repeat!important}
+/* arama ve metin kutusu: oyuk */
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(input:not([type=range],[type=checkbox]),select,textarea){border:0!important;border-radius:0!important;box-shadow:inset 0 calc(2*var(--q)) calc(5*var(--q)) #000b,inset 0 calc(-1*var(--q)) 0 #ffe7c41c!important;background-color:#0b0806b3!important;outline-offset:-2px}
+/* bölüm başlığı: çizgi yerine damga ucu */
+html:root body.mh780 #panel#panel[data-m673] #pBody .sub:not(.fs780){border:0!important;border-image:none!important;box-shadow:none!important;color:#dcb67c!important;letter-spacing:.04em!important}
+/* açıklama fısıltısı */
+html:root body.mh780 #panel#panel[data-m673] #pBody .fs780:not(.acik780){display:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .fs780.acik780{display:block!important;grid-column:1/-1;font-size:calc(13.5*var(--q))!important;line-height:1.38!important;color:#dccbaa!important;text-transform:none!important;letter-spacing:0!important;padding:calc(7*var(--q)) calc(12*var(--q))!important;margin:0 0 calc(8*var(--q))!important;border:0!important;background:linear-gradient(90deg,#ff8a3c1f,transparent 70%)!important}
+html:root body.mh780 #panel#panel[data-m673]>.ph>#soru780[aria-expanded="true"]{color:#ffd9a0!important}
+
+/* sayılar */
+html:root body.mh780 #panel#panel[data-m673] #pBody .sr780{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:start;gap:calc(4*var(--q)) calc(11*var(--q));opacity:1!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .sy780{display:inline-flex;align-items:center;gap:calc(4*var(--q));font-size:calc(13.5*var(--q))!important;color:#eadab8}
+html:root body.mh780 #panel#panel[data-m673] #pBody .sy780>.dm781{width:calc(16*var(--q));height:calc(16*var(--q));color:#b9a57f}
+html:root body.mh780 #panel#panel[data-m673] #pBody .stt>div{display:flex!important;align-items:center;gap:calc(7*var(--q));font-size:calc(13*var(--q))!important;border:0!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .stt>div>b{margin-left:auto}
+html:root body.mh780 #panel#panel[data-m673] #pBody .stt .dm781{width:calc(17*var(--q));height:calc(17*var(--q));color:#b9a57f}
+html:root body.mh780 #panel#panel[data-m673] #pBody .ehg small{display:flex!important;align-items:center;gap:calc(5*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody .ehg small .dm781{width:calc(16*var(--q));height:calc(16*var(--q))}
+html:root body.mh780 #panel#panel[data-m673] #pBody .ehg>div.weak:not(.ld5 *){background:linear-gradient(#ffb08a5c,#ffb08a00 calc(1.5*var(--q))),radial-gradient(ellipse 80% 70% at 50% 112%,#d8401fa6,transparent 76%),#24120d!important}
+
+/* boyalı nesneler: ayarlar ve menü */
+html:root body.mh780 #panel#panel[data-m673] #pBody .rs780{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-content:center!important;align-items:center;column-gap:calc(11*var(--q))!important;row-gap:0!important;text-align:left}
+html:root body.mh780 #panel#panel[data-m673] #pBody .rs780>.bb780{grid-column:1;grid-row:1/span 4;align-self:center;width:calc(44*var(--q))!important;height:calc(44*var(--q))!important;position:static!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:transparent!important;transform:none!important;filter:drop-shadow(0 calc(2*var(--q)) calc(2*var(--q)) #000a) brightness(1.2)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .rs780>:not(.bb780){grid-column:2}
+html:root body.mh780 #panel#panel[data-m673="demir"] #pBody :is(.ashSettingsQuick>*,.ashSettingsCards>.tab){border-radius:0!important;box-shadow:none!important;clip-path:polygon(var(--cent) 0,100% 0,100% calc(100% - var(--cent)),calc(100% - var(--cent)) 100%,0 100%,0 var(--cent));background:linear-gradient(#ffe7c42b,#ffe7c400 calc(1.5*var(--q))),linear-gradient(160deg,#30271fd9,#17110de6 70%)!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .ashSettingsCards>.tab>i:last-child{display:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody :is(.ashSettingsCards>.tab,.links617>button)::after{display:none!important}
+
+/* eşya gözü: köşe kırık, kutu çizgisi yok */
+html:root body.mh780 #panel#panel[data-m673] #pBody .kb26{display:none!important}
+
+/* ada dokununca beliren küçük ad */
+#ad780{position:fixed;z-index:200;pointer-events:none;opacity:0;transition:opacity .12s;padding:4px 10px;background:#17100b;color:#f3e2bf;font:600 13px/1.3 system-ui,sans-serif;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+#ad780.on{opacity:1}
+
+/* ================= HUD ================= */
+@layer km218{
+ /* can ve kaynak: yazı yerine damga (küre ve uyarı çizimine dokunulmaz) */
+ html:root body.mh780.hud-mob #hud#hud #hgm .hg-row>em{display:inline-flex!important;align-items:center;font-size:0!important;opacity:1!important}
+ html:root body.mh780.hud-mob #hud#hud #hgm .hg-row>em>.dm781{width:12px!important;height:12px!important;color:#fbeed3;filter:drop-shadow(0 1px 1px #000)}
+ html:root body.mh780.hud-mob #hud#hud #mbM>em>.dm781{--kr780:#1c4b4e}
+ html:root body.mh780.hud-mob #hud#hud #mbH>em>.dm781{--kr780:#6e1712}
+ .sr780x{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ /* künye: portre, seviye, ad. Sınıf portrede, yer adı haritanın üstünde zaten yazıyor. */
+ html:root body.mh780.hud-mob #hud#hud #plate #pTx :is(#lvC,#lvS){display:none!important}
+ html:root body.mh780.hud-mob #hud#hud #plate{background:none!important;border:0!important;border-image:none!important}
+ /* etkileşim: kızgın demir, büyük damga, altında kısa ad */
+ html:root body.mh780 #hud#hud #ctx:not(.compact-marker472){border:0!important;border-radius:0!important;clip-path:none!important;overflow:visible!important;opacity:1!important;background:none!important;box-shadow:none!important;color:#fff3d6!important;transition:none!important}
+ html:root body.mh780 #hud#hud #ctx:not(.compact-marker472)::after{content:""!important;position:absolute!important;inset:-7px!important;z-index:-1;border:0!important;border-radius:0!important;opacity:1!important;box-shadow:none!important;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:radial-gradient(circle at 50% 78%,#ffb45e,#e8621f 34%,#6b2611 62%,#24130c 82%)!important;animation:kor780 1.1s ease-in-out infinite!important;pointer-events:none}
+ html:root body.mh780 #hud#hud #ctx:not(.compact-marker472) svg.ic146{width:30px!important;height:30px!important;--kr780:#ffd17a;filter:drop-shadow(0 1.5px 0 #1a0b05)}
+ html:root body.mh780 #hud#hud #ctx .hl780{position:absolute;inset:-7px;opacity:0;pointer-events:none;background:#ffc27a;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 6%,6% 50%,50% 94%,94% 50%,50% 6%)}
+ html:root body.mh780 #hud#hud #ctx .an780{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;font:700 12px/1.25 system-ui,sans-serif;color:#fff0cf;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000;pointer-events:none}
+ html:root body.mh780 #hud#hud #ctx .c628{display:none!important}
+}
+@keyframes kor780{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.22)}}
+@media (prefers-reduced-motion:reduce){html:root body.mh780 #hud#hud #ctx::after{animation:none!important}}
+/* üst sağ künye: kurukafa + kademe, sonra yer adı */
+html:root body.mh780.hud-mob #ml17#ml17>i{display:none!important}
+html:root body.mh780 #ml17#ml17 .k17{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;display:inline-flex;align-items:center;gap:3px;color:#ffb27a!important}
+html:root body.mh780 #ml17#ml17 .k17 .dm781{width:13px;height:13px;color:#e8d5ae}
+html:root body.mh780 #sv16#sv16 .dm781{width:16px;height:16px;color:#e8d5ae}
+/* telefonda klavye ipucu olmaz; sürüm düğmesi oyunda altının üstüne binmez */
+html:root body.mh780.hud-mob :is(.og131k,#hud .k){display:none!important}
+html:root body.mh780.hud-mob #kmver#kmver{display:none!important}
+/* menü, parti, sözleşme: aynı küçük demir taş, ortada damga */
+html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609,#ct63#ct63){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;clip-path:none!important;opacity:1!important;display:grid;place-items:center!important;padding:0!important;color:#ecdcb8!important}
+html:root body.mh780.hud-mob #ct63#ct63{width:44px;height:44px;translate:-96px 0}
+html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609,#ct63#ct63)::before{content:""!important;position:absolute!important;inset:5px!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;
+ clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)!important;background:linear-gradient(#ffe7c440,#ffe7c400 40%),linear-gradient(0deg,#00000059,#0000 40%),#251c16e8!important;pointer-events:none}
+html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609)::after{display:none!important}
+html:root body.mh780.hud-mob #social609#social609#social609>span{all:unset;position:relative;z-index:1;display:grid!important;place-items:center;width:21px!important;height:21px!important;margin:0!important;background:none!important}
+html:root body.mh780.hud-mob #social609#social609>span>i{position:absolute;right:-6px;top:-6px;width:6px;height:6px;rotate:45deg;border-radius:0}
+html:root body.mh780.hud-mob :is(#drwb10#drwb10,#social609#social609,#ct63#ct63) .dm781{position:relative;z-index:1;width:21px!important;height:21px!important}
+html:root body.mh780.hud-mob #ct63#ct63.arm .dm781{--kr780:#ffb04a}
+/* ad ile deneyim çubuğu yan yana durur */
+html:root body.mh780.hud-mob #hud#hud #xpb{margin-top:-20px!important}
+/* rehber: tek satır demir şerit. Adım = altı mühür, geç = çarpı */
+html:root body.mh780 #reh96#reh96#reh96{border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 2px 0 5px!important;gap:7px!important;min-height:34px;
+ clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(#ffe7c426,#ffe7c400 30%),#1c1511f0!important}
+html:root body.mh780 #reh96#reh96#reh96 .words96{display:flex;align-items:center;gap:8px}
+html:root body.mh780 #reh96#reh96#reh96 .words96>b{display:none!important}
+html:root body.mh780 #reh96#reh96#reh96 .line96{display:flex;align-items:center;gap:8px;padding:2px 0}
+html:root body.mh780 #reh96#reh96#reh96 img{width:26px;height:30px;border:0;border-radius:0;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+html:root body.mh780 #reh96#reh96#reh96 button .dm781{width:16px;height:16px;color:#cdb68c}
+.ad780m{display:inline-flex;gap:3px;flex:none}
+.ad780m>i{width:6px;height:6px;rotate:45deg;background:#5a4838}
+.ad780m>i.g{background:#e8d5ae}.ad780m>i.s{background:#ff8a3a;box-shadow:0 0 6px #ff6a1f}
+/* dünyadaki ad levhaları: çerçevesiz, köşesi kırık demir */
+html:root body.mh780 #labels#labels .lbl.npc:not(.pl),html:root body.mh780 #thyraPin96#thyraPin96 span{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c41f,#ffe7c400 45%),#17110ddb!important;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
+html:root body.mh780 #labels#labels .lbl.npc.hl126{background:linear-gradient(0deg,#ff7a2e4d,#ff7a2e00 70%),#1f1610f0!important}
+/* karakter sayıları: damga, büyük sayı, küçük ad; renkli çerçeve yok */
+html:root body.mh780 #panel#panel[data-m673] #pBody .xcard.xcard{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c414,#ffe7c400 40%),#1f1813!important;display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center;text-align:left;
+ clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xcard.xcard .dm781{grid-row:1/3;width:24px;height:24px}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xcard.xcard>b{grid-column:2;grid-row:1;color:#f3e3bf!important;text-shadow:none!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .xcard.xcard>small{grid-column:2;grid-row:2;color:#a8967a!important}
+html:root body.mh780 #reh96#reh96#reh96{max-width:min(60vw,500px)!important}
+html:root body.mh780 #ml17#ml17 .k17{vertical-align:middle;line-height:1}
+html:root body.mh780 #ml17#ml17 .k17 b{line-height:1;margin:0}
+/* iksir silueti, kilitli yetenek */
+html:root body.mh780.hud-mob :is(#f0#f0,#f1#f1)::before{-webkit-mask:var(--ik780) center/contain no-repeat!important;mask:var(--ik780) center/contain no-repeat!important}
+html:root body.mh780 .hs.empty .ic.lk{display:grid;place-items:center}
+html:root body.mh780 .hs.empty .ic.lk .dm781{width:17px!important;height:17px!important;color:#8f8069;--kr780:#4a3e33}
+/* konuşma balonu ve bildirimler: aynı kırık köşeli demir, çerçevesiz */
+html:root body.mh780 :is(#soz28#soz28,#bark10#bark10,#msgs#msgs>.msg,#xtip#xtip,#ntm10#ntm10>.nm,#ntc10#ntc10>*){border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c41a,#ffe7c400 40%),#17110de0!important;
+ clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+/* gerçek telefon (body.mob): ek panellerin sekme yazısı ve ahır düğmesi okunur kalsın; kayıt damgası panelin üstüne binmesin */
+html:root body.mh780 #panel#panel[data-m673] :is(#pTabs,.cg25)>.tab>.ad780{font-size:calc(12.5*var(--q))!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .btn{word-break:normal!important;overflow-wrap:normal!important}
+html:root body.mh780 #panel#panel[data-m673] #pBody .rs780 .btn{grid-column:1/-1;white-space:nowrap}
+html:root body.mh780.pan14 #sv16{visibility:hidden!important}
+/* sohbet kutusu */
+html:root body.mh780 #dlg#dlg{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c41f,#ffe7c400 40%),#17110de0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+html:root body.mh780 #dlg#dlg button{border:0!important;background:none!important;box-shadow:none!important}
+/* açılır başlıklar: çizgi kutu yerine levha */
+html:root body.mh780 #panel#panel[data-m673] #pBody details:not(.skillPart618){border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c414,#ffe7c400 40%),#1f1813b3!important;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
