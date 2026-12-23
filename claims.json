@@ -258,7 +258,8 @@
       "paths": [
         "src/js/oynanis/07_combat.js",
         "tools/tests/v10_projectile1053.cjs",
-        "docs/plan/not/V10-C3.md"
+        "docs/plan/not/V10-C3.md",
+        "ops/cloudflare/account/fireball-center.mjs"
       ]
     },
     "DOT-V10-C4": {
