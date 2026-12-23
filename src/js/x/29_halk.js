@@ -116,7 +116,7 @@ function rig29(o){if(o.rig)return;const L=PAL29[o.kind]||PAL29.work,p=JOBCOL29[o
  if(o.job==='konsey'||o.job==='vaiz'||o.job==='sig'||o.job==='kacak')spec.cloak=p[1]||0x2a2a30;
  if(o.job==='avci')spec.pads=0x4a4038;
  if(o.g==='f'&&!spec.hood&&!spec.helm&&o.k%2)spec.hood=[0x6a4a3a,0x5a5a4a,0x7a6a5a,0x4a3a4a][o.k%4];
- /* 980 · kılık çeşidi: giysi tonu, kemer, atkı/başlık ve omuz örtüsü kişiye göre (aynı işten iki kişi aynı görünmez); parçalar gövde kurucunun kendi parçaları */
+ /* 990 · kılık çeşidi: giysi tonu, kemer, atkı/başlık ve omuz örtüsü kişiye göre (aynı işten iki kişi aynı görünmez); parçalar gövde kurucunun kendi parçaları */
  if(o.kind!=='guard'&&!JOBCOL29[o.job]){const h=n=>hash2(o.k,n,29),c=new THREE.Color([0x5a4630,0x4a3a2a,0x3a4a3a,0x6a3a2a,0x46402e,0x34485a,0x5a3a56,0x7a6238,0x2e4a46,0x62584a][Math.floor(h(2)*10)]);c.multiplyScalar(.82+h(3)*.4);spec.col=c.getHex();
   if(h(4)<.6)spec.beltC=[0x3a2616,0x5a3a20,0x241a12][Math.floor(h(5)*3)];if(!spec.cloak&&h(6)<.3)spec.cloak=[0x4a2a22,0x2a3a44,0x3e4430,0x54442c][Math.floor(h(7)*4)];if(!spec.hood&&o.g!=='f'&&h(8)<.22)spec.hood=[0x4a3a2a,0x3a4440,0x5a4a3a][Math.floor(h(9)*3)];}
  const r=buildRig(spec);

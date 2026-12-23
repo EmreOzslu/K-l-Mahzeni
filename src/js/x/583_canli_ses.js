@@ -217,6 +217,7 @@ const LIVE583=(()=>{
  },true);
  const skill=useSkill,payment=pay;
  useSkill=function(i){
+  const yer=ON.first('skillYerine',i);if(yer!==undefined)return yer;
   const liveNow=live(true),p=liveNow?P:null,old=p?.noMana||0;
   const r=skill.apply(this,arguments);
   if(!r&&p===P&&p&&(P.noMana||0)>Math.max(old,.99)&&

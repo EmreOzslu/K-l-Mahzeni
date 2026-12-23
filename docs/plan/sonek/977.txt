@@ -1,0 +1,3 @@
+dal: claude/ozgun25-patron
+tarih: 2026-12-23
+modül: özgün 25 paketi · patron (970–979 bu oturuma ayrıldı)

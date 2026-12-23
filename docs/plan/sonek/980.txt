@@ -1,3 +1,3 @@
-dal: ccr-c0d161d3-cnfx3e
+dal: claude/hamle-930
 tarih: 2026-12-23
-modül: iyileştirme paketi (980–985 bu oturuma ayrıldı)
+modül: yedi dövüş hamlesi (980–987)
