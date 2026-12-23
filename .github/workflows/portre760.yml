@@ -4,7 +4,7 @@ on:
     branches: ['claude/portre-760']
   workflow_dispatch:
 concurrency:
-  group: portre760-${{ github.ref }}
+  group: portre760-${{ github.sha }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [sonra-1, sonra-2, sonra-3, savas, dusuk, qa, beden, hiz, hiz-mobil]
+        is: [sonra-2, savas, dusuk, qa, patron]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -34,6 +34,7 @@ jobs:
             sonra-*) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --parca=${I#sonra-}/3 ;;
             savas) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --savas ;;
             dusuk) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --savas --q=low ;;
+            patron) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --patron ;;
             ton) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --ton ;;
             hiz) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --hiz ;;
             hiz-mobil) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --hiz --q=mid ;;

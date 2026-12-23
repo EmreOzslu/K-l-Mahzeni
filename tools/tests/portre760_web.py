@@ -88,6 +88,13 @@ with sync_playwright() as p:
             ev(f"temiz();diz({json.dumps(g)},{ara})")
             for i,t in enumerate(([.235,1.12,1.08,2],[.20,1.2,1.12,3.2],[.28,1.0,1.1,2.2])):
                 ev(f"YONTU760.U.value.set({t[0]},{t[1]},{t[2]},{t[3]});yakin({json.dumps(g)},{ara},{boy})");cek(f'ton{i}_{g[0]}_yakin');ev('render();1');cek(f'ton{i}_{g[0]}_oyun')
+    if '--patron' in sys.argv:   # her patron tek başına, aynı kamerada önce yeni sonra eski gövde
+        GR=[]
+        for t in BOS:
+            for y in(1,0):
+                r=ev(f"SET.portre760={'true' if y else 'false'};temiz();diz(['{t}'],4)");ok(f"patron {t} {'yeni' if y else 'eski'}",len(r)==1 and (not y or bool(r[0][1])),str(r))
+                if y: ev("{const b=new THREE.Box3();Z.enemies[0].rig.root.updateMatrixWorld(true);Z.enemies[0].rig.root.traverse(o=>{if(o.name==='yontu760'&&o.geometry){o.geometry.computeBoundingBox();const c=o.geometry.boundingBox.clone().applyMatrix4(Z.enemies[0].rig.yaw.matrixWorld);b.union(c);}});window.boy7=b.isEmpty()?5:Math.max(2.5,b.max.y);}boy7")
+                ev(f"yakin(['{t}'],Math.min(4,boy7),boy7*1.12)");cek(f"tek{'1' if y else '0'}_{t}")
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
         try: r=ev(f"temiz();diz({json.dumps(g)},{ara})")
