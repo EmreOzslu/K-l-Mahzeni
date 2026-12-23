@@ -1,0 +1,66 @@
+/* 688 · Çanta portresi: kahraman oyundaki o anki hareketiyle değil, kendi vitrin duruşuyla çizilir. Şövalye kılıcı yana indirip dikilir,
+   cadı değneği dik tutup avucunda fırtına toplar. Aynı iskelet bir kare için duruşa sokulur, çizilir, bire bir geri konur; oyunda hiçbir şey değişmez.
+   Kemiğe bağlı olmayan her şey (sırttaki silah, eski yedek gövde, halka, iz) bu karede gizlidir: üst üste ikinci figür kalmaz.
+   Duruş verisi: tools/blender/taban/poz688.py · çağıran: 673 hero673 */
+const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.0107,-0.0075,0.821],[0.2456,0.0076,0.008,0.9693],[-0.138,0.0093,0.0076,0.9904],[-0.0355,0.0076,0.0085,0.9993],[0.2661,0.0166,-0.0198,0.9636],[-0.1081,0.0422,-0.0171,0.9931],[-0.9591,-0.1568,0.2221,0.0785],[-0.9571,0.1403,-0.2264,0.1144],[0.1445,0.2487,0.0348,0.9571],[0.1058,-0.2505,-0.0461,0.9612],[-0.5629,-0.1956,-0.0455,0.8018],[-0.5547,0.1983,0.0497,0.8066],[0.3072,-0.0989,-0.569,0.7563],[0.264,0.0825,0.5764,0.7689],[0.3337,0.1395,-0.3386,0.8686],[0.2404,-0.1308,0.2467,0.9296],[-0.2975,-0.3948,-0.1464,-0.8569],[-0.4269,0.3971,0.146,-0.7992],[0.0184,0.0644,-0.7468,0.6617],[0.0184,-0.0644,0.7468,0.6617]],"n":["pelvis","spine_01","spine_02","spine_03","neck_01","head","thigh_l","thigh_r","calf_l","calf_r","foot_l","foot_r","upperarm_l","upperarm_r","lowerarm_l","lowerarm_r","hand_l","hand_r","clavicle_l","clavicle_r"],"s":[-0.015,1.12,0.4],"e":[0.6892,0.0,0.0,0.7245],"k":[0.0093,1.3242,0.4233]},"cadi":{"p":[-0.0217,0.0099,0.0],"q":[[0.4812,-0.0719,-0.0398,0.8727],[0.4083,0.0364,-0.0197,0.9119],[-0.09,0.0301,-0.0338,0.9949],[-0.0757,0.0328,-0.0273,0.9962],[0.1906,0.0262,0.0527,0.9799],[-0.1566,0.054,0.0132,0.9861],[-0.9562,-0.0974,0.2173,0.1704],[-0.9393,0.13,-0.2125,0.2361],[0.2079,0.2174,0.0519,0.9523],[0.0595,-0.2284,0.0141,0.9716],[-0.5748,-0.1752,-0.1412,0.7868],[-0.5519,0.0195,0.0403,0.8327],[0.1404,-0.041,-0.4142,0.8984],[-0.0161,-0.019,0.4695,0.8826],[0.5057,-0.3277,-0.3749,0.7045],[0.5184,0.124,0.1808,0.8266],[-0.1725,0.1116,-0.0712,-0.9761],[-0.3829,0.2745,-0.0273,-0.8816],[-0.027,0.0041,-0.7469,0.6644],[-0.027,-0.0041,0.7469,0.6644]],"n":["pelvis","spine_01","spine_02","spine_03","neck_01","head","thigh_l","thigh_r","calf_l","calf_r","foot_l","foot_r","upperarm_l","upperarm_r","lowerarm_l","lowerarm_r","hand_l","hand_r","clavicle_l","clavicle_r"],"s":[-0.27,1.1,0.3],"e":[-0.0173,0.6852,0.7279,-0.0184],"k":[0.2633,1.2974,0.3826]}}/*SON688*/,doku:null,
+ parlak(){if(this.doku)return this.doku;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,2,64,64,64);g.addColorStop(0,'#ffffff');g.addColorStop(.16,'#ffffffcc');g.addColorStop(.42,'#ffffff40');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(0,0,128,128);
+  x.strokeStyle='#ffffffd0';x.lineWidth=1.6;for(let i=0;i<7;i++){let a=i*.9+.3,r=9,px=64+Math.cos(a)*r,py=64+Math.sin(a)*r;x.beginPath();x.moveTo(px,py);for(let k=1;k<6;k++){r=9+k*8;a+=((i*7+k*5)%5-2)*.13;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r);}x.stroke();}
+  return this.doku=new THREE.CanvasTexture(c);},
+ kademe(){let m=0;for(const k of['armor','helm','weapon','gloves','boots','belt']){const i=P.eq[k];if(i&&!i.unid)m=Math.max(m,i.rar|0);}return Math.min(6,m);},
+ ciz(cv,aci){
+  const T=THREE,r=P.rig,K=r&&r.kg170,V=this.v&&this.v[P.cls],root=r&&r.root,par=root&&root.parent;if(!V||!par||!K||!K.s.parent)return null;
+  const iz=V.n.map(n=>K.bones.find(e=>e.n===n)?.b);if(iz.some(b=>!b))return null;
+  const t0=performance.now(),kat=2,W=300*kat,H=440*kat,s=new T.Scene(),sira=par.children.indexOf(root),gz=[],mt=[],rar=this.kademe();
+  // geri konacak durum
+  const kq=iz.map(b=>b.quaternion.clone()),kp=K.s.position.clone(),kk=K.s.quaternion.clone(),yol=[];
+  for(let o=K.s.parent;o&&o!==root.parent;o=o.parent)yol.push([o,o.position.clone(),o.quaternion.clone()]);
+  const sil=r.weapon&&r.weapon.parent?{o:r.weapon,u:r.weapon.parent,i:r.weapon.parent.children.indexOf(r.weapon),p:r.weapon.position.clone(),q:r.weapon.quaternion.clone(),s:r.weapon.scale.clone(),v:r.weapon.visible}:null;
+  const dis=[],o=renderer.getRenderTarget(),vp=renderer.getViewport(new T.Vector4()),sc=renderer.getScissor(new T.Vector4()),st=renderer.getScissorTest(),ac=renderer.autoClear,cc=renderer.getClearColor(new T.Color()),ca=renderer.getClearAlpha(),sh=renderer.shadowMap.autoUpdate,vis=root.visible;
+  const rt=new T.WebGLRenderTarget(W,H);if(kat>1)rt.samples=4;rt.texture.encoding=T.sRGBEncoding;
+  /* 678 zindan loşluğu portreye uygulanmaz */
+  const d6=T.ShaderLib.standard.uniforms.d678,D6=d6&&d6.value,d6x=D6?D6[12]:0;
+  try{
+   if(D6)D6[12]=0;
+   const olcek=K.s.scale.y;
+   for(const[g]of yol){g.position.set(0,0,0);g.quaternion.identity();}
+   K.s.quaternion.identity();K.s.position.set(...V.p).multiplyScalar(olcek);iz.forEach((b,i)=>b.quaternion.fromArray(V.q[i]));
+   // 1) iskelet dışındaki ağlar gizlenir
+   const icinde=x=>{for(let q=x;q;q=q.parent)if(q===K.s)return true;return false;};
+   root.traverse(x=>{if((x.isMesh||x.isSprite||x.isPoints||x.isLine)&&x.layers.mask&&(!icinde(x)||x.isSprite||x.isPoints||x.isLine||x.name==='parca672')){gz.push([x,x.layers.mask]);x.layers.mask=0;}});
+   // 2) silah ele
+   s.add(root);root.visible=true;root.updateMatrixWorld(true);const D=K.s.matrixWorld.clone(),Do=D.getMaxScaleOnAxis();D.setPosition(new T.Vector3().setFromMatrixPosition(D).sub(new T.Vector3(...V.p).multiplyScalar(Do)));
+   const el=new T.Group();s.add(el);el.position.set(...V.s).applyMatrix4(D);el.quaternion.fromArray(V.e);
+   if(sil){const w=sil.o,ws=sil.o.getWorldScale(new T.Vector3());el.add(w);w.position.set(0,0,0);w.quaternion.identity();w.scale.copy(ws);w.visible=true;w.traverse(x=>{for(const g of gz)if(g[0]===x&&!x.isSprite)x.layers.mask=g[1];});
+    // yere değecek kadar uzun silah (mızrak, uzun balta) ucu yukarı, dik tutulur
+    if(P.cls!=='cadi'){el.updateMatrixWorld(true);if(new T.Box3().setFromObject(w).min.y<-.04)el.rotateX(Math.PI);}
+    // ışıksız düz parlayan parça yakın planda beyaz leke olur: gölgelenen, içten ışıyan kristale çevrilir; kontur kabuğu gizlenir
+    w.traverse(x=>{const b=x.isMesh&&x.material;if(!b||!b.isMeshBasicMaterial)return;const p=b.color.r+b.color.g+b.color.b;
+     if(p<.12){if(x.layers.mask){gz.push([x,x.layers.mask]);x.layers.mask=0;}return;}
+     const c=new T.Color().copy(b.color);c.multiplyScalar(Math.min(1,1/Math.max(c.r,c.g,c.b)));const n=new T.MeshStandardMaterial({color:c.clone().multiplyScalar(.34),emissive:c,emissiveIntensity:.2,roughness:.22,metalness:.5,flatShading:!x.geometry.attributes.normal,transparent:b.transparent,opacity:b.opacity,blending:b.blending,depthWrite:b.depthWrite,side:b.side,map:b.map});
+     x.material=n;mt.push([x,b]);dis.push(n);});}
+   // 3) ışık: sıcak ana, soğuk dolgu, nadirlik renginde kenar
+   const vurgu=new T.Color(rar?RCOL[rar]:0x9fb4bd),L=(c,g,x,y,z)=>{const l=new T.DirectionalLight(c,g);l.position.set(x*6,y*6+1,z*6);l.target.position.set(0,1,0);s.add(l,l.target);};
+   s.environment=scene.environment;s.add(new T.HemisphereLight(0xdccfb8,0x33241c,.42));L(0xffd2a0,1.3,-.75,.85,1);L(0x7fb2c8,.45,1,.25,.7);L(vurgu,1.4,1,.65,-1);L(0xffe3bd,1.0,-1,.8,-.9);
+   const boy=(P.cls==='cadi'?1.72:1.84)*Do,m=new T.Vector3(0,boy*.53,0),a=(aci||0)+(P.cls==='cadi'?.10:.20),uz=boy*3.5,cam=new T.PerspectiveCamera(20.5,W/H,.1,40);
+   // 4) avuçtaki fırtına
+   if(P.cls==='cadi'){const q=new T.Vector3(...V.k).applyMatrix4(D);for(const[b,c,op]of[[.36,vurgu,.55],[.21,new T.Color(0x9fe4ff),.95]]){const g=new T.Sprite(new T.SpriteMaterial({map:this.parlak(),color:c,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:op}));g.position.copy(q);g.scale.setScalar(b);s.add(g);dis.push(g.material);}
+    const l=new T.PointLight(0x9fe4ff,1.1,1.3,1.6);l.position.copy(q);s.add(l);}
+   {const g=new T.Mesh(new T.PlaneGeometry(1.25,.95),new T.MeshBasicMaterial({map:this.parlak2||(this.parlak2=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000000d8');q.addColorStop(.5,'#00000080');q.addColorStop(1,'#00000000');x.fillStyle=q;x.fillRect(0,0,64,64);return new T.CanvasTexture(c);})()),transparent:true,depthWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=.004;s.add(g);dis.push(g.material,g.geometry);}
+   cam.position.set(Math.sin(a)*uz,boy*.44,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
+   renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(s,cam);
+   const px=new Uint8Array(W*H*4);renderer.readRenderTargetPixels(rt,0,0,W,H,px);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const x=cv.getContext('2d'),im=x.createImageData(W,H);
+   for(let y=0;y<H;y++)im.data.set(px.subarray(y*W*4,(y+1)*W*4),(H-1-y)*W*4);x.putImageData(im,0,0);
+   const d=cv.parentElement;if(d){d.style.setProperty('--nadir',rar?RARC[rar]:'#c99a62');d.dataset.kademe=rar;}
+  }finally{
+   if(D6)D6[12]=d6x;for(const[x,b]of mt)x.material=b;
+   if(sil){const w=sil.o;sil.u.add(w);const z=sil.u.children;z.splice(z.indexOf(w),1);z.splice(sil.i,0,w);w.position.copy(sil.p);w.quaternion.copy(sil.q);w.scale.copy(sil.s);w.visible=sil.v;}
+   for(let i=gz.length;i--;)gz[i][0].layers.mask=gz[i][1];for(const[g,p,q]of yol){g.position.copy(p);g.quaternion.copy(q);}K.s.position.copy(kp);K.s.quaternion.copy(kk);iz.forEach((b,i)=>b.quaternion.copy(kq[i]));
+   root.visible=vis;par.add(root);const z=par.children;z.splice(z.indexOf(root),1);z.splice(sira,0,root);root.updateMatrixWorld(true);
+   renderer.shadowMap.autoUpdate=sh;renderer.setRenderTarget(o);renderer.setViewport(vp);renderer.setScissor(sc);renderer.setScissorTest(st);renderer.autoClear=ac;renderer.setClearColor(cc,ca);rt.dispose();for(const g of dis)g.dispose();
+  }
+  Y673.cizim++;Y673.ms=performance.now()-t0;return true;
+ }};
+{const oyundan=hero673;hero673=function(cv){
+ // plaka takımı ya da model hâlâ iniyorsa bekle: yarım giyinmiş portre çizilmez
+ if(P&&P.rig&&P.rig.kg170&&POZ688.v&&POZ688.v[P.cls]){const E=ZIRH689.C[P.cls];if(E&&E.st===1)return false;const o=POZ688.ciz(cv,Y673.aci);if(o!==null)return o;}
+ return oyundan(cv);};}

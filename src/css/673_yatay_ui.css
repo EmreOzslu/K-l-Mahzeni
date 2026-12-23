@@ -33,7 +33,9 @@ html:root body #panel#panel[data-m673="deri"] #pBody .inv615 .bag5>.ic5.e:not(bu
 /* karakter */
 #panel .hero673{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 #panel#panel[data-m673="deri"] #pBody .doll5 .ds{z-index:1}
-html:root body #panel#panel[data-m673="deri"] #pBody .doll5{background:radial-gradient(ellipse at 50% 88%,#ff9a4a38,transparent 48%)!important}
+html:root body #panel#panel[data-m673="deri"] #pBody .doll5{background:radial-gradient(ellipse 62% 9% at 50% 93%,color-mix(in srgb,var(--nadir,#c99a62) 46%,transparent),transparent 72%),radial-gradient(ellipse 58% 52% at 50% 46%,color-mix(in srgb,var(--nadir,#c99a62) 20%,transparent),transparent 74%)!important}
+html:root body #panel#panel[data-m673="deri"] #pBody .doll5:has(>.hero673) .sil{display:none!important}
+html body:has(#panel:not(.hide)) #sv16{visibility:hidden!important}
 /* düğme: demir plaka; basınca çöker */
 html:root body #panel#panel[data-m673] :is(.btn,.ib14,.tab,summary,.lds,.aut,.ashSettingsQuick>button){touch-action:manipulation}
 html:root body #panel#panel[data-m673] :is(.btn,.ib14):not(:disabled){border:0!important;border-image:none!important;border-radius:calc(3*var(--q))!important;color:#ecd6b0!important;
