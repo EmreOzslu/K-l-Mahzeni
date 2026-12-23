@@ -204,8 +204,7 @@
         "ops/cloudflare/account/brorest-game.js",
         "ops/cloudflare/account/brorest-recovery-checks.mjs",
         "ops/cloudflare/account/elite-guard.mjs",
-        "ops/cloudflare/account/warm-walk.mjs",
-        "src/js/cekirdek/99zzzzzzz_fps17.js"
+        "ops/cloudflare/account/warm-walk.mjs"
       ]
     },
     "DOT-TARGET-HUD": {
@@ -405,7 +404,11 @@
         "src/js/cekirdek/01d_gorsel744.js",
         "src/js/dunya/22_assets.js",
         "tools/tests/gorsel744.cjs",
-        "tools/tests/asset_pressure.cjs"
+        "tools/tests/asset_pressure.cjs",
+        "src/js/cekirdek/99zzzzzzz_fps17.js",
+        "src/js/x/760_yontu.js",
+        "src/js/cekirdek/99zzz_perf12.js",
+        "tools/tests/asset_ownership.cjs"
       ]
     },
     "DOT-PERF45-UI": {
