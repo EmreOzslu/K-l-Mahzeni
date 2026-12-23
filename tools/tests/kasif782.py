@@ -60,6 +60,7 @@ async def check(t):
         t.ok(await t.ev("!scene.getObjectByName('iz782')?.visible"),'rota temizliği')
     await p.locator('.tools782 button').nth(2).tap()
     t.ok(await p.locator('.tools782 button').nth(2).get_attribute('aria-pressed')=='true','iz tekrarı')
+    t.ok(await p.locator('.scroll782 article section').count()>=4,'sefer defteri ve kat nişanları')
     for w,h in [(568,320),(1024,768),(1366,768)]:
         await p.set_viewport_size(dict(width=w,height=h))
         await shot(str(w))

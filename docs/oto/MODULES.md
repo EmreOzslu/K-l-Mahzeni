@@ -759,4 +759,4 @@
 | `x/774_dovus_ses.js` | 774 · Cadının temel saldırısı için ağır ses (Emre, 23 Ara 2026: "büyücünün temel saldırsının sesi oyuncak gibi geliyor daha güçlü bir ses seçer misin?") | 3 |
 | `x/780_muhur.js` | 780 · Mühür dili: paneller ve HUD tek dil konuşur (damga seti: 781_damga.js, görünüş: src/css/780_muhur.css). | 27 |
 | `x/781_damga.js` | 781 · Damga seti: oyunun tek ikon dili. Kural: eldeki şey boyalıdır (assets/ic12), eylem ve sayı damgadır. | 16 |
-| `x/782_kasif.js` | Kâşif defteri · keşif yalnız o oturum ve bölge içindir. | 20 |
+| `x/782_kasif.js` | Kâşif defteri · keşif yalnız o oturum ve bölge içindir. | 23 |

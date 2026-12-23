@@ -18,14 +18,14 @@ const KASIF782=(()=>{
    zone=Z;owner=P;active=null;M.dest=null;
    book=books.get(Z);
    if(!book||book.owner!==P||book.grid!==Z.grid){
-    book={owner:P,grid:Z.grid,start:here(),trail:[],pins:[],distance:0,kills:0,events:[]};books.set(Z,book);
+    book={owner:P,grid:Z.grid,start:here(),trail:[],pins:[],distance:0,kills:0,events:[],rooms:new Map(),streak:0,best:0,elites:0};books.set(Z,book);
    }
   }
   const a=book.trail,last=a[a.length-1];
   if(!last||near(last,P)>1.25){
    const p=here();p.at=performance.now();p.break=last&&near(last,p)>5;
    if(last&&!p.break)book.distance+=near(last,p);
-   a.push(p);if(a.length>160)a.shift();
+   roomStamp(p);a.push(p);if(a.length>160)a.shift();
    if(active&&guard&&CLK.path===active){
     // Yalnız öndeki kısa parçayı izle, hareketli tehlikede kontrolü oyuncuya ver.
     for(const e of Z.enemies)if(visible(e)){
@@ -75,9 +75,47 @@ const KASIF782=(()=>{
   for(let k=best;k!==start;k=prev[k])out.push(pos(k));
   return out.reverse();
  }
+ function roomStamp(p){
+  if(Z.kind!=='dungeon'||!Z.rooms)return;
+  for(const r of Z.rooms){
+   if(book.rooms.has(r)||p.x<r.x||p.z<r.y||p.x>=r.x+r.w||p.z>=r.y+r.h)continue;
+   if(r.circ&&((p.x-r.x)/r.w-.5)**2+((p.z-r.y)/r.h-.5)**2>.25)continue;
+   book.rooms.set(r,{x:p.x,z:p.z,name:r.n557||r.n||tr('Oda ','Room ')+(book.rooms.size+1),text:r.l557});
+  }
+ }
+ function journal(){
+  const log=ui.journal;
+  log.replaceChildren();
+  function entry(label,body,done){
+   const row=document.createElement('section'),h=document.createElement('b'),t=document.createElement('small');
+   h.textContent=label;t.textContent=body;row.append(h,t);if(done)row.className='won782';log.append(row);
+  }
+  if(Z.kind==='dungeon'){
+   const count=Math.min(3,Z.rooms?.length||0);
+   const quests=[
+    [tr('İzci','Scout'),tr('Odaya gir','Visit rooms'),book.rooms.size,count],
+    [tr('Dokunulmaz','Untouched'),tr('Hasarsız seri','Kills without damage'),book.best,5],
+    [tr('Avcı','Hunter'),tr('Seçkin yen','Slay an elite'),book.elites,1]
+   ].filter(q=>q[3]);
+   const won=quests.filter(q=>q[2]>=q[3]).length;
+   entry(won===quests.length?tr('Mahzen Ustası','Vault Master'):tr('Kat nişanları','Floor honours'),
+    won+' / '+quests.length+'  ·  '+tr('Bu sefer','This expedition'),won===quests.length);
+   for(const [name,goal,n,max] of quests){
+    entry((n>=max?'◆ ':'◇ ')+name,goal+'  '+Math.min(n,max)+' / '+max,n>=max);
+   }
+   for(const p of book.rooms.values()){
+    entry(p.name,tr(p.text||'Keşfedildi','Explored'),false);
+   }
+  }else{
+   entry(tr('Kale yolları','Keep routes'),Math.round(book.distance)+' m',true);
+   entry(tr('Kişisel işaretler','Personal pins'),book.pins.length+' / 3',false);
+  }
+  entry(tr('İz kaydı','Trail log'),tr('Son 160 adım. Çarpılar avlarını gösterir.','Last 160 samples. Crosses mark kills.'),false);
+  log.parentNode.scrollTop=0;
+ }
  function replayTrail(){
   replay=replay?0:performance.now();
-  if(replay){pinning=false;choice=target=null;path=[];zoom=1;center=here();}
+  if(replay){journal();pinning=false;choice=target=null;path=[];zoom=1;center=here();}
   refresh();mapDraw114();
  }
  function plan(p){
@@ -166,6 +204,7 @@ const KASIF782=(()=>{
   }
  }
  function refresh(){
+  ui.box.classList.toggle('replay782',!!replay);
   ui.log.setAttribute('aria-pressed',String(!!replay));
   ui.pin.setAttribute('aria-pressed',String(pinning));ui.safe.setAttribute('aria-pressed',String(guard));
   ui.go.disabled=!target||pinning;
@@ -178,23 +217,31 @@ const KASIF782=(()=>{
  function zoomTo(p){
   zoom=zoom===3?1:zoom+1;center=p||target||here();refresh();mapDraw114();
  }
+ // Açık demo 114'ün sabit boyutlu sürümünü içerir.
+ function size(){
+  if(typeof mapSize114==='function'){mapSize114();return;}
+  const c=M.cv;
+  c.style.width=c.style.height='';
+  const px=Math.max(1,Math.round(c.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)));
+  if(c.width!==px||c.height!==px)c.width=c.height=px;
+ }
  function build(){
   const box=M.el.querySelector('.m114');box.classList.add('atlas782');
   const aside=document.createElement('aside');aside.className='side782';
-  aside.innerHTML='<strong></strong><div class="tools782"></div><div class="scroll782"><nav></nav></div>';
+  aside.innerHTML='<strong></strong><div class="tools782"></div><div class="scroll782"><article></article><nav></nav></div>';
   const foot=box.querySelector('.m114f'),tools=aside.querySelector('.tools782');
   aside.lastChild.append(box.querySelector('.m114t'));box.append(aside);
   function btn(parent,label,fn){
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b;
   }
-  ui={box,list:aside.querySelector('nav'),info:aside.firstChild,title:box.querySelector('.m114h b'),sub:box.querySelector('.m114h small'),
+  ui={box,journal:aside.querySelector('article'),list:aside.querySelector('nav'),info:aside.firstChild,title:box.querySelector('.m114h b'),sub:box.querySelector('.m114h small'),
    zoom:btn(tools,'2×',()=>zoomTo()),pin:btn(tools,tr('İşaret','Pin'),()=>{replay=0;pinning=!pinning;refresh()}),
    log:btn(tools,tr('İz','Trail'),replayTrail),
    safe:btn(tools,tr('Temkin','Caution'),()=>{guard=!guard;if(choice)plan(choice);else refresh()}),
    del:btn(foot,tr('Sil','Delete'),()=>{book.pins=book.pins.filter(p=>p!==choice);choice=target=null;path=[];collect();refresh();mapDraw114()}),
    go:btn(foot,tr('Yürü','Walk'),walk)};
   ui.info.setAttribute('aria-live','polite');ui.safe.title=tr('Yakındaki düşmanlardan kaçın','Avoid nearby enemies');
-  ui.log.title=tr('Yolculuğu izle','Replay trail');ui.go.className='go782';ui.zoom.setAttribute('aria-label',tr('Yakınlaştır','Zoom'));
+  ui.log.title=tr('Sefer defteri ve kat nişanları','Expedition log and honours');ui.go.className='go782';ui.zoom.setAttribute('aria-label',tr('Yakınlaştır','Zoom'));
   foot.querySelector('[data-m114=stop]').textContent=tr('Dur','Stop');
   const cv=M.cv;
   cv.addEventListener('pointerdown',e=>{
@@ -227,7 +274,7 @@ const KASIF782=(()=>{
    const close=points.filter(v=>!v.edge&&near(v,p)*M.s<12*k).sort((u,v)=>near(u,p)-near(v,p))[0];
    if(close)plan(close);
    else if(known(x,z))plan(p);
-   else{choice=target=null;path=[];refresh();ui.info.textContent=tr('Henüz keşfedilmedi','Unexplored');mapDraw114();}
+   else{replay=0;choice=target=null;path=[];refresh();ui.info.textContent=tr('Henüz keşfedilmedi','Unexplored');mapDraw114();}
   });
  }
  function line(c,pts,i,s,ox,oy,color,width,from){
@@ -365,6 +412,12 @@ const KASIF782=(()=>{
    }
   }
   if(replay){
+   let indexRoom=0;
+   for(const room of book.rooms.values()){
+    const X=ox+room.x*s,Y=oy+room.z*s;
+    circle(c,X,Y,9*d,ink,gold);c.fillStyle=gold;c.textBaseline='middle';c.textAlign='center';
+    c.font='bold '+(11*d)+'px Georgia,serif';c.fillText(++indexRoom,X,Y);
+   }
    const sample=book.trail,phase=Math.min(1,(performance.now()-replay)/6000);
    const index=Math.floor(phase*(sample.length-1)),p=sample[index];
    if(p){
@@ -404,6 +457,7 @@ const KASIF782=(()=>{
   circle(c,0,0,3,ink,gold);c.restore();
  }
  if(!disabled){
+  if(typeof mapSize114!=='function')addEventListener('resize',()=>{if(M.on&&ui){size();mapDraw114();}});
   XTICK.push(()=>{if(active||runes?.visible)guide();});
   const oldMini=drawMap,oldOpen=mapOpen114,oldDraw=mapDraw114;
   drawMap=function(){const r=oldMini.apply(this,arguments);mini();return r;};
@@ -424,7 +478,7 @@ const KASIF782=(()=>{
    ui.title.textContent=Z===TOWN?tr('Kül Kalesi','Ash Keep'):tr('Mahzen','Dungeon')+'  ·  '+(Z.floor??P.floor??'');
    ui.sub.textContent='';
    collect();refresh();const r=oldOpen.apply(this,arguments);
-   if(M.on){mapSize114();draw();ui.list.parentElement.scrollTop=0;}
+   if(M.on){size();draw();ui.list.parentElement.scrollTop=0;}
    return r;
   };
   // Önceki mini harita pointerdown hareketi ile pointerup açılışı çakışmasın.
@@ -433,11 +487,14 @@ const KASIF782=(()=>{
   },true);
   ON.add('kill',e=>{
    if(!book||zone!==Z||owner!==P||!e||!known(e.x,e.z))return;
-   book.kills++;book.events.push({x:e.x,z:e.z,at:performance.now()});
+   if(e.summon||e.ally)return;
+   book.kills++;book.best=Math.max(book.best,++book.streak);
+   if(e.rar>=2||e.boss||e.lord)book.elites++;
+   book.events.push({x:e.x,z:e.z,at:performance.now()});
    if(book.events.length>64)book.events.shift();
   },-40,'av782');
   ON.add('hurt',n=>{
-   if(n>0){if(active)stop();if(M.on&&Z!==TOWN)mapClose114();}
+   if(n>0){if(book&&zone===Z&&owner===P)book.streak=0;if(active)stop();if(M.on&&Z!==TOWN)mapClose114();}
   },-40,'rota782');
  }
  return {search,record,get book(){return book},get path(){return path},get active(){return active},get points(){return points},plan,walk,stop};
