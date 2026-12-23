@@ -101,7 +101,7 @@ const SKILLS={
  // Kül Şövalyesi
  s_yarma:{n:'Yarma',lvl:1,el:'phys',a:'arc',ic:'arc',cost:0,gen:9,mult:1.05,tags:['attack','melee','area'],p:{r:2.4,arc:2.4},anim:'swing',d:'Önündeki yaydaki düşmanları yarar. Öfke üretir.'},
  s_ezici:{n:'Ezici Darbe',lvl:1,el:'phys',a:'line',ic:'line',cost:16,mult:2.0,tags:['attack','melee','area'],p:{len:4.6,w:2.2},stun:2.5,vuln:1,anim:'slam',d:'Yeri döverek önündeki hattı yarar, savunmasız bırakır.'},
- s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:48,tags:['warcry'],p:{key:'nara',dur:30,r:4},anim:'cast',d:'Köz Öfkesi · 30 sn boyunca saldırı hasarı ateşle 3 katına çıkar, diğer hasar %30, zırh %25 artar. Yakındakileri sersemletir.'},
+ s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:48,tags:['warcry'],p:{key:'nara',dur:30,r:4},anim:'cast',d:'Köz Öfkesi · 30 sn boyunca saldırı hasarı ateşle 3 katına çıkar, diğer hasar %30, zırh %25 artar. Yakındakileri sersemletir. Yanan kılıç mahzeni aydınlatır.'},
  s_hamle:{n:'Kül Hamlesi',lvl:3,el:'fire',a:'leap',ic:'leap',cost:18,cd:5,mult:1.7,tags:['attack','melee','area'],p:{range:8,r:2.7},ign:.3,anim:'slam',d:'Havaya sıçrar ve alevle yere çakılır.'},
  s_kasirga:{n:'Kasırga',lvl:4,el:'phys',a:'whirl',ic:'whirl',cost:22,cd:6,mult:.5,tags:['attack','melee','area'],p:{dur:2.4,r:2.5},anim:'swing',d:'Kılıcıyla dönerek ilerler, değdiği her şeyi doğrar.'},
  s_alev:{n:'Alev Yarığı',lvl:6,el:'fire',a:'cone',ic:'cone',cost:16,mult:1.5,tags:['attack','area'],p:{r:4.8,arc:1.3},ign:.35,anim:'swing',d:'Kılıcından önüne yayılan bir alev dalgası savurur.'},
@@ -117,7 +117,7 @@ const SKILLS={
  s_kiyamet:{n:'Kül Kıyameti',lvl:30,el:'fire',a:'ground',ic:'ground',cost:40,cd:12,mult:7,tags:['attack','area'],p:{r:4.2,delay:1.1,meteor:1,haz:1},ign:.6,anim:'cast',d:'Gökten dev bir kor kütlesi indirir.'},
  // Fırtına Cadısı
  c_kivilcim:{n:'Kıvılcım Oku',lvl:1,el:'light',a:'proj',ic:'bolt',cost:0,gen:3,mult:.95,tags:['spell','projectile'],p:{kind:'bolt',spd:18,n:1,life:.9},shk:.25,anim:'cast',d:'Hızlı bir şimşek oku. Mana üretir.'},
- c_atestopu:{n:'Ateş Topu',lvl:1,el:'fire',a:'proj',ic:'fire',cost:9,mult:1.5,tags:['spell','projectile','area'],p:{kind:'fireball',spd:14,expl:1.6},ign:.25,anim:'cast',d:'Çarpınca patlayan bir ateş topu.'},
+ c_atestopu:{n:'Ateş Topu',lvl:1,el:'fire',a:'proj',ic:'fire',cost:9,mult:1.5,tags:['spell','projectile','area'],p:{kind:'fireball',spd:14,expl:1.6},ign:.25,anim:'cast',d:'Basılı tut, bırakınca fırlat: şarj arttıkça sert vurur. Tek dokunuş kibrit çakar, asan 25 sn meşale olur.'},
  c_buzhalka:{n:'Buz Halkası',lvl:2,el:'cold',a:'circle',ic:'circle',cost:14,cd:3,mult:1.1,tags:['spell','area'],p:{r:3.7},frz:2,anim:'cast',d:'Etrafında donduran bir buz dalgası.'},
  c_zincir:{n:'Zincir Şimşek',lvl:3,el:'light',a:'chain',ic:'bolt',cost:11,mult:1.15,tags:['spell','chain'],p:{chains:4},shk:.3,anim:'cast',d:'Düşmandan düşmana sıçrayan şimşek.'},
  c_buzmizrak:{n:'Buz Mızrağı',lvl:4,el:'cold',a:'proj',ic:'ice',cost:12,mult:1.8,tags:['spell','projectile'],p:{kind:'ice',spd:20,pierce:3},frz:1.6,anim:'cast',d:'Düşmanları delip donduran buz mızrağı.'},

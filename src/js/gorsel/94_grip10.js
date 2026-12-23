@@ -34,20 +34,30 @@ function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
  else W.rotation.x=rx0;
  }catch(e){if(!r.err94){r.err94=1;console.warn('grip94',e);}}};}
 
-/* ================= Şarjlı ateş (basılı tut): şimdilik Ateş Topu. Kısa basış = bugünkü normal atış; 1 sn tam şarj = 2× hasar, delici, büyük patlama ================= */
-const CHG10={on:false,i:-1,t:0,c:0,fire:false,orb:null,snd:0};
+/* ================= Şarjlı ateş: Ateş Topu. Tek dokunuş = kibrit, asa meşale olur (999); basılı tut = şarj, bırakınca atılır. 1 sn tam şarj = 2,8× hasar, delici, büyük patlama.
+   Art arda basarak atılamadığı için tam şarjın payı 2×'ten 2,8×'e çıktı. ?c999=0: kısa basış eski normal atış ================= */
+const CHG10={on:false,i:-1,t:0,c:0,fire:false,orb:null,snd:0,q:null};
 const CHGSK10={c_atestopu:1};
-function chgMult10(c){return 1+1.0*smooth(clamp((c-.15)/.85,0,1));}
+const mes10=()=>typeof MES999!=='undefined'&&MES999.AK;
+function chgMult10(c){return 1+(mes10()?1.8:1)*smooth(clamp((c-.15)/.85,0,1));}
 {const _us=useSkill;useSkill=function(i){try{const key=P&&P.load&&P.load[i];
-  if(!CHG10.fire&&key&&CHGSK10[key]&&INP.hold[i]&&!CHG10.on&&!P.dead&&!(P.roll>0)&&Z&&Z.kind!=='town'&&!(P.busy>0)){CHG10.on=true;CHG10.i=i;CHG10.t=0;CHG10.c=0;return false;}
+  if(!CHG10.fire&&key&&CHGSK10[key]&&!(typeof DIKIS870!=='undefined'&&DIKIS870.at)/* dikiş kendi taşıyıcısını atar: şarj da kibrit de değil */&&!CHG10.on&&!P.dead&&!(P.roll>0)&&Z&&Z.kind!=='town'){
+   if(chgHeld10(i)){if(!(P.busy>0)){chgStart10(i,null);return false;}}
+   else if(mes10()&&!P.riding){MES999.kibrit();return false;}}
   if(CHG10.on&&!CHG10.fire)return false;}catch(e){}return _us.apply(this,arguments);};}
+/* düğme hâlâ basılı mı: tuş/gamepad, sağ tık (1. yuva), sol tık (0. yuva) ya da dokunmatik düğmenin kendi hareketi (60_final q) */
+function chgHeld10(i){return CHG10.q?AIMO.grab===CHG10.q:!!(INP.hold[i]||i===1&&INP.rDown||i===0&&(INP.auto0||INP.mDown&&INP.forceAtk));}
+function chgStart10(i,q){CHG10.on=true;CHG10.i=i;CHG10.t=0;CHG10.c=0;CHG10.q=q;}
+/* parmak kalktı: kısa basış kibrit, uzun basış atış */
+function chgRelease10(){if(mes10()&&CHG10.t<MES999.ESIK){chgEnd10();MES999.kibrit();return false;}return chgFire10();}
 function chgFire10(){const i=CHG10.i,c=CHG10.c;chgEnd10();const sk=SKILLS[P.load[i]];if(!sk)return;const k=chgMult10(c),full=c>=.95;
  const m0=sk.mult,p0=sk.p,np=Object.assign({},p0);if(full){np.pierce=Math.max(np.pierce||0,3);}if(np.expl)np.expl=p0.expl*(1+.5*smooth(clamp(c,0,1)));
- sk.mult=m0*k;sk.p=np;CHG10.fire=true;try{useSkill(i);}finally{sk.mult=m0;sk.p=p0;CHG10.fire=false;}
- if(full){try{shake(.18);flashFx(P.x,1.2,P.z,0xffa040,1.4,.2);sfx('crit');}catch(e){}}}
-function chgEnd10(){CHG10.on=false;CHG10.i=-1;CHG10.t=0;CHG10.c=0;if(CHG10.orb)CHG10.orb.visible=false;}
+ sk.mult=m0*k;sk.p=np;let r=false;CHG10.fire=true;try{r=useSkill(i);}finally{sk.mult=m0;sk.p=p0;CHG10.fire=false;}
+ if(full&&r!==false){try{shake(.18);flashFx(P.x,1.2,P.z,0xffa040,1.4,.2);sfx('crit');}catch(e){}}return r;}
+function chgEnd10(){CHG10.on=false;CHG10.q=null;CHG10.i=-1;CHG10.t=0;CHG10.c=0;if(CHG10.orb)CHG10.orb.visible=false;}
 XTICK.push(dt=>{if(!CHG10.on)return;if(!P||P.dead||P.roll>0||panelOpen()||!Z||Z.kind==='town'){chgEnd10();return;}
- CHG10.t+=dt;CHG10.c=Math.min(1.1,CHG10.t);if(!INP.hold[CHG10.i]){chgFire10();return;}
+ CHG10.t+=dt;CHG10.c=Math.min(1.1,CHG10.t);if(!chgHeld10(CHG10.i)){if(CHG10.q)chgEnd10();else chgRelease10();return;}if(CHG10.i===0&&CHG10.c>=1){chgFire10();return;}
+ if(mes10()&&CHG10.t<.12)return;/* dokunuş olabilir: şarj görseli henüz çıkmaz */
  /* asa ucunda büyüyen ışık çekirdeği */
  if(!CHG10.orb){CHG10.orb=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:0xff9a40,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(CHG10.orb);}
  const o=CHG10.orb,W=P.rig&&P.rig.weapon;o.visible=true;if(W){W.updateMatrixWorld(true);o.position.set(0,0,1.2).applyMatrix4(W.matrixWorld);}else o.position.set(P.x,1.4,P.z);

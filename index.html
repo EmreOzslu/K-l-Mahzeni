@@ -14985,7 +14985,7 @@ const SKILLS={
  // Kül Şövalyesi
  s_yarma:{n:'Yarma',lvl:1,el:'phys',a:'arc',ic:'arc',cost:0,gen:9,mult:1.05,tags:['attack','melee','area'],p:{r:2.4,arc:2.4},anim:'swing',d:'Önündeki yaydaki düşmanları yarar. Öfke üretir.'},
  s_ezici:{n:'Ezici Darbe',lvl:1,el:'phys',a:'line',ic:'line',cost:16,mult:2.0,tags:['attack','melee','area'],p:{len:4.6,w:2.2},stun:2.5,vuln:1,anim:'slam',d:'Yeri döverek önündeki hattı yarar, savunmasız bırakır.'},
- s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:48,tags:['warcry'],p:{key:'nara',dur:30,r:4},anim:'cast',d:'Köz Öfkesi · 30 sn boyunca saldırı hasarı ateşle 3 katına çıkar, diğer hasar %30, zırh %25 artar. Yakındakileri sersemletir.'},
+ s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:48,tags:['warcry'],p:{key:'nara',dur:30,r:4},anim:'cast',d:'Köz Öfkesi · 30 sn boyunca saldırı hasarı ateşle 3 katına çıkar, diğer hasar %30, zırh %25 artar. Yakındakileri sersemletir. Yanan kılıç mahzeni aydınlatır.'},
  s_hamle:{n:'Kül Hamlesi',lvl:3,el:'fire',a:'leap',ic:'leap',cost:18,cd:5,mult:1.7,tags:['attack','melee','area'],p:{range:8,r:2.7},ign:.3,anim:'slam',d:'Havaya sıçrar ve alevle yere çakılır.'},
  s_kasirga:{n:'Kasırga',lvl:4,el:'phys',a:'whirl',ic:'whirl',cost:22,cd:6,mult:.5,tags:['attack','melee','area'],p:{dur:2.4,r:2.5},anim:'swing',d:'Kılıcıyla dönerek ilerler, değdiği her şeyi doğrar.'},
  s_alev:{n:'Alev Yarığı',lvl:6,el:'fire',a:'cone',ic:'cone',cost:16,mult:1.5,tags:['attack','area'],p:{r:4.8,arc:1.3},ign:.35,anim:'swing',d:'Kılıcından önüne yayılan bir alev dalgası savurur.'},
@@ -15001,7 +15001,7 @@ const SKILLS={
  s_kiyamet:{n:'Kül Kıyameti',lvl:30,el:'fire',a:'ground',ic:'ground',cost:40,cd:12,mult:7,tags:['attack','area'],p:{r:4.2,delay:1.1,meteor:1,haz:1},ign:.6,anim:'cast',d:'Gökten dev bir kor kütlesi indirir.'},
  // Fırtına Cadısı
  c_kivilcim:{n:'Kıvılcım Oku',lvl:1,el:'light',a:'proj',ic:'bolt',cost:0,gen:3,mult:.95,tags:['spell','projectile'],p:{kind:'bolt',spd:18,n:1,life:.9},shk:.25,anim:'cast',d:'Hızlı bir şimşek oku. Mana üretir.'},
- c_atestopu:{n:'Ateş Topu',lvl:1,el:'fire',a:'proj',ic:'fire',cost:9,mult:1.5,tags:['spell','projectile','area'],p:{kind:'fireball',spd:14,expl:1.6},ign:.25,anim:'cast',d:'Çarpınca patlayan bir ateş topu.'},
+ c_atestopu:{n:'Ateş Topu',lvl:1,el:'fire',a:'proj',ic:'fire',cost:9,mult:1.5,tags:['spell','projectile','area'],p:{kind:'fireball',spd:14,expl:1.6},ign:.25,anim:'cast',d:'Basılı tut, bırakınca fırlat: şarj arttıkça sert vurur. Tek dokunuş kibrit çakar, asan 25 sn meşale olur.'},
  c_buzhalka:{n:'Buz Halkası',lvl:2,el:'cold',a:'circle',ic:'circle',cost:14,cd:3,mult:1.1,tags:['spell','area'],p:{r:3.7},frz:2,anim:'cast',d:'Etrafında donduran bir buz dalgası.'},
  c_zincir:{n:'Zincir Şimşek',lvl:3,el:'light',a:'chain',ic:'bolt',cost:11,mult:1.15,tags:['spell','chain'],p:{chains:4},shk:.3,anim:'cast',d:'Düşmandan düşmana sıçrayan şimşek.'},
  c_buzmizrak:{n:'Buz Mızrağı',lvl:4,el:'cold',a:'proj',ic:'ice',cost:12,mult:1.8,tags:['spell','projectile'],p:{kind:'ice',spd:20,pierce:3},frz:1.6,anim:'cast',d:'Düşmanları delip donduran buz mızrağı.'},
@@ -23028,7 +23028,9 @@ const AIM311=(()=>{
  const thresh=10,neutral=7,ttl=450,holdDelay=115,staffChargeMs=950;
  const staffKeys=new Set(['c_kivilcim','c_atestopu']);
  let staffRelease=null;
- const isStaffCast=k=>P?.cls==='cadi'&&staffKeys.has(k)&&['staff','wand','orb'].includes(P.rig?.wm10);
+ /* 999: Ateş Topu temas anında atılmaz. Dokunuş kibrit çakar, basılı tutuş şarj eder, bırakınca nişana atılır. */
+ const isCharge=k=>typeof MES999!=='undefined'&&MES999.AK&&!!CHGSK10[k];
+ const isStaffCast=k=>P?.cls==='cadi'&&staffKeys.has(k)&&!isCharge(k)&&['staff','wand','orb'].includes(P.rig?.wm10);
  const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
  const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -23143,11 +23145,11 @@ const AIM311=(()=>{
  function ready(q){
   return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||P.ail?.stunned>0||(P.cds[q.key]||0)>0);
  }
- function cast(q,a){
+ function cast(q,a,f=useSkill){
   const prevPad=INP.padAim,stamp=P.actStamp;
   try{
    if(a){AIMO.fire=a;INP.skillAim311=true;INP.padAim=true;}
-   const used=useSkill(q.i);
+   const used=f(q.i);
    if(used&&a&&P.actStamp!==stamp)P.skillAimStamp311=P.actStamp;
    return !!used;
   }finally{AIMO.fire=false;INP.padAim=prevPad;INP.skillAim311=!!AIMO.grab?.drag;}
@@ -23176,6 +23178,7 @@ const AIM311=(()=>{
   return used;
  }
  function repeat(q,now){
+  if(q.sarj){if(!q.basla&&!CHG10.on&&ready(q)){q.basla=true;chgStart10(q.i,q);}return;}
   if(now<q.holdAt)return;
   if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
   // Native useSkill still owns resources, cooldowns and active animations.
@@ -23199,12 +23202,13 @@ const AIM311=(()=>{
   const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
   const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
   const staff=isStaffCast(k)&&!P.riding;
-  const q={p:P,zone:Z,key:k,weapon:P.eq?.weapon,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
+  const q={p:P,zone:Z,key:k,weapon:P.eq?.weapon,i,b,staff,sarj:!P.riding&&isCharge(k),t0:performance.now(),model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
    cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
   AIMO.grab=q;
   if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
   AIMO.i=i;AIMO.id=e.pointerId;b.classList.add('on');
   try{b.setPointerCapture(e.pointerId);}catch(_){}
+  if(q.sarj)repeat(q,q.t0);
   // Witch staff fires on contact when ready; release won't duplicate that cast.
   if(staff&&ready(q)){
    const now=performance.now();q.attempted=true;
@@ -23221,6 +23225,13 @@ const AIM311=(()=>{
   if(e.type!=='pointerup'||!valid(q)){cancelAll();return;}
   e.preventDefault();updateDrag(q,e);
   const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
+  if(q.sarj){
+   const mine=CHG10.on&&CHG10.q===q;clear();
+   if(cancelled){if(mine)chgEnd10();sfx('ui_close');}
+   else if(mine)cast(q,aim,q.drag?chgFire10:chgRelease10);
+   else if(!q.basla&&performance.now()-q.t0<MES999.ESIK*1000)MES999.kibrit();
+   return;
+  }
   clear();if(cancelled){sfx('ui_close');return;}
   // A long touch in recovery may never have been able to attempt its skill.
   // Preserve exactly that one release, but never add a second cast after a
@@ -25553,20 +25564,30 @@ function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
  else W.rotation.x=rx0;
  }catch(e){if(!r.err94){r.err94=1;console.warn('grip94',e);}}};}
 
-/* ================= Şarjlı ateş (basılı tut): şimdilik Ateş Topu. Kısa basış = bugünkü normal atış; 1 sn tam şarj = 2× hasar, delici, büyük patlama ================= */
-const CHG10={on:false,i:-1,t:0,c:0,fire:false,orb:null,snd:0};
+/* ================= Şarjlı ateş: Ateş Topu. Tek dokunuş = kibrit, asa meşale olur (999); basılı tut = şarj, bırakınca atılır. 1 sn tam şarj = 2,8× hasar, delici, büyük patlama.
+   Art arda basarak atılamadığı için tam şarjın payı 2×'ten 2,8×'e çıktı. ?c999=0: kısa basış eski normal atış ================= */
+const CHG10={on:false,i:-1,t:0,c:0,fire:false,orb:null,snd:0,q:null};
 const CHGSK10={c_atestopu:1};
-function chgMult10(c){return 1+1.0*smooth(clamp((c-.15)/.85,0,1));}
+const mes10=()=>typeof MES999!=='undefined'&&MES999.AK;
+function chgMult10(c){return 1+(mes10()?1.8:1)*smooth(clamp((c-.15)/.85,0,1));}
 {const _us=useSkill;useSkill=function(i){try{const key=P&&P.load&&P.load[i];
-  if(!CHG10.fire&&key&&CHGSK10[key]&&INP.hold[i]&&!CHG10.on&&!P.dead&&!(P.roll>0)&&Z&&Z.kind!=='town'&&!(P.busy>0)){CHG10.on=true;CHG10.i=i;CHG10.t=0;CHG10.c=0;return false;}
+  if(!CHG10.fire&&key&&CHGSK10[key]&&!(typeof DIKIS870!=='undefined'&&DIKIS870.at)/* dikiş kendi taşıyıcısını atar: şarj da kibrit de değil */&&!CHG10.on&&!P.dead&&!(P.roll>0)&&Z&&Z.kind!=='town'){
+   if(chgHeld10(i)){if(!(P.busy>0)){chgStart10(i,null);return false;}}
+   else if(mes10()&&!P.riding){MES999.kibrit();return false;}}
   if(CHG10.on&&!CHG10.fire)return false;}catch(e){}return _us.apply(this,arguments);};}
+/* düğme hâlâ basılı mı: tuş/gamepad, sağ tık (1. yuva), sol tık (0. yuva) ya da dokunmatik düğmenin kendi hareketi (60_final q) */
+function chgHeld10(i){return CHG10.q?AIMO.grab===CHG10.q:!!(INP.hold[i]||i===1&&INP.rDown||i===0&&(INP.auto0||INP.mDown&&INP.forceAtk));}
+function chgStart10(i,q){CHG10.on=true;CHG10.i=i;CHG10.t=0;CHG10.c=0;CHG10.q=q;}
+/* parmak kalktı: kısa basış kibrit, uzun basış atış */
+function chgRelease10(){if(mes10()&&CHG10.t<MES999.ESIK){chgEnd10();MES999.kibrit();return false;}return chgFire10();}
 function chgFire10(){const i=CHG10.i,c=CHG10.c;chgEnd10();const sk=SKILLS[P.load[i]];if(!sk)return;const k=chgMult10(c),full=c>=.95;
  const m0=sk.mult,p0=sk.p,np=Object.assign({},p0);if(full){np.pierce=Math.max(np.pierce||0,3);}if(np.expl)np.expl=p0.expl*(1+.5*smooth(clamp(c,0,1)));
- sk.mult=m0*k;sk.p=np;CHG10.fire=true;try{useSkill(i);}finally{sk.mult=m0;sk.p=p0;CHG10.fire=false;}
- if(full){try{shake(.18);flashFx(P.x,1.2,P.z,0xffa040,1.4,.2);sfx('crit');}catch(e){}}}
-function chgEnd10(){CHG10.on=false;CHG10.i=-1;CHG10.t=0;CHG10.c=0;if(CHG10.orb)CHG10.orb.visible=false;}
+ sk.mult=m0*k;sk.p=np;let r=false;CHG10.fire=true;try{r=useSkill(i);}finally{sk.mult=m0;sk.p=p0;CHG10.fire=false;}
+ if(full&&r!==false){try{shake(.18);flashFx(P.x,1.2,P.z,0xffa040,1.4,.2);sfx('crit');}catch(e){}}return r;}
+function chgEnd10(){CHG10.on=false;CHG10.q=null;CHG10.i=-1;CHG10.t=0;CHG10.c=0;if(CHG10.orb)CHG10.orb.visible=false;}
 XTICK.push(dt=>{if(!CHG10.on)return;if(!P||P.dead||P.roll>0||panelOpen()||!Z||Z.kind==='town'){chgEnd10();return;}
- CHG10.t+=dt;CHG10.c=Math.min(1.1,CHG10.t);if(!INP.hold[CHG10.i]){chgFire10();return;}
+ CHG10.t+=dt;CHG10.c=Math.min(1.1,CHG10.t);if(!chgHeld10(CHG10.i)){if(CHG10.q)chgEnd10();else chgRelease10();return;}if(CHG10.i===0&&CHG10.c>=1){chgFire10();return;}
+ if(mes10()&&CHG10.t<.12)return;/* dokunuş olabilir: şarj görseli henüz çıkmaz */
  /* asa ucunda büyüyen ışık çekirdeği */
  if(!CHG10.orb){CHG10.orb=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:0xff9a40,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(CHG10.orb);}
  const o=CHG10.orb,W=P.rig&&P.rig.weapon;o.visible=true;if(W){W.updateMatrixWorld(true);o.position.set(0,0,1.2).applyMatrix4(W.matrixWorld);}else o.position.set(P.x,1.4,P.z);
@@ -25936,6 +25957,7 @@ const LBC10=new THREE.Color(),LBD10=new THREE.Color(),LBCOLD10=new THREE.Color(0
 {const _ae=applyEnv;applyEnv=function(z){const prev=Z&&LB10.started?lbGet10():null;_ae.apply(this,arguments);try{
   /* soğuk ay dolgusu: zindanlarda gök ışığı hafif maviye çekilir (sıcak meşale/kor ile kontrast) */
   if(z&&z.kind==='dungeon'&&!LOW){hemi.color.lerp(LBCOLD10,.22);}
+  MES999.karart(z);/* 999: mahzen %20 daha karanlık */
   LB10.started=1;if(!prev){LB10.t=1;return;}LB10.old=prev;LB10.tgt=lbGet10();LB10.last=null;LB10.t=0;}catch(e){LB10.t=1;}};}
 function lbMix10(a,b,k){LBC10.setHex(a);LBD10.setHex(b);return LBC10.lerp(LBD10,k).getHex();}
 function lbTick10(dt){if(LB10.t>=1||!LB10.old)return;LB10.t=Math.min(1,LB10.t+dt/LB10.dur);const k=smooth(LB10.t),O=LB10.old,G=LB10.tgt,L=LB10.last,cur=lbGet10();
@@ -97442,6 +97464,68 @@ const FERAH998=(()=>{
    if(z!==Z){z=Z;t=2;f=T;}else if(t&&T-f>t){t=0;for(const [k,im] of BAR17.P)if(!im.count&&im.renderOrder>=900){BAR17.P.delete(k);const i=A.indexOf(im);if(i>=0)A.splice(i,1);if(im.parent)im.parent.remove(im);im.dispose();S.havuz++;}}
    return r;};}
  return S;
+})();
+
+/* 999 · V9-MESALE · Meşale: beceriler ışık kaynağı olur, mahzen %20 daha karanlık.
+     Şövalye  Köz Öfkesi sürdükçe yanan kılıç meşaledir (süre narasının kendi süresi).
+     Cadı     Ateş Topu düğmesine tek dokunuş kibrit çakar: asanın ucunda 25 sn alev. Basılı tutunca şarj olur, bırakınca atılır (94_grip10 CHG10).
+     Işık     oyuncunun kendi ışığı (torch + LANT) büyür; yeni ışık yok, kare başına yeni nesne yok. Yanmıyorken mahzen ekranda %20 daha karanlık:
+              görüntünün çoğu ışıktan gelmediği için (su, köz, sis) asıl kısma son geçişin pozlamasında (900 ex); o geçiş kapalıysa ışıklar daha çok kısılır.
+   Kapatma: ?c999=0 (eski karanlık, dokunuş eskisi gibi normal atış) */
+const MES999=(()=>{
+ const AK=acik710(999),SURE=25,ESIK=.22,POZ=.82,GUC=2.3,ERIM=1.65,TM=11;
+ const S={k:0,m:1,son:-9,ip:0,yan:0,f:null,oz:0,lw:-1,lr:0,ew:-1,er:0,ky:.88,xw:-1,xr:1};
+ const mahzen=z=>!!(AK&&z&&z.kind==='dungeon'&&!z.world);
+ const yanan=()=>!!(AK&&P&&!P.dead&&P.buff&&(P.buff.mesale>0||P.cls==='sovalye'&&P.buff.nara>0));
+ /* ortam ışığı: bölge ışığı kurulurken bir kez (99f_light10 çağırır) */
+ const son=()=>typeof SIN900!=='undefined'&&SIN900.on()&&SIN900.S.mats.size>0&&(typeof on138!=='function'||on138());
+ function karart(z){if(mahzen(z)){S.ky=son()?.88:.62;hemi.intensity*=S.ky;dirL.intensity*=S.ky;}}
+ function ses(){if(!SET.sound||!AU.ctx||AU.ctx.state!=='running')return;try{
+  /* çöpün kutuya sürtünmesi, tutuşma nefesi, ardından ince çıtırtı */
+  nz(.1,2300,.2,1.3,5600,'bandpass');nz(.035,6200,.09,1,3800,'highpass',.075);
+  nz(.5,1700,.2,.6,360,'lowpass',.1);tone(118,.26,'triangle',.07,62,.1);
+  for(let i=0;i<4;i++)nz(.012,R(2600,5200),.07,2.4,1800,'bandpass',.32+i*.09+Math.random()*.05);}catch(e){}}
+ function sonus(){if(SET.sound&&AU.ctx&&AU.ctx.state==='running')try{nz(.24,900,.07,.7,190,'lowpass');}catch(e){}if(!LOW&&S.f)smoke(S.f.position.x,S.f.position.y,S.f.position.z,2,[.3,.28,.26],.4,.7);}
+ function kibrit(){
+  if(!AK||!P||P.dead||P.ail.frozen>0||!Z||Z.kind==='town')return false;
+  if(T-S.son<.5&&T>=S.son)return true;S.son=T;
+  buff('mesale',SURE,T16('Meşale','Torchlight'),'#ffb050');ses();S.oz=1;
+  const o=uc();sparks(o.x,o.y,o.z,[[1,.86,.5],[1,.5,.14]],LOW?5:12,2.6,.35,.06);flashFx(o.x,o.y,o.z,0xffb060,.7,.12);
+  if(S.ip<2){S.ip++;msg(T16('Alev asanın ucunda yanıyor · fırlatmak için <b>basılı tut</b>','The flame burns on your staff · <b>hold</b> to throw it'));}
+  return true;}
+ /* alevin yeri: asa dikken başı; değnek, küre ya da sarkan asa: avucun üstü */
+ const U=new THREE.Vector3(),V=new THREE.Vector3();
+ function uc(){const r=P.rig,W=r&&r.weapon;if(!W||!W.parent)return U.set(P.x,1.35,P.z);W.updateWorldMatrix(true,false);U.setFromMatrixPosition(W.matrixWorld);
+  if(r.wm10==='staff'){V.set(0,0,1.2).applyMatrix4(W.matrixWorld);if(V.y>U.y+.35)return U.copy(V);}U.y+=.2;return U;}
+ function alevKur(){
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},g:{value:0}},
+   vertexShader:'varying vec2 v;uniform float g;void main(){v=uv;vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.);vec3 y=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);p.xyz+=vec3(1.,0.,0.)*(position.x*.34*g)+y*((position.y+.36)*.56*g);p.z+=.12;gl_Position=projectionMatrix*p;}',
+   fragmentShader:`varying vec2 v;uniform float t,g;
+    void main(){float y=v.y,s=sin(y*9.-t*11.)*.5+sin(y*17.-t*17.+1.7)*.3;float x=(v.x-.5)*2.+s*.2*y;
+     float en=.62*pow(max(0.,1.-y),.75)*smoothstep(0.,.16,y)+.02;en*=1.+.12*sin(t*23.);
+     float d=abs(x)/en,a=1.-smoothstep(.35,1.,d),c=1.-smoothstep(.0,.62,d+y*.75);
+     float r=length(vec2((v.x-.5)*1.7,y-.26)),h=pow(max(0.,1.-r*1.75),2.)*.5;
+     vec3 k=mix(vec3(1.,.27,.03),vec3(1.,.86,.46),c);gl_FragColor=vec4(k*a*1.25+vec3(1.,.42,.1)*h,min(1.,a+h)*g);}`});
+  S.f=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);S.f.frustumCulled=false;S.f.renderOrder=7;S.f.name='alev999';S.f.visible=false;scene.add(S.f);}
+ function gorsel(dt){
+  if(!AK||MODE!=='play'||!P||!Z)return;
+  const y=yanan(),mz=mahzen(Z);if(S.yan&&!y&&P.cls!=='sovalye')sonus();S.yan=y;
+  S.k+=((y?1:0)-S.k)*(1-Math.exp(-(y?7:2.2)*dt));if(S.k<.003)S.k=0;S.oz=Math.max(0,S.oz-dt*2.6);
+  const u=S.k*(1+Math.sin(T*13)*.03+Math.sin(T*7.3)*.04);
+  S.m=lerp(mz?S.ky:1,GUC,u)+S.oz*.5;torch.intensity*=S.m;torch.distance=TM*lerp(1,ERIM,S.k);
+  /* oyuncu feneri (17_gfx her karede kendi değerine yürür): ölçek yalnız çizim için eklenir, XTICK başında ham değer geri konur */
+  const h=LANT.intensity===S.lw?S.lr:LANT.intensity,e=LANT.distance===S.ew?S.er:LANT.distance;S.lr=h;S.er=e;
+  LANT.intensity=S.lw=h*lerp(mz?S.ky:1,GUC*.85,S.k);LANT.distance=S.ew=e*lerp(1,ERIM,S.k);
+  if(typeof SIN900!=='undefined'){const x=SIN900.U.ex,h9=x.value===S.xw?S.xr:x.value;S.xr=h9;x.value=S.xw=h9*(mz?lerp(POZ,1,S.k):1);}
+  /* asa ucundaki alev */
+  const al=P.buff.mesale>0&&!P.dead&&P.rig&&P.rig.root.visible;
+  if(!al&&!S.f)return;if(!S.f)alevKur();const f=S.f;
+  f.visible=!!al;if(!al)return;f.position.copy(uc());f.material.uniforms.t.value=T;
+  f.material.uniforms.g.value=Math.min(1,P.buff.mesale/1.5)*(1+.35*S.oz)*(CHG10.on?1+.5*Math.min(1,CHG10.c):1);
+  if(!LOW&&chance(dt*9))PA.emit(f.position.x+R(-.05,.05),f.position.y+.15,f.position.z+R(-.05,.05),R(-.2,.2),R(.7,1.5),R(-.2,.2),R(.35,.7),R(.03,.06),1,R(.45,.75),.14,-.3);}
+ if(AK){HAMLE980.gorsel.push(gorsel);XTICK.unshift(()=>{if(LANT.intensity===S.lw)LANT.intensity=S.lr;if(LANT.distance===S.ew)LANT.distance=S.er;});}
+ return{S,AK,ESIK,SURE,kibrit,yanan,karart,mahzen,
+  erim:()=>1+(ERIM-1)*S.k};
 })();
 
 /* 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme.
