@@ -234,12 +234,17 @@ const SETTINGS616=(()=>{
   pane.append(...groups.values());body.append(pane);
   return {pane,rows,groups};
  }
- function matches(row,words){
-  const data=fold(row.textContent+' '+aliases.filter(([sel])=>has(row,sel)).map(([,str])=>str).join(' '));
+ // The live settings pane owns this cache. Only textual/alias-bearing changes
+ // invalidate it; hiding result rows and opening details never changes corpus.
+ const aliasAttrs=['class','data-set','data-hz','data-vol10','data-ok109','data-a1','data-lang12','data-bt77','data-kyt263','data-gn','data-m590'];
+ function matches(st,row,words){
+  let data=st.searchText.get(row);
+  if(data===undefined){data=fold(row.textContent+' '+aliases.filter(([sel])=>has(row,sel)).map(([,str])=>str).join(' '));st.searchText.set(row,data);}
   return words.every(w=>data.includes(w));
  }
  function show(body,query){
   const st=state.get(body),{nav,bar,quick,pane,rows,groups,disclosures}=st,q=fold(query).trim(),words=q.split(/\s+/),home=!page&&!q;
+  if(st.searchWatch.takeRecords().length)st.searchText=new WeakMap();
   body.dataset.ashSettings=q?'search':home?'home':'category';body.classList.toggle('srch26',!!q);
   nav.firstElementChild.hidden=home;
   nav.firstElementChild.setAttribute('aria-label',q?tr('Aramayı temizle','Clear search'):tr('Ayarlar ana sayfasına dön','Back to settings home'));
@@ -248,20 +253,20 @@ const SETTINGS616=(()=>{
   for(const b of bar.querySelectorAll('[data-st]'))b.setAttribute('aria-pressed',String(!q&&page===b.dataset.st));
   const visible=new Set();let n=0;
   for(const {row,cat,bucket} of rows){
-   const found=q?(matches(row,words)||words.every(w=>fold(sections[bucket]?.slice(1).join(' ')).includes(w))):page===cat;
+   const found=q?(matches(st,row,words)||words.every(w=>fold(sections[bucket]?.slice(1).join(' ')).includes(w))):page===cat;
    row.hidden=!found;
    if(found){visible.add(bucket);n++;}
    for(const d of [ ...(row.matches('details')?[row]:[]), ...row.querySelectorAll('details') ]){
     if(q&&!disclosures.has(d))disclosures.set(d,d.open);
-    if(q)d.open=found&&matches(d,words);
+    if(q)d.open=found&&matches(st,d,words);
     else if(disclosures.has(d)){d.open=disclosures.get(d);disclosures.delete(d);}
    }
    // Keep matching rows within the two very large mobile blocks accessible
    // without displaying dozens of unrelated buttons in the result list.
    const sub=row.querySelectorAll(':scope>.row');
    if(sub.length>1){
-    const any=q&&found&&[...sub].some(c=>matches(c,words));
-    for(const c of sub)c.hidden=!!any&&!matches(c,words);
+    const any=q&&found&&[...sub].some(c=>matches(st,c,words));
+    for(const c of sub)c.hidden=!!any&&!matches(st,c,words);
    }
   }
   for(const [k,d] of groups){d.hidden=!visible.has(k);d.open=q?!d.hidden:opened.has(k);}
@@ -296,7 +301,11 @@ const SETTINGS616=(()=>{
    const icon=el('i','›');icon.setAttribute('aria-hidden','true');
    t.replaceChildren(el('b',tr(...L)),el('small',tr(...L.slice(2))),icon);
   }
-  state.set(body,{bar,nav,quick,disclosures:new WeakMap(),announce:0,...index});body.dataset.settings616='';
+  state.get(body)?.searchWatch.disconnect();
+  const st={bar,nav,quick,disclosures:new WeakMap(),announce:0,searchText:new WeakMap(),searchWatch:null,...index};
+  st.searchWatch=new MutationObserver(()=>{st.searchText=new WeakMap()});
+  st.searchWatch.observe(index.pane,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:aliasAttrs});
+  state.set(body,st);body.dataset.settings616='';
   bar.addEventListener('click',ev=>{
    const k=ev.target.closest('[data-st]')?.dataset.st;if(!names[k])return;
    page=k;SQ26.q=search.value='';show(body,'');body.scrollTop=0;back.focus({preventScroll:true});
@@ -319,7 +328,7 @@ const SETTINGS616=(()=>{
  };
  function reset(body){
   inside=false;page='';opened.clear();
-  if(body){clearTimeout(state.get(body)?.announce);state.delete(body);delete body.dataset.settings616;delete body.dataset.ashSettings;body.classList.remove('srch26');}
+  if(body){clearTimeout(state.get(body)?.announce);state.get(body)?.searchWatch.disconnect();state.delete(body);delete body.dataset.settings616;delete body.dataset.ashSettings;body.classList.remove('srch26');}
  }
  renderPanel=function(){
   const setting=PANEL==='set',body=document.getElementById('pBody');
