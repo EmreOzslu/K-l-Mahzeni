@@ -426,6 +426,28 @@
         "src/js/arayuz/99zzz_a11y12.js",
         "tools/tests/settings_roundtrip_polish.cjs"
       ]
+    },
+    "DOT-POLISH-LIFE": {
+      "agent": "codex",
+      "base": "78108bc61b43fd9158248cba9e78fed0fb194f60",
+      "branch": "dot/polish-lifecycle",
+      "id": "f321f13f52284285b0320d3a57b2e48c",
+      "paths": [
+        "src/js/oynanis/99zzzzzzzzzzz_rk18.js",
+        "src/js/cekirdek/70_perf.js",
+        "src/js/x/633_motor_dayanim.js",
+        "tools/tests/polish_lifecycle.cjs"
+      ]
+    },
+    "DOT-POLISH-QA": {
+      "agent": "codex",
+      "base": "78108bc61b43fd9158248cba9e78fed0fb194f60",
+      "branch": "dot/polish-qa",
+      "id": "3a327f70d58f4ab8914243ed06e985db",
+      "paths": [
+        ".github/workflows/km-beta-stage.yml",
+        "tools/tests/critical_regression.cjs"
+      ]
     }
   },
   "version": 1
