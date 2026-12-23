@@ -19,7 +19,8 @@ const BAG971=(()=>{
   after(1.5,()=>{if(S.d&&S.d.e===e)msg(`<b style="color:#ff9a6a">${T('Vur','Strike')}</b>: ${T('biter, ganimeti alırsın.','it ends, the loot is yours.')} <b style="color:#7ff0dc">${T('Bağışla','Spare')}</b>: ${T('ganimet yok, bir kez canını kurtarır.','no loot, it saves your life once.')}`);});
   const it={kind:'bag971',x:e.x,z:e.z,r:2.5+(e.r||.6),label:T('Bağışla','Spare'),g:null,act(){if(this.used||!S.d||S.d.t<1)return;this.used=true;bagisla();}};S.d.it=it;z.inter.push(it);
   if(typeof HATIRA811!=='undefined'){try{S.y=HATIRA811.yaziYap(S.y,[T('Bağışla','Spare'),T('ya da bitir','or finish')],MOBILE?5.6:6.2,e.x,e.z+2.35+(e.r||.6),150);const u=S.y.material.uniforms;u.k.value=0;u.c.value=0;u.s.value=.9;const a=ADI815.S.m;if(a){S.ad=a;a.visible=false;}}catch(x){S.y=null;}}}
- function kapat(){const d=S.d;if(!d)return;S.d=null;if(d.it){const i=d.z.inter.indexOf(d.it);if(i>=0)d.z.inter.splice(i,1);}if(S.ad){S.ad.visible=true;S.ad=null;}}
+ function kapat(){const d=S.d;if(!d)return;S.d=null;if(d.it){const i=d.z.inter.indexOf(d.it);if(i>=0)d.z.inter.splice(i,1);}if(!S.y)adAc();}
+ function adAc(){if(S.ad){S.ad.visible=true;S.ad=null;}}
  /* duruş: tek diz yerde, baş önde; animRig her kare sıfırladığı için üstüne eklenir */
  function diz(r,k,sc){if(r.gm){r.root.position.y=-.30*sc*k;r.root.rotation.x=.16*k;return;}if(r.legL&&!r.float){r.hips.position.y-=.34*k;r.legL.rotation.x=lerp(r.legL.rotation.x,-1.45,k);r.legR.rotation.x=lerp(r.legR.rotation.x,.12,k);if(r.kneeL){r.kneeL.rotation.x=lerp(r.kneeL.rotation.x,1.45,k);r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,1.6,k);}}else if(r.body)r.body.position.y-=.30*k;
   if(r.chest)r.chest.rotation.x+=.42*k;if(r.head)r.head.rotation.x+=.55*k;if(r.armL){r.armL.rotation.x=lerp(r.armL.rotation.x,-.55,k);r.armR.rotation.x=lerp(r.armR.rotation.x,-.9,k);}}
@@ -74,7 +75,7 @@ const BAG971=(()=>{
    if((S.ar-=dt)<0){S.ar=.3;if(Z.kind==='dungeon'&&on())for(const e of Z.enemies)if(e.boss&&!e.dead&&!e.kur971&&!e.summon)kur(e);if(P.bag971&&!S.hz&&P.hp<ST.maxHp*.6&&!S.v&&olur())hazirla();}
    if(S.v)tikV(dt);if(S.a)tikA(dt);
    else if(!P.dead&&P.hp>0&&P.hp<ST.maxHp*.24&&olur()&&yakin(P.x,P.z,8))yardim();
-   if(S.y){const u=S.y.material.uniforms;u.t.value+=dt;if(S.d){u.k.value=Math.min(1.6,Math.max(0,S.d.t-.7)*1.6);u.s.value=.62+.22*Math.sin(S.d.t*3);}else{u.c.value+=dt/1.1;if(u.c.value>1.1){scene.remove(S.y);S.y=null;}}}
+   if(S.y){const u=S.y.material.uniforms;u.t.value+=dt;if(S.d){u.k.value=Math.min(1.6,Math.max(0,S.d.t-.7)*1.6);u.s.value=.62+.22*Math.sin(S.d.t*3);}else{u.c.value+=dt/1.1;if(u.c.value>1.1){scene.remove(S.y);S.y=null;adAc();}}}
    const d=S.d;if(!d)return;const e=d.e;if(d.z!==Z||P.dead){e.diz971=0;kapat();return;}d.t+=dt;e.ail.stunned=.3;e.ail.ign=0;e.act=null;e.face+=angDiff(Math.atan2(P.x-e.x,P.z-e.z),e.face)*Math.min(1,dt*2);
    e.lm=e.lm2=9;e.lrf=0;if(e.lar)e.lar.r=99;if(e.bm){e.bm.mk=e.bm.rg=9;e.bm.p=1;}BOSS11.rain=9;PTR752.S.at=9;P.ifr=Math.max(P.ifr||0,.25);for(const o of Z.enemies)if(o!==e&&!o.dead&&!o.ally)o.ail.stunned=Math.max(o.ail.stunned||0,.4);
    if(Math.random()<dt*9)PA.emit(e.x+(Math.random()-.5)*1.4,.2+Math.random()*1.4,e.z+(Math.random()-.5),0,.6+Math.random(),0,1,.055,[1,.6,.25],-.2,.6,0);
