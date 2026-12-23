@@ -384,7 +384,9 @@
         "src/js/oynanis/07b_skills.js",
         "src/js/x/40_dyz.js",
         "src/js/oynanis/07d_extra.js",
-        "tools/tests/pol48_world.cjs"
+        "tools/tests/pol48_world.cjs",
+        "ops/cloudflare/account/frost-exit.mjs",
+        "ops/cloudflare/account/corridor-finisher-6013.mjs"
       ]
     },
     "DOT-POL48-SESSION": {
@@ -407,7 +409,8 @@
         "src/js/x/612_mobile_selection.js",
         "src/js/oynanis/08_events.js",
         "src/js/cekirdek/99zz_perf11.js",
-        "tools/tests/polish48_labels.cjs"
+        "tools/tests/polish48_labels.cjs",
+        "ops/cloudflare/account/mobile-loot-rows.mjs"
       ]
     },
     "DOT-POL48-PANELS": {
