@@ -109,7 +109,7 @@ class PSys{
   geo.setAttribute('size',dynamic(this.s,1));geo.setAttribute('alpha',dynamic(this.a,1));geo.setDrawRange(0,0);
   this.mat=new THREE.ShaderMaterial({uniforms:{scale:{value:400}},transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,
    vertexShader:'attribute float size;attribute float alpha;attribute vec3 color;varying vec3 vC;varying float vA;uniform float scale;void main(){vC=color;vA=alpha;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*scale/-mv.z;gl_Position=projectionMatrix*mv;}',
-   fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d)*vA;if(a<.01)discard;gl_FragColor=vec4(vC,a);}'});
+   fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=(1.-smoothstep(0.,.5,d))*vA;if(a<.01)discard;gl_FragColor=vec4(vC,a);}'});
   this.pts=new THREE.Points(geo,this.mat);this.pts.frustumCulled=false;this.pts.renderOrder=5;scene.add(this.pts);this.geo=geo;this.alive=0;}
  // r147 uploads a whole buffer on first use. Reset then too, so the next change
  // gets a fresh version. Merge edits until upload, even across skipped renders.

@@ -18,6 +18,9 @@
 | 839 dipteki | uçurumdan bakan zincirli dev; eli kata uzanır, on kurban hediyesi |
 | 840 kül | ölünce gövde küle dağılır, dirilince külden toplanır; ölüm ekranı |
 | 841 et | düşman gövdeleri koyu ve doygun, kalkanlar kenarı yanan kabuk |
+| 842 okunur | patron dövüşünün dili (aşağıda) |
+
+**Patron dövüşünün renk dili (842, 838, 752)** · Turkuaz oyuncu ve güvenli taraf: ayakta yön uçlu halka, gövde patronun arkasındayken turkuaz silüet, çöken arenada güvenli sınır çizgisi. Kırmızı yalnız sana gelen saldırı: gerçek vuruş alanı kadar tek düz şekil, seni tehdit etmeyenler sönük. Koyu kırmızı dolgu çökecek zemin. Çatlak, rün, kalkan ve şok halkası süstür: sönük, kısa ya da gövde boyunda kalır. Patron başına tek ünlem. Çöküş evre değişiminden 2,9 sn sonra başlar, o sırada ek saldırı gelmez. Yeni patron saldırısı eklerken `PTR752` işaretini kullan, kendi parlak halkanı çizme.
 
 **Kayıt** · Oyun kaydına alan eklenmez; yalnız `SET.sabah830` ayarı yazılır.
 
@@ -26,5 +29,7 @@
 **Model** · `assets/sabah830/dipteki_kaynak.py` (bpy) → `dipteki_bas.bin`, `dipteki_el.bin`. Yayında görünmesi için `ops/cloudflare/beta.assets` listesindeler.
 
 **Test** · `python3 tools/tests/sabah830_web.py index.html qa_out --sahne=kat|savas|patron|arena|ucurma|dipteki|olum|kuyu|kirilim|hiz --kat=N`. CI: `.github/workflows/sabah830.yml`, liste `tools/tests/sabah830.json`.
+
+**Yük** · Yazılım çizicide, aynı koşucuda (`--sahne=ab`, `kirilim`). Paketin toplam bedeli kat 4'te yaklaşık %10, en pahalı parça vitraylı cepheler. Patron arenası çit malzemesi ucuzlayınca 4011 ms'den 3018 ms'ye indi. Kare yöneticisi 45 ms karelerde yaklaşık 2 saniyede bu katmanları kapatıyor, 60 kareye dönünce 25-30 saniyede geri açıyor (`--sahne=yonetici`); kata girişte ilk 6,5 saniye ısınma payı var.
 
 **Kalan risk** · Gerçek telefonda denenmedi, hız yalnız yazılım çizicide ölçüldü.
