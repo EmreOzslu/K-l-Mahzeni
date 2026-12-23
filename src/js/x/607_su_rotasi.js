@@ -2,10 +2,12 @@
 const WATER607=(()=>{
  let zone=null,goal=null,owner=null,last=0,px=0,pz=0,points=[],halo=null;
  const gold=0xffdc91,teal=0x87e9dc;
+ let katT=-1e9,kat=false;/* belge taraması 120 ms'de bir: hem halka hem harita sorar */
+ function katman(){const n=performance.now();if(n-katT>120){katT=n;kat=!!document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');}return kat;}
  function active(){
   return MODE==='play'&&!!Z&&!!P&&!P.dead&&!PANEL&&!BOON_OPEN&&!document.hidden&&
    !PRO10.on&&!PRO10.intro&&!IN27.on&&!(DLG.on&&!dlgPassive146())&&
-   !document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');
+   !katman();
  }
  function objective(){
   if(Z!==TOWN)return navGoal11(Z);

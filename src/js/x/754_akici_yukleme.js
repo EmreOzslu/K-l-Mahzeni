@@ -91,6 +91,11 @@ const AKICI754=(()=>{
   t=simdi();yaz(67,T('Duvarlar isleniyor','Dressing the walls'));if(S.kat){dec17(Z);await kare();}
   /* bölge girişinde döngünün ilk yarım saniyesinde kurulanlar (toplu çizim 71, kalabalık 594, kapı ışığı 76, hava 678, gölge 680): kart altında kurulsun. Düşman ve oyuncu ilerlemez, hasar kapalıdır. */
   {const x=P.x,y=P.z,h=P.hp;for(const dt of [.05,.25,.25]){tik(dt);await kare();if(!canli()||Z!==z)return;}P.x=x;P.z=y;P.hp=Math.max(P.hp,h);}
+  /* kasaba: yakındaki kasabalıların bedeni yürürken, vitray camı oyunun ilk saniyesinde tek karede kuruluyordu (4-28 ms). İkisi de kart altında biter; kasabalı gizli durur, görünürlüğünü 29 verir */
+  if(Z===TOWN&&!S.kat){const t0=simdi();try{VIT964.kur();}catch(e){console.warn('754 vitray',e);}await kare();
+   try{const L=HK29.list.filter(o=>o.root&&!o.rig).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,LOW?8:HIGH?48:32);
+    await dilim(L.length,i=>{if(simdi()-t0>1500)return;try{rig29(L[i]);if(!L[i].wantVis){L[i].root.visible=false;if(L[i].inter)L[i].inter.hidden=true;}}catch(e){}},canli,67,72);}catch(e){console.warn('754 halk',e);}
+   say('halk',t0);if(!canli()||Z!==z)return;}
   topla=prova();
   try{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
@@ -116,6 +121,9 @@ const AKICI754=(()=>{
   const _is=isit674;isit674=function(){if(on671()&&Z)for(const e of Z.enemies){const r=e.rig;if(r&&!e.dead&&e.m754!==(r.sk17||1)){e.m754=r.sk17||1;dusmanMat671(e);}}return _is.apply(this,arguments);};/* beden sonradan değişince (635) işaret derlemeden önce */
   let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum)return;return _wr.apply(this,arguments);};
   const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
+  /* gemi girişiyle başlayan yeni oyunda kart yoktur: kalan kasabalılar panel açıkken, ekran dururken birer birer kurulur */
+  setInterval(()=>{if(!PANEL||S.on||document.hidden||MODE!=='play'||Z!==TOWN||!P||LOW||HK29.list.filter(o=>o.rig).length>=(HIGH?48:32))return;let k=null,m=1e9;for(const o of HK29.list)if(o.root&&!o.rig&&!o.hid){const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<m){m=d;k=o;}}
+   if(k)try{rig29(k);if(!k.wantVis){k.root.visible=false;if(k.inter)k.inter.hidden=true;}}catch(e){}},160);
   XTICK.push(()=>{if(S.kuy.length&&!S.on)try{birIs();S.kare++;}catch(e){S.hata=String(e);}});
   HAZIR297.kur({isle,metin:(q,d,n)=>{S.on=1;S.pct=0;try{METIN755.ac(q,d,n);}catch(e){console.warn('754 metin',e);}},dokun:()=>{try{METIN755.sonraki();}catch(e){}},
    bitti:q=>{S.on=0;for(const [b,a] of SOZ.splice(0))try{(b?banner:msg).apply(null,a);}catch(e){}if(q&&q.start&&q.cut&&!(typeof LOW!=='undefined'&&LOW)){/* yeni oyun: açılış sahnesi oynarken mahzenin modelleri sırayla iner */const L=listeOku().slice();(function in_(){const ad=L.shift();if(!ad)return;const g=()=>setTimeout(in_,150);loadGLB(ad).then(g,g);})();}if(MODE==='play'&&Z&&!S.sicak.get(Z))requestAnimationFrame(warm17);try{METIN755.kapa();}catch(e){}FGOV.grace=Math.max(FGOV.grace,simdi()+2500);}});

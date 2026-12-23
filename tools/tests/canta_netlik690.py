@@ -46,10 +46,13 @@ with sync_playwright() as p:
                 pg.wait_for_timeout(120);z=J("(()=>{const r=P.rig,v=new THREE.Vector3();r.kg170.bones.find(e=>e.n==='pelvis').b.getWorldPosition(v);return[Math.max(...[r.yaw,r.kg170.s].map(o=>Math.max(Math.abs(o.rotation.x),Math.abs(o.rotation.z)))),v.y]})()");en=max(en,z[0]);alt=min(alt,z[1]);ust=max(ust,z[1])
         ok('çanta sonrası karakter dik ve yerde',en<.4 and alt>.9 and ust<1.7,[round(en,3),round(alt,2),round(ust,2)])
     if 'taban' in KIS:
+        # 706 açıkken tuval hiç yeniden kurulmaz; küçülme sahne ölçeğindedir (takilma995). 674'ün merdiveni 706 kapalıyken yedektir
+        w=J("(()=>{const L=[],l=FGOV.lv;for(const v of[0,1,2,3]){FGOV.lv=v;fgApply();L.push(renderer.domElement.width)}FGOV.lv=l;fgApply();return [sabit706(),L]})()");ok('taban: kademe tuvali değiştirmez',w[0] and len(set(w[1]))==1,w)
+        ev("SET.net706=false;1")
         r=J("""(()=>{const o={},g=()=>+renderer.getPixelRatio().toFixed(2),ld=T63.tik;let n=performance.now()+1e6;const kos=(fps,k)=>{for(let i=0;i<k;i++){n+=2000;T63.tik(n,fps);}fgApply();return[T63.i,FGOV.lv,g()]};
          const sifir=()=>{T63.i=0;T63.s=1;T63.need=32;T63.up=0;T63.hold=0;FGOV.lv=0;FGOV.grace=0;fgApply()};
          const u=mode132;for(const ultra of[false,true]){mode132=()=>ultra?'ultra':'dengeli';for(const hz of[144,120,90,60]){sifir();HZ64.disp=hz;HZ64.r=0;HZ64.tgt=0;hzPick64();const bas=g();for(let i=0;i<4;i++)hzDown64(n);const h=FGOV.hz,dus=kos(hz>63?55:50,3);const iyi=kos(hz,400);o[(ultra?'ultra ':'')+hz]={bas,hz:h,dus,iyi}}}
-         mode132=u;sifir();FGOV.grace=Infinity;return o})()""")
+         mode132=u;sifir();FGOV.grace=Infinity;return o})()""");ev("delete SET.net706;1")
         for k,z in r.items():
             h=int(k.split()[-1]);ok('taban '+k,(z['hz']>=63 or h==60) and z['dus'][2]<z['bas'] and z['iyi'][2]==z['bas'],z)
     ok('hata yok',not js,js[:3]);b.close()

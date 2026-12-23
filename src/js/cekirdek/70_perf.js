@@ -5,8 +5,11 @@ try{THREE.Material.prototype.dispose=function(){};}catch(e){}
 /* 2) Efekt materyal havuzu: her kıvılcım için yeni materyal + çöp toplama yok */
 const FMP={};
 {const _fm=fadeMat;fadeMat=function(col,op,blend,tex){const k=(blend===false?'n':'a')+'|'+(tex?tex.uuid:'0');const pl=FMP[k]||(FMP[k]=[]);let m=pl.pop();
- if(m){m.__in5=0;m.color.set(col);m.opacity=op;m.transparent=true;m.depthWrite=false;m.depthTest=true;m.visible=true;m.side=THREE.DoubleSide;m.blending=blend===false?THREE.NormalBlending:THREE.AdditiveBlending;return m;}
- m=_fm(col,op,blend,tex);m.dispose=function(){if(this.__in5)return;this.__in5=1;if(pl.length<160)pl.push(this);};return m;};}
+ if(m){m.__in5=0;const shader=m.vertexColors||m.side!==THREE.DoubleSide||m.map!==(tex||null);m.color.set(col);m.opacity=op;m.transparent=true;m.depthWrite=false;m.depthTest=true;m.visible=true;m.side=THREE.DoubleSide;m.vertexColors=false;m.map=tex||null;if(shader)m.needsUpdate=true;m.blending=blend===false?THREE.NormalBlending:THREE.AdditiveBlending;return m;}
+ m=_fm(col,op,blend,tex);m.__in5=0;m.dispose=function(){
+  // Kendi shader'ını taşıyan tekrar kullanılan özel mesh (ör. buz458) genel havuza girmez.
+  if(this.__in5||Object.prototype.hasOwnProperty.call(this,'onBeforeCompile')||Object.prototype.hasOwnProperty.call(this,'customProgramCacheKey'))return;
+  this.__in5=1;if(pl.length<160)pl.push(this);};return m;};}
 /* 3) Düşman LOD + ekran dışı dondurma */
 const LOD5={f:0,near:[],hidden:[],fr:new THREE.Frustum(),mx:new THREE.Matrix4(),sp:new THREE.Sphere(new THREE.Vector3(),7),stat:{full:0,core:0,off:0}};
 function lodCore(r){if(r.core5)return r.core5;const rs=new THREE.Vector3(),ws=new THREE.Vector3();r.root.updateMatrixWorld(true);r.root.getWorldScale(rs);const L=[];
@@ -51,9 +54,12 @@ function lodTick(){if(typeof Z==='undefined'||!Z||!Z.enemies||!P)return;camera.u
 {const _dn=dmgNum;dmgNum=function(){try{const cap=typeof FGOV!=='undefined'&&FGOV.lv>=2?16:28;while(DNS.length>cap){const o=DNS.shift();o.el.remove();}}catch(e){}return _dn.apply(this,arguments);};}
 {const _sp=sparks;sparks=function(x,y,z,c,n){const l=typeof FGOV!=='undefined'?FGOV.lv:0;if(l>0)arguments[4]=Math.max(1,Math.round(n*(l>=3?.45:l>=2?.6:.8)));return _sp.apply(this,arguments);};}
 /* 5) Başlangıçta efekt shader'larını ısıt (ilk büyüde takılma olmasın) */
-function warm5(){try{const g=new THREE.Group();const mk=(m)=>{const x=new THREE.Mesh(FXG.sph,m);x.position.set(P?P.x:0,-50,P?P.z:0);x.frustumCulled=false;g.add(x);};
- mk(fadeMat(0xffffff,.5));mk(fadeMat(0xffffff,.5,false));mk(new THREE.MeshBasicMaterial({color:0xffffff}));mk(new THREE.MeshStandardMaterial({color:0xffffff}));mk(new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x222222,transparent:true,opacity:.5}));
- scene.add(g);renderer.compile(scene,camera);scene.remove(g);}catch(e){}}
+// Her bölge ısınmasında yeni materyal/program sahipleri üretme; geçici grup kalıcı havuzdur.
+let warmGroup5=null;
+function warm5(){try{if(!warmGroup5){const g=new THREE.Group();const mk=m=>{const x=new THREE.Mesh(FXG.sph,m);x.frustumCulled=false;g.add(x);};
+ mk(fadeMat(0xffffff,.5));mk(fadeMat(0xffffff,.5,false));mk(new THREE.MeshBasicMaterial({color:0xffffff}));mk(new THREE.MeshStandardMaterial({color:0xffffff}));mk(new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x222222,transparent:true,opacity:.5}));warmGroup5=g;}
+ const g=warmGroup5;for(const x of g.children)x.position.set(P?P.x:0,-50,P?P.z:0);
+ scene.add(g);try{renderer.compile(scene,camera);}finally{scene.remove(g);}}catch(e){}}
 {let w=0;const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);if(!w){w=1;setTimeout(warm5,400);}return r;};}
 /* 6) Kayıt yazımını savaştan ayır: anlık JSON+localStorage yerine boşta/2,5 sn'de bir tek yazım; arka plana geçince hemen yaz */
 const SV5={d:0,t:0};{const _sv=save;window.__saveNow=_sv;

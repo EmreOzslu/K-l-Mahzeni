@@ -6,7 +6,7 @@ const ISLAK908=(()=>{
  const off=/[?&]c908=0/.test(location.search),NR=90,NB=36,NF=72;
  const S={rip:null,pud:null,ft:null,U:{T:{value:0},C:{value:new THREE.Vector3()},wet:{value:0},snow:{value:0}},k:'',z:null,cx:1e9,cz:1e9,fi:0,lx:0,lz:0,side:0,err:0};
  const on=()=>!off&&SET.q!=='low'&&typeof GOK902!=='undefined'&&GOK902.on();
- function inst(geo,mat,n,ro){const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.renderOrder=ro;m.visible=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;}
+ function inst(geo,mat,n,ro){const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.renderOrder=ro;m.visible=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);scene.add(m);return m;}
  function mk(){if(S.rip)return;const U=S.U;
   const q=new THREE.PlaneGeometry(1,1);q.rotateX(-Math.PI/2);
   const ph=new Float32Array(NR);for(let i=0;i<NR;i++)ph[i]=Math.random();const rq=q.clone();rq.setAttribute('ph',new THREE.InstancedBufferAttribute(ph,1));
@@ -27,7 +27,7 @@ void main(){vec2 u=vU;float r=length(u*vec2(1.,1.25))+ (n2(u*2.)-.5)*.35;if(r>1.
 float g=fract(T*.9+vP*5.);vec2 c=vec2(sin(vP*40.),cos(vP*31.))*.35;float rr=length(u-c);float ring=smoothstep(.06,0.,abs(rr-g*.6))*(1.-g);
 float sky=.5+.5*sin(vW.x*.15+vW.z*.11+T*.2);vec3 col=mix(vec3(.015,.018,.025),vec3(.11,.13,.17),sky*.7)+vec3(.45,.5,.6)*ring*.45+vec3(.5,.55,.65)*pow(max(0.,sky-.75)*4.,3.)*.25*edge;
 gl_FragColor=vec4(col,edge*.5*wet);}`}),NB,3);
-  const fb=new Float32Array(NF).fill(-99);const fq=q.clone();fq.setAttribute('bt',new THREE.InstancedBufferAttribute(fb,1));fq.attributes.bt.setUsage(THREE.DynamicDrawUsage);
+  const fb=new Float32Array(NF).fill(-99);const fq=q.clone();fq.setAttribute('bt',new THREE.InstancedBufferAttribute(fb,1));fq.attributes.bt.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);
   S.ft=inst(fq,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,toneMapped:false,fog:false,
    vertexShader:`uniform float T;attribute float bt;varying vec2 vU;varying float vA;void main(){vU=uv*2.-1.;vA=clamp(1.-(T-bt)/18.,0.,1.);gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}`,
    fragmentShader:`uniform float snow,wet;varying vec2 vU;varying float vA;void main(){vec2 u=vU*vec2(1.7,1.);float a=smoothstep(1.,.6,length(u-vec2(0.,.25)))+smoothstep(.75,.4,length(u*vec2(1.,1.6)+vec2(0.,.55)));
@@ -37,10 +37,10 @@ a=min(a,1.)*vA;vec3 c=mix(vec3(.05,.05,.06),vec3(.55,.6,.7),snow);gl_FragColor=v
  function freeAt(x,z){try{return typeof blocked!=='function'||!blocked(x,z,.6);}catch(e){return true;}}
  function puddles(){let n=0;S.cx=P.x;S.cz=P.z;for(let t=0;t<NB*3&&n<NB;t++){const x=P.x+(Math.random()*2-1)*16,z=P.z+(Math.random()*2-1)*12;if(!freeAt(x,z))continue;
   const s=.8+Math.random()*1.6;V.set(x,.032+n*.0003,z);Q.setFromAxisAngle(Y,Math.random()*6.28);SC.set(s*(1+Math.random()*.6),1,s);M.compose(V,Q,SC);S.pud.setMatrixAt(n++,M);}
-  S.pud.count=n;S.pud.instanceMatrix.needsUpdate=true;}
+  S.pud.count=n;if(n)PSys.dirty(S.pud.instanceMatrix,0,n*16);}
  function step(){const d=Math.hypot(P.x-S.lx,P.z-S.lz);if(d<.55)return;const a=Math.atan2(P.x-S.lx,P.z-S.lz);S.lx=P.x;S.lz=P.z;S.side^=1;
   const sx=Math.cos(a)*(S.side?.13:-.13),sz=-Math.sin(a)*(S.side?.13:-.13);V.set(P.x+sx,.036,P.z+sz);Q.setFromAxisAngle(Y,a);SC.set(.2,1,.32);M.compose(V,Q,SC);
-  const i=S.fi=(S.fi+1)%NF;S.ft.setMatrixAt(i,M);S.ft.instanceMatrix.needsUpdate=true;const bt=S.ft.geometry.attributes.bt;bt.array[i]=S.U.T.value;bt.needsUpdate=true;}
+  const i=S.fi=(S.fi+1)%NF;S.ft.setMatrixAt(i,M);PSys.dirty(S.ft.instanceMatrix,16*i,16*(i+1));const bt=S.ft.geometry.attributes.bt;bt.array[i]=S.U.T.value;PSys.dirty(bt,i,i+1);}
  if(!off)XTICK.push(dt=>{try{const k=on()&&GOK902.S.k||'';if(!k&&!S.rip)return;mk();const U=S.U;const rain=k==='yagmur'||k==='firtina',snow=k==='kar';
   U.wet.value+=((rain?1:0)-U.wet.value)*Math.min(1,dt*.5);U.snow.value+=((snow?1:0)-U.snow.value)*Math.min(1,dt*.5);
   const vis=U.wet.value>.02||U.snow.value>.02;S.rip.visible=U.wet.value>.02;S.pud.visible=U.wet.value>.02&&!(typeof ISLAK697!=='undefined'&&ISLAK697.on());S.ft.visible=vis&&!P.dead;if(!vis)return;

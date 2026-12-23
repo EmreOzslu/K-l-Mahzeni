@@ -4,7 +4,12 @@ const safe=r=>{
  if(!r||!Number.isSafeInteger(r.rev)||r.rev<0)return false;
  if(r.data===null)return true;
  if(r.rev===0||typeof r.data!=='string')return false;
- try{const d=JSON.parse(r.data);return !!(d&&d.cls&&Number.isSafeInteger(d.lvl)&&d.lvl>0);}
+ try{
+  const d=JSON.parse(r.data);
+  return !!(d&&typeof d.cls==='string'&&d.cls&&Number.isSafeInteger(d.lvl)&&d.lvl>0&&
+    ['inv','stash'].every(k=>d[k]===undefined||Array.isArray(d[k]))&&
+    (d.eq===undefined||(d.eq&&typeof d.eq==='object'&&!Array.isArray(d.eq))));
+ }
  catch{return false;}
 };
 const rawComparable=raw=>{
@@ -17,7 +22,7 @@ const advanced=(a,b)=>{
   return ['lvl','xp','kills','maxFloor','acts','mapsDone'].some(plus);
  }catch{return false;}
 };
-let cloud, game=window.__kmCloudSaveGame, alive=true, busy=false, checking=false, playing=null, pending=false;
+let cloud, game=window.__kmCloudSaveGame, alive=true, busy=false, checking=false, playing=null, pending=false, creating=null, checkpointOnHide=false;
 const entries=new Map(), unsure=new Set();
 const toast=el('p','Bulut karakterleri yükleniyor…');toast.setAttribute('role','status');toast.id='ashCloud145Status';
 document.querySelector('#bSlots')?.insertAdjacentElement('afterend',toast);
@@ -28,15 +33,23 @@ const progressNotice=()=>notice(playing?.conflict?'Bulut kaydı başka bir yerde
 const own=()=>alive&&!!cloud&&!!game;
 const scratchId=crypto.randomUUID();
 const scratch=(i)=>'km-cloud145-recovery:'+i+':'+scratchId;
+const tr=(a,b)=>document.documentElement?.lang==='en'?b:a;
+const occupied=i=>safe(entries.get(i))&&entries.get(i)?.data!==null&&!unsure.has(i);
 const hideStateless=()=>{
  for(const b of document.querySelectorAll('#slotO [data-sl]')){
-  const value=b.dataset.sl;if(value?.[0]==='d')b.hidden=true; // Never use legacy browser deletion for server-owned characters.
-  if(value?.[0]==='n'&&(/^n\d+$/.test(value))&&!empty(+value.slice(1)))b.disabled=true;
+  const value=b.dataset.sl;
+  // The canonical click bridge intercepts these; never use browser-local deletion.
+  if(/^d(?:[0-9]|1[0-5])$/.test(value||'')){
+   const can=occupied(+value.slice(1));b.hidden=!can;b.disabled=!can;
+  }
+  if(/^n\d+$/.test(value||'')&&!empty(+value.slice(1)))b.disabled=true;
  }
 };
-const empty=i=>entries.get(i)?.rev===0&&entries.get(i)?.data===null&&!unsure.has(i);
+const empty=i=>safe(entries.get(i))&&entries.get(i)?.data===null&&!unsure.has(i);
 async function catalog(){
- if(!own()||checking||game.inPlay())return;checking=true;unsure.clear();
+ if(!own()||checking||busy||game.inPlay())return;
+ if(playing&&!playing.ready&&!activatePlaying()&&playing)return;
+ checking=true;unsure.clear();
  try{
   const finite=Array.from({length:16},(_,i)=>i);
   for(let i=0;i<16&&own()&&!game.inPlay();i+=4) await Promise.all(finite.slice(i,i+4).map(async n=>{
@@ -51,10 +64,24 @@ async function catalog(){
    'Karakterler Brorest bulutundan gelir. Eşitlenmemiş bir cihaz taslağı ayrı korunuyor.':'Karakterler Brorest bulutundan gelir.');
  }finally{checking=false;}
 }
+// Pending starts are not gameplay sessions yet. Adopt the actual owner snapshot
+// only after the native start chain reports the same character in MODE play.
+function activatePlaying(){
+ const p=playing;if(!p||p.ready)return !!p?.ready;
+ const state=typeof game.startState==='function'?game.startState():(game.inPlay()&&game.playingId()===p.i?'play':'starting');
+ if(state==='idle'){
+  playing=null;notice(tr('Karakter açılışı tamamlanmadı. Buluttaki kayıt korunuyor.','Opening did not complete. The cloud character is preserved.'));
+  return false;
+ }
+ if(state!=='play'||!game.inPlay()||game.playingId()!==p.i)return false;
+ const base=rawComparable(game.baseline());
+ if(!base)return false;
+ p.base=base;p.ready=true;return true;
+}
 async function flush(){
- if(!own()||!playing||!playing.touched||busy||pending||playing.conflict)return;
+ if(!own()||!activatePlaying()||!playing.touched||busy||pending||playing.conflict)return;
  const p=playing,working=game.working();
- if(!working||game.playingId()!==p.i||(!p.awaiting&&rawComparable(working)===p.base))return;
+ if(!working||game.playingId()!==p.i||(!p.awaiting&&(rawComparable(working)===p.base||rawComparable(working)===p.rejected)))return;
  // Keep the latest draft while resolving the exact previous write.
  try{recovery?.put(scratch(p.i),working);}catch{}
  if(navigator.onLine===false){progressNotice();return;}
@@ -65,7 +92,7 @@ async function flush(){
   try{r=await cloud.push(p.i,rev,data);}
   catch(e){
    if(!own()||playing!==p)return;
-   if(e.status!==409){p.awaiting={rev,data};throw e;}
+   if(e.status!==409){if(e.status===400||e.status===415){p.awaiting=null;p.rejected=rawComparable(data);}else p.awaiting={rev,data};throw e;}
    if(!prior)throw e;
    // Require the expected immediate successor and exact bytes from the sent write.
    try{r=await cloud.load(p.i);}
@@ -74,31 +101,70 @@ async function flush(){
   }
   if(!own()||playing!==p)return;
   if(r.rev!==rev+1)throw Error('bad revision');
-  p.awaiting=null;p.rev=r.rev;p.base=rawComparable(data);entries.set(p.i,{rev:r.rev,data});
+  p.awaiting=null;p.rejected=undefined;p.rev=r.rev;p.base=rawComparable(data);entries.set(p.i,{rev:r.rev,data});
   if(rawComparable(game.working())===p.base){
    try{recovery?.remove(scratch(p.i));}catch{}
    notice('İlerleme Brorest’e kaydedildi.');
   }else progressNotice();
  }catch(e){
   if(e.status===409){p.conflict=true;notice('Bulut kaydı başka bir yerde değişti. Bu oturumun taslağı cihazda korunuyor.');}
+  else if(e.status===400||e.status===415)notice(tr('Kayıt doğrulanamadı. Sağlam sunucu kaydı değişmedi; cihaz taslağı korundu.','Invalid save. The server record is unchanged; the local draft is retained.'));
   else notice('Bulut bağlantısı kesildi. Bu oturumun taslağı korunuyor.');
  }finally{pending=false;}
 }
 document.addEventListener('ash-cloud-working145',()=>{
- const local=game?.working?.();if(!own()||!playing||!local)return;
+ const local=game?.working?.();if(!own()||!activatePlaying()||!local)return;
  if(!playing.touched&&!advanced(local,playing.base)){playing.base=rawComparable(local);return;}
  if(advanced(local,playing.base))playing.touched=true;
- if(rawComparable(local)===playing.base)return;
+ if(rawComparable(local)===playing.base||rawComparable(local)===playing.rejected)return;
  // Synchronous checkpoint for fast navigation. It is not auto-imported into another browser or into another server revision.
  try{recovery?.put(scratch(playing.i),local);}catch{}
  progressNotice();
  if(!game.inPlay())void flush();
 });
+async function removeCharacter(i){
+ if(!occupied(i)||game.inPlay())return;
+ const before=entries.get(i);
+ const d=JSON.parse(before.data),name=typeof d.name==='string'&&d.name.trim()?d.name.trim():tr('Adsız','Unnamed');
+ // Confirm the exact card on screen before the asynchronous fetch.
+ if(typeof window.confirm!=='function'||!window.confirm(tr(
+  `"${name}" (seviye ${d.lvl}, yuva ${i+1}) Brorest sunucusundan kalıcı olarak silinsin mi? Diğer karakterler kalır. Bu işlem geri alınamaz.`,
+  `Permanently delete "${name}" (level ${d.lvl}, slot ${i+1}) from Brorest? Other characters remain. This cannot be undone.`
+ ))){notice(tr('Karakter silinmedi.','Character was not deleted.'));return;}
+ busy=true;
+ try{
+  const current=await cloud.load(i);
+  if(!own()||game.inPlay())return;
+  if(!safe(current)||current.rev!==before.rev||current.data!==before.data){
+   if(safe(current)){entries.set(i,current);game.catalog([...entries].filter(([j])=>!unsure.has(j)));hideStateless();}
+   notice(tr('Karakter başka cihazda değişti; silinmedi. Listeyi yeniden aç.','Character changed on another device; not deleted. Reopen the list.'));
+   return;
+  }
+  try{const r=await cloud.deleteSlot(i,before.rev,before.data);if(r.rev!==before.rev+1)throw Error('bad delete acknowledgement');}
+  catch(e){
+   // A lost response is not permission to delete whatever now occupies the slot.
+   const r=await cloud.load(i);
+   if(!safe(r)||r.rev!==before.rev+1||r.data!==null)throw e;
+  }
+  if(!own()||game.inPlay())return;
+  entries.set(i,{rev:before.rev+1,data:null});
+  if(playing?.i===i){playing=null;try{recovery?.remove(scratch(i));}catch{}}
+  if(creating?.i===i)creating=null;
+  game.catalog([...entries].filter(([j])=>!unsure.has(j)));hideStateless();
+  const newButton=document.querySelector('#bNew');if(newButton)newButton.disabled=![...entries.keys()].some(empty);
+  notice(tr(`Yuva ${i+1} Brorest’ten silindi. Yeniden kullanabilirsin.`,`Slot ${i+1} deleted from Brorest; it can be reused.`));
+ }catch{
+  notice(tr('Silme doğrulanamadı. Yuva kontrol edilmeden tekrar işlem yapılmayacak.','Deletion could not be verified. Check the slot again before retrying.'));
+  unsure.add(i);hideStateless();
+ }finally{busy=false;}
+}
 async function act({id,kind}={}){
  if(!own()||busy)return;
+ if(playing&&!playing.ready&&!activatePlaying()&&playing){notice(tr('Karakter açılıyor…','Opening character…'));return;}
  if(id==='bAcc'||id==='fr5acc'){if(!game.inPlay()){game.archive();hideStateless();}return;}
  if(game.inPlay())return;
- if(kind?.[0]==='d')return; // No new cloud-delete operation in this pilot.
+ if(checking||pending){notice(tr('Bulut işlemi sürüyor. Biraz sonra tekrar dene.','Cloud operation is finishing. Try again shortly.'));return;}
+ if(/^d(?:[0-9]|1[0-5])$/.test(kind||'')){await removeCharacter(+kind.slice(1));return;}
  if(id==='bNew'||kind?.[0]==='n'){
   const i=kind&&/^n\d+$/.test(kind)?+kind.slice(1):Array.from({length:16},(_,i)=>i).find(empty);
   if(i===undefined||!empty(i)){notice('Bulutta doğrulanmış boş yuva yok.');return;}
@@ -114,30 +180,52 @@ async function act({id,kind}={}){
   let r=await cloud.load(i),p=null;
   if(!own()||!safe(r))return;
   if(create){
-   if(r.rev!==0||r.data!==null){notice('Yuva bulutta doldu. Başka yuva seç.');return;}
-   const d=game.draft(i);if(!d)return;
-   const saved=await cloud.push(i,r.rev,d.data);
-   if(!own()||saved.rev!==1)return;
-   r={rev:saved.rev,data:d.data};p=d.p;entries.set(i,r);
+   if(creating?.i===i&&r.rev===creating.rev+1&&r.data===creating.data){
+    p=creating.p;creating=null;entries.set(i,r);
+   }else{
+    if(r.data!==null){notice('Yuva bulutta doldu. Başka yuva seç.');return;}
+    const d=creating?.i===i&&creating.rev===r.rev?creating:game.draft(i);if(!d)return;
+    creating={i,rev:r.rev,data:d.data,p:d.p};
+    let saved;
+    try{saved=await cloud.createSlot(i,r.rev,d.data);}
+    catch(e){
+     const observed=await cloud.load(i);
+     if(!safe(observed)||observed.rev!==r.rev+1||observed.data!==d.data)throw e;
+     saved=observed;
+    }
+    if(!own()||saved.rev!==r.rev+1)return;
+    r={rev:saved.rev,data:d.data};p=d.p;creating=null;entries.set(i,r);
+   }
   }else if(r.data===null){notice('Bu yuva artık boş.');return;}
   // From this point the actual normal native game may prepare a working copy only.
-  if(game.enter(i,r,p))playing={i,rev:r.rev,base:game.baseline(),conflict:false,touched:false};
+  if(game.enter(i,r,p)){
+   // r.data is the immutable server snapshot, not the creator preview.
+   const serverBase=rawComparable(r.data);
+   playing={i,rev:r.rev,serverBase,base:serverBase,ready:false,conflict:false,touched:false};
+   activatePlaying();
+  }
  }catch(e){notice(e.status===409?'Bulut değişti. Kayıt değiştirilmedi.':'Brorest açılamadı; tekrar dene.');}
  finally{busy=false;}
 }
-const canPlay=()=>own()&&game.inPlay()&&playing&&game.playingId()===playing.i;
+const canPlay=()=>own()&&activatePlaying()&&game.inPlay()&&game.playingId()===playing.i;
+// The pagehide transport must not bypass the canonical touched/conflict gates.
+const checkpointAllowed=()=>!!(canPlay()&&playing.touched&&!playing.conflict);
+Object.defineProperty(window,'__kmCloudCheckpoint145',{value:()=>checkpointOnHide||checkpointAllowed()});
+addEventListener('ash-cloud-started145',()=>{if(own())activatePlaying();});
 addEventListener('ash-cloud-advance145',()=>{if(canPlay())playing.touched=true;});
 document.addEventListener('ash-cloud-intent145',e=>{if(e.detail?.id==='cGo'||e.detail?.id==='bCont'||e.detail?.kind?.[0]==='p')game?.audio?.();void act(e.detail);});
-addEventListener('pagehide',()=>{alive=false;});
+// Registered before createAccountSaves installs its final-send listener. Capture
+// eligibility while the game is alive, before suppressing async module work.
+addEventListener('pagehide',()=>{checkpointOnHide=checkpointAllowed();alive=false;});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 try{
  if(!window.__kmVerifiedSaveScope||!game?.catalog||!game?.enter)throw Error();
  cloud=await createAccountSaves({keyForSlot:game.keyForSlot});
  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(cloud.accountId)))].map(x=>x.toString(16).padStart(2,'0')).join('');
  if(hash!==window.__kmVerifiedSaveScope)throw Error();
- document.querySelector('#bSlots')?.addEventListener('click',()=>{hideStateless();});
+ document.querySelector('#bSlots')?.addEventListener('click',()=>{hideStateless();if(unsure.size&&!checking)void catalog();});
  let was=game.inPlay();
- setInterval(()=>{if(!own())return;const now=game.inPlay();if(was&&!now){void flush().then(catalog);}was=now;},900);
+ setInterval(()=>{if(!own())return;activatePlaying();const now=game.inPlay();if(was&&!now){void flush().then(catalog);}was=now;},900);
  setInterval(()=>{if(!document.hidden)void flush();},15000);
  async function verifyResume(){
   if(!own()||document.hidden)return;

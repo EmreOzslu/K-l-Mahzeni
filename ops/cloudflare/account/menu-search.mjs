@@ -23,7 +23,29 @@ export function patchSearchMenu(s){
    }).sort((a,b)=>Number(a.locked)-Number(b.locked)||b.score-a.score||a.i-b.i).map(y=>y.x);
    h+=results.length?grid(results):'<p role="status">'+T16('Sonuç yok. Başka bir kelime dene.','No results. Try another word.')+'</p>';
   }`.replace(/\\([`$])/g,'$1')+s.slice(b);
- const bind="   const i=b.querySelector('#hq26');\n   if(i)i.oninput=()=>{HB26.q=i.value;const pos=i.selectionStart;renderPanel();";
- once(bind,"   const i=b.querySelector('#hq26'),clear=b.querySelector('[data-ash-search-clear]');\n   if(clear)clear.onclick=()=>{HB26.q='';renderPanel();if(!('ontouchstart' in window))$('#hq26')?.focus();};\n   if(i)i.oninput=()=>{HB26.q=i.value;const pos=i.selectionStart;renderPanel();");
+ const oldBind="   const i=b.querySelector('#hq26');\n   if(i)i.oninput=()=>{HB26.q=i.value;const pos=i.selectionStart;renderPanel();const j=$('#hq26');if(j){j.focus();try{j.setSelectionRange(pos,pos);}catch(e){}}};";
+ once(oldBind,`   const i=b.querySelector('#hq26');
+   function searchResults(){
+    const menu=b.querySelector('.ashQuietMenu'),row=i?.closest('.ashSearchRow'),pref=menu?.querySelector('.ashMenuPref');
+    if(!menu||!row||!pref)return false;
+    const template=document.createElement('template');template.innerHTML=hub.html();
+    const next=template.content.querySelector('.ashQuietMenu'),nextRow=next?.querySelector('.ashSearchRow'),nextPref=next?.querySelector('.ashMenuPref');
+    if(!nextRow||!nextPref)return false;
+    const currentClear=row.querySelector('[data-ash-search-clear]'),newClear=nextRow.querySelector('[data-ash-search-clear]');
+    if(currentClear&&!newClear)currentClear.remove();
+    else if(!currentClear&&newClear)row.append(newClear);
+    // Leave the live input (focus, cursor, native keyboard/IME) and HUD disclosure intact.
+    const list=document.createDocumentFragment();
+    for(let node=nextRow.nextElementSibling;node&&node!==nextPref;){const after=node.nextElementSibling;list.append(node);node=after;}
+    for(let node=row.nextElementSibling;node&&node!==pref;){const after=node.nextElementSibling;node.remove();node=after;}
+    pref.before(list);
+    // Native gate27 normally decorates cards after a full renderPanel call.
+    try{if(typeof gateOn27==='function'&&gateOn27()){gateSeed27();for(const card of menu.querySelectorAll('[data-hub26]')){const id=card.dataset.hub26;if(gateLocked27(id)&&!card.dataset.g27){card.dataset.g27=1;card.classList.add('lk','g27');const small=card.querySelector('small');if(small)small.innerHTML='⚿ '+t27('Sv','Lv')+' '+gateLv27(id)+' · '+small.innerHTML;}}}}catch(_){}
+    hub.bind(b);return true;
+   }
+   const clear=b.querySelector('[data-ash-search-clear]');
+   if(clear)clear.onclick=()=>{HB26.q='';if(i)i.value='';if(!searchResults())renderPanel();if(!('ontouchstart' in window))$('#hq26')?.focus();};
+   if(i)i.oninput=()=>{HB26.q=i.value;if(!searchResults()){const pos=i.selectionStart;renderPanel();const j=$('#hq26');if(j){j.focus();try{j.setSelectionRange(pos,pos);}catch(e){}}}};`);
+ once("if(i)i.onkeydown=e=>{if(e.key==='Enter'){","if(i)i.onkeydown=e=>{if(!e.isComposing&&e.keyCode!==229&&e.key==='Enter'){");
  return s;
 }

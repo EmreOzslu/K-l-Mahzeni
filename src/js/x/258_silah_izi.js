@@ -80,13 +80,16 @@ const TRACE271=(()=>{
     uv=new THREE.Float32BufferAttribute(new Float32Array((N-1)*24),2).setUsage(THREE.DynamicDrawUsage);
   geom.setAttribute('position',pos);geom.setAttribute('uv',uv);
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
-   uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
+   uniforms:{clarity:typeof IPEK994==='undefined'?{value:0}:IPEK994.edge,tint:{value:new THREE.Color()},punch:{value:0}},
    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
+   fragmentShader:`uniform vec3 tint;uniform float punch,clarity;varying vec2 v;
     void main(){
      float age=1.-v.x;
      float ridge=.89-.10*age*age;
      float d=abs(v.y-ridge);
+     // Preserve the hot contact ridge. Let the inner gauze and echo cool first.
+     float clean=min(1.,clarity*2.4);
+     d*=1.+clean*(.46+.54*age)*(1.-.52*min(1.,punch));
      float hot=1.-smoothstep(.006,.038+.026*punch,d);
      float glow=exp(-9.*d);
      // Two cooling filaments separate from the bright edge behind the tip.
@@ -97,6 +100,7 @@ const TRACE271=(()=>{
      float fade=smoothstep(0.,.80,v.x);
      vec3 ink=tint*(.68+.84*glow+.46*lines)+vec3(1.,.86,.68)*hot*(.5+punch);
      float a=(.17*veil+.34*glow+.58*hot+.39*lines)*fade*(.47+.66*punch);
+     a*=1.-clean*(.20+.50*age+.16*(1.-hot));
      gl_FragColor=vec4(ink,min(.97,a));
     #include <tonemapping_fragment>
     #include <encodings_fragment>

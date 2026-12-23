@@ -60,13 +60,15 @@ const DIKIS870=(()=>{
  const IP={arc:[3,.9,.45,0],line:[3,.9,.45,0],cone:[3,.9,.45,0],circle:[3,.85,.45,0],chain:[3,.8,.45,0],dash:[3,.85,.45,0],whirl:[3,.6,.35,.5],rain:[3,.6,.35,.5],orbit:[4,.55,.35,.9],totem:[4,.55,.35,1.1],wall:[3,.6,.35,.8],curse:[3,.7,.5,0],trap:[1,1,1,0],ground:[1,1,1,0],leap:[1,1,1,0]};
  const KALAN={wall:1,rain:1,totem:1,trap:1,orbit:1,whirl:1};/* süren öz bir atışta en çok iki kez açılır */
  function iplikAyar(A,B){let q=IP[A.a];if(A.a==='proj'){const n=A.proj||1,d=(A.pierce||0)+(A.bounce||0);q=A.p.expl&&n<2&&!d?[1,1,1,0]:n<2&&!d?[1,1,1,0]:[3,.9,.45,0];}q=q.slice();if(KALAN[B.a])q[0]=Math.min(2,q[0]);return q;}
+ /* çift ayarı: [taşıyan, öz]. Yalnız ölçüde iki beceriyi art arda atmaktan belirgin güçlü çıkanlar; davranış ve açılış sayısı aynı, vuruş azalır */
+ const PAY={dk_c_tesla__c_buzmizrak:[1,.8],dk_c_yorunge__c_sifir:[1,.74],dk_s_totem__s_kiyamet:[1,.9],dk_s_kasirga__s_kiyamet:[1,.9],dk_s_kilic__s_kiyamet:[1,.9],dk_a_isaret__a_patlayici:[1,.62],dk_a_isaret__a_duman:[1,.65],dk_a_duman__a_patlayici:[1,.72],dk_a_dans__a_duman:[1,.73],dk_r_curume__r_kangolu:[1,.77],dk_r_curume__r_mizrak:[1,.92],dk_b_harpun__b_havan:[1,.9],dk_b_isaret__b_sacma:[1,.86],dk_b_isaret__b_harpun:[1,.94],dk_b_zincir__b_havan:[1,.75],dk_b_isaret__b_zincir:[1,.82],dk_a_isaret__a_yildirim:[1,.9],dk_y_damga__y_ayna:[1,.88],dk_y_damga__y_yarik:[1,.89]},pay=k=>PAY[k]||BIR,BIR=[1,1];
  let AT=null;/* şu an atılan dikiş */
  const kaynak=k=>{const q=ayir(k);return[_si(q[0]),_si(q[1])];};
  const _si=skillInst;
  skillInst=function(key){
-  if(AT&&key===AT.a&&AT.acik){const s=_si.apply(this,arguments);if(!s)return s;s.key=AT.k;s.pk=olcek(s,WA);s.total=topla(s.pk);s.cost=AT.bedel;s.dk870=AT.ip;AT.cdM=s.cdM||1;return s;}
+  if(AT&&key===AT.a&&AT.acik){const s=_si.apply(this,arguments);if(!s)return s;s.key=AT.k;s.pk=olcek(s,WA*pay(AT.k)[0]);s.total=topla(s.pk);s.cost=AT.bedel;s.dk870=AT.ip;AT.cdM=s.cdM||1;return s;}
   if(!mi(key)||!SKILLS[key])return _si.apply(this,arguments);
-  const[A,B]=kaynak(key),q=iplikAyar(A,B),s=Object.assign({},A);s.key=key;s.sk=SKILLS[key];s.pk={};for(const e of ELS)s.pk[e]=(A.pk[e]||0)*WA+(B.pk[e]||0)*WB*q[1];s.total=topla(s.pk);s.cost=Math.round((A.cost+B.cost)*.85);s.A870=A;s.B870=B;return s;};
+  const[A,B]=kaynak(key),q=iplikAyar(A,B),y=pay(key),s=Object.assign({},A);s.key=key;s.sk=SKILLS[key];s.pk={};for(const e of ELS)s.pk[e]=(A.pk[e]||0)*WA*y[0]+(B.pk[e]||0)*WB*y[1]*q[1];s.total=topla(s.pk);s.cost=Math.round((A.cost+B.cost)*.85);s.A870=A;s.B870=B;return s;};
 
  /* ---------- atış: yuva bir anlığına taşıyan olur ---------- */
  const birak=ok=>{const q=AT;AT=null;if(!q)return;if(q.p===P){if(P.load.length>q.n)P.load.length=q.n;if(P.load[q.i]===q.a)P.load[q.i]=q.k;
@@ -88,9 +90,9 @@ const DIKIS870=(()=>{
  /* ---------- iplik ---------- */
  const on773=()=>typeof DIL773!=='undefined'&&DIL773.on();
  const bicim=o=>{try{if(on773())DIL773.koy(o);}catch(e){}},halka=(x,z,r,el,o)=>{try{if(on773())DIL773.halka(x,z,r,el,o);else ringFx(x,z,ELFX[el],.4,r,.4);}catch(e){}};
- function iplik(k,A,B){const q=iplikAyar(A,B),d={k,A,B,ax:P.x,az:P.z,z:Z,p:P,n:0,t:-9,son:null,yer:[],merkez:/^(ground|leap|curse)$/.test(A.a),
+ function iplik(k,A,B){const q=iplikAyar(A,B),y=pay(k),d={k,A,B,ax:P.x,az:P.z,z:Z,p:P,n:0,t:-9,son:null,yer:[],merkez:/^(ground|leap|curse)$/.test(A.a),
   vur(e){if(d.merkez||d.n>=q[0]||d.z!==Z||T0()-d.t<(d.n?q[3]:0)||q[3]<.3&&(e===d.son||d.yer.some(w=>dist(w[0],w[1],e.x,e.z)<1.5)))return;d.son=e;d.patla(e.x,e.z,Math.atan2(e.x-P.x,e.z-P.z),e);},
-  patla(x,z,yon,e){if(d.n>=q[0]||d.z!==Z||!P||P.dead)return;const m=(d.n?q[2]:q[1])*WB,bek=.07+(q[3]<.3?d.n*.09:0);d.n++;d.t=T0();d.yer.push([x,z]);S.oz++;iz(A.a==='proj'||A.a==='chain'||A.a==='ground'?d.ax:P.x,A.a==='proj'||A.a==='chain'||A.a==='ground'?d.az:P.z,x,z,A.sk.el,B.sk.el);
+  patla(x,z,yon,e){if(d.n>=q[0]||d.z!==Z||!P||P.dead)return;const m=(d.n?q[2]:q[1])*WB*y[1],bek=.07+(q[3]<.3?d.n*.09:0);d.n++;d.t=T0();d.yer.push([x,z]);S.oz++;iz(A.a==='proj'||A.a==='chain'||A.a==='ground'?d.ax:P.x,A.a==='proj'||A.a==='chain'||A.a==='ground'?d.az:P.z,x,z,A.sk.el,B.sk.el);
    after(bek,()=>{if(d.z!==Z||!P||P.dead)return;const s=Object.assign({},B,{key:k,pk:olcek(B,m),echo:0,combo:null,oz870:1});s.total=topla(s.pk);try{OZ[B.a](s,x,z,yon||0,e||null,Math.sqrt(s.area||1));}catch(err){S.err++;console.warn('dikis870 öz',B.a,err);}});},
   /* kimseye değmese de dikiş boşa gitmez: öz taşıyanın bittiği yerde açılır */
   basla(){d.ax=P.x;d.az=P.z;const f=P.face,g=aimTarget(A.range||12),p=A.p,al=Math.sqrt(A.area||1),bos=(t,x,z)=>after(t,()=>{if(!d.n){const X=typeof x==='function'?x():[x,z];if(X)d.patla(X[0],X[1],f,null);}}),ileri=r=>[P.x+Math.sin(f)*r,P.z+Math.cos(f)*r];

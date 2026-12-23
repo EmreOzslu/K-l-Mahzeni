@@ -140,7 +140,7 @@ const YONTU760=(()=>{
  function tak(e,t){const R0=Math.random;let h=0x6d2b79f5;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),1664525);Math.random=()=>(h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296;try{return tak0(e,t);}finally{Math.random=R0;}}
  function tak0(e,t){const r=e&&e.rig,T=TAR.get(t);if(!T||!ac()||!r||!r.body||r.p760===t||r.gm||e.ally||e.dummy||e.pvp!=null||e.dead)return false;const t0=performance.now();
   const eski=[];let sm=null;try{
-   for(const k of['y760','yo760'])if(r[k]){if(r[k].parent)r[k].parent.remove(r[k]);r[k]=null;}r.mats=(r.mats||[]).filter(m=>!r.m760||m!==r.m760);
+   const oldSk=r.y760?.skeleton;for(const k of['y760','yo760'])if(r[k]){if(r[k].parent)r[k].parent.remove(r[k]);r[k]=null;}if(oldSk?.boneTexture)freeSk12(new Set([oldSk]),[r.root]);r.mats=(r.mats||[]).filter(m=>!r.m760||m!==r.m760);
    if(T.isk==='dort'&&!r.q12&&r.kind==='beast'&&typeof apply12==='function'){apply12(r,{t:null,antlers:false,tusks:false,long:false,mane:null,hi:false});if(r.q12)r.e12=e;}/* 545 ayna yavrusunu ham iskeletle kurar */
    if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=KADEME(e,t),B=T.iskelet(r,T);
    const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};if(T.isk!=='dort'&&!T.tul)K.V=vekil(K);GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
@@ -209,6 +209,11 @@ const YONTU760=(()=>{
  function kur(){if(S.kur)return;S.kur=1;const _a=animRig;animRig=function(r,dt,s){const o=_a.apply(this,arguments);if(r&&r.B760)try{gun(r,dt,s);}catch(e){if(!S.err){S.err='anim '+(e.stack||e);console.warn('760 anim',e);}}return o;};}
  /* dış hat: aynı deri, GPU'da normal boyunca itilir */
  {const _o=outline;outline=function(rig,col,th){if(!rig||!rig.y760)return _o.apply(this,arguments);if(rig.ol===col)return;rig.ol=col;if(rig.yo760&&rig.yo760.parent)rig.yo760.parent.remove(rig.yo760);if(rig.T760.tul)return;const sm=rig.y760,h=new THREE.SkinnedMesh(sm.geometry,olSk17(col,Math.min(.022,Math.max(.01,(th||.07)*.2))));h.userData.ol=1;h.userData.ol17=1;h.name='yontu760h';h.bind(sm.skeleton,V1);h.renderOrder=-1;rig.root.add(h);rig.yo760=h;};}
+ // Private sculpted skeleton also outlives its material on death. The common
+ // zone disposal path handles still-alive enemies when their dungeon is retired.
+ {const _dr=disposeRig;disposeRig=function(r){const sk=r?.y760?.skeleton;const out=_dr.apply(this,arguments);
+   if(sk?.boneTexture&&!r.root.parent)sk.dispose();
+   return out;};}
  /* 716 soylarının portresi yok: en yakın portrenin gövdesini giyerler (yumurta kendi ağını korur) */
  const SOY={kulucka716:'bloat12',yavru716:'crawler',ayna716:'knight',cilaci716:'caster',kirik716:'archer',dikici716:'bloodweave12',yamali716:'bomber'};
  /* 635'in kapısından girer: aynı çağrı yerleri, aynı kimlik seçimi */
