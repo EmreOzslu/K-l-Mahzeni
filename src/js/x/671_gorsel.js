@@ -62,9 +62,12 @@ const UV671=`
 /* aynı önceki kanca aynı kısa anahtarı alır; aynı kaynak metni bir kez işlenir (her yeni düşman malzemesinde 100 KB metin değiştirmek savaşta takılma yapıyordu) */
 const OZ671=new Map(),MEMO671=new Map();function ozet671(t){let n=OZ671.get(t);if(n==null)OZ671.set(t,n=OZ671.size);return n;}
 function yama671(m,k){if(!m||G671.seen.has(m)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial))return;
- G671.seen.set(m,k);G671.n.mat++;const o=m.onBeforeCompile,ok=ozet671(o.toString());
+ const o=m.onBeforeCompile;
+ /* kopyalanan malzeme (birleşik gövde, fps17 vekili) yamayı zaten taşıyabilir: ikinci kez eklenirse gölgelendirici derlenmez ve parça hiç çizilmez */
+ if(o.y671){G671.seen.set(m,o.y671);return;}
+ G671.seen.set(m,k);G671.n.mat++;const ok=ozet671(o.toString());
  if(k==='ahsap'&&m.map){m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;m.map.needsUpdate=true;}
- m.onBeforeCompile=function(s,r){o.call(this,s,r);s.uniforms.uTon671=G671.ton;s.uniforms.uAl671=G671.al;s.uniforms.uAo671=G671.ao;
+ m.onBeforeCompile=function(s,r){o.call(this,s,r);s.uniforms.uTon671=G671.ton;s.uniforms.uAl671=G671.al;s.uniforms.uAo671=G671.ao;if(s.vertexShader.includes('vec3 vW671;'))return;
   const L6=MEMO671.get(k)||[],h6=L6.find(q=>q[0]===s.vertexShader&&q[1]===s.fragmentShader);if(h6){s.vertexShader=h6[2];s.fragmentShader=h6[3];return;}const v0=s.vertexShader,f0=s.fragmentShader;
   s.vertexShader='varying vec3 vW671;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>'+(k==='ahsap'?UV671:'')).replace('#include <project_vertex>',`{vec4 w6=vec4(transformed,1.);
 #ifdef USE_INSTANCING
@@ -74,6 +77,7 @@ function yama671(m,k){if(!m||G671.seen.has(m)||!(m.isMeshStandardMaterial||m.isM
 #include <project_vertex>`);
   s.fragmentShader=GL671.ust+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+GL671[k]).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(k==='zemin'?'roughnessFactor=mix(roughnessFactor,.24,wet671*.85);':'')).replace('#include <output_fragment>',(TAVAN671[k]?`{outgoingLight*=${TAVAN671[k][0].toFixed(2)};float L6=l671(outgoingLight);if(L6>${TAVAN671[k][1]})outgoingLight*=(${TAVAN671[k][1]}+(L6-${TAVAN671[k][1]})*${TAVAN671[k][2]})/L6;outgoingLight*=dt671;}\n`:'')+'#include <output_fragment>');
   if(L6.length>5)L6.shift();L6.push([v0,f0,s.vertexShader,s.fragmentShader]);MEMO671.set(k,L6);};
+ m.onBeforeCompile.y671=k;if(o.kr628)m.onBeforeCompile.kr628=1;
  m.customProgramCacheKey=function(){return '671'+k+'|'+ok;};m.needsUpdate=true;}
 const YM671=new THREE.Matrix4();
 function tur671(m,M){const g=m.geometry.type;if(!M||M.transparent||M.isMeshBasicMaterial)return null;
