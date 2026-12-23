@@ -1,0 +1,34 @@
+body.atlas1072{--ink1072:#f6edda;--brass1072:#e6c382;--rim1072:#887456}
+.atlas1072 :is(#panel,.modal,#comfort932,#tip,#dlg){
+ color:var(--ink1072);font-variant-numeric:tabular-nums
+}
+.atlas1072 :is(#panel,.modal,#comfort932) :is(.ph,.tab.on,header strong){
+ color:var(--brass1072);text-shadow:0 1px 3px #000;letter-spacing:.025em
+}
+.atlas1072 :is(#panel,.modal,#comfort932) :is(.tab.on,.btn.pri,button[aria-pressed=true]){
+ border-color:var(--rim1072);box-shadow:inset 0 -2px #daa85888
+}
+.atlas1072 :is(#panel,.modal,#comfort932,#dlg) :is(button,input,summary,.tab,.btn):focus-visible,
+.atlas1072 .pfoc{outline:2px solid #ffdf9e!important;outline-offset:-3px}
+#comfort932 section nav{display:flex;flex-wrap:wrap;gap:6px}
+#comfort932 .astra1073[aria-pressed=true]::before{content:'✓ '}
+#dlg .hear1071{background:#100f10eb;color:#ffdfa7;border:1px solid #8c7650;border-radius:6px;padding:6px 12px;pointer-events:auto;cursor:pointer}
+#tip .verdict1072{padding:.35em .55em;margin:.32em 0;background:#0c1119de;border-inline-start:2px solid #d7ad69;font:600 calc(13px * var(--fs12,1))/1.35 system-ui;color:#ffe1aa;overflow-wrap:anywhere}
+.verdict1072 [data-sign=up]{color:#98edd6}
+.verdict1072 [data-sign=up]::before{content:'↑ '}
+.verdict1072 [data-sign=down]::before{content:'↓ '}
+.verdict1072 [data-sign=mixed]::before{content:'⇄ '}
+.atlas1072 .h850-card[data-danger="1"] .h850-title::before{content:'▲ '}
+.atlas1072 .h850-card[data-danger="0"] .h850-title::before{content:'◇ '}
+.atlas1072 .h850-card[data-urgent="1"]{outline:3px double #fff;outline-offset:1px}
+.atlas1072.cb12 .h850-card[data-danger="1"]{background:#181314!important;color:#ffed9a!important;border:2px dashed #ffed9a!important}
+.atlas1072.cb12 .h850-card[data-danger="1"] .h850-title{color:#ffed9a!important}
+.atlas1072.cb12 #tip .verdict1072 [data-sign=up]{color:#88dfff}
+html body.hud-mob.left1073 #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT).hs{
+ translate:var(--mirror1073,0px 0px)!important
+}
+body.left1073 #joyb{left:auto!important;right:10vw!important}
+#dlg.thin146 .hear1071{grid-column:1;justify-self:start;padding:3px 8px;font-size:12px}
+@media(prefers-reduced-motion:reduce){
+ .atlas1072 :is(.h850-card,#reh96,.pfoc,.verdict1072){animation:none!important;transition:none!important}
+}
