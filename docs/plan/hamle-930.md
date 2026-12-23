@@ -21,6 +21,6 @@ Kontrol: telefonda kılıç simgeli düğme, klavyede `"`/`` ` `` (Esc altı) ya
 - Fener ve maske yalnız oyuncunun kendi vuruşuyla bozulur; `call` taşıyan zincir hasarları (764 gibi) saymaz.
 - 987, eski İkinci Nefes'in (`Z.sw`) kat başına hakkını kullanır; uygun beden yoksa eskisi çalışır. Tek Can'da da işler; başaramazsan ölüm aynen geçerlidir.
 
-Sına: `node tools/tests/hamle980/hamle980.cjs sovalye|cadi [silah,siper,kul,fener,ikiz,yuz,ruh]`. Görüntü: `.github/workflows/hamle980.yml`, senaryolar `goz.json`.
+Sına: `node tools/tests/hamle980/hamle980.cjs sovalye|cadi [silah,siper,kul,fener,ikiz,yuz,ruh]`. Görüntü: `.github/workflows/hamle980.yml`, senaryolar `goz.json` (çekmek için senaryodaki `kapali` alanını sil).
 
 Denenmedi: gerçek telefon, gerçek kumanda, cihazda kare hızı.

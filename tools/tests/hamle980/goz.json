@@ -740,7 +740,8 @@
 "hata",
 "return [HAMLE980.S.err,KG800.S.err]"
 ]
-]
+],
+"kapali": 1
 },
 "kul_cadi": {
 "ekran": "tel",
@@ -829,7 +830,8 @@
 "return [HAMLE980.S.err,KG800.S.err]"
 ]
 ],
-"sinif": "cadi"
+"sinif": "cadi",
+"kapali": 1
 },
 "ikiz": {
 "ekran": "masa",
@@ -1009,7 +1011,8 @@
 "return [HAMLE980.S.err,KG800.S.err]"
 ]
 ],
-"sinif": "cadi"
+"sinif": "cadi",
+"kapali": 1
 },
 "yuz": {
 "ekran": "masa",
@@ -1097,7 +1100,8 @@
 "hata",
 "return [HAMLE980.S.err,KG800.S.err]"
 ]
-]
+],
+"kapali": 1
 },
 "yuz_cadi": {
 "ekran": "tel",
@@ -1284,7 +1288,8 @@
 "hata",
 "return [HAMLE980.S.err,KG800.S.err]"
 ]
-]
+],
+"kapali": 1
 },
 "ruh_cadi": {
 "ekran": "tel",
@@ -1504,7 +1509,8 @@
 "hata",
 "return [HAMLE980.S.err,KG800.S.err]"
 ]
-]
+],
+"kapali": 1
 },
 "cark_kucuk": {
 "ekran": "kucuk",
