@@ -123,5 +123,5 @@ else if(ma6==0)totalEmissiveRadiance+=isik689*iz6*max(0.,p689.z-.12)*.85*na6;}`;
   y.vx+=((x-y.sx)*140-y.vx*12)*dt;y.vz+=((z-y.sz)*140-y.vz*12)*dt;y.sx+=y.vx*dt;y.sz+=y.vz*dt;let lx=y.sx-x,lz=y.sz-z;const l=Math.hypot(lx,lz);if(l>.34){lx*=.34/l;lz*=.34/l;}
   w.set(lx,l*.30,lz).applyQuaternion(m.getWorldQuaternion(q).invert());m.getWorldScale(sal.value);const s=sal.value.x||1;sal.value.copy(w).divideScalar(s);
  });
- return {C,kur,geo,malzeme,saat,on,gizle,ozet,sal,doku};
+ return {C,kur,geo,malzeme,saat,on,/* 698 menü aynı parçaları kendi ışığıyla çizer */yukle,gizle,sal,ozet,BOYA,renk,doku,YUVA,FC:FC.replace('#include <map_fragment>','')};
 })();

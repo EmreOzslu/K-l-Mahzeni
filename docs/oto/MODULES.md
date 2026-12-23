@@ -9,6 +9,7 @@
 | `01_a_zaman700.js` | 700 · Zaman orkestrası: oyundaki 120'den fazla zamanlayıcı (setInterval) artık kare ortasına düşmez. | 2 |
 | `01_b_stil703.js` | 703 · Ucuz stil: arayüzde tek sayı değişince bütün sayfanın stili yeniden hesaplanmasın. | 5 |
 | `01_c_nokta706.js` | 706a · Noktalar (kıvılcım, toz, kül) piksel cinsinden boyutlanır; 706 sahneyi daha küçük alana çizince ekranda büyürlerdi. | 1 |
+| `01_d_program1013.js` | 1013 · Aynı işi yapan gölgelendirici programları tek programda toplanır (V10-A4). Kapatma ?c1013=0 | 3 |
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
 | `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
 | `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 22 |
@@ -102,7 +103,7 @@
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
-| `60_final.js` | v1.4 · ON YÖNERGE | 18 |
+| `60_final.js` | v1.4 · ON YÖNERGE | 19 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 9 |
@@ -138,7 +139,7 @@
 | `91_rig10.js` | ALFA 1.0.6 · İnsansı iskelet: diz/dirsek eklemleri, yırtmaçlı çok panelli cübbe + bacak itme çözücüsü, | 14 |
 | `92_fix10.js` | 1.0.6+ · Düzeltmeler: panel açıkken mobil düğme kilidi (pırpır), Safari/iOS müzik kilidi ve kesinti sonrası ses | 0 |
 | `93_anim10.js` | 1.0.6+ · Animasyon: kırbaç zinciri (kalça → göğüs → kol → dirsek faz kayması) ve sınıfa özel takla | 3 |
-| `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 6 |
+| `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 7 |
 | `95_col10.js` | 1.0.6+ · Çarpışma: katı dekor daireleri (kapı/koridor ağzında asla), oyuncu–düşman yumuşak ayırma, duvar arkasına vuruş yok | 7 |
 | `97_net10.js` | 1.0.6+ · Ağ: hızlı kanaldan ping (EMA + sarsıntı), uyarlanır enterpolasyon gecikmesi, P2P geçici kopmada sabır + yeniden deneme, yol göstergesi, PvP takla gecikme telafisi | 4 |
 | `98_town10.js` | 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Vardek/Edrun/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları | 23 |
@@ -186,7 +187,7 @@
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
 | `99zzz_fx13.js` | Alfa 1.2+ · Efekt dokuları (assets/fx13, Emre'nin efekt sayfalarından saydam sprite'lar) | 8 |
-| `99zzz_i18n12.js` | Alfa 1.2+ · English / İngilizce (Ayarlar → Dil · başlık ekranında TR/EN) | 39 |
+| `99zzz_i18n12.js` | Alfa 1.2+ · English / İngilizce (Ayarlar → Dil · başlık ekranında TR/EN) | 40 |
 | `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 15 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
 | `99zzz_perf12.js` | Alfa 1.2 · Performans | 18 |
@@ -580,7 +581,7 @@
 | `x/472_apk_panel.js` | 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. | 2 |
 | `x/474_android_netlik.js` | 474 · Android otomatik netlik: tam ekran keskinleştirme yerine doğrudan MSAA ve kare hızına uyarlanan piksel bütçesi. | 2 |
 | `x/474_telefon_hud.js` | Eski telefon kayıtlarının piksel kaymaları eski yerleşime aittir. | 0 |
-| `x/485_bolum1.js` | 485 · 1. Bölüm sürümü: yalnız ilk 50 mahzen oynanır | 4 |
+| `x/485_bolum1.js` | 485 · Açık bölüm sınırı: 1. ve 2. Bölüm (1–100. kat) oynanır | 5 |
 | `x/486_fps60.js` | FPS486 · Zayıf telefon GPU'su: 474 Android otomatik netliğinin üstüne 60 FPS başlangıcı | 2 |
 | `x/487_hud_odak.js` | Telefon HUD'u: son etkin hareket ve dövüş penceresi, bir tek sınıf. | 0 |
 | `x/488_slop.js` | 488 · Slop temizliği C1: Kat Lordlarına imza silüet | 6 |
@@ -688,7 +689,7 @@
 | `x/634_darbe_boyut.js` | Düşman tepkisinde root/body ölçeği dövüşe ait kalır; yalnız eski sıkışma zamanlayıcısı atlanır. | 0 |
 | `x/635_bestiyar_modelleri.js` | Bestiyar prototipi: yalnız üç normal türün görünümü. Mevcut iskelet/animasyon korunur. | 96 |
 | `x/636_hud_panel_atolye.js` | 636 · Mobile surface polish only. Protected HUD and touch inputs are not queried or mutated. | 1 |
-| `x/637_canta_karar.js` | 637 · Mobil çantada karar özeti ve kuşanma şeridi; mevcut stat/işlem motorunu kullanır. | 4 |
+| `x/637_canta_karar.js` | 637 · Mobil çantada karar özeti ve kuşanma şeridi; mevcut stat/işlem motorunu kullanır. | 5 |
 | `x/638_mobil_bildirim.js` | 638 · Rutin mobil bildirim kuyruğu, bilinmeyen/önemli mesajlar anında. Kare döngüsüne girmez. | 2 |
 | `x/670_kor_baskisi.js` | 670 · Hostile PvE impact +35%; no change to drops, HP pools, warning windows or save schema. | 2 |
 | `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 18 |
@@ -708,7 +709,7 @@
 | `x/686_yeni_beden.js` | 686 · Referans bedenler (Kül Şövalyesi, Fırtına Cadısı): 170'in modeli yerinde kalır, yeni gövde ve başlangıç kıyafeti aynı kemiklere takılan | 5 |
 | `x/687_sovalye_yuruyus.js` | 687 · Kül Şövalyesi kasabada rahat yürür. 377/379'un doğal kaydı yalnız başlangıç takımıyla çalışıyordu; eşya giyilince | 24 |
 | `x/688_canta_poz.js` | 688 · Çanta portresi: kahraman oyundaki o anki hareketiyle değil, kendi vitrin duruşuyla çizilir. Şövalye kılıcı yana indirip dikilir, | 10 |
-| `x/689_zirh_ihtisam.js` | 689 · Zırh ihtişamı: şövalye ile cadının giydiği zırh, miğfer, eldiven, çizme ve kemer yeni bedene oturan plaka takımlarıyla çizilir. | 12 |
+| `x/689_zirh_ihtisam.js` | 689 · Zırh ihtişamı: şövalye ile cadının giydiği zırh, miğfer, eldiven, çizme ve kemer yeni bedene oturan plaka takımlarıyla çizilir. | 13 |
 | `x/690_netlik.js` | 690 · Karakter hiçbir durumda beyazlamaz ya da saydamlaşmaz (Emre: karanlık sahnede küçük karakter seçilmiyor). | 5 |
 | `x/691_golge.js` | 691 · Fener gölgesi: kahraman, düşman ve yoldaşlar en yakın fenerlerden uzayan yumuşak beden gölgesi düşürür. | 5 |
 | `x/692_ucurum.js` | 692 · Uçurum şehri: mahzen boşlukta asılı durur, altında yaşayan gotik bir şehir uzanır. | 13 |
@@ -717,7 +718,7 @@
 | `x/695_silah_ocagi.js` | 695 · Silah ocağı: şövalye ile cadının elindeki silah baştan dövülür. Yedi tür (kılıç, iki elli, balta, gürz, asa, değnek, küre) × | 18 |
 | `x/696_suret.js` | 696 · Suret: Tanrı Çağrısı ölçeri dolunca şövalye Kül Devi'ne, cadı Fırtına Ecesi'ne dönüşür (12 sn). | 15 |
 | `x/697_islak_tas.js` | 697 · Islak taş ve yaşayan Kül Kuyusu. | 9 |
-| `x/698_canli_menu.js` | 698 · Canlı menü: giriş ekranındaki sabit resmin yerinde yaşayan bir sahne. Son kaydın kahramanı uçurumun kenarında, sırtı bize dönük; | 23 |
+| `x/698_canli_menu.js` | 698 · Canlı menü: giriş ekranındaki sabit resmin yerinde yaşayan bir sahne. Seçili kahraman uçurumun kenarında, yüzü bize dönük, dev ay başının ardında hale gibi; | 35 |
 | `x/699_panel_sira.js` | 699 · Panel sırası: aynı anda iki seçim penceresi üst üste binmez. Üstte bir pencere (.modal) varken ruh seçimi sırasını bekler. | 0 |
 | `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 4 |
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 3 |
@@ -750,7 +751,7 @@
 | `x/732_haftalik_yasa.js` | 732 · V9-B22 · Haftalık yasa: hafta boyunca herkes için aynı üç kat, aynı iki lanet, tek deneme, tek ödül. | 9 |
 | `x/733_saglam_parti.js` | 733 · V9-B23 · Sağlam parti. | 15 |
 | `x/734_pazar.js` | 734 · V9-B24 · Pazar: oyuncular arası ilan. Hesap gerekir; işlem Firestore'da bölünmez (tek commit, koşullu yazma). | 10 |
-| `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 11 |
+| `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 12 |
 | `x/736_diyar_muzigi.js` | 736 · V9-B26 · Diyar müziği: beş diyarın kendi tonu ve temposu, her birinde üç katman (sakin, gerilim, dövüş); Vorh, bölüm muhafızı ve lordlar için ayrı tema. | 5 |
 | `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 8 |
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 464 |
@@ -761,9 +762,9 @@
 | `x/751_cumbus_olum.js` | 751 · Cümbüş 21 · ölüm ve kalabalık | 12 |
 | `x/752_cumbus_patron.js` | 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre | 22 |
 | `x/753_cumbus_ses.js` | 753 · Cümbüş 21 · ses ve müzik | 11 |
-| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 24 |
+| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 26 |
 | `x/755_yukleme_metni.js` | 755 · Yükleme ekranının sözleri: nasıl oynanır, dövüş, düşman, eşya, Ostrel. 754'ın hazırlığı sürerken döner; dokununca sıradaki gelir. | 19 |
-| `x/760_yontu.js` | 760 · Yontu: düşman ve patron gövdeleri bestiyar portresinden yontulur. | 39 |
+| `x/760_yontu.js` | 760 · Yontu: düşman ve patron gövdeleri bestiyar portresinden yontulur. | 40 |
 | `x/761_portre_yaratik.js` | 761 · Bestiyar portrelerinden insansı düşman tarifleri (760 yontusu). Ölçüler dinlenme pozunda: kollar sarkık, metre; −x bakana göre sol. | 110 |
 | `x/762_portre_hayvan.js` | 762 · Bestiyar portrelerinden dört ayaklı ve sürüngen tarifleri (760). Ölçüler gövde uzayında; bacak eklemleri 103_dort iskeletinden okunur. | 38 |
 | `x/763_portre_patron.js` | 763 · Yedi patronun bestiyar portresinden yontulan gövdesi (760). Ölçü ve yön kuralları 761 ile aynı; patronlar daha sık örgülü. | 24 |
@@ -783,7 +784,7 @@
 | `x/787_combat_atlas.js` | 787 · Savaş Atlası: sınıfa özgü beceri keşfi ve hazırlık. Mevcut native yuvaya bağlanır. | 14 |
 | `x/800_goz.js` | 800 · Göz: gece turunun ortak gölgelendirici eki. 678'in tek bloğuna (GOV) ve renk aşamasına parça takar; yeni geçiş, yeni gerçek ışık yok. | 4 |
 | `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 11 |
-| `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 14 |
+| `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 15 |
 | `x/807_son_darbe.js` | 807 · Son Darbe: patronu düşüren vuruş kendi sahnesine döner. | 5 |
 | `x/810_inis.js` | 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar, | 6 |
 | `x/811_kul_hatirasi.js` | 811 · Kül Hatırası: kuyu unutmaz. Katta tenha bir anda yerdeki kül ayağa kalkar, eski inişlerden bir an kendini yeniden oynar, sonra tepeden aşağı dökülür. | 17 |
@@ -885,11 +886,20 @@
 | `x/995_panel.js` | 995 · Panel akışı: çanta, beceri ve ayar takılmadan açılır. | 4 |
 | `x/995_tempo.js` | 995 · Tempo: kat olaylarının ortak takvimi (Emre, 23 Ara). Yedi ayrı paket kendi meydan sunağını, on paket kendi bahsini koyuyordu; birbirlerini | 3 |
 | `x/996_altin.js` | 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728). | 2 |
+| `x/996_vitrin.js` | 996 · Vitrin: ana menünün sağında son oynanan dört kahraman, altında + ile açılan geri kalanı. | 3 |
+| `x/997_inis_paneli.js` | 997 · İniş paneli: kuyunun kendisi menüdür. Solda duvar, zincir ve seçilen kata inen kafes; kontrol noktaları kuyunun ışıklı pencereleri. | 16 |
 | `x/998_ferah_sahne.js` | 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok). | 2 |
+| `x/999_mesale.js` | 999 · V9-MESALE · Meşale: beceriler ışık kaynağı olur, mahzen %20 daha karanlık. | 5 |
 | `x/1005_perf45_ses.js` | 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme. | 0 |
 | `x/1010_kalabalik.js` | 1010 · Kalabalıkta işlemci yükü (V10-A1). Görüntü ve oynanış değişmez; yalnız aynı sonucu veren gereksiz iş kalkar. | 3 |
 | `x/1011_toplu_govde.js` | 1011 · Sıradan düşmanı toplu çizme (V10-A3). 760 gövdesi ve 708 dış hattı tür başına birer çizim: 60 düşmanda ~120 yerine tür sayısının iki katı. | 8 |
 | `x/1012_sade_sayfa.js` | 1012 · Dövüşte sayfa işi (V10-A2). Hasar sayısı WebGL'de çizilir (99zzz_perf12 drawDn12); 09_ui yine de her vuruşta sayfaya görünmez bir .dn ekleyip siliyordu. | 1 |
+| `x/1014_kare_bekcisi.js` | 1014 · Kare bekçisi: oyun hiçbir karede ekran kartını, sayfayı ya da saatini beklemez. | 3 |
+| `x/1030_deger.js` | 1030 · V10-B1 · Ganimetin değeri: efsanevi ve üstü eşya, düştüğü katın gelirine göre para eder ve sıradan nadirden belirgin güçlü düşer. | 2 |
+| `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
+| `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
+| `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 32 |
+| `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 7 |
 | `x/1050_cihaz_raporu.js` | V10 C1 — opt-in 15 s device report. X632 is the sole sampler; no frame hook, | 9 |
 | `x/1070_sefer.js` | D1 · One tutor, real contacts, optional practice. No simulated input or progress. | 3 |
 | `x/1071_dinle.js` | D2–4. 738 owns local narration, 965 owns spatial alerts. No remote speech. | 3 |

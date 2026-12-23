@@ -108,7 +108,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
     P.whirl=P.dashS=P.leap=P.act=P.pend=null;P.comboT=combo?1:0;P.combo=P.pc=combo-1;
     enemy.x=x+Math.sin(.85)*(kind==='miss'?30:2);enemy.z=z+Math.cos(.85)*(kind==='miss'?30:2);
     enemy.shieldT=kind==='block'?2:0;enemy.kb=[0,0];enemy.ail.ign=0;INP.lockE=kind==='miss'?null:enemy;
-    trace580.length=0;const before=enemy.hp,ok=useSkill(i);steps580(100);
+    trace580.length=0;const before=enemy.hp,ok=(CHG10.fire=true,useSkill(i));CHG10.fire=false;/* 999: şarjdan çıkan atış */steps580(100);
     return [id,ok,before-enemy.hp,SND580.inspect().count,P.cds[id],ON.err,trace580];
    };
    return [P.cls,enemy.t,enemy.hp,enemy.d.rig];

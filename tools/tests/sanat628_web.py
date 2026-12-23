@@ -123,7 +123,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 spot('b_taban', *rm)
                 for i, (k, ad) in enumerate([('c_atestopu', 'ates'), ('c_buzhalka', 'buz'), ('c_zincir', 'zincir'), ('c_isin', 'isin'), ('c_kar', 'kar')]):
                     kur(); p.wait_for_timeout(700)
-                    ok = ev(f"(()=>{{P.load[{i}]='{k}';P.cds={{}};P.busy=0;P.pend=0;P.mp=Math.max(P.mp,999);P.face=0;return useSkill({i})}})()")
+                    ok = ev(f"(()=>{{P.load[{i}]='{k}';P.cds={{}};P.busy=0;P.pend=0;P.mp=Math.max(P.mp,999);P.face=0;CHG10.fire=true;const ok=useSkill({i});CHG10.fire=false;return ok}})()")
                     t0 = ev("performance.now()")
                     for faz, bek in (('sarj', 60), ('temas', 380), ('kalinti', 1100)):
                         dt = bek - (ev("performance.now()") - t0)
@@ -277,7 +277,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ev("P.fl=P.fl||[];true"); print('@@H87 iksir', json.dumps(ev("({fl:P.fl,f0:document.getElementById('f0').innerText.trim(),dis:document.getElementById('f0').disabled})")), flush=True)
                 seri('tam_geri', 1.0, n=8)
                 ev("P.mp=0;P.noMana=0;P.cds={};P.busy=0;P.pend=0;__h87.sfx={};true")
-                ok = [ev(f"(()=>{{try{{return useSkill({i})}}catch(e){{return 'hata '+e.message}}}})()") for i in (1, 2, 3)]
+                ok = [ev(f"(()=>{{try{{CHG10.fire=true;return useSkill({i})}}catch(e){{return 'hata '+e.message}}finally{{CHG10.fire=false}}}})()") for i in (1, 2, 3)]
                 p.wait_for_timeout(250)
                 print('@@H87 mana', json.dumps({'ok': ok, 'noMana': ev("P.noMana"), 'msgs': ev("[...document.querySelectorAll('#msgs>*')].map(e=>e.textContent).slice(-3)"),
                       'nm590': ev("(()=>{const e=document.getElementById('nm590');return e?{o:getComputedStyle(e).opacity,t:e.textContent}:null})()"),

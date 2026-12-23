@@ -57,7 +57,7 @@ const LAW712=(()=>{
    S.ax=ax;S.az=az;S.px=P.x;S.pz=P.z;
    if(sp>6.5)for(const e of Z.enemies){if(e.dead||e.boss||S.ram.has(e)||dist(e.x,e.z,P.x,P.z)>e.r+.75)continue;S.ram.add(e);e.ail.stunned=Math.max(e.ail.stunned||0,e.rar>=2?.6:1.4);e.kb[0]+=S.vx*1.2;e.kb[1]+=S.vz*1.2;dealHit(e,skillInst(P.load[0]||CLASSES[P.cls].load[0]),.7,{fx:P.x,fz:P.z,kb:4});shake(.15);}
   }else if(S.k==='kor'){S.v=Math.min(100,S.v+dt*(P.moving>0?2.2:3.6));if(S.v>=100)bleed(.035,dt);}
-  else if(S.k==='mahzen'){S.v=Math.max(0,S.v-dt*1.15);}
+  else if(S.k==='mahzen'){S.v=MES999.yanan()?Math.min(100,S.v+dt*6):Math.max(0,S.v-dt*1.15);/* 999: elinde alev varken fener dolar */}
   if(S.echo>0)S.echo-=dt;
   if((S.t-=dt)>0)return;const q=.2;S.t=q;
   if(S.k==='mahzen'){for(const l of Z.lights)if(l.r>3&&dist(l.x,l.z,P.x,P.z)<2.3){S.v=Math.min(100,S.v+q*22);break;}

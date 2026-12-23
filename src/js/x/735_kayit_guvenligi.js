@@ -13,7 +13,7 @@ const DOGRU735=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(735);
  const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return(h>>>0).toString(36);};
  const say=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
  /* eşya olabilir mi: '' ya da neden */
- function esya(it){if(!it||typeof it!=='object')return'yok';if(it.kind!=='gear')return'';if(!say(it.rar,0,5))return'nadirlik';if(it.il!==undefined&&!say(it.il,0,600))return'seviye';if(typeof it.slot!=='string'||it.slot.length>12)return'yuva';if(it.q!==undefined&&!say(it.q,0,100))return'kalite';
+ function esya(it){if(!it||typeof it!=='object')return'yok';if(it.kind!=='gear')return'';if(!say(it.rar,0,6)/* 6 = İlahi */)return'nadirlik';if(it.il!==undefined&&!say(it.il,0,600))return'seviye';if(typeof it.slot!=='string'||it.slot.length>12)return'yuva';if(it.q!==undefined&&!say(it.q,0,100))return'kalite';
   if(!Array.isArray(it.mods)||it.mods.length>14)return'özellik sayısı';for(const m of it.mods){if(!m||typeof m!=='object')return'özellik';for(const k in m)if(typeof m[k]==='number'&&!(Math.abs(m[k])<1e6))return'özellik değeri';}
   if(it.imp)for(const k in it.imp)if(typeof it.imp[k]==='number'&&!(Math.abs(it.imp[k])<1e6))return'temel değer';if(typeof it.name==='string'&&(it.name.length>90||/[<>]/.test(it.name)))return'ad';return'';}
  const im=it=>it?`${it.rar}.${it.il}.${it.uid||it.base||''}.${(it.mods||[]).length}`:'-';
@@ -26,6 +26,8 @@ const DOGRU735=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(735);
   const gor=new Set(),cift=it=>{if(!it||!it.iid)return;const a=it.iid+'_'+(it.gen734||0);if(gor.has(a))it.kopya735=1;else gor.add(a);};
   for(const a of['inv','stash'])if(Array.isArray(p[a]))p[a]=p[a].filter(it=>{if(it==null)return a==='stash';const n=esya(it);if(n){kr(it,n);return false;}cift(it);return true;});
   if(p.eq&&typeof p.eq==='object')for(const s in p.eq)if(p.eq[s]){const n=esya(p.eq[s]);if(n){kr(p.eq[s],n);p.eq[s]=null;}else cift(p.eq[s]);}
+  /* eski sürüm İlahi'yi (6) bozuk sayıp ayırıyordu: sağlam olanlar yer oldukça çantaya döner */
+  if(Array.isArray(p.karantina735)&&Array.isArray(p.inv))p.karantina735=p.karantina735.filter(q=>{const it=q&&q.it;if(!it||q.n!=='nadirlik'||it.rar!==6||esya(it)||p.inv.length>=INV_MAX)return true;cift(it);p.inv.push(it);return false;});
   return L;}
  const kirli=()=>!!(P&&P.kirli735);
  if(AK){const _sv=save;let mp=null;/* kayıt 2,5 sn sonra yazılır (70_perf): mühür yazılan anda hesaplanmalı, yoksa arada toplanan altın dürüst kaydı bozuk gösterir */

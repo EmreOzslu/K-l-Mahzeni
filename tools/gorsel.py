@@ -56,6 +56,8 @@ async def main():
                 kapali=0 if on else kapali+1
                 if kapali>=2: break
                 await pg.wait_for_timeout(700)
+            # yükleme kartı (297/754) kapanmadan çekilen kare kasabayı değil kartı ölçer
+            await pg.wait_for_function("()=>{const k=document.querySelector('#kmWellLoad297');return !k||k.hidden}",timeout=120000)
             await pg.wait_for_timeout(1800); await ev(clean)
             rows=[]
             async def shot(tag):

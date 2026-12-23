@@ -5,7 +5,9 @@ const AIM311=(()=>{
  const thresh=10,neutral=7,ttl=450,holdDelay=115,staffChargeMs=950;
  const staffKeys=new Set(['c_kivilcim','c_atestopu']);
  let staffRelease=null;
- const isStaffCast=k=>P?.cls==='cadi'&&staffKeys.has(k)&&['staff','wand','orb'].includes(P.rig?.wm10);
+ /* 999: Ateş Topu temas anında atılmaz. Dokunuş kibrit çakar, basılı tutuş şarj eder, bırakınca nişana atılır. */
+ const isCharge=k=>typeof MES999!=='undefined'&&MES999.AK&&!!CHGSK10[k];
+ const isStaffCast=k=>P?.cls==='cadi'&&staffKeys.has(k)&&!isCharge(k)&&['staff','wand','orb'].includes(P.rig?.wm10);
  const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
  const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -120,11 +122,11 @@ const AIM311=(()=>{
  function ready(q){
   return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||P.ail?.stunned>0||(P.cds[q.key]||0)>0);
  }
- function cast(q,a){
+ function cast(q,a,f=useSkill){
   const prevPad=INP.padAim,stamp=P.actStamp;
   try{
    if(a){AIMO.fire=a;INP.skillAim311=true;INP.padAim=true;}
-   const used=useSkill(q.i);
+   const used=f(q.i);
    if(used&&a&&P.actStamp!==stamp)P.skillAimStamp311=P.actStamp;
    return !!used;
   }finally{AIMO.fire=false;INP.padAim=prevPad;INP.skillAim311=!!AIMO.grab?.drag;}
@@ -153,6 +155,7 @@ const AIM311=(()=>{
   return used;
  }
  function repeat(q,now){
+  if(q.sarj){if(!q.basla&&!CHG10.on&&ready(q)){q.basla=true;chgStart10(q.i,q);}return;}
   if(now<q.holdAt)return;
   if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
   // Native useSkill still owns resources, cooldowns and active animations.
@@ -176,12 +179,13 @@ const AIM311=(()=>{
   const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
   const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
   const staff=isStaffCast(k)&&!P.riding;
-  const q={p:P,zone:Z,key:k,weapon:P.eq?.weapon,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
+  const q={p:P,zone:Z,key:k,weapon:P.eq?.weapon,i,b,staff,sarj:!P.riding&&isCharge(k),t0:performance.now(),model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
    cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
   AIMO.grab=q;
   if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
   AIMO.i=i;AIMO.id=e.pointerId;b.classList.add('on');
   try{b.setPointerCapture(e.pointerId);}catch(_){}
+  if(q.sarj)repeat(q,q.t0);
   // Witch staff fires on contact when ready; release won't duplicate that cast.
   if(staff&&ready(q)){
    const now=performance.now();q.attempted=true;
@@ -198,6 +202,13 @@ const AIM311=(()=>{
   if(e.type!=='pointerup'||!valid(q)){cancelAll();return;}
   e.preventDefault();updateDrag(q,e);
   const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
+  if(q.sarj){
+   const mine=CHG10.on&&CHG10.q===q;clear();
+   if(cancelled){if(mine)chgEnd10();sfx('ui_close');}
+   else if(mine)cast(q,aim,q.drag?chgFire10:chgRelease10);
+   else if(!q.basla&&performance.now()-q.t0<MES999.ESIK*1000)MES999.kibrit();
+   return;
+  }
   clear();if(cancelled){sfx('ui_close');return;}
   // A long touch in recovery may never have been able to attempt its skill.
   // Preserve exactly that one release, but never add a second cast after a

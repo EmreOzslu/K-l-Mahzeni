@@ -158,6 +158,33 @@ async function removeCharacter(i){
   unsure.add(i);hideStateless();
  }finally{busy=false;}
 }
+// Owner test heroes (1034). Same create intent and server checks as any new character;
+// a hero that already carries the mark is never created twice.
+async function heroes({list,mark,done}){
+ if(!own()||busy||checking||pending||playing||game.inPlay()){done(0,'mesgul');return;}
+ busy=true;let n=0,err;
+ try{
+  for(const h of list){
+   if(unsure.size){err='mesgul';break;}
+   if([...entries.values()].some(r=>{try{const d=JSON.parse(r.data);return d?.[mark]&&d.cls===h.cls;}catch{return false;}}))continue;
+   const i=Array.from({length:16},(_,k)=>15-k).find(empty);
+   if(i===undefined){err='dolu';break;}
+   const r=await cloud.load(i);
+   if(!own()||!safe(r)||r.data!==null){err='hata';break;}
+   try{await cloud.createSlot(i,r.rev,h.data);}
+   catch(e){
+    const seen=await cloud.load(i);
+    if(!safe(seen)||seen.rev!==r.rev+1||seen.data!==h.data)throw e;
+   }
+   if(!own())return;
+   entries.set(i,{rev:r.rev+1,data:h.data});n++;
+  }
+ }catch{err='hata';}
+ finally{busy=false;}
+ if(!own()||game.inPlay())return;
+ if(n){game.catalog([...entries].filter(([j])=>!unsure.has(j)));hideStateless();}
+ done(n,err);
+}
 async function act({id,kind}={}){
  if(!own()||busy)return;
  if(playing&&!playing.ready&&!activatePlaying()&&playing){notice(tr('Karakter açılıyor…','Opening character…'));return;}
@@ -214,6 +241,7 @@ Object.defineProperty(window,'__kmCloudCheckpoint145',{value:()=>checkpointOnHid
 addEventListener('ash-cloud-started145',()=>{if(own())activatePlaying();});
 addEventListener('ash-cloud-advance145',()=>{if(canPlay())playing.touched=true;});
 document.addEventListener('ash-cloud-intent145',e=>{if(e.detail?.id==='cGo'||e.detail?.id==='bCont'||e.detail?.kind?.[0]==='p')game?.audio?.();void act(e.detail);});
+document.addEventListener('ash-cloud-heroes145',e=>{e.preventDefault();void heroes(e.detail);});
 // Registered before createAccountSaves installs its final-send listener. Capture
 // eligibility while the game is alive, before suppressing async module work.
 addEventListener('pagehide',()=>{checkpointOnHide=checkpointAllowed();alive=false;});

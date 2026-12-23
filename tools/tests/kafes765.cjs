@@ -3,7 +3,7 @@ const {bas}=require('./sahne766.cjs');const A=(c,m)=>{console.log((c?'✔ ':'✘
 (async()=>{const S=await bas();const ev=S.ev,J=s=>JSON.parse(ev('JSON.stringify('+s+')'));
 const kur="P.lvl=42;P.maxFloor=50;P.acts=1;P.tiersOpen=3;P.hp=1e9;gateSeed27();calcStats();1";ev(kur);await S.kos(1500);
 A(ev("!!KAFES765.G.k&&KAFES765.G.k.visible&&!!KAFES765.G.zn"),'kuyuda kafes kuruldu');A(ev("!(IN63.btn&&IN63.btn.style.display!=='none')"),'sözleşme düğmesi yok');
-const bas_=async v=>{await S.kos(34);return ev(`(()=>{const k=${JSON.stringify(v)};let f=null;for(const c of KAFES765.U.son||[])for(const d of c.querySelectorAll('[data-k765]'))if(d.dataset.k765===k)f=d;if(!f)return 'yok';if(f.disabled)return 'kapalı';f.onclick();return 'ok'})()`);};
+/* 997: düğmeler sekmelerde; koşu seçimi data-k997, bölüm data-s997, başlat data-g997 */const bas_=async v=>{const h=v[0]+v[1];ev(`(()=>{const s='${/^[rgb]:/.test(v)?'oz':'zo'}';if(INIS997.U.sek!==s){INIS997.U.sek=s;renderPanel();}})()`);await S.kos(34);if(h==='g:'){const b=v.slice(2);return ev(`(()=>{const T=(KAFES765.U.son||[])[0];let f=null;for(const d of T.querySelectorAll('[data-s997]'))if(d.dataset.s997==='${b}')f=d;if('${b}'&&!f)return 'bölüm yok';if(f)f.onclick();const g=KAFES765.U.son[0].querySelectorAll('[data-g997]')[0];if(!g)return 'yok';if(g.disabled)return 'kapalı';g.onclick();return 'ok'})()`);}return ev(`(()=>{const k=${JSON.stringify(v)};let f=null;for(const c of KAFES765.U.son||[]){for(const d of c.querySelectorAll('[data-k765]'))if(d.dataset.k765===k)f=d;if(k[0]==='r')for(const d of c.querySelectorAll('[data-k997]'))if('r:'+d.dataset.k997===k)f=d;}if(!f)return 'yok';if(f.disabled)return 'kapalı';f.onclick();return 'ok'})()`);};
 ev("openNpc('wp')");const y0=ev("KAFES765.G.h");
 for(const x of ['t:1','m:kapak','n:1','l:ac','c:tas','c:hizli','c:kalabalik','c:deri'])A(await bas_(x)==='ok','düğme '+x);
 const st=J("{t:P.tier,c:P.ct63.k,n:P.ch25.nm,l:P.kafes765.l,e:KAFES765.etki(),h:KAFES765.G.h}");
@@ -24,6 +24,6 @@ for(const [k,s,t] of [['son','',"YOL730.var&&YOL730.var.ad==='sonsuz'"],['hiz','
 A(ev("XP.ch25.tabs.map(x=>x[0]).join()==='ses,wv,lair,ren,trib,atl'"),'sekmeler sadeleşti');A(ev("!HUB26.some(c=>c[2].some(x=>x[0]==='x:sefer'))&&HUB26.some(c=>c[2].some(x=>x[0]==='x:pazar734'))"),'menü');
 A(ev("!/data-b730/.test(setHTML())&&/data-b765/.test(setHTML())&&/data-b766/.test(setHTML())"),'ayarlar satırları');
 ev("TOWN.inter.find(i=>i.kind==='levha732').act()");A(ev("NPCK==='wp'&&PANEL==='npc'"),'Yarış Levhası kafesi açıyor');ev("closePanel()");
-ev("TOWN.inter.find(i=>/^Rhovan/.test(i.label)).act()");A(ev("KAFES765.U.k==='sefer'&&NPCK==='wp'"),'Rhovan seferi seçili açıyor');ev("closePanel()");
+ev("TOWN.inter.find(i=>/^Rhovan/.test(i.label)).act()");A(ev("KAFES765.U.k==='sefer'&&NPCK==='wp'&&INIS997.U.sek==='oz'"),'Rhovan seferi seçili açıyor');ev("closePanel()");
 /* kapatma */ev("SET.kafes765=false;KAFES765.hub()");A(ev("XP.ch25.tabs.length===9&&HUB26.some(c=>c[2].some(x=>x[0]==='x:sefer'))&&/data-b730/.test(setHTML())"),'kapatınca eskiler döndü');ev("openNpc('tier')");await S.kos(34);A(ev("NPCK==='tier'&&!document.getElementById('panel').classList.contains('kafes765')"),'kademe paneli eskisi gibi');ev("closePanel();SET.kafes765=true;KAFES765.hub()");
 A(!S.err.length,'hata yok '+S.err.slice(0,2));A(!S.warn.some(w=>/^76[45]/.test(w)),'uyarı yok');process.exit();})();

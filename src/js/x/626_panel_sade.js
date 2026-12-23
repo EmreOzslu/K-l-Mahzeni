@@ -65,7 +65,7 @@ queueMicrotask(()=>{
   t.textContent=acik?T16('Seviyeyle açılanları gizle','Hide level-locked tools'):T16('Seviyeyle açılanlar ('+g+')','Level-locked tools ('+g+')');
  }
  let q=0;
- function sonra(){if(q)return;q=requestAnimationFrame(()=>{q=0;try{sekme();}catch(e){}try{kilit();}catch(e){}try{okunur();}catch(e){}});}
+ function sonra(){if(q)return;q=requestAnimationFrame(()=>{q=0;/* önce yazılar, sonra ölçüm: tersi bütün paneli iki kez ölçtürüyordu (1014) */try{kilit();}catch(e){}try{okunur();}catch(e){}try{sekme();}catch(e){}});}
  {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set'){const d=document.getElementById('st20');if(d)d.classList.remove('on');}}catch(e){}sonra();return r;};}
  document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('.kt626');

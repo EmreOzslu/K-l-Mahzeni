@@ -45,7 +45,7 @@ const KAT713=(()=>{
   rooms:[['a','Son Eşik','The Last Step',34,91,12,9],['y','Mumlar Yolu','The Candle Walk',32,46,16,42],['b','Unutulanlar','The Forgotten',6,66,18,16],['c','Yeminliler','The Sworn',56,66,18,16],['d','Silahsızlar','The Disarmed',6,46,18,14],['e','Sonuncular','The Last Ones',56,46,18,14],['k','Taht Çanağı','The Throne Bowl',23,5,34,34,1]],
   yol:[['a','y',5],['b',[33,73],3,1],['c',[46,73],3,1],['d',[33,52],3,1],['e',[46,52],3,1],['y','k',5]],
   cukur:[],kopru:[],sutun:[[34,82],[45,82],[34,70],[45,70],[34,58],[45,58],[34,49],[45,49],[30,14],[49,14],[30,29],[49,29]]}};
- const el=z=>!!(D.ek&&D.ek.uygun(z))||!!(AK&&z&&z.kind==='dungeon'&&z.act===0&&F[z.floor]&&!z.hand557&&!z.prolog10&&!z.train&&!z.kuyu&&!z.pvp&&!z.rift&&!z.world&&!z.sea&&!z.heart);
+ const el=z=>!!(D.ek&&D.ek.uygun(z))||!!(AK&&z&&z.kind==='dungeon'&&F[z.floor]&&!z.hand557&&!z.prolog10&&!z.train&&!z.kuyu&&!z.pvp&&!z.rift&&!z.world&&!z.sea&&!z.heart);
  const D={want:0};
  function gen(z){if(D.ek&&D.ek.uygun(z)){D.ek.gen(z);return;}const f=F[z.floor],W=f.W,H=f.H,g=new Uint8Array(W*H).fill(1);z.W=W;z.H=H;z.grid=g;z.pil=new Set();
   const set=(x,y,v)=>{if(x>1&&y>1&&x<W-2&&y<H-2)g[y*W+x]=v;};
@@ -68,7 +68,7 @@ const KAT713=(()=>{
  {const _sz=spawnZone;spawnZone=function(z){if(!z||!z.el713)return _sz.apply(this,arguments);const L=z.rooms;z.rooms=L.filter(r=>r.k713!=='v');for(const r of L)if(r!==L[0]&&r.k713!=='v'&&r!==z.exitRoom){if(z.ds767){if(r.w*r.h>300)z.rooms.push(r);}else if(r.w*r.h>500)z.rooms.push(r,r,r);else if(r.w*r.h>170)z.rooms.push(r);}try{return _sz.apply(this,arguments);}finally{z.rooms=L;}};}
  if(typeof terGen10==='function'){const _t=terGen10;terGen10=function(z){if(z&&z.el713){z.h10=null;z.v65=null;return;}return _t.apply(this,arguments);};}
  if(typeof w3Ledge==='function'){const _w=w3Ledge;w3Ledge=function(z){if(z&&z.el713)return;return _w.apply(this,arguments);};}
- {const _dc=decorate;decorate=function(z){const r=_dc.apply(this,arguments);if(z&&z.el713){try{dress(z);}catch(e){console.warn('713 süs',e);}}return r;};}
+ {const _dc=decorate;decorate=function(z){const r=_dc.apply(this,arguments);if(z&&z.el713){if(z.el713>50)z.w1=1;/* 2. bölümde rastgele özel oda (ziyafet, kütüphane…) sahnenin üstüne binmesin: 37_wave1 bu imle durur */try{dress(z);}catch(e){console.warn('713 süs',e);}}return r;};}
 
  /* ---------- ortak yardımcılar ---------- */
  let PM=null;const pm=()=>PM||(PM={w:new THREE.MeshBasicMaterial({color:0x020606}),v:new THREE.MeshBasicMaterial({color:0x020103}),l:new THREE.MeshBasicMaterial({map:TEX.lava||null,color:0xb8502a}),
@@ -236,5 +236,5 @@ const KAT713=(()=>{
   if(z.tk713)try{z.tk713(Math.min(dt,.1));}catch(e){console.warn('713 tik',e);z.tk713=null;}
   if((z.rt713=(z.rt713||0)-dt)>0)return;z.rt713=.4;const v=z.gor713||(z.gor713={});for(const r of z.rooms)if(!v[r.k713]&&inR(r,P.x,P.z)){v[r.k713]=1;if(r!==z.rooms[0])msg(`<b>${r.n}</b>`);break;}}
  XTICK.push(tick);
- return{F,SC,el,gen,D,act};
+ return{F,SC,el,gen,D,act,Y:{pm,flat,act,host,wake,loot,crush,scald,inR,Rm,cell0,line}};
 })();

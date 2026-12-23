@@ -1,4 +1,4 @@
-// 485 · 1. bölüm kilidi: kat kapısı, patron katından iniş, kuyu/harita/uber, Kafes Asansör, banner/msg, SET.bolum485=false. node tools/tests/bolum485.cjs
+// 485 · açık bölüm sınırı (1–100. kat): kat kapısı, patron katından iniş, kuyu/harita/uber, Kafes Asansör, banner/msg, SET.bolum485=false. node tools/tests/bolum485.cjs
 const fs=require('fs'),vm=require('vm'),path=require('path');const R=process.cwd();
 const ctx={console,Math,JSON,Number,String,Array,Object};ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(`var SET={},MSG=[],BAN=[],LOG=[],XTICK=[],KILL=[],NPCK=null,P={inv:[],maxFloor:120,acts:2},Z=null,TOWN={kind:'town'};
@@ -23,18 +23,21 @@ let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('HATA',m);}};const E=s=>vm.r
 ok(E('BOL485.ok')===0,'kurulum ilk kareye kadar beklemeli');E('XTICK.forEach(f=>f(0))');ok(E('BOL485.ok')===1,'kurulum');E('XTICK.forEach(f=>f(0))');
 E('enterFloor(37)');ok(E('Z.floor')===37,'1. bölüm katı açık');
 E('enterFloor(50)');ok(E('Z.floor')===50,'50. kat patronu açık');
-E('enterFloor(51)');ok(E('Z.floor')===49,'51 → 49 kapı: '+E('Z.floor'));ok(/Çok yakında/.test(E('MSG[MSG.length-1]')),'çok yakında mesajı');
-E('enterFloor(220)');ok(E('Z.floor')===49,'eski kayıt derin kat → 49');
-E('enterFloor(50);descend()');ok(E('Z===TOWN'),'patron katından iniş kasabaya');ok(!E('LOG').includes('floor:51'),'51 hiç kurulmadı');
+E('enterFloor(50);descend()');ok(E('Z.floor')===51,'50 → 51: 2. bölüm açık');E('enterFloor(100)');ok(E('Z.floor')===100,'100. kat patronu açık');
+E('LOG.length=0;enterFloor(101)');ok(E('Z.floor')===99,'101 → 99 kapı: '+E('Z.floor'));ok(/Çok yakında.*3\. bölüm/.test(E('MSG[MSG.length-1]')),'çok yakında mesajı');
+E('enterFloor(220)');ok(E('Z.floor')===99,'eski kayıt derin kat → 99');
+E('enterFloor(100);descend()');ok(E('Z===TOWN'),'son patron katından iniş kasabaya');ok(!E('LOG').includes('floor:101'),'101 hiç kurulmadı');
 E('enterFloor(12);descend()');ok(E('Z.floor')===13,'normal iniş bozulmadı');
 E('LOG.length=0;enterKuyu(3);enterUber12()');ok(E('LOG.length')===0,'kuyu/uber kapalı');ok(E('kuyuOpen()')===false,'kuyuOpen kapalı');
 ok(/Çok yakında/.test(E('XP.kuyu.html()')),'kuyu paneli');
 E('var WS={kind:"waystone"};openMap(WS)');ok(E('P.inv.indexOf(WS)')>=0&&!E('LOG').includes('map'),'harita taşı geri verildi');
 E('NPCK="device"');ok(/Harita Cihazı/.test(E('npcHTML()')),'cihaz paneli');
-E('NPCK="wp"');const h=E('npcHTML()');ok((h.match(/data-wp=/g)||[]).length===3,'yalnız 1. bölge düğmeleri: '+(h.match(/data-wp=/g)||[]).length);ok((h.match(/soon485/g)||[]).length===4,'4 bölge çok yakında');ok(h.split('<div class="wpa').length===6,'bölge sayısı korundu');
-E('banner("Yeni bölüm açıldı","x")');ok(E('BAN[BAN.length-1][1]')==='2. bölüm çok yakında','muhafız bannerı');
+E('NPCK="wp"');const h=E('npcHTML()');ok((h.match(/data-wp=/g)||[]).length===6,'ilk iki bölge düğmeleri: '+(h.match(/data-wp=/g)||[]).length);ok((h.match(/soon485/g)||[]).length===3,'3 bölge çok yakında');ok(h.split('<div class="wpa').length===6,'bölge sayısı korundu');
+E('enterFloor(25);banner("Yeni bölüm açıldı","x")');ok(E('BAN[BAN.length-1][0]')==='Yeni bölüm açıldı','25. kat muhafızı 2. bölümü açar');
+E('enterFloor(75);banner("Yeni bölüm açıldı","x")');ok(E('BAN[BAN.length-1][1]')==='3. bölüm çok yakında','75. kat muhafız bannerı');
 E('msg("Sıradaki bölge: <b>A1</b>")');ok(/çok yakında/.test(E('MSG[MSG.length-1]')),'sıradaki bölge mesajı');
-E('Z={kind:"dungeon",act:0,ff:50,floor:50};TIMERS.length=0;KILL.forEach(f=>f({boss:1}));TIMERS.forEach(f=>f())');ok(/1\. Bölüm tamamlandı/.test(E('BAN[BAN.length-1][0]')),'bölüm sonu bannerı');
+E('Z={kind:"dungeon",act:0,ff:50,floor:50};TIMERS.length=0;KILL.forEach(f=>f({boss:1}));TIMERS.forEach(f=>f())');ok(/1\. Bölüm tamamlandı/.test(E('BAN[BAN.length-1][0]')),'bölüm sonu bannerı');ok(/2\. bölüm açıldı/.test(E('BAN[BAN.length-1][1]')),'sonraki bölüm açıldı yazısı');
+E('Z={kind:"dungeon",act:1,ff:50,floor:100};TIMERS.length=0;KILL.forEach(f=>f({boss:1}));TIMERS.forEach(f=>f())');ok(/2\. Bölüm tamamlandı/.test(E('BAN[BAN.length-1][0]'))&&/3\. bölüm çok yakında/.test(E('BAN[BAN.length-1][1]')),'2. bölüm sonu');
 ok(E('P.maxFloor')===120&&E('P.acts')===2,'kayıt alanlarına dokunulmadı');
 // kapatma
 E('SET.bolum485=false;LOG.length=0;enterFloor(120);enterKuyu(4)');ok(E('Z.floor')===120&&E('LOG').includes('kuyu:4'),'SET.bolum485=false hepsini açar');

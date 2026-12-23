@@ -55,7 +55,7 @@ const BOT739=acik710(739)?(()=>{
   if(g===e){S.tgt=e;if(!S.first||S.first.e!==e)S.first={e,t:S.t};
    const los=losClear(P.x,P.z,e.x,e.z),want=ranged()&&S.t-S.wt<2?7.5:1.7+e.r;/* eşya arkasındakini vuramıyorsa yaklaş */INP.lockE=null;
    if(los&&d<=want+.3){P.face=Math.atan2(e.x-P.x,e.z-P.z);
-    for(let i=4;i>=1;i--){const k=P.load[i];if(k&&!(P.cds[k]>0)&&(SKILLS[k].cost||0)>0){INP.hold[i]=true;break;}}
+    for(let i=4;i>=1;i--){const k=P.load[i];if(k&&!(P.cds[k]>0)&&(SKILLS[k].cost||0)>0&&!(CHG10.on&&CHG10.i===i&&CHG10.c>=.95)){INP.hold[i]=true;break;}}
     INP.hold[0]=true;
     if(ranged()&&d<3.4){let bx=P.x-e.x,bz=P.z-e.z;const l=Math.hypot(bx,bz)||1;bx/=l;bz/=l;if(blocked(P.x+bx*1.2,P.z+bz*1.2,.35)){const t=bx;bx=-bz;bz=t;}mv(bx,bz);if(S.roll<=0&&d<2&&P.hp<ST.maxHp*.6){doRoll();S.roll=2;}}
     return;}
