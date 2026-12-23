@@ -86580,7 +86580,7 @@ const KULUN816=(()=>{
   S.y=HATIRA811.yaziYap(S.y,L,6.4,it.x,it.z+1.5,150);const q=S.y.material.uniforms;q.k.value=1.5;q.c.value=0;q.s.value=.62;S.ky=0;
   /* arkasından vuran kor: karanlık koridorda karaltısı seçilsin */if(!S.i){S.i=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:TEX.dot,color:0xff6a22,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));S.i.rotation.x=-Math.PI/2;S.i.renderOrder=2;S.i.userData.keep12=1;}S.i.position.set(it.x,h+.06,it.z-.5);S.i.scale.set(4.6,4.2,1);scene.add(S.i);
   const _a=it.act;it.act=function(){const r=_a.apply(this,arguments);if(this.used&&S.it===this&&S.t<0)coz();return r;};}
- function coz(){S.t=0;try{if(typeof NEFES804!=='undefined')NEFES804.hava(2.2,220,1300,.42,1);if(AU.ctx&&SET.sound){tone(98,2.6,'sine',.10,147);tone(147,2.8,'sine',.06,196);}}catch(e){}}
+ function coz(){S.t=0;if(S.it&&Z.labels)Z.labels=Z.labels.filter(b=>!(/^✝/.test(b.t||'')&&Math.hypot(b.x-S.it.x,b.z-S.it.z)<1));try{if(typeof NEFES804!=='undefined')NEFES804.hava(2.2,220,1300,.42,1);if(AU.ctx&&SET.sound){tone(98,2.6,'sine',.10,147);tone(147,2.8,'sine',.06,196);}}catch(e){}}
  KG800.kare('816',dt=>{
   if(S.z!==Z){sil();S.z=Z;S.bak=.4;}
   if(!on()||Z.kind!=='dungeon'){if(S.f)sil();return;}
