@@ -245,6 +245,8 @@ const KASIF782=(()=>{
   foot.querySelector('[data-m114=stop]').textContent=tr('Dur','Stop');
   const cv=M.cv;
   cv.addEventListener('pointerdown',e=>{
+   // Haritacı kendi imlecini ve onayını kullanır.
+   if(M.el.classList.contains('cart854')){drag=null;return;}
    if(!e.isPrimary){e.stopImmediatePropagation();return;}
    if(M.pad){M.pad=null;M.el.classList.remove('pad');}
    e.preventDefault();e.stopImmediatePropagation();
@@ -272,7 +274,10 @@ const KASIF782=(()=>{
     Object.assign(p,{pin:id,n:tr('İşaret ','Pin ')+id,icon:'⚑',color:mint});book.pins.push(p);collect();plan(p);return;
    }
    const close=points.filter(v=>!v.edge&&near(v,p)*M.s<12*k).sort((u,v)=>near(u,p)-near(v,p))[0];
-   if(close)plan(close);
+   if(!replay&&known(x,z)&&floor(cell(x,z))&&!close?.pin){
+    plan(p);if(target&&cell(target.x,target.z)===cell(x,z))walk();
+   }
+   else if(close)plan(close);
    else if(known(x,z))plan(p);
    else{replay=0;choice=target=null;path=[];refresh();ui.info.textContent=tr('Henüz keşfedilmedi','Unexplored');mapDraw114();}
   });
