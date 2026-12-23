@@ -3,7 +3,7 @@
  * in production yet, so flags alone cannot enable these endpoints safely.
  */
 import {weekly1055,Weekly1055Error} from './weekly1055.mjs';
-import {marketAction1054,verifiedBalance1054,verifiedItem1054,Economy1054Error} from './economy1054.mjs';
+import {marketAction1054,MAX_GOLD1054,Economy1054Error} from './economy1054.mjs';
 const limit=4096,enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const paths=new Map([
  ['/api/v10/weekly/status',['weekly','GET','weeklyStatus']],['/api/v10/weekly/board',['weekly','GET','weeklyBoard']],
@@ -62,7 +62,7 @@ async function character(db,resolver,accountId,number,feature){
  if(!record(c)||c.accountId!==accountId||c.slot!==number||!identity(c.characterId)||c.eligible!==true||!classes.has(c.classId))fail('character_unavailable',403);
  if(feature==='market'){
   if(c.marketEligible!==true)fail('character_unavailable',403);
-  return marketOwner105x(accountId,c.characterId);
+  return {actor:await marketOwner105x(accountId,c.characterId),accountId,slot:number,generationId:c.characterId};
  }
  return {id:c.characterId,name:c.name,classId:c.classId,level:c.level,maxFloor:c.maxFloor,eligible:c.eligible,solo:c.solo};
 }
@@ -73,10 +73,45 @@ function publicItem(payload){
  if(!record(p)||p.kind!=='gear'||!Number.isSafeInteger(p.rar)||p.rar<2||p.rar>5||typeof p.name!=='string'||p.name.length>90||/[<>\u0000-\u001f\u007f]/.test(p.name)||typeof p.slot!=='string'||p.slot.length>12)throw Error('invalid ledger payload');
  const l=p.il??p.ilvl;return {kind:'gear',name:p.name,rar:p.rar,slot:p.slot,level:Number.isSafeInteger(l)&&l>=0&&l<=600?l:null};
 }
-async function listings(db,actor,n){
- let r;try{r=await db.prepare(`SELECT l.id,l.price,l.seller,l.generation,i.payload FROM econ1054_listings l JOIN econ1054_items i ON i.id=l.item_id AND i.owner=l.seller AND i.escrow=l.id AND i.generation=l.generation WHERE l.state='open' ORDER BY l.price,l.id LIMIT ?`).bind(n).all();
-  if(!r?.success||!Array.isArray(r.results))fail('unavailable',503);
-  return {entries:r.results.map(x=>({listingId:x.id,price:x.price,generation:x.generation,own:x.seller===actor,item:publicItem(x.payload)}))};
+// Every market read is one SQLite statement on the same primary D1 session.
+// The sentinel keeps absent authorization distinct from a legitimate empty
+// wallet, item lookup or page. Do not create aliases or consult a save blob.
+const activeReadCTE=`WITH cfg AS (
+ SELECT ((SELECT COUNT(*) FROM sqlite_master WHERE (type='trigger' AND name IN
+ ('generation1057_event_active','generation1057_alias_guard','generation1057_alias_no_update','generation1057_alias_no_delete','character1056_birth','character1056_reuse','character1056_retire'))
+ OR (type='view' AND name='generation1057_active'))=8
+ AND EXISTS(SELECT 1 FROM generation1057_installation WHERE id=1)) AS ok
+), member AS (
+ SELECT actor FROM generation1057_active WHERE actor=? AND account_id=? AND slot=? AND generation_id=?
+ AND (SELECT ok FROM cfg)
+)`;
+async function activeMarketRead(db,c,op,arg){
+ const tail=op==='marketStatus'?`
+ SELECT cfg.ok,member.actor AS authorized,w.gold FROM cfg LEFT JOIN member ON 1
+ LEFT JOIN econ1054_wallets w ON w.owner=member.actor`:
+ op==='marketItem'?`
+ SELECT cfg.ok,member.actor AS authorized,i.id,i.generation,i.payload,i.escrow FROM cfg LEFT JOIN member ON 1
+ LEFT JOIN econ1054_items i ON i.owner=member.actor AND i.id=?`:`
+ , page AS (
+ SELECT l.id,l.price,l.seller,l.generation,i.payload FROM econ1054_listings l
+ JOIN generation1057_active seller ON seller.actor=l.seller
+ JOIN econ1054_items i ON i.id=l.item_id AND i.owner=l.seller AND i.escrow=l.id AND i.generation=l.generation
+ WHERE l.state='open' AND EXISTS(SELECT 1 FROM member) ORDER BY l.price,l.id LIMIT ?
+ )
+ SELECT cfg.ok,member.actor AS authorized,page.* FROM cfg LEFT JOIN member ON 1
+ LEFT JOIN page ON 1 ORDER BY page.price,page.id`;
+ try{
+  const args=[c.actor,c.accountId,c.slot,c.generationId];if(op!=='marketStatus')args.push(arg);
+  const r=await db.prepare(activeReadCTE+tail).bind(...args).all();
+  if(!r?.success||!Array.isArray(r.results)||!r.results.length||r.results.some(x=>x.ok!==1))fail('unavailable',503);
+  if(r.results.some(x=>x.authorized!==c.actor))fail('character_unavailable',403);
+  const x=r.results[0];
+  if(op==='marketStatus'){
+   const n=x.gold??0;if(!Number.isSafeInteger(n)||n<0||n>MAX_GOLD1054)fail('unavailable',503);
+   return {verifiedGold:n};
+  }
+  if(op==='marketItem')return x.id===null?null:{itemId:x.id,generation:x.generation,escrow:x.escrow??null,payload:JSON.parse(x.payload)};
+  return {entries:r.results.filter(x=>x.id!==null).map(x=>({listingId:x.id,price:x.price,generation:x.generation,own:x.seller===c.actor,item:publicItem(x.payload)}))};
  }catch(e){if(e instanceof RouteError)throw e;fail('unavailable',503);}
 }
 function domainError(e){
@@ -117,13 +152,13 @@ export function createV10C5Routes({identify,resolveCharacter,weeklyOptions}={}){
    }
    if(op==='marketAction'){
     const body=await json(req);if(!own(body,'slot'))fail('invalid_request');const {slot:number,...command}=body;
-    const actor=await character(db,resolveCharacter,account,number,'market');return status(await marketAction1054(db,actor,command));
+    const actor=await character(db,resolveCharacter,account,number,'market');return status(await marketAction1054(db,actor.actor,command));
    }
    const q=query(url,op==='marketListings'?['slot','limit']:op==='marketItem'?['slot','itemId']:['slot']);
    const actor=await character(db,resolveCharacter,account,qint(q.slot,0,15),'market');
-   if(op==='marketStatus')return status({verifiedGold:await verifiedBalance1054(db,actor)});
-   if(op==='marketListings')return status(await listings(db,actor,qint(q.limit,1,60,60)));
-   if(!id(q.itemId))fail('invalid_request');const found=await verifiedItem1054(db,actor,q.itemId);return found?status(found):status({error:'not_found'},404);
+   if(op==='marketStatus')return status(await activeMarketRead(db,actor,op));
+   if(op==='marketListings')return status(await activeMarketRead(db,actor,op,qint(q.limit,1,60,60)));
+   if(!id(q.itemId))fail('invalid_request');const found=await activeMarketRead(db,actor,op,q.itemId);return found?status(found):status({error:'not_found'},404);
   }catch(e){return domainError(e);}
  }};
 }
