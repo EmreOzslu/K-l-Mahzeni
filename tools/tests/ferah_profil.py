@@ -24,6 +24,12 @@ G.git=(x,z)=>{const q=freeSpot(Z,x,z);P.x=q.x;P.z=q.z;return q;};
 G.dogur=(t,dx,dz,o)=>{o=o||{};const e=spawnEnemy(Z,t,P.x+dx,P.z+dz,o.rar||0,{aggro:!!o.ag});if(!e)return null;e.rise=e.rise35=0;e.rise10=null;e.max*=o.can||1;e.hp=e.max;if(o.don){e.spd=0;e.cd=99;}return e;};
 return 1})()"""
 W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
+if os.getenv('KM_DOKU'):
+    # ekran kartında duran her doku: kim, hangi satırda, kaçıncı bölgede yarattı (satır numarası kaymasın diye tek satır)
+    _t=HTML.decode('utf8');sys.path.insert(0,os.path.join(KOK,'tools'));import srcmap as _s
+    _b=_t.rfind('<script',0,_t.index(open(_s.js_modules(KOK)[0],encoding='utf8').read()[:400]))
+    _k="<script>(()=>{const T=THREE,M=window.__canli=new Map();window.__yas=0;const yer=()=>(new Error().stack||'').split('\\n').slice(3,9).map(x=>{const m=/index\\.html[^:]*:(\\d+):(\\d+)/.exec(x);return m?+m[1]:0}).filter(x=>x).slice(0,4).join(',');const A=T.EventDispatcher.prototype,P=T.Texture.prototype;P.addEventListener=function(t){if(t==='dispose'&&!M.has(this))M.set(this,window.__yas);return A.addEventListener.apply(this,arguments)};P.removeEventListener=function(t){if(t==='dispose')M.delete(this);return A.removeEventListener.apply(this,arguments)};for(const a of ['Texture','CanvasTexture','DataTexture']){const C=T[a],p=new Proxy(C,{construct(t,b,n){const o=Reflect.construct(t,b,n===p?t:n);o.__yer=yer();return o}});T[a]=p}const c=P.clone;P.clone=function(){const o=c.apply(this,arguments);o.__yer=yer()+',';o.__kop=1;return o};const l=T.TextureLoader.prototype.load;T.TextureLoader.prototype.load=function(){const o=l.apply(this,arguments);o.__yer=yer();return o}})()</script>"
+    HTML=(_t[:_b]+_k+_t[_b:]).encode('utf8')
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
     c=b.new_context(viewport={'width':E[0],'height':E[1]},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block')
@@ -81,9 +87,26 @@ with sync_playwright() as p:
     GRUP="""window.__grup=()=>{const G={},ad=o=>{let x=o;while(x){if(x.name&&!/^(Scene|scene|mesh|Mesh|Object|RootNode|node)/.test(x.name))return x.name.slice(0,22);x=x.parent;}return (o.isInstancedMesh?'inst:':'')+(o.material?.type||'')+':'+(o.geometry?.type||'')+(o.material?.transparent?':saydam':'');};
      scene.traverseVisible(o=>{if((o.isMesh||o.isPoints||o.isSprite||o.isLine)&&o.layers.test(camera.layers))(G[ad(o)]=G[ad(o)]||[]).push(o);});return G;};
     window.__ren=n=>{const g=renderer.getContext(),b=new Uint8Array(4),t=[];for(let i=0;i<n;i++){const a=performance.now0();render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);t.push(performance.now0()-a);}t.sort((a,b)=>a-b);return t[n>>1];};1"""
+    if os.getenv('KM_DOKU'):
+        KT=[int(x) for x in AD.split(',')];N=int(os.getenv('KM_DOKU'))
+        def yaz(ad,mn,mx):
+            r=ev("""(()=>{const o={},t=[0,0];for(const [x,y] of __canli){if(y<%d||y>%d)continue;const im=x.image||{},w=im.width||0,h=im.height||0;const k=(x.__yer||'0')+'|'+(x.isDataTexture?'veri':x.isCanvasTexture?'tuval':'resim')+(x.__kop?' kopya':'')+' '+w+'x'+h+' t'+x.type+(x.userData&&x.userData.cache12?' önbellek':'')+(im.src?' '+String(im.src).split('/').pop().slice(0,30):'');o[k]=(o[k]||0)+1;t[0]++;t[1]+=w*h*4*(x.generateMipmaps?1.33:1);}return [t,Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,40)]})()"""%(mn,mx))
+            print('DOKU',ad,r[0][0],'adet',round(r[0][1]/1e6,1),'MB',flush=True)
+            for k,n in r[1]:
+                y,_,z=k.partition('|');L=[]
+                for q in y.split(','):
+                    if not q.strip() or q=='0': continue
+                    q=int(q)-1;L.append(HAR[bisect.bisect_right(ks,q)-1][1][:-3]+':'+str(q-ks[bisect.bisect_right(ks,q)-1]+1) if q>=ks[0] else 'three')
+                print('   ',n,z,' < '.join(L),flush=True)
+        for i in range(N):
+            k=KT[i%len(KT)];ev(f'window.__yas={i+1};1');ev(f"enterFloor({k},{40+i%len(KT)});1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={k}\")&&{W}",timeout=170000);pg.wait_for_timeout(3500)
+            print('ADIM',i+1,k,json.dumps(ev("[renderer.info.memory.geometries,renderer.info.memory.textures,__canli.size,renderer.info.programs.length,PF12.stats,AKICI754.S.toplam]")),flush=True)
+        yaz(f'2 bölge önceden kalan',3,N-2);yaz('baştan',0,2);yaz('son bölge',N-1,N)
+        for x in dict.fromkeys(js): print('JS',x,flush=True)
+        b.close();sys.exit()
     if os.getenv('KM_KISA'):
         for k in AD.split(','):
-            k=int(k);t=time.time();ev(f"enterFloor({k},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={k}\")&&{W}",timeout=170000)
+            k=int(k);ev('window.__lk=0;1');t=time.time();ev(f"enterFloor({k},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={k}\")&&{W}",timeout=170000)
             print('YUKLEME',os.getenv('KM_HTML','sonra'),k,round(time.time()-t,1),'sn',json.dumps(ev("(()=>{const S=AKICI754.S;return [S.toplam,S.asama]})()")),flush=True)
         if os.getenv('KM_SIRA'):
             pg.wait_for_timeout(1500);sanal();ev("adim(20,()=>{temiz();tam()});1");ev(GRUP)
