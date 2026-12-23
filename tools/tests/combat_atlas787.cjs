@@ -24,6 +24,17 @@ ctx.ST.bloodMagic=true;
 assert.equal(run('ATLAS787.snapshot({cost:15,pk:{phys:5}}).cost'),18);
 assert.equal(run('ATLAS787.snapshot({cost:15,pk:{phys:5}}).resource'),'Can');
 assert.equal(run('ATLAS787.snapshot({cost:15,pk:{phys:Infinity,foo:123}}).damage.phys'),undefined);
+// 711 priest uses a percentage of max life and never the generic Blood Magic multiplier.
+ctx.CLASSES.rahip={res:'Ruh',sk:['a']};ctx.P.cls='rahip';ctx.ST.maxHp=200;
+ctx.RAHIP711={S:{ruh:50},pct:c=>ctx.ST.maxHp*c*.0035};
+assert.equal(run('ATLAS787.snapshot({cost:20,pk:{phys:5}}).cost'),14);
+assert.equal(run('ATLAS787.snapshot({cost:20,pk:{phys:5}}).resource'),'Can');
+const priestBefore=JSON.stringify([ctx.P,ctx.RAHIP711.S]);
+ctx.RAHIP711.S.ruh=100;assert.equal(run('ATLAS787.snapshot({cost:20}).cost'),0);
+assert.equal(run('ATLAS787.snapshot({cost:20}).free'),true);
+assert.equal(ctx.RAHIP711.S.ruh,100);
+ctx.RAHIP711.S.ruh=50;assert.equal(JSON.stringify([ctx.P,ctx.RAHIP711.S]),priestBefore);
+ctx.P.cls='sovalye';
 const state=JSON.stringify(P),inst=ctx.skillInst;micro();origCalls=0;const ret=ctx.renderPanel();assert.equal(origCalls,1);assert.equal(ctx.skillInst,inst);assert.equal(ret.cost,15);assert.equal(JSON.stringify(P),state);
 ctx.PANEL='inv';origCalls=0;ctx.renderPanel();assert.equal(origCalls,1);assert.equal(ctx.skillInst,inst);assert.equal(JSON.stringify(P),state);
-console.log('787: class membership, level gate, support compatibility, actual blood-magic cost, no extra skillInst calls — 19 checks');
+console.log('787: class membership, level gate, support compatibility, actual blood-magic cost, no extra skillInst calls — 25 checks');

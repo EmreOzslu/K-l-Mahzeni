@@ -1,4 +1,4 @@
-// Retain the original tenth-percent rounding and ghost movement. Cache raw numeric values, not target identity.
+// Retain the native tenth-percent rounding and ghost movement. Cache raw numeric values, not target identity.
 const ashBossBarPct=[{},{},{}];
 function ashBossBarValue(i,value){
  const m=ashBossBarPct[i];
@@ -10,10 +10,11 @@ function ashBossBarValue(i,value){
  return m;
 }
 function ashBossBars(h,target,dt,style){
- const v=ashBossBarValue(0,Math.max(0,target.hp/target.max)*100);
+ const hp=Number.isFinite(target.hp)&&Number.isFinite(target.max)&&target.max>0?Math.min(1,Math.max(0,target.hp/target.max)):0;
+ const v=ashBossBarValue(0,hp*100);
  style('#bbH','width',v.label);
- h.bbg=Math.max(v.rounded,(h.bbg||100)-dt*18);
+ h.bbg=Math.max(v.rounded,(Number.isFinite(h.bbg)?h.bbg:100)-dt*18);
  if(h.bbt!==target){h.bbt=target;h.bbg=v.rounded;}
  style('#bbG','width',ashBossBarValue(1,h.bbg).label);
- style('#bbS','width',ashBossBarValue(2,Math.min(1,target.ail.stunB)*100).label);
+ style('#bbS','width',ashBossBarValue(2,Math.min(1,Math.max(0,Number.isFinite(target.ail?.stunB)?target.ail.stunB:0))*100).label);
 }
