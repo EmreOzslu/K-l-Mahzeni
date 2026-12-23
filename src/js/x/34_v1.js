@@ -65,7 +65,7 @@ function vdTex34(){if(VD34.tx)return VD34.tx;const c=document.createElement('can
  for(let i=0;i<34;i++){const px=rn()*256,py=rn()*256,r=.8+rn()*1.8;const g=x.createRadialGradient(px,py,0,px,py,r*4);g.addColorStop(0,'rgba(255,190,110,.95)');g.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=g;x.fillRect(px-r*4,py-r*4,r*8,r*8);}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return VD34.tx=t;}
 XTICK.push(()=>{if(!Z||VD34.z===Z)return;VD34.z=Z;
- try{if(Z.kind==='town'||!Z.group||!Z.W||(typeof LOW!=='undefined'&&LOW))return;
+ try{if(Z.kind==='town'||!Z.group||!Z.W||Z.dip767||(typeof LOW!=='undefined'&&LOW))return;
   const S=Math.max(Z.W,Z.H)+90,f=scene.fog?scene.fog.color:new THREE.Color(0x181818);
   if(!VD34.g){VD34.g=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);VD34.g.dispose=function(){};}
   const t=vdTex34();const m=new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(f).multiplyScalar(2.4).lerp(new THREE.Color(0x6a5a4a),.25),fog:true,depthWrite:true});
