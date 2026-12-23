@@ -15,7 +15,7 @@ const FENER934=(()=>{
  function yer(){const t=aimTarget(9.5);let a=P.face,L=6;if(t){a=Math.atan2(t.x-P.x,t.z-P.z);L=Math.max(2.6,Math.min(8,dist(t.x,t.z,P.x,P.z)));}P.face=a;let x=P.x,z=P.z;for(let d=.4;d<=L;d+=.2){const X=P.x+Math.sin(a)*d,K=P.z+Math.cos(a)*d;if(blocked(X,K,.3))break;x=X;z=K;}return[x,z];}
  function at(){kur();const[x,z]=yer();S.x0=P.x+Math.sin(P.face)*.4;S.z0=P.z+Math.cos(P.face)*.4;S.x=x;S.z=z;S.d=1;S.t=0;S.zn=Z;S.sur=.30+dist(x,z,P.x,P.z)*.045;S.vur=new WeakSet();if(!SR)SR=new H.Serit(20,'serit934');SR.renk(0xff9a3c);SR.gen=.22;SR.om=.3;scene.add(G);G.position.set(S.x0,1.4,S.z0);P.busy=Math.max(P.busy,.3);P.act=null;S.kt=0;isik.x=P.x;isik.z=P.z;isik.y=2.7;isik.k=1;sfx('swing');
   if(typeof LAW712!=='undefined'&&LAW712.S.k==='mahzen'&&LAW712.S.z===Z)LAW712.S.v=Math.max(0,LAW712.S.v-12);return true;}
- const s1=()=>{const s=H.vs();if(!(s.pk.fire>0)){const v=s.pk;s.pk={phys:0,fire:(v.phys||0)+(v.cold||0)+(v.light||0),cold:0,light:0};}s.ign=Math.max(s.ign||0,.5);return s;};
+ const s1=()=>{const s=H.vs();if(!(s.pk.fire>0)){const v=s.pk;s.pk={phys:0,fire:(v.phys||0)+(v.cold||0)+(v.light||0),cold:0,light:0};}s.ign=Math.max(s.ign||0,.5);s.fn934=1;return s;};
  function dustu(){S.d=2;S.t=0;S.can=1;const x=S.x,z=S.z;S.gy=gY10(x,z)||0;sfx('break');sfx('fire');shake(.3);fireBurst(x,.4,z,1.7);ringFx(x,z,0xff9a3c,.3,3,.45);impactDecal(TEX.scorch,x,z,3.8,0xffffff,.9,12);if(typeof KG800!=='undefined')KG800.iz(x,z,2.6,2.6,0,3,1,.9);const s=s1();hitArea(x,z,2,s,1,{kb:4,noLuck:1});
   S.hz=hazard({x,z,r:1.9,t:SURE,s,mult:.55,own:'p',kind:'fire'});let n=0;for(const e of Z.enemies){if(!H.uygun(e)||e.boss||e.lord||e.guard)continue;const d=dist(e.x,e.z,x,z);if(d<(e.aggro?14:7.5)&&(d<5||losClear(e.x,e.z,x,z))&&cek(e))n++;}
   S.say=n;if(n)sfx('growl');H.GIZ.push(kural);H.rozet(T16('Karanlıktasın','You are in the dark'),SURE,'#ff9a3c');
@@ -25,7 +25,7 @@ const FENER934=(()=>{
  const kural=e=>S.d===2&&!S.vur.has(e)&&!e.guard&&!e.lord&&dist(P.x,P.z,S.x,S.z)>2.4&&dist(e.x,e.z,P.x,P.z)>1.5;
  function cagir(){if(S.d!==2)return false;S.d=3;S.t=0;if(S.hz)S.hz.t=Math.min(S.hz.t,S.hz.age+.3);const i=H.GIZ.indexOf(kural);if(i>=0)H.GIZ.splice(i,1);H.rozet('');sfx('phase');ringFx(S.x,S.z,0xff9a3c,2,.3,.3);return true;}
  function bit(ok){if(G&&G.parent)scene.remove(G);S.d=0;HAMLE930.isikYer=null;const i=H.GIZ.indexOf(kural);if(i>=0)H.GIZ.splice(i,1);if(ok){H.bitti(M);sparks(P.x,1,P.z,[[1,.75,.35]],LOW?4:9,2.5,.4,.07);sfx('pick');}H.rozet('');H.S.k='?';}
- ON.add('preHit',(e,s,C)=>{if(S.d!==2||!e||s.cosm||s.fn934||S.vur.has(e))return;if(dist(P.x,P.z,S.x,S.z)<=2.4)return;S.vur.add(e);C.m*=1.6;C.crit=1;if(e.dc930)e.dc930.t=0;if(!LOW)smoke(e.x,1,e.z,3,[.05,.04,.05],.5,.7);},8,'fener934');
+ ON.add('preHit',(e,s,C)=>{if(S.d!==2||!e||s.cosm||s.fn934||s.call&&!s.hm930||S.vur.has(e))return;if(dist(P.x,P.z,S.x,S.z)<=2.4)return;S.vur.add(e);C.m*=1.6;C.crit=1;if(e.dc930)e.dc930.t=0;if(!LOW)smoke(e.x,1,e.z,3,[.05,.04,.05],.5,.7);},8,'fener934');
  const M=H.ekle({k:'fener',no:934,cd:9,ad:['Feneri fırlat','Throw the lantern'],ad2:['Feneri geri çağır','Call the lantern back'],d:['Fenerin düştüğü yer yanar, düşman ışığa koşar, sen karanlıkta kalırsın.','Where it lands burns. Enemies run to the light and you are left in the dark.'],
   ikon:'<path d="M20 4h8v3h-8zM17 9h14l4 6H13zM15 17h4v18h-4zM29 17h4v18h-4zM13 37h22v5H13z"/><path d="M24 17c5 6 5 9 3 13-1 3-5 3-6 0-2-4 0-7 3-13z"/>',
   aktif:()=>S.d===2,kullan(){return S.d===2?cagir():S.d?false:at();},sifirla(){if(S.d)bit(0);if(SR)SR.sil();}});

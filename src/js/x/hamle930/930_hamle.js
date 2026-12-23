@@ -17,7 +17,7 @@ const HAMLE930=(()=>{
  const ekle=m=>{if(kapali(m.no))return m;m.b=0;m.cb=1;M.push(m);M.sort((a,b)=>a.no-b.no);AD[m.k]=m;return m;};
  const secili=()=>AD[kayit().s]||M[0];
  const aktif=()=>{for(const m of M)if(m.aktif&&m.aktif())return m;return null;};
- const vs=()=>Object.assign({},skillInst(P.load[0]||CLASSES[P.cls].load[0]),{call:1});
+ const vs=()=>Object.assign({},skillInst(P.load[0]||CLASSES[P.cls].load[0]),{call:1,hm930:1});
  const RC={sovalye:0xff8a3a,cadi:0x8fd0ff,golge:0xb090ff,kan:0xff4a5a},renk=()=>RC[P.cls]||(CLASSES[P.cls]&&CLASSES[P.cls].rc)||0xff8a3a;
  const uygun=e=>e&&!e.dead&&!e.ally&&!e.gone&&!e.hidden&&!e.rise&&e.pvp==null;
  function bitti(m,s){m.b=m.cb=s==null?m.cd:s;ciz();if(S.btn&&m.b>0){const i=S.btn.querySelector('.cd');i.style.animation='none';void i.getBoundingClientRect();i.style.animation=`hm930cd ${m.b}s linear forwards`;}}
