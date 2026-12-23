@@ -1,17 +1,9 @@
 [
-"KM_TANI=1 python3 -u tools/tests/ferah_profil.py 7",
-"KM_HIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 1; KM_HIZ=1 python3 -u tools/tests/ferah_profil.py 1",
-"KM_HIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 6; KM_HIZ=1 python3 -u tools/tests/ferah_profil.py 6",
-"KM_HIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 12; KM_HIZ=1 python3 -u tools/tests/ferah_profil.py 12",
-"KM_HIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 0; KM_HIZ=1 python3 -u tools/tests/ferah_profil.py 0",
-"KM_HIZ=1 KM_SIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 3",
-"KM_HIZ=1 KM_SIZ=1 python3 -u tools/tests/ferah_profil.py 3",
+"KM_HIZ=1 KM_SIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 1; KM_HIZ=1 KM_SIZ=1 python3 -u tools/tests/ferah_profil.py 1",
+"KM_HIZ=1 KM_SIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 8; KM_HIZ=1 KM_SIZ=1 python3 -u tools/tests/ferah_profil.py 8",
+"KM_HIZ=1 python3 -u tools/tests/ferah_profil.py 4; KM_HIZ=1 KM_HTML=onc.html python3 -u tools/tests/ferah_profil.py 4",
 "python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k4",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k6",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k23",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json boss",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json b12_7",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json b12_31",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json b12_55",
-"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k1"
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k8",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k12",
+"python3 -u tools/tests/gece800_web.py tools/tests/ferah_goz.json k13"
 ]
