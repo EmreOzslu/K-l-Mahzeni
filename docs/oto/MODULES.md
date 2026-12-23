@@ -22,7 +22,7 @@
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
 | `04c_glb.js` | GLB karakter modeli yuvası (GLB64 şu an boş: prosedürel rig kullanılıyor) | 0 |
 | `04d_models.js` | KayKit (CC0, Kay Lousberg) animated character models | 6 |
-| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 18 |
+| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 19 |
 
 ## 06–12 · Dünya, savaş, olaylar, arayüz, ana döngü, girdi, online
 

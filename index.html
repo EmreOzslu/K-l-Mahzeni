@@ -1815,6 +1815,11 @@ table.sk14{width:100%;font-size:12px;border-collapse:collapse}table.sk14 tr:firs
 .y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:52vh;width:100%;object-fit:cover;display:block}
 .y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 8px 10px}
 
+/* 1000 · Ruh seçimi açıkken konuşma balonu ve kat duyuruları kartların üstüne binmesin; oyun duruyor, kapanınca geri gelirler. */
+html body:has(#boonO:not(.hide)) :is(#dlg,#banner,#w1title,#xtip,.tst5,.ph5,.ach5):not(#k):not(#k2){visibility:hidden!important;pointer-events:none!important}
+/* Masaüstünde alt satır çerçevenin dışına taşıyordu */
+html body:not(.mob) #boonO .bo-t{box-sizing:border-box;width:max-content;max-width:94vw;padding-left:56px;padding-right:56px}
+
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
 /* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
@@ -15367,7 +15372,7 @@ function makeUnique(il,slot,forceId){
 function makeCharm(il){const ck=pick(Object.keys(CHARMS));return{id:UID++,kind:'charm',ck,rar:0,il,name:CHARMS[ck].n,uses:chance(.25)?2:1,dur:RI(0,30)};}
 function makeSupport(sk){sk=sk||pick(Object.keys(SUPP));return{id:UID++,kind:'support',sk,rar:1,il:1,name:SUPP[sk].n+' Desteği'};}
 function makeWaystone(tier,rar){const it={id:UID++,kind:'waystone',tier,rar:rar||0,il:20+tier*2,mods:[],unid:false,cor:false,name:'Geçit Taşı · Kademe '+tier};const n=rar===1?RI(1,2):rar===2?RI(3,4):0;for(let i=0;i<n;i++)addRandMod(it);return it;}
-function modText(k,v){const a=AFFK[k];if(a){const t=a.t;return v<0?t.replace('artırılmış','azaltılmış').replace('{v}',fmt(-v)):t.replace('{v}',fmt(v));}
+function modText(k,v){const a=AFFK[k];if(a){const t=a.t;if(typeof v==='string')return t.replace('{v}',v);/* tezgâh listeleri '#' yollar */return v<0?t.replace('artırılmış','azaltılmış').replace('{v}',fmt(-v)):t.replace('{v}',fmt(v));}
  if(SPT[k])return SPT[k].replace('{v}',fmt(v));const w=WMODS.find(x=>x.k===k);if(w)return w.t.replace('{v}',fmt(v));return k+' '+v;}
 function itemValue(it){if(it.kind==='support')return 25;if(it.kind==='charm')return 15;if(it.kind==='waystone')return 30*it.tier;return Math.round([1,4,10,22,30,400][it.rar]*(1+it.il*.25));}
 /* İşçilik, eşya seviyesinden okunur. Kayda, zar havuzuna ve satış değerine yazılmaz. */

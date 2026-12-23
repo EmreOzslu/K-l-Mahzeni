@@ -1950,5 +1950,246 @@
 "giris2"
 ]
 ]
+},
+"hud_tel": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"olc",
+"hudkale",
+"return FERAH.hud(90)"
+],
+[
+"canli"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"kare",
+"once"
+],
+[
+"olc",
+"hud7",
+"return FERAH.hud(120)"
+],
+[
+"kare",
+"sonra"
+]
+]
+},
+"hud_masa": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"olc",
+"hudkale",
+"return FERAH.hud(90)"
+],
+[
+"canli"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"kare",
+"once"
+],
+[
+"olc",
+"hud7",
+"return FERAH.hud(120)"
+],
+[
+"kare",
+"sonra"
+]
+]
+},
+"ruh_tel": {
+"ekran": "tel",
+"sinif": "cadi",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);banner('Zemin çöküyor','kirişe koş');openBoon&&openBoon();"
+],
+[
+"adim",
+12,
+"P.hp=ST.maxHp"
+],
+[
+"kare",
+"ruh"
+],
+[
+"canli"
+],
+[
+"bekle",
+1500
+],
+[
+"kare",
+"ruh2"
+]
+]
+},
+"ruh_masa": {
+"ekran": "masa",
+"sinif": "sovalye",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);banner('Zemin çöküyor','kirişe koş');openBoon&&openBoon();"
+],
+[
+"adim",
+12,
+"P.hp=ST.maxHp"
+],
+[
+"kare",
+"ruh"
+],
+[
+"canli"
+],
+[
+"bekle",
+1500
+],
+[
+"kare",
+"ruh2"
+]
+]
+},
+"ruh_ipad": {
+"ekran": "ipad",
+"sinif": "cadi",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);banner('Zemin çöküyor','kirişe koş');openBoon&&openBoon();"
+],
+[
+"adim",
+12,
+"P.hp=ST.maxHp"
+],
+[
+"kare",
+"ruh"
+],
+[
+"canli"
+],
+[
+"bekle",
+1500
+],
+[
+"kare",
+"ruh2"
+]
+]
 }
 }
