@@ -88730,7 +88730,7 @@ const KIV875=(()=>{
  const TAP={y:[.138,.299,.484],g:[.172,.373,.603]};/* ses875.py yanki() vuruş anları */
 
  /* ---------- ses ---------- */
- const N={a:4,i:4,g:3,y:3},GUC={a:.70,i:.68,g:.86,y:.46},ARA={a:.05,i:.07,g:.5},EN=LOW?4:7,BAS=new WeakMap(),son={},once={},at=new WeakSet(),deg=new WeakSet();let canli=0,kuy=null,sonY=-9;
+ const N={a:4,i:4,g:3,y:3},GUC={a:.76,i:.74,g:.90,y:.76},ARA={a:.05,i:.07,g:.5},EN=LOW?4:7,BAS=new WeakMap(),son={},once={},at=new WeakSet(),deg=new WeakSet();let canli=0,kuy=null,sonY=-9;
  const ad=k=>'hit875'+k;/* "hit" öneki: 89_perf10 bu kayıtları ilk sırada çözer */
  if(acik)for(const k in N)SMPB64[ad(k)]=Array.from({length:N[k]},(_,i)=>`@assets/kivilcim875/${k}${i+1}.mp3`);
  const sesAcik=()=>acik&&SET.ses875!==false&&AU.ctx&&AU.ctx.state==='running'&&AU.m&&SET.sound&&SET.sfxVol>0&&audible10();
@@ -88748,7 +88748,7 @@ const KIV875=(()=>{
    return true;}catch(_){S.hata++;return false;}
  }
  /* yankı: aralıklı atışta tam, seride alçak */
- function yanki(g,hz,yan){if(!hazir('y'))return;const t=AU.ctx.currentTime,q=Math.max(0,Math.min(1,(t-sonY-.3)/.8));if(kuy&&son.g!=null&&t-son.g<.8)return;/* gök gürültüsü kendi yankısını taşır */sonY=t;cal('y',g*(.42+.58*q),hz,yan);}
+ function yanki(g,hz,yan){if(!hazir('y'))return;const t=AU.ctx.currentTime,q=Math.max(0,Math.min(1,(t-sonY-.3)/.8));if(kuy&&son.g!=null&&t-son.g<.8)return;/* gök gürültüsü kendi yankısını taşır */sonY=t;cal('y',g*(.45+.55*q),hz,yan);}
  /* 15_big kusursuz ritimde (aralık .28-.62 sn, yani neredeyse her atışta) genel 'crit' yığınını çalıyordu: kafatası, yumruk, kemik. Cadının oku için o yığın susar, atış biraz parlar */
  let ic=false,ritim=0;
  const yon=e=>{const m=camera.matrixWorld.elements;return Math.max(-.45,Math.min(.45,((e.x-P.x)*m[0]+(e.z-P.z)*m[2])/11));};
