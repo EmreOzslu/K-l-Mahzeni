@@ -11,5 +11,6 @@ Dal: `claude/esya-kale-960`. Emre'nin 23 Aralık'taki 25 önerisinden 19–25.
 | 965 | 19 | Huysuz silah | Büyülü ya da üstü silahla 30 düşman (efsanevide 15) → uyanır, adını söyler. Sol üstte dileği; dokununca silahla konuşma paneli |
 | 966 | 25 | Yanlış duyan kuyu | Kuyu Başı → Dilek fısılda. Üç kat sonra olur: alttan gelenler, kılçık yağmuru, göç, ıslık, post, şıra, buz, dev |
 | 967 | 20 | Duyunu takas et | Kuyu Başı → Duyunu takas et. Renk, ses ya da yön; beş kat güç, sonra duyu geri gelir |
+| 968 | 24 | Kendi tezgâhın | Çarşı'nın önündeki kırmızı çizgili tezgâh (2. kattan sonra). Altı eşya seç, alıcılarla pazarlık et; her inişten sonra bir kez |
 
-**Kapatma** `?c96N=0`; 961 kapanınca kuyudaki üç iş de gider. **Sınama** `node tools/tests/kale961.cjs [olta]`.
+**Kapatma** `?c96N=0`; 961 kapanınca kuyudaki üç iş de gider. **Sınama** `node tools/tests/kale961.cjs [olta|ors|vitray|silah|dilek|duyu|tezgah]`.
