@@ -294,7 +294,7 @@ for(const [prior,next] of heavyRules){
 }
 const drawRules=[
  ["for(let i=0;i<A.length;i++){const im=A[i];im.visible=im.count>0;if(im.count)im.instanceMatrix.needsUpdate=true;}","for(let i=0;i<A.length;i++){const im=A[i];im.visible=im.count>0;ashDrawPrefix(im);}"],
- ["pool.setMatrixAt(pool.count++,bl.matrixWorld);pool.visible=true;pool.instanceMatrix.needsUpdate=true;}}","pool.setMatrixAt(pool.count++,bl.matrixWorld);pool.visible=true;}if(pool)ashDrawPrefix(pool);}"],
+ ["for(const g of G.values())if(g.used){g.pool.visible=true;g.pool.instanceMatrix.needsUpdate=true;}}","for(const g of G.values())if(g.used){g.pool.visible=true;ashDrawPrefix(g.pool);}}"],
  ["s.im.count=n;s.im.instanceMatrix.needsUpdate=true;n0+=n;","s.im.count=n;ashDrawPrefix(s.im);n0+=n;"],
  ["const PFO={on:false,ft:[],el:null,last:performance.now()};","const PFO={on:false,el:null,last:performance.now()};"],
  ["(function loop(){const now=performance.now();const d=now-PFO.last;PFO.last=now;if(MODE==='play'&&d<500){PFO.ft.push(d);if(PFO.ft.length>240)PFO.ft.shift();}if(PFO.on)pfoDraw();requestAnimationFrame(loop);})();","document.addEventListener('visibilitychange',()=>{ashFrameWindow.reset();PFO.last=performance.now();});requestAnimationFrame(function ashPfoLoop(now){const d=now-PFO.last;PFO.last=now;ashFrameWindow.sample(d,Z,!document.hidden,MODE==='play'&&!LOADCARD297.paused());if(PFO.on)pfoDraw();requestAnimationFrame(ashPfoLoop);});"],
@@ -402,7 +402,11 @@ s=patchAtomicLoadout47(s);
 s=patchSearchMenu(s);
 s=patchWellApproach(s);
 s=patchSlotArchiveView(s);
-s=patchWarmWalk(s);
+// P45-03 native warm17 already has one shared walk and restores scissor state.
+const nativeWarmWalk03="lights17();const hid=[],fc=[],kes=renderer.getScissor(new THREE.Vector4()),kesAc=renderer.getScissorTest();\n  try{scene.traverse(o=>{if(o.visible===false&&o!==scene){hid.push(o);o.visible=true;}if(o.frustumCulled&&(o.isMesh||o.isPoints||o.isLine||o.isSprite)){fc.push(o);o.frustumCulled=false;}});";
+const warmWalkCount03=s.split(nativeWarmWalk03).length-1;
+if(warmWalkCount03>1)throw Error('Unexpected native warm17 traversal anchors');
+if(!warmWalkCount03)s=patchWarmWalk(s);
 s=patchEnemyDistance36(s);
 s=patchAllyTargetDistance(s);
 s=patchBridgeWater4(s);

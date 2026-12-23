@@ -1,6 +1,6 @@
 /* ================= GAMEPAD (DualShock 4 / standard mapping) ================= */
 const PAD={on:false,prev:[],idx:-1,focus:-1,aimT:0};
-function padRead11(){try{const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs)if(g&&g.connected&&g.mapping==='standard')return g;for(const g of gs)if(g&&g.connected)return g;}catch(_){}return null;}
+function padRead11(){try{const gs=navigator.getGamepads?navigator.getGamepads():[];let fallback=null;for(const g of gs)if(g&&g.connected){if(g.mapping==='standard')return g;if(!fallback)fallback=g;}return fallback;}catch(_){}return null;}
 const padSlots11=[0,2,3,5,7],padKeys11=['Space','Digit1','Digit2','Digit3','Digit4'];
 function padHeld11(i){return !!(PAD.active&&(i===0?PAD.cross:PAD.prev[padSlots11[i]]));}
 // Clear only controller-owned input; a live keyboard or touch is independent.
@@ -28,8 +28,9 @@ function rumble(strong,weak,ms){const g=padGet();if(!g||SET.rumble===false)retur
 addEventListener('gamepadconnected',e=>{PAD.on=true;auInit();setPadGlyphs(true);msg('Kumanda bağlandı: '+esc((e.gamepad.id||'').split('(')[0].slice(0,40)));rumble(.6,.6,250);});
 addEventListener('gamepaddisconnected',e=>{
  // Read the browser directly: later wrappers may still cache this frame's pad.
- if(PAD.idx===e.gamepad?.index||PAD.active&&!padRead11()){padRelease11();PAD.idx=-1;PAD.id=null;}
- PAD.on=!!padRead11();if(!PAD.on){setPadGlyphs(false);msg('Kumanda ayrıldı');}
+ const g=padRead11();
+ if(PAD.idx===e.gamepad?.index||PAD.active&&!g){padRelease11();PAD.idx=-1;PAD.id=null;}
+ PAD.on=!!g;if(!PAD.on){setPadGlyphs(false);msg('Kumanda ayrıldı');}
 });
 function setPadGlyphs(on){PAD.glyph=on;if(typeof hudLayout==='function')hudLayout();else if(typeof refreshSkillBtns==='function'&&P)refreshSkillBtns();}
 function focusables(){if(PANEL)return $$('#panel button:not([disabled]),#panel [data-node]');for(const id of ['#boonO','#deadO','#createO','#startO'])if(!$(id).classList.contains('hide'))return $$(id+' button:not([disabled]):not(.hide)');return[];}
@@ -45,7 +46,7 @@ function padDir(dx,dy){const L=focusables();if(!L.length)return;if(!PFE||!L.incl
  const r0=PFE.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;let best=null,bs=1e9;
  for(const b of L){if(b===PFE)continue;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;const along=x*dx+y*dy;if(along<4)continue;const perp=Math.abs(x*dy-y*dx);const s=along+perp*2.2;if(s<bs){bs=s;best=b;}}
  if(best)padMark(best);else rumble(.15,.1,40);}
-function padBar(b){let el=$('#padbar');if(!el){el=document.createElement('div');el.id='padbar';document.body.appendChild(el);}el.classList.remove('on');return;
+function padBar(b){let el=$('#padbar');if(!el){el=document.createElement('div');el.id='padbar';document.body.appendChild(el);}if(el.classList.contains('on'))el.classList.remove('on');return;
  const it=SEL&&SEL.it;let acts=['<span><b>✕</b>Seç</span>'];if(PANEL==='inv'){if(b&&b.dataset.i!=null&&it){acts.push('<span><b>□</b>'+(it.kind==='gear'?'Kuşan':'Kullan')+'</span>','<span><b>△</b>Sat</span>');}else acts.push('<span><b>□</b>Akıllı kuşan</span>','<span><b>△</b>Gereksizi sat</span>');}
  acts.push('<span><b>L1 R1</b>Sekme</span>','<span><b>L2 R2</b>Panel</span>','<span><b>R3</b>Kaydır</span>','<span><b>○</b>Geri</span>');el.innerHTML=acts.join('');el.classList.add('on');}
 // A hidden-but-connected button from the last menu must not receive selection.

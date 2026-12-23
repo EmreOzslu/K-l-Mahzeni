@@ -447,7 +447,7 @@ return out;
 }
 
  // Lightweight descriptors at open; geometry is created only for the selected model.
- let shelf;
+ let shelf,lookup,witchLegacy;
  function catalog(){
   if(!shelf){
    const format=(rows,cls)=>Object.freeze(rows.map(e=>Object.freeze({...e,cls,make:()=>{const g=KMART538.finish(e.make(),cls,e.tier);g.userData.kmTextured538=true;return g;}})).concat(KMART538.list(cls)));
@@ -456,13 +456,18 @@ return out;
   return shelf;
  }
  const ref={skeleton:{bones:['spine_01','spine_02','spine_03','head','upperarm_l','upperarm_r'].map(name=>({name}))}};
- function oldItem(id){
+ function oldDesign(id){
   const q=/^old-(sovalye|cadi)-(armor|helm|weapon)-(10|20|30|40|50|60|70|80|90|100)-([0-4])$/.exec(id);
   if(!q)return null;
   const [,cls,kind,l,f]=q,L=Number(l),F=Number(f);
-  const d=cls==='sovalye'?OCAK451.at(kind,L/10,F):CADI452.registry.find(e=>e.slot===kind&&e.il===L&&e.f===F);
-  if(!d)return null;
-  return {id,cls,kind,name:d.name,tier:L/10,legacy:true,make(){
+  if(cls==='sovalye')return OCAK451.at(kind,L/10,F)||null;
+  if(!witchLegacy){witchLegacy=new Map();for(const e of CADI452.registry){const k=e.slot+'-'+e.il+'-'+e.f;if(!witchLegacy.has(k))witchLegacy.set(k,e);}}
+  return witchLegacy.get(kind+'-'+L+'-'+F)||null;
+ }
+ function oldItem(id){
+  const d=oldDesign(id);if(!d)return null;
+  const cls=d.cls,kind=d.slot;
+  return {id,cls,kind,name:d.name,tier:(d.level||d.il)/10,legacy:true,make(){
    const geometry=cls==='sovalye'?OCAK451.build(d,3,ref,GEAR223.rows.sovalye,'sword'):CADI452.preview(d,3,ref);
    if(!geometry)throw Error('Catalog geometry');
    geometry.deleteAttribute('skinIndex');geometry.deleteAttribute('skinWeight');
@@ -473,11 +478,15 @@ return out;
    g.add(mesh);return g;
   }};
  }
- function list(cls){return catalog()[cls]||[];}
+ // Valid classes own immutable ordered descriptors. Unknown/prototype keys do not initialize the shelf.
+ function list(cls){return cls==='sovalye'||cls==='cadi'?catalog()[cls]:[];}
  function get(id){
   if(typeof id!=='string')return null;
   if(id.startsWith('old-'))return oldItem(id);
-  return list(id.startsWith('knight-')||id.startsWith('sovalye-')?'sovalye':'cadi').find(e=>e.id===id)||null;
+  const cls=id.startsWith('knight-')||id.startsWith('sovalye-')?'sovalye':'cadi';
+  if(!lookup)lookup=new Map();
+  if(!lookup.has(cls)){const index=new Map();for(const e of list(cls))if(!index.has(e.id))index.set(e.id,e);lookup.set(cls,index);}
+  return lookup.get(cls).get(id)||null;
  }
  function dispose(g,shared){
   const geometries=new Set(),materials=new Set();
@@ -539,5 +548,5 @@ return out;
   paint();
   return ()=>{prev.onclick=next.onclick=null;canvas.remove();controls.remove();};
  }
- return Object.freeze({list,get,show,canShow:id=>!!get(id)});
+ return Object.freeze({list,get,show,canShow:id=>typeof id==='string'&&!!(id.startsWith('old-')?oldDesign(id):get(id))});
 })();
