@@ -752,7 +752,7 @@
 | `x/734_pazar.js` | 734 · V9-B24 · Pazar: oyuncular arası ilan. Hesap gerekir; işlem Firestore'da bölünmez (tek commit, koşullu yazma). | 10 |
 | `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 11 |
 | `x/736_diyar_muzigi.js` | 736 · V9-B26 · Diyar müziği: beş diyarın kendi tonu ve temposu, her birinde üç katman (sakin, gerilim, dövüş); Vorh, bölüm muhafızı ve lordlar için ayrı tema. | 5 |
-| `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 7 |
+| `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 8 |
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 464 |
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 12 |
 | `x/740_combat.js` | AshEngine · combat direction. Visual poses only, before equipment sampling. | 17 |
@@ -888,3 +888,4 @@
 | `x/998_ferah_sahne.js` | 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok). | 2 |
 | `x/1005_perf45_ses.js` | 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme. | 0 |
 | `x/1010_kalabalik.js` | 1010 · Kalabalıkta işlemci yükü (V10-A1). Görüntü ve oynanış değişmez; yalnız aynı sonucu veren gereksiz iş kalkar. | 3 |
+| `x/1011_toplu_govde.js` | 1011 · Sıradan düşmanı toplu çizme (V10-A3). 760 gövdesi ve 708 dış hattı tür başına birer çizim: 60 düşmanda ~120 yerine tür sayısının iki katı. | 8 |
