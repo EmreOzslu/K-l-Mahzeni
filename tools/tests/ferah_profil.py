@@ -77,9 +77,35 @@ with sync_playwright() as p:
         return sure*1000/bol
     CL='sovalye';ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{CL}','QA',0),true);1");bekleKat("!!P?.rig&&MODE==='play'")
     ev("FGOV.grace=Infinity;ON.add('die',()=>true,9999,'qa');P.lvl=12;calcStats();P.atl7={};for(let i=0;i<20;i++)P.atl7[i]='katedral';1")
+    ev('renderer.debug.checkShaderErrors=false;1')#oyunda da kapalı; yalnız otomasyonda açıktı, ölçümü şişiriyordu
     GRUP="""window.__grup=()=>{const G={},ad=o=>{let x=o;while(x){if(x.name&&!/^(Scene|scene|mesh|Mesh|Object|RootNode|node)/.test(x.name))return x.name.slice(0,22);x=x.parent;}return (o.isInstancedMesh?'inst:':'')+(o.material?.type||'')+':'+(o.geometry?.type||'')+(o.material?.transparent?':saydam':'');};
      scene.traverseVisible(o=>{if((o.isMesh||o.isPoints||o.isSprite||o.isLine)&&o.layers.test(camera.layers))(G[ad(o)]=G[ad(o)]||[]).push(o);});return G;};
     window.__ren=n=>{const g=renderer.getContext(),b=new Uint8Array(4),t=[];for(let i=0;i<n;i++){const a=performance.now0();render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);t.push(performance.now0()-a);}t.sort((a,b)=>a-b);return t[n>>1];};1"""
+    if os.getenv('KM_TANI'):
+        k=int(AD.split(',')[0]);STK="const yer=()=>{const L=(new Error().stack||'').split('\\n').slice(3,7).map(x=>{const m=/:(\\d+):(\\d+)\\)?$/.exec(x);return m?+m[1]:0});return L.join(',')};"
+        def cev(o):
+            r={}
+            for a,n in o.items():
+                L=[]
+                for q in a.split(','):
+                    q=int(q)-1;i=bisect.bisect_right(ks,q)-1;L.append(HAR[i][1][:-3]+':'+str(q-ks[i]+1) if q>=ks[0] else '-')
+                r[' < '.join(L)]=n
+            return sorted(r.items(),key=lambda a:-(a[1] if not isinstance(a[1],list) else a[1][0]))[:30]
+        pg.evaluate("()=>{"+STK+"window.__gid={};const g=CanvasRenderingContext2D.prototype.getImageData;CanvasRenderingContext2D.prototype.getImageData=function(x,y,w,h){const t=performance.now0(),r=g.apply(this,arguments),k=yer();const a=__gid[k]=__gid[k]||[0,0,''];a[0]+=performance.now0()-t;a[1]++;a[2]=w+'x'+h;return r;};window.__sh={};const L=WebGL2RenderingContext.prototype.linkProgram;window.__lk=0;WebGL2RenderingContext.prototype.linkProgram=function(p){window.__lk++;return L.apply(this,arguments)};}")
+        ev(f"enterFloor({k},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={k}\")&&{W}",timeout=170000);pg.wait_for_timeout(1500)
+        print('EVRE',k,json.dumps(ev("(()=>{const S=AKICI754.S;return [S.toplam,S.asama]})()")),'link',ev('__lk'),flush=True)
+        print('GID',json.dumps(cev(pg.evaluate('()=>__gid'))),flush=True)
+        print('PROG',json.dumps(ev("""(()=>{const P={},L=renderer.info.programs;for(const p of L){const n=p.name;P[n]=(P[n]||0)+1}
+          const F={};const C=L.filter(p=>p.cacheKey).map(p=>p.cacheKey.split(','));const es={};for(const p of L){const c=p.cacheKey.split(',');const son=c.slice(-3).join(',');const k=p.name+'#'+c.slice(-1)[0].slice(0,90);es[k]=(es[k]||0)+1}
+          return [L.length,P,Object.entries(es).sort((a,b)=>b[1]-a[1]).slice(0,45)]})()"""),ensure_ascii=False)[:9000],flush=True)
+        print('ANAHTAR',json.dumps(ev("""(()=>{const L=renderer.info.programs,m={};for(const p of L){const c=p.cacheKey;(m[p.name]=m[p.name]||[]).push(c.length>900?c.slice(0,60)+'…'+c.slice(-700):c)}const o={};for(const k in m)o[k]=m[k].slice(0,14);return [o.MeshLambertMaterial,o.MeshStandardMaterial,o.MeshBasicMaterial,o.MeshPhongMaterial]})()"""),ensure_ascii=False)[:30000],flush=True)
+        sanal();ev("adim(20,()=>{temiz();tam()});1")
+        pg.evaluate("()=>{"+STK+"window.__qs={};for(const [o,f] of [[Document.prototype,'querySelector'],[Element.prototype,'querySelector'],[Document.prototype,'querySelectorAll'],[Element.prototype,'querySelectorAll'],[Element.prototype,'getClientRects'],[Element.prototype,'getBoundingClientRect']]){const g=o[f];o[f]=function(){const k=yer();__qs[k]=(__qs[k]||0)+1;return g.apply(this,arguments)}}const D=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'offsetWidth');Object.defineProperty(HTMLElement.prototype,'offsetWidth',{get(){const k=yer();__qs[k]=(__qs[k]||0)+1;return D.get.call(this)}});}")
+        ev("adim(120,()=>{P.hp=ST.maxHp});1");print('QS/120 kare',json.dumps(cev(pg.evaluate('()=>__qs')),ensure_ascii=False),flush=True);canli()
+        for i in range(5):
+            f2=[2,k][i%2];ev(f"enterFloor({f2},{40+i%2});1");bekleKat(f"Z?.kind==='dungeon'&&Z.floor==={f2}");print('LINK',i,ev('__lk'),ev("AKICI754.S.toplam"),flush=True)
+        print('SAHNE',json.dumps(ev("(()=>{const c={};for(const o of scene.children){const g=o.geometry,m=o.material;const k=[o.type,o.name,g&&g.type,g&&g.attributes.position&&g.attributes.position.count,m&&m.type,m&&m.color&&m.color.getHexString(),o.visible,Object.keys(o.userData).join('/'),o.renderOrder,o.children.length].join('|');c[k]=(c[k]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,60)})()"),ensure_ascii=False),flush=True)
+        b.close();sys.exit()
     for kat in AD.split(','):
         kat=int(kat);R=[]
         def gir():
