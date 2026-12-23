@@ -55,7 +55,7 @@ const GUN959=(()=>{
   record(p);const rows=list(p),root=body.querySelector('.diary959');if(!root||root.dataset.mounted959)return;
   root.dataset.mounted959='1';
   root.append(el('h3','',tr('GELİŞİM GÜNLÜĞÜ','PROGRESSION JOURNAL')+' · '+rows.length));
-  root.append(el('p','diaNote959',tr('Bu cihazda gözlenen gerçek seviye, kat, kuşanılan eşya ve anlık karakter değerleri. Geçici etkiler değerleri değiştirebilir. Son 30 kayıt.','Observed level, floor, equipment and live character values on this device. Temporary effects can change values. Last 30 entries.')));
+  root.append(el('p','diaNote959',tr('Seviyen, katın, eşyaların ve değerlerin bu cihazda tutulur. Son 30 kayıt. Geçici etkiler de değerlere yansır.','Your level, floor, gear and stats, kept on this device. Last 30 entries. Temporary effects show in the values too.')));
   const pane=el('div','diaList959');root.append(pane);
   for(let i=rows.length-1;i>=0;i--){
    const x=rows[i],old=rows[i-1],card=el('article','diaCard959'),top=el('header');
@@ -67,7 +67,7 @@ const GUN959=(()=>{
     h.append(el('small','',tr(...labels[k])),el('b','',String(val)));if(diff)h.append(el('em',diff<0?'loss959':'',(diff>0?'+':'')+diff));box.append(h);
    }card.append(box);pane.append(card);
   }
-  if(!rows.length)pane.append(el('p','diaNote959',tr('Henüz ölçülmüş kayıt yok.','No observed record yet.')));
+  if(!rows.length)pane.append(el('p','diaNote959',tr('Henüz kayıt yok.','No entries yet.')));
  }
  if(typeof XP!=='undefined')XP.diary959={t:'Gelişim Günlüğü',html(){return '<section class="diary959"></section>';},bind:show};
  function mount(){
