@@ -1,0 +1,21 @@
+/* 770 · Can uyarısı ve yönlü vuruş. Yalnız opacity/transform oynar; ekranın ortası hep açık kalır. */
+html.d770 body #lowhp,html.d770 body #lo628{display:none!important}
+#can770,#vur770{position:fixed;pointer-events:none;opacity:0}
+#can770{inset:0;z-index:1;transition:opacity .35s;background:radial-gradient(ellipse 72% 76% at 50% 48%,transparent 62%,rgba(96,8,6,.42) 84%,rgba(58,2,4,.86) 100%)}
+#can770>i{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 64% 66% at 50% 48%,transparent 60%,rgba(190,22,12,.55) 82%,rgba(120,4,6,.95) 100%)}
+#can770.gir{animation:gir770 .5s ease-out 1}
+html[data-can="2"] #can770>i{animation:kritik770 .78s ease-in-out infinite}
+@keyframes gir770{0%{transform:scale(1.18)}100%{transform:none}}
+@keyframes kritik770{0%,100%{opacity:.42}14%{opacity:1}30%{opacity:.6}42%{opacity:.92}}
+#vur770{left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:1;background:radial-gradient(circle,transparent 27%,rgba(170,16,10,.5) 44%,transparent 52%)}
+#vur770.y{transform:rotate(var(--a));background:radial-gradient(ellipse 34% 17% at 50% 79%,rgba(206,26,14,.95),rgba(150,10,8,.45) 55%,transparent 100%)}
+#vur770.f{animation:vur770 .34s ease-out 1}
+@keyframes vur770{0%{opacity:var(--g)}30%{opacity:var(--g)}100%{opacity:0}}
+/* can göstergesi: iki kademe renkle değil biçimle de ayrılır */
+html[data-can="1"] body #hud #hgm #mbH{box-shadow:0 0 0 1px #d9603a,0 0 9px rgba(214,70,36,.75)}
+html[data-can="2"] body #hud #hgm #mbH{box-shadow:0 0 0 2px #ffe3c0,0 0 16px 3px rgba(255,46,20,.95);animation:bar770 .78s ease-in-out infinite}
+html[data-can="1"] body #oH{box-shadow:0 0 14px rgba(214,70,36,.8)}
+html[data-can="2"] body #oH{box-shadow:0 0 0 2px #ffe3c0,0 0 24px 5px rgba(255,46,20,.95)}
+@keyframes bar770{0%,100%{transform:scale(1)}14%{transform:scale(1.07,1.22)}42%{transform:scale(1.03,1.1)}}
+html.az770 #can770,html.az770 #can770>i,html.az770 #vur770,html.az770 body #hud #hgm #mbH{animation:none!important}
+html.az770[data-can="2"] #can770>i{opacity:.85}

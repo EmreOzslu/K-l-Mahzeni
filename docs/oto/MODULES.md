@@ -745,3 +745,8 @@
 | `x/761_portre_yaratik.js` | 761 · Bestiyar portrelerinden insansı düşman tarifleri (760 yontusu). Ölçüler dinlenme pozunda: kollar sarkık, metre; −x bakana göre sol. | 110 |
 | `x/762_portre_hayvan.js` | 762 · Bestiyar portrelerinden dört ayaklı ve sürüngen tarifleri (760). Ölçüler gövde uzayında; bacak eklemleri 103_dort iskeletinden okunur. | 38 |
 | `x/763_portre_patron.js` | 763 · Yedi patronun bestiyar portresinden yontulan gövdesi (760). Ölçü ve yön kuralları 761 ile aynı; patronlar daha sık örgülü. | 24 |
+| `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 5 |
+| `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 3 |
+| `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 6 |
+| `x/773_beceri_dili.js` | 773 · Beceri dili (Emre, 23 Ara 2026: "skillerin anlamı ve etkisi tarzı daha büyük olmalı buna iyi çalış") | 20 |
+| `x/774_dovus_ses.js` | 774 · Cadının temel saldırısı için ağır ses (Emre, 23 Ara 2026: "büyücünün temel saldırsının sesi oyuncak gibi geliyor daha güçlü bir ses seçer misin?") | 3 |

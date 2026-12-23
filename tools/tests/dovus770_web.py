@@ -93,5 +93,28 @@ with sync_playwright() as p:
                     ev(f"adim({n},()=>{{tut();temiz();}})");t+=n;K.append((f'{s} {t*.033:.2f}',kare()))
                 levha('beceri_'+s,K,3,600,60);print('beceri',s,'fx',ev('fxl.length'),flush=True)
             except Exception as e: ok('beceri '+s,False,str(e)[:300])
+    KAL=f"""__tohum(4242);tam();P.load={json.dumps(LOAD)};P.x=orta[0];P.z=orta[1];const M=[...new Set(ACTS[Z.act].mobs)].slice(0,5);for(let i=0;i<11;i++){{const a=i*.571+.2,d=3+(i%3)*1.3,q=freeSpot(Z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);const e=dogur(M[i%M.length],q.x-P.x,q.z-P.z,{{ag:1,can:60,rar:i===4?2:i===8?1:0}});if(e)e.cd=.3+i*.15;}}adim(4);"""
+    if MOD=='kural':
+        ev("SET.autoPot=false;1")
+        r=fn("bos();tam();P.x=orta[0];P.z=orta[1];const e=dogur([...new Set(ACTS[Z.act].mobs)][0],3,0,{ag:1,don:1,can:500});adim(8,()=>{tut();temiz();});P.hp=ST.maxHp*.5;P.mp=ST.maxMp*.2;const h0=P.hp,m0=P.mp;adim(606,()=>{tut();temiz();});const h1=P.hp,m1=P.mp;bos();const T0=T;let th=0,tm=0,g=P.hp,m=P.mp;adim(400,()=>{temiz();if(!th&&P.hp>g+.01)th=T-T0;if(!tm&&P.mp>m+.01)tm=T-T0;});return{maks:[ST.maxHp,ST.maxMp],can20sn:+(h1-h0).toFixed(2),mana20sn:+(m1-m0).toFixed(2),canBasla:+th.toFixed(2),manaBasla:+tm.toFixed(2),can13:+((P.hp-h1)/ST.maxHp).toFixed(3),mana13:+((P.mp-m1)/ST.maxMp).toFixed(3)}")
+        print('DOLMA',AD,json.dumps(r),flush=True);ok('dövüşte dolmuyor',r['can20sn']<.01 and r['mana20sn']<.01);ok('5 sn sonra başlıyor',4.7<=r['canBasla']<=5.6 and 4.7<=r['manaBasla']<=5.6,str((r['canBasla'],r['manaBasla'])))
+        r=fn("bos();tam();const e=dogur([...new Set(ACTS[Z.act].mobs)][0],2,0,{ag:1,don:1,can:500});P.hp=ST.maxHp*.5;adim(30,()=>{tut();temiz();});const a=P.hp;ST.leech=(ST.leech||0)+10;P.load=['%s',null,null,null,null];P.face=Math.PI/2;adim(60,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});const b=P.hp;calcStats();const g=ST.mregen;const eski=S=>S;return{emme:+(b-a).toFixed(2),dovuste:DVS770.dovuste()}"%LOAD[0])
+        print('EMME',AD,json.dumps(r),flush=True);ok('can emme dövüşte çalışıyor',r['emme']>0,str(r['emme']))
+        lv=[];
+        for f0 in (.61,.59,.40,.21,.19):
+            q=fn(f"bos();tam();dogur([...new Set(ACTS[Z.act].mobs)][0],3,0,{{ag:1,don:1,can:500}});adim(4,()=>{{tut();temiz();}});P.hp=ST.maxHp*{f0};adim(12,()=>{{tut();temiz();}});return[document.documentElement.dataset.can||'0',+(P.hp/ST.maxHp).toFixed(3)]")
+            lv.append(q[0]);pg.wait_for_timeout(500);K=kare();levha(f'can_{int(f0*100)}',[(f'can %{int(f0*100)}',K)],1,915,72)
+        print('KADEME',AD,lv,flush=True);ok('kademeler',lv==['0','1','1','1','2'],str(lv))
+        # nereden çıkıyor: uç ile göğüs arası, ilk çizilen kare
+        if CLS=='cadi':
+            q=fn("bos();tam();P.load=['c_kivilcim','c_atestopu',null,null,null];P.face=Math.PI/2;const L=[];for(const i of[0,1]){P.mp=ST.maxMp;P.busy=0;useSkill(i);for(let k=0;k<24;k++){adim(1,()=>temiz());render();const p=PROJ.find(p=>p.own==='p');if(p){const u=UC771.al();L.push({b:P.load[i],mermi:[p.m.position.x-P.x,p.m.position.y,p.m.position.z-P.z].map(x=>+x.toFixed(2)),uc:u&&[u.x-P.x,u.y,u.z-P.z].map(x=>+x.toFixed(2))});break;}}adim(40,()=>temiz());}return L")
+            print('ÇIKIŞ',AD,json.dumps(q),flush=True)
+        # mana kilidi: 60 sn hiç iksirsiz, gerçek bedelle dönüşümlü beceri
+        r=fn(KAL+"let kilit=0,n=0,ucuz=Math.min(...P.load.slice(1).filter(Boolean).map(k=>SKILLS[k].cost)),c=[0,0,0,0,0],say=0,h=0;SKILLS&&1;const oh=P.hp;let sif=0;adim(1818,i=>{temiz();P.hp=ST.maxHp;n++;if(P.mp<ucuz)kilit++;if(P.busy<=0&&!P.whirl&&!P.pend){let ok=false;for(let k=1;k<5&&!ok;k++){const j=1+(say+k)%4;const m=P.mp;if(P.mp>=SKILLS[P.load[j]].cost&&useSkill(j)){ok=true;c[j]++;say=j;}}if(!ok&&useSkill(0))c[0]++;}for(const e of Z.enemies)if(e.hp<e.max*.3)e.hp=e.max;});return{kilitOran:+(kilit/n).toFixed(3),atis:c,ucuz,maksMana:ST.maxMp,sonMana:+P.mp.toFixed(0),dolma:+ST.mregen.toFixed(2)}")
+        print('MANA60',AD,json.dumps(r),flush=True)
+    if MOD=='hiz':
+        r=fn(KAL+"""window.sira=0;const J=[],C=[],D=[],K=[];for(let i=0;i<150;i++){temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const t0=performance.now0();adim(1,()=>{if(P.busy<=0&&!P.whirl&&!P.pend){useSkill([0,1,2,3,4][sira++%5]);}});const t1=performance.now0();render();renderer.getContext().finish();const t2=performance.now0();J.push(t1-t0);C.push(t2-t1);D.push(renderer.info.render.calls);K.push(typeof DIL773!=='undefined'?DIL773.CANLI.length:0);}
+         const o=(a,q)=>+a.slice().sort((x,y)=>x-y)[Math.floor(a.length*q)].toFixed(2);return{js:[o(J,.5),o(J,.95)],cizim:[o(C,.5),o(C,.95)],cagri:[o(D,.5),o(D,.95)],isaret:[o(K,.5),o(K,.95)],prog:renderer.info.programs.length,geo:renderer.info.memory.geometries}""")
+        print('HIZ',AD,json.dumps(r),flush=True)
     ok('JS hatası yok',not js,str(js[:4]));b.close()
 print('dovus770:','SORUN '+', '.join(hata) if hata else 'temiz');sys.exit(1 if hata else 0)
