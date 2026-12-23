@@ -1,0 +1,3 @@
+/* 807 · Son darbe: patronun düştüğü an ekranda yalnız sahne kalır */
+html body.sd807.sd807.sd807>:not(#wrap):not(canvas):not(script):not(style),html body.sd807.sd807.sd807 #wrap>:not(canvas){visibility:hidden!important;opacity:0!important}
+html body.sd807.sd807.sd807 :is(#dlg,#hud,#msgs,#info,#banner,#ctx,#labels) *{visibility:hidden!important}

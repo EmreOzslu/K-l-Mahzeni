@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-23
-madde: **Atlas pasif ağacı ve Waystone kulesi:** harita sıklığı, ödül, çevreye yayılan modifiyer
