@@ -60,10 +60,16 @@ with sync_playwright() as p:
         u=ev("(()=>{"+js2+";kamZ();render();return renderer.domElement.toDataURL('image/jpeg',.95)})()")
         return base64.b64decode(u.split(',',1)[1])
     def boy(w,h):
-        if not E[3]: pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(400);ev('try{resize()}catch(e){}1')
+        if E[3]: return
+        pg.set_viewport_size({'width':w,'height':h});ev('try{resize()}catch(e){}1')
+        for _ in range(40):
+            if ev('renderer.domElement.clientWidth')==w and ev('renderer.domElement.width')>=w*.99: break
+            pg.wait_for_timeout(250);ev('try{resize();renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);composer&&composer.setPixelRatio&&composer.setPixelRatio(1);composer&&composer.setSize(innerWidth,innerHeight)}catch(e){}1')
+        else: print('BOY',w,h,ev('[renderer.domElement.width,renderer.domElement.clientWidth]'),flush=True)
     def sanal():
-        ev('window.__dur=1,1');pg.wait_for_timeout(500);ev(KUR);ev(LIB);boy(E[0],E[1]);ev('__vt=Math.max(performance.now0(),last||0)+50;last=__vt;try{HS=0;SLOW=0}catch(e){}1')
-    def canli(): boy(960,540);ev('window.__dur=0;window.__vt=null;requestAnimationFrame(loop);1')
+        boy(E[0],E[1]);pg.wait_for_timeout(600)
+        ev('window.__dur=1,1');pg.wait_for_timeout(400);ev(KUR);ev(LIB);ev('__vt=Math.max(performance.now0(),last||0)+50;last=__vt;try{HS=0;SLOW=0}catch(e){}1')
+    def canli(): ev('window.gz=0;window.__dur=0;window.__vt=null;requestAnimationFrame(loop);1');boy(960,540)
     def bekleKat(s):
         pg.wait_for_function("()=>__ev(%s)&&%s"%(json.dumps(s),W),timeout=150000);pg.wait_for_timeout(S.get('dur',2500))
     for a in S['adimlar']:
@@ -112,7 +118,7 @@ with sync_playwright() as p:
             print('✘ ADIM',a[:2],str(e)[:500],flush=True);hata.append(str(a[:2]))
             try: pg.screenshot(path=f'{OUT}/{AD}_hata.jpg',type='jpeg',quality=50);v=base64.b64encode(open(f'{OUT}/{AD}_hata.jpg','rb').read()).decode();[print(f'@@{AD}_hata@@{v[k:k+6000]}',flush=True) for k in range(0,len(v),6000)]
             except Exception: pass
-            if i in('basla','kat','kasaba'): break
+            if i in('basla','kat','kasaba','olay','sanal'): break
         print('·',i,str(a[1])[:40] if len(a)>1 else '',f'{time.time()-t:.1f}s',flush=True)
     for x in dict.fromkeys(js): print('JS',x,flush=True)
     if eks: print('404',sorted(eks)[:20],flush=True)
