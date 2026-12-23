@@ -346,7 +346,8 @@
         "src/js/x/233_npc_diyalog.js",
         "tools/tests/p45_05_dialogue.cjs",
         "tools/tests/p45_05_dialogue_web.py",
-        "docs/qa/p45-05-dialogue.md"
+        "docs/qa/p45-05-dialogue.md",
+        "src/js/x/738_ses_ve_dil.js"
       ]
     },
     "P45-05-GEN": {
