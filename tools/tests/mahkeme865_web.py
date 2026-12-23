@@ -8,7 +8,7 @@ MOD=A('mod','kare')
 import atexit;atexit.register(lambda:print('JSH',json.dumps(js[:6],ensure_ascii=False)[:3000],flush=True))
 HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(MAH865.yeni(),{n:86,c:{[P.load[1]]:41,[P.load[2]]:17,[P.load[3]]:6},t:{archer:[31,'fire'],zombie:[22,'phys'],caster:[14,'cold'],hound:[9,'fire']},e:{phys:26,fire:48,cold:12,light:0},uz:58,yk:12,pu:3,ik:7,ta:2,ya:23,zn:6,mn:.12,y:{t:'brute',n:'Kabuklu Velda',f:5,g:210,e:'fire'}}),ara:9,no:%d};calcStats();return 1})()"""
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
-SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){adim(1);if(SAH866.S.raf){CAM7.zone=Z;CAM7.z+=(-1.5-CAM7.z)*.1;SAH866.kare(.033);}}};"
+SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){if(!P.dead&&MAH865.S.J)P.hp=ST.maxHp;adim(1);if(SAH866.S.raf){CAM7.zone=Z;CAM7.z+=(-1.5-CAM7.z)*.1;SAH866.kare(.033);}}};"
 def bas(s):
     v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);const a0=MAH865.S.J&&MAH865.S.J.adim;__vt+=400;b.click();return 'ok '+a0+'>'+(MAH865.S.J&&MAH865.S.J.adim)+' → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
@@ -19,12 +19,13 @@ def bekle_kur():
     print('ODA',oda(),flush=True)
     for _ in range(7):
         d=dur()
-        if d['haz'] or not d['sah']: return d
+        if d['haz']: return d
+        if not d['sah']: break
         fn(SK+"P.hp=ST.maxHp;sk(20);return 1")
     d=dur()
-    if not d['haz']: print('KAYIP',fn("return JSON.stringify([P.dead,Z.kind,Z.floor,P.x,P.z,!!MAH865.S.J,MAH865.S.t])"),flush=True)
+    if not d['haz']: print('KAYIP',fn("return JSON.stringify([P.dead,P.hp,Z.kind,Z.floor,Z.seed,Z.name,P.x,P.z,MAH865.S.J&&[MAH865.S.J.bit,MAH865.S.J.s,MAH865.S.J.z===Z,MAH865.S.J.x,MAH865.S.J.zz],MAH865.S.t,SAH866.S.c])"),flush=True)
     return d
-def tikla_it(): fn("const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1");print('ACT',fn("return [MAH865.S.J.haz,BOON_OPEN,(document.querySelector('#rcO')?.innerText||'').slice(0,60)]"),flush=True)
+def tikla_it(): fn("for(const e of Z.enemies)if(!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<22){e.dead=9;e.rig.root.visible=false;}const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1");print('ACT',fn("return [MAH865.S.J.haz,BOON_OPEN,(document.querySelector('#rcO')?.innerText||'').slice(0,60)]"),flush=True)
 if MOD=='kare':
     kat=katlar[0];hazirla();ev(f"enterFloor({kat},{A('tohum','11')});1")
     pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=120000);pg.wait_for_timeout(600);dondur();ev("tam();1")

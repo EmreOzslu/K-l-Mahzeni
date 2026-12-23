@@ -119,7 +119,7 @@ const MAH865=(()=>{
   else{muhurle({k:[J.k],yargic:1});soz=T('Cübbemi tutun.','Somebody hold my robe.');}
   ac_(satir(J.j.n+' · '+T('hüküm','verdict'),soz,s===2?T('Silahını çek','Draw your weapon'):T('Mahkemeden çık','Leave the court')),o=>o.querySelector('[data-n]').onclick=()=>{kapat();son(J);});}
  function son(J){if(J.sn)return;J.sn=1;const x=J.x,z=J.zz;if(J.s===1&&J.ok){const p=SAH866.tanik(J.W.findIndex(q=>q.yalan));CAD418.fixed(makeGear(Z.alvl+1,2),p.x,p.z,true);}
-  if(J.s===2){const p=freeSpot(Z,x,z-1.2*J.ol),e=spawnEnemy(Z,J.j.t,p.x,p.z,2,{aggro:1,hpMul:1.5,summon:1});if(e){e.name=T('Yargıç ','Judge ')+J.j.n;e.champ=e.name;e.dmg*=1.1;J.yar=e;e.yar865=1;sfx('summon');shake(.3);}else kaldir();}
+  if(J.s===2){const p=freeSpot(Z,x,z-1.2*J.ol),e=spawnEnemy(Z,J.j.t,p.x,p.z,2,{aggro:1,hpMul:2.6,summon:1});if(e){e.name=T('Yargıç ','Judge ')+J.j.n;e.champ=e.name;e.dmg*=1.1;J.yar=e;e.yar865=1;sfx('summon');shake(.3);}else kaldir();}
   SAH866.coz(J.s===2?1.6:.5);save();}
  function yargicDustu(e){const J=S.J;J.yar=null;const m=K();if(m.ban&&m.ban.yargic)kaldir();CAD418.fixed(makeGear(Z.alvl+2,3),e.x,e.z,true);dropGold(Math.round(140*(1+Z.alvl*.5)),e.x+.6,e.z+.4);after(.8,()=>msg(`<i style="color:#cbbf9f">${T('Kürsü boş kaldı. Bir sonraki ölü oturacak.','The bench stands empty. The next to die will sit.')}</i>`));}
  function giyap(){const J=S.J;if(!J||J.bit)return;J.bit=1;J.s=3;J.sn=1;if(J.it)J.it.used=true;if(J.lb)J.lb.t=J.lb.sub='';muhurle({k:[J.k]});banner(T('Gıyabında hüküm','Judged in absence'),T(`${ad(J.k)} bu kat yasak`,`${ad(J.k)} is forbidden on this floor`));if(typeof SAH866!=='undefined'){SAH866.ses('hukum');SAH866.coz(0);}}
