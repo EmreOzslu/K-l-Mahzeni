@@ -8,7 +8,7 @@ MOD=A('mod','kare')
 import atexit;atexit.register(lambda:print('JSH',json.dumps(js[:6],ensure_ascii=False)[:3000],flush=True))
 HAZ="""(()=>{const r=MAH865.K().r,L=P.load;P.load=%s;P.mah865={r:Object.assign(MAH865.yeni(),{n:86,c:{[P.load[1]]:41,[P.load[2]]:17,[P.load[3]]:6},t:{archer:[31,'fire'],zombie:[22,'phys'],caster:[14,'cold'],hound:[9,'fire']},e:{phys:26,fire:48,cold:12,light:0},uz:58,yk:12,pu:3,ik:7,ta:2,ya:23,zn:6,mn:.12,y:{t:'brute',n:'Kabuklu Velda',f:5,g:210,e:'fire'}}),ara:9,no:%d};calcStats();return 1})()"""
 def hazirla(no=1): ev(HAZ%(json.dumps(LOAD),no))
-SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){if(!P.dead&&MAH865.S.J)P.hp=ST.maxHp;adim(1);if(SAH866.S.raf){CAM7.zone=Z;CAM7.z+=(-1.5-CAM7.z)*.1;SAH866.kare(.033);}}};"
+SK="const sk=(n,ciz)=>{for(let i=0;i<n;i++){if(!P.dead&&MAH865.S.J)P.hp=ST.maxHp;if(MAH865.S.J&&!MAH865.S.J.acik&&BOON_OPEN){window.__acan=(document.querySelector('#rcO')?.innerText||'').slice(0,60)||'boş';BOON_OPEN=false;}adim(1);if(SAH866.S.raf){CAM7.zone=Z;CAM7.z+=(-1.5-CAM7.z)*.1;SAH866.kare(.033);}}};"
 def bas(s):
     v=fn("const b=document.querySelector('#rcO %s');if(!b)return 'YOK '+(document.querySelector('#rcO')?.innerText||'').slice(0,60);const a0=MAH865.S.J&&MAH865.S.J.adim;__vt+=400;b.click();return 'ok '+a0+'>'+(MAH865.S.J&&MAH865.S.J.adim)+' → '+(document.querySelector('#rcO')?.innerText||'').slice(0,50).replace(/\\n/g,' | ')"%s);print('BAS',s,v,flush=True);return v
 def dur(): return json.loads(fn("const m=P.mah865||{};return JSON.stringify({ban:m.ban||null,ar:m.ar||null,ara:m.ara,no:m.no,n:m.r&&m.r.n,haz:MAH865.S.J&&MAH865.S.J.haz||0,bit:MAH865.S.J&&MAH865.S.J.bit||0,sah:!!SAH866.S.J,cds:P.cds,bo:BOON_OPEN,rc:(document.querySelector('#rcO')||{}).className||'',W:MAH865.S.J&&MAH865.S.J.W.map(w=>[w.n,w.s,w.yalan,w.k])})"))
@@ -23,7 +23,7 @@ def bekle_kur():
         if not d['sah']: break
         fn(SK+"P.hp=ST.maxHp;sk(20);return 1")
     d=dur()
-    if not d['haz']: print('KAYIP',fn("return JSON.stringify([P.dead,P.hp,Z.kind,Z.floor,Z.seed,Z.name,P.x,P.z,MAH865.S.J&&[MAH865.S.J.bit,MAH865.S.J.s,MAH865.S.J.z===Z,MAH865.S.J.x,MAH865.S.J.zz],MAH865.S.t,SAH866.S.c])"),flush=True)
+    if not d['haz']: print('KAYIP',fn("return JSON.stringify([P.dead,P.hp,Z.kind,Z.floor,Z.seed,Z.name,P.x,P.z,MAH865.S.J&&[MAH865.S.J.bit,MAH865.S.J.s,MAH865.S.J.z===Z,MAH865.S.J.x,MAH865.S.J.zz],MAH865.S.t,SAH866.S.c,SAH866.S.k,SAH866.S.kuy.length,!!SAH866.S.J,BOON_OPEN,PANEL,window.__acan||''])"),flush=True)
     return d
 def tikla_it(): fn("for(const e of Z.enemies)if(!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<22){e.dead=9;e.rig.root.visible=false;}const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1");print('ACT',fn("return [MAH865.S.J.haz,BOON_OPEN,(document.querySelector('#rcO')?.innerText||'').slice(0,60)]"),flush=True)
 if MOD=='kare':
@@ -62,7 +62,7 @@ if MOD=='kural':
     LV0=int(A('sv','30'));K1=LOAD[1];K2=LOAD[2]
     # 1 kayıt: gerçek beceri ve öldürme sayılıyor
     kat_git(4,3);fn("P.mah865=null;P.load=%s;tam();genis();git(orta[0],orta[1]);return 1"%json.dumps(LOAD))
-    fn(SK+"for(let i=0;i<3;i++){tam();P.mp=ST.maxMp;const e=dogur('zombie',1.4,.4,{ag:i>0});useSkill(1);sk(20);if(!e.dead){e.hp=1;dealHit(e,skillInst(P.load[1]),9);}}tam();useSkill(0);sk(10);P.fl=[3,3];P.hp=1;sk(8);flask(0);sk(12);doRoll();sk(9);return 1")
+    fn(SK+"for(let i=0;i<3;i++){tam();P.mp=ST.maxMp;const e=dogur('zombie',1.4,.4,{ag:i>0});useSkill(1);sk(20);if(!e.dead){e.hp=1;dealHit(e,skillInst(P.load[1]),9);}}tam();useSkill(0);sk(10);P.fl=[3,3];P.hp=ST.maxHp*.5;sk(8);flask(0);sk(12);doRoll();sk(9);return 1")
     r=json.loads(fn("return JSON.stringify(MAH865.K().r)"));print('KAYIT',r)
     ok('beceri sayılıyor',r['c'].get(K1,0)>=2,str(r['c']));ok('temel saldırı sayılmıyor',LOAD[0] not in r['c']);ok('ölüler sayılıyor',r['n']>=3 and r['t'].get('zombie',[0])[0]>=3);ok('iksir ve takla',r['ik']==1 and r['ta']>=1,str([r['ik'],r['ta']]))
     coz()
