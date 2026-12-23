@@ -563,5 +563,87 @@
    ]
   ],
   "kapali": 1
+ },
+ "h_tel": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    3,
+    1
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    30
+   ],
+   [
+    "kare",
+    "kat"
+   ],
+   [
+    "ev",
+    "FEN952.gec(true);"
+   ],
+   [
+    "adim",
+    40
+   ],
+   [
+    "kare",
+    "kisik"
+   ],
+   [
+    "olc",
+    "s",
+    "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect();return [q.left|0,q.top|0,q.width|0,getComputedStyle(b).display]};return [r('hm980'),r('fk952'),FEN952.S.on]"
+   ]
+  ]
+ },
+ "h_masa": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    3,
+    1
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    30
+   ],
+   [
+    "kare",
+    "kat"
+   ],
+   [
+    "ev",
+    "FEN952.gec(true);"
+   ],
+   [
+    "adim",
+    40
+   ],
+   [
+    "kare",
+    "kisik"
+   ],
+   [
+    "olc",
+    "s",
+    "const r=i=>{const b=document.getElementById(i);if(!b)return null;const q=b.getBoundingClientRect();return [q.left|0,q.top|0,q.width|0,getComputedStyle(b).display]};return [r('hm980'),r('fk952'),FEN952.S.on]"
+   ]
+  ]
  }
 }

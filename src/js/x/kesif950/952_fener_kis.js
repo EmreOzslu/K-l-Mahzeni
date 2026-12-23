@@ -5,7 +5,7 @@
            Seçkinin canının yarısı gider, sersemler. Üst üste sessiz indirmeler sayılır: her biri biraz can, beşinci ve onuncu ganimet verir. Fark edilince sayı düşer.
    Parlat  En az bir nefes kısık kaldıktan sonra feneri açarsan parlar: beş adım içindekiler kör olup sersemler (12 sn'de bir).
    Bekçi, patron, çağrılan ve kaçkın eskisi gibi görür. Ortak fener ışığına (LANT) dokunmaz, yalnız kısıkken üst sınır koyar. Fenerli diyarda kısık fener yağ yakmaz.
-   Tuş: Esc'in altındaki tuş, kumandada sol çubuğa bas, dokunmatikte soldaki fener. Misafirde yalnız ışık kısılır. Kapatma: Ayarlar ya da ?c952=0 */
+   Tuş: C (Esc'in altındaki tuş 980'in), kumandada sol çubuğa bas, dokunmatikte soldaki fener. Misafirde yalnız ışık kısılır. Kapatma: Ayarlar ya da ?c952=0 */
 const FEN952=(()=>{
  const T=KSF950.T,on=()=>KSF950.acik(952);
  KSF950.ayar(952,['Feneri kısma','Dim the lantern'],['Işığını kısıp uyuyanlara arkadan yaklaşırsın.','Dim your light and slip up behind sleepers.']);
@@ -63,7 +63,8 @@ const FEN952=(()=>{
  function dugme(){let b=S.b;const g=izin();if(!b){if(!g)return;b=S.b=document.createElement('button');b.id='fk952';b.type='button';b.setAttribute('aria-label',T('Feneri kıs','Dim lantern'));b.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 4.5h6M12 2.2v2.3M8.2 7h7.6l1.2 11.5H7zM6.6 21h10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path class="al" d="M12 9.4c1.7 2.1 2.3 3.3 2.3 4.5a2.3 2.3 0 0 1-4.6 0c0-1.2.6-2.4 2.3-4.5z" fill="currentColor"/></svg><span class="k"></span>';
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();gec(!S.on);});document.getElementById('hud').appendChild(b);}
   const w=(g?1:0)+(S.on?2:0)+(S.cd>0?4:0);if(b._w!==w){b._w=w;b.classList.toggle('hide',!g);b.classList.toggle('kis',S.on);b.classList.toggle('bek',S.cd>0);b.setAttribute('aria-pressed',S.on?'true':'false');}}
- addEventListener('keydown',e=>{if(e.code!=='Backquote'||e.repeat||MODE!=='play'||typeof PANEL!=='undefined'&&PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;e.preventDefault();gec(!S.on);});
+ addEventListener('keydown',e=>{if(e.code!=='KeyC'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||MODE!=='play'||typeof PANEL!=='undefined'&&PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;e.preventDefault();gec(!S.on);});
+ if(on()&&typeof KB12!=='undefined')KB12.push([T('Feneri kıs','Dim lantern'),'KeyC']);
  let padE=0;function pad(){if(!navigator.getGamepads||MOBILE&&!INP.pad)return;const L=navigator.getGamepads();let v=0;for(const p of L)if(p&&p.connected&&p.buttons[10]&&p.buttons[10].pressed)v=1;if(v&&!padE&&!PANEL)gec(!S.on);padE=v;}
  /* ---------- kare ---------- */
  const V=new THREE.Vector3();
