@@ -374,6 +374,18 @@
         "src/js/x/262_beceri_poz_baglari.js",
         "tools/tests/pol48_pose_sampling.cjs"
       ]
+    },
+    "DOT-POL48-WORLD": {
+      "agent": "codex",
+      "base": "e43e140e2b784d025df8de1e3b4987b47a761ccd",
+      "branch": "dot/pol48-world",
+      "id": "dot-pol48-world-20261223",
+      "paths": [
+        "src/js/oynanis/07b_skills.js",
+        "src/js/x/40_dyz.js",
+        "src/js/oynanis/07d_extra.js",
+        "tools/tests/pol48_world.cjs"
+      ]
     }
   },
   "version": 1
