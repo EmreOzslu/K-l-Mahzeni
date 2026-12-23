@@ -212,17 +212,6 @@
         "ops/cloudflare/account/target-resistance.mjs"
       ]
     },
-    "DOT-V10-C2-WITCH": {
-      "agent": "codex",
-      "base": "234883ce28b3760132f645b7f699b6a09e1fcb83",
-      "branch": "dot/v10-c2-witch-replay",
-      "id": "dot-v10-c2-witch-20261223",
-      "paths": [
-        "tools/tests/v10_c2_replay.py",
-        "tools/tests/v10_c2_replay.cjs",
-        "docs/plan/not/V10-C2-WITCH.md"
-      ]
-    },
     "FERAH-456": {
       "agent": "opus",
       "base": "8ee38cb89409fecd850fd3000f669fe21605b9d4",
