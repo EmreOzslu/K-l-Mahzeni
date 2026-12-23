@@ -19,7 +19,7 @@ export function patchFireballCenter003(s){
  function once(a,b){const i=s.indexOf(a);if(i<0||s.indexOf(a,i+1)>=0)throw Error('P003 fireball anchor '+a.slice(0,130));s=s.slice(0,i)+b+s.slice(i+a.length);}
  const key='function explode(p,direct){';
  once(key,[ashFireImpact003,ashImpactOrigin003].join('\n')+'\n'+key);
- once(` for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,p.x,p.z)<r+e.r)dealHit(e,p.s,(p.mult||1)*(p.kind==='ember'?.4:1),{fx:p.x,fz:p.z,kb:3,noLuck:e!==direct,cue262:e===direct,arrow281:e===direct?p.kind:null});`,
+ once(` for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,p.x,p.z)<r+e.r){dealHit(e,p.s,(p.mult||1)*(p.kind==='ember'?.4:1),{fx:p.x,fz:p.z,kb:3,noLuck:e!==direct,cue262:e===direct,arrow281:e===direct?p.kind:null});if(Z!==zone)return;}`,
  ` const liveFire003=p.kind==='fireball'&&p.own==='p'&&p.s?.key==='c_atestopu'&&!p.s.call&&!NET.on&&!NET.cosm&&P?.cls==='cadi'&&ashBasicEligible642(Z);
  const seen003=liveFire003?(p.ashSplash003??=new Set()):null;
  const origin003=liveFire003?ashImpactOrigin003(p.x,p.z,p.vx,p.vz,projWall):null;
@@ -33,6 +33,7 @@ export function patchFireballCenter003(s){
   }
   const hit003=seen003?ashFireImpact003(e===direct,distance,r):1;
   dealHit(e,p.s,(p.mult||1)*(p.kind==='ember'?.4:1)*hit003,{fx:p.x,fz:p.z,kb:3,noLuck:e!==direct,cue262:e===direct,arrow281:e===direct?p.kind:null});
+  if(Z!==zone)return;
  }`);
  return s;
 }
