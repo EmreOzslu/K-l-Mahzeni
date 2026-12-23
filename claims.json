@@ -430,6 +430,16 @@
         "src/js/x/908_islak.js",
         "tools/tests/perf45_gpu_ranges.cjs"
       ]
+    },
+    "DOT-PERF45-SIM": {
+      "agent": "codex",
+      "base": "f0b2d5c5810b92795360a048096df07d10d0b3e4",
+      "branch": "dot/perf45-sim",
+      "id": "837bf44331224baf8a83dbcf1de1ba02",
+      "paths": [
+        "src/js/oynanis/36_auto.js",
+        "tools/tests/perf45_sim_auto.cjs"
+      ]
     }
   },
   "version": 1
