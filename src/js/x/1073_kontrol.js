@@ -59,7 +59,9 @@ const KONTROL1073=(()=>{
    tap=now;return;
   }
   if(INP.joy)return;
-  INP.joy={id:e.pointerId,x:e.clientX,y:e.clientY,vx:0,vy:0};
+  // The web packager supplies the same adaptive travel as the default stick.
+  const travel=typeof descentRadius==='function'?descentRadius(innerWidth,innerHeight):52;
+  INP.joy={id:e.pointerId,x:e.clientX,y:e.clientY,vx:0,vy:0,travel};
   Object.assign(joyEl.style,{left:e.clientX+'px',top:e.clientY+'px',display:'block'});
   knob.style.transform='';
  },true);
