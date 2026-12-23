@@ -781,7 +781,7 @@
 | `x/813_devrilen_sutun.js` | 813 · Devrilen Sütun: mahzeni ayakta tutan taş da düşer. Serbest duran sütuna vur: ilk vuruşta toz döker, ikincide yan yatar, üçüncüde senden öteye devrilir, | 9 |
 | `x/814_kor_yay.js` | 814 · Kor Yay: silahın geçtiği yer külde kalır. Her savuruş yerde gerçek boyunda bir yay açar: kül kenara süpürülür, taş kararır. | 5 |
 | `x/815_adi_yere.js` | 815 · Adı Yere Yazılır: patron ve kat bekçisi dövüşe girince salonun ışıkları çekilir, adı taşın üstüne harf harf damgalanır. | 3 |
-| `x/816_kendi_kulun.js` | 816 · Kendi Külün: öldüğün yerde artık taş mezar değil, kendi külden heykelin bekler: sınıfının bedeni, başı önde, elleri kabzada, içinde hâlâ kor var. | 3 |
+| `x/816_kendi_kulun.js` | 816 · Kendi Külün: öldüğün yerde artık taş mezar değil, kendi külden heykelin bekler: sınıfının bedeni, başı önde, elleri kabzada, içinde hâlâ kor var. | 4 |
 | `x/817_saglam_konum.js` | 817 · Sağlam konum: tek bir geçersiz sayı (0/0) oyuncunun ya da bir düşmanın konumuna girerse kamera ona kilitlenip bütün sahneyi boş bırakıyordu | 1 |
 | `x/830_ortak.js` | 830 · Sabah paketi ortak çekirdeği (23 Ara 2026): Mahzen artık bir uçurumun üstünde asılı. | 5 |
 | `x/831_golge.js` | 831 · Gerçek gölge: elindeki meşale ve yanındaki ateşler duvarları, sütunları, düşmanları ve seni aydınlatır; arkaları karanlık kalır, gölgeler sen yürüdükçe döner. | 10 |

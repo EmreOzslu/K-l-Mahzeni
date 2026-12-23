@@ -1,5 +1,5 @@
 {
-"i2": {
+"m2": {
 "ekran": "ipad",
 "adimlar": [
 [
@@ -15,38 +15,60 @@
 ],
 [
 "adim",
-40,
-"temiz();P.hp=ST.maxHp"
-],
-[
-"kare",
-"a"
+10
 ],
 [
 "ev",
-"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
+"window.dd=()=>{temiz();P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&!e.k9){e.act=null;if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.x=3;e.z=3;e.aggro=false;}}};P.name='Emre';const q=freeSpot(Z,P.x+.5,P.z-4);P.grave={f:Z.floor,x:q.x,z:q.z,g:120};placeGrave();P.x=q.x-1.6;P.z=q.z+2.4;HATIRA811.S.ok=1;"
 ],
 [
 "adim",
-60,
-"dv()"
+70,
+"dd()"
 ],
 [
-"kare",
-"b"
+"ev",
+"render()"
 ],
 [
 "adim",
-40,
-"dv()"
+20,
+"dd()"
 ],
 [
 "kare",
-"c"
+"m0"
+],
+[
+"ev",
+"P.x+=.8;P.z-=1.2;Z.inter.find(i=>i.kind==='grave').act()"
+],
+[
+"adim",
+26,
+"dd()"
+],
+[
+"kare",
+"m1"
+],
+[
+"adim",
+30,
+"dd()"
+],
+[
+"kare",
+"m2"
+],
+[
+"olc",
+"s",
+"return [KULUN816.S.t,KG800.S.err]"
 ]
 ]
 },
-"t2": {
+"m1": {
 "ekran": "tel",
 "adimlar": [
 [
@@ -54,7 +76,7 @@
 ],
 [
 "kat",
-2,
+1,
 7
 ],
 [
@@ -62,35 +84,127 @@
 ],
 [
 "adim",
-40,
-"temiz();P.hp=ST.maxHp"
-],
-[
-"kare",
-"a"
+10
 ],
 [
 "ev",
-"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
+"window.dd=()=>{temiz();P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&!e.k9){e.act=null;if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.x=3;e.z=3;e.aggro=false;}}};P.name='Emre';const q=freeSpot(Z,P.x+.5,P.z-4);P.grave={f:Z.floor,x:q.x,z:q.z,g:120};placeGrave();P.x=q.x-1.6;P.z=q.z+2.4;HATIRA811.S.ok=1;"
 ],
 [
 "adim",
-60,
-"dv()"
+70,
+"dd()"
 ],
 [
-"kare",
-"b"
+"ev",
+"render()"
 ],
 [
 "adim",
-40,
-"dv()"
+20,
+"dd()"
 ],
 [
 "kare",
-"c"
+"m0"
+],
+[
+"ev",
+"P.x+=.8;P.z-=1.2;Z.inter.find(i=>i.kind==='grave').act()"
+],
+[
+"adim",
+26,
+"dd()"
+],
+[
+"kare",
+"m1"
+],
+[
+"adim",
+30,
+"dd()"
+],
+[
+"kare",
+"m2"
+],
+[
+"olc",
+"s",
+"return [KULUN816.S.t,KG800.S.err]"
 ]
 ]
+},
+"m4": {
+"ekran": "masa",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+4,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+10
+],
+[
+"ev",
+"window.dd=()=>{temiz();P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&!e.k9){e.act=null;if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.x=3;e.z=3;e.aggro=false;}}};P.name='Emre';const q=freeSpot(Z,P.x+.5,P.z-4);P.grave={f:Z.floor,x:q.x,z:q.z,g:120};placeGrave();P.x=q.x-1.6;P.z=q.z+2.4;HATIRA811.S.ok=1;"
+],
+[
+"adim",
+70,
+"dd()"
+],
+[
+"ev",
+"render()"
+],
+[
+"adim",
+20,
+"dd()"
+],
+[
+"kare",
+"m0"
+],
+[
+"ev",
+"P.x+=.8;P.z-=1.2;Z.inter.find(i=>i.kind==='grave').act()"
+],
+[
+"adim",
+26,
+"dd()"
+],
+[
+"kare",
+"m1"
+],
+[
+"adim",
+30,
+"dd()"
+],
+[
+"kare",
+"m2"
+],
+[
+"olc",
+"s",
+"return [KULUN816.S.t,KG800.S.err]"
+]
+],
+"dil": "en"
 }
 }
