@@ -27,3 +27,6 @@ if(typeof kmNews==='function'){const _kn=kmNews;kmNews=function(){const r=_kn.ap
  ['Dipteki','The One Beneath','Uçurumdan bir dev bakar. Ona on beden at, payını bıraksın.','A giant watches from below. Feed it ten bodies and it leaves your share.'],
  ['Küle dönüş','Return to ash','Ölünce küle dağılır, dirilince külden toplanırsın.','You fall to ash in death and gather from ash in rebirth.']];
  s.insertAdjacentHTML('beforebegin',`<div class="s yen830">${T('Asılı Mahzen','The Hanging Cellar')}</div><ul class="yen830">${L.map(a=>`<li><b>${T(a[0],a[1])}</b>: ${T(a[2],a[3])}</li>`).join('')}</ul>`);}}catch(e){}return r;};}
+/* zorlanan cihaz: kare kollayıcısı (FGOV) basamak düşürdükçe sabah paketinin saydam katmanları sırayla kapanır, toparlanınca geri gelir */
+if(SB830.acik(841)&&typeof FGOV!=='undefined'){let t=0,z0=null,n0=-1,K=[];XTICK.push(dt=>{if((t-=dt)>0||!Z||!Z.group)return;t=.6;const C=Z.group.children;if(z0!==Z||n0!==C.length){z0=Z;n0=C.length;K=C.filter(o=>o.name==='sis832'||o.name==='kivilcim832'||o.name==='huz834');}
+ const l=FGOV.lv|0;for(const o of K)o.visible=l<(o.name==='huz834'?3:2);if(typeof IZ835!=='undefined')IZ835.dur=l>=4?1:0;if(typeof GLG831!=='undefined')GLG831.dur=l>=5?1:0;});}
