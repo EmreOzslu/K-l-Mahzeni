@@ -350,6 +350,16 @@
         "docs/plan/not/V9-VITRIN.md",
         "src/js/x/698_canli_menu.js"
       ]
+    },
+    "DOT-POL48-REPORT": {
+      "agent": "codex",
+      "base": "e43e140e2b784d025df8de1e3b4987b47a761ccd",
+      "branch": "dot/pol48-report",
+      "id": "dot-pol48-report-20261223",
+      "paths": [
+        "docs/qa/polish48-2026-12-23.md",
+        "tools/tests/critical_regression.cjs"
+      ]
     }
   },
   "version": 1
