@@ -1,6 +1,6 @@
 // Tarayıcısız sahne: derlenmiş index.html'in tamamını node'da sahte DOM ve WebGL ile açar. Görüntü yok; kat üretimi, dövüş, panel metni ve kayıt gerçek koddur.
-//   const S=await require('./sahne764.cjs').bas(kök,{query:'?c764=0'});  S.ev('Z.enemies.length')  await S.kat(34,seed)  await S.kos(ms)
-//   node tools/tests/sahne764.cjs oto 22,41 [index.html klasörü]   otomatik oyuncuyu (739) katlarda koşturur, satır başına bir özet
+//   const S=await require('./sahne766.cjs').bas(kök,{query:'?c766=0'});  S.ev('Z.enemies.length')  await S.kat(34,seed)  await S.kos(ms)
+//   node tools/tests/sahne766.cjs oto 22,41 [index.html klasörü]   otomatik oyuncuyu (739) katlarda koşturur, satır başına bir özet
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const sahne=module.exports=function(root,opt={}){
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');

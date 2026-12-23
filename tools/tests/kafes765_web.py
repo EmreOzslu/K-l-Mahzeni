@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""764 + 765 · gerçek tarayıcı kabulü: Kafese as paneli (telefon, küçük telefon, tablet, masaüstü; oyun dik telefonda açılmaz) ve manga görüntüsü.
+"""766 + 765 · gerçek tarayıcı kabulü: Kafese as paneli (telefon, küçük telefon, tablet, masaüstü; oyun dik telefonda açılmaz) ve manga görüntüsü.
 python3 tools/tests/kafes765_web.py telefon|kucuk|tablet|masa|savas ÇIKTI_KLASÖRÜ   Çıkış 1: sayfa hatası, taşan düğme ya da eksik bölüm."""
 import asyncio, glob, http.server, os, sys, threading, functools, json
 from playwright.async_api import async_playwright
@@ -23,7 +23,7 @@ async def main():
         exe = os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0]
         b = await p.chromium.launch(executable_path=exe, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
         pg = await (await b.new_context(**CTX)).new_page(); pg.set_default_timeout(180000)
-        pg.on('pageerror', lambda e: bad.append('sayfa hatası ' + str(e)[:300])); pg.on('console', lambda m: print('  uyarı', m.text[:240]) if '765' in m.text or '764' in m.text else None)
+        pg.on('pageerror', lambda e: bad.append('sayfa hatası ' + str(e)[:300])); pg.on('console', lambda m: print('  uyarı', m.text[:240]) if '765' in m.text or '766' in m.text else None)
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
         await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr', wait_until='domcontentloaded'); await pg.wait_for_function('()=>!!window.__ev'); await pg.wait_for_timeout(5000)
         ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
@@ -34,8 +34,8 @@ async def main():
         if EK == 'savas':
             for f in (24, 43):
                 await ev(f"P.hp=ST.maxHp=1e7;enterFloor({f},{f*31+5});1"); await pg.wait_for_function(f"()=>window.__ev('Z.floor==={f}')"); await pg.wait_for_timeout(6000); await ev(temiz)
-                print(await ev("JSON.stringify({once:Z.mng764.once,simdi:Z.enemies.length,manga:Z.mng764.manga.length})"))
-                await ev("(()=>{const M=Z.mng764.manga.find(M=>M.length>=4&&M.some(e=>e.kal764)&&M.some(e=>e.hab764))||Z.mng764.manga[0],a=M[0],d=Math.hypot(Z.start.x-a.x,Z.start.z-a.z)||1,p=freeSpot(Z,a.x+(Z.start.x-a.x)/d*3.6,a.z+(Z.start.z-a.z)/d*3.6);P.x=p.x;P.z=p.z;P.ifr=99;return 1})()")
+                print(await ev("JSON.stringify({once:Z.mng766.once,simdi:Z.enemies.length,manga:Z.mng766.manga.length})"))
+                await ev("(()=>{const M=Z.mng766.manga.find(M=>M.length>=4&&M.some(e=>e.kal766)&&M.some(e=>e.hab766))||Z.mng766.manga[0],a=M[0],d=Math.hypot(Z.start.x-a.x,Z.start.z-a.z)||1,p=freeSpot(Z,a.x+(Z.start.x-a.x)/d*3.6,a.z+(Z.start.z-a.z)/d*3.6);P.x=p.x;P.z=p.z;P.ifr=99;return 1})()")
                 await pg.wait_for_timeout(1500); await ses(f'manga{f}'); await pg.wait_for_timeout(5000); await ses(f'manga{f}b')
         else:
             await ses('kuyu0'); await ev("openNpc('wp');1"); await pg.wait_for_timeout(1500); await ses('panel0')

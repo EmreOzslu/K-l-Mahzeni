@@ -1,5 +1,5 @@
 // 765 · Kafese as: oyunun tamamı tarayıcısız sahnede. Her taş, her iniş, eski kapılar, kayıt ve kapatma.
-const {bas}=require('./sahne764.cjs');const A=(c,m)=>{console.log((c?'✔ ':'✘ ')+m);if(!c)process.exitCode=1;};
+const {bas}=require('./sahne766.cjs');const A=(c,m)=>{console.log((c?'✔ ':'✘ ')+m);if(!c)process.exitCode=1;};
 (async()=>{const S=await bas();const ev=S.ev,J=s=>JSON.parse(ev('JSON.stringify('+s+')'));
 const kur="P.lvl=42;P.maxFloor=50;P.acts=1;P.tiersOpen=3;P.hp=1e9;gateSeed27();calcStats();1";ev(kur);await S.kos(1500);
 A(ev("!!KAFES765.G.k&&KAFES765.G.k.visible&&!!KAFES765.G.zn"),'kuyuda kafes kuruldu');A(ev("!(IN63.btn&&IN63.btn.style.display!=='none')"),'sözleşme düğmesi yok');
@@ -22,7 +22,7 @@ for(const [k,s,t] of [['son','',"YOL730.var&&YOL730.var.ad==='sonsuz'"],['hiz','
  S.clean();ev("RUN25.trial=null;RUN25.pit=null;goTown()");await S.kos(1500);S.clean();}
 /* eski kapılar */ev("openNpc('tier')");await S.kos(34);A(ev("NPCK==='wp'&&document.getElementById('panel').classList.contains('kafes765')"),'Singvar kafesi açıyor');ev("closePanel()");
 A(ev("XP.ch25.tabs.map(x=>x[0]).join()==='ses,wv,lair,ren,trib,atl'"),'sekmeler sadeleşti');A(ev("!HUB26.some(c=>c[2].some(x=>x[0]==='x:sefer'))&&HUB26.some(c=>c[2].some(x=>x[0]==='x:pazar734'))"),'menü');
-A(ev("!/data-b730/.test(setHTML())&&/data-b765/.test(setHTML())&&/data-b764/.test(setHTML())"),'ayarlar satırları');
+A(ev("!/data-b730/.test(setHTML())&&/data-b765/.test(setHTML())&&/data-b766/.test(setHTML())"),'ayarlar satırları');
 ev("TOWN.inter.find(i=>i.kind==='levha732').act()");A(ev("NPCK==='wp'&&PANEL==='npc'"),'Yarış Levhası kafesi açıyor');ev("closePanel()");
 ev("TOWN.inter.find(i=>/^Rhovan/.test(i.label)).act()");A(ev("KAFES765.U.k==='sefer'&&NPCK==='wp'"),'Rhovan seferi seçili açıyor');ev("closePanel()");
 /* kapatma */ev("SET.kafes765=false;KAFES765.hub()");A(ev("XP.ch25.tabs.length===9&&HUB26.some(c=>c[2].some(x=>x[0]==='x:sefer'))&&/data-b730/.test(setHTML())"),'kapatınca eskiler döndü');ev("openNpc('tier')");await S.kos(34);A(ev("NPCK==='tier'&&!document.getElementById('panel').classList.contains('kafes765')"),'kademe paneli eskisi gibi');ev("closePanel();SET.kafes765=true;KAFES765.hub()");
