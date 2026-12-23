@@ -26,7 +26,8 @@ function dodgeDelay631(){
  if(delay>0){
   if(delay<=.12){
    dodgeIntent631.value={p:P,z:Z,until:performance.now()+120};
-   INB10.sk=-1;IBUF.i=-1;TQ26.i=-1;AIMO.queue=null;
+   INB10.sk=-1;IBUF.i=-1;
+   if(typeof skillClear631==='function')skillClear631();else{TQ26.i=-1;AIMO.queue?.b?.classList.remove('aimWait954');AIMO.queue=null;}
   }else dodgeClear631();
   return;
  }
