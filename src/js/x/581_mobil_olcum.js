@@ -16,11 +16,11 @@ const MOBPROF580=(()=>{
    pass:post?'composer':sharp?'clarity-target':'direct',msaa:cfg?.antialias??null,
    preset,net,governor:FGOV.lv,targetHz:FGOV.hz||60,androidStep:auto474()?AND474.step:null};
  }
- function cadence(buf,n,hz){
-  const used=Math.min(n,buf.length),limit=1000/(hz||60),values=Array.from(buf.subarray(0,used)).filter(x=>Number.isFinite(x)&&x>0).sort((a,b)=>a-b);
+ function cadence(buf,n,hz,sorted){
+  const used=Math.min(n,buf.length),limit=1000/(hz||60),values=sorted?sorted.filter(x=>Number.isFinite(x)&&x>0):Array.from(buf.subarray(0,used)).filter(x=>Number.isFinite(x)&&x>0).sort((a,b)=>a-b);
   if(!values.length)return null;
-  const p=f=>rnd(values[Math.ceil(values.length*f)-1]);
-  return {n:values.length,p50:p(.5),p95:p(.95),p99:p(.99),budgetMs:rnd(limit),late:values.filter(x=>x>1.25*limit).length,over2x:values.filter(x=>x>2*limit).length};
+  const p=f=>rnd(values[Math.ceil(values.length*f)-1]);let late=0,over2x=0;for(const x of values){if(x>1.25*limit)late++;if(x>2*limit)over2x++;}
+  return {n:values.length,p50:p(.5),p95:p(.95),p99:p(.99),budgetMs:rnd(limit),late,over2x};
  }
  const prevStart=prfStart25,prevShow=prfShow25,prevText=prfText25;
  prfStart25=function(){
@@ -31,7 +31,7 @@ const MOBPROF580=(()=>{
  document.addEventListener('visibilitychange',()=>{if(PRF25.on&&document.hidden)interrupted=true;});
  prfShow25=function(r){
   if(r&&initial&&!r.device580)try{
-   r.device580={start:initial,end:device(),cadence:cadence(ROTA260.buf,ROTA260.n,initial.targetHz),interrupted};
+   r.device580={start:initial,end:device(),cadence:cadence(ROTA260.buf,ROTA260.n,initial.targetHz,rotaSorted260()),interrupted};
    r.device580.targetChanged=initial.targetHz!==r.device580.end.targetHz;
   }catch(e){}
   initial=null;return prevShow.apply(this,arguments);
