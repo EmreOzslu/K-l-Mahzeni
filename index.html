@@ -4737,14 +4737,53 @@ html:root body.mh780 #panel#panel[data-m673] #pBody .btn.btn.btn:disabled *{colo
 html:root body.mh780 #panel#panel[data-m673] #pBody .btn.btn.btn:disabled .dm781{opacity:.6}
 
 /* 807 · Son darbe: patronun düştüğü an ekranda yalnız sahne kalır */
-body.sd807>:not(#wrap):not(canvas):not(script):not(style){opacity:0!important;transition:opacity .08s}
-body.sd807 #wrap>:not(canvas){opacity:0!important;transition:opacity .08s}
+html body.sd807.sd807.sd807>:not(#wrap):not(canvas):not(script):not(style),html body.sd807.sd807.sd807 #wrap>:not(canvas){visibility:hidden!important;opacity:0!important}
+html body.sd807.sd807.sd807 :is(#dlg,#hud,#msgs,#info,#banner,#ctx,#labels) *{visibility:hidden!important}
 
 /* 808 · canlı kapak */
 #kapak808{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .7s;pointer-events:none}
 #kapak808.on{opacity:1}
 #kapak808.git{position:fixed;z-index:60;transition:none}
 #startO.fr5>.fr5w{z-index:1}
+
+/* 810 · İniş: yükleme kartı artık kafesten görülen kuyu. Bütün hareket transform ve opacity ile akar; oyun katı kurarken donmaz. */
+.inis810{position:absolute;inset:0;overflow:hidden;background:#050607;pointer-events:none;contain:strict}
+#kmWellLoad297.v810 .loadArt297{display:none}
+.inis810 .oda810{position:absolute;inset:0;perspective:var(--p810,900px);perspective-origin:62% 46%;transform-style:preserve-3d;animation:sal810 5.2s ease-in-out infinite alternate}
+.inis810 .du810{position:absolute;overflow:hidden;top:-45%;height:190%;backface-visibility:hidden;will-change:transform}
+.inis810 .du810>i{position:absolute;left:0;top:0;width:100%;height:calc(100% + var(--t810));background:url("assets/ui/inis_duvar.webp") 0 0/var(--w810) var(--t810) repeat;will-change:transform;animation:in810 var(--s810,5.2s) linear infinite}
+.inis810 .ark810{left:calc(62% - var(--w810)/2);width:var(--w810);transform:translateZ(calc(var(--w810)*-.62))}
+.inis810 .sol810{left:calc(62% - var(--w810)/2);width:calc(var(--w810)*1.1);transform-origin:0 50%;transform:translateZ(calc(var(--w810)*-.62)) rotateY(-82deg)}
+.inis810 .sag810{left:calc(62% + var(--w810)/2 - var(--w810)*1.1);width:calc(var(--w810)*1.1);transform-origin:100% 50%;transform:translateZ(calc(var(--w810)*-.62)) rotateY(82deg)}
+.inis810 .sol810::after,.inis810 .sag810::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0508,#050607e0 80%)}
+.inis810 .sag810::after{transform:scaleX(-1)}
+.inis810 .ark810::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 50%,transparent,#0506079c)}
+.inis810 .zin810{position:absolute;top:-10%;height:120%;left:87%;width:clamp(44px,6.4vw,104px);overflow:hidden;filter:brightness(.62)}
+.inis810 .zin810>i{position:absolute;left:0;top:0;width:100%;height:calc(100% + clamp(44px,6.4vw,104px)*4.909);background:url("assets/ui/inis_zincir.webp") 0 0/100% auto repeat-y;will-change:transform;animation:zi810 calc(var(--s810,5.2s)*.17) linear infinite}
+.inis810 .isi810{position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 62% 112%,#ff6a1c66,#c23a0a30 45%,transparent 72%),linear-gradient(180deg,#040506e6,transparent 34%);animation:ne810 2.6s ease-in-out infinite alternate}
+.inis810 .pus810{position:absolute;left:-20%;width:150%;height:60%;top:100%;background:radial-gradient(ellipse 40% 46% at 30% 50%,#9fb6b62e,transparent 70%),radial-gradient(ellipse 34% 40% at 74% 46%,#b89c8a2e,transparent 70%);will-change:transform;animation:pu810 2.3s linear infinite}
+.inis810 .pus810+.pus810{animation-duration:3.7s;animation-delay:-1.3s;opacity:.7}
+.inis810 .kaf810{position:absolute;inset:-2%;animation:sal810 5.2s ease-in-out infinite alternate-reverse}
+.inis810 .kaf810>i{position:absolute;top:0;bottom:0;width:clamp(9px,1.35vw,20px);background:linear-gradient(90deg,#050505,#3b332c 24%,#6b594a 34%,#241e1a 58%,#050505);box-shadow:0 0 18px #000}
+.inis810 .kaf810>i:nth-child(1){left:39%}.inis810 .kaf810>i:nth-child(2){left:67.5%;width:clamp(7px,1vw,15px);filter:brightness(.7)}.inis810 .kaf810>i:nth-child(3){left:97%}
+.inis810 .kaf810>b{position:absolute;left:0;right:0;height:clamp(12px,2.6vh,26px);background:linear-gradient(180deg,#4d4037,#15110f 60%,#050505);box-shadow:0 0 22px #000}
+.inis810 .kaf810>b:nth-of-type(1){top:0}.inis810 .kaf810>b:nth-of-type(2){bottom:0;height:clamp(16px,5vh,46px);background:linear-gradient(180deg,#5a3a24,#1d130c 30%,#080504)}
+.inis810 .fen810{position:absolute;left:67.5%;top:0;width:46vmax;height:46vmax;transform:translate(-50%,-46%);background:radial-gradient(closest-side,#ffb46a70,#ff8a3a24 45%,transparent);animation:ti810 .9s steps(5) infinite alternate}
+.inis810 .goz810{position:absolute;left:62%;top:0;width:min(64vmin,480px);height:min(64vmin,480px);margin-left:calc(min(64vmin,480px)*-.5);opacity:0;background:radial-gradient(closest-side,#020303 52%,#020303cc 68%,transparent)}
+.inis810.g810 .goz810{animation:go810 4.4s cubic-bezier(.35,.1,.5,1) .35s 1 both}
+.inis810 .goz810>i{position:absolute;top:47%;width:19%;height:5.6%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff1c8,#ff9a38 42%,#e24a08 74%,#5a1400);box-shadow:0 0 26px 7px #ff6a1c99,0 0 90px 26px #ff5a1040}
+.inis810 .goz810>i:nth-child(1){left:25%;transform:rotate(13deg)}.inis810 .goz810>i:nth-child(2){right:25%;transform:rotate(-13deg)}
+.inis810 .ton810{position:absolute;inset:0;background:var(--r810,transparent)}
+.inis810 .yaz810{position:absolute;inset:0;background:linear-gradient(90deg,#070708f7 0,#070708d9 30%,#07070866 47%,transparent 60%)}
+.inis810.yuk810 .du810>i,.inis810.yuk810 .zin810>i,.inis810.yuk810 .pus810{animation-direction:reverse}
+@keyframes in810{to{transform:translate3d(0,calc(var(--t810)*-1),0)}}
+@keyframes zi810{to{transform:translate3d(0,calc(clamp(44px,6.4vw,104px)*-4.909),0)}}
+@keyframes pu810{to{transform:translate3d(0,-280%,0)}}
+@keyframes sal810{from{transform:rotate(-.45deg) translate3d(-3px,0,0)}to{transform:rotate(.45deg) translate3d(3px,0,0)}}
+@keyframes ne810{from{opacity:.72}to{opacity:1}}
+@keyframes ti810{from{opacity:.78}to{opacity:1}}
+@keyframes go810{0%{opacity:0;transform:translate3d(0,95vh,0) scale(.8)}18%{opacity:1}46%,62%{transform:translate3d(0,24vh,0) scale(1)}84%{opacity:1}100%{opacity:0;transform:translate3d(0,-60vh,0) scale(.86)}}
+@media (prefers-reduced-motion:reduce){.inis810 *{animation:none!important}}
 
 /* ===== x81 · HUD (tasarım: mobil yatay/dikey HUD) ===== */
 /* saat hapı: küçük, saydam, kıl çizgi */
@@ -85831,18 +85870,18 @@ void main(){
  vec2 dk=vec2(-.57/2.25,.82)*(sin(f1)*.0135+sin(f2)*.0042)*m.g*ru+vec2(.82/2.25,.57)*sin(e*11.-t*2.1)*.006*m.g*ru;
  vec3 c=texture2D(K,q+dk).rgb;c*=1.+.20*m.g*ru*cos(f1+.6)*step(c.g*1.25,c.r);
  /* sisin içindeki: taçlı baş ve omuzlar, kemerle şövalyenin arasında */
- vec2 b=(q-vec2(.503,.345+.30*(1.-gz)))*vec2(2.25,1.);b.x+=sin(t*.5)*.002;vec2 w=vec2(abs(b.x),b.y);
- float d=(length(b*vec2(1.,.74))-.060);d=min(d,(length((b-vec2(0.,.33))*vec2(.62,1.))-.215));d=min(d,sg(b,vec2(0.,.05),vec2(0.,.16),.034,.06));
+ vec2 b=(q-vec2(.509,.335+.34*(1.-gz)))*vec2(2.25,1.);b.x+=sin(t*.5)*.002;vec2 w=vec2(abs(b.x),b.y);
+ float d=length(vec2(b.x*(1.+max(0.,b.y)*5.),b.y*.70-.004))-.054;d=min(d,length((b-vec2(0.,.36))*vec2(.56,1.))-.235);d=min(d,sg(b,vec2(0.,.05),vec2(0.,.17),.030,.075));
  d=min(d,sg(w,vec2(.026,-.055),vec2(.062,-.165),.011,.001));d=min(d,sg(w,vec2(.044,-.03),vec2(.110,-.095),.009,.001));d=min(d,sg(w,vec2(0.,-.07),vec2(.012,-.140),.010,.001));
- float go=smoothstep(.012,-.010,d+(fb(q*vec2(30.,14.)+t*.1)-.5)*.02)*uz*smoothstep(0.,.35,gz);
- c=mix(c,vec3(.010,.017,.019)+c*.10,go*.93);
+ float go=smoothstep(.006,-.006,d+(fb(q*vec2(34.,18.)+vec2(0.,t*.12))-.5)*.013)*uz*smoothstep(0.,.35,gz);
+ c=mix(c,vec3(.005,.010,.012)+c*.05,go*.96);
  /* sis: iki katman, uzakta */
  float s1=fb(q*vec2(6.,5.)+vec2(-t*.035,t*.008)),s2=fb(q*vec2(11.,8.)+vec2(-t*.075,-t*.012)+4.),yu=smoothstep(.02,.5,q.y);
  c+=vec3(.105,.165,.170)*uz*(smoothstep(.42,.82,s1)*.75*yu+smoothstep(.50,.9,s2)*.45*yu)*(1.-.7*smoothstep(.55,.95,q.y)*smoothstep(.66,.8,q.x));
  c+=vec3(.30,.10,.03)*uz*smoothstep(.45,.85,s2)*smoothstep(.58,.98,q.y)*smoothstep(.62,.80,q.x)*.55;
  /* gözler sisin önünde */
- vec2 E=vec2(w.x-.0235-p.x*.0*sign(b.x),b.y-.002);E=vec2(E.x+E.y*.35,E.y-E.x*.42);float ei=exp(-(E.x*E.x*9000.+E.y*E.y*mix(260000.,42000.,ey))),eh=exp(-(w.x*w.x*260.+(b.y-.002)*(b.y-.002)*420.));
- c+=(vec3(1.,.42,.10)*(ei*1.5+eh*.26)+vec3(1.,.85,.55)*ei*ei*.9)*ey*uz;
+ vec2 E=vec2(w.x-.0235-p.x*.0*sign(b.x),b.y-.002);E=vec2(E.x+E.y*.35,E.y-E.x*.42);float ei=exp(-(E.x*E.x*9000.+E.y*E.y*mix(260000.,42000.,ey))),eh=exp(-(w.x*w.x*420.+(b.y-.004)*(b.y-.004)*1500.));
+ c+=(vec3(1.,.42,.10)*(ei*1.5+eh*.13)+vec3(1.,.85,.55)*ei*ei*.9)*ey*uz;
  /* ışık hüzmesi */
  vec2 o=(q-vec2(.6715,.015))*vec2(2.25,1.);float L=length(o),an=atan(o.x,o.y),hu=n(vec2(an*15.+t*.10,t*.12))*.6+n(vec2(an*34.-t*.16,3.))*.4;
  c+=vec3(.30,.47,.45)*uz*smoothstep(.36,.9,hu)*smoothstep(.95,.05,L)*smoothstep(-1.25,-.95,an)*smoothstep(.42,.08,an)*.55*(.8+.2*sin(t*.7));
@@ -85894,6 +85933,35 @@ void main(){
   setInterval(()=>{if(!S.c&&!S.off&&!S.kr&&acikMi()&&!KOR182.reduce.matches&&!SET.nf12)kur();},300);
  }
  return {S,kur,birak,ciz};
+})();
+
+/* 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar,
+ aşağıdan kor vurur, fener sallanır. Kasabaya dönerken aynı kuyudan yukarı çıkarsın. Arada bir, karanlıkta iki göz seninle birlikte iner.
+ Duvar ve zincir bu iş için hesapla çizildi (assets/ui/inis_*.webp, dış kaynak yok). Hareket tarayıcının katman çizicisinde akar; oyun katı kurarken bile takılmaz.
+ Sesi önceden kuyruğa yazılır, o da donmaz. Kartın yazısı, süresi ve akışı 297 ve 754'ün. Kapatma: ?c810=0 */
+const INIS810=(()=>{
+ const off=/[?&]c810=0\b/.test(location.search),S={n:0,k:null,e:null,v:null};if(off)return {S,off};
+ const RENK=['transparent','#1c34301f','#2b46201f','#5a160a2e','#3a1c462b'];
+ function kur(k){const e=document.createElement('div');e.className='inis810';e.setAttribute('aria-hidden','true');
+  e.innerHTML='<div class="oda810"><div class="du810 ark810"><i></i></div><div class="du810 sol810"><i></i></div><div class="du810 sag810"><i></i></div></div><div class="goz810"><i></i><i></i></div><div class="zin810"><i></i></div><div class="pus810"></div><div class="pus810"></div><div class="isi810"></div><div class="fen810"></div><div class="kaf810"><i></i><i></i><i></i><b></b><b></b></div><div class="ton810"></div><div class="yaz810"></div>';
+  k.insertBefore(e,k.firstChild);S.e=e;}
+ function ses(yuk){const c=AU.ctx;if(!c||!SET.sound||c.state!=='running')return;const o=AU.sfx10||AU.m;if(!o)return;
+  try{const t=c.currentTime,v=c.createGain();v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(1,t+.35);v.connect(o);if(AU.rvg)v.connect(AU.rvg);S.v=v;
+   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.nb;s.loop=true;f.type='lowpass';f.frequency.setValueAtTime(yuk?120:190,t);f.frequency.linearRampToValueAtTime(yuk?230:95,t+6);g.gain.value=.34;s.connect(f);f.connect(g);g.connect(v);s.start(t);s.stop(t+16);
+   /* zincirin tırnağı: düzenli ama eşit değil */
+   for(let i=0,q=.15;q<14;i++){const b=c.createBufferSource(),h=c.createBiquadFilter(),m=c.createGain(),z=t+q;b.buffer=AU.nb;h.type='bandpass';h.frequency.value=(i%4===0?620:1500)+Math.random()*500;h.Q.value=7;m.gain.setValueAtTime(.0001,z);m.gain.exponentialRampToValueAtTime(i%4===0?.30:.13,z+.004);m.gain.exponentialRampToValueAtTime(.0001,z+.09);b.connect(h);h.connect(m);m.connect(v);b.start(z,Math.random());b.stop(z+.1);q+=.21+Math.random()*.035;}
+  }catch(e){S.v=null;}}
+ function sus(){const v=S.v;S.v=null;if(!v)return;try{const t=AU.ctx.currentTime;v.gain.cancelScheduledValues(t);v.gain.setTargetAtTime(.0001,t,.12);setTimeout(()=>{try{v.disconnect();}catch(e){}},900);}catch(e){}}
+ function bak(){const k=S.k,ac=!k.hidden;if(ac===S.ac)return;S.ac=ac;
+  if(!ac){sus();if(S.e)S.e.remove();S.e=null;k.classList.remove('v810');return;}
+  const id=k.dataset.destination||'';if(k.dataset.start==='1'||LOW)return;const yuk=id==='town',f=+(id.split('-')[1]||0);
+  kur(k);k.classList.add('v810');S.n++;const W=Math.max(720,innerWidth*1.02);S.e.style.setProperty('--w810',Math.round(W)+'px');S.e.style.setProperty('--t810',Math.round(W*2)+'px');S.e.style.setProperty('--p810',Math.round(W*.92)+'px');
+  S.e.style.setProperty('--r810',RENK[f?Math.min(4,floorAct(f)):0]);S.e.classList.toggle('yuk810',yuk);S.e.classList.toggle('g810',!yuk&&f>1&&(f===2||f%3===0));ses(yuk);}
+ const mo=new MutationObserver(()=>{const k=document.getElementById('kmWellLoad297');if(!k)return;mo.disconnect();S.k=k;new MutationObserver(bak).observe(k,{attributes:true,attributeFilter:['hidden','data-destination','data-start']});bak();});
+ mo.observe(document.body,{childList:true});
+ /* görseller ilk inişten önce hazır olsun */
+ setTimeout(()=>{for(const a of['duvar','zincir']){const i=new Image();i.decoding='async';i.src=ASSET_BASE+'ui/inis_'+a+'.webp';(S.im||(S.im=[])).push(i);}},4000);
+ return {S,off,bak};
 })();
 
 /* 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi.

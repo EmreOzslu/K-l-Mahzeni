@@ -22,18 +22,18 @@ void main(){
  vec2 dk=vec2(-.57/2.25,.82)*(sin(f1)*.0135+sin(f2)*.0042)*m.g*ru+vec2(.82/2.25,.57)*sin(e*11.-t*2.1)*.006*m.g*ru;
  vec3 c=texture2D(K,q+dk).rgb;c*=1.+.20*m.g*ru*cos(f1+.6)*step(c.g*1.25,c.r);
  /* sisin içindeki: taçlı baş ve omuzlar, kemerle şövalyenin arasında */
- vec2 b=(q-vec2(.503,.345+.30*(1.-gz)))*vec2(2.25,1.);b.x+=sin(t*.5)*.002;vec2 w=vec2(abs(b.x),b.y);
- float d=(length(b*vec2(1.,.74))-.060);d=min(d,(length((b-vec2(0.,.33))*vec2(.62,1.))-.215));d=min(d,sg(b,vec2(0.,.05),vec2(0.,.16),.034,.06));
+ vec2 b=(q-vec2(.509,.335+.34*(1.-gz)))*vec2(2.25,1.);b.x+=sin(t*.5)*.002;vec2 w=vec2(abs(b.x),b.y);
+ float d=length(vec2(b.x*(1.+max(0.,b.y)*5.),b.y*.70-.004))-.054;d=min(d,length((b-vec2(0.,.36))*vec2(.56,1.))-.235);d=min(d,sg(b,vec2(0.,.05),vec2(0.,.17),.030,.075));
  d=min(d,sg(w,vec2(.026,-.055),vec2(.062,-.165),.011,.001));d=min(d,sg(w,vec2(.044,-.03),vec2(.110,-.095),.009,.001));d=min(d,sg(w,vec2(0.,-.07),vec2(.012,-.140),.010,.001));
- float go=smoothstep(.012,-.010,d+(fb(q*vec2(30.,14.)+t*.1)-.5)*.02)*uz*smoothstep(0.,.35,gz);
- c=mix(c,vec3(.010,.017,.019)+c*.10,go*.93);
+ float go=smoothstep(.006,-.006,d+(fb(q*vec2(34.,18.)+vec2(0.,t*.12))-.5)*.013)*uz*smoothstep(0.,.35,gz);
+ c=mix(c,vec3(.005,.010,.012)+c*.05,go*.96);
  /* sis: iki katman, uzakta */
  float s1=fb(q*vec2(6.,5.)+vec2(-t*.035,t*.008)),s2=fb(q*vec2(11.,8.)+vec2(-t*.075,-t*.012)+4.),yu=smoothstep(.02,.5,q.y);
  c+=vec3(.105,.165,.170)*uz*(smoothstep(.42,.82,s1)*.75*yu+smoothstep(.50,.9,s2)*.45*yu)*(1.-.7*smoothstep(.55,.95,q.y)*smoothstep(.66,.8,q.x));
  c+=vec3(.30,.10,.03)*uz*smoothstep(.45,.85,s2)*smoothstep(.58,.98,q.y)*smoothstep(.62,.80,q.x)*.55;
  /* gözler sisin önünde */
- vec2 E=vec2(w.x-.0235-p.x*.0*sign(b.x),b.y-.002);E=vec2(E.x+E.y*.35,E.y-E.x*.42);float ei=exp(-(E.x*E.x*9000.+E.y*E.y*mix(260000.,42000.,ey))),eh=exp(-(w.x*w.x*260.+(b.y-.002)*(b.y-.002)*420.));
- c+=(vec3(1.,.42,.10)*(ei*1.5+eh*.26)+vec3(1.,.85,.55)*ei*ei*.9)*ey*uz;
+ vec2 E=vec2(w.x-.0235-p.x*.0*sign(b.x),b.y-.002);E=vec2(E.x+E.y*.35,E.y-E.x*.42);float ei=exp(-(E.x*E.x*9000.+E.y*E.y*mix(260000.,42000.,ey))),eh=exp(-(w.x*w.x*420.+(b.y-.004)*(b.y-.004)*1500.));
+ c+=(vec3(1.,.42,.10)*(ei*1.5+eh*.13)+vec3(1.,.85,.55)*ei*ei*.9)*ey*uz;
  /* ışık hüzmesi */
  vec2 o=(q-vec2(.6715,.015))*vec2(2.25,1.);float L=length(o),an=atan(o.x,o.y),hu=n(vec2(an*15.+t*.10,t*.12))*.6+n(vec2(an*34.-t*.16,3.))*.4;
  c+=vec3(.30,.47,.45)*uz*smoothstep(.36,.9,hu)*smoothstep(.95,.05,L)*smoothstep(-1.25,-.95,an)*smoothstep(.42,.08,an)*.55*(.8+.2*sin(t*.7));
