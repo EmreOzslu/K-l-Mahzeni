@@ -8,16 +8,44 @@ function mqPkt(h,body){const len=body.length;const out=new Uint8Array(1+mqLen(le
 function mqSend(u8){if(MQ.ws&&MQ.ws.readyState===1)try{MQ.ws.send(u8);}catch(e){}}
 function mqPub(topic,str){const t=mqStr(topic),p=_te.encode(str);const body=new Uint8Array(t.length+p.length);body.set(t,0);body.set(p,t.length);mqSend(mqPkt(0x30,body));}
 function mqSub(topic){MQ.subs.add(topic);const id=MQ.pid++&0xffff||1;mqSend(mqPkt(0x82,new Uint8Array([id>>8,id&255,...mqStr(topic),0])));}
-function mqParse(chunk){let buf=chunk;if(MQ.rb&&MQ.rb.length){buf=new Uint8Array(MQ.rb.length+chunk.length);buf.set(MQ.rb,0);buf.set(chunk,MQ.rb.length);}MQ.rb=null;let i=0;while(i<buf.length){const h=buf[i];let m=1,len=0,j=i+1,d,okL=false;while(j<buf.length){d=buf[j++];len+=(d&127)*m;m*=128;if(!(d&128)){okL=true;break;}}const end=j+len;if(!okL||end>buf.length){MQ.rb=buf.slice(i);break;}const type=h>>4;
-  if(type===2){MQ.ok=true;if(MQ._res){MQ._res();MQ._res=null;}}
-  else if(type===3){const tl=(buf[j]<<8)|buf[j+1];const topic=_td.decode(buf.subarray(j+2,j+2+tl));let k=j+2+tl;if((h>>1)&3)k+=2;const pl=_td.decode(buf.subarray(k,end));try{MQ.onmsg&&MQ.onmsg(topic,pl);}catch(e){console.error(e);}}
-  i=end;}}
-function mqConnectOne(url){return new Promise((res,rej)=>{let ws;try{ws=new WebSocket(url,['mqtt']);}catch(e){return rej(e);}ws.binaryType='arraybuffer';const to=setTimeout(()=>{try{ws.close();}catch(e){}rej(new Error('zaman aşımı'));},6000);
-  ws.onopen=()=>{MQ.ws=ws;MQ.rb=null;MQ._res=()=>{clearTimeout(to);res(ws);};const cid=_te.encode('km'+Math.random().toString(36).slice(2,12));const body=[...mqStr('MQTT'),4,2,0,60,cid.length>>8,cid.length&255,...cid];ws.send(mqPkt(0x10,new Uint8Array(body)));};
-  ws.onmessage=ev=>mqParse(new Uint8Array(ev.data));ws.onerror=()=>{clearTimeout(to);rej(new Error('bağlantı reddedildi'));};ws.onclose=()=>{if(MQ.ws===ws){MQ.ws=null;MQ.ok=false;if(NET.on&&NET.room)roomLost();}};});}
-async function mqConnect(prefer){const order=prefer!=null?[prefer]:BROKERS.map((_,i)=>i);let last;for(const i of order){if(!BROKERS[i])continue;try{await mqConnectOne(BROKERS[i]);MQ.bi=i;clearInterval(MQ.ping);MQ.ping=setInterval(()=>mqSend(new Uint8Array([0xc0,0])),25000);return i;}catch(e){last=e;}}
+/* MQTT 3.1.1: at most four length bytes; a game relay packet may not exceed 2 MiB.
+   An invalid frame boundary cannot be resynchronized safely: abort that socket. */
+const MQ_MAX_PACKET=2*1024*1024;
+function mqParse(chunk){let buf=chunk;if(MQ.rb&&MQ.rb.length){buf=new Uint8Array(MQ.rb.length+chunk.length);buf.set(MQ.rb,0);buf.set(chunk,MQ.rb.length);}MQ.rb=null;let i=0;const source=MQ.ws;
+ while(i<buf.length){const h=buf[i];let m=1,len=0,j=i+1,okL=false,count=0;
+  while(j<buf.length){const d=buf[j++];len+=(d&127)*m;count++;if(!(d&128)){okL=true;break;}if(count===4)return false;m*=128;}
+  if(len>MQ_MAX_PACKET)return false;const end=j+len;if(!okL||end>buf.length){MQ.rb=buf.slice(i);break;}
+  const type=h>>4;
+  if(type===2){if(h!==0x20||len!==2||buf[j]!==0||buf[j+1]!==0)return false;if(MQ._res)MQ._res();}
+  else if(type===3&&MQ.ok){
+   const qos=(h>>1)&3;if(len>=2&&qos<=1){const tl=(buf[j]<<8)|buf[j+1],topicEnd=j+2+tl,k=topicEnd+(qos?2:0);
+    if(tl>0&&k<=end&&(!qos||buf[topicEnd]||buf[topicEnd+1])){const topic=_td.decode(buf.subarray(j+2,topicEnd)),pl=_td.decode(buf.subarray(k,end));
+     if(qos&&MQ.ws===source)mqSend(new Uint8Array([0x40,2,buf[topicEnd],buf[topicEnd+1]]));
+     try{MQ.onmsg&&MQ.onmsg(topic,pl);}catch(e){console.error(e);}
+    }}
+  }
+  if(MQ.ws!==source)return true;i=end;
+ }return true;}
+function mqConnectOne(url){return new Promise((res,rej)=>{
+ let ws;try{ws=new WebSocket(url,['mqtt']);}catch(e){return rej(e);}ws.binaryType='arraybuffer';
+ // This singleton must never accept a late open/message from a superseded attempt.
+ clearInterval(MQ.ping);const previous=MQ.ws;if(MQ._cancel)MQ._cancel();else if(previous){MQ.ws=null;MQ.ok=false;MQ.rb=null;try{previous.close();}catch(e){}}
+ MQ.ws=ws;MQ.ok=false;MQ.rb=null;let settled=false;
+ const fail=(reason,stale=false)=>{if(settled)return;settled=true;clearTimeout(to);
+  if(MQ.ws===ws){MQ.ws=null;MQ.ok=false;MQ.rb=null;MQ._res=null;MQ._cancel=null;}
+  const e=new Error(reason);if(stale)e.mqStale=true;rej(e);try{ws.close();}catch(e){}};
+ const to=setTimeout(()=>fail('zaman aşımı'),6000);
+ MQ._cancel=()=>fail('bağlantı iptal edildi',true);
+ MQ._res=()=>{if(settled||MQ.ws!==ws)return;settled=true;clearTimeout(to);MQ._res=null;MQ._cancel=null;MQ.ok=true;res(ws);};
+ ws.onopen=()=>{if(MQ.ws!==ws){try{ws.close();}catch(e){}return;}
+  const cid=_te.encode('km'+Math.random().toString(36).slice(2,12));const body=[...mqStr('MQTT'),4,2,0,60,cid.length>>8,cid.length&255,...cid];try{ws.send(mqPkt(0x10,new Uint8Array(body)));}catch(e){fail('bağlantı reddedildi');}};
+ ws.onmessage=ev=>{if(MQ.ws!==ws||ws.readyState!==1)return;if(!mqParse(new Uint8Array(ev.data))){if(!settled)fail('geçersiz röle yanıtı');else try{ws.close();}catch(e){}}};
+ ws.onerror=()=>{if(MQ.ws===ws&&!settled)fail('bağlantı reddedildi');};
+ ws.onclose=()=>{if(MQ.ws!==ws)return;if(!settled){fail('bağlantı kapandı');return;}MQ.ws=null;MQ.ok=false;MQ.rb=null;clearInterval(MQ.ping);if(NET.on&&NET.room)roomLost();};
+ });}
+async function mqConnect(prefer){const order=prefer!=null?[prefer]:BROKERS.map((_,i)=>i);let last;for(const i of order){if(!BROKERS[i])continue;try{const ws=await mqConnectOne(BROKERS[i]);if(MQ.ws!==ws||!MQ.ok){const e=new Error('bağlantı iptal edildi');e.mqStale=true;throw e;}MQ.bi=i;clearInterval(MQ.ping);MQ.ping=setInterval(()=>mqSend(new Uint8Array([0xc0,0])),25000);return i;}catch(e){if(e.mqStale)throw e;last=e;}}
  throw new Error('Röle sunucusuna ulaşılamadı ('+(last&&last.message||'?')+'). Bu pencere internet bağlantısını engelliyor olabilir — oyunu GitHub linkinden (emreozslu.github.io/Yeni5) aç.');}
-function mqClose(){clearInterval(MQ.ping);const w=MQ.ws;MQ.ws=null;MQ.ok=false;MQ.subs.clear();if(w)try{w.send(new Uint8Array([0xe0,0]));w.close();}catch(e){}}
+function mqClose(){clearInterval(MQ.ping);if(MQ._cancel)MQ._cancel();const w=MQ.ws;MQ.ws=null;MQ.ok=false;MQ.rb=null;MQ._res=null;MQ._cancel=null;MQ.subs.clear();if(w){try{w.send(new Uint8Array([0xe0,0]));}catch(e){}try{w.close();}catch(e){}}}
 const RCH='ABCDEFGHJKLMNPQRSTUVWXYZ';
 function roomTopic(s){return'kulmahzeni/v1/'+NET.room+'/'+s;}
 /* host */
