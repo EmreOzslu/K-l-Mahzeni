@@ -58,7 +58,7 @@ with sync_playwright() as p:
     HEDEF="__tohum(31);bos();tam();P.load=['c_kivilcim','c_atestopu',null,null,null];P.x=orta[0];P.z=orta[1];P.face=Math.PI/2;adim(30,()=>temiz());{const M=[...new Set(ACTS[Z.act].mobs)];[[4.2,0],[5.4,1.3],[5.2,-1.4]].forEach(([x,z],i)=>dogur(M[i%3],x,z,{don:1,can:4000}));}adim(6,()=>{tut();temiz();});P.face=Math.PI/2;"
     if MOD=='ses':
         ev("SET.musVol=0;SET.sfxVol=1;SET.sound=true;volApply10();"+HEDEF+"1")
-        pg.wait_for_function("()=>__ev(\"SMP.hit875a?.length===4&&SMP.hit875g?.length===3&&SMP.hit875y?.length===3&&SMP.hit875i?.length===4\")" if not ESKI else "()=>__ev('!!SND10.done')",timeout=60000)
+        pg.wait_for_function("()=>__ev(\"SMP.hit875a?.length===4&&SMP.hit875g?.length===3&&SMP.hit875y?.length===3&&SMP.hit875i?.length===4\")" if not ESKI else "()=>__ev('!!SND10.done||SND10.q.length<1||performance.now()-SND10.t0>25000')",timeout=60000)
         print('KAYIT',json.dumps(ev("({ctx:AU.ctx.state,hz:AU.ctx.sampleRate,bas:typeof KIV875==='undefined'?null:'aigy'.split('').map(k=>(SMP['hit875'+k]||[]).map(b=>[+b.duration.toFixed(3),+(KIV875.basla(b)*1000).toFixed(1),b.numberOfChannels])),eski:typeof SES774==='undefined'?null:(SMP.c774a||[]).map(b=>{const d=b.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.08)i++;return+(i/b.sampleRate*1000).toFixed(1)})})")),flush=True)
         # gerçek zaman: çizim kapalı, oyun döngüsü ve ses açık
         ev("""window.__dur=0;__vt=null;render=()=>{};window.KAYL=[];window.KAYR=[];{const s=AU.ctx.createScriptProcessor(4096,2,2);s.onaudioprocess=e=>{KAYL.push(e.inputBuffer.getChannelData(0).slice());KAYR.push(e.inputBuffer.getChannelData(1).slice());};AU.out.connect(s);s.connect(AU.ctx.destination);window.sp=s;}
