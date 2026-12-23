@@ -25,7 +25,7 @@ if SAHNE=='ocak':
 if SAHNE=='dovus':
     kat_git(katlar[0]);C={'cadi':[('c_atestopu','c_buzhalka'),('c_buzhalka','c_atestopu'),('c_zincir','c_goktasi'),('c_ejder','c_kar')],'sovalye':[('s_ezici','s_alev'),('s_hamle','s_gok'),('s_kasirga','s_deprem'),('s_kilic','s_zincir')]}[CLS]
     # Yavaş koşucuda yazılım çizici bağlamı kaybedebilir ya da yükleme kartı geç kapanabilir; oyun o sırada bilerek donar.
-    HAL=lambda:fn("return[LOADCARD297.paused(),!!GFX69.lost,renderer.getContext().isContextLost(),MODE]")
+    HAL=lambda:fn("const c=document.querySelector('#kmWellLoad297');return[!!(c&&!c.hidden&&c.getClientRects().length),!!GFX69.lost,renderer.getContext().isContextLost(),MODE,document.hidden,PANEL,typeof landscapeBlock87==='function'&&landscapeBlock87(),+(P.cds[P.load[1]]||0).toFixed(2)]")
     def acik():
         for _ in range(60):
             h=HAL()
