@@ -89538,13 +89538,13 @@ const UZUV860=(()=>{
  const kay=g=>{for(const K of YONTU760.GEO.values())if(K.G===g)return K;return null;};
  /* her uzuv için 1 işaretli üçgen listesi. Kol: ağırlığın yarısı uzuvda ve kesim çizgisinin altında. Boynuz: başa bağlı, tepeyi aşan parçalar */
  function secim(K,d){const id=K.G.uuid+d.k;if(KES.has(id))return KES.get(id);
-  const G=K.G,ix=G.index.array,n=G.attributes.position.count,P0=G.attributes.position.array,si=G.attributes.skinIndex.array,sw=G.attributes.skinWeight.array,S0=new Set(d.kem.map(b=>K.B.indexOf(b)).filter(i=>i>=0)),J=K.J,iy=new Uint8Array(n),T=new Uint8Array(ix.length/3);
-  for(let v=0;v<n;v++){let t=0;for(let k=0;k<4;k++)if(S0.has(si[v*4+k]))t+=sw[v*4+k];iy[v]=t>.5?1:0;}
+  const G=K.G,ix=G.index.array,n=G.attributes.position.count,P0=G.attributes.position.array,si=G.attributes.skinIndex.array,sw=G.attributes.skinWeight.array,S0=new Set(d.kem.map(b=>K.B.indexOf(b)).filter(i=>i>=0)),J=K.J,iy=new Uint8Array(n),ust=K.B.indexOf(d.k),T=new Uint8Array(ix.length/3);
+  for(let v=0;v<n;v++){let t=0,a=0;for(let k=0;k<4;k++)if(S0.has(si[v*4+k])){t+=sw[v*4+k];if(si[v*4+k]!==ust)a+=sw[v*4+k];}iy[v]=a>.5?2:t>.5?1:0;}/* 2: dirsekten aşağısı ya da eldeki; asanın kesim çizgisini aşan ucu da kolla gider */
   if(d.tac){/* bağlı parçalar: tepe noktası yüksek olan boynuzdur, saç ve yüz kalır */
    const f=new Int32Array(n);for(let i=0;i<n;i++)f[i]=i;const bul=a=>{while(f[a]!==a){f[a]=f[f[a]];a=f[a];}return a;};for(let t=0;t<ix.length;t+=3){const a=bul(ix[t]);f[bul(ix[t+1])]=a;f[bul(ix[t+2])]=a;}
    const y=new Float32Array(n).fill(-9),x=new Float32Array(n),yj=J.head[1],xj=J.head[0];for(let v=0;v<n;v++){const r=bul(v),Y=P0[v*3+1]-yj;if(!iy[v])y[r]=-99;else if(y[r]>-50&&Y>y[r]){y[r]=Y;x[r]=P0[v*3]-xj;}}
    for(let t=0;t<ix.length;t+=3){const r=bul(ix[t]);if(y[r]>.31)T[t/3]=x[r]<0?1:2;}}
-  else{const A=J[d.k],E=J['elb'+d.k.slice(3)],al=d.kes!=null&&E?A[1]-(A[1]-E[1])*d.kes:1e9;for(let t=0;t<ix.length;t+=3){let k=0;for(let q=0;q<3;q++){const v=ix[t+q];if(iy[v]&&P0[v*3+1]<al)k++;}if(k===3)T[t/3]=1;}}
+  else{const A=J[d.k],E=J['elb'+d.k.slice(3)],al=d.kes!=null&&E?A[1]-(A[1]-E[1])*d.kes:1e9;for(let t=0;t<ix.length;t+=3){let k=0;for(let q=0;q<3;q++){const v=ix[t+q];if(iy[v]>1||iy[v]&&P0[v*3+1]<al)k++;}if(k===3)T[t/3]=1;}}
   let say=0;for(const q of T)if(q)say++;const o={T,say,K,d};KES.set(id,o);return o;}
  /* patronda kalan gövde: aynı köşeler, uzuvsuz dizin. Aynı kopuş kümesi bir kez kurulur */
  function kalan(K,L,X){const id=K.G.uuid+L.map(d=>d.k).sort().join()+(X&&X.length?'+'+X.map(x=>x.p.id).sort().join():'');let g=GT.get(id);if(g)return g;const ix=K.G.index.array,A=L.map(d=>secim(K,d).T),kb=X&&X.length?PARCA704.kabuk(K).kok:null,I=[];for(let t=0;t<ix.length;t+=3){const q=t/3;let v=0;if(kb)for(const x of X)if(x.q.kok.has(kb[ix[t]])){v=1;break;}if(!v)for(const T of A)if(T[q]){v=1;break;}if(!v)I.push(ix[t],ix[t+1],ix[t+2]);}
