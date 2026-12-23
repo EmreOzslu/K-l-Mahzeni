@@ -1,0 +1,1 @@
+savas_tel savas_kucuk savas_ipad savas_masa ilk_tel panel_tel panel_kucuk donus_tel hud:android-yatay hud:ipad-yatay hud:masaustu qa

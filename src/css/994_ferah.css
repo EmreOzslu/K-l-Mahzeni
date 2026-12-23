@@ -1,0 +1,51 @@
+/* 994 · Ferah ekran: dövüşte orta alan boş, uyarı tek satır, duyuru hedef çubuğuna binmez. */
+/* Tehlike kartı: yalnız gerçekten alanın içindeyken, tek satır */
+body.ferah994 #hamle850 .h850-card:not([data-danger="1"]){display:none!important}
+body.ferah994 #hamle850{width:auto;max-width:min(300px,44vw)}
+body.ferah994 #hamle850 .h850-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;padding:5px 10px 7px;position:relative;width:auto}
+body.ferah994 #hamle850 .h850-card[hidden]{display:none!important}
+body.ferah994 #hamle850 .h850-head{display:contents}
+body.ferah994 #hamle850 .h850-title{display:none}
+body.ferah994 #hamle850 .h850-arrow{grid-area:1/1}
+body.ferah994 #hamle850 .h850-sub{grid-area:1/2;margin:0;font-size:13px;white-space:nowrap}
+body.ferah994 #hamle850 .h850-time{grid-area:1/3;font-size:13px}
+body.ferah994 #hamle850 .h850-track{position:absolute;left:0;right:0;bottom:0}
+/* Az can: aynı iki kademe ve nabız, daha ince kenar; düğmeler ve düşman okunur */
+html.d770 body.ferah994 #can770{background:radial-gradient(ellipse 80% 86% at 50% 48%,transparent 66%,rgba(140,16,10,.30) 88%,rgba(104,8,6,.58) 100%)}
+html.d770 body.ferah994 #can770>i{background:radial-gradient(ellipse 74% 80% at 50% 48%,transparent 66%,rgba(176,22,12,.32) 86%,rgba(130,8,6,.66) 100%)}
+/* İlk kat: rehber sürerken iki ek düğme bekler */
+body.ilk994 :is(#hm980,#fk952){display:none!important}
+/* Kat özeti açıkken rehber satırı onun üstüne binmez */
+body.ferah994:has(#ozet991.on) #reh96{visibility:hidden!important}
+@layer km218{
+ @media (orientation:landscape){
+  /* duyuru: hedef çubuğu varsa altına iner, o sırada rehber satırı susar */
+  html:root body.hud-mob.ferah994.bb682 #banner#banner.show{top:calc(var(--st,0px) + 60px)!important}
+  html:root body.hud-mob.ferah994.bb682:has(#banner.show) :is(#reh96#reh96,#ash522#ash522){visibility:hidden!important}
+  html:root body.hud-mob.ferah994.bb682 #ash522#ash522{top:calc(var(--st,0px) + 58px)!important}
+  /* dövüşte yalnız en yeni satır */
+  html:root body.hud-mob.ferah994.dv682 #lootlog :is(.ll,.ll9):nth-last-child(n+2){opacity:0!important}
+  /* dövüş başlarken açık kalmış laf geri çekilir; patronunki okunur kalır */
+  html:root body.hud-mob.ferah994.dv682:not(.bos994) #dlg#dlg.thin146.on{opacity:.34!important}
+  /* yerdeki sıradan eşya adı dövüşte solar, can ve iksirle yarışmaz */
+  html:root body.hud-mob.ferah994.dv682 #labels .lbl.pick612:is(.r0,.r1,.r2){opacity:.38!important}
+ }
+}
+/* iPad ve masaüstü: duyuru sağdaki düğmelerin üstünden ortaya alınır */
+@media (min-height:600px) and (orientation:landscape){
+ html body:is(.hud-pc,.hud-mob).ferah994 #banner#banner.show{left:0!important;right:0!important;top:14px!important;margin:0 auto!important;transform:none!important;width:max-content!important;max-width:min(44vw,560px)!important;flex-wrap:nowrap}
+ html body:is(.hud-pc,.hud-mob).ferah994.bb682 #banner#banner.show{top:64px!important}
+ html body:is(.hud-pc,.hud-mob).ferah994 #banner#banner.show h2{flex:none;white-space:nowrap!important}
+ html body.hud-mob.ferah994 #social609#social609{margin-left:-62px}
+}
+/* Demirci: katalog, dikiş ve arama tek satırda; eşyalar ilk bakışta görünür */
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha){display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>*{flex:0 0 100%;min-width:0;margin-top:0;margin-bottom:0!important;box-sizing:border-box}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>button:not(.dkLevha){flex:0 0 auto;order:-3;min-height:44px!important}
+body.hud-mob.ferah994 #panel #pBody>.dkLevha{flex:0 0 auto;width:auto;order:-2;min-height:44px;padding:4px 12px}
+body.hud-mob.ferah994 #panel #pBody>.dkLevha small{display:none}
+body.hud-mob.ferah994 #panel #pBody>.dkLevha .dkX{scale:.7}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.sr120{flex:1 1 150px;order:-1;width:auto!important;display:flex;align-items:stretch}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.sr120 input{width:100%;min-width:0;min-height:44px;height:auto!important}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.cur{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.hud-mob.ferah994 #panel #pBody:has(>.dkLevha)>.cur>*{flex:none}
