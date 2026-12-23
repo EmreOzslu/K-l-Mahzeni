@@ -80,6 +80,8 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
    görüntüyü bozmayan yüke (efekt, zemin karmaşıklığı) geçer. Geçen oturumdan kalan düşük çözünürlük de taşınmaz */
 if(!/[?&]c706=0/.test(location.search)){
  window.sabit706=()=>AKICI706.on()&&AKICI706.taban()>0;
+ /* web paketi (steady-render.mjs) kademe başına ayrı piksel bütçesi koyar: sabitken hep birinci kademeninki geçerlidir */
+ if(typeof ashPixelRatio==='function'){const a0=ashPixelRatio;ashPixelRatio=function(pr,w,h,lv,m){return a0(pr,w,h,sabit706()?0:lv,m);};}
  const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){const t=AKICI706.taban();if(!t||v>=t)return p0.call(this,v);if(Math.abs(this.getPixelRatio()-t)>.004)p0.call(this,t);};
  const f0=fgApply;fgApply=function(){const t=AKICI706.taban(),o=t?FG_PR.slice():null;if(o)for(let i=1;i<o.length;i++)FG_PR[i]=Math.max(o[i],.94);let r;try{r=f0.apply(this,arguments);}finally{if(o)for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}
   if(t&&composer&&composer._pixelRatio<t-.004){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}return r;};

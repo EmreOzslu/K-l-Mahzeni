@@ -23134,8 +23134,8 @@ function dprBase10(){if(renderSafe03)return Math.min(devicePixelRatio||1,1);let 
  return Math.min(devicePixelRatio||1,m);}
 function fgApply(){try{FGOV.base=renderSafe03?Math.min(dprBase10(),1):dprBase10();const sabit=!!(window.sabit706&&window.sabit706()),factor=sabit?1:FG_PR[FGOV.lv];/* 706 açıksa tuval sabit kalır: kademe geçişi tuvali yeniden kurup takılmaz, küçülmeyi 706 yapar */
  // En pahalı iki ara kademede yalnızca 3B tamponu küçült. HUD CSS pikselinde kalır.
- const balanced=autoMobile03&&typeof mode132==='function'&&mode132()==='dengeli';
- const pr=FGOV.base*(sabit?1:balanced&&FGOV.lv===1?.90:balanced&&FGOV.lv===2?.82:factor);
+ const balanced=!sabit&&autoMobile03&&typeof mode132==='function'&&mode132()==='dengeli';
+ const pr=FGOV.base*(balanced&&FGOV.lv===1?.90:balanced&&FGOV.lv===2?.82:factor);
  if(FGOV.lv>=2){if(composer){FGOV.comp=composer;composer=null;}}else if(FGOV.comp&&!composer){composer=FGOV.comp;FGOV.comp=null;}
  /* 60 FPS şiarı: kademe düştükçe zemin shader'ı da hafifler (tex12: 1 tam · .5 hafif · 0 tek örnek) ve efekt sprite tavanı yarıya iner */
   try{if(typeof TX12!=='undefined'&&TX12.qb!=null)TX12.q.value=Math.min(TX12.qb,[1,1,.5,0,0,0][FGOV.lv]);if(typeof FX13!=='undefined'){if(FX13.max0==null)FX13.max0=FX13.max;FX13.max=FGOV.lv>=3?Math.min(FX13.max0,35):FX13.max0;}}catch(e){}
@@ -81454,6 +81454,8 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
    görüntüyü bozmayan yüke (efekt, zemin karmaşıklığı) geçer. Geçen oturumdan kalan düşük çözünürlük de taşınmaz */
 if(!/[?&]c706=0/.test(location.search)){
  window.sabit706=()=>AKICI706.on()&&AKICI706.taban()>0;
+ /* web paketi (steady-render.mjs) kademe başına ayrı piksel bütçesi koyar: sabitken hep birinci kademeninki geçerlidir */
+ if(typeof ashPixelRatio==='function'){const a0=ashPixelRatio;ashPixelRatio=function(pr,w,h,lv,m){return a0(pr,w,h,sabit706()?0:lv,m);};}
  const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){const t=AKICI706.taban();if(!t||v>=t)return p0.call(this,v);if(Math.abs(this.getPixelRatio()-t)>.004)p0.call(this,t);};
  const f0=fgApply;fgApply=function(){const t=AKICI706.taban(),o=t?FG_PR.slice():null;if(o)for(let i=1;i<o.length;i++)FG_PR[i]=Math.max(o[i],.94);let r;try{r=f0.apply(this,arguments);}finally{if(o)for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}
   if(t&&composer&&composer._pixelRatio<t-.004){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}return r;};

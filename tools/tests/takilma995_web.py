@@ -1,7 +1,7 @@
-"""Kasabada tek kareye sığmayan işler: ses imzaları karelere bölünür, kalite kademesi tuvali yeniden kurmaz. Kullanım: takilma995_web.py [mob|pc]"""
+"""Kasabada tek kareye sığmayan işler: ses imzaları karelere bölünür, kalite kademesi tuvali yeniden kurmaz. Kullanım: takilma995_web.py [mob|pc] · KM_KOK=klasör: yayın paketi üzerinde"""
 import functools,http.server,json,os,sys,threading
 from playwright.sync_api import sync_playwright
-mob=(sys.argv[1] if len(sys.argv)>1 else 'mob')=='mob';kok=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));kal=[]
+mob=(sys.argv[1] if len(sys.argv)>1 else 'mob')=='mob';kok=os.environ.get('KM_KOK') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));kal=[]
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=kok));srv.handle_error=lambda *a:None;threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     ok('bütün ses imzaları önceden hazır',ev("Object.keys(SX2.P).every(k=>SX2.buf[k])"),ev("Object.keys(SX2.buf).length"))
     u=sorted(json.loads(ev("JSON.stringify(__u)")));ok('ses üretimi kareyi doldurmaz',len(u)>20 and u[int(len(u)*.8)]<4,'p80 %.1f · en çok %.1f ms · %d kare'%(u[int(len(u)*.8)],u[-1],len(u)))
     z=ev("(()=>{const b=SX2.gen?0:SX2.buf.crit.getChannelData(0);let m=0;for(const x of b)m=Math.max(m,Math.abs(x));return m})()");ok('ses dolu',z>.05,z)
-    r=json.loads(ev("(()=>{const n=performance.now()+1e7,S=AKICI706.S,k=Object.assign({},S),i=T63.i,w=renderer.domElement.width,l=FGOV.lv;Object.assign(S,{gpu:40,cpu:4,ema:40,h:1,uyku:0});for(let q=0;q<6;q++)T63.tik(n+q*2000,25);const a=T63.i,b=FGOV.lv;S.h=.1;for(let q=0;q<6;q++)T63.tik(n+20000+q*2000,25);const c=FGOV.lv;fgApply();const w2=renderer.domElement.width;FGOV.lv=l;fgApply();Object.assign(S,k);T63.hold=0;FGOV.lockUp=0;return JSON.stringify([i,a,l,b,c,w,w2])})()"))
+    r=json.loads(ev("(()=>{const n=performance.now()+1e7,S=AKICI706.S,k=Object.assign({},S),i=T63.i,w=renderer.domElement.width,l0=FGOV.lv,l=0;FGOV.lv=0;Object.assign(S,{gpu:40,cpu:4,ema:40,h:1,uyku:0});for(let q=0;q<6;q++)T63.tik(n+q*2000,25);const a=T63.i,b=FGOV.lv;S.h=.1;for(let q=0;q<6;q++)T63.tik(n+20000+q*2000,25);const c=FGOV.lv;fgApply();const w2=renderer.domElement.width;FGOV.lv=l0;fgApply();Object.assign(S,k);T63.hold=0;FGOV.lockUp=0;return JSON.stringify([i,a,l,b,c,w,w2])})()"))
     ok('kart yetişmeyince önce 706 küçülür, sonra efektler; tuval aynı',r[1]==r[0]==0 and r[3]==r[2] and r[4]>r[3] and r[5]==r[6],r)
     r=json.loads(ev("(()=>{const o=[],l=FGOV.lv;for(const v of[0,1,2]){FGOV.lv=v;fgApply();o.push(renderer.domElement.width)}FGOV.lv=l;fgApply();return JSON.stringify([o,!!(window.sabit706&&sabit706())])})()"))
     ok('kalite kademesi tuvali yeniden kurmaz',not r[1] or len(set(r[0]))==1,r)
