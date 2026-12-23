@@ -85111,20 +85111,14 @@ const AKICI754=(()=>{
    t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
-<<<<<<< HEAD
   /* 6 deneme kareleri: üst üste üç kare düzgün ya da birbirine eşit akınca (en çok 1,8 sn) perde kalkar */
   turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi(),d0=0;while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi(),d=n-o;/* yavaş telefon 40 ms'ye hiç inmez: kareler eşitlenince de hazır sayılır, 1,8 sn boşuna beklenmez */iyi=d<40||Math.abs(d-d0)<d*.2?iyi+1:0;d0=d;o=n;}
-  say('deneme',t);S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
-=======
-  /* 6 deneme kareleri: üst üste üç kare düzgün akınca (ya da 1,8 sn) perde kalkar */
-  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi();while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi();iyi=n-o<40?iyi+1:0;o=n;}
   say('deneme',t);
   /* panellerin ilk açılışı ve portrenin gölgelendiricileri (995) */
   t=simdi();if(typeof PANEL995!=='undefined')try{await PANEL995.isit(canli,kare);}catch(e){S.hata=String(e);}say('panel',t);if(!canli()||Z!==z)return;
   /* 7 kalibrasyon: 60'ı tutan en yüksek görüntü burada seçilir (995) */
   t=simdi();if(typeof KAL995!=='undefined')try{await KAL995.olc(canli);}catch(e){S.hata=String(e);}say('ayar',t);if(!canli()||Z!==z)return;
   turleriYaz();S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
->>>>>>> origin/main
  }
  /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
  function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])S.gor.add(m);});}
@@ -96279,74 +96273,6 @@ const IPEK994=(()=>{
  return {edge,state,wake,tick};
 })();
 
-<<<<<<< HEAD
-/* 995 · Tempo: kat olaylarının ortak takvimi (Emre, 23 Ara). Yedi ayrı paket kendi meydan sunağını, on paket kendi bahsini koyuyordu; birbirlerini
-   bilmedikleri için aynı kata dört dalga sunağı ve dört bahis düşebiliyor, komşu kat boş kalıyordu. Kat kurulduktan sonra isteğe bağlı olaylar sayılır:
-   en çok iki meydan (dalga, arena, yarık) ve iki pazarlık (zar, kurban, heykel…); katta zaten büyük bir olay varsa (av, eski kat, devin sırtı, Diyar Bekçisi) tek meydan.
-   Kaldırılan olay borç yazılır; hiç olayı olmayan bir kata gelince borçtaki oraya konur (21_fun2 ve 910'un kendi kurucusuyla, katın tohumundan).
-   Hiçbir olay oyundan çıkmaz: en uzun süredir görmediğin kalır, yani her tür sırayla gelir. Görev, hikâye, sandık, dinlenme, anahtar, esir ve elle kurulu katlara dokunmaz.
-   Kat kurulumu ve tohum bozulmaz, yalnız fazlası kaldırılır. Aynı kata dönersen önce kalanlar tutulur. Ortak oyunda kapalı. Kayıt: P.tempo995. Kapatma: ?c995=0 */
-const TEMPO995=(()=>{
- const AK=acik710(995),MEY=['w1altar','altar25','rit910','arena499','breach','skull'],PAZ=['bet5','dice','sac','statue25','relic25','totem','bard','w3seal','camp25'],
-  /* borcu geri koyabilen kurucular */KUR={rit910:'rituel910',skull:'lanetliKafatasi',dice:'zar',sac:'kurban',totem:'totem',bard:'ozan'};
- if(AK)PERSIST.push('tempo995');
- const buyuk=z=>!!(z.kapi955||z.donum268||(z.inter||[]).some(i=>i.kind==='iz954'||i.kind==='sirt972'));
- const hash=(a,k)=>{let h=a|0;for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),0x01000193);h^=h>>>15;return(Math.imul(h,0x85ebca6b)>>>0)/4294967296;};
- function kaldir(z,it){const i=z.inter.indexOf(it);if(i<0)return;z.inter.splice(i,1);it.used=true;it.hidden=true;if(it.g&&it.g.parent)it.g.parent.remove(it.g);
-  const y=o=>o&&Math.abs(o.x-it.x)<.05&&Math.abs((o.z==null?o.y:o.z)-it.z)<.05;
-  if(z.labels)z.labels=z.labels.filter(l=>!y(l));
-  if(it.kind==='breach'){z.lights=z.lights.filter(l=>!(l.c===0xb050ff&&Math.abs(l.x-it.x)<.05&&Math.abs(l.y===1&&l.z!=null?l.z-it.z:0)<.05));z.emit=z.emit.filter(o=>!(o.k==='breach'&&Math.abs(o.x-it.x)<.05&&Math.abs(o.z-it.z)<.05));}}
- function kur(z){
-  if(!AK||!P||!z||z.kind!=='dungeon'||!realFloor(z)||z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.trial||z.eski955||z.ara940||z.kuyu||NET.on||!z.inter)return null;
-  const R=P.tempo995&&P.tempo995.s?P.tempo995:(P.tempo995={n:0,s:{},g:{}}),ff=z.ff||z.floor,ki=ff+':'+(z.seed|0),yeni=!R.g[ki];
-  const tut=(L,n)=>{const V=[...new Set(z.inter.filter(i=>!i.used&&L.includes(i.kind)).map(i=>i.kind))].filter(k=>!(k==='breach'&&z.mods&&z.mods.breach));if(!V.length)return[];
-   const sira=yeni?V.sort((a,b)=>(R.s[a]||0)-(R.s[b]||0)||hash(z.seed|0,a)-hash(z.seed|0,b)):V.sort((a,b)=>(R.g[ki].includes(b)?1:0)-(R.g[ki].includes(a)?1:0));
-   const kal=sira.slice(0,n);for(const it of z.inter.slice())if(!it.used&&V.includes(it.kind)&&!kal.includes(it.kind))kaldir(z,it);
-   if(yeni)for(const k of sira.slice(n)){const q=KUR[k]?k:MEY.includes(k)?'rit910':'sac';R.b=R.b||{};R.b[q]=Math.min(3,(R.b[q]||0)+1);}return kal;};
-  const b=buyuk(z)?1:0,A=tut(MEY,2-b),B=tut(PAZ,2);
-  /* uzun boş kat: borçtaki olaylardan biri buraya */
-  if(yeni&&!b&&!A.length&&!B.length&&ff>3&&!guestNet()){const D=Object.keys(R.b||{}).filter(k=>R.b[k]>0&&KUR[k]&&FEV[KUR[k]]).sort((x,y)=>(R.s[x]||0)-(R.s[y]||0)||hash(z.seed|0,x)-hash(z.seed|0,y));
-   for(const k of D){const g=Math.random;Math.random=KSF950.RNG(z.seed^0x995);try{FEV[KUR[k]](z);}finally{Math.random=g;}if(z.inter.some(i=>i.kind===k&&!i.used)){R.b[k]--;(MEY.includes(k)?A:B).push(k);break;}}}
-  if(yeni){R.n++;for(const k of A.concat(B))R.s[k]=R.n;R.g[ki]=A.concat(B);const T=Object.keys(R.g);if(T.length>12)delete R.g[T[0]];}
-  return z.tempo995={mey:A,paz:B,buyuk:b};}
- if(AK)ON.add('floor',()=>{try{kur(Z);}catch(e){console.warn('995',e);}},-990,'tempo995');
- return{MEY,PAZ,kur,buyuk};})();
-
-/* 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728).
-   Önce: bahis kesenin %20'siydi, tavanı yoktu; kazanç servetle katlanıyor, dövüşmeden sonsuz büyüyordu.
-   • Kül Kasası (80_faz5): riske at, kafesle beş kat aşağı in, iki katını al, tekrarla. Artık beş katın en az üçü yürüyerek inilir; tavan bir katlık gelir.
-   • Kader Zarı (63_innov): "%80 temizle" kalanlara bakıyordu, son düşmanın yanında atınca kesin kazanıyordu. Artık katın çoğu ayaktayken atılır; tavan yarım katlık gelir.
-   • Cüzdan Hırsızı (21_fun2): çaldığının iki katını verir; tavan yarım katlık gelir.
-   • Myrwen'in keşfi (98_town10): "yeni kat" yazıyor, aynı kata üç kez girmeyi sayıyordu, ödülü de sınırsız artıyordu. Artık üç ayrı kat, en derinden en çok on kat yukarıda; artış 20. görevde durur.
-   Süren eski bahis eski kuralla biter, kimsenin altını eksilmez. */
-function bahis996(oran,kat,f){return Math.max(1,Math.floor(Math.min((P.gold||0)*oran,PARA728.gelir(f||1)*kat)));}
-function kasa996(e,z){const V=P&&P.vlt80;if(!V||!V.s||!z||z.kind!=='dungeon'||!realFloor(z)||V.y==null)return;if(e&&e.kind==='dungeon'&&z.floor===V.l+1)V.y++;V.l=z.floor;}
-function zar996(z){let a=0;for(const e of z.enemies)if(!e.dead&&!e.summon)a++;if(z.zar996==null||a>=z.zar996*.6)return true;msg(T16('Zar, katın çoğu ayaktayken atılır. Burada iş bitmiş.','The die is cast while most of the floor still stands. The work here is done.'));sfx('ui_err');return false;}
-ON.add('floor',()=>{const z=Z;if(z&&z.kind==='dungeon'&&z.zar996==null){let a=0;for(const e of z.enemies)if(!e.dead&&!e.summon)a++;z.zar996=a;}},-995,'altin996');
-/* Myrwen: görev başına ayrı katlar */
-function kesif996(f){const q=P&&P.tq10&&P.tq10.mira;if(!q||q.s!==1)return true;if(!q.c)q.k=[];const k=q.k||(q.k=[]);if(k.includes(f))return false;if(f<(P.maxFloor||1)-10){msg(T16('Myrwen’in izleri daha derinde.','Myrwen’s trail runs deeper.'));return false;}k.push(f);return true;}
-
-/* 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok).
-   · Sayfa sorgusu: her karede sorulan '.modal' ve '#kimlik' bütün sayfayı taramasın; tek sınıflı sorgu canlı listeden, kimlik doğrudan okunur. Sonuç aynıdır.
-   · Mangal: çukurun ya da suyun ortasına denk gelen mangal en yakın taşa alınır, boşlukta durmaz (tohum sırası değişmez).
-   · Can çubuğu havuzu (fps17): seçkinlerin kendi renkli çubukları her katta yeni havuz açıyor, eskileri sahnede kalıp her karede boşuna işleniyordu.
-     Boş havuz çizim listesine girmez; kat değişince sahibi kalmayan havuzlar bırakılır.
-   Kapatma: ?c998=0 */
-const FERAH998=(()=>{
- const off=/[?&]c998=0\b/.test(location.search),S={off,mangal:0,havuz:0};if(off)return S;
- if(typeof Document!=='undefined'&&Document.prototype){const D=Document.prototype,q=D.querySelector,L=new Map();
-  D.querySelector=function(s){if(this!==document||typeof s!=='string')return q.apply(this,arguments);let f=L.get(s);
-   if(f===undefined){f=/^\.[A-Za-z_][\w-]*$/.test(s)?document.getElementsByClassName(s.slice(1)):/^#[A-Za-z_][\w-]*$/.test(s)?s.slice(1):null;if(L.size<400)L.set(s,f);}
-   return f===null?q.apply(this,arguments):typeof f==='string'?this.getElementById(f):f[0]||null;};}
- {const _b=brazier;brazier=function(z,x,y,c){if(z&&z.kind==='dungeon'&&z.grid&&cellAt(z,Math.floor(x),Math.floor(y))===2){let b=1e9,X=x,Y=y;const i=Math.floor(x),j=Math.floor(y);
-   for(let a=-9;a<10;a++)for(let e=-9;e<10;e++){if(cellAt(z,i+a,j+e)!==0||cellAt(z,i+a+1,j+e)===2||cellAt(z,i+a-1,j+e)===2||cellAt(z,i+a,j+e+1)===2||cellAt(z,i+a,j+e-1)===2)continue;const d=a*a+e*e;if(d<b){b=d;X=i+a+.5;Y=j+e+.5;}}
-   if(b<1e9){S.mangal++;x=X;y=Y;}}
-  return _b.call(this,z,x,y,c);};}
- if(typeof BAR17!=='undefined'){let z=null,t=0,f=0;const _b=bars17;bars17=function(){const r=_b.apply(this,arguments),A=BAR17.A;for(let i=0;i<A.length;i++)A[i].visible=A[i].count>0;
-   if(z!==Z){z=Z;t=2;f=T;}else if(t&&T-f>t){t=0;for(const [k,im] of BAR17.P)if(!im.count&&im.renderOrder>=900){BAR17.P.delete(k);const i=A.indexOf(im);if(i>=0)A.splice(i,1);if(im.parent)im.parent.remove(im);im.dispose();S.havuz++;}}
-   return r;};}
- return S;
-=======
 /* 995 · Kalibrasyon: oyun cihazı yükleme kartının altında ölçer, soru sormaz.
    Gerçek sahne kartın arkasında arka arkaya çizilir, ekran kartının işi bitirmesi beklenir (readPixels) ve kare maliyeti bulunur. Yukarıdan aşağıya
    merdivende 60 FPS'i payıyla tutan İLK basamak seçilir: görüntü mümkün olan en yüksekte başlar, oyunun içinde kademe kademe düşerken takılmaz.
@@ -96440,7 +96366,74 @@ const PANEL995=(()=>{
  }
  window.__p995=()=>({...S,rig:!!S.rig});
  return{S,oku,isit,off};
->>>>>>> origin/main
+})();
+
+/* 995 · Tempo: kat olaylarının ortak takvimi (Emre, 23 Ara). Yedi ayrı paket kendi meydan sunağını, on paket kendi bahsini koyuyordu; birbirlerini
+   bilmedikleri için aynı kata dört dalga sunağı ve dört bahis düşebiliyor, komşu kat boş kalıyordu. Kat kurulduktan sonra isteğe bağlı olaylar sayılır:
+   en çok iki meydan (dalga, arena, yarık) ve iki pazarlık (zar, kurban, heykel…); katta zaten büyük bir olay varsa (av, eski kat, devin sırtı, Diyar Bekçisi) tek meydan.
+   Kaldırılan olay borç yazılır; hiç olayı olmayan bir kata gelince borçtaki oraya konur (21_fun2 ve 910'un kendi kurucusuyla, katın tohumundan).
+   Hiçbir olay oyundan çıkmaz: en uzun süredir görmediğin kalır, yani her tür sırayla gelir. Görev, hikâye, sandık, dinlenme, anahtar, esir ve elle kurulu katlara dokunmaz.
+   Kat kurulumu ve tohum bozulmaz, yalnız fazlası kaldırılır. Aynı kata dönersen önce kalanlar tutulur. Ortak oyunda kapalı. Kayıt: P.tempo995. Kapatma: ?c995=0 */
+const TEMPO995=(()=>{
+ const AK=acik710(995),MEY=['w1altar','altar25','rit910','arena499','breach','skull'],PAZ=['bet5','dice','sac','statue25','relic25','totem','bard','w3seal','camp25'],
+  /* borcu geri koyabilen kurucular */KUR={rit910:'rituel910',skull:'lanetliKafatasi',dice:'zar',sac:'kurban',totem:'totem',bard:'ozan'};
+ if(AK)PERSIST.push('tempo995');
+ const buyuk=z=>!!(z.kapi955||z.donum268||(z.inter||[]).some(i=>i.kind==='iz954'||i.kind==='sirt972'));
+ const hash=(a,k)=>{let h=a|0;for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),0x01000193);h^=h>>>15;return(Math.imul(h,0x85ebca6b)>>>0)/4294967296;};
+ function kaldir(z,it){const i=z.inter.indexOf(it);if(i<0)return;z.inter.splice(i,1);it.used=true;it.hidden=true;if(it.g&&it.g.parent)it.g.parent.remove(it.g);
+  const y=o=>o&&Math.abs(o.x-it.x)<.05&&Math.abs((o.z==null?o.y:o.z)-it.z)<.05;
+  if(z.labels)z.labels=z.labels.filter(l=>!y(l));
+  if(it.kind==='breach'){z.lights=z.lights.filter(l=>!(l.c===0xb050ff&&Math.abs(l.x-it.x)<.05&&Math.abs(l.y===1&&l.z!=null?l.z-it.z:0)<.05));z.emit=z.emit.filter(o=>!(o.k==='breach'&&Math.abs(o.x-it.x)<.05&&Math.abs(o.z-it.z)<.05));}}
+ function kur(z){
+  if(!AK||!P||!z||z.kind!=='dungeon'||!realFloor(z)||z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.trial||z.eski955||z.ara940||z.kuyu||NET.on||!z.inter)return null;
+  const R=P.tempo995&&P.tempo995.s?P.tempo995:(P.tempo995={n:0,s:{},g:{}}),ff=z.ff||z.floor,ki=ff+':'+(z.seed|0),yeni=!R.g[ki];
+  const tut=(L,n)=>{const V=[...new Set(z.inter.filter(i=>!i.used&&L.includes(i.kind)).map(i=>i.kind))].filter(k=>!(k==='breach'&&z.mods&&z.mods.breach));if(!V.length)return[];
+   const sira=yeni?V.sort((a,b)=>(R.s[a]||0)-(R.s[b]||0)||hash(z.seed|0,a)-hash(z.seed|0,b)):V.sort((a,b)=>(R.g[ki].includes(b)?1:0)-(R.g[ki].includes(a)?1:0));
+   const kal=sira.slice(0,n);for(const it of z.inter.slice())if(!it.used&&V.includes(it.kind)&&!kal.includes(it.kind))kaldir(z,it);
+   if(yeni)for(const k of sira.slice(n)){const q=KUR[k]?k:MEY.includes(k)?'rit910':'sac';R.b=R.b||{};R.b[q]=Math.min(3,(R.b[q]||0)+1);}return kal;};
+  const b=buyuk(z)?1:0,A=tut(MEY,2-b),B=tut(PAZ,2);
+  /* uzun boş kat: borçtaki olaylardan biri buraya */
+  if(yeni&&!b&&!A.length&&!B.length&&ff>3&&!guestNet()){const D=Object.keys(R.b||{}).filter(k=>R.b[k]>0&&KUR[k]&&FEV[KUR[k]]).sort((x,y)=>(R.s[x]||0)-(R.s[y]||0)||hash(z.seed|0,x)-hash(z.seed|0,y));
+   for(const k of D){const g=Math.random;Math.random=KSF950.RNG(z.seed^0x995);try{FEV[KUR[k]](z);}finally{Math.random=g;}if(z.inter.some(i=>i.kind===k&&!i.used)){R.b[k]--;(MEY.includes(k)?A:B).push(k);break;}}}
+  if(yeni){R.n++;for(const k of A.concat(B))R.s[k]=R.n;R.g[ki]=A.concat(B);const T=Object.keys(R.g);if(T.length>12)delete R.g[T[0]];}
+  return z.tempo995={mey:A,paz:B,buyuk:b};}
+ if(AK)ON.add('floor',()=>{try{kur(Z);}catch(e){console.warn('995',e);}},-990,'tempo995');
+ return{MEY,PAZ,kur,buyuk};})();
+
+/* 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728).
+   Önce: bahis kesenin %20'siydi, tavanı yoktu; kazanç servetle katlanıyor, dövüşmeden sonsuz büyüyordu.
+   • Kül Kasası (80_faz5): riske at, kafesle beş kat aşağı in, iki katını al, tekrarla. Artık beş katın en az üçü yürüyerek inilir; tavan bir katlık gelir.
+   • Kader Zarı (63_innov): "%80 temizle" kalanlara bakıyordu, son düşmanın yanında atınca kesin kazanıyordu. Artık katın çoğu ayaktayken atılır; tavan yarım katlık gelir.
+   • Cüzdan Hırsızı (21_fun2): çaldığının iki katını verir; tavan yarım katlık gelir.
+   • Myrwen'in keşfi (98_town10): "yeni kat" yazıyor, aynı kata üç kez girmeyi sayıyordu, ödülü de sınırsız artıyordu. Artık üç ayrı kat, en derinden en çok on kat yukarıda; artış 20. görevde durur.
+   Süren eski bahis eski kuralla biter, kimsenin altını eksilmez. */
+function bahis996(oran,kat,f){return Math.max(1,Math.floor(Math.min((P.gold||0)*oran,PARA728.gelir(f||1)*kat)));}
+function kasa996(e,z){const V=P&&P.vlt80;if(!V||!V.s||!z||z.kind!=='dungeon'||!realFloor(z)||V.y==null)return;if(e&&e.kind==='dungeon'&&z.floor===V.l+1)V.y++;V.l=z.floor;}
+function zar996(z){let a=0;for(const e of z.enemies)if(!e.dead&&!e.summon)a++;if(z.zar996==null||a>=z.zar996*.6)return true;msg(T16('Zar, katın çoğu ayaktayken atılır. Burada iş bitmiş.','The die is cast while most of the floor still stands. The work here is done.'));sfx('ui_err');return false;}
+ON.add('floor',()=>{const z=Z;if(z&&z.kind==='dungeon'&&z.zar996==null){let a=0;for(const e of z.enemies)if(!e.dead&&!e.summon)a++;z.zar996=a;}},-995,'altin996');
+/* Myrwen: görev başına ayrı katlar */
+function kesif996(f){const q=P&&P.tq10&&P.tq10.mira;if(!q||q.s!==1)return true;if(!q.c)q.k=[];const k=q.k||(q.k=[]);if(k.includes(f))return false;if(f<(P.maxFloor||1)-10){msg(T16('Myrwen’in izleri daha derinde.','Myrwen’s trail runs deeper.'));return false;}k.push(f);return true;}
+
+/* 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok).
+   · Sayfa sorgusu: her karede sorulan '.modal' ve '#kimlik' bütün sayfayı taramasın; tek sınıflı sorgu canlı listeden, kimlik doğrudan okunur. Sonuç aynıdır.
+   · Mangal: çukurun ya da suyun ortasına denk gelen mangal en yakın taşa alınır, boşlukta durmaz (tohum sırası değişmez).
+   · Can çubuğu havuzu (fps17): seçkinlerin kendi renkli çubukları her katta yeni havuz açıyor, eskileri sahnede kalıp her karede boşuna işleniyordu.
+     Boş havuz çizim listesine girmez; kat değişince sahibi kalmayan havuzlar bırakılır.
+   Kapatma: ?c998=0 */
+const FERAH998=(()=>{
+ const off=/[?&]c998=0\b/.test(location.search),S={off,mangal:0,havuz:0};if(off)return S;
+ if(typeof Document!=='undefined'&&Document.prototype){const D=Document.prototype,q=D.querySelector,L=new Map();
+  D.querySelector=function(s){if(this!==document||typeof s!=='string')return q.apply(this,arguments);let f=L.get(s);
+   if(f===undefined){f=/^\.[A-Za-z_][\w-]*$/.test(s)?document.getElementsByClassName(s.slice(1)):/^#[A-Za-z_][\w-]*$/.test(s)?s.slice(1):null;if(L.size<400)L.set(s,f);}
+   return f===null?q.apply(this,arguments):typeof f==='string'?this.getElementById(f):f[0]||null;};}
+ {const _b=brazier;brazier=function(z,x,y,c){if(z&&z.kind==='dungeon'&&z.grid&&cellAt(z,Math.floor(x),Math.floor(y))===2){let b=1e9,X=x,Y=y;const i=Math.floor(x),j=Math.floor(y);
+   for(let a=-9;a<10;a++)for(let e=-9;e<10;e++){if(cellAt(z,i+a,j+e)!==0||cellAt(z,i+a+1,j+e)===2||cellAt(z,i+a-1,j+e)===2||cellAt(z,i+a,j+e+1)===2||cellAt(z,i+a,j+e-1)===2)continue;const d=a*a+e*e;if(d<b){b=d;X=i+a+.5;Y=j+e+.5;}}
+   if(b<1e9){S.mangal++;x=X;y=Y;}}
+  return _b.call(this,z,x,y,c);};}
+ if(typeof BAR17!=='undefined'){let z=null,t=0,f=0;const _b=bars17;bars17=function(){const r=_b.apply(this,arguments),A=BAR17.A;for(let i=0;i<A.length;i++)A[i].visible=A[i].count>0;
+   if(z!==Z){z=Z;t=2;f=T;}else if(t&&T-f>t){t=0;for(const [k,im] of BAR17.P)if(!im.count&&im.renderOrder>=900){BAR17.P.delete(k);const i=A.indexOf(im);if(i>=0)A.splice(i,1);if(im.parent)im.parent.remove(im);im.dispose();S.havuz++;}}
+   return r;};}
+ return S;
 })();
 
 /* 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme.
