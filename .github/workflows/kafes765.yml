@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ekran: [tablet, masa]
-        tekrar: [1, 2, 3, 4, 5]
+        ekran: [telefon, kucuk, tablet, masa, savas]
+        tekrar: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

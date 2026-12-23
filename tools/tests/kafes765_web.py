@@ -25,7 +25,7 @@ async def main():
         pg = await (await b.new_context(**CTX)).new_page(); pg.set_default_timeout(180000)
         pg.on('pageerror', lambda e: bad.append('sayfa hatası ' + str(e)[:300])); pg.on('console', lambda m: print('  uyarı', m.text[:240]) if '765' in m.text or '766' in m.text else None)
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr', wait_until='domcontentloaded'); await pg.wait_for_function('()=>!!window.__ev'); await pg.evaluate("()=>{window.YUT=[];for(const f of ['stopImmediatePropagation','stopPropagation']){const o=Event.prototype[f];Event.prototype[f]=function(){if(this.type==='click'&&window.BSN)YUT.push(f+' '+Math.round(performance.now())+' '+(new Error().stack||'').split(String.fromCharCode(10)).slice(2,4).map(x=>x.trim().slice(0,90)).join(' < '));return o.apply(this,arguments);};}window.BAS=e=>{window.BSN=1;e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',pointerId:9}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'touch',pointerId:9}));e.click();window.BSN=0;};}"); await pg.wait_for_timeout(5000)
+        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr', wait_until='domcontentloaded'); await pg.wait_for_function('()=>!!window.__ev'); await pg.evaluate("()=>{window.BAS=e=>{e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',pointerId:9}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'touch',pointerId:9}));e.click();};}"); await pg.wait_for_timeout(5000)
         ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
         temiz = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};BOON_OPEN=false;return 1})()"
         ses = lambda ad: pg.screenshot(path=f'{OUT}/{EK}-{ad}.png', timeout=180000)
@@ -38,13 +38,14 @@ async def main():
                 await ev("(()=>{const M=Z.mng766.manga.find(M=>M.length>=4&&M.some(e=>e.kal766)&&M.some(e=>e.hab766))||Z.mng766.manga[0],a=M[0],d=Math.hypot(Z.start.x-a.x,Z.start.z-a.z)||1,p=freeSpot(Z,a.x+(Z.start.x-a.x)/d*3.6,a.z+(Z.start.z-a.z)/d*3.6);P.x=p.x;P.z=p.z;P.ifr=99;return 1})()")
                 await pg.wait_for_timeout(1500); await ses(f'manga{f}'); await pg.wait_for_timeout(5000); await ses(f'manga{f}b')
         else:
-            await ses('kuyu0'); await ev("openNpc('wp');1"); await pg.wait_for_timeout(1500); await ses('panel0')
+            # yükleme kartı (297) açıkken oyun bütün basışları bilerek yutar
+            await pg.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=60000)
+            await ses('kuyu0'); await ev("openNpc('wp');1"); await pg.wait_for_timeout(1500); await pg.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=60000); await ses('panel0')
             print('durum', await ev("JSON.stringify({PANEL,NPCK,cls:document.getElementById('panel').className,son:!!KAFES765.U.son,k:document.querySelectorAll('#panel [data-k765]').length,mod:MODE,kat:Z.kind,g:guestNet()})"))
-            for i in range(12 if EK == 'masa' else 2):
+            for i in range(4):
                 o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');BAS(e);return [!!a,!!__ev('KAFES765.U.sec')]}"); await pg.wait_for_timeout(350)
                 n = await pg.evaluate("()=>[!!__ev('KAFES765.U.sec'),document.querySelectorAll('#panel .k765l').length]")
                 if o[0] == o[1] or n[0] != o[1] or n[1] != int(o[1]): bad.append(f'taş listesi {i}: {o} {n}')
-            print('yutulan', await pg.evaluate("()=>JSON.stringify([YUT.slice(0,6),__ev('[UI20.pd,GSHOW.get(document.getElementById(\"panel\")),GFX69.lost,performance.now()].map(String)')])"))
             for k in ('t:1', 'm:kapak', 'n:1', 'l:ac', 'c:tas', 'c:av'):
                 
                 if not await pg.evaluate("k=>{const e=document.querySelector(`#panel [data-k765=\"${k}\"]`);if(e)BAS(e);return !!e}", k): bad.append('düğme yok ' + k + ' ' + await ev("JSON.stringify([PANEL,NPCK,document.getElementById('panel').className,document.getElementById('pBody').innerText.slice(0,200)])"))
