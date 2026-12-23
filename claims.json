@@ -205,9 +205,7 @@
       "paths": [
         "ops/cloudflare/account/brorest-game.js",
         "ops/cloudflare/account/brorest-recovery-checks.mjs",
-        "ops/cloudflare/account/canonical-status-checks.mjs",
         "ops/cloudflare/account/elite-guard.mjs",
-        "ops/cloudflare/account/gameplay-save-canonical.mjs",
         "ops/cloudflare/account/warm-walk.mjs",
         "src/js/cekirdek/99zzzzzzz_fps17.js"
       ]
@@ -400,7 +398,9 @@
         "ops/cloudflare/account/client.mjs",
         "ops/cloudflare/account/saves.mjs",
         "ops/cloudflare/account/checks.mjs",
-        "ops/cloudflare/account/save-scope.js"
+        "ops/cloudflare/account/save-scope.js",
+        "ops/cloudflare/account/gameplay-save-canonical.mjs",
+        "ops/cloudflare/account/canonical-status-checks.mjs"
       ]
     },
     "DOT-POLISH-ITEM": {
@@ -414,6 +414,17 @@
         "tools/tests/item_integrity977.cjs",
         "src/js/x/977_esya_islem_guvenligi.js",
         "src/js/x/160_guclendir.js"
+      ]
+    },
+    "DOT-POLISH-SETTINGS": {
+      "agent": "codex",
+      "base": "78108bc61b43fd9158248cba9e78fed0fb194f60",
+      "branch": "dot/polish-settings",
+      "id": "15f252472bda41298726afa418ac0573",
+      "paths": [
+        "src/js/ses/99v_vol10.js",
+        "src/js/arayuz/99zzz_a11y12.js",
+        "tools/tests/settings_roundtrip_polish.cjs"
       ]
     }
   },
