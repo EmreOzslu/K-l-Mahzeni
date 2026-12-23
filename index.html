@@ -85664,6 +85664,8 @@ const NEFES804=(()=>{
  /* halelerin ve gerçek ışıkların kısılması */
  let ob=1;XTICK.push(()=>{const g=CEHRE678.S.g;if(!g||S.k===ob&&S.k===1)return;ob=S.k;for(const o of g.children){const m=o.material;if(m.o804==null)m.o804=m.opacity;m.opacity=m.o804*Math.min(1.5,S.k);}});
  if(!off){const _u=updateLights;updateLights=function(){const r=_u.apply(this,arguments);if(S.k!==1&&on()&&Z===S.z)for(const l of LP)l.intensity*=S.k;return r;};}
+ /* 904'ün zemin ışık havuzları da nefesle kısılır */
+ if(!off){const _r=render;render=function(){const q=S.k!==1&&typeof HAVUZ904!=='undefined'?HAVUZ904.S.nt:null;if(!q)return _r.apply(this,arguments);const v=q.value;q.value=v*S.k;try{return _r.apply(this,arguments);}finally{q.value=v;}};}
  return {S,on,basla(){if(!S.ev)basla();},/* patron düşünce kuyu kendiliğinden verir */ver807(){if(S.ev||!on()||S.z!==Z||!M)return;S.dip=0;S.k=1;S.n++;S.yu=1;ver();},bogaz,hava,yol,k:()=>S.k};
 })();
 
