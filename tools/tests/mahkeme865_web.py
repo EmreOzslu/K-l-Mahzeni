@@ -83,7 +83,7 @@ if MOD=='kural':
     for s_ in (42,43,44):
         if d['haz']: break
         coz();d=tur(9,s_)
-    ok('kuruldu 9',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('doğru: yarım ceza',d['ban'] and d['ban'].get('yari',0)>=6,str(d['ban']));y0=fn("return Z.ground.length");bas('[data-n]');fn(SK+"sk(30);return 1");ok('yalancı eşya bıraktı',fn("return Z.ground.length")>y0)
+    ok('kuruldu 9',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('doğru: yarım ceza',d['ban'] and d['ban'].get('yari',0)>=6,str(d['ban']));y0=fn("return Z.ground.filter(o=>o.it&&o.it.rar===2).length+P.inv.filter(i=>i&&i.rar===2).length");bas('[data-n]');fn(SK+"sk(30);return 1");y1=fn("return Z.ground.filter(o=>o.it&&o.it.rar===2).length+P.inv.filter(i=>i&&i.rar===2).length");ok('yalancı eşya bıraktı',y1>y0,str([y0,y1]))
     fn(SK+"const n=(P.mah865.ban||{}).yari||0;let i=0;for(const e of Z.enemies.slice()){if(i>=n)break;if(e.dead||e.ally)continue;e.hp=1;e.shieldT=0;killEnemy(e);i++;}sk(20);return 1");d=dur();ok('yarıda kalktı',not d['ban'],str(d['ban']));coz()
     # 5 yargıçla dövüş
     d=tur(11,51)
