@@ -21,8 +21,8 @@
 #hmc980 .orta{position:absolute;transform:translate(-50%,-50%);width:190px;text-align:center;color:#efe2c8;text-shadow:0 1px 3px #000,0 0 10px #000}
 #hmc980 .orta b{display:block;font:700 17px/1.15 Cinzel,serif;color:#ffe2b4}#hmc980 .orta small{display:block;margin-top:5px;font:500 13px/1.3 system-ui,sans-serif}
 #hmc980.yel .orta{width:250px;padding:7px 11px;background:#14100de6;border-left:2px solid #b89b6a;text-align:left}
-#hmr980{display:none;position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);z-index:24;min-width:150px;padding:5px 12px 7px;background:#14100dd9;color:#f3e2c2;text-align:center;pointer-events:none}
-#hmr980.ac{display:block}#hmr980 b{font:600 14px/1.2 system-ui,sans-serif}#hmr980 i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c);transform-origin:0 50%}
+#hmr980{display:none;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;min-width:150px;padding:5px 12px 7px;background:#14100dd9;color:#f3e2c2;text-align:center;pointer-events:none}
+#hmr980.ac{display:block}body.hud-mob #hmr980{bottom:calc(66px + env(safe-area-inset-bottom));min-width:120px}#hmr980 b{font:600 14px/1.2 system-ui,sans-serif}#hmr980 i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c);transform-origin:0 50%}
 body.pnlo10 #hm980,body.pnlo10 #hmr980,body.pan14 #hm980,body.pan14 #hmr980{display:none!important}
 @media(prefers-reduced-motion:reduce){#hm980.ikinci,#hmc980 .h{animation:none}}
 /* 984: fener elinden çıkınca kenarlar kararır; oyuncu ortada görünür kalır */
