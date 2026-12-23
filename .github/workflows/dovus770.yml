@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [iz-cadi, iz-sovalye]
+        is: [k-cadi, k-sovalye, b-cadi-1, b-cadi-2, b-sovalye-1, b-sovalye-2, g-cadi, kural-cadi, kural-sovalye, hiz-cadi, hiz-sovalye]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -28,13 +28,13 @@ jobs:
         run: |
           mkdir -p qa_out; T="timeout 1100 python3 -u tools/tests/dovus770_web.py index.html qa_out --log"
           case "${{ matrix.is }}" in
-            k-*) I="${{ matrix.is }}"; $T --mod=kalabalik --sinif=${I#k-} ;;
+            k-*) I="${{ matrix.is }}"; $T --mod=kalabalik --sinif=${I#k-} --eski; $T --mod=kalabalik --sinif=${I#k-} ;;
             b-cadi-1) $T --mod=beceri --sinif=cadi --parca=1/2 ;;
             b-cadi-2) $T --mod=beceri --sinif=cadi --parca=2/2 ;;
             b-sovalye-1) $T --mod=beceri --sinif=sovalye --parca=1/2 ;;
             b-sovalye-2) $T --mod=beceri --sinif=sovalye --parca=2/2 ;;
             kural-*) I="${{ matrix.is }}"; $T --mod=kural --sinif=${I#kural-} --eski || true; $T --mod=kural --sinif=${I#kural-} ;;
-            hiz-*) I="${{ matrix.is }}"; $T --mod=hiz --sinif=${I#hiz-} --eski; $T --mod=hiz --sinif=${I#hiz-} ;;
             iz-*) I="${{ matrix.is }}"; $T --mod=iz --sinif=${I#iz-} ;;
-            g-cadi) $T --mod=gorunur --sinif=cadi ;;
+            hiz-*) I="${{ matrix.is }}"; $T --mod=hiz --sinif=${I#hiz-} --eski; $T --mod=hiz --sinif=${I#hiz-} ;;
+            g-cadi) $T --mod=gorunur --sinif=cadi --eski; $T --mod=gorunur --sinif=cadi ;;
           esac

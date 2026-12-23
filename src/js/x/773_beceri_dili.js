@@ -151,6 +151,9 @@ const DIL773=(()=>{
   /* isabet: beceri değdiği düşmanda kendi elementiyle patlar (kare başına en çok 5) */
   let kn=0,kt=-1;ON.add('hit',(e,s)=>{VUR=benim(s)?e:null;if(VUR){const h=VL[vi++%6];h.x=e.x;h.z=e.z;h.t=T;}},9e3,'dil773a');ON.add('hit',(e,s,d,crit)=>{VUR=null;if(!benim(s)||s.sk.a==='chain'||s.sk.a==='proj'&&!s.pierce)return;if(kt!==T){kt=T;kn=0;}if(kn++>=5||CANLI.length>EN-5)return;koy({tip:'patla',el:s.sk.el,x:e.x,z:e.z,y:.75,r:(crit?1.15:.8)*(e.boss?1.5:1),omur:crit?.32:.24,guc:.9});},-960,'dil773');
   XTICK.push(dt=>{if(CANLI.length)kare(dt);});
+  /* beceri olayı atıştan önce gelir (yüklenen büyülerde .1–.3 sn): halkalar o andan susar */
+  ON.add('skill',()=>{if(on()&&Z?.kind!=='town')SON=T;},9e3,'dil773b');
+  {const _a=addFx;addFx=function(m){if(P?.whirl&&m?.geometry===FXG.ring&&on()&&Math.hypot(m.position.x-P.x,m.position.z-P.z)<.1)m.visible=false;return _a.apply(this,arguments);};}
   /* gölgelendirici ilk vuruşta değil kat girişinde derlensin */
   ON.add('floor',()=>{if(!on()||S.isit)return;S.isit=1;try{koy({tip:'patla',el:'phys',x:P.x,z:P.z,r:.01,omur:.1,guc:.02});}catch(e){}},0,'dil773');
  }
