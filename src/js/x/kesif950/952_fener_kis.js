@@ -21,7 +21,9 @@ const FEN952=(()=>{
  function gec(v,sebep){v=!!v;if(v===S.on)return;if(v&&!izin()){return;}S.on=v;S.tt=0;P.kis952=0;
   if(v){S.t=0;if(P.riding)dismount(true);sfx('ui_tab');if(KSF950.ses())nz(.3,900,.05,.7,180,'lowpass');if(S.ip<2){S.ip++;msg(`<b style="color:#a8c4ff">${T('Feneri kıstın.','You dim the lantern.')}</b> ${T('Bakışlarına girme, arkadan sokul, vur.','Stay out of their sight, come up behind, strike.')}`);}}
   else{S.hd=null;if(!sebep&&S.t>1&&S.cd<=0)parla();else if(KSF950.ses())nz(.2,500,.05,.7,1400,'lowpass');}
-  calcStats();dugme();}
+  calcStats();dugme();perde(v);}
+ /* kenardan çöken karanlık: gölgelendiricinin kapalı olduğu cihazda da görünür, yalnız açılıp kapanırken dokunur */
+ function perde(v){let d=S.pr;if(!d){if(!v)return;d=S.pr=document.createElement('div');d.id='kr952';const h=document.getElementById('hud');h.insertBefore(d,h.firstChild||null);}d.classList.toggle('zor',!KG800.on());requestAnimationFrame(()=>d.classList.toggle('ac',S.on));}
  function parla(){S.cd=12;S.par=1;sfx('fire');flashFx(P.x,1.6,P.z,0xffc070,5,.4);ringFx(P.x,P.z,0xffc070,.4,5.2,.35);shake(.12);if(guestNet())return;let n=0;
   for(const e of Z.enemies){if(e.dead||e.boss||e.ally||dist(e.x,e.z,P.x,P.z)>5.2||!losClear(P.x,P.z,e.x,e.z))continue;n++;e.act=null;e.ail.stunned=Math.max(e.ail.stunned||0,e.guard||e.rar>=2?.7:1.6);if(!e.amb623)aggro(e);}
   if(n)msg(`<b style="color:#ffd090">${T('Fener parladı.','The lantern flares.')}</b> ${T('Gözleri kamaştı.','They are blinded.')}`);}

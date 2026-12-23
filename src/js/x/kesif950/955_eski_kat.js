@@ -52,7 +52,7 @@ const ESK955=(()=>{
    if(e.kul>0){e.kul+=dt;const k=Math.min(1,e.kul/1.5);e.rig.root.scale.y=(e.sy||(e.sy=e.rig.root.scale.y))*(1-k*.93);if(Math.random()<dt*26)smoke(e.x+R(-.3,.3),R(.1,1.6*(1-k)+.2),e.z+R(-.3,.3),1,[.32,.3,.28],.5,1);if(k>=1){e.bitti=1;z_sil(e);if(e.kalk)kalkan(e);}continue;}
    e.faz+=dt;/* oyuncu geçerken başını çevirir */const h=d<4?Math.atan2(P.x-e.x,P.z-e.z):e.face;if(e.rig.yaw)e.rig.yaw.rotation.y+=angDiff(h,e.rig.yaw.rotation.y)*Math.min(1,dt*4);e.rig.root.position.set(e.x,0,e.z);
    if(!gmEnemy(e,dt,0))animRig(e.rig,dt,{spd:0,act:null,actT:0,actDur:1,hurt:0,T:e.faz});if(d<3.1&&!e.soz&&S.bek<=0){e.soz=1;const L=SOZ[e.oda],s=L&&L[(S.sn=(S.sn||0)+1)%L.length];if(s){S.bek=3.4;balon(e,T(s[0],s[1]));}}}
-  if(S.bek>0)S.bek-=dt;if(S.bl){S.bl.t-=dt;const v=V.set(S.bl.e.x,2.35,S.bl.e.z).project(camera);S.bl.d.style.transform=`translate(${Math.round((v.x*.5+.5)*innerWidth)}px,${Math.round((-v.y*.5+.5)*innerHeight)}px) translate(-50%,-100%)`;if(S.bl.t<=0||S.z!==Z){S.bl.d.remove();S.bl=null;}}}
+  if(S.bek>0)S.bek-=dt;if(S.bl){S.bl.t-=dt;const v=V.set(S.bl.e.x,2.35,S.bl.e.z).project(camera);S.bl.d.style.transform=`translate(${Math.round((v.x*.5+.5)*innerWidth)}px,${Math.max(innerHeight<520?168:176,Math.round((-v.y*.5+.5)*innerHeight))}px) translate(-50%,-100%)`;if(S.bl.t<=0||S.z!==Z){S.bl.d.remove();S.bl=null;}}}
  const V=new THREE.Vector3();
  function balon(e,s){if(S.bl)S.bl.d.remove();const d=document.createElement('div');d.className='soz955';d.textContent=s;document.getElementById('hud').appendChild(d);S.bl={d,e,t:3.6};}
  function z_sil(e){if(e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}

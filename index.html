@@ -5166,6 +5166,10 @@ body.pan14 #fk952{display:none}
 #bz955{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 45%,#fff6e0,#f2c987 70%,#b9782f);opacity:0;animation:bz955 .4s forwards;pointer-events:none}
 #bz955.out{animation:none;opacity:0;transition:opacity 1s}
 @keyframes bz955{to{opacity:1}}
+/* 952 · kısık fenerde kenardan çöken karanlık */
+#kr952{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(ellipse 62% 78% at 50% 47%,transparent 24%,rgba(7,11,24,.42) 52%,rgba(4,6,14,.74) 100%)}
+#kr952.zor{background:radial-gradient(ellipse 60% 80% at 50% 47%,rgba(10,18,40,.18) 14%,rgba(7,11,24,.62) 46%,rgba(3,5,12,.88) 100%)}
+#kr952.ac{opacity:1}
 
 /* 950 · Savaşta içerik öne çıkar, eski pirinç çizgiler ve dokunma yerleri kalır.
    Never move, hide or disable native action buttons; keep their hitboxes and cooldown labels. */
@@ -90002,7 +90006,9 @@ const FEN952=(()=>{
  function gec(v,sebep){v=!!v;if(v===S.on)return;if(v&&!izin()){return;}S.on=v;S.tt=0;P.kis952=0;
   if(v){S.t=0;if(P.riding)dismount(true);sfx('ui_tab');if(KSF950.ses())nz(.3,900,.05,.7,180,'lowpass');if(S.ip<2){S.ip++;msg(`<b style="color:#a8c4ff">${T('Feneri kıstın.','You dim the lantern.')}</b> ${T('Bakışlarına girme, arkadan sokul, vur.','Stay out of their sight, come up behind, strike.')}`);}}
   else{S.hd=null;if(!sebep&&S.t>1&&S.cd<=0)parla();else if(KSF950.ses())nz(.2,500,.05,.7,1400,'lowpass');}
-  calcStats();dugme();}
+  calcStats();dugme();perde(v);}
+ /* kenardan çöken karanlık: gölgelendiricinin kapalı olduğu cihazda da görünür, yalnız açılıp kapanırken dokunur */
+ function perde(v){let d=S.pr;if(!d){if(!v)return;d=S.pr=document.createElement('div');d.id='kr952';const h=document.getElementById('hud');h.insertBefore(d,h.firstChild||null);}d.classList.toggle('zor',!KG800.on());requestAnimationFrame(()=>d.classList.toggle('ac',S.on));}
  function parla(){S.cd=12;S.par=1;sfx('fire');flashFx(P.x,1.6,P.z,0xffc070,5,.4);ringFx(P.x,P.z,0xffc070,.4,5.2,.35);shake(.12);if(guestNet())return;let n=0;
   for(const e of Z.enemies){if(e.dead||e.boss||e.ally||dist(e.x,e.z,P.x,P.z)>5.2||!losClear(P.x,P.z,e.x,e.z))continue;n++;e.act=null;e.ail.stunned=Math.max(e.ail.stunned||0,e.guard||e.rar>=2?.7:1.6);if(!e.amb623)aggro(e);}
   if(n)msg(`<b style="color:#ffd090">${T('Fener parladı.','The lantern flares.')}</b> ${T('Gözleri kamaştı.','They are blinded.')}`);}
@@ -90207,7 +90213,7 @@ const ESK955=(()=>{
    if(e.kul>0){e.kul+=dt;const k=Math.min(1,e.kul/1.5);e.rig.root.scale.y=(e.sy||(e.sy=e.rig.root.scale.y))*(1-k*.93);if(Math.random()<dt*26)smoke(e.x+R(-.3,.3),R(.1,1.6*(1-k)+.2),e.z+R(-.3,.3),1,[.32,.3,.28],.5,1);if(k>=1){e.bitti=1;z_sil(e);if(e.kalk)kalkan(e);}continue;}
    e.faz+=dt;/* oyuncu geçerken başını çevirir */const h=d<4?Math.atan2(P.x-e.x,P.z-e.z):e.face;if(e.rig.yaw)e.rig.yaw.rotation.y+=angDiff(h,e.rig.yaw.rotation.y)*Math.min(1,dt*4);e.rig.root.position.set(e.x,0,e.z);
    if(!gmEnemy(e,dt,0))animRig(e.rig,dt,{spd:0,act:null,actT:0,actDur:1,hurt:0,T:e.faz});if(d<3.1&&!e.soz&&S.bek<=0){e.soz=1;const L=SOZ[e.oda],s=L&&L[(S.sn=(S.sn||0)+1)%L.length];if(s){S.bek=3.4;balon(e,T(s[0],s[1]));}}}
-  if(S.bek>0)S.bek-=dt;if(S.bl){S.bl.t-=dt;const v=V.set(S.bl.e.x,2.35,S.bl.e.z).project(camera);S.bl.d.style.transform=`translate(${Math.round((v.x*.5+.5)*innerWidth)}px,${Math.round((-v.y*.5+.5)*innerHeight)}px) translate(-50%,-100%)`;if(S.bl.t<=0||S.z!==Z){S.bl.d.remove();S.bl=null;}}}
+  if(S.bek>0)S.bek-=dt;if(S.bl){S.bl.t-=dt;const v=V.set(S.bl.e.x,2.35,S.bl.e.z).project(camera);S.bl.d.style.transform=`translate(${Math.round((v.x*.5+.5)*innerWidth)}px,${Math.max(innerHeight<520?168:176,Math.round((-v.y*.5+.5)*innerHeight))}px) translate(-50%,-100%)`;if(S.bl.t<=0||S.z!==Z){S.bl.d.remove();S.bl=null;}}}
  const V=new THREE.Vector3();
  function balon(e,s){if(S.bl)S.bl.d.remove();const d=document.createElement('div');d.className='soz955';d.textContent=s;document.getElementById('hud').appendChild(d);S.bl={d,e,t:3.6};}
  function z_sil(e){if(e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}

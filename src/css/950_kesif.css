@@ -20,3 +20,7 @@ body.pan14 #fk952{display:none}
 #bz955{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 45%,#fff6e0,#f2c987 70%,#b9782f);opacity:0;animation:bz955 .4s forwards;pointer-events:none}
 #bz955.out{animation:none;opacity:0;transition:opacity 1s}
 @keyframes bz955{to{opacity:1}}
+/* 952 · kısık fenerde kenardan çöken karanlık */
+#kr952{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(ellipse 62% 78% at 50% 47%,transparent 24%,rgba(7,11,24,.42) 52%,rgba(4,6,14,.74) 100%)}
+#kr952.zor{background:radial-gradient(ellipse 60% 80% at 50% 47%,rgba(10,18,40,.18) 14%,rgba(7,11,24,.62) 46%,rgba(3,5,12,.88) 100%)}
+#kr952.ac{opacity:1}
