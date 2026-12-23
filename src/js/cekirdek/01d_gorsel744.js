@@ -66,7 +66,15 @@ const GORSEL744=(()=>{
    const ilk=!p.svgWait;if(ilk)p.svgWait=true;resim(p.u,ilk?()=>{p.svgWait=false;ac(p);for(const x of document.querySelectorAll('[data-g744s="'+p.i+'"]')){const h=x.getAttribute('href');x.removeAttribute('href');x.setAttribute('href',h);}}:undefined);},true);
  }
  /* 3B doku: gelene kadar görünmez, düşerse aynı yoldan yeniden istenir */
- function doku(u,kur){const t=new THREE.Texture();if(kur)kur(t);resim(u,i=>{t.image=i;t.needsUpdate=true;});return t;}
+ // Immutable decoded image source is shared; UV transforms and sampler options remain per texture.
+ // r147 pools GPU storage by Source + sampler key, so an atlas tile needs no duplicate upload.
+ const dokuKaynak=new Map();
+ function doku(u,kur){const t=new THREE.Texture();if(kur)kur(t);
+  if(String(THREE.REVISION)==='147'&&t.source&&t.source.isSource){let src=dokuKaynak.get(u);if(!src){src=t.source;dokuKaynak.set(u,src);}else t.source=src;}
+  resim(u,i=>{if(String(THREE.REVISION)==='147'&&t.source?.data===i&&t.source.version>0){
+    // A later atlas tile still needs a texture version, not another upload of unchanged source pixels.
+    t.version++;
+   }else{t.image=i;t.needsUpdate=true;}});return t;}
  /* 3B siluet malzemesi: güncel model inerken biçim durur, eski renk ve doku görünmez */
  const kulMat=()=>new THREE.MeshLambertMaterial({color:0x3b342d,emissive:0x14100c});
  /* g'nin sonradan gizlenecek parçalarını siluete çevirir, geri alma işlevi döner. Işıksız malzeme: doku katmanları (99zzz_tex13) buna dokunmaz */
