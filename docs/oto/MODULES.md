@@ -822,6 +822,8 @@
 | `x/950_mobil_savas_hudu.js` | 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez. | 1 |
 | `x/951_savas_renk_dili.js` | 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır. | 2 |
 | `x/952_akilli_etkilesim.js` | 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç. | 2 |
+| `x/961_kuyu_basi.js` | 961 · Kuyu başı: kuyunun ağzındaki ip çıkrığı ve ondan açılan tek panel. Kuyuyla ilgili bütün işler (olta, dilek, duyu takası) buraya bölüm olarak takılır; ayrı ayrı istem çıkmaz. | 7 |
+| `x/962_kuyu_oltasi.js` | 962 · Kuyu oltası: çıkrıktan kuyuya ip salınır. Basılı tut iner, bırak bekle; ip kıpırdadığında asıl. Kıpırtının ritmi ne geldiğini söyler: ağır ağır (eser), iki kısa tık (mektup), delice (yaratık). | 23 |
 | `x/970_guc_damari.js` | 970 · Güç Damarı: her beşinci kattaki patronun üç gücü, ondan önceki üç kata gömülü birer kalpten beslenir. Kalpten çıkan kor damar taşın üstünde atar ve seni ona götürür. | 17 |
 | `x/971_bagisla.js` | 971 · Bağışla ya da Bitir: bölge patronu, kat lordu ve bölüm muhafızı son darbede düşmez, diz çöker. Dövüş susar, söz senin. | 13 |
 | `x/972_dev_sirti.js` | 972 · Derindekinin Sırtı: uçurumda dolaşan devin (693) sırtına atlar, o yüzerken üstünde dövüşürsün. | 26 |
