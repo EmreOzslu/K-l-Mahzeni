@@ -8,14 +8,29 @@
 
 /* ---------- Y2: Safari'de beceri/tetik tuşu basılı kalıyor (pointerup kayboluyor; joystick parmağı varken bekçi devreye girmiyor).
    Her dokunma olayında gerçek parmak listesiyle uzlaştır: hiçbir parmağı kalmayan beceri tuşu ve joystick bırakılır ---------- */
-function tRec16(e){try{if(!e.touches||MODE!=='play')return;if(Object.values(INP.keys||{}).some(Boolean)||INP.pad)return;const T=e.touches;
+function tRec16(e){try{if(!e.touches||MODE!=='play'||penActive9())return;const T=e.touches;
   const on=el=>{if(!el)return false;for(let k=0;k<T.length;k++){const t=T[k].target;if(t&&(t===el||el.contains(t)))return true;}return false;};
-  for(let i=0;i<5;i++){if(!INP.hold[i])continue;const b=document.getElementById('s'+i);if(b&&!on(b)){INP.hold[i]=false;b.classList.remove('on');
+  for(let i=0;i<5;i++){if(!INP.hold[i]||INP.keys?.[inputHoldKeys9[i]]||padHeld11(i))continue;const b=document.getElementById('s'+i);if(b&&!on(b)){INP.hold[i]=false;b.classList.remove('on');
     if(typeof AIMO!=='undefined'&&AIMO.i===i){clearTimeout(AIMO.t);if(AIMO.on)try{aimShow(false);}catch(x){}AIMO.on=false;AIMO.i=-1;AIMO.fire=false;}}}
   if(INP.joy){const tz=document.getElementById('touch');if(tz&&!on(tz)){INP.joy=null;const j=document.getElementById('joy');if(j)j.style.display='none';}}
-  if(T.length===0&&typeof IN9!=='undefined')IN9.ptr.clear();}catch(x){}}
-for(const t of['touchstart','touchend','touchcancel'])addEventListener(t,e=>{if(t==='touchstart')tRec16(e);else setTimeout(()=>tRec16(e),0);},{capture:true,passive:true});
+  if(T.length===0)clearTouchPointers9();}catch(x){}}
+// Safari's release reconciliation stays deferred, but only the latest touch
+// snapshot may run. A new pointer or context invalidates an older callback.
+let tRecJob16=0,tRecEvent16=null,tRecEpoch16=0;
+for(const t of['touchstart','touchend','touchcancel'])addEventListener(t,e=>{
+ if(t==='touchstart'){if(tRecJob16)clearTimeout(tRecJob16);tRecJob16=0;tRecEvent16=null;tRec16(e);return;}
+ tRecEvent16=e;tRecEpoch16=IN9.epoch;if(!tRecJob16)tRecJob16=setTimeout(()=>{
+  tRecJob16=0;const ev=tRecEvent16,epoch=tRecEpoch16;tRecEvent16=null;
+  if(ev&&epoch===IN9.epoch)tRec16(ev);
+ },0);
+},{capture:true,passive:true});
 /* yakalama kaybolursa (Safari düğmeyi yeniden çizince) bırak */
-for(let i=0;i<5;i++){const b=document.getElementById('s'+i);if(b)b.addEventListener('lostpointercapture',e=>{if(e.pointerType==='mouse')return;setTimeout(()=>{if(typeof IN9!=='undefined')IN9.ptr.delete(e.pointerId);if(INP.hold[i]&&!b.matches(':active')){INP.hold[i]=false;b.classList.remove('on');}},60);});}
-addEventListener('pagehide',()=>{try{INP.keys={};if(typeof IN9!=='undefined')IN9.ptr.clear();relAll9('pagehide');}catch(e){}});
+for(let i=0;i<5;i++){const b=document.getElementById('s'+i);if(b)b.addEventListener('lostpointercapture',e=>{
+ if(e.target!==b||e.pointerType==='mouse')return;
+ const id=e.pointerId,owner=IN9.down.get(id),epoch=IN9.epoch;
+ setTimeout(()=>{const current=IN9.down.get(id);if(current&&current!==owner||b.hasPointerCapture(id))return;dropPointer9(id);
+  if(IN9.epoch===epoch&&INP.hold[i]&&!INP.keys?.[inputHoldKeys9[i]]&&!padHeld11(i)&&!b.matches(':active')){INP.hold[i]=false;b.classList.remove('on');}
+ },60);
+});}
+addEventListener('pagehide',()=>{if(tRecJob16)clearTimeout(tRecJob16);tRecJob16=0;tRecEvent16=null;try{if(IN9.ptr.size||heldKey9()||INP.joy||INP.hold.some(Boolean)||INP.mDown||INP.rDown||INP.forceAtk)resetTransient9('pagehide fallback');}catch(e){}});
 
