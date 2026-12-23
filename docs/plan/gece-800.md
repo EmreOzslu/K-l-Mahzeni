@@ -11,7 +11,7 @@ Dal: `claude/gece-800`. Emre aynı gece birkaç modele aynı isteği verdi. Uçu
 | 811 | Kül Hatırası | Küllerden ayağa kalkan figürler eski inişlerden bir an oynar, söz yere yazılır |
 | 812 | Kül Böcekleri | Işıktan kaçan, nefeste sokulan, ölüye toplanan sürü |
 | 813 | Devrilen Sütun | Serbest sütun üç vuruşta düşmanın üstüne devrilir |
-| 814 | Kor Yay | Savuruşun yerde bıraktığı, öfke zinciriyle ısınan yay (835'in dokusu) |
+| 814 | Kor Yay | Savuruşun yerde bıraktığı, öfke zinciriyle ısınan yay (kendi örnekli hilali, külü 835 ile süpürür) |
 | 815 | Adı Yere Yazılır | Patron adı taşa damgalanır, dövüş boyunca iz olarak kalır |
 | 816 | Kendi Külün | Mezar taşı yerine ölen kahramanın külden heykeli (altın kuralı 14_more'daki gibi) |
 
@@ -19,3 +19,5 @@ Dal: `claude/gece-800`. Emre aynı gece birkaç modele aynı isteği verdi. Uçu
 
 **Kapatma** `?c8NN=0`, hepsi için `?c800=0` (806, 810, 813 ayrı kapanır). **Kayıt** alanları: `nef804`, `sut813` (ipucu bir kez gösterildi); eski kayıt etkilenmez.
 **Deneme** `.github/workflows/gece800.yml` + `tools/tests/gece800.json` (Actions'ta ekran görüntüsü). **Kalan risk** gerçek telefonda denenmedi, hız yalnız yazılım çizicide ölçüldü.
+
+**Son geçişte onarılanlar.** 817: geçersiz sayı (0/0) konuma girince sahne boş kalıyordu; adım yutulur, konum son sağlam yerine döner. 557: kare kir lekesi yumuşatıldı. 767: org boruları koyu ağızlı gerçek boru. 14_more: mezar adı İngilizcede de çevrili. Sınama: `node tools/tests/gece800.cjs`.
