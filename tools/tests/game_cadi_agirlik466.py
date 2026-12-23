@@ -65,7 +65,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
        P.load[id==='c_kivilcim'?0:1]=id;
        const rows=[];
        for(let i=-24;i<76;i++){
-        if(i===0&&!useSkill(id==='c_kivilcim'?0:1))throw Error(id);
+        if(i===0&&!(CHG10.fire=true,[useSkill(id==='c_kivilcim'?0:1),CHG10.fire=false])[0])throw Error(id);
         last=t+=1000*d;T+=d;updatePlayer(d);updateTimers(d);
         updatePlayerVisual(d);P.face=r.yaw.rotation.y=.8;u170(r);
         if(K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);

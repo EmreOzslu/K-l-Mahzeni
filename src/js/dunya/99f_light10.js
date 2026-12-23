@@ -6,6 +6,7 @@ const LBC10=new THREE.Color(),LBD10=new THREE.Color(),LBCOLD10=new THREE.Color(0
 {const _ae=applyEnv;applyEnv=function(z){const prev=Z&&LB10.started?lbGet10():null;_ae.apply(this,arguments);try{
   /* soğuk ay dolgusu: zindanlarda gök ışığı hafif maviye çekilir (sıcak meşale/kor ile kontrast) */
   if(z&&z.kind==='dungeon'&&!LOW){hemi.color.lerp(LBCOLD10,.22);}
+  MES999.karart(z);/* 999: mahzen %20 daha karanlık */
   LB10.started=1;if(!prev){LB10.t=1;return;}LB10.old=prev;LB10.tgt=lbGet10();LB10.last=null;LB10.t=0;}catch(e){LB10.t=1;}};}
 function lbMix10(a,b,k){LBC10.setHex(a);LBD10.setHex(b);return LBC10.lerp(LBD10,k).getHex();}
 function lbTick10(dt){if(LB10.t>=1||!LB10.old)return;LB10.t=Math.min(1,LB10.t+dt/LB10.dur);const k=smooth(LB10.t),O=LB10.old,G=LB10.tgt,L=LB10.last,cur=lbGet10();

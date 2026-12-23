@@ -1,0 +1,3 @@
+dal: ccr-c0d161d3-cnfx3e
+tarih: 2026-12-23
+modül: src/js/x/deger1030/1030_deger.js (ganimetin değeri)

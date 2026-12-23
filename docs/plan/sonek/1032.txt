@@ -1,0 +1,3 @@
+dal: ccr-c0d161d3-cnfx3e
+tarih: 2026-12-23
+modül: src/js/x/egri1032/1032_egri.js (komşu katlar arası zorluk)

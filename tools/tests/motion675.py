@@ -138,7 +138,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
      if(delta>(rec.poses[key]?.delta||0)){rec.poses[key]={delta,u,before,after};frames[key]=[base,snap()];}
     };
     for(let i=-10;i<100;i++){
-     if(!i&&!useSkill(1))throw Error('cast '+id);
+     if(!i&&!(CHG10.fire=true,[useSkill(1),CHG10.fire=false])[0])throw Error('cast '+id);
      last=t+=1000*d;T+=d;
      updatePlayer(d);updateTimers(d);updateProj(d);updateTele(d);updateZoneAnim(d);updateFx(d);PA.update(d);PN.update(d);updateCamera(d);updatePlayerVisual(d);
      u170(r);

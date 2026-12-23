@@ -58,7 +58,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
      function cast(id){
       P.roll=0;P.whirl=null;P.dashS=0;P.leap=null;P.busy=0;P.pend=null;P.mp=ST.maxMp;
       P.cds[id]=0;P.load[1]=id;
-      const ok=useSkill(1);
+      CHG10.fire=true;const ok=useSkill(1);CHG10.fire=false;
       if(!ok)throw Error('not cast: '+id);
      }
      try{

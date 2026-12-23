@@ -13,10 +13,11 @@ CTX = {'telefon': dict(viewport={'width': 844, 'height': 390}, device_scale_fact
        'kucuk': dict(viewport={'width': 667, 'height': 375}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent=MOB),
        'tablet': dict(viewport={'width': 1180, 'height': 820}, is_mobile=True, has_touch=True, user_agent=MOB.replace('iPhone; CPU iPhone OS', 'iPad; CPU OS')),
        'masa': dict(viewport={'width': 1280, 'height': 720}), 'savas': dict(viewport={'width': 1280, 'height': 720})}[EK]
-TASMA = """()=>{const P=document.getElementById('panel'),B=document.getElementById('pBody'),r=[],b=B.getBoundingClientRect();if(B.scrollWidth>B.clientWidth+2)r.push('panel yatay taşıyor '+B.scrollWidth+'/'+B.clientWidth);
-for(const e of P.querySelectorAll('.k765as button,.k765in button,.k765k>b,.k765k>small,.k765h,.k765e')){const q=e.getBoundingClientRect();if(!q.width)continue;if(q.right>b.right+1||q.left<b.left-1)r.push('dışarı: '+e.textContent.slice(0,30));if(e.scrollWidth>e.clientWidth+2)r.push('metin sığmıyor '+e.scrollWidth+'/'+e.clientWidth+': '+e.textContent.slice(0,40));if(e.tagName==='BUTTON'&&q.height<34)r.push('küçük düğme '+Math.round(q.height)+': '+e.textContent.slice(0,20));}
-const K=[...P.querySelectorAll('.k765as,.k765in,.w627route,.k765tb')].map(e=>[e.className,e.getBoundingClientRect()]);for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){const x=K[i][1],y=K[j][1],w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)r.push('üst üste: '+K[i][0]+' / '+K[j][0]);}return r;}"""
-OLCU = """()=>{const f=e=>{const q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)]};return JSON.stringify({ekran:[innerWidth,innerHeight],govde:f(document.getElementById('pBody')),kaydir:document.getElementById('pBody').scrollHeight,b:Object.fromEntries(['.w626art','.w627route','.w626go','.k765as','.k765in','.k765tb','.k765c'].map(s=>[s,document.querySelector('#panel '+s)?f(document.querySelector('#panel '+s)):0])),satir:[...document.querySelectorAll('#panel .k765k')].map(f)})}"""
+TASMA = """()=>{const B=document.getElementById('pBody'),r=[],b=B.getBoundingClientRect(),dok=matchMedia('(pointer:coarse)').matches;if(B.scrollWidth>B.clientWidth+2)r.push('panel yatay taşıyor '+B.scrollWidth+'/'+B.clientWidth);
+const I=B.querySelector('.q4ic0');if(I.scrollWidth>I.clientWidth+1)r.push('sekme yatay taşıyor '+I.scrollWidth+'/'+I.clientWidth);
+const L=[...B.querySelectorAll('button')].filter(e=>e.getBoundingClientRect().width);for(const e of L){const q=e.getBoundingClientRect(),a=e.textContent.trim().slice(0,18);if(q.right>b.right+1||q.left<b.left-1)r.push('düğme dışarıda '+a);if(dok&&Math.min(q.width,q.height)<43.5)r.push('küçük dokunma '+a+' '+(q.width|0)+'x'+(q.height|0));if(!e.closest('.q4ic0')&&(q.bottom>b.bottom+1||q.top<b.top-1))r.push('sabit düğme taşıyor '+a);}
+const S=[...B.querySelectorAll('.q4st')].map(e=>e.getBoundingClientRect());for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const x=S[i],y=S[j];if(Math.min(x.right,y.right)-Math.max(x.left,y.left)>4&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>4)r.push('durak çakışması '+i+'/'+j);}
+return r}"""
 async def main():
     bad = []
     async with async_playwright() as p:
@@ -42,19 +43,25 @@ async def main():
             await pg.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=60000)
             await ses('kuyu0'); await ev("openNpc('wp');1"); await pg.wait_for_timeout(1500); await pg.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=60000); await ses('panel0')
             print('durum', await ev("JSON.stringify({PANEL,NPCK,cls:document.getElementById('panel').className,son:!!KAFES765.U.son,k:document.querySelectorAll('#panel [data-k765]').length,mod:MODE,kat:Z.kind,g:guestNet()})"))
+            # 997: taşlar "Zorluk", koşular "Özel inişler" sekmesinde
+            sek = lambda k: pg.evaluate("k=>{const e=document.querySelector(`#panel [data-t997=\"${k}\"]`);if(e)BAS(e);return !!e}", k)
+            if not await sek('zo'): bad.append('sekme yok zo')
+            await pg.wait_for_timeout(600)
             for i in range(4):
-                o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');BAS(e);return [!!a,!!__ev('KAFES765.U.sec')]}"); await pg.wait_for_timeout(350)
-                n = await pg.evaluate("()=>[!!__ev('KAFES765.U.sec'),document.querySelectorAll('#panel .k765l').length]")
+                o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');BAS(e);return [!!a,!!__ev('KAFES765.U.sec')]}"); await pg.wait_for_timeout(450)
+                n = await pg.evaluate("()=>[!!__ev('KAFES765.U.sec'),document.querySelectorAll('#panel .q4ln').length]")
                 if o[0] == o[1] or n[0] != o[1] or n[1] != int(o[1]): bad.append(f'taş listesi {i}: {o} {n}')
             for k in ('t:1', 'm:kapak', 'n:1', 'l:ac', 'c:tas', 'c:av'):
-                
-                if not await pg.evaluate("k=>{const e=document.querySelector(`#panel [data-k765=\"${k}\"]`);if(e)BAS(e);return !!e}", k): bad.append('düğme yok ' + k + ' ' + await ev("JSON.stringify([PANEL,NPCK,document.getElementById('panel').className,document.getElementById('pBody').innerText.slice(0,200)])"))
+                if not await pg.evaluate("k=>{const e=document.querySelector(`#panel [data-k765=\"${k}\"]`);if(e)BAS(e);return !!e}", k): bad.append('düğme yok ' + k)
                 await pg.wait_for_timeout(400)
-            await pg.wait_for_timeout(900); await ses('panel1'); print('ölçü', await pg.evaluate(OLCU)); bad += await pg.evaluate(TASMA)
-            await pg.evaluate("()=>BAS(document.querySelector('#panel [data-k765=\"l:ac\"]'))"); await pg.wait_for_timeout(700); await ses('panel2'); print('ölçü sade', await pg.evaluate(OLCU)); bad += await pg.evaluate(TASMA)
-            await pg.evaluate("()=>BAS(document.querySelector('#panel [data-k765=\"r:hiz\"]'))"); await pg.wait_for_timeout(300); await pg.evaluate("()=>{const e=document.querySelector('.k765in');e.scrollIntoView({block:'end'})}"); await pg.wait_for_timeout(500); await ses('panel3'); bad += await pg.evaluate(TASMA)
-            for s in ('.k765as', '.k765in', '.w627route', '.k765tb', '.k765c'):
-                if not await pg.evaluate("s=>{const e=document.querySelector('#panel '+s);return !!e&&e.getBoundingClientRect().width>20}", s): bad.append('eksik bölüm ' + s)
+            st = await ev("[P.tier,P.ct63.k,P.ch25.nm,P.kafes765.l.join('+')].join()"); print('taşlar', st)
+            if st != '1,kapak,true,tas+av': bad.append('taş durumu ' + st)
+            await ses('panel1'); bad += await pg.evaluate(TASMA)
+            for k in ('oz', 'sr', 'in'):
+                if not await sek(k): bad.append('sekme yok ' + k)
+                await pg.wait_for_timeout(500); await ses('panel-' + k); bad += [k + ' ' + x for x in await pg.evaluate(TASMA)]
+            for s in ('.q4ku', '.q4kf svg', '.haz.w627route,.q4haz.w627route', '.q4git', '[data-w626-f]'):
+                if not await pg.evaluate("s=>{const e=document.querySelector('#panel '+s.split(',').join(',#panel '));return !!e&&e.getBoundingClientRect().width>20}", s): bad.append('eksik bölüm ' + s)
             await ev("closePanel();1"); await pg.wait_for_timeout(2500); await ses('kuyu1')
         await b.close()
     bad = sorted(set(bad)); print('✘ ' + '\n✘ '.join(bad) if bad else '✔ kafes 765 ' + EK); sys.exit(1 if bad else 0)

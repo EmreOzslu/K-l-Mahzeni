@@ -98,7 +98,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
     const chest=K.bones.find(x=>x.n==='spine_03').b;
     let max=0,react=0;
     for(let i=-10;i<85;i++){
-     if(!i&&!useSkill(1))throw Error('cast '+id);
+     if(!i&&!(CHG10.fire=true,[useSkill(1),CHG10.fire=false])[0])throw Error('cast '+id);
      last=t+=1000*d;T+=d;
      updatePlayer(d);updateTimers(d);updateProj(d);updateTele(d);updateZoneAnim(d);updateFx(d);PA.update(d);PN.update(d);updateCamera(d);updatePlayerVisual(d);
      const state=()=>JSON.stringify([P.x,P.z,P.face,P.mp,P.actT,enemy.hp,enemy.x,enemy.z]);

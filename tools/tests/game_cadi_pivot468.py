@@ -65,7 +65,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
        P.load[id==='c_kivilcim'?0:1]=id;
        const rows=[];
        for(let i=-24;i<76;i++){
-        if(i===0&&!useSkill(id==='c_kivilcim'?0:1))throw Error(id);
+        if(i===0&&!(CHG10.fire=true,[useSkill(id==='c_kivilcim'?0:1),CHG10.fire=false])[0])throw Error(id);
         last=t+=1000*d;T+=d;updatePlayer(d);updateTimers(d);
         if(i===0){P.face=.8;r.yaw.rotation.y=.8;}
         if(i===6&&turn)P.face=.8+Math.PI*.50;
