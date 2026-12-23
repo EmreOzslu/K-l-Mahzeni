@@ -374,7 +374,8 @@
       "paths": [
         "src/js/x/262_hasar.js",
         "src/js/x/67_okunur.js",
-        "tools/tests/pol46_combat_feedback.cjs"
+        "tools/tests/pol46_combat_feedback.cjs",
+        "src/js/arayuz/09b_hud.js"
       ]
     },
     "DOT-POL46-CONTROLS": {
@@ -395,6 +396,31 @@
       "paths": [
         "docs/qa/polish46-2026-12-23.md",
         "tools/tests/critical_regression.cjs"
+      ]
+    },
+    "DOT-POL46-PANELS": {
+      "agent": "codex",
+      "base": "521cacc298d6a6970040031e77548e3667506083",
+      "branch": "dot/pol46-panels",
+      "id": "dot-pol46-panels-20261223",
+      "paths": [
+        "src/js/x/787_combat_atlas.js",
+        "tools/tests/combat_atlas787.cjs",
+        "tools/tests/pol46_panels_web.py"
+      ]
+    },
+    "DOT-POL46-SESSION": {
+      "agent": "codex",
+      "base": "521cacc298d6a6970040031e77548e3667506083",
+      "branch": "dot/pol46-session",
+      "id": "dot-pol46-session-20261223",
+      "paths": [
+        "src/js/x/590_mobil_his.js",
+        "src/js/x/603_katmanli_muzik.js",
+        "src/js/x/736_diyar_muzigi.js",
+        "src/js/x/737_mahzenin_sesi.js",
+        "src/js/ses/99zzz_snd12.js",
+        "tools/tests/pol46_audio.cjs"
       ]
     }
   },
