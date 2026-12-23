@@ -352,6 +352,17 @@
         "tools/tests/p45_05_dialogue_web.py",
         "docs/qa/p45-05-dialogue.md"
       ]
+    },
+    "P45-05-GEN": {
+      "agent": "codex",
+      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
+      "branch": "dot/p45-05-generation",
+      "id": "dot-p45-05-generation-20261224",
+      "paths": [
+        "src/js/dunya/24_layouts.js",
+        "tools/tests/p45_05_generation.cjs",
+        "docs/qa/p45-05-generation.md"
+      ]
     }
   },
   "version": 1
