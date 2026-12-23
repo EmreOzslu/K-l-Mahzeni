@@ -122,6 +122,7 @@ if SAHNE=='vorhyakin':
         fn("const b=Z.bossE,v=new THREE.Vector3();b.rig.head.getWorldPosition(v);const f=(b.rig.yaw?b.rig.yaw.rotation.y:0)+%s;camera.position.set(v.x+Math.sin(f)*%s,v.y+%s,v.z+Math.cos(f)*%s);camera.lookAt(v.x,v.y-.2,v.z);camera.updateMatrixWorld();return 1"%(a,d,y,d));tek(f'y{i}')
 
 if SAHNE=='vorh':
+    if A('patron'): ev("ACTS[0].boss='%s';1"%A('patron'))
     # gerçek dövüş akışı: oyuncu patronun çevresinde yürür ve vurur; dört evre, HUD açık
     kat_git(katlar[0]);fn("P.load=%s;const a=Z.arena;git(a.x,a.z+4.5);window.aci=0;return 1"%json.dumps(LOAD))
     ev("""window.dov=()=>{temiz();P.hp=Math.max(P.hp,ST.maxHp*.6);P.mp=ST.maxMp;const b=Z.bossE,A=Z.arena;if(!b||b.dead)return;if(!b.aggro)b.aggro=1;b.hp=Math.max(b.hp,b.max*window.tabanhp);aci+=.012;
@@ -137,10 +138,10 @@ if SAHNE=='vorh':
         ev(f"window.tabanhp={k};P.tier={kad};Z.bossE.hp=Z.bossE.max*{k};aci={'2.6' if ad=='3' else '.4'};1");K=[]
         for i in range(12):
             ev("adim(18,dov);1");K.append((f'evre {ad} · {(i+1)*.6:.1f}',kare()))
+            if ad=='3' and i in (3,5): print('HALKA',json.dumps(fn("const A=Z.arena,o=[],v=new THREE.Vector3(),s=new THREE.Vector3();const w9=m=>/dec17/.test(Object.keys(m.userData).join());scene.traverseVisible(m=>{if(!m.isMesh||!m.geometry||m.isInstancedMesh)return;const t=m.geometry.type;if(!/Ring|Circle|Plane|Buffer/.test(t))return;m.getWorldScale(s);if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const r=m.geometry.boundingSphere.radius*Math.max(s.x,s.y,s.z);if(r<3||r>24||w9(m))return;m.getWorldPosition(v);const P0=m.geometry.parameters||{};let q=m.parent,ad=[];while(q&&ad.length<3){ad.push(q===Z.group?'KAT':q.name||q.type);q=q.parent;}const w=m.material;o.push([m.name,t,P0.innerRadius,P0.outerRadius,+r.toFixed(1),[+(v.x-A.x).toFixed(1),+v.y.toFixed(2),+(v.z-A.z).toFixed(1)],w.type,w.color&&w.color.getHexString(),+(w.opacity).toFixed(2),!!w.map,Object.keys(m.userData).join(),ad.join('<')]);});return o.slice(0,40)"),ensure_ascii=False),flush=True)
             TOP.append(fn("return[Z.tele.filter(o=>o.own==='e').length,OKU842.S.ort]"))
             if i in (7,11): yolla(f'{ad}_{i}',K[-1][1].resize((1280,int(K[-1][1].height*1280/K[-1][1].width)),Image.LANCZOS),76)
         levha('e'+ad,K);print('EVRE',ad,json.dumps(fn("const b=Z.bossE;return[BOSS11.ph,+(b.hp/b.max).toFixed(2),Z.arena.r,ARN838.S.katman.map(q=>q.s),blocked(P.x,P.z,.3),!!(b.bm&&b.bm.sh&&b.bm.sh.visible),OKU842.S.L.length,OKU842.S.n]")),flush=True)
-    print('HALKA',json.dumps(fn("const A=Z.arena,o=[],v=new THREE.Vector3(),s=new THREE.Vector3();scene.traverseVisible(m=>{if(!m.isMesh||!m.geometry||m.isInstancedMesh)return;const t=m.geometry.type;if(!/Ring|Circle|Plane|Buffer/.test(t))return;m.getWorldScale(s);if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const r=m.geometry.boundingSphere.radius*Math.max(s.x,s.y,s.z);if(r<4.5||r>24)return;m.getWorldPosition(v);const P0=m.geometry.parameters||{};let q=m.parent,ad=[];while(q&&ad.length<3){ad.push(q===Z.group?'KAT':q.name||q.type);q=q.parent;}const w=m.material;o.push([m.name,t,P0.innerRadius,P0.outerRadius,+r.toFixed(1),[+(v.x-A.x).toFixed(1),+v.y.toFixed(2),+(v.z-A.z).toFixed(1)],w.type,w.color&&w.color.getHexString(),+(w.opacity).toFixed(2),!!w.map,Object.keys(m.userData).join(),ad.join('<')]);});return o.slice(0,40)"),ensure_ascii=False),flush=True)
     print('YÜK',TOP,flush=True);print('BOY son',json.dumps(fn(BOY)),flush=True)
 if SAHNE=='arenayuk':
     # patron arenasında parça parça çizim süresi (çöküş bitmiş, 2. evre)

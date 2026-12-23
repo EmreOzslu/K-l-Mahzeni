@@ -32,5 +32,7 @@ const OKU842=(()=>{
   const s=b.d&&b.d.sc||1.5,m=b.bm&&b.bm.sh;if(m){m.scale.set(.62*s,.98*s,.62*s);m.position.y=.92*s;}
   if(b.shieldM){const g=m&&m.visible;b.shieldM.scale.set(g?.001:.62*s,g?.001:.98*s,g?.001:.62*s);b.shieldM.position.y=.92*s;}
   /* zemin çatlağı arenadan taşmaz */if(typeof PTR752!=='undefined'){const c=PTR752.catlak();if(c&&c.visible&&Z.arena&&c.scale.x>Z.arena.r)c.scale.setScalar(Z.arena.r);}});
+ /* büyük süs halkaları (kükreme, şok dalgası) uyarı sanılmasın: patron dövüşünde soluk ve kısa */
+ if(AK){const _rf=ringFx;ringFx=function(x,z,c,r0,r1,life,y,op){if(r1>2.6&&patron())return _rf.call(this,x,z,c,r0,r1,Math.min(life||.5,.45),y,(op==null?.6:op)*.3);return _rf.apply(this,arguments);};}
  return{S,patron,ortuk};
 })();
