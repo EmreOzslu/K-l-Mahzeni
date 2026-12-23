@@ -73,7 +73,9 @@ if SAHNE=='arena':
     print('ARENA',fn("return[Z.arena.r,!!Z.bossE,Z.bossE&&Z.bossE.hp/Z.bossE.max,!!ARN838.patron(Z),Z.sealed&&Z.sealed.length]"),flush=True)
     for ad,k in(('1',.6),('2',.3)):
         ev(f"Z.bossE.hp=Z.bossE.max*{k};1");K=[]
-        for i in range(9): ev("adim(14,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=2;});1");K.append((f'{(i+1)*.46:.1f}',kare()))
+        for i in range(9):
+            ev("adim(14,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=2;});1");K.append((f'{(i+1)*.46:.1f}',kare()))
+            if i==1: print('IŞIN çöküş',json.dumps(fn("render();const A=Z.arena,rc=new THREE.Raycaster(),o={};for(const[x,y]of[[-11.5,-3],[11.5,-3],[8.5,-8.5]]){rc.set(new THREE.Vector3(A.x+x,6,A.z+y),new THREE.Vector3(0,-1,0));const h=[];try{for(const q of rc.intersectObjects(scene.children,true)){let v=q.object,g=1;while(v){if(!v.visible)g=0;v=v.parent;}if(g)h.push([q.object.name||q.object.geometry.type,q.object.material.type,q.object.material.color?q.object.material.color.getHexString():'',+q.point.y.toFixed(3),q.object.material.transparent?1:0,q.object.renderOrder,q.instanceId]);}}catch(e){h.push(String(e))}o[x+','+y]=h.slice(0,14);}return o"),ensure_ascii=False),flush=True)
         levha('c'+ad,K);tek('s'+ad);print('ARENA',fn("return[Z.arena.r,ARN838.S.katman.map(k=>[k.s,k.H.length,k.M.length,k.P.length,+k.t.toFixed(1)]),blocked(P.x,P.z,.3),Z.bossE&&blocked(Z.bossE.x,Z.bossE.z,.3)]"),flush=True)
     fn("const e=Z.bossE;e.hp=0;killEnemy(e,null,{dx:0,dz:1,over:0,el:'phys'});return 1");K=[]
     for i in range(9): ev("adim(14,()=>{temiz();tam();});1");K.append((f'{(i+1)*.46:.1f}',kare()))
