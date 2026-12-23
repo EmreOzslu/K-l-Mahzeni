@@ -26,12 +26,19 @@ try{if(lock138())localStorage.removeItem('km_net31');}catch(e){}
 /* ---- 2) geçiş ---- */
 const VS138='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const FS138=`uniform sampler2D tDiffuse;uniform vec2 px;uniform float sh;uniform float cl;uniform float rad;uniform float hiAA;varying vec2 vUv;
-vec3 T(vec2 o){vec3 c=texture2D(tDiffuse,vUv+o*px).rgb;
 #ifdef LIN
-c=clamp(c,0.,1.);c=mix(c*12.92,pow(c,vec3(.416667))*1.055-.055,step(.0031308,c));
+uniform vec2 dr;/* 706: sahnenin hedefte kapladığı pay */
+vec3 S7(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,pow(c,vec3(.416667))*1.055-.055,step(.0031308,c));}
+vec3 O7(float x,float y){return clamp(texture2D(tDiffuse,min(vec2(x,y),dr-px*.5)).rgb,0.,1.);}
+vec3 T(vec2 o){return S7(texture2D(tDiffuse,min(vUv*dr+o*px,dr-px*.5)).rgb);}
+/* küçük çizilen sahneyi büyütürken Catmull-Rom: çift doğrusal bulanıklık yok */
+vec3 M7(){if(dr.x>.995)return T(vec2(0.));vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),c=f*(.5+f*(2.-1.5*f)),d=f*f*(-.5+.5*f),e=b+c,q=(t-1.)*px,r=(t+2.)*px,m=(t+c/e)*px;
+ vec3 s=O7(m.x,q.y)*e.x*a.y+O7(q.x,m.y)*a.x*e.y+O7(m.x,m.y)*e.x*e.y+O7(r.x,m.y)*d.x*e.y+O7(m.x,r.y)*e.x*d.y;return S7(s/(e.x*a.y+a.x*e.y+e.x*e.y+d.x*e.y+e.x*d.y));}
+#else
+vec3 T(vec2 o){return texture2D(tDiffuse,vUv+o*px).rgb;}
+vec3 M7(){return T(vec2(0.));}
 #endif
-return c;}
-void main(){vec3 c=T(vec2(0.)),a=T(vec2(0.,1.)),b=T(vec2(0.,-1.)),d=T(vec2(-1.,0.)),e=T(vec2(1.,0.));
+void main(){vec3 c=M7(),a=T(vec2(0.,1.)),b=T(vec2(0.,-1.)),d=T(vec2(-1.,0.)),e=T(vec2(1.,0.));
 vec3 mn=min(c,min(min(a,b),min(d,e))),mx=max(c,max(max(a,b),max(d,e)));vec3 av=(a+b+d+e)*.25,o=c;
 #ifdef AAF
 {vec3 W3=vec3(.299,.587,.114);float lc=dot(c,W3),lN=dot(a,W3),lS=dot(b,W3),lW=dot(d,W3),lE=dot(e,W3);float rg=max(max(lN,lS),max(max(lW,lE),lc))-min(min(lN,lS),min(min(lW,lE),lc));
@@ -57,7 +64,7 @@ pass138(composer);
 /* mobil/composer'sız yol: MSAA half-float hedef + tek üçgen */
 function mob138(){if(KL138.ok!==null)return KL138.ok;KL138.ok=false;try{const gl2=renderer.capabilities.isWebGL2;if(!gl2)return false;const ex=renderer.extensions;
  if(!(ex.get('EXT_color_buffer_float')||ex.get('EXT_color_buffer_half_float')))return false;
- const u=mk138();const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:VS138,fragmentShader:FS138,defines:{LIN:1,AAF:1},depthTest:false,depthWrite:false,toneMapped:false});
+ const u=mk138();u.dr={value:new THREE.Vector2(1,1)};const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:VS138,fragmentShader:FS138,defines:{LIN:1,AAF:1},depthTest:false,depthWrite:false,toneMapped:false});
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array([0,0,2,0,0,2]),2));
  const q=new THREE.Mesh(g,m);q.frustumCulled=false;KL138.qs=new THREE.Scene();KL138.qs.add(q);KL138.qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);KL138.qm=m;KL138.mu=u;
  px138();KL138.rt=new THREE.WebGLRenderTarget(KL138.w||2,KL138.h||2,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,samples:sam138(renderer.getPixelRatio()),depthBuffer:true,stencilBuffer:false});
@@ -65,12 +72,13 @@ function mob138(){if(KL138.ok!==null)return KL138.ok;KL138.ok=false;try{const gl
 function s2l138(c){return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);}
 {const _rr=renderer.render;
  renderer.render=function(sc,cam){
+  if(KL138.dogrudan&&sc===scene&&cam===camera&&!KL138.busy&&!composer&&!on138()&&this.getRenderTarget()===null&&KL138.dogrudan())return KL138.ciz706(this,_rr,arguments);/* 706: telefonda doğrudan çizim yolu */
   if(sc!==scene||cam!==camera||KL138.busy||composer||!on138()||this.getRenderTarget()!==null||!mob138())return _rr.apply(this,arguments);
   KL138.busy=true;let bg=null,r0=0,g0=0,b0=0;
   try{px138();uni138(KL138.mu);
    bg=scene.background;if(bg&&bg.isColor){r0=bg.r;g0=bg.g;b0=bg.b;bg.r=s2l138(r0);bg.g=s2l138(g0);bg.b=s2l138(b0);}else bg=null;
-   this.setRenderTarget(KL138.rt);
-   try{_rr.apply(this,arguments);}finally{this.setRenderTarget(null);if(bg){bg.r=r0;bg.g=g0;bg.b=b0;}}
+   if(KL138.once)KL138.once();/* 706: çizim alanı */this.setRenderTarget(KL138.rt);
+   try{_rr.apply(this,arguments);}finally{this.setRenderTarget(null);if(KL138.sonra)KL138.sonra();if(bg){bg.r=r0;bg.g=g0;bg.b=b0;}}
    const ar=this.info.autoReset,ac=this.autoClear;this.info.autoReset=false;this.autoClear=false;
    try{_rr.call(this,KL138.qs,KL138.qc);}finally{this.info.autoReset=ar;this.autoClear=ac;}
   }finally{KL138.busy=false;}};}

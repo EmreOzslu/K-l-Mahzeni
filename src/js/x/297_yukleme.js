@@ -220,5 +220,6 @@ const LOADCARD297=(()=>{
   };
  }
  HAZIR297.kur=p=>{prep=p;};HAZIR297.is=()=>job;
+ /* 940 ara katlar: aynı kart, kendi bölgesi */HAZIR297.kuy=(d,w)=>{if(job&&!job.commit)return false;if(job||!eligible())w();else queue(d,w);return true;};
  return {register};
 })();

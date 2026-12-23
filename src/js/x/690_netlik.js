@@ -29,7 +29,7 @@ const NET690={halka:null,kabuk:null,k:{value:new THREE.Vector3(0,1,0)},n:0};
  let zz=null,cn=0,t=0;
  const tara=()=>{if(!Z||!Z.group)return;const c=Z.group.children;if(zz===Z&&cn===c.length)return;zz=Z;cn=c.length;
   for(const o of c)if(o.name==='isik678'){for(const i of o.children)if(i.material.opacity!==.09)yama(i.material);}else if(hacim(o))yama(o.material);};
- {const s0=switchZone;switchZone=function(){const r=s0.apply(this,arguments);try{tara();}catch(e){console.warn('690',e);}return r;};}
+ {const s0=switchZone;switchZone=function(z){const o=Z;ON.emit('bolgeOnce',z,o);const r=s0.apply(this,arguments);try{tara();}catch(e){console.warn('690',e);}ON.emit('bolge',Z,o);return r;};}
  {const a0=addFx;addFx=function(o){try{if(o&&o.isMesh&&hacim(o))yama(o.material);}catch(e){}return a0.apply(this,arguments);};}
  XTICK.push(dt=>{const r=P&&P.rig;if(!r)return;const p=r.root.position;N.k.value.set(p.x,p.y+1,p.z);t-=dt;if(t<0){t=.25;tara();}});
  /* hayalet halleri malzemeye dokunmaz */

@@ -10,7 +10,7 @@ const UCURUM692=(()=>{
  const on=()=>!off&&!LOW&&SET.ucurum692!==false;
  /* diyar başına: sis (derinin rengi), taş, pencere */
  const TON={mahzen:[[.030,.0145,.006],[.058,.042,.028],[1.15,.45,.12]],bahce:[[.04,.036,.015],[.038,.036,.024],[.95,.52,.14]],buz:[[.046,.04,.034],[.048,.046,.042],[1.1,.56,.22]],kor:[[.066,.016,.005],[.045,.024,.017],[1.4,.32,.06]],bosluk:[[.047,.029,.034],[.04,.032,.038],[1,.42,.24]]};/* doğrusal renk */
- const U={t:{value:0},sis:{value:new THREE.Color()},tas:{value:new THREE.Color()},pen:{value:new THREE.Color()},gz:{value:new THREE.Vector4(0,0,0,0)}};
+ const U={t:{value:0},kx:{value:0},sis:{value:new THREE.Color()},tas:{value:new THREE.Color()},pen:{value:new THREE.Color()},gz:{value:new THREE.Vector4(0,0,0,0)}};
  const hx=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
  /* ---------- örgü kurucu ---------- */
  class Or{constructor(){this.p=[];this.n=[];}
@@ -48,7 +48,7 @@ const UCURUM692=(()=>{
     c+=pen*.05*smoothstep(-2.,-9.,w.y)*max(0.,-N.y*.2+.3);c+=sis*1.2*smoothstep(-7.,-20.,w.y)*(.3+max(0.,N.z)*.5+max(0.,-N.x)*.6);gl_FragColor=vec4(derin(c,w),1.);}`});
   G=[kule(),katedral(),kopru()];
   S.dip=new THREE.ShaderMaterial({uniforms:U,vertexShader:`varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
-   fragmentShader:GL+`varying vec3 w;void main(){vec2 p=w.xz;float n=n1(p*.07+t*.03)*.55+n1(p*.19-t*.04)*.45;vec3 c=sis*(.55+n*.85);
+   fragmentShader:GL+`uniform float kx;varying vec3 w;void main(){vec2 p=w.xz+vec2(kx,0.);float n=n1(p*.07+t*.03)*.55+n1(p*.19-t*.04)*.45;vec3 c=sis*(.55+n*.85);
     vec2 g=p*.9,i=floor(g),f=fract(g)-.5-(vec2(h1(i),h1(i+9.))-.5)*.5;float sk=min(abs(fract(p.x*.12+n1(p*.05)*.8)-.5),abs(fract(p.y*.09+n1(p*.06+4.)*.8)-.5)),k=h1(i+31.);
     c+=pen*exp(-dot(f,f)*46.)*step(.52,k)*smoothstep(.16,.02,sk)*(.6+.4*sin(t*k*2.+k*50.))*.55;c+=pen*.05*smoothstep(.2,.0,sk)*(1.-n);gl_FragColor=vec4(c,1.);}`});
   S.kaya=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,vertexShader:`varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
@@ -65,14 +65,14 @@ const UCURUM692=(()=>{
   const kn=(x0,y0,x1,y1)=>{for(let r=0;r<4;r++){const a=ko(x0,y0,r),b=ko(x1,y1,r),c=ko(x1,y1,r+1),d=ko(x0,y0,r+1);p.push(...a,...d,...c,...a,...c,...b);}};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A[ix(x,y)]){if(y+1>=H||!A[ix(x,y+1)])kn(x,y+1,x+1,y+1);if(x+1>=W||!A[ix(x+1,y)])kn(x+1,y+1,x+1,y);if(x<1||!A[ix(x-1,y)])kn(x,y,x,y+1);/* arka kenar kameraya görünmez */}
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return q;}
- function plan(z){const W=z.W,H=z.H,sd=(z.seed|0)%9973,Q=9.6,L=S.L=[],K=S.K=[],T=new Map();
-  for(let j=-7;j<H/Q+3;j++)for(let i=-6;i<W/Q+6;i++){const a=hx(i+sd,j*3+sd);if(a<.2)continue;const b=hx(i*5+sd,j+7),kat=b<.2,x=(i+.5)*Q+(hx(i,j+sd)-.5)*3.2,y=(j+.5)*Q+(hx(i+sd,j)-.5)*3.2,h=-(kat?11.5:10.4)-hx(i+3,j+sd)*8;
-   const o={x,z:y,h,t:kat?1:0,s:kat?.95+b:.8+hx(i+1,j)*.55,r:kat?(b*40|0)%2*Math.PI/2:0,k:hx(i,j)*7,w:.2+hx(j,i+2)*.32};L.push(o);T.set(i+','+j,o);}
-  for(const [k,o] of T){const [i,j]=k.split(',').map(Number);for(const [a,b] of [[1,0],[0,1]]){const q=T.get((i+a)+','+(j+b));if(!q||hx(i*9+a,j*7+sd)<.5)continue;const dx=q.x-o.x,dz=q.z-o.z;K.push({x:(o.x+q.x)/2,z:(o.z+q.z)/2,h:Math.min(o.h,q.h)-2.4-hx(i,j*2)*2.5,l:Math.hypot(dx,dz),r:Math.atan2(-dz,dx),k:hx(i,j)*7});}}}
+ function plan(z){const M=z.kay972|0/* 972: şehir devin altından akar, M sütunda bir başa sarar */,mo=i=>M?((i%M)+M)%M:i,W=z.W,H=z.H,sd=(z.seed|0)%9973,Q=9.6,L=S.L=[],K=S.K=[],T=new Map();
+  for(let j=-7;j<H/Q+3;j++)for(let i=-6;i<W/Q+6+M;i++){const I=mo(i),a=hx(I+sd,j*3+sd);if(a<.2)continue;const b=hx(I*5+sd,j+7),kat=b<.2,x=(i+.5)*Q+(hx(I,j+sd)-.5)*3.2,y=(j+.5)*Q+(hx(I+sd,j)-.5)*3.2,h=-(kat?11.5:10.4)-hx(I+3,j+sd)*8;
+   const o={x,z:y,h,t:kat?1:0,s:kat?.95+b:.8+hx(I+1,j)*.55,r:kat?(b*40|0)%2*Math.PI/2:0,k:hx(I,j)*7,w:.2+hx(j,I+2)*.32};L.push(o);T.set(i+','+j,o);}
+  for(const [k,o] of T){const [i,j]=k.split(',').map(Number);for(const [a,b] of [[1,0],[0,1]]){const q=T.get((i+a)+','+(j+b));if(!q||hx(mo(i)*9+a,j*7+sd)<.5)continue;const dx=q.x-o.x,dz=q.z-o.z;K.push({x:(o.x+q.x)/2,z:(o.z+q.z)/2,h:Math.min(o.h,q.h)-2.4-hx(mo(i),j*2)*2.5,l:Math.hypot(dx,dz),r:Math.atan2(-dz,dx),k:hx(mo(i),j)*7});}}}
  function kur(z){malz();S.z=z;S.px=1e9;const g=S.g=new THREE.Group();g.name='ucurum692';g.userData.terFixed285=1;
   const pr=CEHRE678.profil(z),t=TON[Object.keys(CEHRE678.PR).find(k=>CEHRE678.PR[k]===pr)]||TON.mahzen;U.sis.value.setRGB(...t[0]);U.tas.value.setRGB(...t[1]);U.pen.value.setRGB(...t[2]);
   const ek=o=>{o.frustumCulled=false;o.renderOrder=2;o.userData.keep12=1;o.userData.terFixed285=1;o.castShadow=o.receiveShadow=false;g.add(o);return o;};
-  S.k=ek(new THREE.Mesh(kayaG(z),S.kaya));S.k.renderOrder=1;plan(z);
+  S.k=ek(new THREE.Mesh(kayaG(z),S.kaya));S.k.renderOrder=1;S.k.visible=!z.kay972;U.kx.value=0;plan(z);
   S.im=G.map((geo,i)=>{const q=geo.clone(),a=new THREE.InstancedBufferAttribute(new Float32Array(MAXK[i]*4),4);q.setAttribute('iv',a);const o=ek(new THREE.InstancedMesh(q,M,MAXK[i]));o.count=0;o.userData.iv=a;return o;});
   S.d=ek(new THREE.Mesh(new THREE.PlaneGeometry(190,150),S.dip));S.d.renderOrder=3;S.d.rotation.x=-Math.PI/2;z.group.add(g);
   /* eski örtüler */ort(z,false);}
@@ -80,14 +80,14 @@ const UCURUM692=(()=>{
  function ort(z,v){for(const o of z.group.children){const u=o.userData;if(u.vm14||u.vd34||(u.terFixed285&&o.isMesh&&!o.isInstancedMesh))o.visible=v;}}
  const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
  function sec(){ort(Z,false);S.px=P.x;S.pz=P.z;const n=[0,0,0],lim=FGOV.lv>=3?.5:FGOV.lv>=2?.75:1,ko=(i,o,sx,sy)=>{if(n[i]>=MAXK[i]*lim)return;q4.setFromAxisAngle(Y,o.r);m4.compose(v3.set(o.x,o.h,o.z),q4,s3.set(sx,sy,sy));const k=n[i]++,I=S.im[i];I.setMatrixAt(k,m4);const a=I.userData.iv.array;a[k*4]=o.k;a[k*4+1]=i===2?0:o.w;a[k*4+2]=i===1?1:0;};
-  const ic=o=>{const dx=Math.abs(o.x-P.x),dz=o.z-P.z,u=20-o.h-dz*.55;return dz<9&&dz>-52&&dx<u*.68+7;};
+  const kx=Z.kay972?U.kx.value:0;S.kpx=kx;const ic=o=>{const dx=Math.abs(o.x-P.x-kx),dz=o.z-P.z,u=20-o.h-dz*.55;return dz<9&&dz>-52&&dx<u*.68+7;};
   /* yakından uzağa: sınır dolarsa ufuktakiler düşer */const sr=(a,b)=>b.z-a.z;for(const o of S.L.filter(ic).sort(sr))ko(o.t,o,o.s,o.s);for(const o of S.K.filter(ic).sort(sr))ko(2,o,o.l,1);
-  S.im.forEach((I,i)=>{I.count=n[i];I.instanceMatrix.needsUpdate=true;I.userData.iv.needsUpdate=true;});S.n=n[0]+n[1]+n[2];S.d.position.set(P.x,-29,P.z-30);}
- const uy=z=>z&&z.kind==='dungeon'&&z.W&&z.grid&&!z.world&&z.group&&(z.floor%2===0||!kor832(z));
+  S.im.forEach((I,i)=>{I.count=n[i];I.instanceMatrix.needsUpdate=true;I.userData.iv.needsUpdate=true;});S.n=n[0]+n[1]+n[2];S.d.position.set(P.x+kx,-29,P.z-30);}
+ const uy=z=>z&&z.kind==='dungeon'&&z.W&&z.grid&&!z.world&&z.group&&(z.kay972||z.floor%2===0||!kor832(z));
  /* 832'nin kor denizi açıksa tek katlar onun, çift katlar şehrin */const kor832=z=>typeof UCR832!=='undefined'&&SB830.acik(832)&&SB830.on()&&SB830.zindan(z);
  {const _b=buildTiles;buildTiles=function(z){const r=_b.apply(this,arguments);if(on()&&uy(z))z.hh671=1;/* 671'in taslağı kurulmasın */return r;};}
  XTICK.push(dt=>{if(!uy(Z)||!on()||S.err)return;
-  try{if(S.z!==Z)kur(Z);U.t.value+=dt;if(U.t.value>3000)U.t.value=0;const c=FGOV.lv;if(S.lv!==c||Math.abs(P.x-S.px)+Math.abs(P.z-S.pz)>5){S.lv=c;sec();}
+  try{if(S.z!==Z)kur(Z);U.t.value+=dt;if(U.t.value>3000)U.t.value=0;const c=FGOV.lv;if(Z.kay972)S.g.position.x=-U.kx.value;if(S.lv!==c||Math.abs(P.x-S.px)+Math.abs(P.z-S.pz)>5||Z.kay972&&Math.abs(U.kx.value-S.kpx)>5){S.lv=c;sec();}
   }catch(e){S.err=1;console.warn('c692',e);if(S.g)S.g.visible=false;ort(Z,true);}});
  return {S,U,on,GL,sehir:z=>!!(on()&&!S.err&&uy(z)),orgu:()=>[kule(),katedral(),kopru()]};
 })();

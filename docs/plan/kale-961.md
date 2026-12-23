@@ -1,0 +1,12 @@
+# Eşya ve kale · yedi yenilik (961–968)
+
+Dal: `claude/esya-kale-960`. Emre'nin 23 Aralık'taki 25 önerisinden 19–25.
+
+| Modül | Öneri | Ad | Nerede görülür |
+|---|---|---|---|
+| 961 | ortak | Kuyu Başı | Kuyunun güneybatısındaki ip çıkrığı (3. kattan sonra). Kuyuyla ilgili bütün işler tek panelde |
+| 962 | 22 | Kuyu oltası | Kuyu Başı → İp salla. Eser, mektup ya da kalede dövüşülen yaratık |
+| 963 | 21 | Örste ritim | Demirhane'deki örs (ya da demircinin Tavlama sekmesi) → Çekici al. İz eşyanın ipucunda, vuruş vuruş görünür |
+| 964 | 23 | Vitray günlüğü | Kuyunun doğusundaki yıkık şapel duvarı. Beş patron sahnesi, 32 lord camı; yaklaş → Şapel Camı. Işığını yanına al: 3 kat küçük güç |
+
+**Kapatma** `?c96N=0`; 961 kapanınca kuyudaki üç iş de gider. **Sınama** `node tools/tests/kale961.cjs [olta]`.

@@ -47,13 +47,13 @@ float golge831(vec3 w,float ox,float oz,float row){
  function guncelle(){const z=Z;if(S.z!==z||performance.now()>S.t){S.z=z;S.t=performance.now()+4000;isikBul();for(const r of S.rows)r.x=1e9;}
   const canli=[];for(const e of z.enemies){if(e.dead||e.gone||e.rise||!e.rig)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz<200)canli.push(e);}
   const kir=[];for(const b of z.brk)if(!b.dead&&!b.broken&&b.g&&b.g.visible&&Math.abs(b.x-P.x)<11&&Math.abs(b.z-P.z)<11)kir.push(b);
-  for(let k=0;k<S.L.length;k++){const l=S.L[k],r=S.rows[k];let x,y;l.getWorldPosition(_w);if(l===torch){x=P.x;y=P.z;}else{x=_w.x;y=_w.z;}
+  for(let k=0;k<S.L.length;k++){const l=S.L[k],r=S.rows[k];let x,y;l.getWorldPosition(_w);if(l===torch){const o=typeof HAMLE980!=='undefined'&&HAMLE980.isikYer||P;x=o.x;y=o.z;}else{x=_w.x;y=_w.z;}
    const bas=k*N*4;if(!(l.intensity>.02)){if(!r.bos){r.bos=1;data.fill(255,bas,bas+N*4);for(let i=0;i<N;i++)data[bas+i*4+2]=0;}continue;}r.bos=0;
    if(iz(z,x,y)===1){let bul=0;for(let h=.35;h<1.3&&!bul;h+=.3)for(let a=0;a<8;a++){const X=x+Math.cos(a*.785)*h,Y=y+Math.sin(a*.785)*h;if(iz(z,X,Y)!==1){x=X;y=Y;bul=1;break;}}}
    if(Math.abs(r.x-x)+Math.abs(r.z-y)>.015||r.g!==z.sur831){r.x=x;r.z=y;r.g=z.sur831;duvarlar(z,x,y,r);}
    OR[k*2]=r.x;OR[k*2+1]=r.z;for(let i=0;i<N;i++){const o=bas+i*4;data[o]=r.D[i];data[o+1]=255;data[o+2]=0;data[o+3]=0;}
    const h=Math.max(1.2,_w.y);for(const e of canli)govde(k,r.x,r.z,h,e.x,e.z,.34*(e.sc||e.d&&e.d.sc||1),1.55*(e.sc||e.d&&e.d.sc||1));
-   if(l!==torch&&!P.dead)govde(k,r.x,r.z,h,P.x,P.z,.33,1.6);for(const b of kir)govde(k,r.x,r.z,h,b.x,b.z,b.r||.35,.75);}
+   if((l!==torch||typeof HAMLE980!=='undefined'&&HAMLE980.isikYer)&&!P.dead)govde(k,r.x,r.z,h,P.x,P.z,.33,1.6);for(const b of kir)govde(k,r.x,r.z,h,b.x,b.z,b.r||.35,.75);}
   tex.needsUpdate=true;return canli;}
  /* ışık, oyuncunun bulunduğu ışından görüyor mu (0 karanlık, 1 aydınlık): göz ve başka modüller için */
  function gorur(x,z){const dx=x-P.x,dz=z-P.z,r=Math.hypot(dx,dz);const i=(Math.floor(yer(dx,dz))%N+N)%N,k=S.L.indexOf(torch);if(k<0||!S.rows[k])return 1;const d=S.rows[k].D[i]/16;return r<d+.3?Math.max(0,1-Math.max(0,r-7.5)/4):0;}
