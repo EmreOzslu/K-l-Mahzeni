@@ -1,0 +1,3 @@
+dal: claude/kind-hopper-u681qq
+tarih: 2026-12-23
+madde: **Ganimet filtresi ve ekonomi gideri:** nadirliğe göre gizle/vurgula/ses, kayıtlı kural; para gideri

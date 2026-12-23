@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const ctx=vm.createContext({document:{createElement(){return{}},head:{append(){}}},AFFK:{life:{a:8,b:20},crit:{a:1,b:3,f:1,p:1},decimal:{a:3.5,b:4,f:1},fixed:{a:8,b:8}},tierM:(il,p)=>p?Math.sqrt(1+(il-1)*.12):1+(il-1)*.15,T16:(tr,en)=>tr,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modText:(k,v)=>k+' '+v,tipHTML:it=>'ORIGINAL',PANEL:'inv',SEL:null});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../../src/js/x/786_forge_appraisal.js'),'utf8'),ctx);
+const run=s=>vm.runInContext(s,ctx),item=(rar=2,mods=[{k:'life',v:14}],more={})=>({kind:'gear',rar,il:1,mods,...more});
+function check(it,fn){ctx.it=it;return fn(run('FORGE786.report(it)'))}
+check(item(),r=>{assert.equal(r[0].r.lo,8);assert.equal(r[0].r.hi,20);assert.equal(r[0].r.p,.5);assert.equal(r[0].r.where,'within')});
+check(item(1,[{k:'life',v:26}]),r=>{assert.equal(r[0].r.high,26);assert.equal(r[0].r.where,'boost');assert.equal(r[0].r.p,1)});
+check(item(1,[{k:'decimal',v:5.1}]),r=>{assert.equal(r[0].r.high,5.1);assert.equal(r[0].r.where,'boost')});
+check(item(3,[{k:'life',v:30}]),r=>{assert.equal(r[0].r.where,'above');assert.equal(r[0].r.p,1)});
+check(item(3,[{k:'life',v:3}]),r=>{assert.equal(r[0].r.where,'below');assert.equal(r[0].r.p,0)});
+check(item(2,[{k:'fixed',v:8}]),r=>assert.equal(r[0].r.p,null));
+check(item(2,[{k:'life',v:15}],{il:10}),r=>{assert.equal(r[0].r.lo,19);assert.equal(r[0].r.hi,47)});
+for(const rar of [4,5,6])check(item(rar),r=>assert.equal(r[0].r,null));
+check(item(2,[{k:'life',v:14,fx:1},{k:'custom',v:14},{k:'invalid',v:NaN}]),r=>{assert.equal(r.length,2);assert.equal(r[0].r,null);assert.equal(r[1].r,null)});
+check(item(2,[{k:'life',v:14}],{unid:true}),r=>assert.equal(r.length,0));
+check(item(2,[{k:'life',v:14}],{kind:'support'}),r=>assert.equal(r.length,0));
+ctx.it=item();const before=JSON.stringify(ctx.it);ctx.SEL={it:ctx.it};assert.match(run('tipHTML(it)'),/ORIGINAL<details class="forge786"/);assert.equal(JSON.stringify(ctx.it),before);
+ctx.SEL={it:{...ctx.it}};assert.equal(run('tipHTML(it)'),'ORIGINAL');
+ctx.SEL={it:ctx.it};ctx.PANEL='npc';assert.equal(run('tipHTML(it)'),'ORIGINAL');
+ctx.PANEL='inv';ctx.it.unid=true;assert.equal(run('tipHTML(it)'),'ORIGINAL');
+ctx.it=item(2,[{k:'<evil>',v:42}]);ctx.SEL={it:ctx.it};assert.match(run('tipHTML(it)'),/&lt;evil>/);assert.doesNotMatch(run('tipHTML(it)'),/<evil>/);
+console.log('786: numeric reference bands, no secret/hidden/other-panel exposure, read-only native tooltip — 19 cases');
