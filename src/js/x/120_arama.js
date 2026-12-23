@@ -78,7 +78,9 @@ return {hit,n}}
 renderPanel=function(){SR120.it.length=0;SR120.corpus=new WeakMap()
 /* 55_qol'ün eski çanta süzgeci (#invq, eşyayı gizler) bu tek kutuya devredildi: vurgular, gizlemez */
 try{QVINQ=''}catch(e){}
- const ae=document.activeElement,had=ae&&ae.dataset&&ae.dataset.sr120q,pos=had?ae.selectionStart:0
+ const ae=document.activeElement,key=srKey120(),owner=P,had=ae&&ae.dataset&&ae.dataset.sr120q&&SR120.renderKey===key&&SR120.owner===owner&&$('#pBody')?.contains(ae),pos=had?[ae.selectionStart,ae.selectionEnd,ae.selectionDirection]:null
+ if(SR120.owner&&SR120.owner!==owner)SR120.q={};
+ SR120.renderKey=key;SR120.owner=owner
  const r=_rp.apply(this,arguments)
 try{const B=$('#pBody'),oq=B&&B.querySelector('#invq')
 if(oq)oq.remove()
@@ -87,11 +89,14 @@ if(cnt>=SR120.min||PANEL==='inv'||SR120.q[srKey120()]){B.insertAdjacentHTML('aft
 srApply120()
 if(had){const i=B.querySelector('[data-sr120q]')
 if(i){i.focus()
-try{i.setSelectionRange(pos,pos)}catch(e){}}}}}}catch(e){}return r}}
-document.addEventListener('input',e=>{const t=e.target
-if(!t||!t.dataset||!t.dataset.sr120q)return
-SR120.q[srKey120()]=t.value.slice(0,30)
-srApply120()},true)
+try{i.setSelectionRange(...pos)}catch(e){}}}}}}catch(e){}return r}}
+function srInput120(e){const t=e.target
+if(!t||!t.dataset||!t.dataset.sr120q||!$('#pBody')?.contains(t)||!PANEL||e.isComposing)return
+const q=t.value.slice(0,30);if(t.value!==q)t.value=q
+SR120.q[srKey120()]=q
+srApply120()}
+document.addEventListener('input',srInput120,true)
+document.addEventListener('compositionend',srInput120,true)
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sr120x')
 if(!b)return
 SR120.q[srKey120()]=''
@@ -100,5 +105,5 @@ if(i)i.value=''
 srApply120()},true)
 /* yazarken oyun kısayolları tetiklenmesin (I, K, 1-4 …) */
 addEventListener('keydown',e=>{const t=e.target
-if(t&&t.dataset&&t.dataset.sr120q){if(e.code==='Escape'){t.blur()
+if(t&&t.dataset&&t.dataset.sr120q){if(e.code==='Escape'&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();t.blur()
 return}e.stopPropagation()}},true)
