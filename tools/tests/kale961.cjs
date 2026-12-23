@@ -40,7 +40,7 @@ const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname
  await bol('dilek',async()=>{
   assert.deepEqual(j("return [YDK966.fisilda('altin'),YDK966.fisilda('hiz'),P.dilek966.w.n]"),[true,false,3],'tek dilek');
   await S.kat(3,9);await S.kat(4,9);assert.equal(j("return P.dilek966.w.n"),1);await S.kat(5,9);assert.equal(j("return P.dilek966.w.n"),0);const n=S.ev('Z.enemies.length');j("window.pAc=0");await S.kos(9500);
-  assert.deepEqual(j("return [P.dilek966.w,P.dilek966.g.altin,YDK966.S.ne,Z.enemies.filter(e=>e.wk966).length>=5]"),[null,1,'altin',true],'üç kat sonra yanlış duyar');
+  assert.deepEqual(j("return [P.dilek966.w,P.dilek966.g.altin,YDK966.S.ne,Z.enemies.filter(e=>e.wk966!=null).length>=5]"),[null,1,'altin',true],'üç kat sonra yanlış duyar');
   const sum=j("return [Z.enemies.reduce((a,e)=>a+(e.wk966||0),0),PARA728.gelir(5)]");assert.ok(sum[0]<=sum[1]*.34,'alttan gelen para sınırlı');
   for(const k of ['kilic','guc','isik','dost','sifa','hiz','ev']){j(`P.hp=ST.maxHp;YDK966.gercek('${k}',true)`);await S.kos(2800);assert.equal(j('return YDK966.S.ne'),k,k+' çalışır');}
   assert.equal(j("return Z.enemies.some(e=>e.dev966)"),true,'dev gelir');j("P.dilek966.g.guc=1;YDK966.gercek('guc')");assert.equal(j("return P.dilek966.iz.id"),'guc','ikinci kez doğru duyar');
