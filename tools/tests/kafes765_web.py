@@ -25,7 +25,7 @@ async def main():
         pg = await (await b.new_context(**CTX)).new_page(); pg.set_default_timeout(180000)
         pg.on('pageerror', lambda e: bad.append('sayfa hatası ' + str(e)[:300])); pg.on('console', lambda m: print('  uyarı', m.text[:240]) if '765' in m.text or '766' in m.text else None)
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr', wait_until='domcontentloaded'); await pg.wait_for_function('()=>!!window.__ev'); await pg.evaluate("()=>{window.BAS=e=>{e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',pointerId:9}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'touch',pointerId:9}));e.click();};}"); await pg.wait_for_timeout(5000)
+        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?lang=tr', wait_until='domcontentloaded'); await pg.wait_for_function('()=>!!window.__ev'); await pg.evaluate("()=>{window.YUT=[];for(const f of ['stopImmediatePropagation','stopPropagation']){const o=Event.prototype[f];Event.prototype[f]=function(){if(this.type==='click'&&window.BSN)YUT.push(f+' '+Math.round(performance.now())+' '+(new Error().stack||'').split(String.fromCharCode(10)).slice(2,4).map(x=>x.trim().slice(0,90)).join(' < '));return o.apply(this,arguments);};}window.BAS=e=>{window.BSN=1;e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',pointerId:9}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'touch',pointerId:9}));e.click();window.BSN=0;};}"); await pg.wait_for_timeout(5000)
         ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
         temiz = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};BOON_OPEN=false;return 1})()"
         ses = lambda ad: pg.screenshot(path=f'{OUT}/{EK}-{ad}.png', timeout=180000)
@@ -44,13 +44,14 @@ async def main():
                 o = await pg.evaluate("()=>{const e=document.querySelector('#panel [data-k765=\"l:ac\"]');const a=__ev('KAFES765.U.sec');BAS(e);return [!!a,!!__ev('KAFES765.U.sec')]}"); await pg.wait_for_timeout(350)
                 n = await pg.evaluate("()=>[!!__ev('KAFES765.U.sec'),document.querySelectorAll('#panel .k765l').length]")
                 if o[0] == o[1] or n[0] != o[1] or n[1] != int(o[1]): bad.append(f'taş listesi {i}: {o} {n}')
+            print('yutulan', await pg.evaluate("()=>JSON.stringify([YUT.slice(0,6),__ev('[UI20.pd,GSHOW.get(document.getElementById(\"panel\")),GFX69.lost,performance.now()].map(String)')])"))
             for k in ('t:1', 'm:kapak', 'n:1', 'l:ac', 'c:tas', 'c:av'):
                 
                 if not await pg.evaluate("k=>{const e=document.querySelector(`#panel [data-k765=\"${k}\"]`);if(e)BAS(e);return !!e}", k): bad.append('düğme yok ' + k + ' ' + await ev("JSON.stringify([PANEL,NPCK,document.getElementById('panel').className,document.getElementById('pBody').innerText.slice(0,200)])"))
                 await pg.wait_for_timeout(400)
             await pg.wait_for_timeout(900); await ses('panel1'); print('ölçü', await pg.evaluate(OLCU)); bad += await pg.evaluate(TASMA)
-            await pg.evaluate("()=>document.querySelector('#panel [data-k765=\"l:ac\"]').BAS"); await pg.wait_for_timeout(700); await ses('panel2'); print('ölçü sade', await pg.evaluate(OLCU)); bad += await pg.evaluate(TASMA)
-            await pg.evaluate("()=>document.querySelector('#panel [data-k765=\"r:hiz\"]').BAS"); await pg.wait_for_timeout(300); await pg.evaluate("()=>{const e=document.querySelector('.k765in');e.scrollIntoView({block:'end'})}"); await pg.wait_for_timeout(500); await ses('panel3'); bad += await pg.evaluate(TASMA)
+            await pg.evaluate("()=>BAS(document.querySelector('#panel [data-k765=\"l:ac\"]'))"); await pg.wait_for_timeout(700); await ses('panel2'); print('ölçü sade', await pg.evaluate(OLCU)); bad += await pg.evaluate(TASMA)
+            await pg.evaluate("()=>BAS(document.querySelector('#panel [data-k765=\"r:hiz\"]'))"); await pg.wait_for_timeout(300); await pg.evaluate("()=>{const e=document.querySelector('.k765in');e.scrollIntoView({block:'end'})}"); await pg.wait_for_timeout(500); await ses('panel3'); bad += await pg.evaluate(TASMA)
             for s in ('.k765as', '.k765in', '.w627route', '.k765tb', '.k765c'):
                 if not await pg.evaluate("s=>{const e=document.querySelector('#panel '+s);return !!e&&e.getBoundingClientRect().width>20}", s): bad.append('eksik bölüm ' + s)
             await ev("closePanel();1"); await pg.wait_for_timeout(2500); await ses('kuyu1')
