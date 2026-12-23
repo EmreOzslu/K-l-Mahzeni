@@ -83,3 +83,11 @@ if SAHNE=='kirilim':
     for ad,a,b in(('831 gölge',"GLG831.dur=1","GLG831.dur=0"),('832 uçurum',"GIZ(/832/,false)","GIZ(/832/,true)"),('833 ateş',"GIZ(/833/,false)","GIZ(/833/,true)"),('834 mimari',"GIZ(/834/,false)","GIZ(/834/,true)"),('835 iz',"IZ835.dur=1","IZ835.dur=0")):
         R[ad+' yok']=fn(a+";OL(1);const r=OL(5);"+b+";return r")
     R['tam2']=fn("return OL(5)");R['hepsi yok']=fn("GLG831.dur=IZ835.dur=1;GIZ(/83[234]/,false);OL(1);return OL(5)");print('KIRILIM',json.dumps(R,ensure_ascii=False),flush=True)
+if SAHNE=='isin':
+    # ekrandaki noktalarda ne çizili: yukarıdan ışın + ekran ışını
+    kat_git(katlar[0]);fn("P.load=%s;const a=Z.arena;if(a)git(a.x,a.z+3);return 1"%json.dumps(LOAD));ev("adim(110,()=>{temiz();tam();if(Z.bossE&&!Z.bossE.aggro)Z.bossE.aggro=1;});1")
+    if fn("return !!Z.bossE"):
+        ev("Z.bossE.hp=Z.bossE.max*.6;1");ev("adim(130,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=2;});1")
+    tek('0')
+    print('IŞIN',json.dumps(fn("render();const rc=new THREE.Raycaster(),o={};for(const[a,b]of[[-.95,-.9],[.95,-.9],[-.95,.2],[.95,.2],[0,.97],[-.6,.97],[-.5,-.7],[.6,.6]]){rc.setFromCamera(new THREE.Vector2(a,b),camera);const h=[];try{for(const x of rc.intersectObjects(scene.children,true)){let v=x.object,g=1;while(v){if(!v.visible)g=0;v=v.parent;}h.push([x.object.name||x.object.geometry.type,x.object.material.type,x.object.material.color?x.object.material.color.getHexString():'',+x.distance.toFixed(1),+x.point.y.toFixed(1),g,x.object.material.transparent?+(x.object.material.opacity).toFixed(2):1,x.instanceId]);if(h.length>9)break;}}catch(e){h.push(String(e))}o[a+','+b]=h;}return o"),ensure_ascii=False),flush=True)
+    print('DOM',json.dumps(fn("return[...document.body.children].filter(e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>.02&&e.getBoundingClientRect().width>600}).map(e=>[e.tagName,e.id,e.className&&String(e.className).slice(0,40),getComputedStyle(e).opacity,getComputedStyle(e).backgroundImage.slice(0,120),getComputedStyle(e).boxShadow.slice(0,80)])"),ensure_ascii=False),flush=True)

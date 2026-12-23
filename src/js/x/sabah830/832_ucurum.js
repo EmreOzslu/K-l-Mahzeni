@@ -53,7 +53,7 @@ const UCR832=(()=>{
   const zemin=(m,y,ad,ro)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(W+90,H+90),m);o.name=ad;o.rotation.x=-Math.PI/2;o.position.set(W/2,y,H/2);o.matrixAutoUpdate=false;o.updateMatrix();o.renderOrder=ro;z.group.add(o);return o;};
   zemin(mDip,DIP,'dip832',60);/* saydamsızların en sonunda: zeminin örttüğü yerde gölgelendirici hiç çalışmaz */zemin(mSis,-6.2,'sis832',1);zemin(mSis,-10.5,'sis832b',0);
   /* sütunlar ve kemerler: açık alana en az 3 hücre uzak boşlukta */
-  if(!tasM){tasM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x9a8e82,shininess:4,specular:0x0a0a0a});demirM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x5a4c40,shininess:30,specular:0x3a3028});}
+  if(!tasM){tasM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x4c4138,shininess:4,specular:0x0a0a0a});demirM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x5a4c40,shininess:30,specular:0x3a3028});}
   const bos=[];for(let y=-6;y<H+6;y+=2)for(let x=-6;x<W+6;x+=2)if(!yakin(x,y,3))bos.push([x+r(),y+r()]);
   const SU=[],KO=[];for(let t=0;t<bos.length*2&&SU.length<46;t++){const b=bos[Math.floor(r()*bos.length)];if(SU.some(o=>Math.hypot(o[0]-b[0],o[1]-b[1])<5.2))continue;SU.push([b[0],b[1],-1.1-r()*6.2,.85+r()*.75]);}
   for(let i=0;i<SU.length&&KO.length<14;i++)for(let j=i+1;j<SU.length;j++){const a=SU[i],b=SU[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<11&&d>5&&Math.abs(a[2]-b[2])<1.8&&r()<.55){let ok=true;for(let k=.2;k<.9;k+=.2)if(yakin(Math.floor(lerp(a[0],b[0],k)),Math.floor(lerp(a[1],b[1],k)),1))ok=false;if(ok){KO.push([a,b,d]);break;}}}
