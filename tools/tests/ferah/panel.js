@@ -30,7 +30,7 @@ globalThis.FERAH=(()=>{
      if(once===durum()&&!on){await new Promise(z=>setTimeout(z,60));if(once===durum())olu.push((t||'')+'/'+y+' ('+(b.id||b.className||Object.keys(b.dataset))+')');}
      if(PANEL!==(r.split(':')[0])||document.querySelector('.modal')||P.dead||Z.kind!=='town'&&Z.kind!=='hub'){if(P.dead){P.dead=false;P.hp=ST.maxHp;}zengin();kur();}
     }}
-   o.n=nb;if(olu.length)o.olu=olu;if(ortu.length)o.ortu=ortu.slice(0,14);if(kucuk.length)o.kucuk=[...new Set(kucuk)].slice(0,8);if(bozuk.length)o.bozuk=bozuk;if(her.length)o.hata=her;R.push(o);console.info(JSON.stringify(o));try{Object.assign(SET,JSON.parse(S0));}catch(e){}}
-  kapat();return R.length;}
+   o.n=nb;if(olu.length)o.olu=olu;if(ortu.length)o.ortu=ortu.slice(0,14);if(kucuk.length)o.kucuk=[...new Set(kucuk)].slice(0,8);if(bozuk.length)o.bozuk=bozuk;if(her.length)o.hata=her;R.push(o);try{Object.assign(SET,JSON.parse(S0));}catch(e){}}
+  kapat();return R;}
  return{gez,kokler,zengin,ac,kapat,hata};
 })();1
