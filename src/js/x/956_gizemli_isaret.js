@@ -38,7 +38,7 @@ const ISARET956=(()=>{
  }
  function make(){return seeded(0x956a1,()=>{
   const m=new THREE.Mesh(geometry(),new THREE.MeshBasicMaterial({color:0xc8b18a,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
-  m.name='tasDamgasi956';m.userData.keep12=1;m.renderOrder=2;m.visible=false;return m;});}
+  m.name='tasDamgasi956';m.userData.keep12=1;m.renderOrder=31/* zemin 30'da çizilir */;m.visible=false;return m;});}
  function groundOn(z,c){
   const g=S.mesh.geometry,a=g.attributes.position,w=g.userData.wall956;c.updateWorldMatrix(true,false);
   // Sadece tamamı keşfedilmiş yürünebilir zemin ve gerçek yüzey yüksekliği.

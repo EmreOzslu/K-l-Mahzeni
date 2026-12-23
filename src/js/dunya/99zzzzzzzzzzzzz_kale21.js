@@ -437,7 +437,7 @@ function build21(z){if(!z||z.k21)return;z.k21=1;z.start={x:30,z:32.8};const M=ma
   z.labels.push({x:lx,y:4.8,z:lz,t:b.ic+' '+tk21(b.n,b.en),sub:tk21(b.sub,b.suben),k21:1});}
  well21(z,S,W,Mt,Gl);bunt21(Cl,Mt);
  /* meydan fenerleri: kuyu çevresinde simetrik geniş halka (devriye yolunun dışında) */
- for(let i=0;i<8;i++){const t=(i*45+22.5)*Math.PI/180,x=K21.cx+Math.cos(t)*9.6,y=K21.cz+Math.sin(t)*9.6;Mt.box(x,1.45,y,.12,2.9,.12,0x2a2622);Mt.box(x,2.95,y,.36,.44,.36,0x2a2622);Gl.box(x,2.95,y,.24,.32,.24,0xffc070);if(i%2===0)z.lights.push({x,y:2.9,z:y,c:0xffb060,i:1.4,r:8,fl:1,k21:1});}
+ for(let i=0;i<8;i++){const t=(i*45+22.5)*Math.PI/180,x=K21.cx+Math.cos(t)*9.6,y=K21.cz+Math.sin(t)*9.6;Mt.box(x,1.45,y,.12,2.9,.12,0x2a2622);/* açık kafes: eskiden dolu kutuydu, ışık içinde kapalı kalıyordu */Mt.box(x,2.73,y,.36,.06,.36,0x2a2622);Mt.box(x,3.17,y,.40,.07,.40,0x2a2622);for(const a of[-.16,.16])for(const b of[-.16,.16])Mt.box(x+a,2.95,y+b,.045,.42,.045,0x2a2622);Gl.box(x,2.94,y,.22,.32,.22,0xffc070);if(i%2===0)z.lights.push({x,y:2.9,z:y,c:0xffb060,i:1.4,r:8,fl:1,k21:1});}
  K21.st=S.build(M.stone,z.group);K21.wd=W.build(M.wood,z.group);K21.cl=Cl.build(M.cloth,z.group);K21.gl=Gl.build(M.glow,z.group);K21.mt=Mt.build(M.metal,z.group);
  /* tabelalar: tek mesh, atlas UV */
  {const sm=signTex21();const n=KB21.length,pos=[],uv=[],nor=[];KB21.forEach((b,i)=>{const s=b.sign;const hw=.48,hh=.48,y=2.55;const c=Math.cos(s.ry),sn=Math.sin(s.ry);
