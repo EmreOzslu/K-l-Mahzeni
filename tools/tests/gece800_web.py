@@ -61,6 +61,7 @@ with sync_playwright() as p:
                 if not r: hata.append(a[1])
             elif i=='sayfa': r=pg.evaluate(a[1]);print('SAYFA',json.dumps(r,ensure_ascii=False)[:1500],flush=True)
             elif i=='adim': ev(f"adim({a[1]},()=>{{{a[2] if len(a)>2 else 'temiz()'}}});1")
+            elif i=='yeniden': pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang={S.get('dil','tr')}{a[1]}",wait_until='domcontentloaded',timeout=120000);pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
             elif i=='bekle': pg.wait_for_timeout(a[1])
             elif i=='sanal': sanal()
             elif i=='canli': canli()

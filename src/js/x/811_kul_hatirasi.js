@@ -68,19 +68,19 @@ float r811(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 n=vec4(0.,57.
  /* ---- yere yazılan söz ---- */
  let YZ=null;
  /* L satırlar, w genişlik; ey varsa aynı örgü yeniden yazılır. 815 patron adını da bununla yazar */
- function yaziYap(ey,L,w,x,z,fp){let YZ=ey;const tr=typeof LANG12==='undefined'||LANG12!=='en';L=L.map(q=>q.toLocaleUpperCase(tr?'tr':'en'));if(!YZ){const c=document.createElement('canvas');c.width=1024;c.height=256;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;
+ function yaziYap(ey,L,w,x,z,fp){let YZ=ey;const tr=typeof LANG12==='undefined'||LANG12!=='en';L=L.map(q=>q.toLocaleUpperCase(tr?'tr':'en'));if(!YZ){const c=document.createElement('canvas');c.width=1024;c.height=512;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;
    YZ=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,uniforms:{m:{value:t},k:{value:0},c:{value:0},t:{value:0},s:{value:-1}},
     vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform sampler2D m;uniform float k,c,t,s;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(a,n(q*31.+9.))-.5)*.05*c*c;vec4 q9=texture2D(m,u+d*vec2(1.,4.));float g=k*1.9-u.x*.75-a*.45;float al=smoothstep(0.,.10,g)*(1.-smoothstep(0.,.45,c*1.5-a*.5));float ko=1.-smoothstep(.05,.75,g);
+void main(){vec2 q=u*vec2(1.,.5);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(a,n(q*31.+9.))-.5)*.05*c*c;vec4 q9=texture2D(m,u+d*vec2(1.,4.));float g=k*1.9-u.x*.75-a*.45;float al=smoothstep(0.,.10,g)*(1.-smoothstep(0.,.45,c*1.5-a*.5));float ko=1.-smoothstep(.05,.75,g);
  vec3 r=mix(vec3(.92,.80,.62),vec3(1.8,.62,.13),clamp(ko*.9+.22+.22*b+c*.8,0.,1.));float go=q9.g*.80*al;float f=q9.r*al;if(s>=0.){float w=smoothstep(.35,.75,b*.5+a*.6);r=mix(vec3(.010,.008,.007),mix(vec3(1.5,.34,.05),vec3(2.4,1.25,.45),s*s)*(.55+.6*w),clamp(s*1.25-.18*(1.-w),0.,1.));go*=.55+.45*s;}gl_FragColor=vec4(mix(vec3(.02,.015,.012),r,f),max(f*(s>=0.?.72+.28*s:1.),go));
 #include <encodings_fragment>
 }`}));YZ.rotation.x=-Math.PI/2;YZ.renderOrder=6;YZ.name='yazi811';YZ.userData.keep12=1;YZ.frustumCulled=false;}
-  const t=YZ.material.uniforms.m.value,c=t.image,x9=c.getContext('2d');x9.setTransform(1,0,0,1,0,0);x9.globalCompositeOperation='source-over';x9.fillStyle='#000';x9.fillRect(0,0,1024,256);let f=fp||112;const FN9=q=>`600 ${q}px Cinzel,Georgia,serif`;x9.textAlign='center';x9.textBaseline='middle';
+  const t=YZ.material.uniforms.m.value,c=t.image,x9=c.getContext('2d');x9.setTransform(1,0,0,1,0,0);x9.globalCompositeOperation='source-over';x9.fillStyle='#000';x9.fillRect(0,0,1024,512);let f=fp||112;const FN9=q=>`600 ${q}px Cinzel,Georgia,serif`;x9.textAlign='center';x9.textBaseline='middle';
   for(;f>34;f-=2){x9.font=FN9(f);if(Math.max(...L.map(s=>x9.measureText(s).width))<960)break;}
-  x9.filter='none';L.forEach((s,i)=>{const y=128+(i-(L.length-1)/2)*f*1.12;x9.lineWidth=22;x9.lineJoin='round';x9.strokeStyle='rgba(0,150,0,.35)';x9.strokeText(s,512,y);x9.lineWidth=11;x9.strokeStyle='rgb(0,215,0)';x9.strokeText(s,512,y);});
-  L.forEach((s,i)=>{const y=128+(i-(L.length-1)/2)*f*1.12;x9.fillStyle='rgb(255,255,0)';x9.fillText(s,512,y);});t.needsUpdate=true;
-  YZ.scale.set(w,w*.25*1.42,1);YZ.position.set(x,(gY10(x,z)||0)+.05,z);scene.add(YZ);return YZ;}
+  x9.filter='none';L.forEach((s,i)=>{const y=256+(i-(L.length-1)/2)*f*1.12;x9.lineWidth=22;x9.lineJoin='round';x9.strokeStyle='rgba(0,150,0,.35)';x9.strokeText(s,512,y);x9.lineWidth=11;x9.strokeStyle='rgb(0,215,0)';x9.strokeText(s,512,y);});
+  L.forEach((s,i)=>{const y=256+(i-(L.length-1)/2)*f*1.12;x9.fillStyle='rgb(255,255,0)';x9.fillText(s,512,y);});t.needsUpdate=true;
+  YZ.scale.set(w,w*.5*1.42,1);YZ.position.set(x,(gY10(x,z)||0)+.05,z);scene.add(YZ);return YZ;}
  /* söz üç dört kısa satıra bölünür: telefonda da okunur */
  const bol=L=>{const O=[];for(const s of L){let c='';for(const w of s.split(' ')){if(c&&(c+' '+w).length>19){O.push(c);c=w;}else c=c?c+' '+w:w;}if(c)O.push(c);}return O;};
  const yazi=(L,w,x,z)=>{const B=bol(L);YZ=yaziYap(YZ,B,w,x,z,B.length>3?88:B.length>2?108:120);};
@@ -100,7 +100,7 @@ void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(
  function sok(){for(const f of S.F)geri(f);S.F.length=0;S.haz=null;}
  function basla(s,y){s=s||sec();y=y||yer();if(!s||!y)return false;if(S.haz!==Z||S.s!==s)hazirla(s);S.y=y;S.t=0;S.v=0;S.n++;S.b=0;S.bi=s.T;S.isi=0;const h=gY10(y.x,y.z)||0;S.h=h;
   for(const f of S.F){f.u=f.v=0;f.u1=0;f.p0=9;f.geri=0;f.cek=0;f.yon=0;f.diz=0;f.ok=0;f.act=null;f.bi=0;f.r.root.visible=true;f.uu.y.value=h;f.uu.b.value=2*(f.o.g.sc||1);f.uu.k.value=0;f.uu.c.value=0;f.uu.g.value=1;}
-  yazi(EN12()?s.e:s.y,MOBILE?7.4:8.4,y.x,y.z+2.05);ses(3);return true;}
+  yazi(EN12()?s.e:s.y,MOBILE?7.4:8.4,y.x,y.z+2.75);ses(3);return true;}
  const EN12=()=>typeof LANG12!=='undefined'&&LANG12==='en';
  function bitir(){S.t=-1;sok();if(YZ)scene.remove(YZ);}
  KG800.kare('811',dt=>{
