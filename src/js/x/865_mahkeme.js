@@ -78,7 +78,7 @@ const MAH865=(()=>{
  function boya(){for(let i=0;i<5;i++){const e=document.getElementById('s'+i);if(!e)continue;const v=!!(P&&P.load&&P.load[i]&&uyar(P.load[i])),q=e.querySelector('.mu865');e.classList.toggle('muh865',v);if(v&&!q)e.insertAdjacentHTML('beforeend','<i class="mu865" aria-hidden="true"></i>');else if(!v&&q)q.remove();}}
  ON.add('preSkill',i=>{const k=P.load[i];if(!k||!uyar(k))return;const n=performance.now();if(n-S.ps<1400)return;S.ps=n;msg(`<b style="color:#e0d2b4">${T('Kemik mühür','Bone seal')}</b> · ${esc(ad(k))} ${T('bu kat yasak','is forbidden on this floor')}`);if(typeof SAH866!=='undefined')SAH866.ses('red');},0,'mah865');
  /* ---- ne zaman kurulur ---- */
- const uygun=z=>AK&&gercek(z)&&!NET.on&&!z.boss&&!z.hand557&&!(z.el713&&!z.ds767)&&!z.prolog10&&(z.ff||0)>=3&&(z.ff||0)%5!==0&&!(typeof YOL730!=='undefined'&&YOL730.var)&&!(P.nem&&P.nem.f===z.floor)&&!(P.iki719&&(P.iki719.kuyruk||[]).some(q=>z.floor>=q.kat));
+ const uygun=z=>AK&&gercek(z)&&!NET.on&&!z.boss&&!z.ara940&&!z.eski955&&!z.sirt972&&!z.sir714&&!z.hand557&&!(z.el713&&!z.ds767)&&!z.prolog10&&(z.ff||0)>=3&&(z.ff||0)%5!==0&&!(typeof YOL730!=='undefined'&&YOL730.var)&&!(P.nem&&P.nem.f===z.floor)&&!(P.iki719&&(P.iki719.kuyruk||[]).some(q=>z.floor>=q.kat));
  const sirasi=()=>{const m=K(),r=m.r,L=sirali();return!m.ban&&m.ara>=(m.no?5:0)&&r.n>=(m.no?70:45)&&L.length>=2&&(r.c[L[0]]||0)>=12;};
  ON.add('floor',()=>{
   if(!AK||!P||!gercek(Z)||S.fl===Z)return;S.fl=Z;const m=K(),yk=Z.floor!==m.sk;

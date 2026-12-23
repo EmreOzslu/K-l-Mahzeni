@@ -20,8 +20,10 @@ def bekle_kur():
     for _ in range(7):
         d=dur()
         if d['haz'] or not d['sah']: return d
-        fn(SK+"sk(20);return 1")
-    return dur()
+        fn(SK+"P.hp=ST.maxHp;sk(20);return 1")
+    d=dur()
+    if not d['haz']: print('KAYIP',fn("return JSON.stringify([P.dead,Z.kind,Z.floor,P.x,P.z,!!MAH865.S.J,MAH865.S.t])"),flush=True)
+    return d
 def tikla_it(): fn("const it=MAH865.S.J.it;git(it.x,it.z);return 1");fn(SK+"sk(25);return 1");fn("MAH865.S.J.it.act();return 1");print('ACT',fn("return [MAH865.S.J.haz,BOON_OPEN,(document.querySelector('#rcO')?.innerText||'').slice(0,60)]"),flush=True)
 if MOD=='kare':
     kat=katlar[0];hazirla();ev(f"enterFloor({kat},{A('tohum','11')});1")
@@ -76,10 +78,18 @@ if MOD=='kural':
     # 3 yanlış ad
     d=tur(8,31);ok('kuruldu 8',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if not x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('yanlış: iki mühür',d['ban'] and d['ban']['k']==[K1,K2],str(d['ban']));bas('[data-n]');coz()
     # 4 doğru ad: yarıda biter
-    d=tur(9,41);ok('kuruldu 9',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('doğru: yarım ceza',d['ban'] and d['ban'].get('yari',0)>=6,str(d['ban']));y0=fn("return Z.ground.length");bas('[data-n]');fn(SK+"sk(30);return 1");ok('yalancı eşya bıraktı',fn("return Z.ground.length")>y0)
+    d=tur(9,41)
+    for s_ in (42,43,44):
+        if d['haz']: break
+        coz();d=tur(9,s_)
+    ok('kuruldu 9',bool(d['haz']));gec();bas('[data-s="1"]');w=[i for i,x in enumerate(d['W']) if x[2]][0];bas(f'[data-w="{w}"]');d=dur();ok('doğru: yarım ceza',d['ban'] and d['ban'].get('yari',0)>=6,str(d['ban']));y0=fn("return Z.ground.length");bas('[data-n]');fn(SK+"sk(30);return 1");ok('yalancı eşya bıraktı',fn("return Z.ground.length")>y0)
     fn(SK+"const n=(P.mah865.ban||{}).yari||0;let i=0;for(const e of Z.enemies.slice()){if(i>=n)break;if(e.dead||e.ally)continue;e.hp=1;e.shieldT=0;killEnemy(e);i++;}sk(20);return 1");d=dur();ok('yarıda kalktı',not d['ban'],str(d['ban']));coz()
     # 5 yargıçla dövüş
-    d=tur(11,51);ok('kuruldu 11',bool(d['haz']));gec();bas('[data-s="2"]');bas('[data-n]');fn(SK+"sk(20);return 1");ok('yargıç indi',fn("return !!Z.enemies.find(e=>e.yar865&&!e.dead)"),str(fn("const e=Z.enemies.find(e=>e.yar865);return e&&[e.name,Math.round(e.hp)]")));tek('yargic_dovus')
+    d=tur(11,51)
+    for s_ in (52,53,54):
+        if d['haz']: break
+        coz();d=tur(11,s_)
+    ok('kuruldu 11',bool(d['haz']));gec();bas('[data-s="2"]');bas('[data-n]');fn(SK+"sk(20);return 1");ok('yargıç indi',fn("return !!Z.enemies.find(e=>e.yar865&&!e.dead)"),str(fn("const e=Z.enemies.find(e=>e.yar865);return e&&[e.name,Math.round(e.hp)]")));tek('yargic_dovus')
     fn(SK+"const e=Z.enemies.find(e=>e.yar865);e.shieldT=0;e.hp=1;killEnemy(e);sk(40);return 1");d=dur();ok('yargıç düşünce mühür kırıldı',not d['ban'],str(d['ban']));coz()
     # 6 gıyap
     d=tur(12,61);ok('kuruldu 12',bool(d['haz']));fn(SK+"const J=MAH865.S.J;let en=null,b=99;for(const r of Z.rooms){const x=(r.cx??r.x)+.5,z=(r.cy??r.y)+.5,q=Math.hypot(x-J.x,z-J.zz);if(q>20&&q<b){b=q;en=[x,z];}}git(en[0],en[1]);sk(12);return 1");d=dur();ok('gıyabında hüküm',d['ban'] and d['ban']['k']==[K1] and not d['ban'].get('odul'),str(d['ban']));coz()

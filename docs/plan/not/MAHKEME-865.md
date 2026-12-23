@@ -4,10 +4,11 @@ Emre'nin seçimi: "Öldürdüklerin seni yargılar, en çok kullandığın becer
 
 ## Kural
 - **Kayıt:** iki duruşma arasında beceri sayıları (temel saldırı hariç), tür tür ölüler, öğe, uzak/yakın, pusu, iksir, takla, alınan vuruş, toplu ölüm, en düşük can (`P.mah865.r`).
-- **Ne zaman:** en erken 3. kat ve 45 ölü; sonra en az 5 kat ve 70 ölü arayla. En az iki yan beceri takılı, en çok kullanılan 12 kez atılmış olmalı. 5'in katlarında, patronda, el yapımı/eğitim/yarış katlarında, Hasım veya "İki Kötü" dönüşü olan katta kurulmaz; girişte yer yoksa sonraki kata kalır.
-- **Yargı:** kürsüde en güçlü kurban, üç tanık, her ölüye bir kafatası. İki söz doğru, biri kayıtla açıkça çelişen yalan.
-- **Savunma:** boyun eğ (bir kat mühür, sonra 3 kat %30 sert) · yalancıyı göster (doğru: yarım kat + eşya, yanlış: ikinci beceri de) · yargıcı indir (dövüş; devirince mühür kırılır + efsanevi) · çekip git (gıyabında, karşılıksız).
-- **Ortak oyun:** mahkeme kurulmaz. Yalnızken alınmış mühür partide uyur; o kat geçilirse biter.
+- **Ne zaman:** en erken 3. kat ve 45 ölü; sonra en az 5 kat ve 70 ölü arayla. En az iki yan beceri takılı, en çok kullanılan 12 kez atılmış olmalı. 5'in katlarında, patronda, el yapımı/eğitim/yarış katlarında, Hasım veya "İki Kötü" dönüşü olan katta ve ara/yan bölgelerde (940, 955, 972, 714) kurulmaz.
+- **Nerede:** katta en az 3 ölüden sonra, çevre 1,6 sn sakinken oyuncunun hemen kuzeyinde; yer yoksa yürüdükçe yeniden dener, olmazsa sonraki kata kalır.
+- **Yargı:** kürsüde en güçlü kurban, üç tanık, jüride iki ölüye bir kafatası (en çok 36). İki söz doğru, biri kayıtla açıkça çelişen yalan.
+- **Savunma:** boyun eğ (bir kat mühür, sonra 3 kat %30 sert) · yalancıyı göster (doğru: yarım kat + eşya, yanlış: ikinci beceri de) · yargıcı indir (dövüş; devirince mühür kırılır + efsanevi) · çekip git (18 m, gıyabında, karşılıksız).
+- **Ortak oyun:** mahkeme kurulmaz. Dikişli beceri (870), içinde mühürlü beceri varsa o da kapanır. Yalnızken alınmış mühür partide uyur; o kat geçilirse biter.
 
 ## Teknik
 - `865_mahkeme.js` kural, metin, pencere · `866_mahkeme_sahne.js` sahne · `865_mahkeme.css`.
