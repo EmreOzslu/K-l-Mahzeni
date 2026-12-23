@@ -11,7 +11,9 @@ function skillScope631(){
 function skillValid631(){
  return MODE==='play'&&!PANEL&&!document.hidden&&
   !P.dead&&!IN27.on&&!PRO10.on&&!PRO10.intro&&!BT77.on&&
-  !(DLG.on&&!dlgPassive146())&&!LOADCARD297.paused();
+  !(DLG.on&&!dlgPassive146())&&!LOADCARD297.paused()&&
+  !(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!(typeof OD127!=='undefined'&&OD127.on)&&
+  !(P.tpCast>0)&&!(P.mountCast>0)&&!(P.tpBack>0);
 }
 function skillReady631(key){
  return !P.pend&&!P.leap&&!P.dashS&&!P.whirl&&!(P.roll>0)&&!(P.busy>0)&&
