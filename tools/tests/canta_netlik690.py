@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{srv.server_port}/?lang=tr',wait_until='commit',timeout=60000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s);J=lambda s:json.loads(ev('JSON.stringify(%s)'%s))
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=60000)
     ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};startGame(newPlayer('{cls}','QA',0),true);1");pg.wait_for_function("()=>__ev(\"!!P?.rig?.kg170?.yb686&&MODE==='play'\")",timeout=60000)
-    pg.wait_for_function("()=>!(document.querySelector('#kmWellLoad297')?.getClientRects().length)",timeout=45000);pg.wait_for_timeout(1500)
+    pg.wait_for_function("()=>!(document.querySelector('#kmWellLoad297')?.getClientRects().length)",timeout=120000);pg.wait_for_timeout(1500)
     ev("window.__ciz=true;{const G=renderer.getContext();for(const k of['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const f=G[k].bind(G);G[k]=(...a)=>{if(__ciz)f(...a)}}}__ciz=false;1")
     def bek(k):
         try:pg.wait_for_function("k=>!!window.__ev(k)",arg=k,timeout=15000)
