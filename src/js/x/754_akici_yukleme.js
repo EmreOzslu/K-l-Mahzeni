@@ -109,7 +109,8 @@ const AKICI754=(()=>{
  const TUR=new Set(),GEC=[];
  async function turler(canli){const z=Z,A=ACTS[z.act];if(!A||!A.mobs)return;
   if(z.boss){/* patron sahneye sonradan iner: bedeni o anda derlenmesin */const k='P'+z.act;if(TUR.has(k)||z.enemies.some(e=>e.boss)||!BOSS[A.boss])return;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,A.boss,P.x,P.z,0,{boss:true});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();return;}for(const e of z.enemies)GORT.add(z.act+e.t);
-  for(const t of A.mobs){if(!canli()||Z!==z)return;const k=z.act+t;if(TUR.has(k)||!ENEMY[t])continue;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,t,P.x,P.z,0,{});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();}}
+  const EK=typeof KARE1014!=='undefined'&&KARE1014.turler?KARE1014.turler():[];/* olaylarla gelenler: bölgeden bağımsız, oturumda bir kez */
+  for(const [t,ek] of A.mobs.map(t=>[t,0]).concat(EK.map(t=>[t,1]))){if(!canli()||Z!==z)return;const k=ek?'E'+t:z.act+t;if(ek&&TUR.has(z.act+t)){TUR.add(k);continue;}if(TUR.has(k)||!ENEMY[t])continue;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,t,P.x,P.z,0,{});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();}}
  function turSil(){for(const [z,e] of GEC){const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);const r=e.rig&&e.rig.root;if(r&&r.parent)r.parent.remove(r);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}GEC.length=0;}
  async function isle(q,canli){/* kart açıkken bölge değişirse hazırlık yeni bölge için baştan yapılır (yoksa orası hazırlıksız ve ölçümsüz açılıyordu) */for(let n=0,z;n<3;n++){z=Z;try{await isle0(q,canli);}finally{turSil();}if(Z===z||!canli())return;}}
  async function isle0(q,canli){

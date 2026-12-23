@@ -153,6 +153,10 @@ THREE_YAMA = (
     ('o=rt.getParameters(t,r.state,s,e,i)', 'o=self.KM1013(t,rt.getParameters(t,r.state,s,e,i))'),
     ('function Bt(t,e){const i=K.get(t);', 'function Bt(t,e){const i=K.get(t);void 0!==e.opak1013&&i.uniforms&&i.uniforms.opak1013&&(i.uniforms.opak1013.value=e.opak1013),void 0!==e.ton1013&&i.uniforms&&i.uniforms.ton1013&&(i.uniforms.ton1013.value=e.ton1013,i.uniforms.sis1013.value=e.sis1013);'),
     ('i.vertexTangents=e.vertexTangents,i.toneMapping=e.toneMapping}', 'i.vertexTangents=e.vertexTangents,i.toneMapping=e.toneMapping,e.asil1013&&(i.toneMapping=e.asil1013[0],i.outputEncoding=e.asil1013[1])}'),
+    # 1014: program hazır değilse parça bu karede çizilmez; uniform listesi ilk çizimde kurulur, derleme beklenmez
+    ('const p=h.getUniforms(),m=ss.seqWithValue(p.seq,u);return n.currentProgram=h,n.uniformsList=m,h}', 'return n.currentProgram=h,n.uniformsList=null,h}'),
+    ('let b=_.currentProgram;!0===M&&(b=Ut(n,e,r));', 'let b=_.currentProgram;const b14=b;!0===M&&(b=Ut(n,e,r));if(!b.h1014&&self.KM1014(b,b14,e))return null;_.uniformsList||(_.uniformsList=ss.seqWithValue(b.getUniforms().seq,_.uniforms));'),
+    ('return b}(t,e,i,n,r);Z.setMaterial(n,a);', 'return b}(t,e,i,n,r);if(null===o)return;Z.setMaterial(n,a);'),
 )
 
 
@@ -165,7 +169,7 @@ def vendor_script(m):
             if js.count(eski) != 1:
                 raise SystemExit('three.min.js yaması tutmadı: ' + eski)
             js = js.replace(eski, yeni)
-        js = 'self.KM1013=self.KM1013||function(m,p){return p};\n' + js
+        js = 'self.KM1013=self.KM1013||function(m,p){return p};self.KM1014=self.KM1014||function(p){p.h1014=1;return!1};\n' + js
     return '<script>' + js.replace('</script', '<\\/script') + '</script>'
 
 
