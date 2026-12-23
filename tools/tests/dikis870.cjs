@@ -1,0 +1,32 @@
+/* 870 Dikişli Beceri: 8 sınıfın bütün çiftleri atılır; öz açılır, hasar verir, yuva ve soluk doğru döner, kayıt bozulmaz (DOM'suz sahne) */
+const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname,'../..');
+const SINIF=(process.argv[2]||'sovalye,cadi,avci,rahip,arbalet,rahibe,bekci,dansci').split(','),DOK=process.argv.includes('--dok'),[PI,PN]=(process.argv.find(a=>/^\d+\/\d+$/.test(a))||'0/1').split('/').map(Number);/* 0/4: çiftlerin dörtte biri */
+(async()=>{const S=await require('./sahne766.cjs').bas(yol,{query:''}),j=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())'));
+ {const g=S.document.getElementById,yok=new Set();S.document.getElementById=i=>{if(S.byId[i])return S.byId[i];if(yok.has(i))return null;const e=g(i);if(!e)yok.add(i);return e;};}/* olmayan kimlik her karede 10 MB'ı taramasın */
+ let toplam=0;
+ for(const c of SINIF){
+  S.ev(`SHIP176.pass=1;startGame(newPlayer('${c}','QA',0),true);1`);await S.kos(1500);S.clean();S.ev("P.lvl=40;calcStats();1");await S.kat(3,7);await S.kos(200);S.ev('render=()=>{};1');const h0=S.err.length,w0=S.warn.length;
+  S.ev(`window.kur8=()=>{for(const e of Z.enemies){e.dead=9;if(e.rig)e.rig.root.visible=false;}Z.enemies.length=0;Z.allies.length=0;Z.hazards.length=0;PROJ.length=0;TIMERS.length=0;P.orbits=[];P.cds={};P.busy=0;P.pend=null;P.whirl=null;P.leap=null;P.dashS=null;P.act=null;P.roll=0;P.dead=false;P.riding=false;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.buff={};
+    P.x=yer8[0];P.z=yer8[1];P.face=0;P.hp=ST.maxHp;P.mp=ST.maxMp=9e3;for(let i=0;i<4;i++){const e=spawnEnemy(Z,'zombie',P.x+[0,.9,-.9,.2][i],P.z+[1.9,2.7,2.9,3.8][i],0,{aggro:true})||spawnEnemy(Z,ACTS[0].mobs[0],P.x+[0,.9,-.9,.2][i],P.z+[1.9,2.7,2.9,3.8][i],0,{});if(!e)continue;e.max=e.hp=window.can8||1e7;e.spd=0;e.cd=99;e.kd8=1;e.rig.root.visible=true;}};
+   {let q=null,en=-1;for(let y=6;y<Z.H-6;y++)for(let x=6;x<Z.W-6;x++){let n=0;for(let i=-5;i<=5;i++)for(let k=-5;k<=5;k++)if(cellAt(Z,x+i,y+k)===0)n++;if(n>en){en=n;q=[x+.5,y+.5];}}window.yer8=q;}1`);
+  const L=j("return CLASSES[P.cls].sk.filter(k=>DIKIS870.uygun(k))");assert(L.length>=8,c+' dikilebilir '+L.length);
+  if(process.argv.includes('--denge')){await denge(S,j,L,c);continue;}
+ const R=[];let sira=0;
+  for(const a of L)for(const b of L){if(a===b||sira++%PN!==PI)continue;toplam++;
+   const k=j(`const k=DIKIS870.ac('${a}','${b}',P.cls);P.dikis870=[['${a}','${b}']];P.load=[CLASSES[P.cls].load[0],k,null,null,null];P.skLock=1;DIKIS870.benim();kur8();window.oz0=DIKIS870.S.oz;const s=skillInst(k);const r=useSkill(1);return{k,r,yuva:P.load[1]===k,n:P.load.length,cd:P.cds[k],cdt:SKILLS[k].cd,bed:Math.round(9e3-P.mp),c:s.cost,ad:SKILLS[k].n,at:DIKIS870.at}`);
+   assert(k.r===true&&k.yuva&&k.n===5&&k.at===null,'atış '+k.k+' '+JSON.stringify(k));assert(k.cd>0&&k.cd<=k.cdt+.01,'soluk '+k.k+' '+k.cd);
+   for(let i=0;i<34;i++)S.adim(50);
+   const r=j("let h=0;for(const e of Z.enemies)h+=e.max-e.hp;return{oz:DIKIS870.S.oz-oz0,h,err:DIKIS870.S.err,x:Number.isFinite(P.x+P.z),yk:P.load.length}");
+   assert(r.oz>=1,'öz açılmadı '+k.k);assert(r.oz<=5,'öz sınırı '+k.k+' '+r.oz);assert(r.err===0&&r.x&&r.yk===5,'hata '+k.k+' '+JSON.stringify(r)+S.warn.slice(-2));
+   R.push([k.ad,SKILLSn(S,a),SKILLSn(S,b),r.oz,Math.round(r.h)]);await new Promise(q=>setImmediate(q));}
+  const sifir=R.filter(r=>!(r[4]>0));console.log(c,L.length,'beceri',R.length,'çift · hasarsız',sifir.length,sifir.slice(0,6).map(r=>r[1]+'+'+r[2]).join(', '));
+  if(DOK)R.forEach(r=>console.log('  ',r.join(' | ')));
+  const ad=new Set(R.map(r=>r[0]));assert.equal(ad.size,R.length,'ad tekrarı '+c);
+  const hy=[...new Set(S.err.slice(h0))];assert.deepEqual(hy.slice(0,3),[],'sayfa hatası '+c);const u=[...new Set(S.warn.slice(w0))].filter(x=>/dikis|870|beceri773|ON /.test(x));assert.deepEqual(u.slice(0,3),[],'uyarı '+c);}
+ console.log('Dikiş 870:',toplam,'çift geçti.');process.exit(0);
+})().catch(e=>{console.error(e);process.exit(1);});
+function SKILLSn(S,k){return S.ev(`SKILLS['${k}'].n`);}
+/* --denge: dikişin bir atışı, iki kaynağın ayrı ayrı birer atışının toplamına oranla ne vurur (2 tekrar) */
+async function denge(S,j,L,c){S.ev("window.can8=1e6;window.v8=0;window.k8='';ON.add('hit',(e,s,d,crit)=>{if(s.key===k8)v8+=crit?d/ST.critM:d;},0,'qa8');1");const at=async k=>{let t=0;for(let n=0;n<2;n++){j(`P.load=[CLASSES[P.cls].load[0],'${k}',null,null,null];P.skLock=1;kur8();v8=0;k8='${k}';return useSkill(1)`);for(let i=0;i<60;i++)S.adim(50);t+=j("return v8");await new Promise(q=>setImmediate(q));}return t/2;};
+ const tek={};for(const k of L)tek[k]=await at(k);const O=[];let n=0;for(const a of L)for(const b of L){if(a===b||(Math.imul(++n,2654435761)>>>0)%PN!==PI)continue;const k=j(`const k=DIKIS870.ac('${a}','${b}',P.cls);P.dikis870=[['${a}','${b}']];DIKIS870.benim();return k`);const h=await at(k);O.push([+(h/(tek[a]+tek[b]||1)).toFixed(2),a,b,Math.round(h),Math.round(tek[a]),Math.round(tek[b])]);}
+ O.sort((p,q)=>p[0]-q[0]);console.log(c,'oran ortanca',O[O.length>>1][0],'%10',O[Math.floor(O.length*.1)][0],'%90',O[Math.floor(O.length*.9)][0]);O.forEach(o=>console.log('  ',o.join(' ')));}

@@ -1,0 +1,62 @@
+name: Dikiş 870 kabul
+on:
+  push:
+    branches: ['claude/dikis-870']
+concurrency:
+  group: dikis870-${{ github.sha }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  sahne:
+    strategy:
+      fail-fast: false
+      matrix:
+        is: ['--sahne=ocak --sinif=cadi --sv=16','--sahne=ocak --sinif=sovalye --sv=16 --en --masa','--sahne=dovus --sinif=cadi --kat=3','--sahne=dovus --sinif=sovalye --kat=9','--sahne=hizd --sinif=cadi --kat=3']
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Dene
+        run: mkdir -p qa_out; timeout 900 python3 -u tools/tests/dikis870_web.py index.html qa_out --log ${{ matrix.is }}
+  yan:
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ['qa.py --quick','tests/muhur780_web.py qa_out --sinif=cadi','hud.py']
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROMIUM=$C" >> $GITHUB_ENV; echo "KM_CHROME=$C" >> $GITHUB_ENV
+      - name: Dalda dene, kırılırsa main ile karşılaştır
+        run: |
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN dal temiz: ${{ matrix.test }}"; exit 0; fi
+          echo "YAN dal kırık: ${{ matrix.test }}"
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN main temiz, YENİ HATA: ${{ matrix.test }}"; exit 1; else echo "YAN main de kırık: ${{ matrix.test }}"; fi
+  dugum:
+    strategy:
+      fail-fast: false
+      matrix:
+        sinif: [sovalye, cadi, avci, rahip, arbalet, rahibe, bekci, dansci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: for i in 0 1 2 3; do (node tools/tests/dikis870.cjs ${{ matrix.sinif }} $i/4 || touch hata) & done; wait; test ! -e hata
