@@ -1,0 +1,26 @@
+/* 950 · Keşif paketi: kısık fener düğmesi. Dokunmatikte sol başparmağın üstünde, masaüstünde beceri çubuğunun solunda. */
+#fk952{position:absolute;left:calc(2.2vw + env(safe-area-inset-left,0px));bottom:52%;width:46px;height:46px;border-radius:50%;border:1px solid #8c734b99;background:radial-gradient(circle at 50% 40%,#2a2019e0,#120d0ad0);color:#e6b46a;display:grid;place-items:center;padding:0;pointer-events:auto;z-index:6;touch-action:manipulation;transition:opacity .2s,transform .12s}
+#fk952.hide{display:none}
+#fk952 svg{width:25px;height:25px;filter:drop-shadow(0 1px 2px #000)}
+#fk952 .al{transform-origin:12px 17px;transition:transform .25s,opacity .25s}
+#fk952.kis{color:#a9c2f2;border-color:#7f95c4cc;background:radial-gradient(circle at 50% 40%,#1a2233e8,#0a0d15dc)}
+#fk952.kis .al{transform:scale(.42);opacity:.75}
+#fk952.bek:not(.kis){opacity:.62}
+#fk952:active{transform:scale(.93)}
+#fk952 .k{display:none}
+body:not(.hud-mob):not(.mob) #fk952{left:16px;bottom:128px;width:40px;height:40px}
+body.pan14 #fk952{display:none}
+/* 955 · külden önceki kat: tazelik çubuğu, konuşma balonu, geçiş ışığı */
+#tz955{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(280px,46vw);text-align:center;font:600 12px/1.3 Alegreya Sans,Inter,sans-serif;color:#ffe6bc;text-shadow:0 1px 3px #000;pointer-events:none;z-index:5}
+#tz955.hide{display:none}#tz955 b{font-weight:600}
+#tz955 i{display:block;margin-top:4px;height:6px;border:1px solid #8c734b;background:#120d0acc;border-radius:2px;overflow:hidden}
+#tz955 s{display:block;height:100%;background:linear-gradient(90deg,#d89a3c,#ffe9b0);transform-origin:0 50%;transition:transform .2s linear}
+#tz955[data-b="2"] s{background:linear-gradient(90deg,#a8622c,#d8a45c)}#tz955[data-b="1"] s{background:linear-gradient(90deg,#5c5650,#948b80)}
+.soz955{position:absolute;left:0;top:0;max-width:210px;padding:5px 9px;background:#1b1511e0;border:1px solid #8c734b88;border-radius:3px;color:#f2e4cc;font:500 12.5px/1.3 Alegreya Sans,Inter,sans-serif;text-align:center;pointer-events:none;z-index:4}
+#bz955{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 45%,#fff6e0,#f2c987 70%,#b9782f);opacity:0;animation:bz955 .4s forwards;pointer-events:none}
+#bz955.out{animation:none;opacity:0;transition:opacity 1s}
+@keyframes bz955{to{opacity:1}}
+/* 952 · kısık fenerde kenardan çöken karanlık */
+#kr952{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(ellipse 62% 78% at 50% 47%,transparent 24%,rgba(7,11,24,.42) 52%,rgba(4,6,14,.74) 100%)}
+#kr952.zor{background:radial-gradient(ellipse 60% 80% at 50% 47%,rgba(10,18,40,.18) 14%,rgba(7,11,24,.62) 46%,rgba(3,5,12,.88) 100%)}
+#kr952.ac{opacity:1}
