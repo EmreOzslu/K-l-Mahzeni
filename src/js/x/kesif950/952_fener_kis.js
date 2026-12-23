@@ -27,7 +27,7 @@ const FEN952=(()=>{
   if(n)msg(`<b style="color:#ffd090">${T('Fener parladı.','The lantern flares.')}</b> ${T('Gözleri kamaştı.','They are blinded.')}`);}
  /* ---------- sessiz indirme ---------- */
  function indir(e){if(!e||e.dead||guestNet())return false;const a=Math.atan2(e.x-P.x,e.z-P.z),d=dist(e.x,e.z,P.x,P.z);P.face=a;moveEnt(P,Math.sin(a)*Math.max(0,d-e.r-.55),Math.cos(a)*Math.max(0,d-e.r-.55),.3);
-  P.act='combo2';P.actSk=SKILLS[P.load[0]]||P.actSk;P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=.42;P.busy=Math.max(P.busy,.4);S.vur=.5;S.hd=null;YZ623.noise=0;
+  P.act='combo2';P.actSk=SKILLS[P.load[0]]||P.actSk;P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=.42;P.busy=Math.max(P.busy,.4);S.vur=.5;S.tut=.7;S.hd=null;YZ623.noise=0;
   const z=Z;after(.13,()=>{if(Z!==z||e.dead)return;YZ623.noise=0;sfx('crit');if(KSF950.ses())nz(.12,5200,.07,2,1800);camPunch(Math.sin(a),Math.cos(a),.16);hitstop(.07);slashFx(e.x-Math.sin(a)*.4,e.z-Math.cos(a)*.4,a,0xc8d8ff,3.2,true);
    if(e.rar>=2||e.champ){const v=Math.max(1,Math.round(Math.min(e.hp-1,e.max*.5)));e.hp-=v;e.flash=.12;dmgNum(e.x,e.z,v,'phys',true);e.ail.stunned=Math.max(e.ail.stunned||0,2);blood(e.x,.9,e.z,12);bigMsg(T('ENSEDEN','FROM BEHIND'),'#c8d8ff');after(.3,()=>{if(!e.dead)e.aggro=true;});return;}
    const h=e.hp;dmgNum(e.x,e.z,Math.round(h),'phys',true);killEnemy(e,null,{dx:Math.sin(a),dz:Math.cos(a),over:.3,crit:1,el:'phys'});YZ623.noise=0;
@@ -63,6 +63,7 @@ const FEN952=(()=>{
  /* ---------- kare ---------- */
  const V=new THREE.Vector3();
  function kare(dt){
+  if(S.tut>0){S.tut-=dt;/* aynı basış tampondan ikinci vuruş olarak çıkmasın */if(typeof IBUF!=='undefined'&&IBUF.i===0)IBUF.i=-1;if(typeof INB10!=='undefined'&&INB10.sk===0)INB10.sk=-1;if(typeof TQ26!=='undefined'&&TQ26.i===0)TQ26.i=-1;}
   if(S.cd>0)S.cd-=dt;if(S.vur>0)S.vur-=dt;if(S.sesli>0)S.sesli-=dt;S.par=Math.max(0,S.par-dt*1.8);if(S.on&&!izin())gec(false,'yer');
   const h=S.on?1:0;S.k+=(h-S.k)*(1-Math.exp(-(h?4.5:9)*dt));if(S.k<.004)S.k=0;if(!KG800.off){KG800.D[88]=S.k;KG800.D[89]=S.par;}
   if(S.k>0||S.par>0){if(S.on)LANT.intensity=Math.min(LANT.intensity,lerp(LANT.intensity,.16,S.k));else if(S.par>.5)LANT.intensity=Math.max(LANT.intensity,3*S.par);}
