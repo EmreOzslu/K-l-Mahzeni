@@ -5,20 +5,24 @@ on:
 permissions:
   contents: read
 jobs:
-  ses:
+  kaplama:
     strategy:
       fail-fast: false
       matrix:
-        t: [webkit, chromium]
+        v: [eski, yeni]
+        q: [mid, high]
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          pip install -q playwright
-          python -m playwright install --with-deps ${{ matrix.t }}
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
       - run: |
-          if [ "${{ matrix.t }}" = webkit ]; then python3 -u tools/tests/_ses_web_gecici.py; else
-          export KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); cd tools/tests && timeout 540 python3 -u ad736.py; fi
+          git fetch -q --depth=1 origin ae59e75e1b20eee8d0e40396356908311c39c4a0 && git show FETCH_HEAD:index.html > /tmp/eski.html; cp index.html /tmp/yeni.html
+          K=; [ ${{ matrix.v }} = eski ] && K=--onc
+          KALITE=${{ matrix.q }} timeout 700 python3 -u tools/tests/kaplama671_web.py /tmp/${{ matrix.v }}.html /tmp/o $K
+      - if: always()
+        run: python3 tools/tests/gorsel744_web.py --log /tmp/o
