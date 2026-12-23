@@ -363,6 +363,19 @@
         "tools/tests/p45_04_data.cjs",
         "docs/qa/p45-04-data.md"
       ]
+    },
+    "P45-04-FX": {
+      "agent": "codex",
+      "base": "b512585f8d8863bfd924a645886d96d63821fcc1",
+      "branch": "dot/p45-04-fx",
+      "id": "dot-p45-04-fx-20261223",
+      "paths": [
+        "src/js/gorsel/99zzz_fx13.js",
+        "src/js/gorsel/07e_vfx.js",
+        "tools/tests/p45_04_fx.cjs",
+        "tools/tests/p45_04_fx_web.py",
+        "docs/qa/p45-04-fx.md"
+      ]
     }
   },
   "version": 1
