@@ -374,7 +374,10 @@
         "src/js/x/262_hasar.js",
         "src/js/x/67_okunur.js",
         "tools/tests/pol46_combat_feedback.cjs",
-        "src/js/arayuz/09b_hud.js"
+        "src/js/arayuz/09b_hud.js",
+        "ops/cloudflare/account/patch-game.mjs",
+        "ops/cloudflare/account/boss-bars.js",
+        "tools/tests/boss-bars.cjs"
       ]
     },
     "DOT-POL46-CONTROLS": {
