@@ -93,8 +93,8 @@ with sync_playwright() as p:
         for t in BOS:
             for y in(1,0):
                 r=ev(f"SET.portre760={'true' if y else 'false'};temiz();diz(['{t}'],4)");ok(f"patron {t} {'yeni' if y else 'eski'}",len(r)==1 and (not y or bool(r[0][1])),str(r))
-                if y: ev("{const b=new THREE.Box3();Z.enemies[0].rig.root.updateMatrixWorld(true);Z.enemies[0].rig.root.traverse(o=>{if(o.name==='yontu760'&&o.geometry){o.geometry.computeBoundingBox();const c=o.geometry.boundingBox.clone().applyMatrix4(Z.enemies[0].rig.yaw.matrixWorld);b.union(c);}});window.boy7=b.isEmpty()?5:Math.max(2.5,b.max.y);}boy7")
-                ev(f"yakin(['{t}'],Math.min(4,boy7),boy7*1.12)");cek(f"tek{'1' if y else '0'}_{t}")
+                if y: ev("{const e=Z.enemies[0],v=new THREE.Vector3();e.rig.root.updateMatrixWorld(true);e.rig.head.getWorldPosition(v);window.boy7=Math.max(2.5,v.y*1.3);}boy7")
+                ev(f"yakin(['{t}'],Math.min(4,boy7),boy7*1.25)");cek(f"tek{'1' if y else '0'}_{t}")
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
         try: r=ev(f"temiz();diz({json.dumps(g)},{ara})")

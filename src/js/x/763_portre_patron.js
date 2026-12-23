@@ -64,7 +64,7 @@
   Y.m('cul',0x5a1d18,0xa8483a);Y.k('chest').kumas({y:.66,len:1.50,r0:[.28,.18],r1:[.70,.54],a0:1.0,a1:PI*2-1.0,us:.65,kiv:12,der:.06,yir:.5,n:63,s:10,arka:.20,W:L.wPel});L.manto(Y,{y:.77,len:.40,r0:[.14,.14],gen:.46,der:.36,kat:3,yir:.65,n:54,ek:{a0:.62,a1:PI*2-.62}});
   Y.m('deri',0x3f2a1e,0x8a674c);Y.k('chest').kumas({y:.30,len:1.02,r0:[.34,.35],r1:[.42,.42],us:.6,kiv:9,der:.03,yir:.3,n:54,s:7,oz:.02,W:(t,a)=>{const k=sm(.2,.6,t);return['chest',1-k,'etek',k*.6+.001,Math.sin(a)<0?'legL':'legR',k*.4];}});for(let r=0;r<3;r++)for(let i=0;i<9;i++){const a=i/9*PI*2+(r%2)*.35;Y.k('hips',()=>['etek',.6,Math.sin(a)<0?'legL':'legR',.4]);Y.plaka(Math.sin(a)*(.30+.02*r),-.06-.17*r,.02+Math.cos(a)*(.27+.02*r),.115,.12,.07,{ry:a,b0:-.7,b1:.8,ac:1.1,per:2});}
   Y.m('deri',0x4a3020,0xa67c56);kemer(Y,.16,.345,.32,{h:.055});Y.m('demir',0x5d4a35,0xc2a478,-.8);Y.k('hips').halka(.10,.16,.35,.062,.015).halka(.17,.02,.345,.07,.010);for(let i=0;i<5;i++){const a=-.5+i*.25;Y.boru([[.17+Math.sin(a)*.07,-.04,.345],[.17+Math.sin(a)*.13,-.17-.02*(i%2),.355]],.010,{n:4,s:1});Y.halka(.17+Math.sin(a)*.14,-.19-.02*(i%2),.355,.020,.007,{n:7,k:3});}capraz(Y.m('deri',0x35231a,0x7d5c44),[.028,.009]);
-  fener(Y,'fener',0,-.10,.02,1.25);
+  fener(Y,'fener',0,-.10,.02,.95);
   /* dikenli topuz */Y.k('handR').m('kabuk',0x3f2b1d,0x8a6547).boru([[0,-.06,-.22],[0,-.06,.58]],[.026,.030],{n:7,s:16,dilim:.16,dn:12});Y.m('demir',0x4a4038,0xb09d86,-.7);Y.top(0,-.06,.72,.13,.13,.15,{n:10,m:7});for(let i=0;i<16;i++){const a=i*2.4,b=Math.asin(1-2*(i+.5)/16),q=Math.cos(b),d=[Math.sin(a)*q,Math.cos(a)*q,Math.sin(b)];Y.boru([[d[0]*.11,-.06+d[1]*.11,.72+d[2]*.12],[d[0]*.23,-.06+d[1]*.23,.72+d[2]*.25]],[.032,.002],{n:5,s:1});}
  }});
  /* ===== ÇIKRIKÇI GİSLİ ===== */
