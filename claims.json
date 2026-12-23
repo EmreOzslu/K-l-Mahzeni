@@ -495,6 +495,20 @@
         "tools/tests/test_v10_c10_android.py",
         "docs/plan/not/V10-C10.md"
       ]
+    },
+    "DOT-V10-C5-ROUTES": {
+      "agent": "dot",
+      "base": "4fc0d141c99727ed2543d0dd367cccfb3c99487f",
+      "branch": "dot/v10-c5-integration",
+      "id": "dot-v10-c5-routes-20261223",
+      "paths": [
+        "ops/cloudflare/account/firebase-worker.mjs",
+        "ops/cloudflare/account/v10-c5-routes.mjs",
+        "ops/cloudflare/account/v10-c5-routes.test.mjs",
+        "docs/plan/not/V10-C5-integration.md",
+        "firestore.rules",
+        "tools/tests/ad734_kural.py"
+      ]
     }
   },
   "version": 1
