@@ -351,7 +351,9 @@
         "ops/cloudflare/km-version.js",
         "ops/cloudflare/smoke-version.cjs",
         "tools/tests/p45_03_load.cjs",
-        "docs/qa/p45-03-load.md"
+        "docs/qa/p45-03-load.md",
+        "ops/cloudflare/account/loading-art.mjs",
+        "tools/tests/web-update-safe.cjs"
       ]
     },
     "P45-03-GPU": {
