@@ -56,7 +56,7 @@ const MIM834=(()=>{
   const W=z.W,H=z.H,g=z.grid,r=SB830.rasgele((z.seed||z.id||1)*17+834),M=actMats(z.act);
   const h=(x,y)=>x<0||y<0||x>=W||y>=H?1:g[y*W+x],ac=(x,y)=>{const c=h(x,y);return c===0||c===2;};
   const YON=[[0,-1,0],[-1,0,Math.PI/2],[1,0,-Math.PI/2]],P={pen:[],kir:[],nis:[],pay:[],cam:[],huz:[],sut:[]};let cephe=0;
-  const uygun=(x,y,dx,dy)=>{/* duvar hücresi, içi zemin, arkası en az 5 hücre boş */if(h(x,y)!==1||h(x-dx,y-dy)!==0||z.pil&&z.pil.has(y*W+x))return false;const tx=dy?1:0,ty=dx?1:0;for(let k=1;k<=(dy?5:4);k++)for(let j=-1;j<=1;j++)if(ac(x+dx*k+tx*j,y+dy*k+ty*j))return false;return true;};
+  const uygun=(x,y,dx,dy)=>{/* duvar hücresi, içi zemin, arkası en az 5 hücre boş */if(h(x,y)!==1||h(x-dx,y-dy)!==0||z.pil&&z.pil.has(y*W+x))return false;const tx=dy?1:0,ty=dx?1:0;/* yan cephe kameranın önüne düşmesin: kuzeyinde yürünen yer varsa kurulmaz */if(dx)for(let k=1;k<=7;k++)if(ac(x,y-k)||ac(x+dx,y-k))return false;for(let k=1;k<=(dy?6:4);k++)for(let j=-1;j<=1;j++)if(ac(x+dx*k+tx*j,y+dy*k+ty*j))return false;return true;};
   for(const[dx,dy,ry]of YON){const di=dy?W:H,cz=dy?H:W;for(let b=1;b<cz-1;b++){let a=0;while(a<di){const X=i=>dy?i:b,Y=i=>dy?b:i;if(!uygun(X(a),Y(a),dx,dy)){a++;continue;}let e=a;while(e<di&&uygun(X(e),Y(e),dx,dy))e++;const n=e-a;
     if(n>=3){const bay=Math.floor(n/3),kay=(n-bay*3)/2;for(let i=0;i<bay;i++){const m=a+kay+i*3+1.5,cx=dy?m:b+.5+dx*.02,cy=dy?b+.5+dy*.02:m;const t=r();
        const tur=bay===1?(t<.6?'pen':t<.85?'nis':'kir'):bay>2&&i===(bay>>1)?'pen':t<.44?'pen':t<.76?'nis':'kir';let der=0;const ix=Math.floor(cx),iy=Math.floor(cy);while(der<6&&h(ix-dx*(der+1),iy-dy*(der+1))===0&&h(ix-dx*(der+1)+(dy?1:0),iy-dy*(der+1)+(dx?1:0))===0)der++;
