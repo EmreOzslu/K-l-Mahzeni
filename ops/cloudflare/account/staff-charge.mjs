@@ -2,6 +2,8 @@ export function ashChargeProgress002(start,now,duration=950){
  return Number.isFinite(start)&&Number.isFinite(now)&&duration>0?Math.max(0,Math.min(1,(now-start)/duration)):0;
 }
 export function patchStaffCharge002(s){
+ /* V9-MESALE (999): oyunun kendi şarjı var; dokunuş kibrit, basılı tutuş atış. Eski beta şarjı üstüne binmesin. */
+ if(s.includes('const MES999='))return s;
  function once(a,b){const i=s.indexOf(a);if(i<0||s.indexOf(a,i+1)>=0)throw Error('P002 charge anchor '+a.slice(0,135));s=s.slice(0,i)+b+s.slice(i+a.length);}
  once('const AIM311=(()=>{',ashChargeProgress002+'\nconst AIM311=(()=>{');
  once('holdDelay=115,staffChargeMs=950','holdDelay=115,staffChargeMs=925');
