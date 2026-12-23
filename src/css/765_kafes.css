@@ -1,10 +1,10 @@
 /* 765 · Kafese as: iniş panelinin (626) sağ sütunu. Renkler 626'nın kor paletinden. */
 #panel.well626.kafes765 .w626core{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr)!important;grid-template-rows:auto 1fr auto auto!important;grid-template-areas:'hero kafes' 'route kafes' 'kosu kosu' 'tablo tablo'!important}
 #panel.well626.kafes765 .w627route{grid-area:route!important;align-self:start}
-#panel .k765tb{grid-area:tablo;min-width:0}
+#panel .k765tb{grid-area:tablo!important;min-width:0}
 #panel.well626.kafes765 .k765tb>.w626race{width:auto!important;max-width:none!important;justify-self:stretch!important}
-#panel .k765as{grid-area:kafes;align-self:start}
-#panel .k765in{grid-area:kosu}
+#panel .k765as{grid-area:kafes!important;align-self:start}
+#panel .k765in{grid-area:kosu!important}
 #panel .k765as,#panel .k765in{min-width:0;padding:12px 13px;background:#21171de9;border-top:1px solid var(--kor);color:#efd8ce;font:500 13px/1.35 system-ui,sans-serif}
 #panel .k765in{border-top-color:var(--korline)}
 #panel.well626.kafes765 .w626art{position:relative;overflow:hidden;min-height:170px!important}
