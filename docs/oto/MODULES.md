@@ -826,6 +826,11 @@
 | `x/930_adli_silah.js` | 930 · Adlı Silahlar: efsanevi ve üstü her silahın içinde bir ruh yaşar. Kor, Ayaz, Yıldırım, Kan, Gölge, Yıldız, Fısıltı, Güneş: | 17 |
 | `x/931_yucelme.js` | 931 · Yücelme: kahraman güçlendikçe görünüşü yücelir. Beş kademe: 10, 25, 50, 75, 100. seviye. | 12 |
 | `x/932_konfor.js` | Konfor: local presentation only. Preserve combat callbacks and existing player settings. | 7 |
+| `x/940_ara_kat.js` | 940 · Ara katlar: iki katın arasında kalan, numarası olmayan yerler. Aşağı inerken yol bazen kesilir ve olay orada geçer: | 9 |
+| `x/941_kafes_pususu.js` | 941 · Kafes Pususu: büyük yük kafesi iki katın arasında durur. Kuyunun duvarı akmayı keser, zincirler gerilir, aşağıdan tırmananlar gelir. | 14 |
+| `x/942_zifiri.js` | 942 · Zifiri Kat: fenerin burada yanmaz, hiçbir şey görünmez. Yol boyunca asılı çanlara vurdukça ses dalgası yayılır; geçtiği yerde duvarların | 12 |
+| `x/943_coken.js` | 943 · Çöken Kat: uçurumun üstünde ince bir geçit. Ayağını bastığın andan az sonra arkandaki taşlar dökülmeye başlar; çıkışa koşarsın. | 12 |
+| `x/944_vagon.js` | 944 · Maden Vagonu: raylı iniş. İki vagon uçurumun üstünde hızla akar; yan rayda yaklaşan vagonlardan üstüne atlarlar. | 20 |
 | `x/950_mobil_savas_hudu.js` | 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez. | 1 |
 | `x/950a_ortak.js` | 950 · Keşif paketi ortağı (12 kanarya, 13 büyük av, 14 külden önceki kat, 15 feneri kıs): ayar satırı, kat uygunluğu, yürüme uzaklığı alanı | 6 |
 | `x/950b_kanarya.js` | 950 · Kanarya (Emre'nin 12. seçimi). Eski madencinin kafesli kuşu omuzdaki sırıkta taşınır. | 19 |
@@ -843,9 +848,19 @@
 | `x/962_kuyu_oltasi.js` | 962 · Kuyu oltası: çıkrıktan kuyuya ip salınır. Basılı tut iner, bırak bekle; ip kıpırdadığında asıl. Kıpırtının ritmi ne geldiğini söyler: ağır ağır (eser), iki kısa tık (mektup), delice (yaratık). | 23 |
 | `x/962_sefer_hazirligi.js` | 962 · Sefer Hazırlığı: mevcut Kül Kuyusu kat seçiminin salt okunur hazırlık levhası. | 7 |
 | `x/963_kale_rehberi.js` | 963 · Kale Rehberi: sık kullanılan gerçek kale hizmetlerini bul. Menü kartı, | 8 |
+| `x/963_orste_ritim.js` | 963 · Örste ritim: Demirhane'deki örste eşyanı kendin döversin. Notalar soldaki kor çizgiye gelince vur; çekiç de vuruştan önce kalkar, yani ses kapalıyken de gözle çalınır. | 15 |
 | `x/964_ozellik_avcisi.js` | 964 · Özellik Avcısı. Sınıfa göre üç kesin özellik hedefi, bilinen eşyaya | 9 |
+| `x/964_vitray_gunlugu.js` | 964 · Vitray günlüğü: kuyunun doğusundaki yıkık şapel duvarında beş sivri kemerli pencere. Devrilen her bölüm patronu kendi cam sahnesini, her Kat Lordu kendi küçük camını yakar. | 21 |
 | `x/965_ses_yonu.js` | 965 · Sesin yönü. Gerçek düşman telegraph alanı oyuncuya artık temas | 4 |
 | `x/970_guc_damari.js` | 970 · Güç Damarı: her beşinci kattaki patronun üç gücü, ondan önceki üç kata gömülü birer kalpten beslenir. Kalpten çıkan kor damar taşın üstünde atar ve seni ona götürür. | 17 |
 | `x/971_bagisla.js` | 971 · Bağışla ya da Bitir: bölge patronu, kat lordu ve bölüm muhafızı son darbede düşmez, diz çöker. Dövüş susar, söz senin. | 13 |
 | `x/972_dev_sirti.js` | 972 · Derindekinin Sırtı: uçurumda dolaşan devin (693) sırtına atlar, o yüzerken üstünde dövüşürsün. | 26 |
 | `x/979_ozgun25_haber.js` | 979 · Yirmi beşlik paketin yenilikler notu: sürüm rozetinden açılan listeye en üste "Kuyunun Dibinden" bölümü eklenir. | 2 |
+| `x/980_hamle.js` | 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 20 |
+| `x/981_silah_cagir.js` | 981 · Silahını çağır: silahını yere saplar, yumrukla dövüşürsün. Çağırınca silah sana döner ve yolundaki herkesi keser. | 10 |
+| `x/982_canli_siper.js` | 982 · Canlı siper: zayıf bir düşmanı ensesinden yakalar, önünde tutarsın. Önden gelen ok ve vuruş ona saplanır; sonra sürünün üstüne fırlatırsın. | 7 |
+| `x/983_kul_savur.js` | 983 · Külü savur: öldürdüklerinin külü avcunda toplanır; savurunca önünde yuvarlanan bir kül dalgası olur, düşmanı kör eder. | 7 |
+| `x/984_fener_firlat.js` | 984 · Feneri fırlat: fener elinden uçar, düştüğü yer yanar. Kahramanın ışığı fenerle gider: düşman ışığa koşar, sen karanlıkta kalırsın. | 7 |
+| `x/985_kul_ikizi.js` | 985 · Kül ikizi: yerden külden bir kopyan kalkar, son dört saniyede yaptıklarını yanında baştan tekrarlar: aynı adımlar, aynı takla, aynı beceriler. | 8 |
+| `x/986_olunun_yuzu.js` | 986 · Ölünün yüzü: ölen seçkinin (sarı isimli, bekçi) miğferi düştüğü yerde kalır. Takınca düşman seni kendinden sanır, ilk vuruşuna kadar. | 6 |
+| `x/987_ruhunla_don.js` | 987 · Ruhunla dön: ölünce ruhun yakındaki bir düşmanın bedenine girer. 14 saniyen var: katilini o bedenle öldürürsen kendi bedeninde dirilirsin (%50 can). | 9 |
