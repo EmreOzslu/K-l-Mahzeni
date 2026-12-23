@@ -60,13 +60,15 @@ void main(){float r=length(v),a=0.,e=0.,b=0.;
   ON.add('hit',(e,s,d,cr)=>{if(!S.on||!cr&&Math.random()>.25)return;const a=Math.atan2(e.z-P.z,e.x-P.x)+(Math.random()-.5)*1.4,el=s&&s.sk&&s.sk.el;iz(e.x+Math.cos(a)*.5,e.z+Math.sin(a)*.5,cr?1.9:1.1,cr?.34:.22,-a,5,.9,el==='cold'||el==='light'?.25:cr?1:.6);},0,'kul803h');
   ON.add('kill',e=>{if(!S.on||!e||e.summon)return;const x=e.x,z=e.z,r=(e.r||.4)*(e.boss?3.4:2.7),k=Z;after(.45,()=>{if(Z===k)iz(x,z,r*2,r*1.7,Math.random()*6,4,.85);});},0,'kul803k');
  }
+ /* gölgelendirici eki, ilk bölgenin malzemeleri derlenmeden takılsın */
+ if(!off&&!LOW)try{kur();}catch(e){console.warn('803',e);}
  let ox=0,oz=0,yk=null;
  KG800.kare('803',dt=>{
   const D=KG800.D,z=Z,ac=on()&&KG800.mahzen(z);S.on=ac;if(!ac){D[15]=0;return;}
   if(!RT)kur();
   if(S.z!==z){S.z=z;S.q.length=0;S.tem=1;S.cx=Math.floor(P.x);S.cz=Math.floor(P.z);ox=P.x;oz=P.z;S.k803=null;S.inis=.01;
-   const pr=z.pr678||CEHRE678.profil(z),R=CEHRE678.PR,c=pr===R.buz?[.60,.66,.72,1]:pr===R.kor?[.30,.27,.25,1]:pr===R.bahce?[.34,.35,.25,.8]:pr===R.bosluk?[.34,.31,.37,.95]:[.385,.385,.38,1];KG800.v4(3,...c);D[36]=pr===R.kor?1:0;}
-  D[15]=KG800.D[15]||.95;KG800.v4(2,P.x,P.z,1/W,W/2-1.2);
+   const pr=z.pr678||CEHRE678.profil(z),R=CEHRE678.PR,c=pr===R.buz?[.60,.66,.72,1]:pr===R.kor?[.30,.27,.25,1]:pr===R.bahce?[.34,.35,.25,.8]:pr===R.bosluk?[.34,.31,.37,.95]:[.385,.385,.38,1];KG800.v4(3,...c);S.mik=c[3];D[36]=pr===R.kor?1:0;}
+  {const ag=typeof FGOV!=='undefined'&&(FGOV.lv|0)>=3?0:S.mik;D[15]+=(ag-D[15])*Math.min(1,dt*2);}KG800.v4(2,P.x,P.z,1/W,W/2-1.2);
   /* pencere kaydı: yeni görünen şerit silinir */
   const L=[],nx=Math.floor(P.x),nz=Math.floor(P.z),h=W/2;
   if(Math.abs(nx-S.cx)>W/2||Math.abs(nz-S.cz)>W/2){S.tem=1;S.cx=nx;S.cz=nz;}
@@ -98,5 +100,5 @@ if(y8>.6&&b678<.5&&d800[3].w>0.){vec2 p=w8.xz,q=abs(p-d800[2].xy);float n8=n678(
  KG800.ekle('son',`if(ka8+kr8>.01){float q8=dot(c6,vec3(.2126,.7152,.0722));c6=mix(c6,q8*vec3(1.09,1.,.90)*1.26,ka8*.62*d800[3].w);c6*=mix(1.,.40,smoothstep(.05,.8,kr8))*(1.+kb8*.75);}
  if(ko8>.01)c6+=vec3(1.,.24,.035)*ko8*ko8*1.5+vec3(1.,.62,.22)*ko8*ko8*ko8*ko8*1.1;`);
  }
- return {S,on,iz,W,ciz,rt:()=>RT,get SC(){return SC;}};
+ return {S,on,iz,W,rt:()=>RT,/* programlar kart altındayken derlensin */isit(){if(!RT||!on())return;S.tem=1;const q=S.q.splice(0);S.q.push([P.x,P.z,.1,.1,0,0,.01,0]);ciz([[0,0,1,1,0,0,0,0]]);S.q.push(...q);}};
 })();

@@ -83,5 +83,5 @@ const NEFES804=(()=>{
  if(!off){const _u=updateLights;updateLights=function(){const r=_u.apply(this,arguments);if(S.k!==1&&on()&&Z===S.z)for(const l of LP)l.intensity*=S.k;return r;};}
  /* 904'ün zemin ışık havuzları da nefesle kısılır */
  if(!off){const _r=render;render=function(){const q=S.k!==1&&typeof HAVUZ904!=='undefined'?HAVUZ904.S.nt:null;if(!q)return _r.apply(this,arguments);const v=q.value;q.value=v*S.k;try{return _r.apply(this,arguments);}finally{q.value=v;}};}
- return {S,on,basla(){if(!S.ev)basla();},/* patron düşünce kuyu kendiliğinden verir */ver807(){if(S.ev||!on()||S.z!==Z||!M)return;S.dip=0;S.k=1;S.n++;S.yu=1;ver();},bogaz,hava,yol,k:()=>S.k};
+ return {S,on,isit(){if(!on())return;if(!M)kur();if(M.parent!==scene)scene.add(M);M.visible=true;},basla(){if(!S.ev)basla();},/* patron düşünce kuyu kendiliğinden verir */ver807(){if(S.ev||!on()||S.z!==Z||!M)return;S.dip=0;S.k=1;S.n++;S.yu=1;ver();},bogaz,hava,yol,k:()=>S.k};
 })();

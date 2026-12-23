@@ -9,9 +9,9 @@ const EL809=(()=>{
  function mat(){if(MT)return MT;MT=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.78,metalness:.08});
   MT.onBeforeCompile=h=>{h.uniforms.t809=UT;h.uniforms.p809=KUYU801.U.pus;
    h.vertexShader='varying vec3 v809;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nv809=position;');
-   h.fragmentShader='varying vec3 v809;uniform float t809;uniform vec3 p809;\n'+h.fragmentShader.replace('float b678=0.;','float b678=.8;').replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
- {vec3 q9=v809*1.7;float a9=n678(q9.xz*1.3+q9.y*1.1),b9=n678(q9.xy*2.1+q9.z*.9+7.),c9=smoothstep(.075,.0,abs(a9-.5)*(1.+.8*b9))*smoothstep(.35,.62,b9+.12*sin(t809*2.6+q9.z*1.4));totalEmissiveRadiance+=vec3(1.9,.52,.09)*c9*(.75+.35*sin(t809*3.1+q9.z*2.));}`)
-   .replace(' gl_FragColor.rgb=max(c6,vec3(0.));\n}',' c6=mix(c6,p809*1.3,smoothstep(-.6,-8.5,w6.y-d678[7].z));gl_FragColor.rgb=max(c6,vec3(0.));\n}');};
+   h.fragmentShader='varying vec3 v809;uniform float t809;uniform vec3 p809;float k809=0.;\n'+h.fragmentShader.replace('float b678=0.;','float b678=.8;').replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+ {vec3 q9=v809*1.7;float a9=n678(q9.xz*1.3+q9.y*1.1),b9=n678(q9.xy*2.1+q9.z*.9+7.),c9=smoothstep(.075,.0,abs(a9-.5)*(1.+.8*b9))*smoothstep(.35,.62,b9+.12*sin(t809*2.6+q9.z*1.4));k809=c9*(.62+.3*sin(t809*3.1+q9.z*2.));}`)
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>').replace(' gl_FragColor.rgb=max(c6,vec3(0.));\n}',' c6=c6*vec3(.30,.31,.33)+vec3(1.25,.34,.05)*k809;c6=mix(c6,p809*1.3,smoothstep(-.6,-8.5,w6.y-d678[7].z));gl_FragColor.rgb=max(c6,vec3(0.));\n}');};
   MT.customProgramCacheKey=()=>'k809';return MT;}
  /* ---- gövde parçaları: gürültüyle bozulmuş, boğumlu ---- */
  const hs=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s);},gu=(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),f=x-i,g=y-j,h=z-k,s=q=>q*q*(3-2*q),u=s(f),v=s(g),w=s(h);let r=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)r+=hs(i+a,j+b,k+c)*(a?u:1-u)*(b?v:1-v)*(c?w:1-w);return r;};
@@ -59,10 +59,12 @@ const EL809=(()=>{
   const q={g,ox:(e.x-S.y.x)*.34,oz:(e.z-S.y.z)*.34,a:Math.random()*6,r:Math.random()};S.av.push(q);S.tut=1;try{killEnemy(e,null,{dx:e.x-P.x,dz:e.z-P.z,over:0,el:'phys'});}catch(x){console.warn('809',x);}finally{S.tut=0;}}
  function bitir(){S.t=-1;if(K)K.G.visible=false;for(const q of S.av)if(q.g){scene.remove(q.g);q.g.geometry.dispose();}S.av.length=0;}
  const yum=x=>x<0?0:x>1?1:x*x*(3-2*x),lr=(a,b,k)=>a+(b-a)*k;
+ /* kart altındaki ilk karede derlensin; sonra gizlenir */
+ function isit(){if(!K)kur();S.isi=.3;K.G.visible=true;O.set(P.x,-24,P.z);W.set(P.x,-14,P.z);kol(0,1);K.el.position.set(P.x,-14,P.z);}
  const boss=()=>Z.enemies.some(e=>(e.boss||e.lord||e.guard)&&!e.dead&&!e.hidden&&(e.aggro||Math.hypot(e.x-P.x,e.z-P.z)<12)&&Math.hypot(e.x-P.x,e.z-P.z)<16);
  KG800.kare('809',dt=>{
-  if(S.z!==Z){bitir();S.z=Z;S.bek=(Z.floor|0)<=3?38:55;S.kat=0;if(on()&&KG800.mahzen(Z)&&!K)kur();S.isi=K?.25:0;}
-  if(S.isi>0){/* program kata girerken derlensin */S.isi-=dt;K.G.visible=S.isi>0;O.set(P.x,-22,P.z);W.set(P.x,-14,P.z);kol(0,1);K.el.position.set(P.x,-14,P.z);}
+  if(S.z!==Z){bitir();S.z=Z;S.bek=(Z.floor|0)<=3?38:55;S.kat=0;if(on()&&KG800.mahzen(Z))isit();}
+  if(S.isi>0){S.isi-=dt;if(S.isi<=0&&S.t<0)K.G.visible=false;}
   if(!on()||!KG800.mahzen(Z)){if(S.t>=0)bitir();return;}
   if(S.t<0){if((Z.floor|0)<2||S.kat>=((Z.floor|0)>10?2:1)||P.dead)return;S.bek-=dt;if(S.bek>0)return;if(NEFES804.S.ev||SON807.S.t>=0||boss()){S.bek=5;return;}if(basla()){S.kat++;S.bek=95;}else S.bek=2.5;return;}
   S.t+=dt;UT.value+=dt;const t=S.t,y=S.y,[vx,vz,dx,dz]=y.v,h=S.h;K.G.visible=true;
@@ -85,6 +87,8 @@ const EL809=(()=>{
   if(t>2.25&&t<3.05&&W.y<h+2.6){S.f+=dt;if(S.f>.045){S.f=0;const an=Math.atan2(uz,ux);if(typeof KUL803!=='undefined')for(let i=0;i<4;i++){const o=(i-1.5)*.62;KUL803.iz(W.x+ux*2.2+uz*o,W.z+uz*2.2-ux*o,1.5,.42,-an,3,.95,i%2?.35:0);}smoke(W.x+ux*1.6,.2,W.z+uz*1.6,1,[.33,.30,.27],.7,1,.4);}}
   if(t<1.2&&Math.random()<dt*(MOBILE?20:44))PN.emit(vx+(Math.random()-.5)*4,h-.5,vz+(Math.random()-.5)*4,-dx*1.2,2+Math.random()*3.4,-dz*1.2,.9,.12+Math.random()*.16,[.36,.33,.30],.6,1.4,1,.5);
  });
+ /* 806, 803, 804 ve elin programları bölge kartının altında derlenir: ilk kesikte, ilk nefeste takılma olmaz */
+ if(!off){const _s=switchZone;switchZone=function(){const r=_s.apply(this,arguments);try{if(Z&&KG800.mahzen(Z)&&P&&P.rig&&!LOW){isit();KESIK806.isit();KUL803.isit();NEFES804.isit();}}catch(e){console.warn('809 ısıtma',e);}return r;};}
  if(!off){const _k=killFX;killFX=function(e){if(S.tut&&e&&e.rig){e.rig.root.visible=false;e.gone=1;return;}return _k.apply(this,arguments);};PERSIST.push('el809');}
- return {S,on,basla,yer,bitir,K:()=>K};
+ return {S,on,isit(){if(on())isit();},basla,yer,bitir,K:()=>K};
 })();

@@ -171,7 +171,8 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  PA.sparkCount=(PA.sparkCount||0)+limit;
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0,1,!!MOBILE);}}
 const GROUND_DUST_WHITE334=[1,1,1];
-function smoke(x,y,z,n,col,size,life,opacity=1){
+/* boyu ve ömrü verilmeyen duman NaN taşıyordu: hiç ölmeyen siyah kare tanecikler havada kalıyordu */
+function smoke(x,y,z,n,col,size=.55,life=.85,opacity=1){
  if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=.11;}
  for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}

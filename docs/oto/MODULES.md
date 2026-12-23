@@ -765,13 +765,13 @@
 | `x/800_goz.js` | 800 · Göz: gece turunun ortak gölgelendirici eki. 678'in tek bloğuna (GOV) ve renk aşamasına parça takar; yeni geçiş, yeni gerçek ışık yok. | 3 |
 | `x/801_dipsiz_kuyu.js` | 801 · Dipsiz Kuyu: odaların dışındaki düz gri boşluk aşağı inen gerçek bir kuyuya döner. | 16 |
 | `x/802_canli_golge.js` | 802 · Canlı Gölge: fener ve ateşlerin önündeki her şey yere gölge düşürür. Sen yürüdükçe düşmanların gölgesi uzar, sütunlar ışığı böler, | 5 |
-| `x/803_kul_ortusu.js` | 803 · Kül Örtüsü: mahzenin zemini külle kaplı ve her şeyi hatırlar. Sen ve düşmanlar ayak izi bırakır, savuruş külü yay yay süpürür, ağır darbe halka açar, | 11 |
+| `x/803_kul_ortusu.js` | 803 · Kül Örtüsü: mahzenin zemini külle kaplı ve her şeyi hatırlar. Sen ve düşmanlar ayak izi bırakır, savuruş külü yay yay süpürür, ağır darbe halka açar, | 12 |
 | `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 10 |
 | `x/805_dipteki.js` | 805 · Dipteki: kuyunun nefesinin bir sahibi var. Fenerler kısıldığında odaların altından taçlı, çok kollu, dev bir gövde geçer; durur, gözlerini açar ve sana bakar. | 3 |
 | `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 14 |
 | `x/807_son_darbe.js` | 807 · Son Darbe: patronu düşüren vuruş kendi sahnesine döner. | 5 |
 | `x/808_canli_kapak.js` | 808 · Canlı Kapak: açılış ekranındaki tablo durağan resim değil artık. Şövalyenin pelerini rüzgârda dalgalanır, ışık hüzmesi süzülür, sis kemerlerin arasından geçer, | 14 |
-| `x/809_el.js` | 809 · El: dipteki yalnız bakmaz. İkinci kattan sonra, dövüş kızışınca kuyunun içinden kor çatlaklı dev bir kol yükselir, avucu odanın üstünde bir an asılı kalır, | 12 |
+| `x/809_el.js` | 809 · El: dipteki yalnız bakmaz. İkinci kattan sonra, dövüş kızışınca kuyunun içinden kor çatlaklı dev bir kol yükselir, avucu odanın üstünde bir an asılı kalır, | 13 |
 | `x/810_inis.js` | 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar, | 3 |
 | `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 7 |
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 10 |

@@ -1,6 +1,7 @@
 {
-"g1": {
+"f_ac": {
 "ekran": "tel",
+"url": "",
 "adimlar": [
 [
 "basla"
@@ -15,63 +16,45 @@
 ],
 [
 "adim",
-30
+60
 ],
 [
-"ev",
-"window.dur=()=>{temiz();P.hp=ST.maxHp;};window.yr=(vx,vz)=>{dur();P.x+=vx*.12;P.z+=vz*.12;}"
+"olc",
+"fps1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
-"adim",
-50,
-"yr(0,-1)"
+"canli"
 ],
 [
-"ev",
-"NEFES804.S.t=99"
+"kat",
+8,
+11
 ],
 [
-"adim",
-10,
-"dur()"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"NEFES804.basla()"
+"sanal"
 ],
 [
 "adim",
-150,
-"dur()"
+60
 ],
 [
-"kare",
-"k"
-],
-[
-"adim",
-60,
-"dur()"
-],
-[
-"kare",
-"v"
+"olc",
+"fps8",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ]
 ]
 },
-"g3": {
-"ekran": "masa",
+"f_kap": {
+"ekran": "tel",
+"url": "&c800=0&c801=0&c802=0&c803=0&c804=0&c805=0&c806=0&c807=0",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-3,
+1,
 7
 ],
 [
@@ -79,203 +62,170 @@
 ],
 [
 "adim",
-30
+60
 ],
 [
-"ev",
-"window.dur=()=>{temiz();P.hp=ST.maxHp;};window.yr=(vx,vz)=>{dur();P.x+=vx*.12;P.z+=vz*.12;}"
+"olc",
+"fps1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
-"adim",
-50,
-"yr(0,-1)"
+"canli"
 ],
 [
-"ev",
-"NEFES804.S.t=99"
+"kat",
+8,
+11
 ],
 [
-"adim",
-10,
-"dur()"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"NEFES804.basla()"
+"sanal"
 ],
 [
 "adim",
-150,
-"dur()"
+60
 ],
 [
-"kare",
-"k"
-],
-[
-"adim",
-60,
-"dur()"
-],
-[
-"kare",
-"v"
+"olc",
+"fps8",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ]
-],
-"q": "mid"
+]
 },
-"g12": {
-"ekran": "ipad",
+"f_801": {
+"ekran": "tel",
+"url": "&c801=0",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-12,
-3
+1,
+7
 ],
 [
 "sanal"
 ],
 [
 "adim",
-30
+60
 ],
 [
-"ev",
-"window.dur=()=>{temiz();P.hp=ST.maxHp;};window.yr=(vx,vz)=>{dur();P.x+=vx*.12;P.z+=vz*.12;}"
+"olc",
+"fps1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
-"adim",
-50,
-"yr(0,-1)"
+"canli"
 ],
 [
-"ev",
-"NEFES804.S.t=99"
+"kat",
+8,
+11
 ],
 [
-"adim",
-10,
-"dur()"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"NEFES804.basla()"
+"sanal"
 ],
 [
 "adim",
-150,
-"dur()"
+60
 ],
 [
-"kare",
-"k"
-],
-[
-"adim",
-60,
-"dur()"
-],
-[
-"kare",
-"v"
+"olc",
+"fps8",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ]
 ]
 },
-"g26": {
+"f_802": {
 "ekran": "tel",
+"url": "&c802=0",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-26,
-3
+1,
+7
 ],
 [
 "sanal"
 ],
 [
 "adim",
-30
+60
 ],
 [
-"ev",
-"window.dur=()=>{temiz();P.hp=ST.maxHp;};window.yr=(vx,vz)=>{dur();P.x+=vx*.12;P.z+=vz*.12;}"
+"olc",
+"fps1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
 [
-"adim",
-50,
-"yr(0,-1)"
+"canli"
 ],
 [
-"ev",
-"NEFES804.S.t=99"
+"kat",
+8,
+11
 ],
 [
-"adim",
-10,
-"dur()"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"NEFES804.basla()"
+"sanal"
 ],
 [
 "adim",
-150,
-"dur()"
+60
 ],
 [
-"kare",
-"k"
-],
-[
-"adim",
-60,
-"dur()"
-],
-[
-"kare",
-"v"
+"olc",
+"fps8",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ]
 ]
 },
-"kas": {
+"f_803": {
 "ekran": "tel",
+"url": "&c803=0",
 "adimlar": [
 [
 "basla"
 ],
 [
-"kasaba"
+"kat",
+1,
+7
 ],
 [
 "sanal"
 ],
 [
 "adim",
-60,
-"0"
+60
 ],
 [
-"kare",
-"kasaba"
+"olc",
+"fps1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"canli"
+],
+[
+"kat",
+8,
+11
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"fps8",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<14;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[7].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ]
 ]
 }

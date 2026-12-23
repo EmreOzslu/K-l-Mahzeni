@@ -82,7 +82,7 @@ const KESIK806=(()=>{
  /* ilk kesikte takılma olmasın: program kata girerken bir kez derlenir */
  let IS=null;function isit(){if(IS&&IS.parent)IS.parent.remove(IS);const g=geo({p:[0,0,0,.01,0,0,0,.01,0],n:[0,1,0,0,1,0,0,1,0],c:[0,0,0,0,0,0,0,0,0]},0,0,0);IS=new THREE.Group();const a=new THREE.Mesh(g,mat()),b=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false}));a.frustumCulled=b.frustumCulled=false;IS.add(a,b);IS.position.set(P.x,-3,P.z);scene.add(IS);after(1.2,()=>{if(IS){scene.remove(IS);g.dispose();IS=null;}});}
  XTICK.push(dt=>{
-  if(S.zz!==Z&&P&&P.rig){S.zz=Z;if(on()&&Z&&Z.kind==='dungeon')isit();}
+  if(S.zz!==Z&&P&&P.rig){S.zz=Z;if(on()&&Z&&Z.kind==='dungeon'&&!IS)isit();}
   for(let i=S.L.length-1;i>=0;i--){const o=S.L[i];if(o.z!==Z){at(i);continue;}o.t+=dt;const t=o.t;
    if(o.cz){const u=t/.24;if(u>=1){scene.remove(o.cz);o.cz.material.dispose();o.cz=null;}else{o.cz.scale.y=.11*(1-u)*(1-u)+.004;o.cz.material.opacity=1-u*u;}}
    if(t<GEC)continue;
@@ -114,5 +114,5 @@ const KESIK806=(()=>{
    if(ya&&T-S.son>.09&&Math.random()<(ag?.8:.3)*(e.rar>=2?1.25:1)){S.son=T;const j=Object.assign({},i);if(fin)j.fin437=1;if(bol(e,j)){if(ag&&!S.kam){S.kam=1;after(.4,()=>S.kam=0);shake(.16);}return;}}}
   }catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('806',x);}}
   return _k.apply(this,arguments);};}
- return {S,bol,on,topla,kes,mat,at,cizgi};
+ return {S,isit(){if(on())isit();},bol,on,topla,kes,mat,at,cizgi};
 })();

@@ -76,11 +76,11 @@ void main(){vec3 o=cameraPosition,d=normalize(vW-o);d.y=min(d.y,-.08);vec3 c=vec
  float mm=smoothstep(.44,.78,m0)*.34+od*.3;c+=g*mm*(pus*1.25+vec3(.04,.02,.009)*od);g*=1.-mm;
  if(gz.x>.01)dev(c,g,o,d);
  kat(c,g,o,d,-13.,0.,vec2(.13,.41),.0205,.85,.9);
- kat(c,g,o,d,-28.,.017,vec2(.57,.22),.0180,.62,0.);
- kat(c,g,o,d,-52.,.011,vec2(.31,.77),.0145,.45,0.);
+ if(g>.02)kat(c,g,o,d,-28.,.017,vec2(.57,.22),.0180,.62,0.);
+ if(g>.02)kat(c,g,o,d,-52.,.011,vec2(.31,.77),.0145,.45,0.);
  /* en dip: kor ışığı kahramanın önünde, uzakta */
- vec2 p=kes(o,d,-88.),r=p-mz.xy;float n=texture2D(tx,p*.004+vec2(t*.004,t*.003)).a,n2=texture2D(tx,p*.011-vec2(t*.006,-t*.004)).a;
- c+=g*(hava(-80.)*.8+dip*exp(-(r.x*r.x*.55+r.y*r.y)/2300.)*(.25+2.6*n*n2)*(1.+.7*nf));
+ if(g>.01){vec2 p=kes(o,d,-88.),r=p-mz.xy;float n=texture2D(tx,p*.004+vec2(t*.004,t*.003)).a,n2=texture2D(tx,p*.011-vec2(t*.006,-t*.004)).a;
+ c+=g*(hava(-80.)*.8+dip*exp(-(r.x*r.x*.55+r.y*r.y)/2300.)*(.25+2.6*n*n2)*(1.+.7*nf));}
  gl_FragColor=vec4(c*ac,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
