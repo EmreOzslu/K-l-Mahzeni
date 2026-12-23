@@ -27785,11 +27785,11 @@ const EN12D={
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
   arbalet:['Iron Arbalist','Siege soldier reeking of gunpowder. Pierces, blasts, recoils.','Powder'],rahibe:['Ash Lancer','Long-spear war master. Pierces, sweeps, leaps; throws from afar, charges like a phalanx.','Focus'],
   bekci:['Chain Warden','Hooks, swings and slams foes with a giant chain flail; weaves walls and cages of chain.','Tension'],dansci:['Mirror Dancer','Masked dancer with twin crescent blades. Teleports leaving reflections, flows in a blade dance, bends moonlight.','Rhythm']},
- sk:{s_yarma:['Cleave','Cleaves enemies in an arc. Generates Rage.'],s_ezici:['Crushing Blow','Pounds the ground in a line, leaving foes vulnerable.'],s_nara:['War Cry','Ember Rage · For 30 s, fire triples attack damage. Other damage rises by 30% and armor by 25%. Stuns nearby foes.'],s_hamle:['Ash Leap','Leaps up and crashes down in flame.'],
+ sk:{s_yarma:['Cleave','Cleaves enemies in an arc. Generates Rage.'],s_ezici:['Crushing Blow','Pounds the ground in a line, leaving foes vulnerable.'],s_nara:['War Cry','Ember Rage · For 30 s, fire triples attack damage. Other damage rises by 30% and armor by 25%. Stuns nearby foes. The burning blade lights the dungeon.'],s_hamle:['Ash Leap','Leaps up and crashes down in flame.'],
   s_kasirga:['Whirlwind','Spins forward with the sword, shredding everything.'],s_alev:['Flame Rift','Sweeps a wave of fire ahead.'],s_kalkan:['Shield Charge','Dashes forward, crushing and stunning.'],s_deprem:['Earthquake','Splits the ground; an aftershock follows.'],
   s_kanli:['Bloody Rift','A wide rift that leeches part of its damage as life.'],s_demir:['Iron Skin','6 s: 40% physical damage reduction and 15% life instantly.'],s_kilic:['Sword Throw','Throws a spinning flaming sword that pierces all.'],s_yeryarigi:['Fissure','Rends the earth; lava erupts from the rift.'],
   s_totem:['War Totem','Plants a totem that pounds its surroundings.'],s_gok:['Thunderclap','Drives the sword down; a ring of lightning bursts.'],s_zincir:['Hellchain','A chain of fire leaping between foes.'],s_kiyamet:['Ash Apocalypse','Calls down a huge mass of embers.'],
-  c_kivilcim:['Spark Bolt','A quick lightning bolt. Generates Mana.'],c_atestopu:['Fireball','A fireball that explodes on impact.'],c_buzhalka:['Frost Nova','A freezing wave of ice around you.'],c_zincir:['Chain Lightning','Lightning leaping between foes.'],
+  c_kivilcim:['Spark Bolt','A quick lightning bolt. Generates Mana.'],c_atestopu:['Fireball','Hold, then release to throw: more charge hits harder. A single tap strikes a match and your staff burns as a torch for 25 s.'],c_buzhalka:['Frost Nova','A freezing wave of ice around you.'],c_zincir:['Chain Lightning','Lightning leaping between foes.'],
   c_buzmizrak:['Ice Lance','A lance of ice that pierces and freezes.'],c_alevduvar:['Firewall','Raises a burning wall before the target.'],c_isin:['Teleport','Teleports; ice bursts on arrival.'],c_kar:['Blizzard','Rains ice shards on the area.'],
   c_yorunge:['Orbiting Spheres','Summons lightning orbs circling you.'],c_goktasi:['Meteor','A delayed, devastating meteor.'],c_ejder:['Dragon Breath','Breathes a scorching cone of fire.'],c_buzkalkan:['Ice Shield','Ice shield worth 30% max life; freezes nearby foes.'],
   c_tesla:['Storm Tower','Plants a tower that zaps nearby foes.'],c_yildirim:['Thunderstorm','Calls lightning from the sky.'],c_atesyag:['Rain of Fire','Drowns the area in falling flame.'],c_sifir:['Absolute Zero','A huge blast that freezes everything instantly.'],
@@ -65792,7 +65792,7 @@ const KAT499=(()=>{
   acc+=dt;if(acc<.1)return;const st=acc;acc=0;
   try{if(!guestNet())hostTick(st);}catch(e){}
   /* 17 karanlık oda */
-  const dk=!!(p.dark&&c.kar&&inR(p.dark.o.r,P.x,P.z,0));if(dk&&!S.dark){if(P.cls==='cadi')msg(T('Cadı ışığı karanlığı itiyor','Witch light pushes back the dark'));else if(S.tc<=0)msg(T('Zifiri karanlık · girişteki meşale yolu açar','Pitch dark · the torch by the entrance lights the way'));}S.dark=dk;
+  const dk=!!(p.dark&&c.kar&&inR(p.dark.o.r,P.x,P.z,0));if(dk&&!S.dark){if(P.cls==='cadi')msg(T('Cadı ışığı karanlığı itiyor','Witch light pushes back the dark'));else if(S.tc<=0&&!MES999.yanan())msg(T('Zifiri karanlık · girişteki meşale yolu açar','Pitch dark · the torch by the entrance lights the way'));}S.dark=dk;
   /* 15 tuzaklar */
   const host=!guestNet();for(const t of p.traps){t.t-=st;if(t.t>0)continue;t.t=3.4;const me=dist(P.x,P.z,t.x,t.y)<14;if(!me&&!(host&&near(t.x,t.y,14)))continue;const fire=t.k==='izgara';
    const o=t.k==='sarkac'?{shape:'line',x:t.x-Math.sin(t.a+Math.PI/2)*1.6,z:t.y-Math.cos(t.a+Math.PI/2)*1.6,ang:t.a+Math.PI/2,len:3.2,w:.9}:{shape:'circle',x:t.x,z:t.y,r:fire?1.1:.9};
@@ -65820,7 +65820,7 @@ const KAT499=(()=>{
   if(!dark&&!(S.fog>0))return _rd.apply(this,arguments);
   const f=scene.fog,n0=f.near,f0=f.far,h0=typeof hemi!=='undefined'&&hemi?hemi.intensity:null,d0=typeof dirL!=='undefined'&&dirL?dirL.intensity:null;
   try{if(S.fog>0){f.far=f0-(f0-Math.max(n0+5,f0*.55))*S.fog;}
-   if(dark){const far=5+(S.tc>0?6:0)+(P.cls==='cadi'?4:0);f.near=Math.min(n0,1.5);f.far=Math.min(f.far,far);if(h0!=null)hemi.intensity=h0*.2;if(d0!=null)dirL.intensity=d0*.2;}
+   if(dark){const far=5+(S.tc>0||MES999.yanan()?6:0)+(P.cls==='cadi'?4:0);f.near=Math.min(n0,1.5);f.far=Math.min(f.far,far);if(h0!=null)hemi.intensity=h0*.2;if(d0!=null)dirL.intensity=d0*.2;}
    return _rd.apply(this,arguments);}finally{f.near=n0;f.far=f0;if(h0!=null)hemi.intensity=h0;if(d0!=null)dirL.intensity=d0;}};}
 
  /* ---------- ağ ---------- */
@@ -82861,7 +82861,7 @@ const LAW712=(()=>{
    S.ax=ax;S.az=az;S.px=P.x;S.pz=P.z;
    if(sp>6.5)for(const e of Z.enemies){if(e.dead||e.boss||S.ram.has(e)||dist(e.x,e.z,P.x,P.z)>e.r+.75)continue;S.ram.add(e);e.ail.stunned=Math.max(e.ail.stunned||0,e.rar>=2?.6:1.4);e.kb[0]+=S.vx*1.2;e.kb[1]+=S.vz*1.2;dealHit(e,skillInst(P.load[0]||CLASSES[P.cls].load[0]),.7,{fx:P.x,fz:P.z,kb:4});shake(.15);}
   }else if(S.k==='kor'){S.v=Math.min(100,S.v+dt*(P.moving>0?2.2:3.6));if(S.v>=100)bleed(.035,dt);}
-  else if(S.k==='mahzen'){S.v=Math.max(0,S.v-dt*1.15);}
+  else if(S.k==='mahzen'){S.v=MES999.yanan()?Math.min(100,S.v+dt*6):Math.max(0,S.v-dt*1.15);/* 999: elinde alev varken fener dolar */}
   if(S.echo>0)S.echo-=dt;
   if((S.t-=dt)>0)return;const q=.2;S.t=q;
   if(S.k==='mahzen'){for(const l of Z.lights)if(l.r>3&&dist(l.x,l.z,P.x,P.z)<2.3){S.v=Math.min(100,S.v+q*22);break;}
@@ -84712,7 +84712,7 @@ const BOT739=acik710(739)?(()=>{
   if(g===e){S.tgt=e;if(!S.first||S.first.e!==e)S.first={e,t:S.t};
    const los=losClear(P.x,P.z,e.x,e.z),want=ranged()&&S.t-S.wt<2?7.5:1.7+e.r;/* eşya arkasındakini vuramıyorsa yaklaş */INP.lockE=null;
    if(los&&d<=want+.3){P.face=Math.atan2(e.x-P.x,e.z-P.z);
-    for(let i=4;i>=1;i--){const k=P.load[i];if(k&&!(P.cds[k]>0)&&(SKILLS[k].cost||0)>0){INP.hold[i]=true;break;}}
+    for(let i=4;i>=1;i--){const k=P.load[i];if(k&&!(P.cds[k]>0)&&(SKILLS[k].cost||0)>0&&!(CHG10.on&&CHG10.i===i&&CHG10.c>=.95)){INP.hold[i]=true;break;}}
     INP.hold[0]=true;
     if(ranged()&&d<3.4){let bx=P.x-e.x,bz=P.z-e.z;const l=Math.hypot(bx,bz)||1;bx/=l;bz/=l;if(blocked(P.x+bx*1.2,P.z+bz*1.2,.35)){const t=bx;bx=-bz;bz=t;}mv(bx,bz);if(S.roll<=0&&d<2&&P.hp<ST.maxHp*.6){doRoll();S.roll=2;}}
     return;}
@@ -89990,7 +89990,7 @@ float golge831(vec3 w,float ox,float oz,float row){
    if((l!==torch||typeof HAMLE980!=='undefined'&&HAMLE980.isikYer)&&!P.dead)govde(k,r.x,r.z,h,P.x,P.z,.33,1.6);for(const b of kir)govde(k,r.x,r.z,h,b.x,b.z,b.r||.35,.75);}
   tex.needsUpdate=true;return canli;}
  /* ışık, oyuncunun bulunduğu ışından görüyor mu (0 karanlık, 1 aydınlık): göz ve başka modüller için */
- function gorur(x,z){const dx=x-P.x,dz=z-P.z,r=Math.hypot(dx,dz);const i=(Math.floor(yer(dx,dz))%N+N)%N,k=S.L.indexOf(torch);if(k<0||!S.rows[k])return 1;const d=S.rows[k].D[i]/16;return r<d+.3?Math.max(0,1-Math.max(0,r-7.5)/4):0;}
+ function gorur(x,z){const dx=x-P.x,dz=z-P.z,r=Math.hypot(dx,dz);const i=(Math.floor(yer(dx,dz))%N+N)%N,k=S.L.indexOf(torch);if(k<0||!S.rows[k])return 1;const d=S.rows[k].D[i]/16;return r<d+.3?Math.max(0,1-Math.max(0,r-7.5*MES999.erim())/4):0;}
  /* karanlıkta gözler */
  let goz=null;const GN=48,gp=new Float32Array(GN*6),gc=new Float32Array(GN*8);
  function gozKur(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(gp,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('renk',new THREE.BufferAttribute(gc,4).setUsage(THREE.DynamicDrawUsage));

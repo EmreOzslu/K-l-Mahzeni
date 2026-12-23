@@ -351,7 +351,7 @@ const KAT499=(()=>{
   acc+=dt;if(acc<.1)return;const st=acc;acc=0;
   try{if(!guestNet())hostTick(st);}catch(e){}
   /* 17 karanlık oda */
-  const dk=!!(p.dark&&c.kar&&inR(p.dark.o.r,P.x,P.z,0));if(dk&&!S.dark){if(P.cls==='cadi')msg(T('Cadı ışığı karanlığı itiyor','Witch light pushes back the dark'));else if(S.tc<=0)msg(T('Zifiri karanlık · girişteki meşale yolu açar','Pitch dark · the torch by the entrance lights the way'));}S.dark=dk;
+  const dk=!!(p.dark&&c.kar&&inR(p.dark.o.r,P.x,P.z,0));if(dk&&!S.dark){if(P.cls==='cadi')msg(T('Cadı ışığı karanlığı itiyor','Witch light pushes back the dark'));else if(S.tc<=0&&!MES999.yanan())msg(T('Zifiri karanlık · girişteki meşale yolu açar','Pitch dark · the torch by the entrance lights the way'));}S.dark=dk;
   /* 15 tuzaklar */
   const host=!guestNet();for(const t of p.traps){t.t-=st;if(t.t>0)continue;t.t=3.4;const me=dist(P.x,P.z,t.x,t.y)<14;if(!me&&!(host&&near(t.x,t.y,14)))continue;const fire=t.k==='izgara';
    const o=t.k==='sarkac'?{shape:'line',x:t.x-Math.sin(t.a+Math.PI/2)*1.6,z:t.y-Math.cos(t.a+Math.PI/2)*1.6,ang:t.a+Math.PI/2,len:3.2,w:.9}:{shape:'circle',x:t.x,z:t.y,r:fire?1.1:.9};
@@ -379,7 +379,7 @@ const KAT499=(()=>{
   if(!dark&&!(S.fog>0))return _rd.apply(this,arguments);
   const f=scene.fog,n0=f.near,f0=f.far,h0=typeof hemi!=='undefined'&&hemi?hemi.intensity:null,d0=typeof dirL!=='undefined'&&dirL?dirL.intensity:null;
   try{if(S.fog>0){f.far=f0-(f0-Math.max(n0+5,f0*.55))*S.fog;}
-   if(dark){const far=5+(S.tc>0?6:0)+(P.cls==='cadi'?4:0);f.near=Math.min(n0,1.5);f.far=Math.min(f.far,far);if(h0!=null)hemi.intensity=h0*.2;if(d0!=null)dirL.intensity=d0*.2;}
+   if(dark){const far=5+(S.tc>0||MES999.yanan()?6:0)+(P.cls==='cadi'?4:0);f.near=Math.min(n0,1.5);f.far=Math.min(f.far,far);if(h0!=null)hemi.intensity=h0*.2;if(d0!=null)dirL.intensity=d0*.2;}
    return _rd.apply(this,arguments);}finally{f.near=n0;f.far=f0;if(h0!=null)hemi.intensity=h0;if(d0!=null)dirL.intensity=d0;}};}
 
  /* ---------- ağ ---------- */

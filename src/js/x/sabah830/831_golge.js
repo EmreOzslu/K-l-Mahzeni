@@ -56,7 +56,7 @@ float golge831(vec3 w,float ox,float oz,float row){
    if((l!==torch||typeof HAMLE980!=='undefined'&&HAMLE980.isikYer)&&!P.dead)govde(k,r.x,r.z,h,P.x,P.z,.33,1.6);for(const b of kir)govde(k,r.x,r.z,h,b.x,b.z,b.r||.35,.75);}
   tex.needsUpdate=true;return canli;}
  /* ışık, oyuncunun bulunduğu ışından görüyor mu (0 karanlık, 1 aydınlık): göz ve başka modüller için */
- function gorur(x,z){const dx=x-P.x,dz=z-P.z,r=Math.hypot(dx,dz);const i=(Math.floor(yer(dx,dz))%N+N)%N,k=S.L.indexOf(torch);if(k<0||!S.rows[k])return 1;const d=S.rows[k].D[i]/16;return r<d+.3?Math.max(0,1-Math.max(0,r-7.5)/4):0;}
+ function gorur(x,z){const dx=x-P.x,dz=z-P.z,r=Math.hypot(dx,dz);const i=(Math.floor(yer(dx,dz))%N+N)%N,k=S.L.indexOf(torch);if(k<0||!S.rows[k])return 1;const d=S.rows[k].D[i]/16;return r<d+.3?Math.max(0,1-Math.max(0,r-7.5*MES999.erim())/4):0;}
  /* karanlıkta gözler */
  let goz=null;const GN=48,gp=new Float32Array(GN*6),gc=new Float32Array(GN*8);
  function gozKur(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(gp,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('renk',new THREE.BufferAttribute(gc,4).setUsage(THREE.DynamicDrawUsage));

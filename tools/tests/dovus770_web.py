@@ -20,6 +20,7 @@ INIT="""{let s=77;window.__tohum=v=>{s=v};Math.random=()=>{s=Math.imul(s,48271)>
 localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');localStorage.setItem('km2set',JSON.stringify({q:'%Q%',sound:%S%,k21cin:false,lang:'tr'}));
 {const n=performance.now.bind(performance);window.__vt=null;performance.now0=n;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}""".replace('%Q%',Q).replace('%S%','true' if MOD=='ses' else 'false')
 KUR="""(()=>{const G=window;
+{const u=useSkill;useSkill=function(i){const c=CHG10.fire;CHG10.fire=c||P.load[i]==='c_atestopu';try{return u.apply(this,arguments);}finally{CHG10.fire=c;}};}/* 999: Ateş Topu şarjdan çıkmış gibi atılır */
 G.adim=(n,f)=>{const R0=render;render=()=>{};try{for(let i=0;i<n;i++){f&&f(i);__vt+=33;__cb.length=0;loop(__vt);}}finally{render=R0;}__cb.length=0;return 1;};
 G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;MODE='play';};
 G.tam=()=>{P.dead=false;P.hp=ST.maxHp;P.mp=ST.maxMp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.cds={};P.busy=0;P.act=null;P.pend=null;P.roll=0;P.whirl=null;P.leap=null;P.dashS=null;P.orbits=[];P.buff={};P.shield=0;};
