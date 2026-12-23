@@ -1,7 +1,6 @@
 {
-"bilgi1": {
+"t1": {
 "ekran": "tel",
-"dur": 4000,
 "adimlar": [
 [
 "basla"
@@ -12,19 +11,70 @@
 7
 ],
 [
-"olc",
-"kamera",
-"return [camera.position.toArray(),camera.fov,camera.near,camera.far,P.x,P.z,camera.rotation.x,scene.fog&&[scene.fog.near,scene.fog.far,scene.fog.color.getHexString()],renderer.info.render,!!composer,renderer.shadowMap.enabled,QL,MOBILE,LOW,renderer.getPixelRatio()]"
+"sanal"
 ],
 [
-"olc",
-"sahne",
-"const L=[];Z.group.updateMatrixWorld(true);Z.group.traverse(o=>{if(!o.isMesh||!o.visible)return;const m=[].concat(o.material)[0],n=o.isInstancedMesh?o.count:1;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const s=o.geometry.boundingSphere.radius,e=o.matrixWorld.elements;let k='';if(o.isInstancedMesh&&o.count){const M=new THREE.Matrix4();o.getMatrixAt(0,M);k=Array.from(M.elements).filter((_,i)=>[0,5,10,12,13,14].includes(i)).map(x=>+x.toFixed(1)).join()}if(n>20||s>6)L.push([o.name,o.geometry.type,n,+s.toFixed(1),m.type,m.color&&m.color.getHexString(),m.name,m.transparent?m.opacity:1,[e[0],e[5],e[10],e[12],e[13],e[14]].map(x=>+x.toFixed(1)).join(),k,Object.keys(o.userData).join()])});return L"
+"adim",
+50
 ],
 [
-"olc",
-"kok",
-"return scene.children.map(o=>[o.type,o.name,o.visible,o.geometry&&o.geometry.type,o.position.toArray().map(x=>+x.toFixed(1)).join()])"
+"kare",
+"kat1_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat1_b"
+],
+[
+"canli"
+],
+[
+"kat",
+2,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat2_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat2_b"
+],
+[
+"canli"
+]
+]
+},
+"t8": {
+"ekran": "tel",
+"sinif": "cadi",
+"adimlar": [
+[
+"basla"
 ],
 [
 "kat",
@@ -32,9 +82,203 @@
 7
 ],
 [
-"olc",
-"sahne8",
-"const L=[];Z.group.updateMatrixWorld(true);Z.group.traverse(o=>{if(!o.isMesh||!o.visible)return;const m=[].concat(o.material)[0],n=o.isInstancedMesh?o.count:1;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const s=o.geometry.boundingSphere.radius,e=o.matrixWorld.elements;let k='';if(o.isInstancedMesh&&o.count){const M=new THREE.Matrix4();o.getMatrixAt(0,M);k=Array.from(M.elements).filter((_,i)=>[0,5,10,12,13,14].includes(i)).map(x=>+x.toFixed(1)).join()}if(n>20||s>6)L.push([o.name,o.geometry.type,n,+s.toFixed(1),m.type,m.color&&m.color.getHexString(),m.name,m.transparent?m.opacity:1,[e[0],e[5],e[10],e[12],e[13],e[14]].map(x=>+x.toFixed(1)).join(),k,Object.keys(o.userData).join()])});return L"
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat8_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat8_b"
+],
+[
+"canli"
+],
+[
+"kat",
+12,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat12_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat12_b"
+],
+[
+"canli"
+]
+]
+},
+"m24": {
+"ekran": "masa",
+"q": "mid",
+"sv": 45,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+24,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat24_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat24_b"
+],
+[
+"canli"
+],
+[
+"kat",
+44,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat44_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat44_b"
+],
+[
+"canli"
+]
+]
+},
+"i3": {
+"ekran": "ipad",
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+3,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat3_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat3_b"
+],
+[
+"canli"
+],
+[
+"kat",
+33,
+7
+],
+[
+"sanal"
+],
+[
+"adim",
+50
+],
+[
+"kare",
+"kat33_a"
+],
+[
+"ev",
+"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m){m=n;b=e;}}if(b)git(b.x+1,b.z+3);tam()"
+],
+[
+"adim",
+16
+],
+[
+"kare",
+"kat33_b"
+],
+[
+"canli"
 ]
 ]
 }
