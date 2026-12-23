@@ -684,6 +684,11 @@
 "kasaba"
 ],
 [
+"boy",
+1440,
+810
+],
+[
 "ev",
 "P.maxFloor=24;P.lvl=20;P.acts=2;P.lords={'0:5':{t:0},'1:10':{t:1}};calcStats();P.hp=ST.maxHp;P.gold=5e4;P.mats.demir=50;P.inv=[];for(let i=0;i<4;i++){const g=makeGear(20,2);g.unid=false;P.inv.push(g);}{const w=makeGear(20,2,'weapon')||P.eq.weapon;if(w&&w.slot==='weapon'){w.unid=false;P.eq.weapon=w;}}1"
 ],
@@ -814,6 +819,11 @@
 ],
 [
 "kasaba"
+],
+[
+"boy",
+1440,
+810
 ],
 [
 "ev",
@@ -949,6 +959,11 @@
 "kasaba"
 ],
 [
+"boy",
+1440,
+810
+],
+[
 "ev",
 "P.maxFloor=24;P.lvl=20;P.acts=2;P.lords={'0:5':{t:0},'1:10':{t:1}};calcStats();P.hp=ST.maxHp;P.gold=5e4;P.mats.demir=50;P.inv=[];for(let i=0;i<4;i++){const g=makeGear(20,2);g.unid=false;P.inv.push(g);}{const w=makeGear(20,2,'weapon')||P.eq.weapon;if(w&&w.slot==='weapon'){w.unid=false;P.eq.weapon=w;}}1"
 ],
@@ -1036,6 +1051,11 @@
 200
 ],
 [
+"boy",
+1440,
+810
+],
+[
 "sanal"
 ],
 [
@@ -1105,6 +1125,11 @@
 200
 ],
 [
+"boy",
+1440,
+810
+],
+[
 "sanal"
 ],
 [
@@ -1165,6 +1190,11 @@
 "en": 1440,
 "adimlar": [
 [
+"boy",
+1440,
+810
+],
+[
 "bekle",
 9000
 ],
@@ -1223,7 +1253,7 @@
 ]
 },
 "kapak1": {
-"ekran": "afis",
+"ekran": "genis",
 "dur": 600,
 "sv": 40,
 "adimlar": [
@@ -1325,10 +1355,12 @@
 "k8",
 1440
 ]
-]
+],
+"en": 1600,
+"kal": 90
 },
 "kapak2": {
-"ekran": "afis",
+"ekran": "genis",
 "dur": 600,
 "sv": 40,
 "adimlar": [
@@ -1431,6 +1463,8 @@
 1440
 ]
 ],
+"en": 1600,
+"kal": 90,
 "sinif": "cadi"
 },
 "kat1": {

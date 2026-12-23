@@ -38,7 +38,7 @@ return 1})()"""
 W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
-    c=b.new_context(viewport={'width':E[0],'height':E[1]},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block')
+    c=b.new_context(viewport={'width':E[0],'height':E[1]} if E[3] else {'width':960,'height':540},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block')
     eks=set()
     def yol(r):
         u=r.request.url
@@ -52,9 +52,11 @@ with sync_playwright() as p:
     ev=lambda s:pg.evaluate('s=>window.__ev(s)',s);fn=lambda s:ev('(()=>{'+s+'})()')
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
     n=0
+    def boy(w,h):
+        if not E[3]: pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(400)
     def sanal():
-        ev('window.__dur=1,1');pg.wait_for_timeout(500);ev(KUR);ev(LIB);ev('__vt=Math.max(performance.now0(),last||0)+50;last=__vt;try{HS=0;SLOW=0}catch(e){}1')
-    def canli(): ev('window.__dur=0;window.__vt=null;requestAnimationFrame(loop);1')
+        ev('window.__dur=1,1');pg.wait_for_timeout(500);ev(KUR);ev(LIB);boy(E[0],E[1]);ev('__vt=Math.max(performance.now0(),last||0)+50;last=__vt;try{HS=0;SLOW=0}catch(e){}1')
+    def canli(): boy(960,540);ev('window.__dur=0;window.__vt=null;requestAnimationFrame(loop);1')
     def bekleKat(s):
         pg.wait_for_function("()=>__ev(%s)&&%s"%(json.dumps(s),W),timeout=150000);pg.wait_for_timeout(S.get('dur',2500))
     for a in S['adimlar']:
@@ -74,6 +76,7 @@ with sync_playwright() as p:
             elif i=='sayfa': r=pg.evaluate(a[1]);print('SAYFA',json.dumps(r,ensure_ascii=False)[:1500],flush=True)
             elif i=='adim': ev(f"adim({a[1]},i=>{{{a[2] if len(a)>2 else 'temiz()'}}});1")
             elif i=='yeniden': pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?lang={S.get('dil','tr')}{a[1]}",wait_until='domcontentloaded',timeout=120000);pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
+            elif i=='boy': boy(*(a[1:] or E[:2]))
             elif i=='bekle': pg.wait_for_timeout(a[1])
             elif i=='sanal': sanal()
             elif i=='canli': canli()
