@@ -223,7 +223,7 @@
    ],
    [
     "ev",
-    "const e=Z.lord.e;P.x=e.x+.6;P.z=e.z+3.4;P.face=Math.PI;e.inv11=0;e.shieldT=0;e.hp=-5;"
+    "const e=Z.lord.e;P.x=e.x+1.9;P.z=e.z+.9;P.face=-2;e.inv11=0;e.shieldT=0;e.hp=-5;"
    ],
    [
     "adim",
@@ -274,8 +274,7 @@
     "s",
     "return [BAG971.S.err,P.bag971,Z.ground.length]"
    ]
-  ],
-  "kapali": 1
+  ]
  },
  "b6": {
   "ekran": "masa",
@@ -339,8 +338,7 @@
     "s",
     "return [BAG971.S.err,P.hp/ST.maxHp,!!BAG971.S.a]"
    ]
-  ],
-  "kapali": 1
+  ]
  },
  "s6": {
   "ekran": "tel",

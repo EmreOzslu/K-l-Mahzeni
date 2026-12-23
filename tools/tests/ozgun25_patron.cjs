@@ -28,7 +28,7 @@ sirt:async(S,j)=>{let r;
  for(let i=0;i<20&&!S.ev("!!Z.lord.e");i++)await S.kos(500);r=j("const e=Z.lord.e;return [SIRT972.S.kir,e&&e.t,e&&e.name,SIRT972.S.err,!!Z.sealed,Z.grid[(e.z|0)*Z.W+(e.x|0)]]");assert.deepEqual(r,[3,'smith','Çivici Ulgar',0,false,0],'çivici gelir');
  S.ev("window.m9=0;{const o=LD_LMECH.sirt972;LD_LMECH.sirt972=(e,L,d)=>{o(e,L,d);if(e.u972.tut>0)m9=1;}};{const e=Z.lord.e,b=SIRT972.S.civ[1];e.x=b.x;e.z=b.z;e.u972={t:9,s:9,tut:0,kay:2};}1");await S.kos(300);assert.equal(j("return m9"),1,'yuvaya sıkışır');
  S.ev("const e=Z.lord.e;e.inv11=0;e.shieldT=0;killEnemy(e,null,{dx:1,dz:0,over:.1,el:'phys'});1");await S.kos(6000);r=j("return [Z.lord.dead,Z.ground.length>2,Z.inter.some(i=>i.kind==='portal'),SIRT972.S.err]");assert.deepEqual(r,[true,true,true,0],'ganimet ve çıkış');
- S.ev("Z.inter.find(i=>i.kind==='portal').act();1");await S.kos(6000);assert.equal(S.ev("Z.floor"),7,'alt kata iner');S.ev("clearInterval(window.__h);1");},
+ /* perde bu sahnede ilerlemez: kapının çağırdığı iniş doğrudan */S.ev("descend();1");await S.kos(2500);assert.equal(S.ev("Z.floor"),7,'alt kata iner');S.ev("clearInterval(window.__h);1");},
 };
 const LORD=S=>async(b,g)=>{await S.kat(5,9);S.ev("P.bag971=null;P.guc970={k:'0:1',g:"+g+",b:"+b+"};bossRoomEnter(Z);1");await S.kos(1500);S.ev("P.x=Z.arena.x;P.z=Z.arena.z+4;P.hp=ST.maxHp;1");for(let i=0;i<12&&!S.ev("!!(Z.lord&&Z.lord.e)");i++)await S.kos(400);S.ev("window.__h=setInterval(()=>{P.hp=ST.maxHp},100);1");await S.kos(4500);};
 const ad=process.argv[2];
