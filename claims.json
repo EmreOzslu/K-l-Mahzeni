@@ -456,7 +456,9 @@
       "paths": [
         "src/js/x/952_akilli_etkilesim.js",
         "tools/tests/pol47_perf952.cjs",
-        "tools/tests/pol47_perf952_web.py"
+        "tools/tests/pol47_perf952_web.py",
+        "src/js/x/628_sanat.js",
+        "tools/tests/pol47_perf628_web.py"
       ]
     }
   },
