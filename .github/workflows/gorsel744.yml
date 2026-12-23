@@ -5,11 +5,12 @@ on:
 permissions:
   contents: read
 jobs:
-  hiz:
+  iz:
     strategy:
       fail-fast: false
       matrix:
-        t: [town, dun1, dun2]
+        v: [eski, geri]
+        c: [sovalye, avci]
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
@@ -17,11 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          pip install -q playwright pillow
+          pip install -q playwright
           python -m playwright install --with-deps chromium
       - run: |
-          export KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); T=${{ matrix.t }}; T=${T%[12]}
-          grep -n "TCPServer\|goto(\|for f in" tools/perf.py | cut -c1-200
-          sed -i 's/socketserver.TCPServer/socketserver.ThreadingTCPServer/;s#/index.html.)#/index.html'"'"',wait_until="domcontentloaded")#;s/for f in (.town.,.dun.)+/for f in ("'$T'",)+/' tools/perf.py
-          cp index.html /tmp/yeni.html; cp tools/geri_gecici.html /tmp/eski.html
-          for v in eski yeni yeni eski; do cp /tmp/$v.html index.html; echo "## $v"; timeout 170 python3 tools/perf.py > /tmp/o.txt 2>&1 || true; grep -E "✔|✘|Error" /tmp/o.txt | cut -c1-300; done
+          if [ ${{ matrix.v }} = eski ]; then git fetch -q --depth=1 origin ae59e75e1b20eee8d0e40396356908311c39c4a0 && git show FETCH_HEAD:index.html > index.html; else cp tools/geri_gecici.html index.html; fi
+          export KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); cd tools/tests && timeout 600 python3 -u _iz.py ${{ matrix.c }}
