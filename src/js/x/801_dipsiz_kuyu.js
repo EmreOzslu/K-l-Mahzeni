@@ -34,7 +34,7 @@ const KUYU801=(()=>{
   const t=new THREE.DataTexture(B,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=2;t.needsUpdate=true;return TX=t;
  }
  /* pus rengi yukarıda, dipteki kor: her diyarın kendi çifti (kapak resminin dili: soğuk pus, sıcak dip) */
- const RK={mahzen:[[.030,.044,.047],[.62,.17,.035]],bahce:[[.030,.046,.032],[.30,.36,.06]],buz:[[.052,.070,.082],[.10,.26,.42]],kor:[[.066,.030,.018],[.95,.24,.03]],bosluk:[[.040,.030,.052],[.34,.08,.46]],kasaba:[[.04,.045,.045],[.5,.16,.04]]};
+ const RK={mahzen:[[.0165,.0265,.0295],[.62,.17,.035]],bahce:[[.0185,.0265,.0205],[.42,.30,.06]],buz:[[.034,.047,.056],[.10,.26,.42]],kor:[[.044,.021,.013],[.95,.24,.03]],bosluk:[[.027,.020,.036],[.34,.08,.46]],kasaba:[[.02,.026,.028],[.5,.16,.04]]};
  const U={t:{value:0},nf:{value:0},pus:{value:new THREE.Vector3()},dip:{value:new THREE.Vector3()},mz:{value:new THREE.Vector4()},tx:{value:null},al:G671.al,ao:G671.ao,ac:{value:1},dv:{value:new THREE.Vector4()},dk:{value:new THREE.Vector4()},gz:{value:new THREE.Vector4()}};
  const ORT=`uniform float t,nf,ac;uniform vec3 pus,dip;uniform vec4 mz,ao,dv,dk,gz;uniform sampler2D tx,al;varying vec3 vW;
 vec3 hava(float h){return pus*(1.15-.55*smoothstep(8.,75.,-h))*(1.+.35*nf);}
@@ -74,10 +74,10 @@ float hs(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q
 void main(){float d=vE.y,u=vE.x;vec2 b=vec2(u/.92,d/.46);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b),i=floor(b);
  float h=hs(i+vE.z*7.),hr=smoothstep(0.,.05,f.x)*smoothstep(1.,.95,f.x)*smoothstep(0.,.1,f.y)*smoothstep(1.,.9,f.y),lk=texture2D(tx,vec2(u,d)*.07).a;
  float x=mod(u+vE.z*3.,7.)-3.5,ks=3.1+(1.-sqrt(max(0.,1.-x*x/5.3)))*2.3,ic=step(abs(x),2.3)*smoothstep(ks-.06,ks+.06,d),ke=step(abs(x),2.75)*smoothstep(ks-.52,ks-.46,d)*(1.-ic);
- vec3 ta=vec3(.155,.142,.128)*(.5+.75*h)*mix(.3,1.,hr)*(.45+.9*lk);ta=mix(ta,vec3(.2,.185,.165)*(.7+.5*hs(vec2(floor(u*2.2),3.)))*(.6+.6*lk),ke*.8);
- float yan=vE.w>.5?.62:1.,is=exp(-d*.2);vec3 c=ta*(pus*7.+vec3(.55,.3,.14)*is*is*.9+dip*.10*smoothstep(2.,14.,d))*yan;
+ vec3 ta=vec3(.125,.122,.116)*(.5+.6*h)*mix(.3,1.,hr)*(.45+.9*lk);ta=mix(ta,vec3(.17,.162,.15)*(.7+.5*hs(vec2(floor(u*2.2),3.)))*(.6+.6*lk),ke*.8);
+ float yan=vE.w>.5?.62:1.,is=exp(-d*.2);vec3 c=ta*(pus*6.5+vec3(.20,.13,.07)*is*is+dip*.13*smoothstep(3.,15.,d))*yan;
  /* kemer içi: karanlık ve bazı gözlerde uzak bir fener */
- float pn=hs(vec2(floor((u+vE.z*3.)/7.),vE.z)),yi=exp(-(x*x*.5+(d-ks-1.5)*(d-ks-1.5)*.22));c=mix(c,pus*.35+vec3(.75,.27,.07)*yi*step(.62,pn)*.5*(.88+.12*sin(t*6.+pn*40.)),ic);
+ float pn=hs(vec2(floor((u+vE.z*3.)/7.),vE.z)),yi=exp(-(x*x*1.3+(d-5.2)*(d-5.2)*.8));c=mix(c,pus*.3+vec3(.62,.21,.05)*yi*step(.70,pn)*.16*(.88+.12*sin(t*6.+pn*40.)),ic);
  c=mix(c,hava(-d),1.-exp(-max(0.,d-1.2)*.085));float a=1.-smoothstep(9.,17.,d);
  gl_FragColor=vec4(c*ac,a);
 #include <tonemapping_fragment>
@@ -102,7 +102,7 @@ void main(){float d=vE.y,u=vE.x;vec2 b=vec2(u/.92,d/.46);b.x+=mod(floor(b.y),2.)
  }
  function gir(z){
   S.giz.length=0;if(S.g&&S.g.parent)S.g.parent.remove(S.g);S.g=null;if(!KG800.mahzen(z))return;
-  U.tx.value=plan();const p=RK[Object.keys(CEHRE678.PR).find(k=>CEHRE678.PR[k]===(z.pr678||CEHRE678.profil(z)))]||RK.mahzen;U.pus.value.fromArray(p[0]);U.dip.value.fromArray(p[1]);
+  U.tx.value=plan();const p=(z.act|0)===0&&(z.floor||9)<=5?RK.mahzen:RK[Object.keys(CEHRE678.PR).find(k=>CEHRE678.PR[k]===(z.pr678||CEHRE678.profil(z)))]||RK.mahzen;U.pus.value.fromArray(p[0]);U.dip.value.fromArray(p[1]);
   const g=new THREE.Group(),B=Math.max(z.W,z.H)+130,pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),kuyuMat());pl.scale.set(B,1,B);pl.position.set(z.W/2,-1.2,z.H/2);pl.renderOrder=60;pl.frustumCulled=false;pl.name='kuyu801';pl.userData.keep12=1;
   g.name='k801';g.userData.keep12=1;g.add(pl);const e=etek(z);if(e){e.userData.keep12=1;g.add(e);}
   z.group.add(g);S.g=g;gizle(z);

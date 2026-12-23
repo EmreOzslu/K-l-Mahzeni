@@ -54,12 +54,12 @@ const GOLGE802=(()=>{
  if(!off)KG800.ekle('son',`
  /* zemin ve dik yüzlerin alt yarısı: ışık payı kadar koyulur, başka ışık varsa gölge yumuşar */
  if(hy<.62&&fg<.55&&d800[4].w>0.){
-  float t8=.22,s8=0.;
+  float t8=.09,s8=0.;
   for(int i=0;i<4;i++){vec4 L=d800[4+i];if(L.w<=0.)continue;vec2 q=w6.xz-L.xz;float r=length(q);if(r>12.)continue;
    vec4 g=texture2D(g800,vec2(atan(q.y,q.x)*.15915494,(float(i)+.5)*.125));float e=L.w/(.7+r*r*(i==0?.10:.16)),n=g.r*16.,b=g.g*16.,u=g.a*64.;
    float w=g.r>.995?0.:smoothstep(n+.55,n+1.15,r)*(1.-smoothstep(u*.7,u+.4,r)),k=g.b*smoothstep(b-.05,b+.3,r)*(1.-smoothstep(max(b+.5,u*.45),max(b+1.4,u),r));
    t8+=e;s8+=e*max(w*.85,k);}
-  c6*=1.-.8*(s8/t8)*(1.-smoothstep(.25,.62,hy));}
+  c6*=1.-.88*(s8/t8)*(1.-smoothstep(.25,.62,hy));}
 `);
  return {S,on,duvar,satir};
 })();

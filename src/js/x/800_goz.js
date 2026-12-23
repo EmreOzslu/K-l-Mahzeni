@@ -26,7 +26,7 @@ ${P8.renk.join('\n')}
 }
 #endif
 `;
-   L.fragmentShader='uniform vec4 d800[24];uniform sampler2D g800;'+(KT?'uniform sampler2D k800;':'')+'\n'+o.replace('float b678=0.;','float b678=0.;\n'+P8.ust.join('\n')+'\n').replace(RENK,RENK+(P8.renk.length?w8:'')).replace(SON,' if(d800[0].x>0.){\n'+P8.son.join('\n')+'\n }\n'+SON);}
+   L.fragmentShader='uniform vec4 d800[24];uniform sampler2D g800;'+(KT?'#define KUL803\nuniform sampler2D k800;':'')+'\n'+o.replace('float b678=0.;','float b678=0.;\n'+P8.ust.join('\n')+'\n').replace(RENK,RENK+(P8.renk.length?w8:'')).replace(SON,' if(d800[0].x>0.){\n'+P8.son.join('\n')+'\n }\n'+SON);}
  }
  const v4=(i,x,y,z,w)=>{i*=4;D[i]=x;D[i+1]=y;D[i+2]=z;D[i+3]=w;};
  const S={t:0,err:{}};
