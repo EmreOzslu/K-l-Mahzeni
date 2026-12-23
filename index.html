@@ -27532,6 +27532,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(e){}
    preHit(e,s,C)          vuruş öncesi; C={m:çarpan,crit:zorla kritik,nocrit:kritiği kapat,add:düz ek hasar}
    hit(e,s,dmg,crit,o)    hasar verildikten sonra (dmg>0)
    hurt(dmg,src,el,kind)  oyuncuya hasar gelmeden; yeni dmg döndür (undefined = aynı). 0/negatif → hasar iptal
+   hurtSon(src,kayıp)     oyuncuya vuruş işlendikten sonra; kayıp = eksilen can + enerji kalkanı (0 olabilir)
    roll()                 başarılı takla sonrası
    skill(idx)             başarılı beceri sonrası
    preSkill(idx)          beceri denemesinden önce (başarısız da olabilir); postSkill(idx,r) her denemenin sonunda, r=sonuç
@@ -27558,7 +27559,7 @@ const ON={_:{},err:{},cf:0,
   if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
-{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}return _eh.call(this,src,dmg,el,kind);};}
+{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}const olc=P&&ON.has('hurtSon'),h=olc?P.hp+(P.es||0):0,r=_eh.call(this,src,dmg,el,kind);if(olc&&P)ON.emit('hurtSon',src,h-P.hp-(P.es||0));return r;};}
 {const _dr=doRoll;doRoll=function(){if(!ON.has('roll'))return _dr.apply(this,arguments);const ok=!(P.dead||P.roll>0||P.rollCd>0||(P.ail&&P.ail.frozen>0));const r=_dr.apply(this,arguments);if(ok&&P.roll>0)ON.emit('roll');return r;};}
 {const _us=useSkill;useSkill=function(idx){const H=ON._.preSkill;if(!(H&&H.length)){const r=_us.apply(this,arguments);if(r)ON.emit('skill',idx);return r;}
   ON.emit('preSkill',idx);let r;try{r=_us.apply(this,arguments);}finally{ON.emit('postSkill',idx,r);}if(r)ON.emit('skill',idx);return r;};}
@@ -85157,8 +85158,7 @@ const DVS770=(()=>{
  if(acik){
   /* 09b_hud %30 altında kendi kalp sesini 0,9 sn'de bir çalıyordu: iki kademe karışmasın, sürekli kalp yalnız kritikte */
   {const _s=sfx;sfx=function(k){if(k==='beat'&&!BEAT&&on('can770')&&S.lv&&HC.beat===.9)return;return _s.apply(this,arguments);};}
-  {const _e=enemyHitPlayer;enemyHitPlayer=function(src){const h=P?P.hp+(P.es||0):0,r=_e.apply(this,arguments);try{
-    if(P&&ST&&on('can770')&&MODE==='play'){const k=(h-P.hp-(P.es||0))/Math.max(1,ST.maxHp);if(k>.015)yon(src,k);}}catch(e){}return r;};}
+  ON.add('hurtSon',(src,d)=>{if(P&&ST&&on('can770')&&MODE==='play'){const k=d/Math.max(1,ST.maxHp);if(k>.015)yon(src,k);}},0,'yon770');
   XTICK.push(dt=>{if(!P||!Z||!ST||MODE!=='play')return;dolma(dt);uyari(dt);});
  }
  const v=new THREE.Vector3();
@@ -86807,7 +86807,7 @@ const SON807=(()=>{
  return {S,on,basla,bitir};
 })();
 /* gece paketinin programları bölge kartının altında derlenir: ilk kesikte ve ilk nefeste takılma olmaz */
-{const _s=switchZone;switchZone=function(){const r=_s.apply(this,arguments);try{if(Z&&KG800.mahzen(Z)&&P&&P.rig&&!LOW&&!KG800.off){KESIK806.isit();NEFES804.isit();if(typeof HATIRA811!=='undefined')HATIRA811.isit();if(typeof BOCEK812!=='undefined')BOCEK812.isit();if(typeof ADI815!=='undefined')ADI815.isit();if(typeof YAY814!=='undefined')YAY814.isit();}}catch(e){console.warn('807 ısıtma',e);}return r;};}
+{let z8=null;XTICK.push(()=>{if(Z===z8)return;z8=Z;try{if(Z&&KG800.mahzen(Z)&&P&&P.rig&&!LOW&&!KG800.off){KESIK806.isit();NEFES804.isit();if(typeof HATIRA811!=='undefined')HATIRA811.isit();if(typeof BOCEK812!=='undefined')BOCEK812.isit();if(typeof ADI815!=='undefined')ADI815.isit();if(typeof YAY814!=='undefined')YAY814.isit();}}catch(e){console.warn('807 ısıtma',e);}});}
 
 /* 810 · İniş: katlar arasındaki yükleme artık bekleme değil, iniş. Kafesin içindesin; kuyunun taş duvarları, kemerli pencereleri, zinciri ve şamdanları yukarı akar,
  aşağıdan kor vurur, fener sallanır. Kasabaya dönerken aynı kuyudan yukarı çıkarsın. Arada bir, karanlıkta iki göz seninle birlikte iner.

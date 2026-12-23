@@ -11,3 +11,4 @@
 **Kapatma** · `?c930=0`, `?c931=0`; efekt kapalıysa (`nf12`, FX13) ikisi de çizilmez; LOW'da savuruş izi ve ayak izi yok.
 **Test** · `python3 tools/tests/ad930.py [sinif|kapali]`.
 **Kalan risk** · Gerçek telefonda denenmedi. Partide yalnız kendi kahramanında görünür.
+**Kanca kapısı** · main'de iki sarmalayıcı fazlaydı (taban aşımı). 770 darbe yönü `ON.add('hurtSon')` oldu (yeni olay: vuruş işlendikten sonra, eksilen can + kalkan), 807 ısınması bölge değişince XTICK'te bir kez. Test: `ad807.py`.
