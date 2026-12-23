@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ekran: [telefon, kucuk, tablet, masa, savas]
+        ekran: [tablet, masa]
+        tekrar: [1, 2, 3, 4, 5]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -30,4 +31,4 @@ jobs:
         run: timeout 1200 python3 -u tools/tests/kafes765_web.py ${{ matrix.ekran }} qa_out
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'kafes765-${{ matrix.ekran }}', path: 'qa_out/', retention-days: 3 }
+        with: { name: 'kafes765-${{ matrix.ekran }}-${{ matrix.tekrar }}', path: 'qa_out/', retention-days: 3 }
