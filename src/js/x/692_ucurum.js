@@ -77,7 +77,7 @@ const UCURUM692=(()=>{
   S.d=ek(new THREE.Mesh(new THREE.PlaneGeometry(190,150),S.dip));S.d.renderOrder=3;S.d.rotation.x=-Math.PI/2;z.group.add(g);
   /* eski örtüler */ort(z,false);}
  /* eski boşluk örtüleri: maske (vm14), 34'ün düzlemi (vd34), çukur dibi */
- function ort(z,v){for(const o of z.group.children){const u=o.userData;if(u.vm14||u.vd34||(u.terFixed285&&o.isMesh&&!o.isInstancedMesh))o.visible=v;}}
+ function ort(z,v){for(const o of z.group.children){const u=o.userData;if(u.vm14||u.vd34||(u.terFixed285&&o.isMesh&&!o.isInstancedMesh&&o.position.y<-2&&o.geometry.type==='PlaneGeometry'))o.visible=v;}}/* yalnız dipteki düzlemler: 767'nin su, lav, korkuluk ve anıtları da aynı işareti taşır; hepsi gizlenince çift katlarda çukur boş, anıt görünmez kalıyordu */
  const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
  function sec(){ort(Z,false);S.px=P.x;S.pz=P.z;const n=[0,0,0],lim=FGOV.lv>=3?.5:FGOV.lv>=2?.75:1,ko=(i,o,sx,sy)=>{if(n[i]>=MAXK[i]*lim)return;q4.setFromAxisAngle(Y,o.r);m4.compose(v3.set(o.x,o.h,o.z),q4,s3.set(sx,sy,sy));const k=n[i]++,I=S.im[i];I.setMatrixAt(k,m4);const a=I.userData.iv.array;a[k*4]=o.k;a[k*4+1]=i===2?0:o.w;a[k*4+2]=i===1?1:0;};
   const kx=Z.kay972?U.kx.value:0;S.kpx=kx;const ic=o=>{const dx=Math.abs(o.x-P.x-kx),dz=o.z-P.z,u=20-o.h-dz*.55;return dz<9&&dz>-52&&dx<u*.68+7;};

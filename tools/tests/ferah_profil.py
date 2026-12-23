@@ -77,7 +77,7 @@ with sync_playwright() as p:
         return sure*1000/bol
     CL='sovalye';ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{CL}','QA',0),true);1");bekleKat("!!P?.rig&&MODE==='play'")
     ev("FGOV.grace=Infinity;ON.add('die',()=>true,9999,'qa');P.lvl=12;calcStats();P.atl7={};for(let i=0;i<20;i++)P.atl7[i]='katedral';1")
-    GRUP="""window.__grup=()=>{const G={},ad=o=>{let x=o;while(x){if(x.name&&!/^(Scene|scene|mesh|Mesh|Object|RootNode|node)/.test(x.name))return x.name.slice(0,34);x=x.parent;}return (o.isInstancedMesh?'inst:':'')+(o.material?.type||'')+':'+(o.geometry?.type||'')+(o.material?.transparent?':saydam':'');};
+    GRUP="""window.__grup=()=>{const G={},ad=o=>{let x=o;while(x){if(x.name&&!/^(Scene|scene|mesh|Mesh|Object|RootNode|node)/.test(x.name))return x.name.slice(0,22);x=x.parent;}return (o.isInstancedMesh?'inst:':'')+(o.material?.type||'')+':'+(o.geometry?.type||'')+(o.material?.transparent?':saydam':'');};
      scene.traverseVisible(o=>{if((o.isMesh||o.isPoints||o.isSprite||o.isLine)&&o.layers.test(camera.layers))(G[ad(o)]=G[ad(o)]||[]).push(o);});return G;};
     window.__ren=n=>{const g=renderer.getContext(),b=new Uint8Array(4),t=[];for(let i=0;i<n;i++){const a=performance.now0();render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);t.push(performance.now0()-a);}t.sort((a,b)=>a-b);return t[n>>1];};1"""
     for kat in AD.split(','):
@@ -86,7 +86,7 @@ with sync_playwright() as p:
             if kat: ev(f"enterFloor({kat},7);1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&{W}",timeout=170000)
             else: ev("goTown();1");pg.wait_for_function(f"()=>__ev(\"Z?.kind==='town'\")&&{W}",timeout=170000)
         try:
-            profil(gir,f'K{kat} GİRİŞ',ust=40);pg.wait_for_timeout(2500);sanal();ev("adim(20,()=>{temiz();tam()});1")
+            profil(gir,f'K{kat} GİRİŞ',ust=40);print('EVRE',kat,json.dumps(ev("(()=>{const S=AKICI754.S;return [S.toplam,S.asama,S.inen,S.istek]})()")),flush=True);pg.wait_for_timeout(1500);sanal();ev("adim(20,()=>{temiz();tam()});1")
             for d in ('boş','savaş'):
                 if d=='savaş':
                     if not kat: break
@@ -95,10 +95,11 @@ with sync_playwright() as p:
                 profil(lambda:ev("adim(150,()=>{if(!(__vt%5|0)){}P.hp=ST.maxHp;});1"),f'K{kat} KARE {d}',150)
                 ev("temiz();1")
                 print('CIZIM',kat,d,json.dumps(ev("(()=>{let c=0,t=0;const r=renderer.render,I=renderer.info,a=I.autoReset;I.autoReset=false;I.reset();render();const o=[I.render.calls,I.render.triangles,I.memory.geometries,I.memory.textures,I.programs.length,scene.children.length,XTICK.length,Z.enemies.length];I.autoReset=a;return o})()")),flush=True)
-                profil(lambda:ev("for(let i=0;i<8;i++)render();1"),f'K{kat} ÇİZ {d}',8,16)
-                ev(GRUP);print('RENDER ms',kat,d,ev("__ren(9)"),ev("__ren(9)"),flush=True)
+                if os.getenv('KM_HIZ'): print('RENDER ms',kat,d,ev(GRUP) and ev('__ren(5)'),flush=True);continue
+                profil(lambda:ev("for(let i=0;i<4;i++)render();1"),f'K{kat} ÇİZ {d}',4,16)
+                ev(GRUP);print('RENDER ms',kat,d,ev("__ren(3)"),ev("__ren(3)"),flush=True)
                 print('GRUP',kat,d,json.dumps(ev("""(()=>{const G=__grup(),K=Object.entries(G).map(([k,L])=>[k,L.length,L.reduce((s,o)=>s+(o.geometry?((o.geometry.index?.count||o.geometry.attributes.position?.count||0)/3*(o.isInstancedMesh?o.count:o.geometry.isInstancedBufferGeometry?Math.min(o.geometry.instanceCount,1e4):1)):0),0)|0]);
-                  const B=__ren(7),A=K.sort((a,b)=>b[1]*400+b[2]-a[1]*400-a[2]).slice(0,34).map(k=>{for(const o of G[k[0]]){o.__v=o.layers.mask;o.layers.mask=0;}const t=__ren(3);for(const o of G[k[0]])o.layers.mask=o.__v;return [k[0],k[1],k[2],+(B-t).toFixed(1)]});return [B,A.sort((a,b)=>b[3]-a[3])]})()"""),ensure_ascii=False),flush=True)
+                  const B=__ren(3),A=K.sort((a,b)=>b[1]*400+b[2]-a[1]*400-a[2]).slice(0,22).map(k=>{for(const o of G[k[0]]){o.__v=o.layers.mask;o.layers.mask=0;}const t=__ren(1);for(const o of G[k[0]])o.layers.mask=o.__v;return [k[0],k[1],k[2],+(B-t).toFixed(1)]});return [B,A.sort((a,b)=>b[3]-a[3])]})()"""),ensure_ascii=False),flush=True)
             canli();pg.wait_for_timeout(300)
         except Exception as e: print('✘',kat,str(e)[:900],flush=True);canli()
     # sızıntı: aynı iki kat arasında gidip gel
