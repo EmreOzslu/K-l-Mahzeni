@@ -41,13 +41,15 @@ gl_FragColor=vec4(c,a);}`;
  function want(){const z=Z;if(!z)return '';if(z.kind==='town'){if(S.z!==z){S.z=z;S.town=pickTown();}return S.town;}
   S.z=z;if(z.kind!=='dungeon'||z.boss&&z.bossE&&!z.wx)return '';const k=z.wx&&z.wx.k;if(k==='yagmur')return z.ff%5===0?'firtina':'yagmur';if(k==='kar')return 'kar';
   if(z.act===3)return 'kul';return '';}
- function apply(k){S.k=k;const m=MODE[k];if(!m){S.obj.visible=S.pts.visible=false;return;}const U=S.u;U.spd.value=m.spd;U.len.value=m.len||0;U.col.value.set(m.col[0],m.col[1],m.col[2]);
+ /* çakış yarım kalırsa (hava ya da kat değişti) perde ekranda asılı kalıyordu: grileşme */
+ function sondur(){S.fl=0;if(S.el){S.el.style.opacity='0';S.el.style.display='none';}}
+ function apply(k){S.k=k;sondur();const m=MODE[k];if(!m){S.obj.visible=S.pts.visible=false;return;}const U=S.u;U.spd.value=m.spd;U.len.value=m.len||0;U.col.value.set(m.col[0],m.col[1],m.col[2]);
   U.op.value=m.op;U.wind.value.set(m.w[0],m.w[1]);U.sz.value=m.sz||.1;U.md.value=m.md||0;S.obj.visible=m.t==='r';S.pts.visible=m.t==='p';S.nx=4+Math.random()*6;}
  function dens(){const half=(typeof FGOV!=='undefined'&&FGOV.lv>=3)||MOBILE;const f=half?.5:1;S.obj.geometry.setDrawRange(0,Math.floor(NR*f)*2);S.pts.geometry.setDrawRange(0,Math.floor(NP*f));S.n=f;}
  function flash(dt){const m=MODE[S.k];if(!m||!m.sim&&S.k!=='yagmur')return;S.nx-=dt;
   if(S.nx<=0){S.nx=(m.sim?5:9)+Math.random()*(m.sim?8:14);S.fl=.42;const big=Math.random()<.5;setTimeout(()=>{try{sfx(big?'boom':'roar');}catch(e){}},500+Math.random()*1100);}
   if(S.fl>0){S.fl-=dt;const t=S.fl,o=t>.34?.3:t>.28?.03:t>.2?.18:Math.max(0,t*.5);S.el.style.display='block';S.el.style.opacity=o.toFixed(3);if(S.fl<=0){S.el.style.opacity='0';S.el.style.display='none';}}}
- if(!off)XTICK.push(dt=>{try{if(!on()){if(S.obj&&(S.obj.visible||S.pts.visible)){S.obj.visible=S.pts.visible=false;S.k='';}return;}
+ if(!off)XTICK.push(dt=>{try{if(!on()){if(S.fl>0)sondur();if(S.obj&&(S.obj.visible||S.pts.visible)){S.obj.visible=S.pts.visible=false;S.k='';}return;}
   mk();const w=S.force||want(),k=MODE[w]?w:'';if(k!==S.k){apply(k);dens();}if(!S.k)return;
   const U=S.u;U.T.value=(U.T.value+dt)%1000;U.C.value.set(P.x,0,P.z);flash(dt);}catch(e){if(++S.err<3)console.warn('gok902',e);}});
  if(!off){const _sh=setHTML;setHTML=function(){let h=_sh.apply(this,arguments);try{const T=typeof t27==='function'?t27:(a,b)=>a;
