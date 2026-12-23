@@ -76,7 +76,7 @@ if SAHNE=='arena':
         for i in range(9): ev("adim(14,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=2;});1");K.append((f'{(i+1)*.46:.1f}',kare()))
         levha('c'+ad,K);tek('s'+ad);print('ARENA',fn("return[Z.arena.r,ARN838.S.katman.map(k=>[k.s,k.H.length,k.M.length,k.P.length,+k.t.toFixed(1)]),blocked(P.x,P.z,.3),Z.bossE&&blocked(Z.bossE.x,Z.bossE.z,.3)]"),flush=True)
     fn("const e=Z.bossE;e.hp=0;killEnemy(e,null,{dx:0,dz:1,over:0,el:'phys'});return 1");K=[]
-    for i in range(6): ev("adim(14,()=>{temiz();tam();});1");K.append((f'{(i+1)*.46:.1f}',kare()))
+    for i in range(9): ev("adim(14,()=>{temiz();tam();});1");K.append((f'{(i+1)*.46:.1f}',kare()))
     levha('son',K);print('SON',fn("return[Z.arena.r,ARN838.S.katman.length,Z.grid[Math.floor(Z.arena.z)*Z.W+Math.floor(Z.arena.x+Z.arena.r-1.5)],Z.inter.map(i=>[i.kind,i.pk,i.x|0,i.z|0])]"),flush=True)
 if SAHNE=='kirilim':
     # aynı işte katman katman: kapatılan parçanın çizim süresine etkisi

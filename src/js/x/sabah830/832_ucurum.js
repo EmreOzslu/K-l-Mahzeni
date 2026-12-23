@@ -4,7 +4,7 @@
 const UCR832=(()=>{
  const AK=SB830.acik(832),{mat}=SB830,DIP=-15,VS='varying vec3 w;varying vec2 g;uniform vec2 boy;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}';
  const U={t:SB830.zaman,n:{value:null},dip:{value:new THREE.Color()},koyu:{value:new THREE.Color()},sis:{value:new THREE.Color()},kiv:{value:new THREE.Color()},pl:{value:new THREE.Vector2()},gz:{value:new THREE.Vector4(0,0,0,0)},boy:{value:new THREE.Vector2(1,1)}};
- let mDip=null,mSis=null,mKiv=null,etekG=null,sutunG=null,kopruG=null,halkaG=null,tasM=null,demirM=null;
+ let mDip=null,mSis=null,mKiv=null,mKaya=null,mKayaV=null,etekG=null,sutunG=null,kopruG=null,halkaG=null,tasM=null,demirM=null;
  function malzeme(){if(mDip)return;U.n.value=SB830.gurultu();
   /* dip: üç hızda akan sırt gürültüsü; koyu kabuk arasında kor damarları. gz: dipteki devin gözü (839) */
   mDip=new THREE.ShaderMaterial({uniforms:U,depthWrite:true,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,koyu,sis;uniform vec2 pl;varying vec3 w;
@@ -19,20 +19,36 @@ const UCR832=(()=>{
 }`});
   SB830.boya(mDip);mSis=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,sis;uniform vec2 pl;varying vec3 w;
    void main(){vec2 q=w.xz;float a=texture2D(n,q*.017+vec2(t*.0045,t*.002)).r,b=texture2D(n,q*.041+vec2(-t*.006,t*.0035)).g;float d=smoothstep(.42,.95,a*.7+b*.45);
-    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,dip*.42,smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.5);
+    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,dip*.42,smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.6);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
+  /* kaya, sütun, kemer, zincir: tek ucuz gölgelendirici. Dipten kor, üstten soğuk hava, oyuncunun meşalesi yakınsa sıcak kenar; ışık döngüsü ve doku bombalama yok */
+  mKaya=SB830.boya(new THREE.ShaderMaterial({uniforms:U,fog:false,vertexShader:`varying vec3 w,k,c;void main(){vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;k=mat3(modelMatrix)*mat3(instanceMatrix)*normal;c=vec3(1.);
+#ifdef USE_COLOR
+ c*=color;
+#endif
+#ifdef USE_INSTANCING_COLOR
+ c*=instanceColor;
+#endif
+ gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`uniform sampler2D n;uniform vec3 dip,sis;uniform vec4 gz;varying vec3 w,k,c;
+   void main(){vec3 N=normalize(k);vec2 q=abs(N.y)>.6?w.xz:vec2(w.x+w.z,w.y*1.3);vec4 a=texture2D(n,q*.105),b=texture2D(n,q*.43);float dz=smoothstep(.0,.16,abs(fract(w.y*.85+a.r*.55)-.5));vec3 t=c*vec3(.205,.182,.162)*(.35+.6*a.g+.55*b.r)*(.45+.55*dz)*(1.-.5*smoothstep(.72,.98,b.b));
+    float h=clamp(-w.y/13.,0.,1.),alt=.5-.5*N.y;vec3 l=dip*(alt*(.10+1.5*h)+.10*h)+vec3(.115,.135,.175)*(.35+.65*(1.-h))*(.55+.45*N.y+.25*N.z);
+    vec3 d=vec3(gz.x,1.6,gz.y)-w;float m=dot(d,d);l+=vec3(1.,.58,.30)*(max(0.,dot(N,normalize(d)))+.12)*1.9/(1.+m*.055);vec3 o=t*l*2.2;o=mix(o,sis*.8+dip*.05,smoothstep(.5,1.1,h)*.7);gl_FragColor=vec4(o,1.);
+#include <tonemapping_fragment>
+#include <encodings_fragment>
+}`}));
   /* kıvılcım: konum köşe gölgelendiricisinde; dipten yükselir, zeminin altındayken taş örter */
   mKiv=new THREE.ShaderMaterial({uniforms:Object.assign({o:PA.mat.uniforms.scale},U),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`attribute vec4 a;uniform float t,o;uniform vec2 pl;varying float v;
    void main(){float h=fract(a.y+t*(.018+.03*a.w));vec3 p=vec3(0.);p.xz=mod(a.xz*44.-pl+vec2(sin(t*.4+a.w*40.),cos(t*.31+a.w*23.))*1.4*h,44.)-22.+pl;p.y=mix(-13.,4.2,h);
     v=smoothstep(0.,.12,h)*(1.-smoothstep(.72,1.,h))*(.55+.45*sin(t*(5.+a.w*7.)+a.w*50.));vec4 m=viewMatrix*vec4(p,1.);gl_PointSize=(.022+.034*a.w*a.w)*o/-m.z;gl_Position=projectionMatrix*m;}`,
    fragmentShader:'uniform vec3 kiv;varying float v;void main(){float r=length(gl_PointCoord-.5)*2.;float c=pow(max(0.,1.-r),1.6)*v;if(c<.02)discard;gl_FragColor=vec4(mix(kiv,vec3(1.,.9,.7),c*.5),c);}'});}
  /* asılı kaya eteği: üstü hücre kadar, altı daralan ve kırılan taş (üç kat halka) */
- function etekGeo(){if(etekG)return etekG;const r=SB830.rasgele(831),K=[[0,1,0],[-.16,1.06,.02],[-.38,.94,.06],[-.66,.66,.12],[-.88,.34,.16],[-1,.06,.05]],B=10,V=[],I=[];
+ function etekGeo(){if(etekG)return etekG;const r=SB830.rasgele(831),K=[[0,1,0],[-.18,1.05,.03],[-.42,1.02,.09],[-.68,.88,.16],[-.88,.62,.24],[-1,.26,.12]],B=10,V=[],I=[];
   K.forEach(([y,s,j])=>{for(let i=0;i<B;i++){const a=(i+.5)/B*Math.PI*2,q=Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a))),kr=s*.5/(y>-.2?q:Math.pow(q,.4))+(r()-.5)*j*1.2;V.push(Math.cos(a)*kr,y+(y<0&&y>-1?(r()-.5)*j*.7:0),Math.sin(a)*kr);}});
   for(let k=0;k<K.length-1;k++)for(let i=0;i<B;i++){const a=k*B+i,b=k*B+(i+1)%B,c=a+B,d=b+B;I.push(a,b,c,b,d,c);}
   let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setIndex(I);g=g.toNonIndexed();g.computeVertexNormals();g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count*2),2));g.computeBoundingSphere();return etekG=g;}
+ const kaya=()=>{malzeme();return mKaya;};
  /* dev sütun: kaide, yivli gövde, başlık, kırık tepe */
  function sutunGeo(){if(sutunG)return sutunG;const Y=new SB830.Yigin(),c=new THREE.CylinderGeometry(1,1,1,8,1),b=new THREE.BoxGeometry(1,1,1),T=0xffffff,D=0xb8b0a8;
   Y.ekle(b,mat(0,-.02,0,1.9,.5,1.9),D);Y.ekle(b,mat(0,-.45,0,1.6,.4,1.6),T);Y.ekle(c,mat(0,-.8,0,.92,.35,.92),D);Y.ekle(c,mat(0,-6.9,0,.7,12,.7),T);
@@ -49,15 +65,15 @@ const UCR832=(()=>{
   const ac=(x,y)=>{const c=x<0||y<0||x>=W||y>=H?1:g[y*W+x];return c===0||c===2;},yakin=(x,y,n)=>{for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(ac(x+a,y+b))return true;return false;};
   const E=[],kenar=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(ac(x,y)||!yakin(x,y,1))continue;if(!yakin(x-1,y,1)||!yakin(x+1,y,1)||!yakin(x,y-1,1)||!yakin(x,y+1,1)){E.push([x,y]);if(!ac(x,y+1)&&!yakin(x,y+1,1))kenar.push([x,y]);}}
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),v=new THREE.Vector3(),c=new THREE.Color(),up=new THREE.Vector3(0,1,0);
-  if(E.length){const im=new THREE.InstancedMesh(etekGeo(),M.wall,E.length);im.name='etek832';im.userData.fine12=1;E.forEach(([x,y],i)=>{const h=3.2+Math.pow(hash2(x>>1,y>>1,z.id+3),1.6)*8+r()*1.6;v.set(x+.5,.02,y+.5);q.setFromAxisAngle(up,(r()*4|0)*Math.PI/2);s.set(1.03+r()*.1,h,1.03+r()*.1);m4.compose(v,q,s);im.setMatrixAt(i,m4);const b=.42+r()*.2;c.setRGB(b,b*.97,b*.95);im.setColorAt(i,c);});z.group.add(im);}
+  if(E.length){const im=new THREE.InstancedMesh(etekGeo(),mKaya,E.length);im.name='etek832';im.renderOrder=40;im.userData.fine12=1;E.forEach(([x,y],i)=>{const h=3.4+Math.pow(hash2(x>>2,y>>2,z.id+3),1.5)*5.5+hash2(x>>1,y>>1,z.id+5)*2.6+r()*.9;v.set(x+.5,.02,y+.5);q.setFromAxisAngle(up,(r()*4|0)*Math.PI/2);s.set(1.08+r()*.16,h,1.08+r()*.16);m4.compose(v,q,s);im.setMatrixAt(i,m4);const b=.42+r()*.2;c.setRGB(b,b*.97,b*.95);im.setColorAt(i,c);});z.group.add(im);}
   const zemin=(m,y,ad,ro)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(W+90,H+90),m);o.name=ad;o.rotation.x=-Math.PI/2;o.position.set(W/2,y,H/2);o.matrixAutoUpdate=false;o.updateMatrix();o.renderOrder=ro;z.group.add(o);return o;};
-  zemin(mDip,DIP,'dip832',60);/* saydamsızların en sonunda: zeminin örttüğü yerde gölgelendirici hiç çalışmaz */zemin(mSis,-6.2,'sis832',1);zemin(mSis,-10.5,'sis832b',0);
+  zemin(mDip,DIP,'dip832',60);/* saydamsızların en sonunda: zeminin örttüğü yerde gölgelendirici hiç çalışmaz */zemin(mSis,-6.2,'sis832',1);
   /* sütunlar ve kemerler: açık alana en az 3 hücre uzak boşlukta */
-  if(!tasM){tasM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x4c4138,shininess:4,specular:0x0a0a0a});demirM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x5a4c40,shininess:30,specular:0x3a3028});}
+  if(!tasM){tasM=mKaya.clone();tasM.uniforms=U;tasM.vertexColors=true;SB830.boya(tasM);demirM=tasM;}
   const bos=[];for(let y=-6;y<H+6;y+=2)for(let x=-6;x<W+6;x+=2)if(!yakin(x,y,3))bos.push([x+r(),y+r()]);
   const SU=[],KO=[];for(let t=0;t<bos.length*2&&SU.length<46;t++){const b=bos[Math.floor(r()*bos.length)];if(SU.some(o=>Math.hypot(o[0]-b[0],o[1]-b[1])<5.2))continue;SU.push([b[0],b[1],-1.1-r()*6.2,.85+r()*.75]);}
   for(let i=0;i<SU.length&&KO.length<14;i++)for(let j=i+1;j<SU.length;j++){const a=SU[i],b=SU[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<11&&d>5&&Math.abs(a[2]-b[2])<1.8&&r()<.55){let ok=true;for(let k=.2;k<.9;k+=.2)if(yakin(Math.floor(lerp(a[0],b[0],k)),Math.floor(lerp(a[1],b[1],k)),1))ok=false;if(ok){KO.push([a,b,d]);break;}}}
-  const inst=(geo,m,n,ad)=>{const im=new THREE.InstancedMesh(geo,m,Math.max(1,n));im.name=ad;im.count=n;im.userData.fine12=1;z.group.add(im);return im;};
+  const inst=(geo,m,n,ad)=>{const im=new THREE.InstancedMesh(geo,m,Math.max(1,n));im.name=ad;im.count=n;im.renderOrder=41;im.userData.fine12=1;z.group.add(im);return im;};
   if(SU.length){const im=inst(sutunGeo(),tasM,SU.length,'sutun832');SU.forEach(([x,y,h,k],i)=>{v.set(x,h,y);q.setFromEuler(new THREE.Euler((r()-.5)*.09,r()*3,(r()-.5)*.09));s.set(k,1.1,k);m4.compose(v,q,s);im.setMatrixAt(i,m4);const b=.7+r()*.4;c.setRGB(b,b,b);im.setColorAt(i,c);});}
   if(KO.length){const im=inst(kopruGeo(),tasM,KO.length,'kemer832');KO.forEach(([a,b,d],i)=>{v.set((a[0]+b[0])/2,Math.min(a[2],b[2])-.1,(a[1]+b[1])/2);q.setFromAxisAngle(up,-Math.atan2(b[1]-a[1],b[0]-a[0]));s.set(d,4.2,1.1);m4.compose(v,q,s);im.setMatrixAt(i,m4);c.setRGB(.85,.85,.85);im.setColorAt(i,c);});}
   /* zincirler: kuzey ve yan dış duvarlardan karanlığa iner */
@@ -69,6 +85,6 @@ const UCR832=(()=>{
  if(AK){const _bt=buildTiles;buildTiles=function(z){const x=_bt.apply(this,arguments);try{kur(z);}catch(e){console.warn('832',e);}return x;};
   const _sz=switchZone;switchZone=function(z){const x=_sz.apply(this,arguments);try{if(z&&z.uc832)renk(z);}catch(e){console.warn('832',e);}return x;};
   /* 34'ün y −2,4 düzlemi ve 671'in çizgi sütunları uçurumun üstünü örter: ilk saniyelerde sonradan eklenirler, bulununca gizlenir */
-  let tz=null,tn=0,tt=0;XTICK.push(dt=>{if(!Z||!Z.uc832)return;U.pl.value.set(cam.x,cam.z);if(tz!==Z){tz=Z;tn=14;tt=0;}if(tn>0&&(tt-=dt)<=0){tt=.25;tn--;for(const o of Z.group.children)if(o.visible&&(o.userData.vd34||o.userData.vm14||o.userData.terFixed285&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.position.y<-2||o.name==='bosluk671'))o.visible=false;}});}
- return{U,DIP,kur,etek:etekGeo};
+  let tz=null,tn=0,tt=0;XTICK.push(dt=>{if(!Z||!Z.uc832)return;U.pl.value.set(cam.x,cam.z);U.gz.value.set(P.x,P.z,0,0);if(tz!==Z){tz=Z;tn=14;tt=0;}if(tn>0&&(tt-=dt)<=0){tt=.25;tn--;for(const o of Z.group.children)if(o.visible&&(o.userData.vd34||o.userData.vm14||o.userData.terFixed285&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.position.y<-2||o.name==='bosluk671'))o.visible=false;}});}
+ return{U,DIP,kur,etek:etekGeo,kaya};
 })();
