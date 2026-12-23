@@ -35,6 +35,9 @@ const suites = [
   game + 'perf45_flow_cache.cjs',
   game + 'perf45_audio_queue.cjs',
   game + 'perf45_menu_background.cjs',
+  game + 'pol45_combat_transition.cjs',
+  game + 'pol45_session.cjs',
+  game + 'pol45_world.cjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };

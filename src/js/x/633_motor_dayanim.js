@@ -32,6 +32,9 @@ function mdSupur633(){if(typeof FPS17==='undefined'||!FPS17||!FPS17.rigs)return;
 if(typeof clearTransient==='function'){const _ct=clearTransient;clearTransient=function(){
  const owned=new Set(),scan=root=>{if(!root||root.parent!==scene)return;root.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:[o.material])if(m&&m.__in5===0&&Object.prototype.hasOwnProperty.call(m,'dispose'))owned.add(m);});};
  for(const p of PROJ)scan(p.m);for(const f of fxl)scan(f.mesh);for(const o of P?.orbits||[])for(const m of o.meshes||[])scan(m);
+ // Bölgeye ait bekleyen salım/portal/binek kanalı eski sahneye aittir. Harcanmış bedel ve bekleme süreleri değişmez.
+ const oyuncu=P,ucus=oyuncu?.leap;if(oyuncu){oyuncu.pend=null;oyuncu.tpCast=0;oyuncu.tpBack=0;oyuncu.mountCast=0;
+  if(ucus&&!oyuncu.riding&&oyuncu.rig?.root)oyuncu.rig.root.position.y=0;}
  const r=_ct.apply(this,arguments);if(owned.size){
   // Canlı/park edilmiş sahnelerce hâlâ kullanılan malzeme varsa havuza girmez.
   const keep=new Set([scene,TOWN?.group,DZ?.group,Z?.group]);

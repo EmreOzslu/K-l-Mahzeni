@@ -1,10 +1,36 @@
 /* ================= GAMEPAD (DualShock 4 / standard mapping) ================= */
 const PAD={on:false,prev:[],idx:-1,focus:-1,aimT:0};
-function padGet(){const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs)if(g&&g.connected&&g.mapping==='standard')return g;for(const g of gs)if(g&&g.connected)return g;return null;}
+function padRead11(){try{const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs)if(g&&g.connected&&g.mapping==='standard')return g;for(const g of gs)if(g&&g.connected)return g;}catch(_){}return null;}
+const padSlots11=[0,2,3,5,7],padKeys11=['Space','Digit1','Digit2','Digit3','Digit4'];
+function padHeld11(i){return !!(PAD.active&&(i===0?PAD.cross:PAD.prev[padSlots11[i]]));}
+// Clear only controller-owned input; a live keyboard or touch is independent.
+function padGameplayRelease11(){
+ if(INP.pad){INP.pad=null;if(!INP.joy){INP.mv.x=0;INP.mv.z=0;}}
+ if(INP.padAim){INP.padAim=false;INP.mAim=false;}
+ for(let i=0;i<5;i++)if(padHeld11(i))INP.hold[i]=!!INP.keys?.[padKeys11[i]];
+ PAD.cross=false;
+}
+function padRelease11(){
+ padGameplayRelease11();PAD.active=false;PAD.prev=[];PAD.rel10=PAD.rel14=false;PAD.nav=0;PAD.resume=true;
+ // A missing release is cancellation, never a short Start / L3 / menu action.
+ try{PST.h=PST.done=0;}catch(_){}
+ try{if(VC.on){VC.on=false;INP.mDown=INP.rDown=INP.forceAtk=false;}VC.h={};VC.hov=null;$('#vcur')?.classList.remove('on','dn','arm');}catch(_){}
+}
+function padGet(){const g=padRead11();
+ if(!g){if(PAD.idx>=0||PAD.active){padRelease11();PAD.idx=-1;PAD.id=null;}return null;}
+ if(PAD.idx>=0&&(PAD.idx!==g.index||PAD.id!==g.id))padRelease11();
+ PAD.idx=Number.isInteger(g.index)?g.index:-1;PAD.id=g.id;
+ if(PAD.resume){if(document.hidden||g.buttons.some(b=>b&&(b.pressed||b.value>.5))||g.axes.some(a=>Math.abs(a)>=.16))return null;PAD.resume=false;}
+ return g;
+}
 function rumble(strong,weak,ms){const g=padGet();if(!g||SET.rumble===false)return;try{const a=g.vibrationActuator;if(a&&a.playEffect&&!PAD.noHap)a.playEffect('dual-rumble',{startDelay:0,duration:ms||80,strongMagnitude:clamp(strong,0,1),weakMagnitude:clamp(weak,0,1)}).catch(()=>{PAD.noHap=1;});
  else if(g.hapticActuators&&g.hapticActuators[0]&&!PAD.noHap){const r=g.hapticActuators[0].pulse(Math.max(strong,weak),ms||80);if(r&&r.catch)r.catch(()=>{PAD.noHap=1;});}}catch(e){PAD.noHap=1;}}
 addEventListener('gamepadconnected',e=>{PAD.on=true;auInit();setPadGlyphs(true);msg('Kumanda bağlandı: '+esc((e.gamepad.id||'').split('(')[0].slice(0,40)));rumble(.6,.6,250);});
-addEventListener('gamepaddisconnected',()=>{PAD.on=!!padGet();if(!PAD.on){setPadGlyphs(false);msg('Kumanda ayrıldı');}});
+addEventListener('gamepaddisconnected',e=>{
+ // Read the browser directly: later wrappers may still cache this frame's pad.
+ if(PAD.idx===e.gamepad?.index||PAD.active&&!padRead11()){padRelease11();PAD.idx=-1;PAD.id=null;}
+ PAD.on=!!padRead11();if(!PAD.on){setPadGlyphs(false);msg('Kumanda ayrıldı');}
+});
 function setPadGlyphs(on){PAD.glyph=on;if(typeof hudLayout==='function')hudLayout();else if(typeof refreshSkillBtns==='function'&&P)refreshSkillBtns();}
 function focusables(){if(PANEL)return $$('#panel button:not([disabled]),#panel [data-node]');for(const id of ['#boonO','#deadO','#createO','#startO'])if(!$(id).classList.contains('hide'))return $$(id+' button:not([disabled]):not(.hide)');return[];}
 function focusables(){const sel='button:not([disabled]):not(.hide),[data-node],.ic5[data-i],.ic5[data-eq]';let L;if(BOON_OPEN)L=$$('#boonO button');else if(PANEL)L=$$('#panel '+sel.split(',').join(',#panel '));else{L=[];for(const id of ['#deadO','#createO','#startO'])if(!$(id).classList.contains('hide')){L=$$(id+' button:not([disabled]):not(.hide)');break;}}
@@ -22,17 +48,20 @@ function padDir(dx,dy){const L=focusables();if(!L.length)return;if(!PFE||!L.incl
 function padBar(b){let el=$('#padbar');if(!el){el=document.createElement('div');el.id='padbar';document.body.appendChild(el);}el.classList.remove('on');return;
  const it=SEL&&SEL.it;let acts=['<span><b>✕</b>Seç</span>'];if(PANEL==='inv'){if(b&&b.dataset.i!=null&&it){acts.push('<span><b>□</b>'+(it.kind==='gear'?'Kuşan':'Kullan')+'</span>','<span><b>△</b>Sat</span>');}else acts.push('<span><b>□</b>Akıllı kuşan</span>','<span><b>△</b>Gereksizi sat</span>');}
  acts.push('<span><b>L1 R1</b>Sekme</span>','<span><b>L2 R2</b>Panel</span>','<span><b>R3</b>Kaydır</span>','<span><b>○</b>Geri</span>');el.innerHTML=acts.join('');el.classList.add('on');}
-function padClick(){const b=PFE&&document.body.contains(PFE)?PFE:focusables()[0];if(b){if(b.dataset.node!=null){b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));}else b.click();const r=b.getBoundingClientRect();setTimeout(()=>{const L=focusables();if(!L.length)return;let best=L[0],bd=1e9;for(const x of L){const q=x.getBoundingClientRect();const d=Math.hypot(q.left-r.left,q.top-r.top);if(d<bd){bd=d;best=x;}}padMark(best);},40);}}
-function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;INP.pad=null;}return;}
+// A hidden-but-connected button from the last menu must not receive selection.
+function padClickTarget11(){try{OVC.t=-Infinity;}catch(_){}const L=focusables();const b=L.includes(PFE)?PFE:L[0];if(b&&b!==PFE)padMark(b);return b;}
+function padClick(){const b=padClickTarget11();if(b){if(b.dataset.node!=null){b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));}else b.click();const r=b.getBoundingClientRect();setTimeout(()=>{const L=focusables();if(!L.length)return;let best=L[0],bd=1e9;for(const x of L){const q=x.getBoundingClientRect();const d=Math.hypot(q.left-r.left,q.top-r.top);if(d<bd){bd=d;best=x;}}padMark(best);},40);}}
+function updatePad(dt){const g=padGet();if(!g){if(PAD.active)padRelease11();return;}
  const B=i=>{const b=g.buttons[i];return!!b&&(b.pressed||b.value>.5);};const down=i=>B(i)&&!PAD.prev[i];
  const dz=v=>Math.abs(v)<.16?0:v;const lx=dz(g.axes[0]||0),ly=dz(g.axes[1]||0),rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0);
- if(!PAD.active&&(lx||ly||g.buttons.some(b=>b&&b.pressed))){PAD.active=true;if(!PAD.glyph)setPadGlyphs(true);}
+ if(!PAD.active&&(lx||ly||rx||ry||g.buttons.some(b=>b&&(b.pressed||b.value>.5)))){PAD.active=true;if(!PAD.glyph)setPadGlyphs(true);}
  if(vcurStep(g,B,dt,lx,ly,rx,ry)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
- if(drwPad32(B,down,lx,ly,dt)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
+ if(drwPad32(B,down,lx,ly,dt)){padGameplayRelease11();PST.h=PST.done=0;PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  const menuState=MODE!=='play'||PANEL||P.dead||BOON_OPEN;
- const overlay=menuState?null:padOverlay();
+ // A button edge may occur in the same 120 ms as a newly opened modal.
+ const overlay=menuState?null:padOverlay(g.buttons.some((b,i)=>b&&(b.pressed||b.value>.5)&&!PAD.prev[i]));
  const menu=menuState||!!overlay;
- if(menu){INP.pad=null;for(let i=0;i<5;i++)INP.hold[i]=false;
+ if(menu){padGameplayRelease11();PST.h=PST.done=0;for(let i=0;i<5;i++)INP.hold[i]=false;
   if(!PFE||!document.body.contains(PFE)){const L=focusables();if(L.length)padMark(L[0]);}
   if(down(12))padDir(0,-1);if(down(13))padDir(0,1);if(down(14))padDir(-1,0);if(down(15))padDir(1,0);PAD.nav=(PAD.nav||0)-dt;
   if((Math.abs(lx)>.55||Math.abs(ly)>.55)&&PAD.nav<=0){PAD.nav=.17;if(Math.abs(lx)>Math.abs(ly))padDir(Math.sign(lx),0);else padDir(0,Math.sign(ly));}

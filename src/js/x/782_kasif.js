@@ -11,10 +11,10 @@ const KASIF782=(()=>{
  const near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
  const here=()=>({x:P.x,z:P.z});
  function record(){
-  if(!P||!Z?.grid||!Z.seen||P.dead||IN27.on||P.x<0||P.x>=Z.W||P.z<0||P.z>=Z.H)return false;
+  if(MODE!=='play'||!P||!Z?.grid||!Z.seen||P.dead||IN27.on||P.x<0||P.x>=Z.W||P.z<0||P.z>=Z.H)return false;
   if(zone!==Z||owner!==P||book?.grid!==Z.grid){
    if(active&&CLK.path===active)CLK.kind=null;
-   if(M.on&&zone&&zone!==Z)mapClose114();
+   if(M.on&&(M.owner!==P||M.zone!==Z||zone&&zone!==Z||book&&book.grid!==Z.grid))mapClose114();
    zone=Z;owner=P;active=null;M.dest=null;
    book=books.get(Z);
    if(!book||book.owner!==P||book.grid!==Z.grid){
@@ -40,7 +40,7 @@ const KASIF782=(()=>{
   if(active&&(CLK.kind!=='move'||CLK.path!==active)){active=null;M.dest=null;}
   return true;
  }
- function visible(e){return !e.dead&&!e.hidden&&near(P,e)<18&&known(e.x,e.z)}
+ function visible(e){return !e.dead&&!e.hidden&&!e.gone&&!e.ally&&near(P,e)<18&&known(e.x,e.z)}
  // Karar anında hesapla. Güvenli rota düşman çevresindeki kareleri geçmez.
  function search(dest,avoid){
   const W=Z.W,N=W*Z.H,start=cell(P.x,P.z),prev=new Int32Array(N),q=new Int32Array(N);
@@ -118,7 +118,13 @@ const KASIF782=(()=>{
   if(replay){journal();pinning=false;choice=target=null;path=[];zoom=1;center=here();}
   refresh();mapDraw114();
  }
+ // A marker can disappear while an online map is open. Revalidate the actual
+ // object rather than treating its old coordinates as a live destination.
+ function validPoint(p){
+  return !!p&&(!p.drop||Z.ground.includes(p.drop)&&p.drop.g?.visible!==false)&&(!p.it||Z.inter.includes(p.it)&&!p.it.hidden&&!p.it.used);
+ }
  function plan(p){
+  if(!validPoint(p)){choice=target=null;path=[];collect();refresh();return;}
   replay=0;
   pinning=false;choice=p;
   path=search(p.edge?null:p,guard);target=path.at(-1);
@@ -158,7 +164,7 @@ const KASIF782=(()=>{
  }
  function walk(){
   if(!choice||!target||P.dead||zone!==Z||owner!==P)return;
-  if(choice.drop&&!Z.ground.includes(choice.drop)){choice=target=null;path=[];collect();refresh();return;}
+  if(!validPoint(choice)){choice=target=null;path=[];collect();refresh();return;}
   const next=search(target,guard);
   if(!next.length||near(next.at(-1),target)>.1){path=[];target=null;refresh();return;}
   CLK.kind='move';CLK.goal=target;CLK.path=active=next;CLK.pi=0;CLK.repath=.28;
@@ -174,7 +180,7 @@ const KASIF782=(()=>{
    seen++;const x=k%W,y=(k/W)|0;
    if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y;
   }
-  return {x:(l+r+1)/2,z:(t+b+1)/2,size:Math.max(23,r-l+6,b-t+6),pct:Math.floor(100*seen/Math.max(1,total))};
+  return {x:(l+r+1)/2,z:(t+b+1)/2,size:Math.max(23,r-l+6,b-t+6),seen,pct:Math.floor(100*seen/Math.max(1,total))};
  }
  function collect(){
   points=[];
@@ -194,7 +200,7 @@ const KASIF782=(()=>{
   }
   for(const o of Z.inter){
    if(o.hidden||o.used||!known(o.x,o.z)||!names[o.kind]||points.some(p=>!p.edge&&near(p,o)<1))continue;
-   points.push({x:o.x,z:o.z,n:names[o.kind],icon:o.kind==='chest'?'▣':o.kind==='shrine'?'✦':'◇',color:o.kind==='portal'?mint:gold});
+   points.push({x:o.x,z:o.z,it:o,n:names[o.kind],icon:o.kind==='chest'?'▣':o.kind==='shrine'?'✦':'◇',color:o.kind==='portal'?mint:gold});
   }
   ui.list.replaceChildren();
   for(const p of points){
@@ -247,7 +253,7 @@ const KASIF782=(()=>{
   cv.addEventListener('pointerdown',e=>{
    // Haritacı kendi imlecini ve onayını kullanır.
    if(M.el.classList.contains('cart854')){drag=null;return;}
-   if(!e.isPrimary){e.stopImmediatePropagation();return;}
+   if(e.isPrimary===false||e.button!==0){e.stopImmediatePropagation();return;}
    // Birinci ölçekte normal dokunuş 114'ün hızlı yürüme davranışında kalır.
    // Yakınlaştırırken sürükleme bitmeden veya işaret koyarken yürütme.
    if(zoom===1&&!pinning&&!replay&&!guard&&!book.pins.length){drag=null;return;}
@@ -262,7 +268,8 @@ const KASIF782=(()=>{
    drag.pan=true;const k=cv.width/cv.getBoundingClientRect().width/M.s;
    center={x:Math.max(0,Math.min(Z.W,drag.c.x-dx*k)),z:Math.max(0,Math.min(Z.H,drag.c.z-dy*k))};mapDraw114();
   });
-  cv.addEventListener('pointercancel',()=>{drag=null});
+  cv.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)drag=null});
+  cv.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null});
   cv.addEventListener('pointerup',e=>{
    if(!drag||e.pointerId!==drag.id)return;
    const a=drag;drag=null;
@@ -391,14 +398,20 @@ const KASIF782=(()=>{
   }
  }
  function draw(){
+  // Open map only (4 Hz): use actual surveyed cells, not distance travelled, to
+  // invalidate the cached terrain. A reveal can occur without a trail sample.
+  const next=bounds(),changed=!frame||next.seen!==frame.seen;
+  frame=next;
+  const stale=points.some(p=>!validPoint(p));
+  if(stale||changed){if(choice&&!validPoint(choice)){choice=target=null;path=[];}collect();refresh();}
   const c=M.cx,w=M.cv.width,W=Z.W,H=Z.H;
   const d=w/Math.max(1,M.cv.clientWidth),s=M.s=w*.91*zoom/frame.size;
   const ox=M.ox=w/2-(zoom>1?center.x:frame.x)*s,oy=M.oy=w/2-(zoom>1?center.z:frame.z)*s;
   c.save();c.lineWidth=d;
   // Önbellek yalnız panel açıkken yaşar. Gezinti sırasında görünür alan değişirse yenilenir.
-  if(!paper||paper.width!==w||paper.ox!==ox||paper.oy!==oy||paper.unit!==s||paper.d!==d||paper.steps!==book.distance){
+  if(!paper||paper.width!==w||paper.ox!==ox||paper.oy!==oy||paper.unit!==s||paper.d!==d||paper.seen!==frame.seen){
    if(!paper)paper=document.createElement('canvas');
-   paper.width=paper.height=w;paper.unit=s;paper.ox=ox;paper.oy=oy;paper.d=d;paper.steps=book.distance;
+   paper.width=paper.height=w;paper.unit=s;paper.ox=ox;paper.oy=oy;paper.d=d;paper.seen=frame.seen;
    terrain(paper.getContext('2d'),w,W,H,s,ox,oy,d);
   }
   c.drawImage(paper,0,0);
@@ -411,7 +424,7 @@ const KASIF782=(()=>{
    if(b)circle(c,X,Y,9*d,'transparent',ember);
   }
   for(const p of points){
-   if(p.edge||p.drop&&!Z.ground.includes(p.drop))continue;
+   if(p.edge||!validPoint(p))continue;
    const X=ox+p.x*s,Y=oy+p.z*s,r=Math.max(6,Math.min(10,s/d))*d;
    if(p.key)c.drawImage(mmIco16(p.key),X-r,Y-r,r*2,r*2);
    else{

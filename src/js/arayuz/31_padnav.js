@@ -4,7 +4,7 @@ const OV_IDS=['#cmdO','#kmnew','#rcO','#slotO','#boonO','#deadO','#createO','#st
 const OV_SKIP=new Set(['panel','rest457','hud','sabar','padbar','padhint','vcur','tip','xhud','grain','dlg','kmver','sarad','minimap','mm']);
 function ovVisible(el){if(!el||el.classList.contains('hide'))return false;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false;const r=el.getBoundingClientRect();return r.width>40&&r.height>40;}
 let OVC={t:0,el:null};
-function padOverlay(){const now=performance.now();if(now-OVC.t<120)return OVC.el&&document.body.contains(OVC.el)?OVC.el:null;OVC.t=now;let found=null;
+function padOverlay(force=false){const now=performance.now();if(!force&&now-OVC.t<120&&(!OVC.el||OVC.el.isConnected&&!OVC.el.hidden&&!OVC.el.classList.contains('hide')))return OVC.el;OVC.t=now;let found=null;
  for(const id of OV_IDS){const e=$(id);if(e&&ovVisible(e)&&e.querySelector('button,[data-door],[data-sl],[data-bc]')){found=e;break;}}
  if(!found&&!PANEL){const rest=$('#rest457');if(rest?.classList.contains('on'))found=rest;}
  if(!found){const vw=innerWidth*innerHeight;for(const e of document.body.children){if(OV_SKIP.has(e.id)||e.tagName==='CANVAS'||e.tagName==='SCRIPT')continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='absolute')continue;if(!ovVisible(e))continue;const r=e.getBoundingClientRect();if(r.width*r.height<vw*.12)continue;if(!e.querySelector('button,[data-door],input,select'))continue;if((+cs.zIndex||0)<15)continue;found=e;}}
@@ -14,7 +14,7 @@ function navCands(root){const sel='button,a[href],input,select,textarea,[data-no
  return [...new Set(L)].filter(b=>{if(b.disabled||b.classList.contains('hide'))return false;const r=b.getBoundingClientRect();if(r.width<3||r.height<3)return false;const cs=getComputedStyle(b);return cs.visibility!=='hidden'&&cs.display!=='none'&&cs.pointerEvents!=='none';});}
 {const _fo=focusables;focusables=function(){const ov=padOverlay();if(ov)return navCands(ov);if(BOON_OPEN&&$('#boonO')&&!$('#boonO').classList.contains('hide'))return navCands($('#boonO'));if(PANEL){const p=$('#panel');return p?navCands(p):_fo();}return _fo();};}
 /* seç: select döner, range artar, checkbox değişir, metin klavye açar, div'lere işaretçi olayı */
-{const _pc=padClick;padClick=function(){const b=PFE&&document.body.contains(PFE)?PFE:focusables()[0];if(!b)return;
+{const _pc=padClick;padClick=function(){const b=padClickTarget11();if(!b)return;
  if(b.tagName==='SELECT'){b.selectedIndex=(b.selectedIndex+1)%b.options.length;b.dispatchEvent(new Event('change',{bubbles:true}));b.dispatchEvent(new Event('input',{bubbles:true}));sfx('ui_tab');return;}
  if(b.tagName==='INPUT'&&b.type==='range'){const mn=+b.min||0,mx=+b.max||100,st=+b.step||((mx-mn)/10);let v=+b.value+st;if(v>mx+1e-9)v=mn;b.value=v;b.dispatchEvent(new Event('input',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}));sfx('ui_tab');return;}
  if(b.tagName==='INPUT'&&(b.type==='text'||b.type==='search'||b.type==='number'||!b.type)||b.tagName==='TEXTAREA'){b.focus();return;}

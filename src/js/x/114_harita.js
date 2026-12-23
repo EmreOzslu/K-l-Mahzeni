@@ -4,7 +4,7 @@
    harita kapanır, hedefte küçük işaret kalır. Joystick/klavye girdisi yürümeyi keser (10_main mevcut davranış).
    Kapatma: ✕, haritanın dışına dokun, Esc (M dünya haritasıdır, 99zzz_ic12). Kumanda: hedef imleci sol çubuk/yön tuşları, ✕ git, ○ kapat (31_padnav ile uyumlu: düğmeler odaklanabilir).
    60 FPS: büyük harita yalnız açıkken ve saniyede 4 kez çizilir; kapalıyken hiç iş yok. */
-const MAP114={el:null,cv:null,cx:null,on:false,acc:0,s:1,ox:0,oy:0,cur:null,pad:null}
+const MAP114={el:null,cv:null,cx:null,on:false,acc:0,s:1,ox:0,oy:0,cur:null,pad:null,zone:null,owner:null}
 function mapBuild114(){if(MAP114.el)return
  const w=document.createElement('div')
 w.id='map114'
@@ -15,7 +15,8 @@ MAP114.cv=w.querySelector('canvas')
 MAP114.cx=MAP114.cv.getContext('2d')
 w.addEventListener('pointerdown',e=>{if(e.target===w){mapClose114()
 e.preventDefault()}})
-MAP114.cv.addEventListener('pointerdown',e=>{e.preventDefault()
+MAP114.cv.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button!==0)return
+e.preventDefault()
 e.stopPropagation()
  const r=MAP114.cv.getBoundingClientRect(),k=MAP114.cv.width/r.width
  const wx=((e.clientX-r.left)*k-MAP114.ox)/MAP114.s,wz=((e.clientY-r.top)*k-MAP114.oy)/MAP114.s
@@ -31,7 +32,10 @@ if(k==='x')mapClose114()
 else if(k==='stop'){try{CLK.kind=null}catch(x){}mapClose114()}
 else if(k==='go'&&MAP114.cur)mapGo114(MAP114.cur.x,MAP114.cur.z)})
 }
-function mapOpen114(){if(!Z||!Z.grid||P.dead)return
+function mapOpen114(){if(MODE!=='play'||!Z||!Z.grid||!P||P.dead)return
+if(MAP114.on&&(MAP114.owner!==P||MAP114.zone!==Z))mapClose114()
+if(MAP114.owner!==P||MAP114.zone!==Z)MAP114.dest=null
+MAP114.owner=P;MAP114.zone=Z
 mapBuild114()
 MAP114.on=true
 MAP114.cur={x:P.x,z:P.z}
@@ -58,7 +62,7 @@ MAP114.el.classList.remove('on')
 document.body.classList.remove('map114')
 try{sfx('ui_close')}catch(e){}
 }
-function mapGo114(x,z){if(!Z||!Z.grid)return
+function mapGo114(x,z){if(MODE!=='play'||!P||P.dead||!Z||!Z.grid||!Z.seen||!Number.isFinite(x)||!Number.isFinite(z))return
 x=Math.max(.5,Math.min(Z.W-.5,x))
 z=Math.max(.5,Math.min(Z.H-.5,z))
 /* görülmemiş ya da duvar: en yakın görülmüş zemin karesine çek */
@@ -74,12 +78,18 @@ if(!best){try{msg(t18('Oraya yol bilinmiyor','No known way there'))}catch(e){}re
 gx=best[0]
 gz=best[1]}
  const tx=gx+.5,tz=gz+.5
-try{CLK.kind='move'
-setGoal(tx,tz)
-ringFx(tx,tz,0x7fe0ff,.12,.7,.6)
-}catch(e){}
-MAP114.dest={x:tx,z:tz}
-mapClose114()
+// Avoid replacing an active itinerary (or walking straight into a wall) when
+ // the native pathfinder cannot reach a surveyed cell. Leave the map open.
+ let path=null
+ try{path=astar(P.x,P.z,tx,tz)}catch(e){}
+ // The optional surveyed atlas has already proved its own path. Preserve its
+ // confirmed itinerary even when the native search cap is exhausted.
+ if(!path&&typeof CART854!=='undefined'&&CART854.on&&CART854.zone===Z&&CART854.path?.end?.x===tx&&CART854.path?.end?.z===tz)path=CART854.path.points
+ if(!path){try{msg(t18('Oraya yol bilinmiyor','No known way there'))}catch(e){}return}
+ CLK.kind='move';CLK.goal={x:tx,z:tz};CLK.path=path;CLK.pi=0;CLK.repath=.28
+ try{ringFx(tx,tz,0x7fe0ff,.12,.7,.6)}catch(e){}
+ MAP114.owner=P;MAP114.zone=Z;MAP114.dest={x:tx,z:tz}
+ mapClose114()
 }
 function mapDraw114(){const c=MAP114.cx,cv=MAP114.cv
 if(!c||!Z||!Z.grid)return
@@ -114,7 +124,7 @@ c.lineWidth=2
 c.beginPath()
 c.arc(ox+g.x*s,oy+(g.z!=null?g.z:g.y)*s,r,0,6.283)
 c.stroke()}}catch(e){}
-if(MAP114.dest&&CLK&&CLK.kind==='move'){c.fillStyle='#7fe0ff'
+if(MAP114.dest&&MAP114.owner===P&&MAP114.zone===Z&&CLK&&CLK.kind==='move'&&CLK.goal&&CLK.goal.x===MAP114.dest.x&&CLK.goal.z===MAP114.dest.z){c.fillStyle='#7fe0ff'
 c.fillRect(ox+MAP114.dest.x*s-3,oy+MAP114.dest.z*s-3,6,6)}
 if(MAP114.cur&&MAP114.pad){c.strokeStyle='#ffe0a8'
 c.lineWidth=2
@@ -142,7 +152,7 @@ c.stroke()
 c.restore()
 }
 XTICK.push(dt=>{if(!MAP114.on)return
-if(P.dead||PANEL){mapClose114()
+if(MODE!=='play'||!P||P.dead||PANEL||MAP114.owner!==P||MAP114.zone!==Z){mapClose114()
 return}
 /* kumanda: sol çubuk/yön tuşları hedef imlecini gezdirir */
 try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(g=>g&&g.connected)
@@ -161,7 +171,7 @@ mapDraw114()
 })
 /* mini haritaya dokun/tıkla → aç (mini harita kabındaki başka düğmeler etkilenmez) */
 document.addEventListener('pointerup',e=>{const t=e.target
-if(!t||!t.closest||MAP114.on)return
+if(e.isPrimary===false||e.button!==0||!t||!t.closest||MAP114.on)return
 if(!t.closest('#mmc')||t.closest('button'))return
 if(typeof PANEL!=='undefined'&&PANEL)return
 e.preventDefault()
