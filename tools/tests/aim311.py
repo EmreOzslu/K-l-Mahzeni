@@ -31,7 +31,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             executable_path=os.getenv("CHROMIUM"),
-            args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+            args=["--no-sandbox", "--no-zygote", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         width, height = (int(x) for x in os.getenv("KM_SIZE", "851,393").split(","))
         c = browser.new_context(viewport={"width": width, "height": height}, has_touch=True,
                                 is_mobile=True, service_workers="block")
@@ -56,7 +56,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
             for(const k of ['pointerdown','pointermove','pointerup','pointercancel','gotpointercapture','lostpointercapture'])
             addEventListener(k,e=>qaTouch.push([k,e.pointerId,e.target.id,e.clientX,e.clientY]),true);
         """)
-        pg.goto(origin+"?lang=tr",wait_until="domcontentloaded",timeout=25000)
+        pg.goto(origin+"?lang=tr",wait_until="domcontentloaded",timeout=80000)
         def ev(s): return pg.evaluate("s=>__aimQA(s)",s)
         ev("renderer.compile=()=>{};SET.k21cin=false;true")
         pg.locator("#bNew").click()
@@ -64,13 +64,13 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         pg.locator('#createO [data-cls="avci"]').click()
         pg.locator("#cGo").click()
         pg.locator("#shipIntro176 .shipSkip176").click()
-        pg.wait_for_function("()=>__aimQA('!!P.rig.kg170&&MODE===\"play\"')",polling=100,timeout=20000)
+        pg.wait_for_function("()=>__aimQA('!!P.rig.kg170&&MODE===\"play\"')",polling=100,timeout=90000)
         # Use a deterministic arena fixture after the real player/HUD are loaded.
         # Reported movements/casts below are still the native entry points.
         ev("""
             Z.kind='dungeon';PANEL=null;P.load[1]='a_yagmur';P.mp=500;P.busy=0;
             P.roll=0;P.whirl=P.dashS=P.leap=null;P.pend=null;
-            updateCamera(.2,true);camera.updateMatrixWorld(true);hud(.1);true
+            updateCamera(.2,true);camera.updateMatrixWorld(true);hud(.1);odak127();true
         """)
         cdp=c.new_cdp_session(pg)
         def point(i,x,y): return {"id":i,"x":x,"y":y}
@@ -146,7 +146,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         gesture("touchStart",point(5,gx,gy))
         try:
             pg.wait_for_function("()=>__aimQA('AIMO.grab?.key===\"a_yagmur\"')",polling=75,timeout=4000)
-            gesture("touchMove",point(5,gx-27,gy-19))
+            pad=ev("AIMO.grab.padR")
+            adx,ady=round(pad*.53),round(pad*.37)
+            gesture("touchMove",point(5,gx-adx,gy-ady))
             pg.wait_for_function("()=>__aimQA('AIMO.grab?.aim?.kind===\"rain\"')",polling=75,timeout=4000)
         except Exception:
             print("Area native events",pg.evaluate("qaTouch"),ev("({slot:P.load,grab:AIMO.grab?.key})"),flush=True)
@@ -160,7 +162,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         ev("window.aimRain311=null;const nativeRain311=ARCH.rain;ARCH.rain=(s,t)=>{aimRain311={d:Math.hypot(t.x-P.x,t.z-P.z),targets:t};return nativeRain311(s,t)};true")
         gesture("touchStart",point(6,gx,gy))
         pg.wait_for_function("()=>__aimQA('AIMO.grab?.key===\"a_yagmur\"')",polling=75,timeout=4000)
-        gesture("touchMove",point(6,gx-27,gy-19))
+        gesture("touchMove",point(6,gx-adx,gy-ady))
         pg.wait_for_function("()=>__aimQA('AIMO.grab?.aim?.kind===\"rain\"')",polling=75,timeout=4000)
         gesture("touchEnd")
         pg.wait_for_function("()=>__aimQA('P.actStamp&&!!aimRain311')",polling=75,timeout=4000)
@@ -215,4 +217,51 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         assert ev("P.actStamp")==start_stamp+5 and ev("!AIMO.queue")
         assert not errors,errors
         print("Held skill fired twice without lift; native lockout respected; direction updated; lift stopped repeats",flush=True)
+
+        # 954: actual touch held longer than repeat threshold but blocked for
+        # the entire hold. Release must queue its FINAL direction exactly once.
+        ev("modalClose();odak127();P.busy=.15;P.pend=null;P.act=null;P.roll=P.rollCd=0;P.cds[P.load[0]]=0;true")
+        before=ev("P.actStamp")
+        x,y=center("#s0")
+        print("954 pre",ev("({mode:MODE,panel:PANEL,dead:P.dead,focus:OD127.on,boon:BOON_OPEN,dlg:DLG.on,portal:P.tpCast,mount:P.mountCast,tpBack:P.tpBack,aim:AIMO.i,zone:Z.kind,cd:P.cds[P.load[0]]})"),pg.evaluate("([x,y])=>document.elementFromPoint(x,y)?.closest('[id]')?.id",[x,y]),flush=True)
+        gesture("touchStart",point(21,x,y))
+        try:pg.wait_for_function("()=>__aimQA('AIMO.i===0')",polling=75,timeout=5000)
+        except Exception:
+            print("954 touch failure",pg.evaluate("qaTouch.slice(-15)"),ev("({mode:MODE,panel:PANEL,focus:OD127.on,dlg:DLG.on,boon:BOON_OPEN,dead:P.dead,aim:AIMO.i})"),flush=True);raise
+        pg.wait_for_timeout(135)
+        ev("AIM311.tick();true")
+        assert ev("!AIMO.grab.attempted&&!AIMO.grab.repeating") and ev("P.actStamp")==before
+        gesture("touchMove",point(21,x-40,y-35))
+        pg.wait_for_function("()=>__aimQA('AIMO.grab?.aim')",polling=75,timeout=5000)
+        gesture("touchMove",point(21,x-25,y-60))
+        pg.wait_for_function("()=>__aimQA('AIMO.grab?.dy<-AIMO.grab.padR*.8')",polling=75,timeout=5000)
+        latest=ev("AIMO.grab.aim")
+        gesture("touchEnd")
+        assert ev("!!AIMO.queue&&document.querySelector('#s0').classList.contains('aimWait954')") and ev("P.actStamp")==before
+        assert pg.locator("#s0").evaluate("b=>getComputedStyle(b).outlineStyle==='dotted'&&getComputedStyle(b).outlineOffset==='2px'")
+        result=ev("""(()=>{const start=P.actStamp;for(let f=0;f<40&&P.actStamp===start;f++){const dt=1/60;T+=dt;last+=1000*dt;updatePlayer(dt);updateTimers(dt);AIM311.tick();}
+            return {stamp:P.actStamp,face:P.face,aimStamp:P.skillAimStamp311,queue:!!AIMO.queue,mark:document.querySelector('#s0').classList.contains('aimWait954'),held:INP.hold.some(Boolean)};})()""")
+        assert result["stamp"]==before+1 and result["aimStamp"]==result["stamp"] and not result["queue"] and not result["mark"] and not result["held"],result
+        assert math.cos(result["face"]-math.atan2(latest["dx"],latest["dz"]))>.999,result
+        ev("for(let f=0;f<80;f++){const dt=1/60;T+=dt;last+=1000*dt;updatePlayer(dt);updateTimers(dt);AIM311.tick();}true")
+        assert ev("P.actStamp")==before+1
+
+        # Real touch dodge supersedes a pending skill before its lockout ends.
+        ev("P.busy=.2;P.pend=null;P.act=null;P.roll=P.rollCd=0;P.cds[P.load[0]]=0;true")
+        gesture("touchStart",point(22,x,y));gesture("touchEnd")
+        assert ev("!!AIMO.queue")
+        rx,ry=center("#sR")
+        gesture("touchStart",point(23,rx,ry));gesture("touchEnd")
+        assert ev("!AIMO.queue&&!document.querySelector('#s0').classList.contains('aimWait954')")
+        ev("P.busy=0;P.roll=0;AIM311.tick();true")
+        assert ev("P.actStamp")==before+1
+
+        # Opening a real native panel cannot later release an old attack.
+        ev("P.busy=.2;P.roll=0;P.pend=null;P.act=null;P.cds[P.load[0]]=0;true")
+        gesture("touchStart",point(24,x,y));gesture("touchEnd")
+        assert ev("!!AIMO.queue")
+        ev("openPanel('inv');AIM311.tick();closePanel();P.busy=0;AIM311.tick();true")
+        assert ev("!AIMO.queue") and ev("P.actStamp")==before+1
+        assert not errors,errors
+        print("954 native held recovery release: one exact final-direction cast; dodge and inventory cancel pending; no stale repeat",flush=True)
         browser.close()

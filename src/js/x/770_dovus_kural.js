@@ -49,8 +49,7 @@ const DVS770=(()=>{
  if(acik){
   /* 09b_hud %30 altında kendi kalp sesini 0,9 sn'de bir çalıyordu: iki kademe karışmasın, sürekli kalp yalnız kritikte */
   {const _s=sfx;sfx=function(k){if(k==='beat'&&!BEAT&&on('can770')&&S.lv&&HC.beat===.9)return;return _s.apply(this,arguments);};}
-  {const _e=enemyHitPlayer;enemyHitPlayer=function(src){const h=P?P.hp+(P.es||0):0,r=_e.apply(this,arguments);try{
-    if(P&&ST&&on('can770')&&MODE==='play'){const k=(h-P.hp-(P.es||0))/Math.max(1,ST.maxHp);if(k>.015)yon(src,k);}}catch(e){}return r;};}
+  ON.add('hurtSon',(src,d)=>{if(P&&ST&&on('can770')&&MODE==='play'){const k=d/Math.max(1,ST.maxHp);if(k>.015)yon(src,k);}},0,'yon770');
   XTICK.push(dt=>{if(!P||!Z||!ST||MODE!=='play')return;dolma(dt);uyari(dt);});
  }
  const v=new THREE.Vector3();

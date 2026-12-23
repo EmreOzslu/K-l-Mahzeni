@@ -1,3 +1,0 @@
-dal: claude/hamle-930
-tarih: 2026-12-23
-modül: yedi dövüş hamlesi (930–939 bu oturuma ayrıldı)

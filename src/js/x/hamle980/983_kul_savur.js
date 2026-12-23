@@ -1,0 +1,37 @@
+/* 983 · Külü savur: öldürdüklerinin külü avcunda toplanır; savurunca önünde yuvarlanan bir kül dalgası olur, düşmanı kör eder.
+   Her ölüm kül verir (sıradan 14, mavi 20, seçkin 45; en çok 100). 30 külle savrulur, ne kadar çoksa dalga o kadar uzun ve körlük o kadar uzun sürer.
+   Kör düşman seni bulamaz, sendeler, yanındakine vurur; sana savurduğu vuruş %85 ıskalar. Dalga havadaki düşman mermilerini de söndürür.
+   Çizim: dalga tek örgü (yalnız savrulurken). Bekleme 4 sn. Kapatma: ?c983=0 */
+const KUL983=(()=>{
+ const H=HAMLE980,S={k:0,t:-1,x:0,z:0,a:0,g:0,on:0,vur:null,say:0},T3=THREE,el=new T3.Vector3(),ARC=1.75;let D=null,U=null;
+ const GRI=[[.42,.40,.37],[.30,.28,.26],[.55,.52,.48]];
+ function kur(){if(D)return;const n=LOW?18:34,P9=[[-3.1,.04],[-2.1,.55],[-1.1,1.20],[-.35,1.72],[.15,1.55],[.42,.95],[.40,.35],[.30,0]],V=[],W=[],I=[];/* kesit: arkası alçak, önü kıvrılan dalga */
+  for(let i=0;i<=n;i++)for(let j=0;j<P9.length;j++){V.push(i/n*2-1,P9[j][1],P9[j][0]);W.push(i/n,j/(P9.length-1));}
+  for(let i=0;i<n;i++)for(let j=0;j<P9.length-1;j++){const a=i*P9.length+j,b=a+P9.length;I.push(a,a+1,b,a+1,b+1,b);}
+  const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(V,3));g.setAttribute('uv',new T3.Float32BufferAttribute(W,2));g.setIndex(I);
+  U={n:{value:SB830.gurultu()},r:{value:0},a:{value:ARC/2},t:{value:0},k:{value:1},h:{value:1},c:{value:new T3.Color(1,.42,.10)}};
+  const m=new T3.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:T3.DoubleSide,fog:false,vertexShader:`uniform float r,a,h,t;uniform sampler2D n;varying vec2 u;varying float y;void main(){u=uv;float q=position.x*a,b=texture2D(n,vec2(uv.x*1.7+t*.13,t*.31)).r;float R=max(.15,r+position.z*(.55+.45*h)+(b-.5)*1.5);y=position.y;vec3 p=vec3(sin(q)*R,position.y*h*(.62+.85*b)*(1.-.55*pow(abs(position.x),3.)),cos(q)*R);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+   fragmentShader:`uniform sampler2D n;uniform float t,k,r;uniform vec3 c;varying vec2 u;varying float y;void main(){vec2 q=vec2(u.x*max(1.,r*.42),u.y*1.15);vec4 A=texture2D(n,q*.55+vec2(0.,t*.75)),B=texture2D(n,q*1.7+vec2(.3,t*1.5));float f=A.r*.62+B.g*.48;float e=smoothstep(0.,.16,u.x)*smoothstep(1.,.84,u.x)*smoothstep(0.,.35,u.y);float al=smoothstep(.40-.16*u.y,.74,f)*e*k;if(al<.01)discard;
+    vec3 o=mix(vec3(.030,.027,.025),vec3(.235,.215,.195),smoothstep(.35,.95,f)*(.45+.55*clamp(y*.7,0.,1.)));o+=c*smoothstep(.60,.90,B.b*A.g*1.7)*(1.1-.5*u.y)*1.6;gl_FragColor=vec4(o,min(.94,al*1.15));
+#include <tonemapping_fragment>
+#include <encodings_fragment>
+}`});SB830.boya(m);D=new T3.Mesh(g,m);D.frustumCulled=false;D.renderOrder=7;D.name='kul983';D.userData.keep12=1;D.visible=false;scene.add(D);}
+ ON.add('kill',e=>{if(!H.yer()||!e||e.ally||P.dead||dist(e.x,e.z,P.x,P.z)>13)return;const v=e.boss||e.rar>=2?45:e.rar===1?20:14,o=S.k;S.k=Math.min(100,S.k+v);if(o<30&&S.k>=30){H.S.k='?';H.bir('kul','Avcun külle doldu. Hamle çarkından Külü savur\'u seç, sürüyü kör et.','Your palm is full of ash. Pick Throw ash from the move wheel and blind the pack.');}
+  /* cesetten avuca süzülen kül */if(typeof FGOV!=='undefined'&&FGOV.lv>=4)return;H.elYer('L',el);const n=LOW?3:MOBILE?6:11,y0=.5;for(let i=0;i<n;i++){const l=.55+Math.random()*.4,x=e.x+R(-.35,.35),z=e.z+R(-.35,.35),y=y0+R(0,.8);PN.emit(x,y,z,(el.x-x)/l,(el.y-y)/l+R(.2,.9),(el.z-z)/l,l,R(.08,.17),GRI[i%3],.9,0,-.4,.8);if(i%3===0)PA.emit(x,y,z,(el.x-x)/l,(el.y-y)/l+.4,(el.z-z)/l,l,.06,[1,.5,.16],.6,0,-.4);}},0,'kul983');
+ function savur(){if(S.on)return false;kur();const t=aimTarget(9);if(t)P.face=Math.atan2(t.x-P.x,t.z-P.z);S.g=S.k/100;S.k=0;S.on=1;S.t=0;S.a=P.face;S.x=P.x+Math.sin(P.face)*.2;S.z=P.z+Math.cos(P.face)*.2;S.vur=new Set();S.say=0;S.R=5.2+4*S.g;S.zn=Z;P.busy=Math.max(P.busy,.38);P.act=null;S.izr=0;sfx('swing');try{if(AU.ctx&&SET.sound){nz(.9,340,.42,.7,1500,'lowpass',.08);nz(.6,2300,.13,1,600,null,.1);tone(74,.7,'sine',.22,38,.1);}}catch(e){}shake(.22);rumble(.5,.7,220);return true;}
+ const kor=e=>{const t=2.4+2.6*S.g;if(e.boss||e.lord){e.ail.cslow=Math.max(e.ail.cslow||0,t);return;}H.yem(e,{x:e.x,z:e.z,t,kor:1});e.k983=t;};
+ const M=H.ekle({k:'kul',no:983,cd:4,ad:['Külü savur','Throw ash'],d:['Öldürdüklerinin külünü savur. Kör kalan düşman yanındakine vurur.','Hurl the ash of your kills. Blinded enemies strike each other.'],
+  ikon:'<path d="M5 30c6-3 8-12 17-15 8-3 17 1 19 8 2 6-3 11-8 10-4-1-5-6-2-8-6 0-7 8-1 12 5 3 11 1 14-2-2 7-10 10-18 8-8-2-13-9-21-13z"/><path d="M9 14a2.500 2.500 0 1 0 .1 0zM17 7a2 2 0 1 0 .1 0zM6 21a1.500 1.500 0 1 0 .1 0z"/>',
+  hazir:()=>S.k>=30,neden:()=>T16(`Avcunda yeterli kül yok (${Math.round(S.k)}/30). Öldürdükçe dolar.`,`Not enough ash (${Math.round(S.k)}/30). Kills fill it.`),kullan(){const r=savur();if(r)H.bitti(M);return r;},sifirla(){S.on=0;if(D)D.visible=false;}});
+ H.tik('983',(dt,y)=>{
+  /* avuçta dönen kül */if(!S.on&&S.k>=30&&y&&!P.dead&&chance(dt*(LOW?3:4+S.k*.07))){H.elYer('L',el);const a=T*7;PN.emit(el.x+Math.cos(a)*.10,el.y,el.z+Math.sin(a)*.10,-Math.sin(a)*.5,.25,Math.cos(a)*.5,.5,.07,GRI[1],0,1,.6,.7);if(chance(.3))PA.emit(el.x,el.y,el.z,R(-.2,.2),.4,R(-.2,.2),.5,.04,[1,.45,.12],0,1,0);}
+  /* körlerin başındaki kül */if(!LOW&&Z.enemies)for(const e of Z.enemies)if(e.k983>0){e.k983-=dt;if(e.dead||!e.dc980){e.k983=0;continue;}if(chance(dt*9))PN.emit(e.x+R(-.2,.2),1.55*(e.d.sc||1)+R(-.1,.15),e.z+R(-.2,.2),R(-.3,.3),R(0,.3),R(-.3,.3),.6,.16,GRI[(Math.random()*3)|0],0,1,.8,.75);}
+  if(!S.on)return;if(Z!==S.zn){S.on=0;D.visible=false;return;}S.t+=dt;const p=S.t/.40;if(p<1.3&&!(P.roll>0)){const k=Math.min(1,p),q=k<.3?-1.1+.2*k:-1.1+2.2*Math.min(1,(k-.3)/.45),w=p>1?1-(p-1)/.3:1;H.kol('L',[Math.sin(q),.10,Math.cos(q)],[Math.sin(q+.12),.16,Math.cos(q+.12)],w);H.bel(q*.45*w,.08*w);}
+  if(S.t<.13)return;const k=Math.min(1,(S.t-.13)/(.36+.22*S.g)),e=1-(1-k)*(1-k),r=.6+(S.R-.6)*e,son=Math.max(0,1-(S.t-.13-(.36+.22*S.g))/.55);
+  D.visible=son>0;D.position.set(S.x,(gY10(S.x,S.z)||0)+.02,S.z);D.rotation.y=S.a;U.r.value=r+(1-son)*.9;U.t.value+=dt;U.k.value=Math.min(1,k*5)*son*son*(3-2*son);U.h.value=(.75+.45*S.g)*Math.min(1,.35+k*1.6)*(.4+.6*son);if(son<=0){S.on=0;D.visible=false;if(S.say>=4)inv5Toast(T16('KÖR OLDULAR','BLINDED'),T16(`${S.say} düşman birbirine vuruyor`,`${S.say} enemies strike each other`),'#cfc4b4','tst5k');return;}
+  if(k<1){const s=H.vs();for(const u of Z.enemies.slice()){if(!H.uygun(u)||S.vur.has(u))continue;const dx=u.x-S.x,dz=u.z-S.z,d=Math.hypot(dx,dz);if(d>r+u.r||d>1&&Math.abs(angDiff(Math.atan2(dx,dz),S.a))>ARC/2+.12||!losClear(S.x,S.z,u.x,u.z))continue;S.vur.add(u);S.say++;dealHit(u,s,.6+1.1*S.g,{fx:S.x,fz:S.z,kb:4.5,noLuck:S.say>2});if(!u.dead)kor(u);}
+   for(let i=PROJ.length-1;i>=0;i--){const q=PROJ[i];if(q.own==='p')continue;const dx=q.x-S.x,dz=q.z-S.z;if(Math.hypot(dx,dz)<r&&Math.abs(angDiff(Math.atan2(dx,dz),S.a))<ARC/2+.1){sparks(q.x,q.y||1,q.z,[[.6,.55,.5]],4,2,.3,.08);killProj(i);}}
+   const n=LOW?2:MOBILE?4:8;for(let i=0;i<n;i++){const a=S.a+R(-.5,.5)*ARC,v=R(2,5);PN.emit(S.x+Math.sin(a)*r,R(.1,1.2),S.z+Math.cos(a)*r,Math.sin(a)*v,R(.3,1.6),Math.cos(a)*v,R(.6,1.2),R(.2,.42),GRI[i%3],.3,2,1.3,.55);if(i%2)PA.emit(S.x+Math.sin(a)*r,R(.1,.9),S.z+Math.cos(a)*r,Math.sin(a)*v,R(.6,2),Math.cos(a)*v,R(.4,.8),.06,[1,.45,.12],-.2,1,0);}
+   if(r-S.izr>1.1&&typeof KG800!=='undefined'){S.izr=r;for(let i=-1;i<=1;i++){const a=S.a+i*ARC*.31;KG800.iz(S.x+Math.sin(a)*r,S.z+Math.cos(a)*r,1.7,1.7,0,2,.7,.25);}}}});
+ return {S,savur,M,ver(v){S.k=v;H.S.k='?';}};
+})();
