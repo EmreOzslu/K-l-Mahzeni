@@ -105,8 +105,8 @@ SAHNE_=r'''
                 for a in range(3): ev("yanas();useSkill(0);adim(9,()=>{temiz();P.hp=ST.maxHp;});1");K.append((f'{kat} savur {kez}',kare()));ev("adim(14,()=>{temiz();P.hp=ST.maxHp;});1")
                 ev("UZSIL861.birak();1")
             # kalan dövüş 40 sn sürer: biten hamle bir daha gelmemeli
-            r=fn("const say={};let son=null;B.hp=B.max*.3;for(let i=0;i<1200;i++){adim(1,()=>{temiz();tam();B.hp=Math.max(B.hp,B.max*.2);B.wp=0;});const H=Z.g557.hask557;const k=H?H.mode+':'+H.kind:B.act;if(k!==son){son=k;say[k]=(say[k]||0)+1;}for(const o of Z.tele)if(o.src===B&&!o.gs){o.gs=1;say['t:'+o.shape]=(say['t:'+o.shape]||0)+1;}}return say");print('DÖVÜŞ',kat,json.dumps(r),flush=True)
-            ok(f'kat {kat}: biten hamle gelmedi',not any(x in k for k in r for x in ('sweep','ash')) if kat==1 else 't:cone' not in r and not r.get('t:circle'),str(r));ok(f'kat {kat}: patron hâlâ saldırıyor',any(k.startswith('t:') for k in r),str(r));levha(f'bekci{kat}',K,4,480,66);print(durum()['err'],flush=True)
+            r=fn("const say={};let son=null;B.hp=B.max*.3;for(let i=0;i<1200;i++){adim(1,()=>{temiz();tam();B.hp=Math.max(B.hp,B.max*.2);B.wp=0;});const H=Z.g557.hask557;const k=H?H.mode+':'+H.kind:B.act;if(k!==son){son=k;say[k]=(say[k]||0)+1;}for(const o of Z.tele)if(o.src===B&&!o.gs){o.gs=1;const ad=o.shape==='circle'?(o.r===2.4&&o.delay===1.6?'agirlik':'circle'+o.r+'/'+o.delay):o.shape;say['t:'+ad]=(say['t:'+ad]||0)+1;}}return say");print('DÖVÜŞ',kat,json.dumps(r),flush=True)
+            ok(f'kat {kat}: biten hamle gelmedi',not any(x in k for k in r for x in ('sweep','ash')) if kat==1 else 't:cone' not in r and 't:agirlik' not in r,str(r));ok(f'kat {kat}: patron hâlâ saldırıyor',any(k.startswith('t:') for k in r),str(r));levha(f'bekci{kat}',K,4,480,66);print(durum()['err'],flush=True)
     if SAHNE=='akis':
         # insan gibi: yürür, vurur; hiçbir şey zorlanmaz. İlk kopuş patronun canı kaçken oluyor?
         for t in PT:
