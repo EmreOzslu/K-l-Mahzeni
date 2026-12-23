@@ -12,21 +12,21 @@ const UCR832=(()=>{
     float r=texture2D(n,k*.021+vec2(-t*.0032,t*.0021)).b,r2=texture2D(n,k*.058+vec2(t*.005,t*.003)).b;
     float d=pow(clamp(r*1.06,0.,1.),7.)*1.25+pow(clamp(r2,0.,1.),9.)*.55*smoothstep(.25,.75,a);
     float nab=.8+.2*sin(t*.5+a*9.);float alan=smoothstep(.22,.72,a);
-    vec3 c=koyu*(.55+.7*a)+dip*d*nab*(.35+1.05*alan)+dip*dip*.20*alan;c+=vec3(1.,.72,.36)*pow(d*alan,3.)*.5;
-    float u=length(q-pl);c*=mix(1.,.28,smoothstep(16.,46.,u));gl_FragColor=vec4(c,1.);
+    vec3 c=koyu*(1.1+1.5*a)+dip*d*nab*(.9+2.1*alan)+dip*(.05+.30*alan);c+=vec3(1.,.72,.36)*pow(d*alan,2.)*.9;
+    float u=length(q-pl);c*=mix(1.,.4,smoothstep(20.,50.,u));gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
   mSis=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,sis;uniform vec2 pl;varying vec3 w;
    void main(){vec2 q=w.xz;float a=texture2D(n,q*.017+vec2(t*.0045,t*.002)).r,b=texture2D(n,q*.041+vec2(-t*.006,t*.0035)).g;float d=smoothstep(.42,.95,a*.7+b*.45);
-    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis,dip*.30,smoothstep(.55,1.,a)*.55);gl_FragColor=vec4(c,d*.62);
+    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,dip*.42,smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.5);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
   /* kıvılcım: konum köşe gölgelendiricisinde; dipten yükselir, zeminin altındayken taş örter */
   mKiv=new THREE.ShaderMaterial({uniforms:Object.assign({o:PA.mat.uniforms.scale},U),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`attribute vec4 a;uniform float t,o;uniform vec2 pl;varying float v;
    void main(){float h=fract(a.y+t*(.018+.03*a.w));vec3 p=vec3(0.);p.xz=mod(a.xz*44.-pl+vec2(sin(t*.4+a.w*40.),cos(t*.31+a.w*23.))*1.4*h,44.)-22.+pl;p.y=mix(-13.,4.2,h);
-    v=smoothstep(0.,.12,h)*(1.-smoothstep(.72,1.,h))*(.55+.45*sin(t*(5.+a.w*7.)+a.w*50.));vec4 m=viewMatrix*vec4(p,1.);gl_PointSize=(.045+.06*a.w)*o/-m.z;gl_Position=projectionMatrix*m;}`,
+    v=smoothstep(0.,.12,h)*(1.-smoothstep(.72,1.,h))*(.55+.45*sin(t*(5.+a.w*7.)+a.w*50.));vec4 m=viewMatrix*vec4(p,1.);gl_PointSize=(.022+.034*a.w*a.w)*o/-m.z;gl_Position=projectionMatrix*m;}`,
    fragmentShader:'uniform vec3 kiv;varying float v;void main(){float r=length(gl_PointCoord-.5)*2.;float c=pow(max(0.,1.-r),1.6)*v;if(c<.02)discard;gl_FragColor=vec4(mix(kiv,vec3(1.,.9,.7),c*.5),c);}'});}
  /* asılı kaya eteği: üstü hücre kadar, altı daralan ve kırılan taş (üç kat halka) */
  function etekGeo(){if(etekG)return etekG;const r=SB830.rasgele(831),K=[[0,1,0],[-.16,1.06,.02],[-.38,.94,.06],[-.66,.66,.12],[-.88,.34,.16],[-1,.06,.05]],B=10,V=[],I=[];
@@ -51,9 +51,9 @@ const UCR832=(()=>{
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),v=new THREE.Vector3(),c=new THREE.Color(),up=new THREE.Vector3(0,1,0);
   if(E.length){const im=new THREE.InstancedMesh(etekGeo(),M.wall,E.length);im.name='etek832';im.userData.fine12=1;E.forEach(([x,y],i)=>{const h=3.2+Math.pow(hash2(x>>1,y>>1,z.id+3),1.6)*8+r()*1.6;v.set(x+.5,.02,y+.5);q.setFromAxisAngle(up,(r()*4|0)*Math.PI/2);s.set(1.03+r()*.1,h,1.03+r()*.1);m4.compose(v,q,s);im.setMatrixAt(i,m4);const b=.42+r()*.2;c.setRGB(b,b*.97,b*.95);im.setColorAt(i,c);});z.group.add(im);}
   const zemin=(m,y,ad,ro)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(W+90,H+90),m);o.name=ad;o.rotation.x=-Math.PI/2;o.position.set(W/2,y,H/2);o.matrixAutoUpdate=false;o.updateMatrix();o.renderOrder=ro;z.group.add(o);return o;};
-  zemin(mDip,DIP,'dip832',-5);zemin(mSis,-6.2,'sis832',1);zemin(mSis,-10.5,'sis832b',0);
+  zemin(mDip,DIP,'dip832',60);/* saydamsızların en sonunda: zeminin örttüğü yerde gölgelendirici hiç çalışmaz */zemin(mSis,-6.2,'sis832',1);zemin(mSis,-10.5,'sis832b',0);
   /* sütunlar ve kemerler: açık alana en az 3 hücre uzak boşlukta */
-  if(!tasM){tasM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x6a625a,shininess:4,specular:0x0a0a0a});demirM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x5a4c40,shininess:30,specular:0x3a3028});}
+  if(!tasM){tasM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x9a8e82,shininess:4,specular:0x0a0a0a});demirM=new THREE.MeshPhongMaterial({vertexColors:true,color:0x5a4c40,shininess:30,specular:0x3a3028});}
   const bos=[];for(let y=-6;y<H+6;y+=2)for(let x=-6;x<W+6;x+=2)if(!yakin(x,y,3))bos.push([x+r(),y+r()]);
   const SU=[],KO=[];for(let t=0;t<bos.length*2&&SU.length<46;t++){const b=bos[Math.floor(r()*bos.length)];if(SU.some(o=>Math.hypot(o[0]-b[0],o[1]-b[1])<5.2))continue;SU.push([b[0],b[1],-1.1-r()*6.2,.85+r()*.75]);}
   for(let i=0;i<SU.length&&KO.length<14;i++)for(let j=i+1;j<SU.length;j++){const a=SU[i],b=SU[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<11&&d>5&&Math.abs(a[2]-b[2])<1.8&&r()<.55){let ok=true;for(let k=.2;k<.9;k+=.2)if(yakin(Math.floor(lerp(a[0],b[0],k)),Math.floor(lerp(a[1],b[1],k)),1))ok=false;if(ok){KO.push([a,b,d]);break;}}}
@@ -63,7 +63,7 @@ const UCR832=(()=>{
   /* zincirler: kuzey ve yan dış duvarlardan karanlığa iner */
   const ZN=[];for(const[x,y]of E){if(ZN.length>=26)break;if(hash2(x,y,z.id+9)<.045){const dx=!yakin(x-1,y,1)?-1:!yakin(x+1,y,1)?1:0,dy=!yakin(x,y-1,1)?-1:!yakin(x,y+1,1)?1:0;ZN.push([x+.5+dx*.62,y+.5+(dx?0:dy*.62),.55+r()*.5,8+(r()*6|0)]);}}
   if(ZN.length){let n=0;ZN.forEach(o=>n+=o[3]);const im=inst(halkaGeo(),demirM,n,'zincir832');let k=0;ZN.forEach(([x,y,h,l])=>{const e=(r()-.5)*.09,f=(r()-.5)*.09;for(let j=0;j<l;j++){v.set(x+e*j,h-j,y+f*j);q.setFromEuler(new THREE.Euler(f,r()*.3,-e));s.set(1,1,1);m4.compose(v,q,s);im.setMatrixAt(k,m4);const b=1-j/l*.35;c.setRGB(b,b,b);im.setColorAt(k++,c);}});}
-  const n=MOBILE?150:240,a=new Float32Array(n*4);for(let i=0;i<n*4;i++)a[i]=r();const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));kg.setAttribute('a',new THREE.BufferAttribute(a,4));
+  const n=MOBILE?110:200,a=new Float32Array(n*4);for(let i=0;i<n*4;i++)a[i]=r();const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));kg.setAttribute('a',new THREE.BufferAttribute(a,4));
   const kp=new THREE.Points(kg,mKiv);kp.name='kivilcim832';kp.frustumCulled=false;kp.renderOrder=4;z.group.add(kp);}
  function renk(z){const p=SB830.pal(z);U.dip.value.setHex(p.dip);U.koyu.value.setHex(p.koyu);U.sis.value.setHex(p.sis);U.kiv.value.setHex(p.kiv);}
  if(AK){const _bt=buildTiles;buildTiles=function(z){const x=_bt.apply(this,arguments);try{kur(z);}catch(e){console.warn('832',e);}return x;};

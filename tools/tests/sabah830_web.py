@@ -20,7 +20,7 @@ localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');
 {const n=performance.now.bind(performance);window.__vt=null;performance.now0=n;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}""".replace('%Q%',Q)
 KUR="""(()=>{const G=window;
 G.adim=(n,f,ciz)=>{const R0=render;if(!ciz)render=()=>{};try{for(let i=0;i<n;i++){f&&f(i);__vt+=33;__cb.length=0;loop(__vt);}}finally{render=R0;}__cb.length=0;return 1;};
-G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;MODE='play';};
+G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#boonO').forEach(x=>x.remove());if(!document.querySelector('#sbqa'))document.head.insertAdjacentHTML('beforeend','<style id=sbqa>#can770,#kat750,#vur770{display:none!important}'+(window.__hudsuz?'body>*:not(canvas):not(style){visibility:hidden!important}':'')+'</style>');try{modalClose()}catch(e){}BOON_OPEN=false;MODE='play';};
 G.tam=()=>{P.dead=false;P.hp=ST.maxHp;P.mp=ST.maxMp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};P.cds={};P.busy=0;P.act=null;P.pend=null;P.roll=0;P.whirl=null;P.leap=null;P.dashS=null;P.orbits=[];P.buff={};P.shield=0;};
 G.bos=()=>{for(const e of Z.enemies){e.dead=9;if(e.rig){e.rig.root.visible=false;e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root);}}Z.enemies.length=0;PROJ.length&&PROJ.slice().forEach(p=>scene.remove(p.m));PROJ.length=0;};
 G.dogur=(t,dx,dz,o)=>{o=o||{};const e=spawnEnemy(Z,t,P.x+dx,P.z+dz,o.rar||0,{aggro:!!o.ag});if(!e)return null;e.rise=e.rise35=0;e.rise10=null;e.rig.root.position.y=0;e.max*=o.can||1;e.hp=e.max;if(o.don){e.spd=0;e.cd=99;e.kdon=1;}return e;};
@@ -60,6 +60,7 @@ with sync_playwright() as p:
     ev(f"SHIP176.pass=1;intro27Start=d=>{{d&&d();return true}};auInit();startGame(newPlayer('{CLS}','Emre',0),true);1")
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")&&"+W,timeout=120000)
     LV=int(A('sv','30'))
+    ev('window.__hudsuz=%d,1'%('--hudsuz' in sys.argv))
     ev(f"FGOV.grace=Infinity;ON.add('die',()=>window.__olum?undefined:true,9999,'qa');P.lvl={LV};P.maxFloor=60;calcStats();P.atl7={{}};for(let i=0;i<20;i++)P.atl7[i]='katedral';1")
     def dondur():
         ev('window.__dur=1,1');pg.wait_for_timeout(500);ev(KUR);ev('__vt=performance.now();temiz();tam();1')

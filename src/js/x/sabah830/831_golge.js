@@ -16,13 +16,13 @@ float golge831(vec3 w,float ox,float oz,float row){
  vec2 d=w.xz-vec2(ox,oz);float r=length(d),s=abs(d.x)+abs(d.y)+1e-4,p=d.y>=0.?1.-d.x/s:3.+d.x/s;
  vec4 t=texture2D(uG831,vec2(p*.25,(row+.5)*.125));float D=t.r*16.,B=t.g*16.;
  float duvar=1.-smoothstep(D+.2,D+.62+.05*r,r);
- float ust=clamp((w.y-1.15)*.9,0.,.55);
+ float ust=clamp((w.y-.72)*1.5,0.,.8);
  float govde=t.b*smoothstep(B,B+.22,r)*(1.-smoothstep(B+t.a*3.5,B+.4+t.a*8.,r))*(1.-clamp((w.y-.5)*.8,0.,.8));
  return mix(1.,max(duvar,ust)*(1.-.86*govde),uP831.x);}
 `;
   THREE.ShaderChunk.lights_fragment_begin=THREE.ShaderChunk.lights_fragment_begin
    .replace('IncidentLight directLight;','IncidentLight directLight;\n#ifdef GOLGE831\n vec3 w831=(uC831*vec4(geometry.position,1.)).xyz;\n#endif')
-   .replace('getPointLightInfo( pointLight, geometry, directLight );','getPointLightInfo( pointLight, geometry, directLight );\n#if defined( GOLGE831 ) && ( UNROLLED_LOOP_INDEX < 8 )\n if(uP831.x>0.)directLight.color*=golge831(w831,uO831[UNROLLED_LOOP_INDEX*2],uO831[UNROLLED_LOOP_INDEX*2+1],float(UNROLLED_LOOP_INDEX));\n#endif');
+   .replace('getPointLightInfo( pointLight, geometry, directLight );','getPointLightInfo( pointLight, geometry, directLight );\n#if defined( GOLGE831 ) && ( UNROLLED_LOOP_INDEX < 8 )\n if(uP831.x>0.&&directLight.color.r>.0015)directLight.color*=golge831(w831,uO831[UNROLLED_LOOP_INDEX*2],uO831[UNROLLED_LOOP_INDEX*2+1],float(UNROLLED_LOOP_INDEX));\n#endif');
   /* sıfırın altı: uçurumun ışığı aşağıdan vurur, derinlik sise karışır */
   THREE.ShaderChunk.output_fragment='#ifdef GOLGE831\n if(uU831.w>0.&&w831.y<-.12){float k831=clamp((-w831.y-.1)/12.,0.,1.);outgoingLight=outgoingLight*(1.-.55*k831)+diffuseColor.rgb*uU831.rgb*(k831*k831*1.9+.05);}\n#endif\n'+THREE.ShaderChunk.output_fragment;
   for(const k of['lambert','phong','standard','physical','toon']){const l=THREE.ShaderLib[k];if(!l||!l.fragmentShader.includes('#include <lights_fragment_begin>'))continue;

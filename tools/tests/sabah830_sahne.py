@@ -38,3 +38,14 @@ if SAHNE=='hiz':
     kat_git(katlar[0])
     r=fn("bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,5);for(let i=0;i<%s;i++){const a=i*.7,d=3+(i%%5)*1.1,q=freeSpot(Z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);const e=dogur(M[i%%M.length],q.x-P.x,q.z-P.z,{ag:1,can:60});}adim(10,()=>temiz());const J=[],C=[],D=[],U=[];for(let i=0;i<26;i++){temiz();tam();const t0=performance.now0();adim(1);const t1=performance.now0();render();renderer.getContext().finish();const t2=performance.now0();if(i<4)continue;J.push(t1-t0);C.push(t2-t1);D.push(renderer.info.render.calls);U.push(renderer.info.render.triangles);}const o=(a,q)=>+a.slice().sort((x,y)=>x-y)[Math.floor(a.length*q)].toFixed(2);return{js:[o(J,.5),o(J,.9)],cizim:[o(C,.5),o(C,.9)],cagri:o(D,.5),ucgen:o(U,.5),prog:renderer.info.programs.length,doku:renderer.info.memory.textures}"%A('n','20'))
     print('HIZ',AD,json.dumps(r),flush=True)
+
+if SAHNE=='kenar':
+    for kat in katlar:
+        kat_git(kat)
+        yer=fn("const L=[];for(let y=3;y<Z.H-3;y++)for(let x=3;x<Z.W-3;x++){if(cellAt(Z,x,y)!==0||blocked(x+.5,y+.5,.4))continue;const b=(a,c)=>{let n=0;for(let i=1;i<=7;i++)for(let j=-3;j<=3;j++){const u=a?x+a*i:x+j,v=c?y+c*i:y+j;if(cellAt(Z,u,v)!==1)return 0;n++;}return n;};const w=(a,c)=>{for(let j=-3;j<=3;j++){const u=a?x+a*2:x+j,v=c?y+c*2:y+j;let k=0;for(const q of[-1,0,1])for(const p of[-1,0,1])if(cellAt(Z,u+p+a,v+q+c)!==1)k=1;if(k)return 0;}return 1;};for(const[a,c,s]of[[0,-1,3],[1,0,2],[-1,0,2],[0,1,1]])if(cellAt(Z,x+a,y+c)===1&&w(a,c)&&!L.some(o=>o[3]===s&&Math.hypot(o[0]-x,o[1]-y)<9))L.push([x+.5,y+.5,0,s]);}L.sort((a,b)=>b[3]-a[3]);const o=[];for(const s of[3,2,1]){const k=L.filter(q=>q[3]===s);if(k.length)o.push(k[k.length>>1]);}return o")
+        for i,(x,z,_,yon) in enumerate(yer):
+            fn(f"git({x},{z});adim(30,()=>{{temiz();tam();for(const e of Z.enemies){{e.cd=9;e.spd=0;}}}});return 1");tek(f'k{kat}_yon{yon}')
+        coz()
+if SAHNE=='teshis':
+    kat_git(katlar[0]);ev("genis();git(orta[0],orta[1]);adim(40,()=>temiz());1")
+    print('TEŞHİS',json.dumps(fn("const o=[],v=new THREE.Vector3();scene.traverseVisible(m=>{if(!m.isMesh&&!m.isPoints&&!m.isSprite)return;m.getWorldPosition(v);if(Math.hypot(v.x-P.x,v.z-P.z)>2.2)return;let pr=[],q=m.parent;while(q&&pr.length<4){pr.push(q.name||q.type);q=q.parent;}o.push([m.name,m.geometry&&m.geometry.type,m.material&&m.material.color&&m.material.color.getHexString(),+v.x.toFixed(1)-P.x,+v.y.toFixed(2),+v.z.toFixed(1)-P.z,pr.join('<')]);});return o.slice(0,90)"),ensure_ascii=False),flush=True)
