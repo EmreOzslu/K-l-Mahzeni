@@ -86,5 +86,5 @@ const UCURUM692=(()=>{
  XTICK.push(dt=>{if(!uy(Z)||!on()||S.err)return;
   try{if(S.z!==Z)kur(Z);U.t.value+=dt;if(U.t.value>3000)U.t.value=0;const c=FGOV.lv;if(S.lv!==c||Math.abs(P.x-S.px)+Math.abs(P.z-S.pz)>5){S.lv=c;sec();}
   }catch(e){S.err=1;console.warn('c692',e);if(S.g)S.g.visible=false;ort(Z,true);}});
- return {S,U,on,GL};
+ return {S,U,on,GL,orgu:()=>[kule(),katedral(),kopru()]};
 })();
