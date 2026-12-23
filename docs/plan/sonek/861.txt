@@ -1,0 +1,3 @@
+dal: claude/kopan-uzuv-860
+tarih: 2026-12-23
+modül: src/js/x/861_uzuv_silah.js
