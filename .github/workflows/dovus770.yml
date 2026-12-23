@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: ['qa.py --quick', 'tests/ad750.py --parca=1', 'tests/ad750.py --parca=3 cadi', tests/audio580.py, tests/storm589.py, tests/kor579.py, tests/game_cadi_agirlik466.py]
+        test: ['qa.py --quick', tests/ad764.py, 'tests/ad764.py cadi', 'tests/ad750.py --parca=1', 'tests/ad750.py --parca=3 cadi', tests/audio580.py, tests/storm589.py, tests/kor579.py, tests/game_cadi_agirlik466.py]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
