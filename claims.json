@@ -203,20 +203,6 @@
         "ops/cloudflare/account/warm-walk.mjs"
       ]
     },
-    "DOT-P45-IDLE": {
-      "agent": "codex",
-      "base": "4a0cb2316647fe508af33ea4dac31e7fb7ed2c87",
-      "branch": "dot/p45-idle",
-      "id": "dot-p45-idle-20261223",
-      "paths": [
-        "src/js/x/126_cila.js",
-        "src/js/x/609_social_top.js",
-        "src/js/x/632_kare_olcum.js",
-        "src/js/x/1050_cihaz_raporu.js",
-        "tools/tests/p45_idle_lifecycle.cjs",
-        "docs/qa/p45-idle.md"
-      ]
-    },
     "DOT-TARGET-HUD": {
       "agent": "codex",
       "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
