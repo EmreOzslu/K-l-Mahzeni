@@ -271,7 +271,9 @@
         "tools/tests/perf45_search120.cjs",
         "tools/tests/perf45_ui_web.py",
         "ops/cloudflare/account/menu-search.mjs",
-        "tools/tests/perf45_menu_web.py"
+        "tools/tests/perf45_menu_web.py",
+        "src/js/x/932_konfor.js",
+        "tools/tests/perf45_menu_background.cjs"
       ]
     },
     "DOT-TARGET-HUD": {
