@@ -48,14 +48,15 @@ const ARA940=(()=>{
  /* ---------- kare ---------- */
  let dis=0;
  XTICK.push(dt=>{const z=Z;if(!z||!z.ara940||MODE!=='play')return;if(typeof NEFES804!=='undefined'){NEFES804.S.t=99;}
+  /* kendi dibi olan bölgede uçurumdaki şehir (692) görünmesin */if(z.yok692){const g=z.group.children.find(o=>o.name==='ucurum692');if(g){g.visible=false;z.yok692=0;}}
   if(P.dead)return;dt=Math.min(dt,.1);z.t940+=dt;
   /* boşlukta kalan oyuncu geri alınır; beceri atlayışı dışarı düşürse bile */
   if(cellAt(z,Math.floor(P.x),Math.floor(P.z))!==0&&!(P.leap||P.dashS||P.roll>0)){if((dis+=dt)>.25){dis=0;const p=freeSpot(z,P.x,P.z),k=cellAt(z,Math.floor(p.x),Math.floor(p.z))===0?p:z.start;P.x=k.x;P.z=k.z;}}else dis=0;
   if(z.bit940)return;const t=TUR[z.ara940];
   try{t.tik(z,dt);}catch(e){if(!z.hata940){z.hata940=1;S.hata=String(e&&e.stack||e);console.warn('940 tik',e);after(1,()=>{z.bit940=0;bitir(z);});}}});
  /* ---------- durum satırı ---------- */
- let H=null,HA='',HB=-1;
- function hud(a,b){a=a||'';if(!a){if(H&&HA){H.classList.remove('on');HA='';HB=-1;}return;}
+ let H=null,HA='',HB=-2;
+ function hud(a,b){a=a||'';if(!a){if(H&&HA){H.classList.remove('on');HA='';HB=-2;}return;}
   if(!H){H=document.createElement('div');H.id='ara940';H.setAttribute('role','status');H.innerHTML='<b></b><i><u></u></i>';document.body.appendChild(H);}
   if(a!==HA){HA=a;H.children[0].textContent=a;H.classList.add('on');}b=b==null?-1:Math.round(clamp(b,0,1)*50);if(b!==HB){HB=b;H.children[1].style.display=b<0?'none':'';if(b>=0)H.children[1].children[0].style.transform='scaleX('+b/50+')';}}
  /* ---------- ortak parçalar ---------- */

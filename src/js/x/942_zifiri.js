@@ -25,7 +25,7 @@ function malzeme(){if(MT)return;U.gr.value=SB830.gurultu();
   float m=length((w-p.xz-vec2(0.,-.45))*vec2(1.,.86)),ya=1.-smoothstep(1.15,2.9,m+(n-.5)*.5);
   float ac=clamp(max(ya*.86,iz*.46),0.,1.);
   /* düşman: kırmızı karaltı ve iki göz */
-  for(int i=0;i<${EN};i++){vec4 q=e[i];if(q.w<=0.)continue;vec2 v=w-q.xy-vec2(0.,-.5);float l=length(v*vec2(1.,.72));o+=vec3(1.,.20,.09)*q.w*(exp(-l*l*3.2)*.42+smoothstep(.10,.0,abs(l-.62*q.z))*.35);vec2 g=vec2(abs(v.x)-.12,v.y+.55);o+=vec3(1.,.42,.16)*q.w*smoothstep(.085,.03,length(g))*1.3;ac=max(ac,q.w*.55*exp(-l*l*1.6));}
+  for(int i=0;i<${EN};i++){vec4 q=e[i];if(q.w<=0.)continue;vec2 v=(w-q.xy)/max(.8,q.z)-vec2(0.,-.55);float l=length(v*vec2(1.25,.62)),om=smoothstep(.62,.18,length((v-vec2(0.,.25))*vec2(1.,.8))),bs=smoothstep(.34,.16,length(v-vec2(0.,-.42)));o+=vec3(.95,.13,.05)*q.w*(max(om*.34,bs*.42)*(.65+.7*n)+exp(-l*l*3.)*.10);vec2 g=vec2(abs(v.x)-.115,v.y+.43);o+=vec3(1.,.55,.2)*q.w*(smoothstep(.06,.025,length(g*vec2(.8,1.15)))*1.7+exp(-dot(g,g)*90.)*.35);ac=max(ac,q.w*.55*exp(-l*l*1.6));}
   /* çanlar, sandıklar, çıkış: z renk türü */
   for(int i=0;i<${CN};i++){vec4 q=cn[i];if(q.w<=0.)continue;vec2 v=w-q.xy;float l=length(v-vec2(0.,-.9));vec3 k0=q.z<.5?vec3(1.,.70,.28):vec3(.25,.95,.80);o+=k0*q.w*(exp(-l*l*2.2)*.55+exp(-l*3.2)*.18);ac=max(ac,q.w*.7*exp(-l*l*.9));}
   float al=(1.-ac)*.992*ka;gl_FragColor=vec4(o*ka,al);

@@ -17,6 +17,7 @@ function kurC(z){
  for(const p of par)sat(...p);for(const[a,b]of kol)sat(a-2,b-2,5,5);
  const rooms=[];ds.forEach(([a,b],i)=>{const r=i===0?4:i===nn-1?5:3;sat(a-r,b-r,r*2+1,r*2+1);rooms.push(ARA940.oda(a-r,b-r,r*2+1,r*2+1));});
  for(const p of par)bos(...p);for(const[a,b]of kol)bos(a-2,b-2,5,5);
+ /* odaların çevresi dışında duvar yok: geçidin iki yanı boş */{const E=G.slice();for(let b=1;b<H-1;b++)for(let a=1;a<W-1;a++){const k=b*W+a;if(E[k]===1&&E[k-1]&&E[k+1]&&E[k-W]&&E[k+W]&&E[k-W-1]&&E[k-W+1]&&E[k+W-1]&&E[k+W+1])G[k]=2;}}
  z.rooms=rooms;z.exitRoom=rooms[nn-1];z.start={x:ds[0][0]+.5,z:ds[0][1]+1.5};z.dip767=1;
  /* mesafe: başlangıçtan genişleyen arama */
  const N=W*H,D=new Int16Array(N).fill(-1),Q=[ds[0][1]*W+ds[0][0]+2*W];D[Q[0]]=0;for(let i=0;i<Q.length;i++)for(const d of[1,-1,W,-W]){const k=Q[i]+d;if(D[k]<0&&G[k]===0){D[k]=D[Q[i]]+1;Q.push(k);}}
@@ -38,7 +39,7 @@ function kurC(z){
  for(const[a,b]of kol){addChest(z,a+.5,b+.2,false);k.candles(a-1.2,b-1.2,3,1);k.candles(a+2.1,b+1.8,2,0);}
  k.B.flush(z);
  const ex=addExit(z,ds[nn-1][0]+.5,ds[nn-1][1]-1.6,'bossexit');ex.label=T('Alt kata in','Descend');ex.act=()=>ARA940.bitir(z);
- z.m943={D,L,yol,ds,nn,on:-8,i0:0,i1:0,dur:0,mesafe:0,son:D[A],bas:0,DU:[],SA:[],harita:null,ses:0,tut:0,kol,kurt:[]};}
+ z.m943={D,L,yol,ds,nn,on:-8,i0:0,i1:0,dur:0,mesafe:0,son:D[A],bas:0,DU:[],SA:[],ER:[],harita:null,ses:0,tut:0,kol,kurt:[],F:new Uint8Array(W*H),orta:new Set(yol.flatMap(k=>[k,k+1,k-1,k+W,k-W])),on2:1.2};}
 /* her hücredeki örnekler ve tekil süsler */
 const _m=new THREE.Matrix4(),_p=new THREE.Vector3(),_q=new THREE.Quaternion(),_s=new THREE.Vector3(),_e=new THREE.Euler(),_t=new THREE.Quaternion();
 function haritala(z){const C=z.m943,H=new Map(),ek=(k,o)=>{let a=H.get(k);if(!a)H.set(k,a=[]);a.push(o);};const wi=z.W;
@@ -46,9 +47,9 @@ function haritala(z){const C=z.m943,H=new Map(),ek=(k,o)=>{let a=H.get(k);if(!a)
   else if((o.isGroup||o.isMesh)&&(o.position.x||o.position.z)&&!z.enemies.some(e=>e.rig&&e.rig.root===o)&&!z.allies.some(e=>e.rig&&e.rig.root===o)&&!z.ground.some(g=>g.g===o)&&!/83[29]|692/.test(o.name)&&o.position.y>-6)ek(Math.floor(o.position.z)*wi+Math.floor(o.position.x),{g:o,y:o.position.y});}
  C.harita=H;}
 function yaz(C,k,dy,ac,sx,isi){const L=C.harita.get(k);if(!L)return;for(const a of L){if(a.g){a.g.position.y=a.y+dy;if(dy<-13)a.g.visible=false;continue;}a.m.decompose(_p,_q,_s);_p.y+=dy;_p.x+=sx;if(ac){_e.set(ac*(.6+(k%7)*.12),0,ac*((k%5)-2)*.35);_t.setFromEuler(_e);_q.premultiply(_t);}if(dy<-13)_s.setScalar(.0001);_m.compose(_p,_q,_s);a.o.setMatrixAt(a.i,_m);a.o.instanceMatrix.needsUpdate=true;
-  if(isi!=null&&a.o.instanceColor){if(!a.c){a.c=new THREE.Color();a.o.getColorAt(a.i,a.c);}_c.copy(a.c);_c.r+=isi*1.5;_c.g+=isi*.42;_c.b+=isi*.06;a.o.setColorAt(a.i,_c);a.o.instanceColor.needsUpdate=true;}}}
+  if(isi!=null&&a.o.instanceColor){if(!a.c){a.c=new THREE.Color();a.o.getColorAt(a.i,a.c);}_c.copy(a.c);_c.r+=isi*2.6;_c.g+=isi*.8;_c.b+=isi*.1;a.o.setColorAt(a.i,_c);a.o.instanceColor.needsUpdate=true;}}}
 const _c=new THREE.Color();
-function dus(z,k){const C=z.m943,x=k%z.W,y=(k/z.W)|0;if(z.grid[k]===0||z.grid[k]===1)z.grid[k]=2;C.DU.push({k,t:0});
+function dus(z,k){const C=z.m943;if(C.F[k])return;C.F[k]=1;const x=k%z.W,y=(k/z.W)|0;if(z.grid[k]===0||z.grid[k]===1)z.grid[k]=2;C.DU.push({k,t:0});
  for(const l of z.lights)if(Math.floor(l.x)===x&&Math.floor(l.z)===y)l.i=0;
  const is=z.group.children.find(o=>o.name==='isik678');if(is)for(const o of is.children)if(Math.floor(o.position.x)===x&&Math.floor(o.position.z)===y)o.visible=false;
  for(let i=z.inter.length-1;i>=0;i--){const it=z.inter[i];if(it.used||it.kind!=='chest')continue;if(Math.floor(it.x)===x&&Math.floor(it.z)===y){it.used=true;it.hidden=true;}}
@@ -58,22 +59,25 @@ function dus(z,k){const C=z.m943,x=k%z.W,y=(k/z.W)|0;if(z.grid[k]===0||z.grid[k]
 function tikC(z,dt){const C=z.m943;if(!C.harita)haritala(z);const wi=z.W,pk=Math.floor(P.z)*wi+Math.floor(P.x);if(C.D[pk]>=0)C.mesafe=C.D[pk];
  C.t=(C.t||0)+dt;if(!C.bas){if(C.t>2.2||C.mesafe>7){C.bas=1;C.t=0;sfx('boom');sfx('break');shake(1);banner(T('Zemin çöküyor','The floor is falling'),T('Çıkışa koş','Run for the way out'));}else return;}
  const ara=C.mesafe-C.on;
- if(C.dur>0)C.dur-=dt;else if(C.i1<C.L.length){/* oyuncunun hızı ~5: baskı 9–24 hücre arasında kalsın */let v=3.15+Math.max(0,ara-15)*.16;v=Math.min(v,7.5);if(ara<7)v=2.6;C.on+=v*dt;}
+ if(C.dur>0)C.dur-=dt;else if(C.i1<C.L.length){/* oyuncunun hızı ~5: baskı 9–24 hücre arasında kalsın */const sp=clamp(ST.move||4.2,3.6,7);let v=Math.min(sp*1.7,sp*.62+Math.max(0,ara-12)*.2);if(ara<7)v=sp*.55;C.on+=v*dt;}
  /* sarsılan taşlar */
- while(C.i0<C.L.length&&C.L[C.i0][0]<C.on+UY){C.SA.push(C.L[C.i0]);C.i0++;}
- for(let i=C.SA.length-1;i>=0;i--){const c=C.SA[i],u=1-(c[0]-C.on)/UY;if(u>=1){C.SA.splice(i,1);C.i1++;dus(z,c[1]);continue;}if(u>.12&&((C.kare=(C.kare||0)+1)+c[1])%2===0)yaz(C,c[1],Math.sin(C.t*38+c[1])*.045*u-.05*u*u,0,Math.sin(C.t*31+c[1]*1.7)*.025*u,u*u*.55);}
+ while(C.i0<C.L.length&&C.L[C.i0][0]<C.on+UY){if(!C.F[C.L[C.i0][1]])C.SA.push(C.L[C.i0]);else C.i1++;C.i0++;}
+ for(let i=C.SA.length-1;i>=0;i--){const c=C.SA[i],u=1-(c[0]-C.on)/UY;if(u>=1){C.SA.splice(i,1);C.i1++;dus(z,c[1]);continue;}if(u>.12&&((C.kare=(C.kare||0)+1)+c[1])%2===0)yaz(C,c[1],Math.sin(C.t*38+c[1])*.045*u-.05*u*u,0,Math.sin(C.t*31+c[1]*1.7)*.025*u,u*u*1.15);}
+ /* geçidin kenarları önünde de kopar: orta hat hep durur, düşecek taş bir saniye önce ağarır */
+ if(C.i1<C.L.length&&!C.vardi&&(C.on2-=dt)<=0){C.on2=.42;for(let t=0;t<14;t++){const c=C.L[Math.min(C.L.length-1,C.i0+Math.floor(Math.random()*260))],k=c[1];if(C.F[k]||C.orta.has(k)||z.grid[k]!==0||c.e)continue;const d=C.D[k]-C.mesafe;if(d<-3||d>13)continue;if(z.grid[k+1]!==2&&z.grid[k-1]!==2&&z.grid[k+wi]!==2&&z.grid[k-wi]!==2)continue;c.e=1.15;C.ER.push(c);break;}}
+ for(let i=C.ER.length-1;i>=0;i--){const c=C.ER[i];c.e-=dt;if(C.F[c[1]]){C.ER.splice(i,1);continue;}if(c.e<=0){C.ER.splice(i,1);dus(z,c[1]);sfx('break');continue;}const u=1-c.e/1.15;yaz(C,c[1],Math.sin(C.t*44+c[1])*.05*u-.07*u*u,0,Math.sin(C.t*37+c[1])*.03*u,.25+u*.9);}
  for(let i=C.DU.length-1;i>=0;i--){const d=C.DU[i];d.t+=dt;const y=-7*d.t*d.t-.4*d.t;yaz(C,d.k,y<-13?-14:y,d.t*1.6,0,null);if(y<-13)C.DU.splice(i,1);}
  if((C.ses-=dt)<=0&&C.dur<=0&&C.i1<C.L.length){C.ses=.55+Math.random()*.5;const y=clamp(1-(ara-4)/22,.12,1);cam.shake=Math.max(cam.shake,.12+.28*y);sfx(Math.random()<.4?'break':'step');}
  /* düşmanlar da düşer */
  for(const e of z.enemies){if(e.dead||e.uc836)continue;const c=cellAt(z,Math.floor(e.x),Math.floor(e.z));if(c===2){e.hp=0;if(typeof UCM836!=='undefined'&&UCM836.on()){e.at836={x:e.x,z:e.z+.4,h:.4,p:null,dx:0,dz:1};killEnemy(e,null,{dx:0,dz:1,over:.1,force:1,el:'phys'});}else{killEnemy(e);e.gone=1;}}}
  /* oyuncu */
  if(P.ifr943>0)P.ifr943-=dt;const hc=cellAt(z,Math.floor(P.x),Math.floor(P.z));
- if(hc===2&&!(P.leap||P.dashS||P.roll>0)&&C.on>C.D[pk]-1&&C.D[pk]>=0)tutun(z);
+ if(hc===2&&!(P.leap||P.dashS||P.roll>0)&&C.D[pk]>=0)tutun(z);
  const kal=Math.max(0,C.son-C.mesafe);
  if(C.i1>=C.L.length||kal<6&&C.mesafe>=C.son-6){if(!C.vardi&&inR(z)){C.vardi=1;sfx('shrine');banner(T('Son taş tuttu','The last stone held'),C.kurt.length?T('Kurtardıkların burada','What you saved is here'):T('Arkanda yol kalmadı','No road left behind you'));ARA940.odul(z,C.ds[C.nn-1][0]+.5,C.ds[C.nn-1][1]+.5,2,1);}}
  if(!C.vardi)ARA940.hud(T('Çöken kat · çıkışa ','Collapsing floor · way out ')+Math.round(kal/2)*2,clamp((ara-2)/22,0,1));else ARA940.hud('');}
 const inR=z=>{const r=z.exitRoom;return P.x>r.x-.2&&P.x<r.x+r.w+.2&&P.z>r.y-.2&&P.z<r.y+r.h+.2;};
-function tutun(z){const C=z.m943;C.tut++;const h=Math.max(C.on,C.mesafe)+11;let k=C.yol[C.yol.length-1];for(const q of C.yol)if(C.D[q]>=h){k=q;break;}
+function tutun(z){const C=z.m943;C.tut++;const h=C.on>C.mesafe-3?Math.max(C.on,C.mesafe)+11:C.mesafe+1;let k=C.yol[C.yol.length-1];for(const q of C.yol)if(C.D[q]>=h){k=q;break;}
  const v=ST.maxHp*.2;sfx('hurt');shake(.7);C.dur=2.4;P.lastKiller=T('Uçurum','The abyss');P.hp-=v;if(P.hp<=0){P.hp=0;playerDie();return;}
  flashFx(P.x,.4,P.z,0xffc080,1.4,.2);P.x=k%z.W+.5;P.z=((k/z.W)|0)+.5;P.roll=0;P.ifr=Math.max(P.ifr||0,1.5);C.mesafe=C.D[k];ringFx(P.x,P.z,0xffc080,.4,2.4,.5);
  ARA940.satir('Kenara tutundun. Çöküş bir nefes durdu.','You caught the edge. The fall holds its breath.','#ff9a6a');}

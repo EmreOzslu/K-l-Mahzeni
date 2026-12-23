@@ -25,8 +25,8 @@ function malzeme(){if(MK)return;U.n.value=SB830.gurultu();
   float ce=var*step(.95,yy)*step(yy,5.1)*smoothstep(.32,.22,abs(ax)-min(1.15,ke))*(1.-ic);c=mix(c,tas*(1.05+.3*g2.g)*(.7+.5*fract(yy*1.3)),ce*.8);
   float mum=step(.35,h1(vec2(ko,sr)));float ti=.85+.15*sin(t*9.+ko*3.)*sin(t*5.3+sr);vec3 oy=tas*.10+vec3(1.,.55,.22)*mum*ti*(.75*exp(-1.3*length(vec2(ax*1.2,yy-1.45)))+2.2*smoothstep(.10,.02,length(vec2(ax*1.6,(yy-1.42)*.7))));
   c=mix(c,oy,ic);
-  float al=clamp((-w.y-1.)/22.,0.,1.);vec3 l=kor*(.10+1.35*al*al)+vec3(.09,.11,.16)*(1.-al);
-  vec3 dd=gz-w;l+=vec3(1.,.62,.34)*3.1/(1.+dot(dd,dd)*.050)*kis;float us=smoothstep(4.,13.,w.y);
+  float al=clamp((-w.y-1.)/22.,0.,1.);vec3 l=kor*(.10+1.35*al*al)+vec3(.085,.115,.18)*(1.-al);
+  vec3 dd=gz-w;l+=vec3(1.,.62,.34)*1.75/(1.+dot(dd,dd)*.060)*kis;float us=smoothstep(4.,13.,w.y);
   vec3 o=mix(c*l*1.35,oy*.9+c*l,ic)*(1.-.92*us);gl_FragColor=vec4(o,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
@@ -40,9 +40,9 @@ function malzeme(){if(MK)return;U.n.value=SB830.gurultu();
  /* zincir: 34 halkalık tek parça; üstten asılı */
  const Yg=new SB830.Yigin(),tr=new THREE.TorusGeometry(.13,.04,4,8);for(let i=0;i<72;i++)Yg.ekle(tr,SB830.mat(0,-i*.21,0,.8,1.12,1,0,i%2?Math.PI/2:0,0),i%5?0x57504a:0x6a5a48);ZG=Yg.geo();ZM=new THREE.MeshLambertMaterial({vertexColors:true});}
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_p=V3(),_s=V3(1,1,1);
-function zincirYaz(z){const K=z.k941,m=K.zn;for(let i=0;i<8;i++){const g=K.ger[i];_e.set(Math.sin(z.t940*1.3+i*2.1)*(.012+g*.02),0,Math.cos(z.t940*1.1+i)*(.012+g*.02));_q.setFromEuler(_e);_p.set(ZN[i][0],6.4+K.kay%.42,ZN[i][1]);_m.compose(_p,_q,_s);m.setMatrixAt(i,_m);}
- for(let i=0;i<4;i++){const a=i<2?-1:1,b=i%2?-1:1;_q.setFromEuler(_e.set(b*.42,0,-a*.42,'ZXY'));_p.set(C+a*.35,9.7,C+b*.35);_m.compose(_p,_q,_s.set(1.5,.62,1.5));_s.set(1,1,1);m.setMatrixAt(8+i,_m);}m.instanceMatrix.needsUpdate=true;}
-function kurK(z){const g=ARA940.izgara(z,49,49);g.disk(C,C,ZR+1,2);g.kutu(20,20,9,9,0);z.dip767=1;z.uc832=new THREE.Color(0xff6a20);
+function zincirYaz(z){const K=z.k941,m=K.zn;for(let i=0;i<8;i++){const g=K.ger[i];_e.set(Math.sin(z.t940*1.3+i*2.1)*(.012+g*.02),0,Math.cos(z.t940*1.1+i)*(.012+g*.02));_q.setFromEuler(_e);_p.set(ZN[i][0],ZN[i][3]>0?.12:6.4+K.kay%.42,ZN[i][1]);_m.compose(_p,_q,_s);m.setMatrixAt(i,_m);}
+ for(let i=0;i<4;i++){const a=i<2?-1:1,b=i%2?-1:1;_q.setFromEuler(_e.set(b*.42,0,-a*.42,'ZXY'));_p.set(C+a*(b>0?1.1:.5),12.5,C-1.6);_m.compose(_p,_q,b>0?_s.set(.001,.001,.001):_s.set(1.7,.72,1.7));_s.set(1,1,1);m.setMatrixAt(8+i,_m);}m.instanceMatrix.needsUpdate=true;}
+function kurK(z){const g=ARA940.izgara(z,49,49);g.disk(C,C,ZR+1,2);g.kutu(20,20,9,9,0);z.dip767=1;z.yok692=1;z.uc832=new THREE.Color(0xff6a20);
  const r=ARA940.oda(20,20,9,9);z.rooms=[r];z.exitRoom=r;z.start={x:C,z:C+1.2};malzeme();const pal=SB830.pal({act:z.act940});U.kor.value.setHex(pal.dip);U.kis.value=1;
  const w=ACTS[z.act].wall.b;U.tas.value.setRGB(w[0]/255,w[1]/255,w[2]/255).multiplyScalar(.62);
  const cy=new THREE.Mesh(new THREE.CylinderGeometry(ZR,ZR,46,40,1,true),MK);cy.position.set(C,-9,C);cy.name='kuyu941';cy.frustumCulled=false;z.group.add(cy);
@@ -53,13 +53,13 @@ function kurK(z){const g=ARA940.izgara(z,49,49);g.disk(C,C,ZR+1,2);g.kutu(20,20,
  for(let i=0;i<5;i++)k.box(M.iron,24.1+i*.2,-.06,C,.06,.12,2.2);for(let i=0;i<9;i++)k.box(M.iron,C,-.05,23.45+i*.26,1.02,.08,.05);
  for(const x of[21.6,27.4])k.box(M.iron,x,-.28,C,.34,.3,9.6);for(const y of[21.2,27.8])k.box(M.iron,C,-.24,y,9.6,.26,.3);
  /* çerçeve, dikmeler, perçinler */
- for(const s of[-1,1]){k.box(M.iron,C,.02,C+s*4.62,9.5,.26,.26);k.box(M.iron,C+s*4.62,.02,C,.26,.26,9.5);k.box(M.rust,C,3.3,C+s*4.62,9.4,.13,.13);k.box(M.rust,C+s*4.62,3.3,C,.13,.13,9.4);
-  for(const b of[-1,1]){k.box(M.iron,C+s*4.62,1.66,C+b*4.62,.24,3.4,.24);k.box(M.rust,C+s*4.62,.3,C+b*4.62,.4,.5,.4);k.rod(M.iron,C+s*4.6,3.3,C+b*4.6,C+s*.35,7,C+b*.35,.07);
+ for(const s of[-1,1]){k.box(M.iron,C,.02,C+s*4.62,9.5,.26,.26);k.box(M.iron,C+s*4.62,.02,C,.26,.26,9.5);if(s<0)k.box(M.rust,C,3.3,C+s*4.62,9.4,.13,.13);k.rod(M.rust,C+s*4.62,3.3,C-4.6,C+s*4.62,1.2,C+4.6,.06);
+  for(const b of[-1,1]){k.box(M.iron,C+s*4.62,b<0?1.66:.62,C+b*4.62,.24,b<0?3.4:1.3,.24);k.box(M.rust,C+s*4.62,.3,C+b*4.62,.4,.5,.4);if(b<0)k.rod(M.iron,C+s*4.6,3.3,C+b*4.6,C+s*.35,9.5,C-1.6,.07);
    /* korkuluk: zincirlerin karşısı açık */
    for(const[a0,a1]of[[-4.5,-3.1],[-1.5,1.5],[3.1,4.5]]){const m=(a0+a1)/2,L=a1-a0;if(b>0){k.box(M.iron,C+m,.62,C+s*4.62,L,.07,.07);k.box(M.iron,C+s*4.62,.62,C+m,.07,.07,L);const n=Math.round(L/.42);for(let i=0;i<=n;i++){const u=a0+L*i/n;k.cyl(M.iron,C+u,.32,C+s*4.62,.028,.62);k.cyl(M.iron,C+s*4.62,.32,C+u,.028,.62);}}}}}
  for(let i=0;i<26;i++){const u=20.2+i*.345;for(const s of[-1,1]){k.box(M.rust,u,.17,C+s*4.62,.07,.06,.07);k.box(M.rust,C+s*4.62,.17,u,.07,.06,.07);}}
  /* dört köşe feneri */
- for(const s of[-1,1])for(const b of[-1,1]){const x=C+s*4.15,q=C+b*4.15;k.box(M.iron,x+s*.2,2.35,q+b*.2,.36,.06,.06,Math.PI/4*(s*b));k.box(M.iron,x,2.02,q,.26,.05,.26);k.box(M.iron,x,1.62,q,.26,.05,.26);k.sph(M.ember,x,1.78,q,.075,.12,.075,0xffb060);k.cone(M.flame,x,1.82,q,.06,.2);z.lights.push({x,y:1.9,z:q,c:0xffa050,i:b<0?1.9:1.5,r:8.5,fl:1});}
+ for(const s of[-1,1])for(const b of[-1,1]){const x=C+s*4.15,q=C+b*4.15,y0=b<0?0:-1.05;k.box(M.iron,x+s*.2,2.35+y0,q+b*.2,.36,.06,.06,Math.PI/4*(s*b));k.box(M.iron,x,2.02+y0,q,.26,.05,.26);k.box(M.iron,x,1.62+y0,q,.26,.05,.26);k.sph(M.ember,x,1.78+y0,q,.075,.12,.075,0xffb060);k.cone(M.flame,x,1.82+y0,q,.06,.2);z.lights.push({x,y:1.9,z:q,c:0xffa050,i:b<0?1.9:1.5,r:8.5,fl:1});}
  /* yük: köşede birkaç sandık, ip */
  brk557(z,'crate',20.7,20.8);brk557(z,'crate',21.5,20.6);brk557(z,'barrel',28.3,20.7);brk557(z,'barrel',28.4,28.2);k.B.add(k.T.tor,M.rope,20.8,.1,28.1,.3,.3,.55,0,Math.PI/2,0);k.B.add(k.T.tor,M.rope,20.8,.22,28.1,.26,.26,.55,0,Math.PI/2,0);
  k.B.flush(z);

@@ -6,5 +6,5 @@
 #ara940 u{display:block;height:100%;background:#c8743c;transform-origin:0 50%;transition:transform .2s linear}
 body.mob #ara940{top:calc(var(--st,0px) + 44px)}body.mob #ara940 b{font-size:12px}
 html body.sd807.sd807.sd807 #ara940{visibility:hidden!important}
-/* 942 · zifiri katta harita ve ad etiketleri yolu ele vermesin */
-body.zif942 :is(#mmw,#labels){opacity:0!important;pointer-events:none}
+/* 942 · zifiri katta ad etiketleri yeri ele vermesin */
+body.zif942 #labels{opacity:0!important;pointer-events:none}
