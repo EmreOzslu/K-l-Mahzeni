@@ -38,16 +38,18 @@ gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004
  const sar=()=>{const _o=outline;outline=function(r,c,k){if(!r||r.ol===c||!r.root)return;
    if(r.y760){r.ol=c;if(r.yo760&&r.yo760.parent)r.yo760.parent.remove(r.yo760);if(r.T760&&r.T760.tul)return;const h=kabuk(r.y760);r.y760.parent===r.root?r.root.add(h):r.y760.add(h);h.matrix.copy(r.y760.parent===r.root?r.y760.matrix:h.matrix);r.yo760=h;S.dus=(S.dus|0)+1;return;}
    const o=_o.call(this,r,c,k);if(r.ol17)for(const h of r.ol17)if(h.material&&h.material.isMeshBasicMaterial)h.material=HM;return o;};};
- /* kahraman: parça listesi kuşanınca değişir, yarım saniyede bir yoklanır; kabuk kaynağın çocuğudur, gizlenince o da gizlenir */
+ /* (gövde parçaları `ol` işaretlidir: eski kabuktan muaf olduklarını söyler, buna engel değil) kahraman: parça listesi kuşanınca değişir, yarım saniyede bir yoklanır; kabuk kaynağın çocuğudur, gizlenince o da gizlenir */
  let tt=0;const V8=new THREE.Vector3();
  function kahraman(){const R=P.rig;if(!R||!R.root||!R.kg170)return;let n=0;const L=[];
-  R.root.traverseVisible(m=>{if(!m.isMesh||m.isInstancedMesh||m.userData.ol||m.userData.h708&&m.userData.h708.geometry===m.geometry&&(!m.isSkinnedMesh||m.userData.h708.skeleton===m.skeleton))return;const k=Array.isArray(m.material)?m.material[0]:m.material,g=m.geometry;
+  R.root.traverseVisible(m=>{if(!m.isMesh||m.isInstancedMesh||m.name==='hat708'||m.userData.sk17||m.userData.h708&&m.userData.h708.geometry===m.geometry&&(!m.isSkinnedMesh||m.userData.h708.skeleton===m.skeleton))return;const k=Array.isArray(m.material)?m.material[0]:m.material,g=m.geometry;
    if(!k||k.transparent||k.isShaderMaterial||k.isMeshBasicMaterial||k.side===THREE.BackSide||!g||!g.attributes.normal||g.attributes.position.count<60)return;
    if(!m.isSkinnedMesh){if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere.radius*V8.setFromMatrixScale(m.matrixWorld).x<.13)return;}L.push(m);});
   for(const m of L){if(m.userData.h708)m.remove(m.userData.h708);const h=kabuk(m);m.userData.h708=h;m.add(h);n++;}S.kah=(S.kah|0)+n;}
  XTICK.push(dt=>{if((tt-=dt)>0||!P)return;tt=.5;const b=renderer.getContext(),px=1.1*Math.max(1,renderer.getPixelRatio());HM.uniforms.k.value.set(2*px/b.drawingBufferWidth,2*px/b.drawingBufferHeight);kahraman();
   if(Z&&Z.enemies&&!(typeof FPS486!=='undefined'&&FPS486.weak))for(const e of Z.enemies)if(!e.olDone&&!e.dead&&e.rig&&e.rig.y760&&e.rig.ol==null){outline(e.rig,0x0a0604,.07);}});
  rim10=function(){};
+ /* 76'nın yaklaşınca yanan altın kabuğu kişiden kalktı (kişi başına 48 çizime kadar); adı ve konuş düğmesi zaten çıkıyor. Sandık, sunak gibi eşyada sürer */
+ if(typeof glObj76==='function'){const g=glObj76;glObj76=function(it){if(it&&it.kind==='npc')return it._g76||(it._g76=[]);return g.apply(this,arguments);};}
  const pr=()=>{S.u.value.z=1.7+.6*Math.min(3,renderer.getPixelRatio());};pr();setInterval(pr,1500);
  window.__km708=(a,b)=>{if(a!=null)S.u.value.x=a;if(b!=null)S.u.value.y=b;return{n:S.n,kah:S.kah,dus:S.dus,lib:S.lib,u:S.u.value.toArray()};};
  return S;
