@@ -75,5 +75,22 @@ ok("now+=80;move(620,180);AIM311.tick();casts.length===old+3&&casts.at(-1).t.z<-
 ok("up(620,180);now+=800;AIM311.tick();casts.length===old+3&&!AIMO.queue");
 ok("down(0);now+=125;move(AIMO.grab.cancelX,AIMO.grab.cancelY);AIM311.tick();casts.length===old+3");
 ok("trigger(bus,'pointercancel',ev('pointercancel',780,100));now+=500;AIM311.tick();casts.length===old+3");
+// 954: an actual hold may cross the repeat threshold while blocked.
+// Release still represents ONE cast, never a second after a successful one.
+ok("const n954=casts.length;P.busy=.25;down(0);now+=130;AIM311.tick();!AIMO.grab.attempted&&!AIMO.grab.repeating&&casts.length===n954");
+ok("move(690,250);up(690,250);!!AIMO.queue&&buttons.s0._cls.has('aimWait954')&&casts.length===n954");
+ok("P.busy=0;now+=80;AIM311.tick();casts.length===n954+1&&casts.at(-1).t.x===17&&!AIMO.queue&&!buttons.s0._cls.has('aimWait954')");
+ok("now+=500;AIM311.tick();casts.length===n954+1");
+ok("P.busy=.2;down(0);now+=130;AIM311.tick();move(620,175);up(620,175);AIMO.queue.aim.dz<-.99");
+ok("P.busy=0;now+=40;AIM311.tick();casts.length===n954+2&&casts.at(-1).t.z<-7");
+// A newer native action, equipment and slot identity, panel and dodge all
+// invalidate the pending touch, without modifying held movement.
+ok("P.busy=.2;down(0);up();P.actStamp++;P.busy=0;AIM311.tick();!AIMO.queue&&casts.length===n954+2");
+ok("P.busy=.2;down(0);up();P.rollCd=.6;P.roll=.34;AIM311.tick();!AIMO.queue&&casts.length===n954+2");
+ok("P.rollCd=P.roll=0;P.busy=.2;down(0);up();trigger(bus,'pointerdown',{pointerType:'touch',target:{id:'sR'}});!AIMO.queue&&casts.length===n954+2&&INP.joy.id===8");
+ok("P.busy=.2;down(0);up();P.eq={weapon:{id:1}};AIM311.tick();!AIMO.queue&&casts.length===n954+2");
+ok("P.busy=.2;down(0);up();PANEL='skills';AIM311.tick();PANEL=null;P.busy=0;!AIMO.queue&&casts.length===n954+2");
+ok("const native954=useSkill;useSkill=()=>false;down(0);now+=130;AIM311.tick();AIMO.grab.attempted&&!AIMO.grab.repeating;up();!AIMO.queue&&casts.length===n954+2");
+ok("useSkill=native954;now+=50;AIM311.tick();casts.length===n954+2");
 ok("aimProjections>0&&aimArrays===0");
 console.log('AIM313: tap, delayed drag, two pointers, direction, snap override, queue, cancel, scene and panel, ground range, chain target, mouse guards passed');
