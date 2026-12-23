@@ -1,0 +1,145 @@
+{
+ "kn1": {
+  "ekran": "tel",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "kat",
+    4,
+    53
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    50,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "ev",
+    "const i=Z.inter.find(i=>i.kind==='kus950');const q=freeSpot(Z,i.x+1.4,i.z+1.4);P.x=q.x;P.z=q.z;return [Z.floor,!!Z.oda950]"
+   ],
+   [
+    "adim",
+    45,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "bulunur"
+   ],
+   [
+    "ev",
+    "Z.inter.find(i=>i.kind==='kus950').act()"
+   ],
+   [
+    "adim",
+    60,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "omuzda"
+   ],
+   [
+    "ev",
+    "const e=spawnEnemy(Z,pick(ACTS[Z.act].mobs),P.x+4.5,P.z,0,{});if(e){e.amb623=1;e.rise=1;e.rig.root.position.y=-2.2;}for(const o of Z.enemies)if(o!==e&&Math.hypot(o.x-P.x,o.z-P.z)<14){o.dead=9;o.rig.root.visible=false;}"
+   ],
+   [
+    "adim",
+    45,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "sustu"
+   ],
+   [
+    "olc",
+    "s",
+    "return [KAN950.S.hal,KAN950.S.err]"
+   ]
+  ]
+ },
+ "kn2": {
+  "ekran": "masa",
+  "adimlar": [
+   [
+    "basla"
+   ],
+   [
+    "ev",
+    "P.kan950={y:1,o:0}"
+   ],
+   [
+    "kat",
+    8,
+    105
+   ],
+   [
+    "sanal"
+   ],
+   [
+    "adim",
+    30,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "ev",
+    "const o=Z.oda950;const q=freeSpot(Z,o.on[0]-o.n[0]*4,o.on[1]-o.n[1]*4);P.x=q.x;P.z=q.z;P.face=Math.atan2(o.n[0],o.n[1]);for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<14){e.dead=9;e.rig.root.visible=false;}return Z.oda950&&Z.oda950.on"
+   ],
+   [
+    "adim",
+    70,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "ot"
+   ],
+   [
+    "ev",
+    "KAN950.ac(Z,Z.oda950)"
+   ],
+   [
+    "adim",
+    8,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "kiril"
+   ],
+   [
+    "adim",
+    45,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "acik"
+   ],
+   [
+    "ev",
+    "const o=Z.oda950;P.x=o.orta[0];P.z=o.orta[1]"
+   ],
+   [
+    "adim",
+    40,
+    "temiz();P.hp=ST.maxHp;DLG.q.length=0;if(DLG.on)dlgNext()"
+   ],
+   [
+    "kare",
+    "icerde"
+   ],
+   [
+    "olc",
+    "s",
+    "return [KAN950.S.hal,KAN950.S.err]"
+   ]
+  ]
+ }
+}
