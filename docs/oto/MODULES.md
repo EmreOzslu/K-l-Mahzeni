@@ -777,3 +777,14 @@
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 10 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
+| `x/900_sinema.js` | 900 · Sinematik görüntü (gece 1/10): mevcut tek son işlem geçişine (138 keskinlik/netlik) eklenen renk derecelendirmesi. | 3 |
+| `x/902_gok.js` | 902 · Gök ve hava 2.0 (gece 2/10): yağmur, kar ve kül/kor yağışı tek çizim çağrısında, tamamen köşe gölgelendiricide. | 6 |
+| `x/904_isik_havuzu.js` | 904 · Işık havuzları ve kor (gece 3/10): her meşale, mangal ve mum (Z.lights) zemine titreyen sıcak bir ışık havuzu bırakır, | 4 |
+| `x/906_kaos.js` | 906 · Kaos Kapısı yeniden (V7-09, gece 4/10): dönen mor halka yerine taş kemerli, içinde girdap dönen gerçek bir kapı. | 5 |
+| `x/908_islak.js` | 908 · Islak ve karlı dünya (gece 5/10): 902'nin havasına zemin karşılığı. | 5 |
+| `x/910_rituel.js` | 910 · Kül Ritüeli sunağı (V4-12, gece 6/10): bazı katlarda dört mangallı taş sunak çıkar. Dokununca ritüel başlar: | 6 |
+| `x/912_kamp.js` | 912 · Yol Kampı (V4-07, gece 7/10): zindanın ortasında terk edilmiş bir gezgin kampı. Taş halkalı ateş, çadır, yatak rulosu, sandıklar, örs. | 4 |
+| `x/914_atmosfer.js` | 914 · Atmosfer: bulut gölgeleri ve havanın sesi (gece 8/10). | 4 |
+| `x/916_gok_olay.js` | 916 · V4-05'in eksik iki parçası (gece 9/10). | 6 |
+| `x/918_gece_gunduz.js` | 918 · Kasabada gece ve gündüz (gece 10/10): halkın günlük programını süren saat (clk29, 24 dk'lık gün) artık gökte de görünür. | 2 |
+| `x/920_yenilik.js` | 920 · Gece paketinin yenilikler notu: sürüm rozetine dokununca açılan listeye en üste "Gök ve Kor" bölümü eklenir (27_v103'e dokunmadan). | 2 |

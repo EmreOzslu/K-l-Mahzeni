@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-23
-madde: **Rastgele dünya olayı ve gizli mini zindan:** ateş yağmuru, beliren patron, haritada soru işareti
