@@ -41,8 +41,8 @@
   const Yg=new SB830.Yigin(),tr=new THREE.TorusGeometry(.13,.04,4,8);for(let i=0;i<72;i++)Yg.ekle(tr,SB830.mat(0,-i*.21,0,.8,1.12,1,0,i%2?Math.PI/2:0,0),i%5?0x57504a:0x6a5a48);ZG=Yg.geo();ZM=new THREE.MeshLambertMaterial({vertexColors:true});}
  const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_p=V3(),_s=V3(1,1,1);
  function zincirYaz(z){const K=z.k941,m=K.zn;for(let i=0;i<8;i++){const g=K.ger[i];_e.set(Math.sin(z.t940*1.3+i*2.1)*(.012+g*.02),0,Math.cos(z.t940*1.1+i)*(.012+g*.02));_q.setFromEuler(_e);_p.set(ZN[i][0],ZN[i][3]>0?.12:6.4+K.kay%.42,ZN[i][1]);_m.compose(_p,_q,_s);m.setMatrixAt(i,_m);}
-  for(let i=0;i<4;i++){const a=i<2?-1:1,b=i%2?-1:1;_q.setFromEuler(_e.set(b*.42,0,-a*.42,'ZXY'));_p.set(C+a*(b>0?1.1:.5),12.5,C-1.6);_m.compose(_p,_q,b>0?_s.set(.001,.001,.001):_s.set(1.7,.72,1.7));_s.set(1,1,1);m.setMatrixAt(8+i,_m);}m.instanceMatrix.needsUpdate=true;}
- function kurK(z){const g=ARA940.izgara(z,49,49);g.disk(C,C,ZR+1,2);g.kutu(20,20,9,9,0);z.dip767=1;z.yok692=1;z.uc832=new THREE.Color(0xff6a20);
+  m.instanceMatrix.needsUpdate=true;}
+ function kurK(z){const g=ARA940.izgara(z,49,49);g.disk(C,C,ZR+1,2);g.kutu(20,20,9,9,0);z.dip767=1;ARA940.cevre(z,-25.6);z.uc832=new THREE.Color(0xff6a20);
   const r=ARA940.oda(20,20,9,9);z.rooms=[r];z.exitRoom=r;z.start={x:C,z:C+1.2};malzeme();const pal=SB830.pal({act:z.act940});U.kor.value.setHex(pal.dip);U.kis.value=1;
   const w=ACTS[z.act].wall.b;U.tas.value.setRGB(w[0]/255,w[1]/255,w[2]/255).multiplyScalar(.62);
   const cy=new THREE.Mesh(new THREE.CylinderGeometry(ZR,ZR,46,40,1,true),MK);cy.position.set(C,-9,C);cy.name='kuyu941';cy.frustumCulled=false;z.group.add(cy);
@@ -62,8 +62,8 @@
   for(const s of[-1,1])for(const b of[-1,1]){const x=C+s*4.15,q=C+b*4.15,y0=b<0?0:-1.05;k.box(M.iron,x+s*.2,2.35+y0,q+b*.2,.36,.06,.06,Math.PI/4*(s*b));k.box(M.iron,x,2.02+y0,q,.26,.05,.26);k.box(M.iron,x,1.62+y0,q,.26,.05,.26);k.sph(M.ember,x,1.78+y0,q,.075,.12,.075,0xffb060);k.cone(M.flame,x,1.82+y0,q,.06,.2);z.lights.push({x,y:1.9,z:q,c:0xffa050,i:b<0?1.9:1.5,r:8.5,fl:1});}
   /* yük: köşede birkaç sandık, ip */
   brk557(z,'crate',20.7,20.8);brk557(z,'crate',21.5,20.6);brk557(z,'barrel',28.3,20.7);brk557(z,'barrel',28.4,28.2);k.B.add(k.T.tor,M.rope,20.8,.1,28.1,.3,.3,.55,0,Math.PI/2,0);k.B.add(k.T.tor,M.rope,20.8,.22,28.1,.26,.26,.55,0,Math.PI/2,0);
-  k.B.flush(z);
-  const zn=new THREE.InstancedMesh(ZG,ZM,12);zn.name='zincir941';zn.frustumCulled=false;zn.userData.keep12=1;zn.userData.dyn=1;zn.renderOrder=1;z.group.add(zn);
+  z.lights.push({x:C,y:3,z:C-.6,c:0xffb070,i:1.35,r:9.5});k.B.flush(z);
+  const zn=new THREE.InstancedMesh(ZG,ZM,8);zn.name='zincir941';zn.frustumCulled=false;zn.userData.keep12=1;zn.userData.dyn=1;zn.renderOrder=1;z.group.add(zn);
   z.k941={faz:'in',t:0,hiz:7.5,kay:0,dalga:0,kuy:[],bek:0,zn,ger:new Float32Array(8),L:[],ses:0,bos:0};zincirYaz(z);}
  /* dalgalar: tür kümeleri; derinlikle kalabalıklaşır */
  function dalga(z,n){const K=z.k941,ek=Math.min(3,Math.floor(z.floor/45)),ya=ARA940.turler(z,(e,t)=>/hum|skel|robe/.test(e.rig)&&!/ranged|summoner|exploder|slammer/.test(e.ai)),uz=ARA940.turler(z,e=>e.ai==='ranged'),agir=ARA940.turler(z,e=>/slammer|charger/.test(e.ai)&&/hum|skel|golem/.test(e.rig));

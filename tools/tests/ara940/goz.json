@@ -219,7 +219,8 @@
 "kare",
 "son"
 ]
-]
+],
+"kapali": 1
 },
 "ck_tel": {
 "ekran": "tel",
@@ -489,8 +490,7 @@
 "s",
 "return [Z.k942.cal,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
 ]
-],
-"kapali": 1
+]
 },
 "zf_masa": {
 "ekran": "masa",
@@ -596,7 +596,8 @@
 "s",
 "return [Z.k942.cal,ARA940.S.hata,renderer.info.render.calls,Z.enemies.length]"
 ]
-]
+],
+"kapali": 1
 },
 "vg_tel": {
 "ekran": "tel",
@@ -707,7 +708,8 @@
 "s2",
 "return [Z.k944.faz,Z.k944.yol]"
 ]
-]
+],
+"kapali": 1
 },
 "vg_masa": {
 "ekran": "masa",
@@ -818,7 +820,6 @@
 "s2",
 "return [Z.k944.faz,Z.k944.yol]"
 ]
-],
-"kapali": 1
+]
 }
 }

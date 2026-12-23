@@ -45,10 +45,12 @@ const ARA940=(()=>{
  {const _dc=deathCheckpoint470;deathCheckpoint470=function(z,p){if(!(z&&z.ara940))return _dc.apply(this,arguments);S.ger=1;try{return _dc.apply(this,arguments);}finally{S.ger=0;}};}
  {const _sz=switchZone;switchZone=function(z){const o=Z;if(o&&o.ara940&&z!==o){hud('');if(z===TOWN&&P.ret){const d=o.don940;P.ret=d&&d.z===DZ?{x:d.x,z:d.z0}:null;}}const r=_sz.apply(this,arguments);
    if(o&&o.ara940&&Z!==o){const t=TUR[o.ara940];try{t.sil&&t.sil(o);disposeZone(o);}catch(e){}}return r;};}
+ {const _wt=w1Title;w1Title=function(n){if(Z&&Z.ara940&&n==='KAT TEMİZLENDİ')return;return _wt.apply(this,arguments);};}
  /* ---------- kare ---------- */
  let dis=0;
  XTICK.push(dt=>{const z=Z;if(!z||!z.ara940||MODE!=='play')return;if(typeof NEFES804!=='undefined'){NEFES804.S.t=99;}
   /* kendi dibi olan bölgede uçurumdaki şehir (692) görünmesin */if(z.yok692){const g=z.group.children.find(o=>o.name==='ucurum692');if(g){g.visible=false;z.yok692=0;}}
+  if(z.dipsiz940){if(typeof DIP839!=='undefined')DIP839.S.bek=6;if((z.lt940=(z.lt940||0)-dt)<=0){z.lt940=.3;for(const d of z.decals)if(d.m&&d.m.visible&&cellAt(z,Math.floor(d.m.position.x),Math.floor(d.m.position.z))!==0)d.m.visible=false;}}
   if(P.dead){hud('');return;}/* biri partiye katılırsa olay kapanır, asıl kata inilir */if(NET.on&&NET.peers&&NET.peers.length&&!z.bit940){bitir(z);return;}
   dt=Math.min(dt,.1);z.t940+=dt;
   /* boşlukta kalan oyuncu geri alınır; beceri atlayışı dışarı düşürse bile */
@@ -61,6 +63,8 @@ const ARA940=(()=>{
   if(!H){H=document.createElement('div');H.id='ara940';H.setAttribute('role','status');H.innerHTML='<b></b><i><u></u></i>';document.body.appendChild(H);}
   if(a!==HA){HA=a;H.children[0].textContent=a;H.classList.add('on');}b=b==null?-1:Math.round(clamp(b,0,1)*50);if(b!==HB){HB=b;H.children[1].style.display=b<0?'none':'';if(b>=0)H.children[1].children[0].style.transform='scaleX('+b/50+')';}}
  /* ---------- ortak parçalar ---------- */
+ /* kendi dibi olan bölgenin çevresi: en altta kapkara düzlem */
+ let KP=null;const cevre=(z,y)=>{z.dipsiz940=z.yok692=1;KP=KP||new THREE.MeshBasicMaterial({color:0x030202,fog:false});const m=new THREE.Mesh(new THREE.PlaneGeometry(400,400),KP);m.rotation.x=-Math.PI/2;m.position.set(z.W/2,y,z.H/2);m.name='kara940';z.group.add(m);};
  /* düşman seçimi: bölgenin kendi türlerinden; süz(ENEMY[t],t) */
  const turler=(z,f)=>{const L=ACTS[z.act940].mobs.filter(t=>ENEMY[t]&&t!=='kulsutu'&&f(ENEMY[t],t));return L.length?L:['zombie'];};
  const say=z=>{let n=0;for(const e of z.enemies)if(!e.dead&&!e.ally&&!e.neutral)n++;return n;};
@@ -74,5 +78,5 @@ const ARA940=(()=>{
  /* ---------- ayar satırı ---------- */
  {const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(off)return h;const a=ayar();return h+`<div class="li"><span>${T('Ara katlar','Floors in between')}<br><small style="opacity:.7">${T('İnerken arada bir yol kesilir: kafes pususu, çöken kat, zifiri kat, maden vagonu.','Now and then the way down is cut: cage ambush, collapsing floor, pitch-dark floor, mine cart.')}</small></span><button class="btn sm${a?' pri':''}" data-b940="1">${a?T('Açık','On'):T('Kapalı','Off')}</button></div>`;};}
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-b940]')){SET.ara940=SET.ara940===false;saveSet();renderPanel();}});
- return{S,TUR,on,kap,T,yer,secim,basla,bitir,hud,turler,say,is,satir,odul,izgara,oda,ekle(k,o,n){if(!kap(n))TUR[k]=o;},/* deneme */ac(k,f){basla(k,f||Math.max(3,(Z&&Z.floor||0)+1),0,()=>{S.gec=1;try{enterFloor(f||Math.max(3,(Z&&Z.floor||0)));}finally{S.gec=0;}});}};
+ return{S,TUR,on,kap,T,yer,secim,basla,bitir,hud,turler,say,is,satir,odul,izgara,oda,cevre,ekle(k,o,n){if(!kap(n))TUR[k]=o;},/* deneme */ac(k,f){basla(k,f||Math.max(3,(Z&&Z.floor||0)+1),0,()=>{S.gec=1;try{enterFloor(f||Math.max(3,(Z&&Z.floor||0)));}finally{S.gec=0;}});}};
 })();
