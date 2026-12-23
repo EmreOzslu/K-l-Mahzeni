@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['--sahne=dovus --sinif=sovalye --kat=9 --tur=1','--sahne=dovus --sinif=sovalye --kat=9 --tur=2','--sahne=dovus --sinif=sovalye --kat=9 --tur=3','--sahne=dovus --sinif=sovalye --kat=9 --tur=4','--sahne=dovus --sinif=sovalye --kat=9 --tur=5','--sahne=dovus --sinif=sovalye --kat=9 --tur=6']
+        is: ['--sahne=ocak --sinif=cadi --sv=16','--sahne=dovus --sinif=cadi --kat=3','--sahne=dovus --sinif=sovalye --kat=9','--sahne=dovus --sinif=sovalye --kat=9 --sv=31']
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -26,3 +26,25 @@ jobs:
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Dene
         run: mkdir -p qa_out; timeout 900 python3 -u tools/tests/dikis870_web.py index.html qa_out --log ${{ matrix.is }}
+  yan:
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ['qa.py --quick']
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROMIUM=$C" >> $GITHUB_ENV; echo "KM_CHROME=$C" >> $GITHUB_ENV
+      - name: Dalda dene, kırılırsa main ile karşılaştır
+        run: |
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN dal temiz: ${{ matrix.test }}"; exit 0; fi
+          echo "YAN dal kırık: ${{ matrix.test }}"
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN main temiz, YENİ HATA: ${{ matrix.test }}"; exit 1; else echo "YAN main de kırık: ${{ matrix.test }}"; fi
