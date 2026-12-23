@@ -3,8 +3,8 @@ on:
   push:
     branches: ['claude/kesif-950']
 concurrency:
-  group: kesif950-${{ github.ref }}
-  cancel-in-progress: true
+  group: kesif950-${{ github.sha }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

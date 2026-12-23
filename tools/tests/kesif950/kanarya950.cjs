@@ -24,5 +24,5 @@ const vur=s=>J(`const h0=E1.hp;dealHit(E1,skillInst(P.load[0]||CLASSES[P.cls].lo
 // kayıt ve kapatma
 ok('kayıt alanı',J("save();return PERSIST.includes('kan950')"));
 S.ev("SET.k950=false;1");await S.kat(son[0],son[0]*13+1);ok('kapatınca oda ve kuş yok',J("return !Z.oda950&&!KAN950.tasir()"));S.ev("SET.k950=true;1");
-S.ev("P.kan950=null;1");const w=S.warn.filter(x=>/^950/.test(x));ok('950 uyarısı yok',!w.length,w.slice(0,3));ok('hata yok',!S.err.length,S.err.slice(0,3));
+S.ev("P.kan950=null;1");const w=S.warn.filter(x=>/^95\d /.test(x));ok('950 uyarısı yok',!w.length,w.slice(0,3));ok('hata yok',!S.err.length,S.err.slice(0,3));
 console.log(kt?kt+' HATA':'temiz',n);process.exit(kt?1:0);})();

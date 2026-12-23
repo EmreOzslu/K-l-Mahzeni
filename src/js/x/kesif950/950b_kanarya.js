@@ -74,7 +74,7 @@ const KAN950=(()=>{
  function hedef(){let b=null,bd=menzil()+.5;const c=(P.z|0)*Z.W+(P.x|0);for(const o of S.L){if(o.used||o.dead||o.hidden)continue;const d=FL.get(o)[c];if(d>=0&&d<bd-(o.kind==='oda950'?-2:0)){bd=d;b=o;}}S.d=bd;return b;}
  const TK={x:0,z:0,d:99,k:''};
  function tehlike(){TK.d=99;TK.k='';const dene=(x,z,k,r)=>{const d=dist(x,z,P.x,P.z);if(d<r&&d<TK.d){TK.d=d;TK.x=x;TK.z=z;TK.k=k;}};
-  for(const e of Z.enemies)if(e.amb623&&!e.dead)dene(e.x,e.z,'gomulu',10);
+  for(const e of Z.enemies)if(e.dead)continue;else if(e.amb623)dene(e.x,e.z,'gomulu',10);else if(e.av954&&!e.aggro)dene(e.x,e.z,'av',14);
   const p=Z.p499;if(p){const kut=(r,k)=>{const x=clamp(P.x,r.x,r.x+r.w),y=clamp(P.z,r.y,r.y+r.h);if(dist(x,y,P.x,P.z)<4.5&&losClear(P.x,P.z,x,y))dene(x,y,k,6);};for(const o of p.amb||[])if(!o.done&&!o.r.w1k)kut(o.r,'oda');if(p.wave&&!p.wave.done)kut(p.wave.r,'oda');if(p.col&&!p.col.on)dene(p.col.x,p.col.y,'zemin',6);}
   if(typeof LAW712!=='undefined'&&LAW712.S.k==='bahce'&&LAW712.S.z===Z)for(const o of LAW712.S.pods)if(!o.dead)dene(o.x,o.z,'spor',o.cr+1.2);
   return TK.k?TK:null;}
@@ -82,7 +82,7 @@ const KAN950=(()=>{
  /* ---------- ses: kısa, ince, gerçek ötüş gibi iki yana kayan ıslıklar ---------- */
  function sakI(n,k,v){if(!KSF950.ses())return;let t=0;for(let i=0;i<n;i++){const f=(2900+k*1300)*(1+((i*7)%5-2)*.07),d=.05+((i*3)%4)*.022;tone(f,d,'sine',v,f*(i%2?1.22:.82),t);if(i%3===2){tone(f*1.18,.035,'sine',v*.8,f*1.3,t+d+.012);t+=.04;}t+=d+.035+((i*5)%3)*.018;}}
  function cirp(){if(KSF950.ses()){nz(.16,2600,.05,.9,900);nz(.12,3000,.04,.9,1200,'bandpass',.12);tone(2600,.09,'sine',.03,1300);}}
- const UYARI={gomulu:['Yakında külün altında bir şey bekliyor.','Something waits under the ash nearby.'],oda:['Önündeki oda pusu olabilir.','The room ahead may be a trap.'],zemin:['Buradaki zemin sağlam değil.','The floor here is not sound.'],spor:['Hava zehirli.','The air is foul.']};
+ const UYARI={gomulu:['Yakında külün altında bir şey bekliyor.','Something waits under the ash nearby.'],oda:['Önündeki oda pusu olabilir.','The room ahead may be a trap.'],zemin:['Buradaki zemin sağlam değil.','The floor here is not sound.'],av:['Yakında çok büyük bir şey nefes alıyor.','Something very large is breathing nearby.'],spor:['Hava zehirli.','The air is foul.']};
  /* ---------- kat ---------- */
  function kat(){S.z=Z;S.L.length=0;S.h=null;S.hal='bos';S.t=.6;S.sus=0;S.soyle=new Set();S.tk=null;if(!on()||!Z||Z.kind!=='dungeon')return;if(!guestNet())odaKur(Z);if(!P.kan950&&!guestNet()&&realFloor(Z)&&!Z.boss&&!Z.prolog10&&!Z.train&&(Z.ff||Z.floor)>=2)bulunur(Z);}
  function bulunur(z){let p=null;const s=z.start,d=KSF950.alan(z,s.x,s.z);for(let r=3;r<9&&!p;r+=.5)for(let a=0;a<6.28;a+=.4){const x=s.x+Math.cos(a)*r,y=s.z+Math.sin(a)*r,k=d[(y|0)*z.W+(x|0)];if(k>1&&k<14&&!blocked(x,y,.7)&&!z.inter.some(i=>dist(i.x,i.z,x,y)<2.4)&&!z.brk.some(i=>!i.dead&&dist(i.x,i.z,x,y)<1)){p=[x,y];break;}}if(!p)return;

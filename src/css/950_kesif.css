@@ -1,0 +1,12 @@
+/* 950 · Keşif paketi: kısık fener düğmesi. Dokunmatikte sol başparmağın üstünde, masaüstünde beceri çubuğunun solunda. */
+#fk952{position:absolute;left:calc(2.2vw + env(safe-area-inset-left,0px));bottom:52%;width:46px;height:46px;border-radius:50%;border:1px solid #8c734b99;background:radial-gradient(circle at 50% 40%,#2a2019e0,#120d0ad0);color:#e6b46a;display:grid;place-items:center;padding:0;pointer-events:auto;z-index:6;touch-action:manipulation;transition:opacity .2s,transform .12s}
+#fk952.hide{display:none}
+#fk952 svg{width:25px;height:25px;filter:drop-shadow(0 1px 2px #000)}
+#fk952 .al{transform-origin:12px 17px;transition:transform .25s,opacity .25s}
+#fk952.kis{color:#a9c2f2;border-color:#7f95c4cc;background:radial-gradient(circle at 50% 40%,#1a2233e8,#0a0d15dc)}
+#fk952.kis .al{transform:scale(.42);opacity:.75}
+#fk952.bek:not(.kis){opacity:.62}
+#fk952:active{transform:scale(.93)}
+#fk952 .k{display:none}
+body:not(.hud-mob):not(.mob) #fk952{left:16px;bottom:128px;width:40px;height:40px}
+body.pan14 #fk952{display:none}
