@@ -376,6 +376,17 @@
         "tools/tests/p45_04_fx_web.py",
         "docs/qa/p45-04-fx.md"
       ]
+    },
+    "P45-04-COMPRESSION": {
+      "agent": "codex",
+      "base": "b512585f8d8863bfd924a645886d96d63821fcc1",
+      "branch": "dot/p45-04-compression",
+      "id": "dot-p45-04-compression-20261223",
+      "paths": [
+        "src/js/x/153_ipad.js",
+        "tools/tests/p45_04_resume_texture.cjs",
+        "docs/qa/p45-04-resume-texture.md"
+      ]
     }
   },
   "version": 1
