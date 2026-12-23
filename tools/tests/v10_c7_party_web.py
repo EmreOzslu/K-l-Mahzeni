@@ -111,6 +111,8 @@ def main():
     packets=ev(source,'q7.splice(0)')
     for payload in packets:
      message=json.loads(payload)
+     if os.getenv('KM_C7_OLD_HOST_ONLY')=='1' and message['k']=='pool733':
+      message.pop('waterIntent',None);payload=json.dumps(message)
      if message['k']=='pool733' and message['pools']:
       # A malformed same-sequence packet and wrong host cannot poison
       # a subsequent genuine packet, including during deferred floor loading.
@@ -148,6 +150,65 @@ def main():
     assert ev(guest,'Z===zoneBefore7&&NET.pid===1'), 'same floor rebuilt or changed identity'
     assert ev(guest,SNAP)==b,'duplicate welcome altered native floor'
     print('REJOIN',floor,'same player number and same native floor object',flush=True)
+    if os.getenv('KM_C7_OLD_HOST_ONLY')=='1':
+     jar=ev(guest,"(()=>{const j=Z.brk.find(b=>b.kind==='testi764'&&b.k==='su'&&!b.dead);if(!j)return null;P.x=j.x;P.z=j.z;return [j.x,j.z,j.k];})()")
+     if not jar:continue
+     jref="Z.brk.find(b=>b.kind==='testi764'&&b.k==='su'&&b.x==="+str(jar[0])+"&&b.z==="+str(jar[1])+")"
+     before=ev(host,"JSON.stringify({p:Object.fromEntries(PERSIST.map(k=>[k,P[k]])),raw:localStorage.getItem(SAVEK),hp:Z.enemies.map(e=>e.hp),water:TEP764.S.L})")
+     ev(guest,'q7.length=0;1')
+     effect=ev(guest,"(()=>{const j="+jref+",n=P.testi764||0;breakProp(j);return {dead:!!j.dead,count:(P.testi764||0)-n};})()")
+     assert effect=={'dead':True,'count':1},effect
+     assert not any(json.loads(m).get('k')=='water733' for m in ev(guest,'q7.splice(0)'))
+     assert not ev(host,"!!("+jref+").dead")
+     assert before==ev(host,"JSON.stringify({p:Object.fromEntries(PERSIST.map(k=>[k,P[k]])),raw:localStorage.getItem(SAVEK),hp:Z.enemies.map(e=>e.hp),water:TEP764.S.L})")
+     print('OLD_HOST_FALLBACK',floor,effect,'NO_INTENT_HOST_UNCHANGED',flush=True)
+     assert not errors,errors
+     return
+    if os.getenv('KM_C7_GUEST_WATER_ONLY')=='1':
+     # Dedicated two-context test: real near guest breakProp creates one intent,
+     # no local reaction; host validates against the received native pose.
+     jar=ev(guest,"(()=>{const j=Z.brk.find(b=>b.kind==='testi764'&&b.k==='su'&&!b.dead);if(!j)return null;P.x=j.x;P.z=j.z;NET.tps=-10000;netTick(0);return [j.x,j.z,j.k];})()")
+     if not jar:continue
+     guest_pose=ev(guest,'q7.splice(0)')
+     poses=[json.loads(m) for m in guest_pose if json.loads(m).get('k')=='ps']
+     assert poses,guest_pose
+     for m in poses:ev(host,"netRecv(peer7,"+json.dumps(m)+");1")
+     assert ev(host,'(()=>{const r=NET.remote[1];return !!r&&r.via===peer7&&r.alive&&r.zk===zoneKey();})()')
+     snapshot="(()=>JSON.stringify({p:Object.fromEntries(PERSIST.map(k=>[k,P[k]])),test:P.testi764||0,tep:P.tep764,ail:P.ail,raw:localStorage.getItem(SAVEK),hp:Z.enemies.map(e=>e.hp),pools:TEP764.S.L.map(h=>[h.x,h.z,h.r,h.k,h.tohum,h.omur,h.yan,h.buz,h.zt,h.bt]),jars:Z.brk.filter(b=>b.kind==='testi764').map(b=>!!b.dead)}))()"
+     guest_before=ev(guest,snapshot)
+     jref="Z.brk.find(b=>b.kind==='testi764'&&b.k==='su'&&b.x==="+str(jar[0])+"&&b.z==="+str(jar[1])+")"
+     ev(guest,"(()=>{const j="+jref+";breakProp(j);breakProp(j);return 1;})()")
+     intents=[json.loads(m) for m in ev(guest,'q7.splice(0)') if json.loads(m).get('k')=='water733']
+     assert len(intents)==1 and ev(guest,snapshot)==guest_before,intents
+     m=intents[0];assert m['jar']==jar
+     stale_layout=next(q['seq'] for q in packets if q['k']=='pool733');assert stale_layout!=m['layout']
+     base=ev(host,snapshot);packet=json.dumps(m)
+     # Control host time for deterministic rejection matrix, without gameplay ticks.
+     neg=ev(host,"(()=>{const m="+packet+",r=NET.remote[1],j="+jref+",p=peer7,old=performance.now.bind(performance);let now=old()+100;const own=Object.getOwnPropertyDescriptor(performance,'now');Object.defineProperty(performance,'now',{value:()=>now,configurable:true});const snap=()=>"+snapshot+";const baseline=snap(),results=[];const step=(peer,msg,prep,restore)=>{now+=200;r.t=now;const b=snap();if(prep)prep();netRecv(peer,msg);if(restore)restore();results.push(snap()===b);};try{step({open:true,pid:1},m);step(p,{...m,layout:m.layout+1});step(p,{...m,layout:"+str(stale_layout)+"});step(p,{...m,zone:'f99:99'});step(p,{...m,damage:999});step(p,{...m,jar:[-1,-1,'su']});step(p,m,()=>{r.dead=true;},()=>{r.dead=false;});step(p,m,()=>{r.t=now-1500;});const x=r.tx,y=r.tz;step(p,m,()=>{r.tx=-1;},()=>{r.tx=x;});step(p,m,()=>{r.tx=Z.start.x;r.tz=Z.start.z;},()=>{r.tx=x;r.tz=y;});const priorLength=TEP764.S.L.length;step(p,m,()=>{while(TEP764.S.L.length<34)TEP764.S.L.push({...TEP764.S.L[0]});},()=>{TEP764.S.L.length=priorLength;});let los=null;for(let i=0;i<24&&!los;i++){const a=i*Math.PI/12,lx=j.x+1.8*Math.cos(a),lz=j.z+1.8*Math.sin(a);if(cellAt(Z,Math.floor(lx),Math.floor(lz))!==0||!losClear(lx,lz,j.x,j.z))continue;for(let k=1;k<5;k++){const mx=Math.floor(lx+(j.x-lx)*k/5),mz=Math.floor(lz+(j.z-lz)*k/5);if((mx===Math.floor(lx)&&mz===Math.floor(lz))||(mx===Math.floor(j.x)&&mz===Math.floor(j.z)))continue;const idx=mz*Z.W+mx,v=Z.grid[idx];Z.grid[idx]=1;const blocked=!losClear(lx,lz,j.x,j.z);Z.grid[idx]=v;if(blocked){los={lx,lz,idx,v};break;}}}if(!los)throw Error('no LOS negative fixture');step(p,m,()=>{r.tx=los.lx;r.tz=los.lz;Z.grid[los.idx]=1;},()=>{r.tx=x;r.tz=y;Z.grid[los.idx]=los.v;});const oldVia=r.via;step(p,m,()=>{r.via={};},()=>{r.via=oldVia;});const oldG=p.gone;step(p,m,()=>{p.gone=true;},()=>{p.gone=oldG;});const h=TEP764.S.L[0],hx=h.x,hz=h.z,hy=h.yan;step(p,m,()=>{h.x=j.x;h.z=j.z;h.yan=2;},()=>{h.x=hx;h.z=hz;h.yan=hy;});return {checks:results,atomic:baseline===snap()};}finally{if(own)Object.defineProperty(performance,'now',own);else delete performance.now;r.t=performance.now();}})()")
+     after_negative=ev(host,snapshot)
+     if after_negative!=base:
+      aa,bb=json.loads(base),json.loads(after_negative);print("NEG_SNAPSHOT_DIFF",[k for k in aa if aa[k]!=bb[k]],flush=True)
+      if aa["p"]!=bb["p"]:print("NEG_PERSIST_DIFF",sorted(set(aa["p"])^set(bb["p"]))+sorted(k for k in set(aa["p"])&set(bb["p"]) if aa["p"][k]!=bb["p"][k]),flush=True)
+     # Each native rejection and the complete matrix are checked in one JS task; unrelated browser intervals between eval calls are not attributed to a rejection.
+     assert all(neg["checks"]) and len(neg["checks"])==15 and neg["atomic"],neg
+     host.wait_for_timeout(3500)
+     # Reissue actual guest native pose. Snapshot hero and reward state;
+     # accepted world mutation may add a pool but no host player state or damage.
+     ev(guest,'NET.tps=-10000;netTick(0);1')
+     for raw in ev(guest,'q7.splice(0)'):
+      if json.loads(raw).get('k')=='ps':ev(host,"netRecv(peer7,JSON.parse("+json.dumps(raw)+"));1")
+     effect=ev(host,"(()=>{const m="+packet+",j="+jref+",before=JSON.parse("+snapshot+"),r0=Math.random;let rng=0;Math.random=()=>{rng++;return r0();};try{netRecv(peer7,m);netRecv(peer7,m);}finally{Math.random=r0;}const after=JSON.parse("+snapshot+");return {dead:!!j.dead,rng,reward:JSON.stringify(before.p)===JSON.stringify(after.p)&&before.raw===after.raw&&before.test===after.test&&JSON.stringify(before.tep)===JSON.stringify(after.tep)&&JSON.stringify(before.ail)===JSON.stringify(after.ail),hp:JSON.stringify(before.hp)===JSON.stringify(after.hp),pools:after.pools.length-before.pools.length,water:after.pools.some(h=>h[0]===j.x&&h[1]===j.z&&h[2]===1.7&&h[3]===1&&h[5]===16)};})()")
+     assert effect=={'dead':True,'rng':0,'reward':True,'hp':True,'pools':1,'water':True},effect
+     host.wait_for_timeout(300);ev(host,"XTICK.find(f=>String(f).includes('lastGate'))();1");bridge(host,guest)
+     assert ev(guest,"!!("+jref+").dead") and ev(guest,"TEP764.S.L.some(h=>h.x==="+str(jar[0])+"&&h.z==="+str(jar[1])+"&&h.r===1.7&&h.k===1&&h.omur===16)")
+     assert ev(guest,'reactionAudits7.every(a=>a.same)')
+     # A disconnected peer with same pid cannot replay its old layout token.
+     ev(host,"(()=>{const prior=peer7;peerGone(prior);window.peer7={mq:1,open:true,pid:KOLTUK733.al('qaGuest'),cid:'qaGuest'};NET.peers=[peer7];onPeerOpen(peer7);netRecv(prior,"+packet+");netRecv(peer7,"+packet+");return 1;})()")
+     bridge(host,guest)
+     assert ev(host,"!!("+jref+").dead") and ev(guest,"!!("+jref+").dead")
+     print('GUEST_WATER',floor,'REJECT',neg,'EFFECT',effect,'REJOIN_NO_REPLAY',flush=True)
+     assert not errors,errors
+     return
     if floor==2:
      # Act on a native host pool and jar (not synthetic replacement geometry).
      dyn="""(()=>({pools:Z.tepL.map(h=>[h.x,h.z,h.r,h.k,h.tohum,h.omur,h.yan,h.buz,h.zt,h.bt]),jars:Z.brk.filter(b=>b.kind==='testi764').map(b=>[b.x,b.z,b.k,!!b.dead]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])}))()"""
