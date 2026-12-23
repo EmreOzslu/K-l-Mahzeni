@@ -366,6 +366,19 @@
         "tools/tests/p45_03_gpu_web.py",
         "docs/qa/p45-03-gpu.md"
       ]
+    },
+    "P45-03-WEB": {
+      "agent": "codex",
+      "base": "5dcf095cf3125657491ef61df9f1f64c0f853bd6",
+      "branch": "dot/p45-03-web",
+      "id": "dot-p45-03-web-20261223",
+      "paths": [
+        "ops/cloudflare/account/signin.mjs",
+        "ops/cloudflare/account/brorest-game.js",
+        "ops/cloudflare/account/beta-game-browser-check.py",
+        "tools/tests/p45_03_web.cjs",
+        "docs/qa/p45-03-web.md"
+      ]
     }
   },
   "version": 1
