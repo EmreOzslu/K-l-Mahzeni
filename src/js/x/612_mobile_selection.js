@@ -60,33 +60,44 @@ body.hud-mob #reach612.on612{display:block}
   }
   return true;
  }
+ // Shared by both source and protected clients. Reuse rows and only touch
+ // classes that changed; no permanent references to previous-zone DOM nodes.
+ const namePool612=[],visible612=[],visiblePool612=[];
+ function nameClass612(el,c,on){if(el.classList.contains(c)!==on)el.classList.toggle(c,on);}
+ function nameHit612(x,y,height){
+  for(let i=0;i<visible612.length;i++){const o=visible612[i];if(Math.abs(o.x-x)<132&&y-height<o.y&&y>o.y-o.height)return true;}
+  return false;
+ }
+ function lootNameHit612(x,y,height){
+  for(let i=0;i<slots.length;i++){const o=slots[i];if(Math.abs(o.x-x)<66+o.half&&y-height<o.y&&y>o.y-22)return true;}
+  return false;
+ }
  function namesOnly(){
-  if(!active()){mark.classList.remove('on612');return;}
+  if(!active()){nameClass612(mark,'on612',false);return;}
   const it=P.dead||PANEL||b.classList.contains('km-odak')?null:nearestInter();
   let show=false;
   if(it&&!it.hidden&&!it.used&&it.label&&(!it.g||it.g.visible)){
    toScreen(it.x,.06,it.z,proj);
    if(proj[2]){labelPlace08(mark,proj[0],proj[1]);show=true;}
   }
-  mark.classList.toggle('on612',show);
-  names.length=0;
+  nameClass612(mark,'on612',show);
+  names.length=visible612.length=0;
   for(const l of Z.labels){
    const el=l.el;
    if(!el||el.style.display==='none')continue;
    const d=square(l.x,l.z),near=it&&((it.x-l.x)**2+(it.z-l.z)**2)<.49;
-   names.push({el,p:+!!near,d,x:el._lx08,y:el._ly08,sub:!!l.sub});
+   const i=names.length,r=namePool612[i]||(namePool612[i]={});r.el=el;r.p=+!!near;r.d=d;r.x=el._lx08;r.y=el._ly08;r.sub=!!l.sub;names.push(r);
   }
   names.sort(byPriority);
-  const visible=[];
   for(const r of names){
    const {el,x,y,sub}=r;
-   el.classList.add('name612');
-   el.classList.toggle('far612',r.d>64&&!r.p);
+   nameClass612(el,'name612',true);
+   nameClass612(el,'far612',r.d>64&&!r.p);
    const height=sub?30:20;
-   const hit=visible.some(o=>Math.abs(o.x-x)<132&&y-height<o.y&&y>o.y-o.height)
-     ||(!r.p&&slots.some(o=>Math.abs(o.x-x)<66+o.half&&y-height<o.y&&y>o.y-22));
-   el.classList.toggle('overlap612',hit);
-   if(!hit)visible.push({x,y,height});
+   const hit=nameHit612(x,y,height)||(!r.p&&lootNameHit612(x,y,height));
+   nameClass612(el,'overlap612',hit);
+   if(!hit){const i=visible612.length,o=visiblePool612[i]||(visiblePool612[i]={});o.x=x;o.y=y;o.height=height;visible612.push(o);}
+   r.el=null;
   }
  }
  return {ground,namesOnly};

@@ -34,8 +34,14 @@ def modules():
     return srcmap.js_modules(ROOT)
 
 
+# body…:has(…) kuralı ilk stil hesabında bir kez bile denenirse tarayıcı gövdeyi kalıcı ":has çapası" sayar; sonra sayfaya giren
+# her öğe bütün arayüzün stilini baştan hesaplatır (V10-A2: karede 40 ms). Kural kilitli yazılır (:not(*) hiçbir şeyle eşleşmez,
+# önceliği değiştirmez); 01_b_stil703 açılışta kilidi çözüp sınıfa çevirir.
+GOVDE_HAS = re.compile(r'((?:\bbody(?:[.#][\w-]+|:is\([^(){}]*\)|:not\([^(){}]*\)|\[[^\]]*\])*)|(?::is\(\s*body[\w.#-]*(?:\s*,\s*body[\w.#-]*)*\s*\)(?:[.#][\w-]+|:not\([^(){}]*\))*)):has\(')
+
+
 def css_text():
-    return '\n'.join(read(f) for f in srcmap.css_files(ROOT))
+    return GOVDE_HAS.sub(r'\1:not(*):has(', '\n'.join(read(f) for f in srcmap.css_files(ROOT)))
 
 
 AUDIO_MODULES = ('01b_samples.js', '01c_eleven.js', '58_sfx2.js', '59_music.js', '59b_bossmusic.js', '41_thyra.js')

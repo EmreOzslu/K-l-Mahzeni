@@ -11,9 +11,9 @@ export function patchFrostExit004(s){
  ${ashFrostPace004}
  ${ashFrostPosture004}
  function mSpeed(){return (P.rushT>0?1.25:1)*(P.buff.avatar?1.15:1)*(P.cls==='cadi'&&!P.dead&&!P.riding&&!NET.on?ashFrostPace004(ashFrostExit004.get(P),Z,T):1);}`);
- once('function hitArea(x,z,r,s,mult,o){let n=0;for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,x,z)<r+e.r)dealHit(e,s,mult,Object.assign({fx:x,fz:z,kb:2.5,noLuck:n++>3},o||{}));breakAt(x,z,r);return n;}',
+ once('function hitArea(x,z,r,s,mult,o){let n=0;for(const e of Z.enemies.slice())if(!e.dead&&inRadius07b(e.x,e.z,x,z,r+e.r))dealHit(e,s,mult,Object.assign({fx:x,fz:z,kb:2.5,noLuck:n++>3},o||{}));breakAt(x,z,r);return n;}',
  `function hitArea(x,z,r,s,mult,o){let n=0;for(const e of Z.enemies.slice()){
-  if(e.dead)continue;const d=dist(e.x,e.z,x,z);if(!(d<r+e.r))continue;
+  if(e.dead)continue;const dx=e.x-x,dz=e.z-z,lim=r+e.r;if(Math.abs(dx)>lim||Math.abs(dz)>lim)continue;const d=Math.hypot(dx,dz);if(!(d<lim))continue;
   const dealt=dealHit(e,s,mult,Object.assign({fx:x,fz:z,kb:2.5,noLuck:n++>3},o||{}));
   if(o?.ashBuz004&&o.ashBuz004.close<2&&dealt>0&&d<=2.35+e.r&&!e.dead&&!e.gone&&!e.ally&&!e.dummy&&!e.dummy10&&e.pvp==null&&!e.boss&&!e.lord&&e.rar!==3&&losClear(x,z,e.x,e.z))o.ashBuz004.close++;
  }breakAt(x,z,r);return n;}`);

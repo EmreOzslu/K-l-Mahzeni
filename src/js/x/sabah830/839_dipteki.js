@@ -39,7 +39,7 @@ const DIP839=(()=>{
    let g=1;for(const h of[0,2.8]){const t=(ky-h)/(ky-hy);for(const o of[-1.7,0,1.7])if(uzak(kx+(a[0]+o-kx)*t,kz+(a[1]-kz)*t)<2)g=0;}if(!g)continue;const q=Math.abs(Math.abs(X)-.38)+Math.abs(Y-.34)*1.2-Math.min(a[2],7)*.03;if(q<k){k=q;b=a;}}return b;}
  const ses=(f,s,g,h)=>{try{tone(f,s,'sawtooth',g,h);tone(f*.5,s*1.2,'sine',g*1.5,h*.5);}catch(_){}};
  function dogrul(a){S.a=a;S.t=0;S.n++;S.vur=0;S.el=null;for(const o of[bas,el,kol])if(o.parent!==Z.group)Z.group.add(o);bas.visible=true;ses(46,3.4,.07,33);shake(.28);
-  if(!SET.dip839){SET.dip839=1;saveSet();after(2.2,()=>banner(T16('Dipteki','The One Beneath'),T16('Mahzeni sırtında taşıyor','It carries the cellar on its back')));}}
+  if(!SET.dip839){SET.dip839=1;saveSet();after(2.2,()=>banner(T16('Dipteki','The One Beneath'),T16('Mahzeni sırtında taşıyor','It carries the crypt on its back')));}}
  /* el: tip 0 darbe, 1 lütuf */
  function uzat(tip,x,z){const a=S.a;S.el={tip,x,z,t:0,d:tip?2.6:1.9,sx:a[0]+(x>a[0]?1:-1)*2.6,sz:a[1]+.8,vur:0,yon:0};el.visible=kol.visible=true;ses(tip?70:58,1.6,.06,tip?60:92);
   if(!tip)tele({shape:'circle',x,z,r:2.35,delay:1.9,dmg:NET.on?0:ST.maxHp*.17,el:'phys',own:'e',col:0xff6a20,onRes:()=>darbe(x,z)});}

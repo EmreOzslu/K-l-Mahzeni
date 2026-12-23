@@ -308,3 +308,22 @@ body:is(.hud-mob,.hud-pc) #hud #slots .hs .ct:not(:empty){
  font:800 clamp(14px,calc(var(--t-sk,48px)*.38),21px)/1 Inter,sans-serif;
  font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000,0 0 4px #000}
 body.hud-mob #hud #slots .hs .ct:not(:empty){font-size:clamp(12px,calc(var(--hg-d)*.38),20px)}
+
+/* Short landscape PC/controller view: flask and passive centers used to land
+   behind the skill row/minimap at 640×290. Keep the usual mobile HUD unchanged. */
+@layer km218{
+ @media (min-width:540px) and (max-width:760px) and (max-height:440px) and (min-aspect-ratio:1/1){
+  html body.hud-pc{
+   --t-d:clamp(64px,calc((100vw - var(--t-sl) - var(--t-sr) - 370px)/2 - 10px),84px)!important;
+   --t-mm:clamp(100px,calc(100vh - var(--t-st) - var(--t-mt) - var(--t-sb) - var(--t-d) - 70px),144px)!important
+  }
+ }
+}
+@media (min-width:540px) and (max-width:760px) and (max-height:440px) and (min-aspect-ratio:1/1){
+ html body.hud-pc #hud :is(#f0,#f1){bottom:calc(var(--t-sb) + var(--t-bm) + var(--t-d) + 12px)!important}
+ html body.hud-pc #hud #f0{left:calc(var(--t-sl) + var(--t-m))!important}
+ html body.hud-pc #hud #f1{left:calc(var(--t-sl) + var(--t-m) + var(--t-pot) + 10px)!important}
+ html body.hud-pc #hud #bPas{right:calc(var(--t-sr) + var(--t-m) + max(var(--t-mm),var(--t-d)) + 12px)!important}
+ html body.hud-pc #hud #bSk{right:calc(var(--t-sr) + var(--t-m) + max(var(--t-mm),var(--t-d)) + 22px + var(--t-f))!important}
+ html body.hud-pc #hud #bInv{right:calc(var(--t-sr) + var(--t-m) + max(var(--t-mm),var(--t-d)) + 32px + 2*var(--t-f))!important}
+}

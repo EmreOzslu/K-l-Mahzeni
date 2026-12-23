@@ -78,7 +78,9 @@ function yama671(m,k){if(!m||G671.seen.has(m)||!(m.isMeshStandardMaterial||m.isM
   s.fragmentShader=GL671.ust+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+GL671[k]).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(k==='zemin'?'roughnessFactor=mix(roughnessFactor,.24,wet671*.85);':'')).replace('#include <output_fragment>',(TAVAN671[k]?`{outgoingLight*=${TAVAN671[k][0].toFixed(2)};float L6=l671(outgoingLight);if(L6>${TAVAN671[k][1]})outgoingLight*=(${TAVAN671[k][1]}+(L6-${TAVAN671[k][1]})*${TAVAN671[k][2]})/L6;outgoingLight*=dt671;}\n`:'')+'#include <output_fragment>');
   if(L6.length>5)L6.shift();L6.push([v0,f0,s.vertexShader,s.fragmentShader]);MEMO671.set(k,L6);};
  m.onBeforeCompile.y671=k;if(o.kr628)m.onBeforeCompile.kr628=1;
- m.customProgramCacheKey=function(){return '671'+k+'|'+ok+'|'+ozet671(base?ot:pk.call(this));};m.needsUpdate=true;}
+ m.customProgramCacheKey=function(){return '671'+k+'|'+ok+'|'+ozet671(base?ot:pk.call(this));};
+ // The default predecessor captured above is a fixed source string, not a dynamic key.
+ if(base)Object.defineProperty(m.customProgramCacheKey,'sabit671',{value:true});m.needsUpdate=true;}
 const YM671=new THREE.Matrix4();
 function tur671(m,M){const g=m.geometry.type;if(!M||M.transparent||M.isMeshBasicMaterial||!M.color)return null;
  if(typeof PM!=='undefined'&&PM&&(M===PM.wood||M===PM.woodD))return m.geometry===RG.box?'ahsap':null;

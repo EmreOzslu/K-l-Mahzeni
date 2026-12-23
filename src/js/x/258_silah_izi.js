@@ -6,7 +6,7 @@ const TRACE271=(()=>{
  const models=new WeakMap(),casts=new WeakMap(),N=32,V=Array.from({length:6},()=>new THREE.Vector3());
  const mat=new THREE.Matrix4(),inv=new THREE.Matrix4(),z0=new THREE.Vector3(0,0,0);
  let current=null,frame=-1;
- const rails=[],ember=[1,.56,.21],ice=[.51,.86,1],rose=[1,.35,.49];
+ const rails=[],chainShape={},ember=[1,.56,.21],ice=[.51,.86,1],rose=[1,.35,.49];
  // Shed one fan along the measured tip tangent, even on a multi-target hit.
  function scatter(a,q){
   if(q.shed||a.n<2)return;
@@ -46,8 +46,10 @@ const TRACE271=(()=>{
  }
  function samplingBox(w,type){
   const leaf=w.children.find(x=>x.visible&&x.userData.glb);
-  const stamp=leaf||w.children.find(x=>x.isMesh&&x.visible);
-  const cache=models.get(w);if(cache&&cache.stamp===stamp)return cache;
+  const stamp=leaf||w.children.find(x=>x.visible),count=w.children.length,nested=stamp?.children.length||0;
+  // Aynı görünen model farklı uç profiliyle istenebilir (kor katmanı + ağır silah izi).
+  let cache=models.get(w);if(!cache||cache.stamp!==stamp||cache.count!==count||cache.nested!==nested){cache={stamp,count,nested,by:[]};models.set(w,cache);}
+  const saved=cache.by[type];if(saved&&(saved.real||T>=saved.at&&T-saved.at<.12))return saved;
   // Sample the visible model once, in the weapon's own frame (not world
   // axes). Cosmetic glow, duplicate outline and added hilt do not set the tip.
   w.updateWorldMatrix(true,true);inv.copy(w.matrixWorld).invert();
@@ -56,11 +58,12 @@ const TRACE271=(()=>{
   for(const root of src){
    if(!root?.visible)continue;
    root.traverseVisible(o=>{
-    if(!o.isMesh||!o.geometry?.attributes?.position||o.material?.transparent&&o.material.opacity<.6)return;
+    if(!o.isMesh||!o.geometry?.attributes?.position||o.material?.transparent&&o.material.opacity<.6||o.material?.blending===THREE.AdditiveBlending)return;
     mat.multiplyMatrices(inv,o.matrixWorld);
     const a=o.geometry.attributes.position,skip=Math.max(1,Math.floor(a.count/350));
     for(let i=0;i<a.count;i+=skip){
      const p=V[0].fromBufferAttribute(a,i).applyMatrix4(mat);
+     if(!Number.isFinite(p.x+p.y+p.z))continue;
      if(p.z>maxZ){maxZ=p.z;furthest.copy(p);}
      const score=type===2?p.z+.48*Math.abs(p.x)+.28*Math.abs(p.y):p.z;
      if(score>best){tip.copy(p);best=score;}
@@ -72,7 +75,7 @@ const TRACE271=(()=>{
   // A blunt profile draws from the head's center rather than one side of
   // a wide hammer. The tip of a thin blade or spear is not widened.
   if(type===1){tip.x*=.55;tip.y*=.68;}
-  const r={stamp,tip};models.set(w,r);return r;
+  const r={stamp,count,nested,type,real:best!==-Infinity,tip,at:T};cache.by[type]=r;return r;
  }
  function rail(i){
   if(rails[i])return rails[i];
@@ -108,16 +111,20 @@ const TRACE271=(()=>{
   const m=new THREE.Mesh(geom,material);m.name='weaponSweep271:'+i;m.visible=false;m.frustumCulled=false;m.renderOrder=9;scene.add(m);
   return rails[i]={m,pos,uv,data:Array.from({length:N},()=>({p:new THREE.Vector3(),q:new THREE.Vector3(),t:0})),head:0,n:0,w:null};
  }
- function reset(a){a.head=0;a.n=0;a.w=null;a.m.visible=false;}
+ function reset(a){a.head=0;a.n=0;a.w=null;a.shape=null;a.m.visible=false;}
  function sample(a,w,k,wide){
   if(w!==a.w){reset(a);a.w=w;}
   const q=V[1],p=V[2],width=k===3?(wide?.55:.36):wide?.85:.59;
   if(k===1&&typeof CHAIN314!=='undefined'&&CHAIN314.traceHead(w,q)){
+   if(a.shape&&a.shape!==chainShape){reset(a);a.w=w;}a.shape=chainShape;
    // Root-local caching would pin a chain flail's rail to the handle.
    // Sample the moving head now, and keep the near strand on the same grip axis.
    p.copy(q).lerp(V[5].setFromMatrixPosition(w.matrixWorld),width);
   }else{
-   const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
+   const shape=samplingBox(w,k),old=a.shape;
+   // Asenkron GLB veya profil değişiminde eski ucu yeni uçla birleştirme.
+   if(old&&old!==shape&&(old.stamp!==shape.stamp||old.count!==shape.count||old.nested!==shape.nested||old.type!==shape.type||old.real!==shape.real)){reset(a);a.w=w;}a.shape=shape;
+   const t=shape.tip;w.updateWorldMatrix(true,false);
    q.copy(t).applyMatrix4(w.matrixWorld);
    p.copy(t).lerp(z0,width).applyMatrix4(w.matrixWorld);
   }
@@ -163,7 +170,7 @@ const TRACE271=(()=>{
    a.m.material.uniforms.punch.value=current.confirmed?.38+(current.fin?.92:.58)*Math.max(0,1-(T-current.impact)/.16):.12;
   }
  }
- function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
+ function armed(r){return r?.root?.visible!==false&&r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
  return {
   sweep(s,r,h){
    const q=casts.get(s),side=(s.combo===1||h%2)?1:-1,face=P.face;
@@ -195,10 +202,10 @@ const TRACE271=(()=>{
   frame(r,stamp){
    if(stamp===frame)return;frame=stamp;
    // Tutuş ve IK sonrasında aynı uç örneğini alev ve iz birlikte kullanır.
-   if(typeof KOR579!=='undefined')KOR579.blade(r,samplingBox);
+   if(typeof KOR579!=='undefined')KOR579.blade(r?.root?.visible===false?null:r,samplingBox);
    if(!good()||!r||!armed(r)){if(current){current=null;for(const a of rails)reset(a);}return;}
    const q=currentCast271;
-   if(q&&q!==current&&q.stamp===P.actStamp&&q.r===r&&q.z===Z){
+   if(q&&q!==current&&q.stamp===P.actStamp&&q.r===r&&q.z===Z&&q.w===r.weapon){
     for(const a of rails)reset(a);current=q;
    }
    if(!current)return;

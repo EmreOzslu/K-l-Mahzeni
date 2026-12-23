@@ -1,5 +1,5 @@
-export const glbBoundsBefore="s.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(s);GLBW[name]={scene:s,box:b}";
-export const glbBoundsAfter="const b=ashGltfSceneBounds(s);GLBW[name]={scene:s,box:b}";
+export const glbBoundsBefore="s.updateMatrixWorld(true);tm({scene:s,box:new THREE.Box3().setFromObject(s)})";
+export const glbBoundsAfter="tm({scene:s,box:ashGltfSceneBounds(s)})";
 export const glbBoundsHelper=`function ashGltfSceneBounds(root){
  // Three r147's default Box3 path only uses geometry boxes, not vertices.
  // Keep its original path for custom transform hooks and newer revisions.

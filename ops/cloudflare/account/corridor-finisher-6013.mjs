@@ -11,8 +11,8 @@ function corridorShove13(s,fx,fz,r,arc,pool){
  let e=null;
  for(const a of pool){
   if(a.dead)continue;
-  const dx=a.x-P.x,dz=a.z-P.z,d=Math.hypot(dx,dz);
-  if(!(d<r+a.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<arc/2+.2))continue;
+  const dx=a.x-P.x,dz=a.z-P.z,lim=r+a.r;if(Math.abs(dx)>lim||Math.abs(dz)>lim)continue;const d=Math.hypot(dx,dz);
+  if(!(d<lim&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<arc/2+.2))continue;
   if(e)return null;e=a;
  }
  if(!e||e===Z.g557?.e||e.rar!==0||e.guard||e.elite||e.boss||e.lord||e.shieldT>0||e.pvp!=null||e.ally||e.rise||e.gone||e.rig?.root?.visible===false||
@@ -29,9 +29,9 @@ function corridorShove13(s,fx,fz,r,arc,pool){
 }
 const ARCH={
  arc(s){const castOwner=P,castZone=Z,castStamp=P.actStamp,p=s.p,`);
- const loop="   for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2,local272:true,cue262:h===0});}";
+ const loop="   for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,lim=r+e.r;if(Math.abs(dx)>lim||Math.abs(dz)>lim)continue;const d=Math.hypot(dx,dz);if(d<lim&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2,local272:true,cue262:h===0});}";
  edit(loop,`   const pool=Z.enemies.slice(),lane=big&&!h&&castOwner===P&&castZone===Z&&castStamp===P.actStamp?corridorShove13(s,fx,fz,r,p.arc,pool):null;
-   for(const e of pool){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2){
+   for(const e of pool){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,lim=r+e.r;if(Math.abs(dx)>lim||Math.abs(dz)>lim)continue;const d=Math.hypot(dx,dz);if(d<lim&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2){
     const o={fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2,local272:true,cue262:h===0};
     if(lane?.e===e)o.corridor13=lane.v;
     dealHit(e,s,1,o);

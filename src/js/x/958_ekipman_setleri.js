@@ -117,7 +117,7 @@ const SET958=(()=>{
   return q;
  }
  const tr=(a,b)=>T16(a,b);
- const textWhy=k=>({town:tr('Yalnız kalede, kendi karakterinde uygulanır.','Apply in town on your own character.'),empty:tr('Kayıtlı eşya yok.','No saved equipment.'),missing:tr('Bir eşya artık yanında değil. Hiçbiri değiştirilmez.','An item is no longer carried. Nothing is changed.'),ambiguous:tr('Eşya kimliği belirsiz. Hiçbiri değiştirilmez.','Ambiguous item identity. Nothing is changed.'),invalid:tr('Eşya sınıfı veya yuvası artık uygun değil.','Item class or slot no longer matches.'),full:tr('Yüzük değişimi için çantada bir boş yer aç.','Free one bag slot for ring swapping.'),native:tr('İşlem iptal edildi. Önceki ekipman korundu.','Cancelled. Previous equipment restored.')})[k]||'';
+ const textWhy=k=>({town:tr('Yalnız kalede, kendi karakterinde uygulanır.','Apply in town on your own character.'),empty:tr('Kayıtlı eşya yok.','No saved equipment.'),missing:tr('Bir eşya artık yanında değil. Hiçbiri değiştirilmez.','An item is no longer carried. Nothing is changed.'),ambiguous:tr('Eşya tanınamadı. Hiçbiri değiştirilmez.','The item could not be recognized. Nothing is changed.'),invalid:tr('Eşya sınıfı veya yuvası artık uygun değil.','Item class or slot no longer matches.'),full:tr('Yüzük değişimi için çantada bir boş yer aç.','Free one bag slot for ring swapping.'),native:tr('İşlem iptal edildi. Önceki ekipman korundu.','Cancelled. Previous equipment restored.')})[k]||'';
  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
  const style=el('style');style.textContent=`
  #pBody .set958{width:min(100%,1000px);box-sizing:border-box;margin:8px auto;padding:10px;border:1px solid #806742;border-radius:3px;background:linear-gradient(150deg,#2e241a,#191614 70%);color:#dcc9a9}
@@ -146,7 +146,7 @@ const SET958=(()=>{
   if(last!==p){last=p;notice='';}
   const root=body.querySelector('.set958');if(!root||root.dataset.mounted958)return;
   root.dataset.mounted958='1';
-  const note=el('p','setnote958',tr('İki güvenli ekipman seti. Yalnız bu cihaz ve karakter; mevcut Cephanelik profillerinden ayrı. Boş yuvalar mevcut eşyayı değiştirmez. Eşyalar yanında olmalı, set yalnız kalede uygulanır.','Two safe equipment sets. This device and character only; separate from existing armory profiles. Empty saved slots leave current equipment alone. Carry all items; apply in town.'));
+  const note=el('p','setnote958',tr('Kuşandıklarını iki sete kaydet, kalede tek dokunuşla giy. Eşyalar yanında olmalı, boş yuvalar üstündekine dokunmaz. Setler yalnız bu cihazda ve bu karakterde durur.','Save what you wear in two sets and put them on in the keep with one tap. Carry the items; empty slots change nothing. Sets stay on this device and character.'));
   const grid=el('div','setgrid958'),status=el('small','setnote958',notice);status.setAttribute('aria-live','polite');root.append(note,grid,status);
   function paint(){
    if(p!==owner()||PANEL!=='x'||XK!=='safe958')return;

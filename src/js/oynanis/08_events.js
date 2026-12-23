@@ -137,11 +137,13 @@ function updatePickups(dt){if(!Z)return;if(P.fullWarn>0)P.fullWarn-=dt;
 const labelXY08=[],labelProjection08=[0,0,false];
 function labelShow08(el,on){const v=on?'block':'none';if(el.style.display!==v)el.style.display=v;}
 function labelPlace08(el,x,y){x=x|0;y=y|0;if(el._lx08===x&&el._ly08===y)return;el._lx08=x;el._ly08=y;el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;}
-function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
+function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;labelColsReset08();
  if(typeof MOB612==='undefined'||!MOB612.ground(used))for(const o of Z.ground){const el=o.el;if(!el)continue;const hide=Math.abs(o.x-P.x)>23||Math.abs(o.z-P.z)>23||dist(o.x,o.z,P.x,P.z)>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
   if(hide){labelShow08(el,false);continue;}toScreen(o.x,.45+(o.g.position.y||0),o.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];if(!v){labelShow08(el,false);continue;}
-  let sy=sy0;for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<90&&Math.abs(used[i+1]-sy)<17)sy=used[i+1]-18;used.push(sx,sy);
+  const sy=labelLootY08(used,sx,sy0);labelPush08(used,sx,sy);
   labelShow08(el,true);labelPlace08(el,sx,sy);}
+ // Mobile ground writes directly to used via its own protected layout.
+ if(used.length>24&&!labelColsBuilt08)labelColsBuild08(used);
  for(const L of Z.labels){if(!L.el){L.el=document.createElement('div');L.el.className='lbl npc';L.el.innerHTML=esc(L.t)+(L.sub?`<br><span style="font-size:10px;color:#a19380">${esc(L.sub)}</span>`:'');LBL.appendChild(L.el);}
   const el=L.el;if(Math.abs(L.x-P.x)>=22||Math.abs(L.z-P.z)>=22||dist(L.x,L.z,P.x,P.z)>=22){labelShow08(el,false);continue;}
   toScreen(L.x,L.y,L.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];
@@ -150,12 +152,46 @@ function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
   if(Z.kind!=='town'){labelShow08(el,true);labelPlace08(el,sx,sy0);continue;}
   let sy=sy0,placed=false;
   for(let row=0;row<4;row++){
-   let clear=true;
-   for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<103&&Math.abs(used[i+1]-sy)<21){clear=false;break;}
+   const clear=labelTownClear08(used,sx,sy);
    if(clear&&sy>=28){placed=true;break;}sy=sy0-(row+1)*22;
   }
   labelShow08(el,placed);
-  if(placed){used.push(sx,sy);labelPlace08(el,sx,sy);}}if(typeof MOB612!=='undefined')MOB612.namesOnly();}
+  if(placed){labelPush08(used,sx,sy);labelPlace08(el,sx,sy);}}if(typeof MOB612!=='undefined')MOB612.namesOnly();}
+// Label overlap depends on X independently of the shifting Y. For crowded
+// views index X columns, then merge candidate indices in original insert order.
+// Small lists and non-finite projections keep the original exact scan.
+const labelCols08=new Map(),labelColPool08=[];let labelColsBuilt08=false;
+function labelColsReset08(){if(labelCols08.size){for(const a of labelCols08.values()){a.length=0;labelColPool08.push(a);}labelCols08.clear();}labelColsBuilt08=false;}
+function labelColAdd08(used,i){const k=Math.floor(used[i]/100);if(!Number.isSafeInteger(k))return;let a=labelCols08.get(k);if(!a){a=labelColPool08.pop()||[];labelCols08.set(k,a);}a.push(i);}
+function labelColsBuild08(used){for(let i=0;i<used.length;i+=2)labelColAdd08(used,i);labelColsBuilt08=true;}
+function labelPush08(used,x,y){const i=used.length;used.push(x,y);if(labelColsBuilt08)labelColAdd08(used,i);else if(used.length>24)labelColsBuild08(used);}
+function labelLootY08(used,sx,sy){
+ const lo=Math.floor((sx-90)/100),hi=Math.floor((sx+90)/100);
+ if(!labelColsBuilt08||!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)){
+  for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<90&&Math.abs(used[i+1]-sy)<17)sy=used[i+1]-18;
+  return sy;
+ }
+ const a=labelCols08.get(lo),b=hi>lo?labelCols08.get(lo+1):null,c=hi>lo+1?labelCols08.get(lo+2):null;
+ let ai=0,bi=0,ci=0;
+ for(;;){
+  const v=a?.[ai]??Infinity,w=b?.[bi]??Infinity,z=c?.[ci]??Infinity,i=Math.min(v,w,z);
+  if(i===Infinity)break;
+  if(i===v)ai++;else if(i===w)bi++;else ci++;
+  if(Math.abs(used[i]-sx)<90&&Math.abs(used[i+1]-sy)<17)sy=used[i+1]-18;
+ }
+ return sy;
+}
+function labelTownClear08(used,sx,sy){
+ const lo=Math.floor((sx-103)/100),hi=Math.floor((sx+103)/100);
+ if(!labelColsBuilt08||!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)){
+  for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<103&&Math.abs(used[i+1]-sy)<21)return false;
+  return true;
+ }
+ for(let k=lo;k<=hi;k++){const a=labelCols08.get(k);if(!a)continue;
+  for(let j=0;j<a.length;j++){const i=a[j];if(Math.abs(used[i]-sx)<103&&Math.abs(used[i+1]-sy)<21)return false;}
+ }
+ return true;
+}
 function hideZoneLabels(z){if(!z)return;for(const o of z.ground)if(o.el)o.el.style.display='none';for(const L of z.labels)if(L.el)L.el.style.display='none';}
 
 /* ---------- interactables ---------- */

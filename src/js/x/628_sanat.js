@@ -174,7 +174,7 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
  Azaltılmış hareket (SET.motion180=false, SET.nf12, sistem ayarı): parlama yok; şekil + KRİTİK yazısı (582) kalır.
  EXP çizgisi (ekranın 0,0 köşesine düşüyordu, konumsuz) sol üstte ad/ikon plakasının altına, ad sütunu hizasında. --- */
 {const st=document.createElement('style');st.textContent=
- 'html.c628 body:has(#oH) #lowhp{opacity:0!important}html.c628 body:has(#oH) #lowhp.h628{opacity:.9!important;transition:none!important}'+
+ 'html.c628 body:not(*):has(#oH) #lowhp{opacity:0!important}html.c628 body:not(*):has(#oH) #lowhp.h628{opacity:.9!important;transition:none!important}'+
  '#lo628{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(170,20,10,.5) 100%)}'+
  'html.c628:not(.r628) #lo628.f{animation:lo628 .45s ease-out 1}@keyframes lo628{0%{opacity:0}25%{opacity:.6}100%{opacity:0}}'+
  'html.c628 body.hud-mob #hud #xpb{position:fixed!important;left:var(--x628,8px)!important;top:var(--y628,66px)!important;bottom:auto!important;width:var(--w628,120px)!important;height:2px!important;translate:none!important;z-index:4}'+
@@ -193,8 +193,17 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
   if(r>.4)lv=0;
   if(n>lv){lv=n;el.classList.remove('f');void el.offsetWidth;el.classList.add('f');S628.n.parla=(S628.n.parla||0)+1;}
   try{const S=MR584.S;if(S.beatLow&&S.beatN>=1&&S.beatN<6)S.beatN=6;}catch(e){}
-  const a=document.getElementById('lvN')?.getBoundingClientRect(),b=document.getElementById('plate')?.getBoundingClientRect();
-  if(a&&b&&b.width>0&&a.width>0){R.style.setProperty('--x628',Math.round(a.left)+'px');R.style.setProperty('--y628',Math.round(b.bottom+2)+'px');R.style.setProperty('--w628',Math.max(40,Math.round(b.right-a.left-4))+'px');}
+  // These positions are consumed only by the mobile HUD. Do not make a
+  // desktop layout read or invalidate style with an unchanged CSS value.
+  if(document.body.classList.contains('hud-mob')){
+   const a=document.getElementById('lvN')?.getBoundingClientRect(),b=document.getElementById('plate')?.getBoundingClientRect();
+   if(a&&b&&b.width>0&&a.width>0){
+    const x=Math.round(a.left)+'px',y=Math.round(b.bottom+2)+'px',w=Math.max(40,Math.round(b.right-a.left-4))+'px',s=R.style;
+    if(s.getPropertyValue('--x628')!==x)s.setProperty('--x628',x);
+    if(s.getPropertyValue('--y628')!==y)s.setProperty('--y628',y);
+    if(s.getPropertyValue('--w628')!==w)s.setProperty('--w628',w);
+   }
+  }
   return lv;}
  setInterval(()=>{try{can628();}catch(e){}},150);
  window.__s628.can=()=>({esik:can628(),parla:S628.n.parla||0,az:az()});}

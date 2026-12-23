@@ -19,7 +19,7 @@ const GORSEL744=(()=>{
  function iste(k,bas,cb,hata){
   let q=isler.get(k);
   if(!q){isler.set(k,q={k,bas,st:0,n:0,cb:[],hata});if(cb)q.cb.push(cb);dene(q);return q;}
-  if(q.st===2){if(cb)cb(q.v);return q;}
+  if(q.st===2){if(cb)try{cb(q.v);}catch(e){console.warn('gorsel744',q.k,e);}return q;}
   if(cb)q.cb.push(cb);
   if(q.st===4&&performance.now()-q.at>=60000){q.n=0;dene(q);}
   return q;
@@ -27,7 +27,13 @@ const GORSEL744=(()=>{
  if(typeof addEventListener==='function')addEventListener('online',()=>{for(const q of isler.values())if(q.st===3||q.st===4){clearTimeout(q.t);q.n=0;dene(q);}});
  function resim(u,cb,w,h){
   const s=yol(u);
-  return iste('resim:'+u,(tm,no)=>{const i=new Image();i.decoding='async';i.onload=()=>w&&(i.naturalWidth!==w||i.naturalHeight!==h)?no(new Error('boyut')):tm(i);i.onerror=no;i.src=s;},cb);
+  return iste('resim:'+u,(tm,no)=>{const i=new Image();let done=false,timer=0;i.decoding='async';
+   const finish=(f,v,abort=false)=>{if(done)return;done=true;if(timer)clearTimeout(timer);i.onload=i.onerror=null;if(abort)try{i.removeAttribute('src');}catch(_){}f(v);};
+   i.onload=()=>!(i.naturalWidth>0)||w&&(i.naturalWidth!==w||i.naturalHeight!==h)?finish(no,new Error('boyut')):finish(tm,i);i.onerror=e=>finish(no,e);
+   // An image may remain pending indefinitely on a dead connection. Cancel the real DOM request before retrying.
+   if(typeof i.removeAttribute==='function')timer=setTimeout(()=>finish(no,new Error('resim zaman aşımı'),true),20000);
+   try{i.src=s;}catch(e){finish(no,e);}
+  },cb);
  }
  /* resim sayfası (atlas): hazır olunca tek CSS kuralı açılır, siluet aynı anda kapanır */
  let stil=null;
@@ -64,8 +70,9 @@ const GORSEL744=(()=>{
  /* 3B siluet malzemesi: güncel model inerken biçim durur, eski renk ve doku görünmez */
  const kulMat=()=>new THREE.MeshLambertMaterial({color:0x3b342d,emissive:0x14100c});
  /* g'nin sonradan gizlenecek parçalarını siluete çevirir, geri alma işlevi döner. Işıksız malzeme: doku katmanları (99zzz_tex13) buna dokunmaz */
- function siluet3(L){const m=new THREE.MeshBasicMaterial({color:0x2c2621}),E=[];for(const o of L)o.traverse(x=>{if(x.isMesh&&x.material&&!Array.isArray(x.material)&&!x.material.transparent){E.push([x,x.material]);x.material=m;}});
-  return ()=>{for(const [x,a] of E)if(x.material===m)x.material=a;};}
+ function siluet3(L){const m=new THREE.MeshBasicMaterial({color:0x2c2621}),E=[];let retired=false;m.userData.g744Sil=true;
+  for(const o of L)o.traverse(x=>{if(x.isMesh&&x.material&&!Array.isArray(x.material)&&!x.material.transparent&&!x.material.userData?.g744Sil){E.push([x,x.material]);x.material=m;}});
+  return ()=>{if(retired)return;retired=true;for(const [x,a] of E)if(x.material===m)x.material=a;E.length=0;m.dispose();};}
  /* kahraman silueti: başlıklı, tek parça kül figürü (1.7 birim) */
  let FG=null;
  function figur(){

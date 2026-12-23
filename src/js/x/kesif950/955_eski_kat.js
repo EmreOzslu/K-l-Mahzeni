@@ -7,7 +7,7 @@
    İçeride kilit yok, çıkış hep açık: alt kata iner. Yeni ışık yok; süs oda başına tek geometri. Kayıt: P.es955 (son kat). Kapatma: Ayarlar ya da ?c955=0 */
 const ESK955=(()=>{
  const T=KSF950.T,on=()=>KSF950.acik(955)&&!NET.on;PERSIST.push('es955');
- KSF950.ayar(955,['Külden önceki kat','The floor before the ash'],['Bazı katlarda mahzenin eski, ışıklı hâline açılan bir kapı bulunur.','Some floors hold a door to the cellar as it was, clean and lit.']);
+ KSF950.ayar(955,['Külden önceki kat','The floor before the ash'],['Bazı katlarda mahzenin eski, ışıklı hâline açılan bir kapı bulunur.','Some floors hold a door to the crypt as it was, clean and lit.']);
  const S={z:null,oda:-1,c:0,L:[],esya:null,taze:0,el:null,t:0,bek:0,err:0,busy:0,K:null};
  const AD=[['Eşik','The Threshold'],['Fener Odası','The Lamp Room'],['Sofra','The Long Table'],['Koğuş','The Barracks'],['Şapel','The Chapel'],['Arşiv','The Archive'],['Kuyu Başı','The Wellhead']];
  const curu=i=>[0,0,.14,.36,.62,.82,1][i]||0;

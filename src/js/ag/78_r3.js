@@ -46,7 +46,7 @@ async function echoGet8(floor){const c=ECH8.cache[floor];if(c&&Date.now()-c.t<30
  const j=await r.json();const L=(Array.isArray(j)?j:[]).filter(x=>x.document).map(x=>{const F=x.document.fields;return{uid:F.uid&&F.uid.stringValue,u:F.u&&F.u.stringValue,c:F.c&&F.c.stringValue,l:+(F.l&&F.l.integerValue||0),m:F.m&&F.m.stringValue,t:+(F.t&&F.t.integerValue||0)};}).filter(e=>e.uid!==ACC.uid);
  ECH8.cache[floor]={t:Date.now(),L};return L;}catch(e){return[];}}
 function echoMsg8(){let boss=null,elite=null;for(const e of Z.enemies){if(e.dead||dist(e.x,e.z,P.x,P.z)>12)continue;if(e.boss)boss=e;else if(e.rar>=1)elite=e;}
- if(boss)return pick(['Boss burada. Hazırlıksız gelme.','Bu boss iki kere vurur, ben bir kere.',`${boss.name} beni bitirdi.`]);if(elite)return pick([`${elite.name} burada bekliyor.`,'Elite dikkat, yalnız değil.']);
+ if(boss)return pick(['Patron burada. Hazırlıksız gelme.','Bu boss iki kere vurur, ben bir kere.',`${boss.name} beni bitirdi.`]);if(elite)return pick([`${elite.name} burada bekliyor.`,'Seçkine dikkat, yalnız değil.']);
  return pick(['Kalabalık birden geliyor.','İksirini saklama.','Burada takla atmayı unuttum.','Sağ taraf tuzak dolu.','Çok derin indim, kese yandı.']);}
 {const _pd=playerDie;playerDie=function(){const go=P&&!P.dead&&Z&&Z.kind==='dungeon'&&Z.floor;let m='';try{if(go)m=echoMsg8();}catch(e){}const r=_pd.apply(this,arguments);if(go&&m)echoPost8(m);return r;};}
 {const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);setTimeout(async()=>{try{if(!Z||Z.kind!=='dungeon'||!Z.floor||SET.echo7===false)return;const z0=Z;const L=(await echoGet8(Z.floor)).sort(()=>Math.random()-.5).slice(0,5);if(Z!==z0||!L.length)return;
@@ -59,22 +59,47 @@ const QC8={
  smith:{n:'Demirci Garrod',s:[
   {t:'Paslı Örs',d:'“Babamın örsü çatladı. 40 yaratık kes, kanlarıyla dövülmüş demir lazım.”',goal:{kills:40},a:['Örsü onar','Kalıcı +%4 artırılmış zırh',{armP:4}],b:['Hurdaya sat','+400 altın',{gold:400}]},
   {t:'Kor Kömürü',d:'“Ocak sönüyor. İki kat daha derine in, kor kömürü getir.”',goal:{floors:2},a:['Ocağa ver','Kalıcı +%5 ateş hasarı',{fireP:5}],b:['Kendine sakla','+%5 ateş direnci ve 250 altın',{fireRes:5,gold:250}]},
-  {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Garrod\'a öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
+  {t:'Ustanın Mührü',d:'“Bir büyülü, nadir ya da şampiyon düşman devir. Mührünü bana getir.”',goal:{elite:1},a:['Garrod\'a öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
  kahya:{n:'Kâhya Velkren',s:[
   {t:'Eski Defter',d:'“Önceki efendinin defteri iki kat aşağıda kaldı. Bul, ama okuma.”',goal:{floors:2},a:['Defteri yak','Kalıcı +%5 tecrübe',{xpP8:5}],b:['Defteri sat','+600 altın',{gold:600}]},
-  {t:'Kayıp Kâtip',d:'“Kâtibim bir boss\'un inine sürüklendi. O boss\'u devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},
+  {t:'Kayıp Kâtip',d:'“Kâtibim bir patronun inine sürüklendi. O patronu devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},
   {t:'Kâhyanın Sırrı',d:'“200 düşman daha… sonra sana bu evin sırrını anlatırım.”',goal:{kills:200},a:['Sırrı sakla','Kalıcı +%3 hareket hızı',{move:3}],b:['Sırrı ifşa et','Kalıcı +%8 ganimet bulma',{wq8:8}]}]}};
+const QEN8={
+ smith:[['Rusted Anvil','“My father’s anvil cracked. Defeat 40 creatures; I need iron forged in their blood.”','Repair the anvil','Permanent +4% increased armour','Sell for scrap','+400 gold'],
+ ['Ember Coal','“The forge is going out. Descend two more floors and bring me ember coal.”','Feed the forge','Permanent +5% fire damage','Keep it','+5% fire resistance and 250 gold'],
+ ['Master’s Seal','“Defeat a magic, rare, or champion enemy. Bring me its seal.”','Teach Garrod','Permanent +6% physical damage','Wear the seal','Permanent +2% critical chance']],
+ kahya:[['Old Ledger','“The former lord’s ledger lies two floors below. Find it, but do not read it.”','Burn the ledger','Permanent +5% experience','Sell the ledger','+600 gold'],
+ ['Missing Scribe','“My scribe was dragged into a boss’s lair. Defeat that boss.”','Rescue the scribe','Permanent +4% life','Take the reward','1 legendary item'],
+ ['Steward’s Secret','“Two hundred more enemies… then I’ll tell you this keep’s secret.”','Keep the secret','Permanent +3% movement speed','Reveal the secret','Permanent +8% loot find']]
+};
+function qNpc8(k){return T16(QC8[k].n,k==='smith'?'Smith Garrod':'Steward Velkren');}
+function qWords8(k,S,i){return T16([S.t,S.d,S.a[0],S.a[1],S.b[0],S.b[1]],QEN8[k][i]);}
 function qs8(k){P.qc8=P.qc8||{};return P.qc8[k]||(P.qc8[k]={s:0,acc:0,k0:0,f0:0,e0:0,b0:0,done:0,perk:{}});}
-function qProg8(k){const q=qs8(k),S=QC8[k].s[q.s];if(!S||!q.acc)return null;const g=S.goal;const k1=(P.kills||0)-q.k0,f1=Math.max(0,(P.maxFloor||0)-q.f0),e1=(P.qe8||0)-q.e0,b1=(P.qb8||0)-q.b0;
- if(g.kills)return[Math.min(k1,g.kills),g.kills];if(g.floors)return[Math.min(f1,g.floors),g.floors];if(g.elite)return[Math.min(e1,g.elite),g.elite];if(g.boss)return[Math.min(b1,g.boss),g.boss];return[0,1];}
-function qHTML8(k){const C=QC8[k],q=qs8(k);if(q.done)return`<div class="qc8"><small>GÖREV ZİNCİRİ · ${C.n}</small><b>Zincir tamamlandı</b><em>${C.n} sana minnettar. Seçimlerinin etkileri kalıcı.</em></div>`;
- const S=C.s[q.s];const pr=qProg8(k);const ok=pr&&pr[0]>=pr[1];
- return`<div class="qc8"><small>GÖREV ZİNCİRİ · ${C.n} · ${q.s+1}/3</small><b>${S.t}</b><em>${S.d}</em>${q.acc?`<div class="qp8"><i style="width:${Math.round(pr[0]/pr[1]*100)}%"></i><span>${pr[0]} / ${pr[1]}</span></div>`:''}
- <div class="row">${!q.acc?`<button class="btn sm pri" data-q8="${k}:acc">Kabul et</button>`:ok?`<button class="btn sm pri" data-q8="${k}:a" title="${S.a[1]}">${S.a[0]}<small>${S.a[1]}</small></button><button class="btn sm" data-q8="${k}:b" title="${S.b[1]}">${S.b[0]}<small>${S.b[1]}</small></button>`:'<span class="dim">Görev sürüyor…</span>'}</div></div>`;}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q8]');if(!b)return;const[k,a]=b.dataset.q8.split(':');const q=qs8(k),S=QC8[k].s[q.s];if(!S)return;
- if(a==='acc'){q.acc=1;q.k0=P.kills||0;q.f0=P.maxFloor||0;q.e0=P.qe8||0;q.b0=P.qb8||0;llPush(`❡ Görev alındı: ${S.t}`);}
- else{const pr=qProg8(k);if(!pr||pr[0]<pr[1])return;const ch=a==='a'?S.a:S.b,fx=ch[2];for(const kk in fx){if(kk==='gold')P.gold+=fx[kk];else if(kk==='leg')P.inv.push(makeGear(Math.max(2,P.lvl),3));else q.perk[kk]=(q.perk[kk]||0)+fx[kk];}
-  banner(S.t+' · '+ch[0],ch[1]);sfx('lvl');q.s++;q.acc=0;if(q.s>=3)q.done=1;calcStats();}
+// Do not replace damaged or foreign quest records just to render a panel.
+function qState8(k){if(!P||!Object.prototype.hasOwnProperty.call(QC8,k))return null;
+ const o=P.qc8,v=o?.[k];if(o!=null&&(typeof o!=='object'||Array.isArray(o))||v!=null&&(typeof v!=='object'||Array.isArray(v)))return null;
+ return qs8(k);}
+function qStage8(k,q){const i=Number(q?.s);return q&&Number.isInteger(i)&&i>=0&&i<QC8[k].s.length&&String(i)===String(q.s)?QC8[k].s[i]:null;}
+function qChoice8(q,ch){return !Object.keys(ch[2]).some(kk=>kk!=='gold'&&kk!=='leg')||!!(q.perk&&typeof q.perk==='object'&&!Array.isArray(q.perk));}
+function qProg8(k){const q=qState8(k),S=q&&qStage8(k,q);if(!S||!q.acc)return null;
+ const g=S.goal,need=g.kills||g.floors||g.elite||g.boss;
+ const v=g.kills?(P.kills||0)-q.k0:g.floors?(P.maxFloor||0)-q.f0:g.elite?(P.qe8||0)-q.e0:g.boss?(P.qb8||0)-q.b0:0;
+ if(!Number.isFinite(v))return null;return [Math.max(0,Math.min(v,need||1)),need||1];}
+function qHTML8(k){if(!Object.prototype.hasOwnProperty.call(QC8,k))return'';const C=QC8[k],q=qState8(k),name=qNpc8(k),heading=T16('GÖREV ZİNCİRİ','QUEST CHAIN')+' · '+name;
+ const unavailable=()=>`<div class="qc8"><small>${esc(heading)}</small><b>${T16('Görev bilgisi şu anda gösterilemiyor.','Quest information is unavailable right now.')}</b></div>`;
+ if(!q)return unavailable();
+ if(q.done)return`<div class="qc8"><small>${esc(heading)}</small><b>${T16('Zincir tamamlandı','Chain complete')}</b><em>${esc(T16(name+' sana minnettar. Seçimlerinin etkileri kalıcı.',name+' is grateful. Your choices have permanent effects.'))}</em></div>`;
+ const S=qStage8(k,q);if(!S)return unavailable();const i=Number(q.s),W=qWords8(k,S,i),pr=qProg8(k),ok=!!pr&&pr[0]>=pr[1];
+ const progress=pr?`<div class="qp8" role="progressbar" aria-label="${T16('Görev ilerlemesi','Quest progress')}" aria-valuemin="0" aria-valuemax="${pr[1]}" aria-valuenow="${pr[0]}"><i style="width:${Math.round(pr[0]/pr[1]*100)}%"></i><span>${pr[0]} / ${pr[1]}</span></div>`:`<span class="dim">${T16('İlerleme bilgisi yok.','Progress information unavailable.')}</span>`;
+ return`<div class="qc8"><small>${esc(heading)} · ${i+1}/${C.s.length}</small><b>${esc(W[0])}</b><em>${esc(W[1])}</em>${q.acc?progress:''}
+ <div class="row">${!q.acc?`<button class="btn sm pri" data-q8="${k}:acc">${T16('Kabul et','Accept')}</button>`:ok?`<button class="btn sm pri" data-q8="${k}:a"${qChoice8(q,S.a)?'':' disabled'} title="${esc(W[3])}">${esc(W[2])}<small>${esc(W[3])}</small></button><button class="btn sm" data-q8="${k}:b"${qChoice8(q,S.b)?'':' disabled'} title="${esc(W[5])}">${esc(W[4])}<small>${esc(W[5])}</small></button>${!qChoice8(q,S.a)||!qChoice8(q,S.b)?'<span class="dim">'+T16('Bu seçim için etki verisi gösterilemiyor.','Choice effect data is unavailable.')+'</span>':''}`:pr?'<span class="dim">'+T16('Görev sürüyor…','Quest in progress…')+'</span>':''}</div></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q8]');if(!b||!P||MODE!=='play')return;const[k,a,extra]=b.dataset.q8.split(':');if(extra!==undefined||!['acc','a','b'].includes(a))return;
+ const q=qState8(k),S=q&&qStage8(k,q);if(!S||q.done)return;const W=qWords8(k,S,Number(q.s));
+ if(a==='acc'){if(q.acc)return;q.acc=1;q.k0=P.kills||0;q.f0=P.maxFloor||0;q.e0=P.qe8||0;q.b0=P.qb8||0;llPush(T16('❡ Görev alındı: ','❡ Quest accepted: ')+W[0]);}
+ else{const pr=qProg8(k);if(!pr||pr[0]<pr[1])return;const ch=a==='a'?S.a:S.b,fx=ch[2];if(!qChoice8(q,ch))return;
+  for(const kk in fx){if(kk==='gold')P.gold+=fx[kk];else if(kk==='leg')P.inv.push(makeGear(Math.max(2,P.lvl),3));else q.perk[kk]=(q.perk[kk]||0)+fx[kk];}
+  const at=a==='a'?2:4;banner(W[0]+' · '+W[at],W[at+1]);sfx('lvl');q.s++;q.acc=0;if(q.s>=3)q.done=1;calcStats();}
  save();try{renderPanel();}catch(x){}},true);
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&!e.ally){if(e.boss)P.qb8=(P.qb8||0)+1;else if(e.rar>=1||e.champ)P.qe8=(P.qe8||0)+1;}}catch(x){}return r;};}
 {const _gs=gatherStats;gatherStats=function(){const s=_gs.apply(this,arguments);try{for(const k in(P.qc8||{})){const pk=P.qc8[k].perk||{};for(const m in pk)if(m!=='xpP8'&&m!=='wq8')s[m]=(s[m]||0)+pk[m];}}catch(e){}return s;};}
@@ -82,7 +107,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 {const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);try{let w=0;for(const k in(P.qc8||{}))w+=(P.qc8[k].perk||{}).wq8||0;if(w&&Z)Z.wq=(Z.wq||0)+w;}catch(e){}return r;};}
 {const _nh=npcHTML;npcHTML=function(){const h=_nh.apply(this,arguments);try{if(NPCK==='smith'&&(!PTAB||!/sell|salv/.test(PTAB)))return qHTML8('smith')+h;}catch(e){}return h;};}
 {const X=XP.kahya;const _h=X.html;X.html=function(){return qHTML8('kahya')+_h.apply(this,arguments);};}
-setInterval(()=>{try{if(!P||MODE!=='play')return;for(const k in QC8){const q=qs8(k);if(!q.acc||q.n8===q.s)continue;const pr=qProg8(k);if(pr&&pr[0]>=pr[1]){q.n8=q.s;llPush(`❡ ${QC8[k].s[q.s].t} tamam · ${QC8[k].n}'a dön, seçimini yap`);}}}catch(e){}},1500);
+setInterval(()=>{try{if(!P||MODE!=='play')return;for(const k in QC8){const q=qState8(k);if(!q||!q.acc||q.n8===q.s)continue;const pr=qProg8(k);if(pr&&pr[0]>=pr[1]){q.n8=q.s;const name=qNpc8(k),title=qWords8(k,qStage8(k,q),Number(q.s))[0];llPush(T16(`❡ ${title} tamam · ${name}'a dön, seçimini yap`,`❡ ${title} complete · return to ${name} and choose your reward`));}}}catch(e){}},1500);
 /* ---- 6) SEFER BUILD VİTRİNİ: skorla birlikte build özeti gönderilir, ilk 10'da incelenebilir ---- */
 function sfBuild8(){try{const sk=(P.load||[]).filter(Boolean).slice(0,6).map(k=>SKILLS[k]&&SKILLS[k].n).filter(Boolean);const eq=['weapon','armor','helm','amulet','ring','gloves'].map(s=>P.eq[s]).filter(Boolean).map(i=>({n:(i.name||labelText(i)||'').slice(0,40),r:i.rar}));return{sk,eq,ds:Math.round(P.dpsRec||0)};}catch(e){return null;}}
 PERSIST.push('dv8','qc8','qe8','qb8');

@@ -11,8 +11,9 @@ const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=8d8de3cc',bekci:'as
 const EQ170={kg_helm:'helm',kg_armor:'armor',kg_gloves:'gloves',kg_boots:'boots',kg_belt:'belt'};
 function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
 /* st: 1 iniyor · 2 hazır · 3 bu deneme düştü, 744 yeniden deniyor */
-function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]});if(E.g){if(cb)cb();return;}if(cb)E.cb.push(cb);const L=KG170.URL[cls]&&glbLoader();if(!L)return;if(!E.st)E.st=1;
- GORSEL744.iste('kahraman:'+cls,(tm,no)=>L.load(GORSEL744.yol(KG170.URL[cls]),tm,null,no),E.bag?null:(E.bag=g=>{E.g=g;E.st=2;tune170(g.scene,cls);const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});}),()=>{E.st=3;});}
+function load170(cls,cb){if(!KG170.URL[cls])return;const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]});if(E.g){if(cb)try{cb();}catch(e){console.warn('sovalye170',e);}return;}
+ if(cb)E.cb.push(cb);const cancel=()=>{if(cb){const i=E.cb.indexOf(cb);if(i>=0)E.cb.splice(i,1);}};const L=glbLoader();if(!L)return cancel;if(!E.st)E.st=1;
+ GORSEL744.iste('kahraman:'+cls,(tm,no)=>L.load(GORSEL744.yol(KG170.URL[cls]),g=>{try{tune170(g.scene,cls);tm(g);}catch(e){no(e);}},null,no),E.bag?null:(E.bag=g=>{E.g=g;E.st=2;const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});}),()=>{E.st=3;});return cancel;}
 /* dış hat (17_gfx outline) ve hayalet izi (ghostOf) iskeletsiz kopya üretir → A-pozda gölge hayalet kalırdı: GLB'yi ikisinden de muaf tut */
 {const _g=ghostOf;ghostOf=function(r){const K=r&&r.kg170;if(K)K.s.visible=false;try{return _g.apply(this,arguments);}finally{if(K)K.s.visible=true;}};}
 /* Sınıf kenarı yalnız öne bakan yüzlerde; teğette kesilmeden söner.
@@ -226,14 +227,15 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
    İndirme düşerse yeniden denenir; süre dolunca eski gövdeye dönülmez. */
 function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible&&!o.userData.g744){o.visible=false;W.push(o);}});
  if(!r.kgs&&performance.now()-r.kgt>350){r.kgs=GORSEL744.figur();(r.yaw||r.root).add(r.kgs);}}
-function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;if(r.kgs){r.kgs.removeFromParent();r.kgs.material.dispose();r.kgs=null;}for(const o of W)o.visible=true;}
+function dropSil170(r){if(r?.kgs){r.kgs.removeFromParent();r.kgs.material.dispose();r.kgs=null;}}
+function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;dropSil170(r);for(const o of W)o.visible=true;}
 function bekle170(r,c){r.kgc=c;r.kgw=[];r.kgt=performance.now();wait170(r);}
 /* gövdeyi tak; takılamazsa eski gövde yerine siluete dön */
 function tak170(r,c){unwait170(r);try{att170(r,c);}catch(e){console.warn('sovalye170',e);}if(!r.kg170){r.kgw=[];r.kgt=-1e9;wait170(r);}}
 {const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig;bekle170(r,c);
  hazirla183(c);
- load170(c,()=>hazirla183(c,()=>{if(P&&P.rig===r&&P.cls===c&&!r.kg170)tak170(r,c);}));}}catch(e){console.warn('sovalye170',e);}return out;};}
-{const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
+ r.kgWaitCancel?.();r.kgWaitCancel=load170(c,()=>hazirla183(c,()=>{if(P&&P.rig===r&&P.cls===c&&!r.kg170)tak170(r,c);}));}}catch(e){console.warn('sovalye170',e);}return out;};}
+{const _dr=disposeRig;disposeRig=function(r){try{if(r){r.kgWaitCancel?.();r.kgWaitCancel=null;dropSil170(r);r.kgw=null;if(r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}}catch(e){}return _dr.apply(this,arguments);};}
 {const _r=renderer.render;renderer.render=function(sc,cam){
  // Composer bloom/CAS quads and the separate ship scene do not draw this rig.
  // Keep alternate cameras that explicitly draw the game scene (showroom, capture).

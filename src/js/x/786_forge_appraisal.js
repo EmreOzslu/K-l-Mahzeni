@@ -22,12 +22,12 @@ const FORGE786=(()=>{
   if(!it||it.kind!=='gear'||it.unid||!Array.isArray(it.mods))return [];
   return it.mods.filter(m=>m&&typeof m.k==='string'&&Number.isFinite(m.v)).map(m=>({m,r:range(it,m)}));
  }
- function markup(it){
+ function markup(it,open=false){
   const rows=report(it);if(!rows.length)return '';
   const labels={below:T16('Taban altı','Below base'),above:T16('Taban üstü','Above base'),boost:T16('Büyülü bant','Magic band'),within:T16('Taban bant','Base band')};
   const known=rows.filter(x=>x.r),special=rows.length-known.length;
   const header=T16('DEMİRCİ GÖZÜ','FORGE APPRAISAL');
-  let h='<details class="forge786" aria-label="'+esc(header)+'"><summary class="forgeHd786"><span>'+header+'</span><small>'+rows.length+' '+T16('özellik','affixes')+' · '+known.length+' '+T16('referans','references')+'</small></summary>';
+  let h='<details class="forge786"'+(open?' open':'')+' aria-label="'+esc(header)+'"><summary class="forgeHd786"><span>'+header+'</span><small>'+rows.length+' '+T16('özellik','affixes')+' · '+known.length+' '+T16('referans','references')+'</small></summary>';
   h+='<div class="forgeSummary786"><strong>'+rows.length+'</strong> '+T16('özellik','affixes')+' <span>·</span> <strong>'+known.length+'</strong> '+T16('taban referansı','base references');
   if(special)h+=' <span>·</span> <strong>'+special+'</strong> '+T16('özel','special');
   h+='</div><div class="forgeRows786">';
@@ -69,12 +69,40 @@ const FORGE786=(()=>{
  @media(pointer:coarse){/* The native mobile item sheet pins its close control at the right. */
  #panel .forgeHd786{display:grid;grid-template-columns:minmax(0,1fr) 8px;align-content:center;gap:3px;padding:2px 42px 2px 0}
  #panel .forgeHd786>span{grid-column:1;grid-row:1}#panel .forgeHd786>small{grid-column:1;grid-row:2}#panel .forgeHd786:after{grid-column:2;grid-row:1/3;margin:0}
+ #panel .forgeHd786{min-height:calc(44px / var(--pz,1));font-size:calc(14px / var(--pz,1))}
+ #panel .read637 .forgeHd786{padding-right:0}
+ #panel .forge786 :is(.forgeHd786 small,.forgeSummary786,.forgeName786,.forgeBounds786,.forgeSpecial786,.forgeNote786){font-size:calc(12px / var(--pz,1))}
+ #panel .forgeName786 strong{font-size:calc(14px / var(--pz,1))}
  }
  `;document.head.append(style);
+ let lastOwner=null,lastItem=null,restoring=false;
+ // The renderer recreates item details even for the same selection. Keep a
+ // local inspection expanded/focused, but never transfer it to another item.
+ if(typeof renderPanel==='function'){
+  const render=renderPanel;
+  renderPanel=function(){
+   const same=PANEL==='inv'&&P===lastOwner&&SEL?.it===lastItem,
+    prior=same?document.querySelector('#pBody #tip .forge786'):null,
+    hadFocus=!!prior&&document.activeElement===prior.querySelector('summary');
+   restoring=!!prior?.open;
+   let out;
+   try{out=render.apply(this,arguments);}finally{restoring=false;}
+   lastOwner=PANEL==='inv'?P:null;lastItem=PANEL==='inv'?SEL?.it||null:null;
+   if(hadFocus&&same&&lastItem){
+    const owner=lastOwner,item=lastItem;
+    queueMicrotask(()=>{if(PANEL==='inv'&&P===owner&&SEL?.it===item&&document.activeElement===document.body)
+     document.querySelector('#pBody #tip .forge786>summary')?.focus({preventScroll:true});});
+   }
+   return out;
+  };
+ }
+ if(typeof closePanel==='function'){
+  const close=closePanel;closePanel=function(){try{return close.apply(this,arguments);}finally{lastOwner=lastItem=null;restoring=false;}};
+ }
  const old=tipHTML;tipHTML=function(it){
   const h=old.apply(this,arguments);
   if(PANEL!=='inv'||SEL?.it!==it||it?.unid||it?.kind!=='gear')return h;
-  return h+markup(it);
+  return h+markup(it,restoring);
  };
  return {range,report,markup};
 })();

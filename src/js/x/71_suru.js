@@ -17,10 +17,14 @@ function suOk71(o){if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||Array.isArr
  const lm=o.userData.lm71!=null?o.userData.lm71:o.layers.mask;if(!(lm&camera.layers.mask))return false;
  return _sm71.setFromMatrix4(o.matrixWorld).determinant()>0;}
 function suRestore71(o){if(o.userData.lm71!=null){o.layers.mask=o.userData.lm71;delete o.userData.lm71;}}
-function suOff71(){for(const o of SU71.hid)suRestore71(o);SU71.hid.clear();for(const k of SU71.keys.values()){if(k.im.parent)k.im.parent.remove(k.im);k.im.dispose();}SU71.keys.clear();SU71.on=0;}
+function suOff71(){for(const o of SU71.hid)suRestore71(o);SU71.hid.clear();for(const k of SU71.keys.values()){if(k.im.parent)k.im.parent.remove(k.im);k.im.dispose();}SU71.keys.clear();SU71.on=0;SU71.is=null;}
 /* aday listesini yeniden kur (0,5 sn'de bir; kare başına değil) */
-function suBuild71(){const map=new Map();for(const e of Z.enemies){if(e.dead)continue;const r=suRoot71(e);if(!r)continue;
-  r.updateMatrixWorld(true);r.traverse(o=>{if(!suOk71(o))return;const k=o.geometry.uuid+'|'+o.material.uuid;let a=map.get(k);if(!a)map.set(k,a=[]);a.push(o);});}
+/* aday toplama karelere bölünür: kare başına 6 düşman (eskiden yarım saniyede bir hepsi tek karede) */
+function suTopla71(){const J=SU71.is;if(!J)return;let n=0;while(J.i<J.L.length&&n<6){const e=J.L[J.i++];if(e.dead)continue;const r=suRoot71(e);if(!r)continue;n++;
+  r.updateMatrixWorld(true);r.traverse(o=>{if(!suOk71(o))return;const k=o.geometry.uuid+'|'+o.material.uuid;let a=J.map.get(k);if(!a)J.map.set(k,a=[]);a.push([o,e]);});}
+ if(J.i>=J.L.length){SU71.is=null;suBuild71(J.map);}}
+function suBuild71(M){if(!M){/* yükleme kartı: hepsi bir kerede */SU71.is={L:Z.enemies.slice(),i:0,map:new Map()};while(SU71.is)suTopla71();return;}
+ const map=new Map();for(const [k,l] of M){const a=[];for(const [o,e] of l)if(!e.dead&&suRoot71(e)&&o.material&&k===o.geometry.uuid+'|'+o.material.uuid)a.push(o);if(a.length)map.set(k,a);}
  const keep=new Set();
  for(const [k,list] of map){if(list.length<4)continue;let s=SU71.keys.get(k);
   if(!s||s.cap<list.length){if(s){if(s.im.parent)s.im.parent.remove(s.im);s.im.dispose();}let cap=8;while(cap<list.length)cap*=2;
@@ -37,9 +41,10 @@ scene.onBeforeRender=function(){if(!SU71.on||SU71.done===SU71.f)return;SU71.done
   for(const o of s.list){if(!suVis71(o))continue;if(o.userData.lm71==null){o.userData.lm71=o.layers.mask;SU71.hid.add(o);}o.layers.mask=0;o.matrixWorld.toArray(arr,n*16);n++;}
   s.im.count=n;s.im.instanceMatrix.needsUpdate=true;n0+=n;}
  SU71.live=n0;};
-XTICK.push(dt=>{if((SU71.t-=dt)>0)return;SU71.t=.5;
+XTICK.push(dt=>{if(SU71.is){if(SU71.on&&SU71.z===Z)try{suTopla71();}catch(e){console.warn('suru71',e);suOff71();SET.suru71=false;}else SU71.is=null;}
+ if((SU71.t-=dt)>0)return;SU71.t=.5;
  const ok=SET.suru71!==false&&typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind!=='town'&&Z.enemies;
  let n=0;if(ok)for(const e of Z.enemies)if(!e.dead)n++;
  if(SU71.on&&(!ok||n<16||SU71.z!==Z)){suOff71();return;}
  if(!SU71.on&&ok&&n>=24){SU71.on=1;SU71.z=Z;}
- if(SU71.on)try{suBuild71();}catch(e){console.warn('suru71',e);suOff71();SET.suru71=false;}});
+ if(SU71.on&&!SU71.is)SU71.is={L:Z.enemies.slice(),i:0,map:new Map()};});

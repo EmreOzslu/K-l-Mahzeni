@@ -92,8 +92,8 @@ XTICK.push(dt=>{if(!inDungeon()||!Z.legionT)return;Z.legionT-=dt;if(Z.legionT<=0
 
 
 /* ===== 11) KÜL FIRTINASI (Helltide) ===== */
-EV.storm=function(z){z.storm=90;z.cin=0;banner('KÜL FIRTINASI','90 sn · düşmanlar kor düşürür, korlarla Işkence Sandıklarını aç');sfx('phase');for(let i=0;i<2;i++){const r=pick(z.rooms);const p=randIn(z,r,1.3);if(!p)continue;const g=chestMesh(false);g.scale.setScalar(1.4);g.position.set(p.x,0,p.z);z.group.add(g);z.lights.push({x:p.x,y:1,z:p.z,c:0xff2010,i:1.6,r:5});
-  z.inter.push({kind:'tchest',x:p.x,z:p.z,r:1.8,get label(){return 'Işkence Sandığı · 15 kor ('+(Z.cin||0)+')';},g,act:function(){if((Z.cin||0)<15){msg('15 kor gerekli');return;}Z.cin-=15;this.used=true;lidOpen(this);sfx('chest');sfx('curr_x');for(let k=0;k<3;k++)after(.2*k,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.4))),p.x+R(-1,1),p.z+R(.4,1.3)));}});}};
+EV.storm=function(z){z.storm=90;z.cin=0;banner('KÜL FIRTINASI','90 sn · düşmanlar kor düşürür, korlarla İşkence Sandıklarını aç');sfx('phase');for(let i=0;i<2;i++){const r=pick(z.rooms);const p=randIn(z,r,1.3);if(!p)continue;const g=chestMesh(false);g.scale.setScalar(1.4);g.position.set(p.x,0,p.z);z.group.add(g);z.lights.push({x:p.x,y:1,z:p.z,c:0xff2010,i:1.6,r:5});
+  z.inter.push({kind:'tchest',x:p.x,z:p.z,r:1.8,get label(){return 'İşkence Sandığı · 15 kor ('+(Z.cin||0)+')';},g,act:function(){if((Z.cin||0)<15){msg('15 kor gerekli');return;}Z.cin-=15;this.used=true;lidOpen(this);sfx('chest');sfx('curr_x');for(let k=0;k<3;k++)after(.2*k,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.4))),p.x+R(-1,1),p.z+R(.4,1.3)));}});}};
 XTICK.push(dt=>{if(!inDungeon()||!Z.storm)return;Z.storm-=dt;if(chance(dt*10))PA.emit(P.x+R(-10,10),R(4,7),P.z+R(-8,8),R(-1,1),-R(2,4),R(-1,1),2,.1,[[1,.3,.1],[.4,.1,.05]],0,1,0);if(Z.storm<=0){Z.storm=0;banner('Fırtına dindi','');}});
 
 {const _eh5=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){if(Z&&Z.storm)d*=1.3;return _eh5(src,d,el,k);};}

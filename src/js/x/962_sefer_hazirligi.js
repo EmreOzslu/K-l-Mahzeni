@@ -37,8 +37,8 @@ const SEFER962=(()=>{
    '<div class="sf962resrow">'+rs+'</div><div class="sf962tier">'+t('Ana kademe etkisi','Base tier modifiers')+': '+t('Düşman canı','Enemy life')+' ×'+n(s.hp)+' · '+t('Hasar','Damage')+' ×'+n(s.dmg)+' · XP ×'+n(s.xp)+' · '+t('Ganimet','Loot')+' ×'+n(s.drop)+' · '+t('Direnç','Resistance')+' '+sign(s.penalty)+'%</div>'+
    '<p class="sf962gear">'+t('Kuşanılan eşya seviyeleri: ','Equipped item levels: ')+s.gear.filter(a=>a[1]).map(([k,_,il])=>slot(k)+' '+n(il)).join(' · ')+'</p>'+
    (s.missing.length?'<p>'+t('Boş yuvalar: ','Empty slots: ')+s.missing.map(slot).join(', ')+'</p>':'<p>'+t('Silah ve ana zırh yuvaları dolu.','Weapon and main armour slots filled.')+'</p>')+
-   (hints.length?'<ul class="sf962hints">'+hints.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':'<p class="sf962ok">'+t('Gösterilen hazırlık uyarısı yok. Bu güvenlik garantisi değildir.','No listed readiness warnings. This is not a safety guarantee.')+'</p>')+
-   '<small>'+t('Kalede anlık değerlerdir; dirençler seçili kademe cezasını zaten içerir. Eşya seviyesi tek başına eşya gücü değildir. Kafesteki mühür/lanet, geçici beceri etkileri, kat tehlikeleri ve patronlar sonucu değiştirebilir. Hasar ya da hayatta kalma tahmini değildir.','Current stats in the keep; resistances already include current tier penalty. Item level alone is not item power. Cage seals/curses, temporary effects, floor hazards and bosses may alter the outcome. Not a damage or survival prediction.')+'</small>';
+   (hints.length?'<ul class="sf962hints">'+hints.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':'<p class="sf962ok">'+t('Görünen bir eksiğin yok.','Nothing obvious is missing.')+'</p>')+
+   '<small>'+t('Kaledeki değerlerin. Dirençlerde kademe cezası düşülmüştür. Mühür, lanet, kat tehlikesi ve patron aşağıda işi değiştirir.','Your stats in the keep. The tier penalty is already in your resistances. Seals, curses, floor hazards and bosses change things below.')+'</small>';
  }
  let pending=false,lastBody=null,observer=null,legacyF=0,owner=null;
  function active(){return !off&&MODE==='play'&&P&&!P.dead&&Z===TOWN&&PANEL==='npc'&&NPCK==='wp';}

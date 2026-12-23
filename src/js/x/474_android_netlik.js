@@ -36,7 +36,7 @@ if(autoAndroid132()){
   if(!auto474()||MODE!=='play'||document.hidden||GFX69.lost||performance.now()<FGOV.grace){
    AND474.bad=AND474.good=0;return;
   }
-  const now=performance.now(),hz=FGOV.hz||60,change=tick474(now,1000/FGOV.ema,hz);
+  const now=performance.now(),hz=FGOV.hz||60,change=tick474(now,1000/FGOV.ema*(hz<59?60/hz:1),hz);
   if(change){
    if(change<0&&hz>65)HZ64.low=0; // Gerçek bir bütçe adımına kısa ölçüm fırsatı; son kademede 64_hz emniyeti çalışır.
    queueQuality69();
