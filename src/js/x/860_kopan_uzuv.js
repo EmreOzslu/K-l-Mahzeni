@@ -84,8 +84,8 @@ const UZUV860=(()=>{
  /* ---------- hasar uzva işler ---------- */
  ON.add('preHit',(e)=>{if(e.uz860)e.uzw860=e.wp>0?1:0;},-998,'uz860p');
  ON.add('hit',(e,s,dmg)=>{const U=e&&e.uz860;if(!U||e.dead||!on()||s.cosm||s.call||guestNet())return;const u=etkin(e);if(!u)return;const x=dmg/Math.max(1,e.max),nk=e.uzw860&&!(e.wp>0);e.uzw860=0;
-  u.p+=(nk?34:0)+(e.stun>0?Math.min(14,x*420):Math.min(7,x*190));const es=U.n?1.25:1,st=Math.min(3,Math.floor(u.p/es/33.4));
-  if(st>=3&&(nk||e.stun>0||u.p>es*108))return kopar(e,u);const s2=Math.min(2,st);if(s2>u.st){u.st=s2;catla(e,u);}},-40,'uz860h');
+  u.p+=(nk?34:0)+(e.stun>0?Math.min(16,x*420):Math.min(12,x*200));const es=U.n?1.25:1,st=Math.min(3,Math.floor(u.p/es/33.4));
+  if(st>=3&&(nk||e.stun>0||u.p>es*104))return kopar(e,u);const s2=Math.min(2,st);if(s2>u.st){u.st=s2;catla(e,u);}},-40,'uz860h');
  function catla(e,u){S.cat++;bant(e,u);yer(e,u.d,0,V);const c=hexArr(u.d.kor);bigMsg(T6(u.d.ad[0]+(u.st>1?' SARKIYOR':' ÇATLADI'),u.d.ad[1]+(u.st>1?' HANGS LOOSE':' CRACKED')),'#ffd9a0');if(u.st>1&&!e.rig.uz860)e.rig.uz860=u;
   CMB750.sars(.16);if(fx()){sparks(V.x,V.y,V.z,[c,[1,.9,.6]],az()?8:16,5,.45,.09,4);for(let i=0;i<(az()?3:7);i++)CMB750.kirik(V.x,V.y,V.z,CMB750.rr(-3,3),CMB750.rr(1,4),CMB750.rr(-3,3),i%2?0x6a5a48:0x3a2a22);}
   try{nz(.05,2300,.26,3,700);nz(.12,900,.2,1.4,240,'bandpass',.02);tone(150,.14,'triangle',.12,70);}catch(x){}}
