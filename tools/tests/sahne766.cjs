@@ -62,7 +62,7 @@ sahne.bas=async(root,opt={})=>{root=root||path.resolve(__dirname,'../..');const 
  S.clean=()=>S.ev(`(()=>{document.body.children.slice().forEach(x=>{if(/\\bmodal\\b/.test(x.className))x.remove()});try{modalClose()}catch(e){};BOON_OPEN=false;return 1})()`);
  if(!opt.noStart){S.document.getElementById('bNew').click();await S.kos(1500);const n=S.document.getElementById('cName');if(n)n.value='Bot';S.document.getElementById('cGo').click();await S.kos(5000);S.clean();
  S.ev(`(()=>{try{if(MODE==='ship176')shipFinish176();}catch(e){}try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()`);await S.kos(2500);S.clean();}
- S.kat=async(f,seed)=>{S.ev(`enterFloor(${f},${seed||f*31+5})`);for(let i=0;i<60&&S.ev('Z.floor')!==f;i++)await S.kos(300);await S.kos(300);S.clean();};
+ /* 940 ara kat araya girmez (kendi sınaması zorla ile açar) */S.kat=async(f,seed)=>{S.ev(`{const a=typeof ARA940!=='undefined'&&!ARA940.S.zorla?ARA940.S:{},g=a.gec;a.gec=1;try{enterFloor(${f},${seed||f*31+5});}finally{a.gec=g||0;}}1`);for(let i=0;i<60&&S.ev('Z.floor')!==f;i++)await S.kos(300);await S.kos(300);S.clean();};
  return S;};
 
 if(require.main===module&&process.argv[2]==='oto')(async()=>{const py=fs.readFileSync(path.resolve(__dirname,'../oto.py'),'utf8'),H=/HAZIR = \"\"\"([\s\S]*?)\"\"\"/.exec(py)[1],SIN=['sovalye','cadi','avci','rahip'];
