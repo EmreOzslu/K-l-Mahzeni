@@ -38,17 +38,19 @@
  native.title=tr('Sosyal · Parti','Social · Party');
  native.onclick=()=>{if(MODE==='play')togglePanel('net');};
  document.body.append(native);
- let bound=null,dot=null,seen='',lastTitle=null,lastArea=null;
+ let bound=null,dot=null,seen='',lastTitle=null,lastArea=null;const boundOnce=new WeakSet();
  function notice(){
-  const btn=$('#drwb10');if(!btn)return;
+  if(document.hidden)return;const btn=$('#drwb10');if(!btn)return;
   if(btn!==bound){
-   bound=btn;dot=null;
-   const clear=()=>{seen=key();if(dot)dot.hidden=true;};
-   btn.addEventListener('pointerdown',clear,true);btn.addEventListener('click',clear,true);
+   bound=btn;dot=btn.querySelector('.unread609');
+   if(!boundOnce.has(btn)){
+    const clear=()=>{if(btn!==bound)return;seen=key();if(dot&&!dot.hidden)dot.hidden=true;};
+    btn.addEventListener('pointerdown',clear,true);btn.addEventListener('click',clear,true);boundOnce.add(btn);
+   }
   }
-  if(!dot?.isConnected){dot=document.createElement('i');dot.className='unread609';dot.setAttribute('aria-hidden','true');dot.hidden=true;btn.append(dot);}
+  if(!dot||dot.parentNode!==btn){dot=document.createElement('i');dot.className='unread609';dot.setAttribute('aria-hidden','true');dot.hidden=true;btn.append(dot);}
   const k=key();if(!k||PANEL==='x'&&XK==='hub26'||btn.classList.contains('on'))seen=k;
-  const unread=!!k&&k!==seen;dot.hidden=!unread;
+  const unread=!!k&&k!==seen;if(dot.hidden===unread)dot.hidden=!unread;
   const label=unread?tr('Menü · yeni bildirim','Menu · new notifications'):tr('Menü','Menu');
   if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
   if(btn.title!==label)btn.title=label;
@@ -59,17 +61,18 @@
  }
  let ro=null;
  if(typeof ResizeObserver==='function')ro=new ResizeObserver(()=>position());
+ function stopObserve(){if(lastTitle||lastArea){ro?.disconnect();lastTitle=lastArea=null;}}
  function position(){
-  const roster=$('#kmBrorestRoster'),title=$('#ml17'),area=title?.querySelector('.k17');
+  if(document.hidden)return;const roster=$('#kmBrorestRoster'),title=$('#ml17'),area=title?.querySelector('.k17');
   const live=MODE==='play'&&P&&!P.dead&&title&&!document.body.classList.contains('pan14')&&
    !document.body.classList.contains('pnlo10')&&!document.body.classList.contains('shipTake176')&&!document.body.classList.contains('cin27');
-  native.hidden=!!roster||!live;
+  const hidden=!!roster||!live;if(native.hidden!==hidden)native.hidden=hidden;
   roster?.classList.toggle('social609Blocked',MODE==='play'&&(!live||!area));
   if(title)title.classList.toggle('social609',!!live&&!!area);
-  if(!live||!area){if(roster?.classList.contains('social609')){roster.classList.remove('social609');if(typeof DUZ593!=='undefined')DUZ593.later();}return;}
+  if(!live||!area){stopObserve();if(roster?.classList.contains('social609')){roster.classList.remove('social609');if(typeof DUZ593!=='undefined')DUZ593.later();}return;}
   if(title!==lastTitle||area!==lastArea){ro?.disconnect();ro?.observe(title);ro?.observe(area);lastTitle=title;lastArea=area;}
   const a=area.getBoundingClientRect(),t=title.getBoundingClientRect();
-  if(!t.width||!a.width){native.hidden=true;roster?.classList.add('social609Blocked');return;}
+  if(!t.width||!a.width){if(!native.hidden)native.hidden=true;roster?.classList.add('social609Blocked');return;}
   const x=Math.round(Math.max(0,a.left-47)),y=Math.max(0,Math.round((a.top+a.bottom)/2-12));
   const dst=roster||native;
   if(!dst.classList.contains('social609')){
@@ -82,6 +85,11 @@
  }
  if(typeof DUZ593!=='undefined'){const place=DUZ593.place;DUZ593.place=function(){if(!$('#kmBrorestRoster')?.classList.contains('social609'))return place.apply(this,arguments);};}
  addEventListener('resize',position,{passive:true});
- setInterval(position,600);
- setInterval(notice,1000);
+ let placeTimer=null,noticeTimer=null;
+ function sync(){
+  if(document.hidden){if(placeTimer!==null)clearInterval(placeTimer);if(noticeTimer!==null)clearInterval(noticeTimer);placeTimer=noticeTimer=null;stopObserve();return;}
+  if(placeTimer===null)placeTimer=setInterval(position,600);
+  if(noticeTimer===null)noticeTimer=setInterval(notice,1000);
+ }
+ document.addEventListener('visibilitychange',()=>{sync();if(!document.hidden){position();notice();}});sync();
 })();
