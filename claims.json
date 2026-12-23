@@ -386,6 +386,17 @@
         "src/js/oynanis/07d_extra.js",
         "tools/tests/pol48_world.cjs"
       ]
+    },
+    "DOT-POL48-SESSION": {
+      "agent": "codex",
+      "base": "e43e140e2b784d025df8de1e3b4987b47a761ccd",
+      "branch": "dot/pol48-session",
+      "id": "dot-pol48-session-20261223",
+      "paths": [
+        "src/js/cekirdek/99zzz_perf12.js",
+        "src/js/cekirdek/99zzzzzzz_fps17.js",
+        "tools/tests/pol48_asset_fps.cjs"
+      ]
     }
   },
   "version": 1
