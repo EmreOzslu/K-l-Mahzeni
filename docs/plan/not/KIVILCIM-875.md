@@ -9,3 +9,4 @@
 - **Kapatma:** `SET.ses875=false`, `SET.kiv875=false`, `?k875=0`.
 - **Test:** `tools/tests/kivilcim875_web.py --mod=ses|goruntu|hiz [--kok=demo paketi]`.
 - **Doğrulanmayan:** kulakla denge, gerçek telefonda FPS.
+- **Ölçüm:** oyunun kendi ses çıkışında en yüksek anlık yükseklik öncekiyle eş (−11,3 / −11,4 LUFS), demoda −21,4 → −16,8. Kare başına JS yaklaşık 0,004 ms, bir ek çizim.

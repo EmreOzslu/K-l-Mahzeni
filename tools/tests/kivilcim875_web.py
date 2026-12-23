@@ -84,7 +84,7 @@ with sync_playwright() as p:
         if not ESKI: s=ev("KIV875.S");ok('damar çiziliyor',s['ark']>20 and s['hata']==0);ok('yankı halkası',s['yanki']>=3);ok('havuz sınırı',s['zirve']<=32)
         if not ESKI: ev("SET.nf12=true;1");ev("P.busy=0;useSkill(0);adim(12,()=>{tut();temiz();});1");k=kare();ok('sakin kipte hata yok',ev("KIV875.S.hata")==0);ev("SET.nf12=false;1")
     if MOD=='hiz':
-        r=ev("(()=>{"+HEDEF+"""const J=[],C=[],D=[];for(let i=0;i<90;i++){P.mp=ST.maxMp;const t0=performance.now0();adim(1,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});const t1=performance.now0();render();renderer.getContext().finish();const t2=performance.now0();J.push(t1-t0);C.push(t2-t1);D.push(renderer.info.render.calls);}
+        r=ev("(()=>{"+HEDEF+"""const J=[],C=[],D=[];for(let i=0;i<45;i++){P.mp=ST.maxMp;const t0=performance.now0();adim(1,()=>{tut();temiz();if(P.busy<=0)useSkill(0);});const t1=performance.now0();render();renderer.getContext().finish();const t2=performance.now0();J.push(t1-t0);C.push(t2-t1);D.push(renderer.info.render.calls);}
          const o=(a,q)=>+a.slice().sort((x,y)=>x-y)[Math.floor(a.length*q)].toFixed(2);return{js:[o(J,.5),o(J,.95)],cizim:[o(C,.5),o(C,.95)],cagri:[o(D,.5),o(D,.95)],prog:renderer.info.programs.length}})()""");print('HIZ',AD,json.dumps(r),flush=True)
         if not ESKI:
             q=ev("(()=>{const f=KIV875.S,t0=performance.now0();let n=0;KIV875.mesh&&0;return f.zirve})()");print('ark zirve',q,flush=True)

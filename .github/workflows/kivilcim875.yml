@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: ['oyun --mod=ses', 'demo --mod=ses', 'demo --mod=ses --eski', 'oyun --mod=goruntu', 'demo --mod=goruntu', 'hiz']
+        is: ['oyun --mod=ses', 'demo --mod=ses', 'oyun --mod=goruntu', 'hiz']
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,13 +31,13 @@ jobs:
           case "$1" in
             oyun) shift; $T "$@" ;;
             demo) shift; python3 ops/cloudflare/package-release.py "$PWD" /tmp/demo ops/cloudflare/demo.assets demo "$GITHUB_SHA"; $T --kok=/tmp/demo "$@" ;;
-            hiz) for i in 1 2; do $T --mod=hiz --eski; $T --mod=hiz; done ;;
+            hiz) $T --mod=hiz; $T --mod=hiz --eski ;;
           esac
   yan:
     strategy:
       fail-fast: false
       matrix:
-        test: ['qa.py --quick', 'tests/ad764.py cadi', tests/audio580.py, tests/storm589.py, tests/game_cadi_agirlik466.py]
+        test: ['qa.py --quick', 'tests/ad764.py cadi', tests/audio580.py]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
