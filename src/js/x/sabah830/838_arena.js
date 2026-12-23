@@ -1,4 +1,4 @@
-/* 838 · Çöken arena: patronun her fazında arenanın dış halkası kızarır, titrer ve uçuruma dökülür. Savaş alanı gerçekten daralır (%76, sonra %56).
+/* 838 · Çöken arena: patronun her fazında arenanın dış halkası kızarır, titrer ve uçuruma dökülür. Savaş alanı gerçekten daralır (%62, sonra %45).
    Halkada kalan oyuncu ve patron içeri sıçrar, oyuncu canının %14'ünü kaybeder (öldürmez). Yerdeki ganimet, sandık ve kapı içeri taşınır. Patron ölünce taşlar dipten geri yükselir, kat eski hâline döner.
    Ayrıca patron savaşında kamera geri açılır ve patrona doğru kayar: gövde kadraja girer. Ortak oyunda ızgara değişmez, çöküş kapalı. Kapatma: ?d838=0 */
 const ARN838=(()=>{
@@ -10,7 +10,7 @@ const ARN838=(()=>{
     fragmentShader:'uniform float t,k;uniform sampler2D n;uniform vec4 a;varying vec3 w;void main(){vec2 q=w.xz-a.xy;float r=length(q);if(r<a.z||r>a.w)discard;float b=texture2D(n,w.xz*.09).b,c=texture2D(n,w.xz*.021+t*.02).r;float ct=smoothstep(.92-.42*k,.99-.30*k,b);float ic=smoothstep(a.z+.5,a.z,r);float v=.75+.25*sin(t*(9.+22.*k)+c*8.);vec3 o=vec3(1.,.24,.04)*(ct*(.6+1.7*k)+.10*k+ic*(.5+.8*k))*v+vec3(1.,.7,.3)*ct*k*k*.8;gl_FragColor=vec4(o*smoothstep(0.,.12,k),1.);}'});}
   const m=mU.clone();m.uniforms={t:U.t,n:U.n,k:{value:0},a:{value:new THREE.Vector4(A.x,A.z,r1,r0+2)}};const o=new THREE.Mesh(new THREE.RingGeometry(r1-.05,r0+2,56,1),m);o.rotation.x=-Math.PI/2;o.position.set(A.x,.06,A.z);o.renderOrder=3;o.name='uyari838';z.group.add(o);return o;}
  function basla(z,b,ph){const A=z.arena;if(!S.R0||S.z!==z){S.z=z;S.R0=A.r;S.katman=[];}
-  const r1=S.R0*(ph>=2?.56:.76),r0=S.katman.length?S.katman[S.katman.length-1].r1:S.R0;if(r1>=r0-.8||S.katman.some(k=>k.ph===ph))return;
+  const r1=S.R0*(ph>=2?.45:.62),r0=S.katman.length?S.katman[S.katman.length-1].r1:S.R0;if(r1>=r0-.8||S.katman.some(k=>k.ph===ph))return;
   const K={ph,r0,r1,t:-2.3,u:uyari(z,A,r0,r1),H:[],M:[],P:[],s:0,z,A,R:S.R0};S.katman.push(K);S.is=K;
   msg(`<b style="color:#ff8a4a">${T16('Zemin çatlıyor. Ortaya kaç!','The floor is cracking. Get to the center!')}</b>`);try{sfx('b_seal');tone(48,2.2,'sawtooth',.09,30);}catch(_){}}
  /* zemin örneklerinden hücreyi bul ve sakla */

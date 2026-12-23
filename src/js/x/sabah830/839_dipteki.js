@@ -30,9 +30,9 @@ const DIP839=(()=>{
   if(!SET.dip839){SET.dip839=1;saveSet();after(2.2,()=>banner(T16('Dipteki','The One Beneath'),T16('Mahzeni sırtında taşıyor','It carries the cellar on its back')));}}
  /* el: tip 0 darbe, 1 lütuf */
  function uzat(tip,x,z){const a=S.a;S.el={tip,x,z,t:0,d:tip?2.6:1.9,sx:a[0]+(x>a[0]?1:-1)*2.6,sz:a[1]+.8,vur:0,yon:0};el.visible=kol.visible=true;ses(tip?70:58,1.6,.06,tip?60:92);
-  if(!tip)tele({shape:'circle',x,z,r:2.35,delay:1.9,dmg:0,own:'n839',col:0xff6a20,onRes:()=>darbe(x,z)});}
+  if(!tip)tele({shape:'circle',x,z,r:2.35,delay:1.9,dmg:NET.on?0:ST.maxHp*.17,el:'phys',own:'e',col:0xff6a20,onRes:()=>darbe(x,z)});}
  function darbe(x,z){if(Z!==S.z)return;shake(.9);rumble(.9,.9,320);ringFx(x,z,0xff8a40,.6,4.6,.5);smoke(x,.3,z,MOBILE?9:16,[.32,.28,.25],1.2,1.5);flashFx(x,.5,z,0xff7a30,2.2,.25);decal(TEX.crack,x,z,5,0xffffff,.85,26);if(typeof IZ835!=='undefined')IZ835.damga(x,z,2.6,1,.75,.55,0,-1.4);try{sfx('boom');sfx('slam');}catch(_){}ses(40,1.1,.11,24);
-  if(NET.on)return;if(Math.hypot(P.x-x,P.z-z)<2.35&&!P.dead)enemyHitPlayer(null,ST.maxHp*.17,'phys','aoe');
+  if(NET.on)return;
   for(const e of Z.enemies.slice()){if(e.dead||e.gone||e.ally||Math.hypot(e.x-x,e.z-z)>2.6)continue;const h=e.boss||e.lord?e.max*.02:e.max*(e.rar>=2?.25:.6);e.hp-=h;e.flash=.08;dmgNum(e.x,e.z,Math.round(h),'phys');if(e.hp<=0)killEnemy(e,null,{dx:e.x-x||.1,dz:e.z-z||.1,over:.2,force:1.5,el:'phys'});}}
  function lutuf(x,z){if(Z!==S.z)return;ringFx(x,z,0x54ffe0,.4,3,.7);flashFx(x,.6,z,0x54ffe0,1.8,.4);if(!NET.on||NET.host){dropLoot(x,z,2,true);}msg(`<b style="color:#7ff0dc">${T16('Dipteki doydu. Payını bıraktı.','The One Beneath is fed. It leaves your share.')}</b>`);try{sfx('myth');}catch(_){}}
  const v0=new THREE.Vector3(),v1=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),ez=k=>k*k*(3-2*k);

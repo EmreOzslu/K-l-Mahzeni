@@ -29,10 +29,13 @@ if SAHNE=='patron':
     levha('a',K[:9]);levha('b',K[9:])
 if SAHNE=='olum':
     kat_git(katlar[0]);fn("genis();git(orta[0],orta[1]);adim(30,()=>temiz());return 1")
-    ev("window.__olum=1;P.hp=1;1");print(fn("try{const e=Z.enemies[0];hurtPlayer(9999,'phys',e)}catch(x){return 'hata '+x}return P.hp+' '+P.dead"),flush=True)
+    ev("window.__olum=1;P.hp=1;Z.sw=1;1");print('ÖLÜM',fn("try{const e=Z.enemies[0];P.ifr=0;P.lastKiller=e.name;playerDie();}catch(x){return 'hata '+x}return P.hp+' '+P.dead"),flush=True)
     K=[]
-    for i in range(9): ev("adim(9);1");pg.wait_for_timeout(250);K.append((f'{(i+1)*.3:.1f}',kare()))
-    levha('a',K)
+    for i in range(9): ev("adim(9);1");K.append((f'{(i+1)*.3:.1f}',kare()))
+    levha('a',K);pg.wait_for_timeout(3500);tek('kart');print('KART',fn("const c=document.querySelector('#deadO>div').getBoundingClientRect();return[c.left,c.top,c.width,c.height,innerWidth,innerHeight,document.querySelector('#deadO>div').scrollHeight,[...document.querySelectorAll('#deadO button')].map(b=>[b.textContent.slice(0,30),b.getBoundingClientRect().bottom|0])]"),flush=True)
+    ev("document.querySelector('#bRes').click();1");K=[]
+    for i in range(9): ev("adim(5);1");K.append((f'{(i+1)*.17:.1f}',kare()))
+    levha('dogus',K);print('DOĞUŞ',fn("return[P.dead,P.rig.root.visible,Z.kind,P.hp]"),flush=True)
 
 if SAHNE=='hiz':
     kat_git(katlar[0])
