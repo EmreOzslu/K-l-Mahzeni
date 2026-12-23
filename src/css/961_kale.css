@@ -1,0 +1,51 @@
+/* 961–968 · Eşya ve kale. Mühür dili (780) ile aynı demir, aynı kor. */
+#panel .k961{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:14px;align-items:start}
+#panel .k961n{display:grid;gap:8px}
+#panel .k961s{display:flex!important;align-items:center;gap:10px;min-height:54px;padding:8px 12px!important;text-align:left;justify-content:flex-start!important;width:100%}
+#panel .k961s>.dm781{width:26px;height:26px;color:var(--kmk,#e8d5ae)}
+#panel .k961s span{display:grid;gap:1px;min-width:0}
+#panel .k961s b{font-size:14px;color:#f0dfbd}
+#panel .k961s small{font-size:12px;color:#b9a68a;line-height:1.25}
+#panel .k961b{min-width:0;padding:12px 14px;background:linear-gradient(#1c1612d9,#130f0cd9);border-top:1px solid #5a4935}
+#panel .k961b h4{margin:0 0 6px;color:#ffb877;font-size:15px}
+#panel .k961b p{margin:0 0 10px;color:#d9c8a8;font:500 13.5px/1.45 'Alegreya Sans',system-ui,sans-serif;max-width:62ch}
+#panel .o962{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+#panel .o962i{display:flex;align-items:center;gap:6px;margin:0 0 12px}
+#panel .o962i i{width:9px;height:30px;border:1px solid #6b5840;background:#1a1410;transform:skewX(-8deg)}
+#panel .o962i i.v{background:repeating-linear-gradient(-35deg,#c4a46c 0 3px,#8a6e42 3px 6px);border-color:#c4a46c}
+#panel .o962i small{margin-left:6px;color:#b9a68a;font:500 12.5px/1.3 'Alegreya Sans',system-ui,sans-serif}
+#panel .o962r>div{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+#panel .o962r span{padding:4px 8px;background:#15110e;border:1px solid #3d3731;color:#6d6152;font:500 12.5px/1.2 'Alegreya Sans',system-ui,sans-serif}
+#panel .o962r span.v{color:#f0dfbd;border-color:#8c734b;background:#2a1f16}
+#panel .o962l .xwo{min-width:40px;min-height:36px}
+@media(max-width:700px),(max-height:460px){#panel .k961{grid-template-columns:176px minmax(0,1fr);gap:10px}#panel .o962{gap:12px}#panel .k961s{min-height:46px;padding:6px 8px!important}#panel .k961b{padding:9px 10px}}
+@media(max-width:560px){#panel .k961,#panel .o962{grid-template-columns:1fr}}
+/* kısa oyun katmanı: dünya arkada akar */
+.kat961{position:fixed;inset:0;z-index:60;touch-action:none;user-select:none;-webkit-user-select:none;color:#f0dfbd;font-family:Cinzel,serif;background:radial-gradient(ellipse at 50% 46%,transparent 42%,#0a0705a6 100%)}
+body.oyun961>:not(#wrap):not(.kat961):not(#banner):not(#vig):not(#lootlog),body.oyun961>:not(#wrap):not(.kat961):not(#banner) :is(button,.btn,.lbl){visibility:hidden!important}
+.kat961 .btn{position:absolute;min-height:44px}
+#olta962 .o9s{position:absolute;left:50%;top:15%;height:50%;margin-left:min(23vw,250px);display:flex;gap:12px}
+#olta962 .o9u{position:relative;width:44px;height:100%;background:linear-gradient(90deg,#0c0908 0 7px,#1d1713 7px 9px,#080605 9px calc(100% - 9px),#1d1713 calc(100% - 9px) calc(100% - 7px),#0c0908 calc(100% - 7px)),#080605;border:1px solid #5a4935;box-shadow:inset 0 -40px 40px -20px #7a2c08aa,0 4px 18px #000a}
+#olta962 .o9u::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#6b584055 calc(10% - 1px) 10%)}
+#olta962 .o9i{position:absolute;left:50%;top:0;width:3px;height:100%;margin-left:-1.5px;transform-origin:top;transform:scaleY(.01);background:repeating-linear-gradient(-40deg,#d8bb80 0 3px,#8a6e42 3px 6px)}
+#olta962 .o9k{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-3px 0 0 -8px;border:3px solid #ff9a4a;border-top-color:transparent;border-radius:50%;box-shadow:0 0 12px #ff7a2a88}
+#olta962 .o9y{align-self:center;display:grid;text-shadow:0 2px 6px #000}
+#olta962 .o9d{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+#olta962 .o9y small{font-size:13px;color:#cbb892}
+#olta962 .o9m{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);margin:0;width:max-content;max-width:86vw;padding:8px 16px;text-align:center;font:600 17px/1.3 'Alegreya Sans',system-ui,sans-serif;background:linear-gradient(90deg,transparent,#0f0b08e6 14% 86%,transparent)}
+#olta962 .o9m.yn{animation:o9yn .22s ease-out}
+@keyframes o9yn{from{opacity:.2}to{opacity:1}}
+#olta962 .o9t{position:absolute;left:50%;bottom:calc(26% + 48px);width:min(300px,56vw);height:14px;margin-left:calc(min(300px,56vw)/-2);background:linear-gradient(90deg,#1a1511 68%,#4a1a10 68%);border:1px solid #6b5840}
+#olta962 .o9t i{position:absolute;inset:2px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#c9a55e,#ff8a3a)}
+#olta962 .o9t.uy{border-color:#ff6a3a;box-shadow:0 0 14px #ff5a2a77}
+#olta962 .o9b{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));width:104px;height:104px;display:grid;place-content:center;justify-items:center;gap:4px;background:radial-gradient(circle,#4a2a18,#1a120d 72%);border:2px solid #b0885a;border-radius:50%;transition:transform .08s;font-size:14px;text-align:center}
+#olta962 .o9b .dm781{width:30px;height:30px}
+#olta962 .o9b.bas{transform:scale(.92);border-color:#ffb060}
+#olta962 .o9b.dur{border-color:#7f8f92;background:radial-gradient(circle,#26302f,#12100e 72%);color:#a9bcbc}
+#olta962 .o9x{left:max(20px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom))}
+@media(max-height:460px){#olta962 .o9s{top:9%;height:54%}#olta962 .o9m{bottom:17%;font-size:15px}#olta962 .o9t{bottom:calc(17% + 42px)}#olta962 .o9b{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){#olta962 .o9m.yn{animation:none}}
+.k962m{max-width:min(520px,92vw)}
+.k962m .k962a{color:#cbb892;font-size:14px}
+.k962m .k962k{margin:10px 0;padding:18px 20px;background:linear-gradient(135deg,#d9c79c,#c2ab78);color:#2c2115;font:500 18px/1.5 'Alegreya Sans',Georgia,serif;text-align:left;box-shadow:inset 0 0 34px #7a5a2a66;clip-path:polygon(0 2%,3% 0,40% 1%,97% 0,100% 4%,99% 60%,100% 97%,96% 100%,52% 99%,4% 100%,0 96%,1% 45%)}
+.k962m .k962k cite{display:block;margin-top:8px;text-align:right;font-style:normal;opacity:.75}
