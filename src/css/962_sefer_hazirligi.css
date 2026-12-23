@@ -1,0 +1,27 @@
+/* Preparation dossier in the native Well route; never hides or replaces controls. */
+#panel .sf962{box-sizing:border-box;width:100%;margin:9px 0;border:1px solid #493b2d;border-radius:3px;background:linear-gradient(155deg,#201912,#171412);color:#e4d3b8}
+#panel .sf962>summary{min-height:44px;cursor:pointer;padding:8px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;list-style:none;color:#d4ba8a;font:700 13px/1.25 var(--ft76,Cinzel),Georgia,serif}
+#panel .sf962>summary::-webkit-details-marker{display:none}
+#panel .sf962>summary>span:before{content:"◇ ";color:#b89b6a}
+#panel .sf962[open]>summary>span:before{content:"◆ "}
+#panel .sf962>summary>b{font:600 12px/1.25 var(--ui,Inter),sans-serif;color:#b7a792}
+#panel .sf962urgent>summary>b{color:#e3b47b}
+#panel .sf962body{padding:8px 10px 12px;border-top:1px solid #3d3731;font:400 13px/1.5 var(--ui,Inter),sans-serif}
+#panel .sf962top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#panel .sf962top strong{font-size:15px;color:#d4ba8a}
+#panel .sf962top>span{font-size:12px;color:#b7a792}
+#panel .sf962stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:5px;margin:6px 0}
+#panel .sf962stats>div{display:grid;gap:2px;border:1px solid #3d3731;background:#181512;padding:6px}
+#panel .sf962stats span,#panel .sf962res i{font-size:11px;color:#b7a792;font-style:normal}
+#panel .sf962stats b{font-size:15px;color:#e6d2ae}
+#panel .sf962resrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0}
+#panel .sf962res{display:grid;gap:2px;min-width:0;padding:6px;border:1px solid #526260;background:#19201e;color:#a8c4bd;font-size:16px}
+#panel .sf962res.sf962warn{border-color:#7b4d31;background:#2b2018;color:#e4af7e}
+#panel .sf962tier{padding:6px;color:#cdbda2;border-top:1px solid #3d3731}
+#panel .sf962body p,#panel .sf962body ul{margin:6px 0;font-size:13px}
+#panel .sf962hints{padding-left:20px;color:#e7b58a}
+#panel .sf962ok{color:#a8c4bd}
+#panel .sf962body>small{display:block;font-size:11px;color:#b7a792}
+#panel .sf962legacy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+#panel .sf962legacy select{min-height:44px;max-width:100%;font-size:13px;color:#ead3ac;background:#171412;border:1px solid #63523b}
+@media(max-width:560px){#panel .sf962>summary{font-size:12px;padding:7px}#panel .sf962body{padding:7px}#panel .sf962stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
