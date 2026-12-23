@@ -397,6 +397,32 @@
         "src/js/cekirdek/99zzzzzzz_fps17.js",
         "tools/tests/pol48_asset_fps.cjs"
       ]
+    },
+    "DOT-POL48-CONTROLS": {
+      "agent": "codex",
+      "base": "e43e140e2b784d025df8de1e3b4987b47a761ccd",
+      "branch": "dot/pol48-controls",
+      "id": "dot-pol48-controls-20261223",
+      "paths": [
+        "src/js/x/612_mobile_selection.js",
+        "src/js/oynanis/08_events.js",
+        "src/js/cekirdek/99zz_perf11.js",
+        "tools/tests/polish48_labels.cjs"
+      ]
+    },
+    "DOT-POL48-PANELS": {
+      "agent": "codex",
+      "base": "e43e140e2b784d025df8de1e3b4987b47a761ccd",
+      "branch": "dot/pol48-panels",
+      "id": "dot-pol48-panels-20261223",
+      "paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/x/548_esya_portre.js",
+        "src/js/x/554_boyali_esya.js",
+        "src/js/x/556_yeni_esya_resimleri.js",
+        "tools/tests/pol48_iconperf.cjs",
+        "tools/tests/pol48_iconperf_web.py"
+      ]
     }
   },
   "version": 1
