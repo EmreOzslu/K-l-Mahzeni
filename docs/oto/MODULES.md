@@ -760,4 +760,5 @@
 | `x/780_muhur.js` | 780 · Mühür dili: paneller ve HUD tek dil konuşur (damga seti: 781_damga.js, görünüş: src/css/780_muhur.css). | 27 |
 | `x/781_damga.js` | 781 · Damga seti: oyunun tek ikon dili. Kural: eldeki şey boyalıdır (assets/ic12), eylem ve sayı damgadır. | 16 |
 | `x/800_goz.js` | 800 · Göz: gece turunun ortak gölgelendirici eki. 678'in tek bloğuna (GOV) ve renk aşamasına parça takar; yeni geçiş, yeni gerçek ışık yok. | 3 |
-| `x/801_dipsiz_kuyu.js` | 801 · Dipsiz Kuyu: odaların dışındaki düz gri boşluk aşağı inen gerçek bir kuyuya döner. | 11 |
+| `x/801_dipsiz_kuyu.js` | 801 · Dipsiz Kuyu: odaların dışındaki düz gri boşluk aşağı inen gerçek bir kuyuya döner. | 13 |
+| `x/802_canli_golge.js` | 802 · Canlı Gölge: fener ve ateşlerin önündeki her şey yere gölge düşürür. Sen yürüdükçe düşmanların gölgesi uzar, sütunlar ışığı böler, | 5 |

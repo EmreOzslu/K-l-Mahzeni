@@ -12,14 +12,20 @@ const KUYU801=(()=>{
   if(TX)return TX;const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),r=mulberry(80117),W8=(f)=>{for(const i of[-N,0,N])for(const j of[-N,0,N]){x.save();x.translate(i,j);f();x.restore();}};
   x.fillStyle='#000';x.fillRect(0,0,N,N);x.globalCompositeOperation='lighter';
   const M=6,q=N/M,O=[];
-  for(let j=0;j<M;j++)for(let i=0;i<M;i++){if(r()<.16){O.push(null);continue;}const w=q*(.36+r()*.42),h=q*(.32+r()*.4),X=i*q+(q-w)*r(),Y=j*q+(q-h)*r();O.push([X,Y,w,h,r()]);}
-  const oda=(o)=>{const[X,Y,w,h,k]=o,v=70+k*46|0;W8(()=>{x.fillStyle=`rgb(0,${v},0)`;x.fillRect(X,Y,w,h);x.strokeStyle='rgb(0,120,0)';x.lineWidth=5;x.strokeRect(X+2,Y+2,w-4,h-4);
-   x.strokeStyle='rgb(0,26,0)';x.lineWidth=1;for(let a=8;a<w-4;a+=9){x.beginPath();x.moveTo(X+a,Y+5);x.lineTo(X+a,Y+h-5);x.stroke();}for(let a=8;a<h-4;a+=9){x.beginPath();x.moveTo(X+5,Y+a);x.lineTo(X+w-5,Y+a);x.stroke();}});};
-  const kopru=(a,b)=>{const ax=a[0]+a[2]/2,ay=a[1]+a[3]/2,bx=b[0]+b[2]/2,by=b[1]+b[3]/2;W8(()=>{x.strokeStyle='rgb(0,74,0)';x.lineWidth=9;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,ay);x.lineTo(bx,by);x.stroke();x.strokeStyle='rgb(0,44,0)';x.setLineDash([2,6]);x.lineWidth=13;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,ay);x.lineTo(bx,by);x.stroke();x.setLineDash([]);});};
+  for(let j=0;j<M;j++)for(let i=0;i<M;i++){if(r()<.24){O.push(null);continue;}const w=q*(.36+r()*.42),h=q*(.32+r()*.4),X=i*q+(q-w)*r(),Y=j*q+(q-h)*r();O.push([X,Y,w,h,r(),r()]);}
+  const kopru=(a,b)=>{const ax=a[0]+a[2]/2,ay=a[1]+a[3]/2,bx=b[0]+b[2]/2,by=b[1]+b[3]/2;W8(()=>{x.strokeStyle='rgb(0,50,0)';x.lineWidth=8;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,ay);x.lineTo(bx,by);x.stroke();});};
   for(let j=0;j<M;j++)for(let i=0;i<M;i++){const a=O[j*M+i];if(!a)continue;const b=O[j*M+(i+1)%M],d=O[((j+1)%M)*M+i];if(b&&i<M-1&&r()<.7)kopru(a,b);if(d&&j<M-1&&r()<.7)kopru(a,d);}
+  /* oda: köşeli, yuvarlak kule, avlulu ya da yıkık; dış duvar açık, zemin karolu */
+  const oda=o=>{const[X,Y,w,h,k,t]=o,v=96+k*40|0;W8(()=>{x.globalCompositeOperation='source-over';
+   if(t<.2){const R=Math.min(w,h)/2,cx=X+w/2,cy=Y+h/2;x.fillStyle='rgb(0,205,0)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle=`rgb(0,${v},0)`;x.beginPath();x.arc(cx,cy,R-5,0,7);x.fill();x.strokeStyle=`rgb(0,${v-26},0)`;x.lineWidth=1;for(let q=8;q<R-5;q+=8){x.beginPath();x.arc(cx,cy,q,0,7);x.stroke();}}
+   else{x.fillStyle='rgb(0,205,0)';x.fillRect(X,Y,w,h);if(t<.42)x.fillRect(X+w*.55,Y-h*.22,w*.32,h*.4);x.fillStyle=`rgb(0,${v},0)`;x.fillRect(X+5,Y+5,w-10,h-10);
+    x.fillStyle=`rgb(0,${v-24},0)`;for(let a=9;a<w-6;a+=9)x.fillRect(X+a,Y+5,1,h-10);for(let a=9;a<h-6;a+=9)x.fillRect(X+5,Y+a,w-10,1);
+    if(t>.72&&w>30&&h>26){x.fillStyle='rgb(0,205,0)';x.fillRect(X+w*.3,Y+h*.3,w*.4,h*.4);x.fillStyle='#000';x.fillRect(X+w*.3+3,Y+h*.3+3,w*.4-6,h*.4-6);}
+    if(t>.5&&t<.62){x.fillStyle='#000';x.beginPath();x.moveTo(X+w,Y+h);x.lineTo(X+w*.55,Y+h);x.lineTo(X+w*.7,Y+h*.78);x.lineTo(X+w*.82,Y+h*.7);x.lineTo(X+w*.86,Y+h*.5);x.lineTo(X+w,Y+h*.42);x.fill();}}
+   x.globalCompositeOperation='lighter';});};
   for(const o of O)if(o)oda(o);
   /* fenerler */
-  for(const o of O){if(!o||r()<.22)continue;const n=1+(r()*3|0);for(let k=0;k<n;k++){const X=o[0]+6+r()*(o[2]-12),Y=o[1]+6+r()*(o[3]-12),R=16+r()*30;W8(()=>{const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(255,0,0,.95)');g.addColorStop(.25,'rgba(190,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R);x.fillStyle='rgb(0,0,255)';x.beginPath();x.arc(X,Y,1.7,0,7);x.fill();});}}
+  for(const o of O){if(!o||r()<.2)continue;const n=1+(r()*3|0);for(let k=0;k<n;k++){const X=o[0]+8+r()*(o[2]-16),Y=o[1]+8+r()*(o[3]-16),R=9+r()*17;W8(()=>{const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(242,0,0,1)');g.addColorStop(.25,'rgba(140,0,0,1)');g.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=g;x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.fillStyle='rgb(0,0,255)';x.beginPath();x.arc(X,Y,1.7,0,7);x.fill();});}}
   const I=x.getImageData(0,0,N,N).data,B=new Uint8Array(N*N*4);
   /* pus: döşenen değer gürültüsü */
   const T=[];for(const[p,a]of[[4,.5],[8,.28],[16,.14],[32,.08]]){const L=new Float32Array(p*p);for(let i=0;i<p*p;i++)L[i]=r();T.push([p,a,L]);}
@@ -31,31 +37,33 @@ const KUYU801=(()=>{
  const RK={mahzen:[[.030,.044,.047],[.62,.17,.035]],bahce:[[.030,.046,.032],[.30,.36,.06]],buz:[[.052,.070,.082],[.10,.26,.42]],kor:[[.066,.030,.018],[.95,.24,.03]],bosluk:[[.040,.030,.052],[.34,.08,.46]],kasaba:[[.04,.045,.045],[.5,.16,.04]]};
  const U={t:{value:0},nf:{value:0},pus:{value:new THREE.Vector3()},dip:{value:new THREE.Vector3()},mz:{value:new THREE.Vector4()},tx:{value:null},al:G671.al,ao:G671.ao,ac:{value:1},dv:{value:new THREE.Vector4()},dk:{value:new THREE.Vector4()},gz:{value:new THREE.Vector4()}};
  const ORT=`uniform float t,nf,ac;uniform vec3 pus,dip;uniform vec4 mz,ao,dv,dk,gz;uniform sampler2D tx,al;varying vec3 vW;
-vec3 hava(float h){float k=smoothstep(-6.,-70.,h);return mix(pus,dip*.16,k*k)*(1.+.35*nf);}
+vec3 hava(float h){return pus*(1.15-.55*smoothstep(8.,75.,-h))*(1.+.35*nf);}
 `;
  let MT=null,EM=null;
  function kuyuMat(){return MT||(MT=new THREE.ShaderMaterial({uniforms:U,depthWrite:false,fog:false,
   vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.w*.99995;}`,
-  fragmentShader:ORT+`
+  fragmentShader:'#define YAN801 '+(MOBILE?3:4)+'\n'+ORT+`
 vec2 kes(vec3 o,vec3 d,float h){return o.xz+d.xz*((h-o.y)/d.y);}
-void kat(inout vec3 c,inout float g,vec3 o,vec3 d,float h,float k,vec2 of,float ay,float il){
- vec2 p=kes(o,d,h),u=vec2(p.x*ay-p.y*k*.3,p.y*ay+p.x*k*.3)+of;vec4 s=texture2D(tx,u);
- float a=smoothstep(.06,.2,s.g),uz=length(p-o.xz);
- vec3 ta=pus*(2.1*s.g+.25)*il+dip*s.g*.05,is=vec3(1.,.42,.12)*(s.r*s.r*1.15+s.r*.12)*(.86+.14*sin(t*7.+s.a*60.))*il+vec3(1.,.62,.26)*s.b*1.3*il;
- float f=1.-exp(h*.026-uz*.006);c+=g*a*mix(ta+is*(1.+.3*nf),hava(h),clamp(f,0.,.94));g*=1.-a*.97;
- float m=texture2D(tx,p*.0065+vec2(t*.0032,-t*.0021)+of).a;m=smoothstep(.42,.72,m)*.5;c+=g*m*hava(h-6.)*1.5;g*=1.-m;}
+vec4 pl(vec3 o,vec3 d,float h,float k,vec2 of,float ay,out vec2 p){p=kes(o,d,h);return texture2D(tx,vec2(p.x*ay-p.y*k*.3,p.y*ay+p.x*k*.3)+of);}
+void kat(inout vec3 c,inout float g,vec3 o,vec3 d,float h,float k,vec2 of,float ay,float il,float yb){
+ vec2 p,q;vec4 s=pl(o,d,h,k,of,ay,p);float a=smoothstep(.08,.17,s.g),f=clamp(1.-exp(h*.03-length(p-o.xz)*.007),0.,.95),y6=.88+.12*sin(t*6.+floor(p.x*.2)*2.1+floor(p.y*.2)*3.7);
+ vec3 is=vec3(1.,.40,.11)*(s.r*s.r*.62+s.r*.05)+vec3(1.,.62,.26)*s.b*.9,ta=pus*(1.7*s.g*sqrt(s.g)+.12)*(.5+s.a);
+ c+=g*a*mix((ta+is*y6*(1.+.4*nf))*il,hava(h),f);g*=1.-a;
+ /* odaların yan duvarı: aynı plan biraz aşağıda bir daha okunur, taş kütle kalınlık kazanır */
+ if(yb>0.)for(int i=1;i<=YAN801;i++){float e=float(i)*yb;s=pl(o,d,h-e,k,of,ay,q);a=smoothstep(.24,.32,s.g);c+=g*a*mix(pus*(.36-e*.03)+vec3(1.,.40,.11)*s.r*.1*il,hava(h),f*.85);g*=1.-a;}
+ float m=smoothstep(.36,.68,texture2D(tx,p*.0075+vec2(t*.0032,-t*.0021)+of).a)*.7;c+=g*m*hava(h-6.)*1.35;g*=1.-m;}
 void main(){vec3 o=cameraPosition,d=normalize(vW-o);d.y=min(d.y,-.08);vec3 c=vec3(0.);float g=1.;
  /* odaların ışığı hemen altındaki pusa taşar */
  vec2 p0=kes(o,d,-3.4);float od=ao.z>.5?texture2D(al,p0*ao.xy).r:0.,m0=texture2D(tx,p0*.012+vec2(-t*.004,t*.0026)).a;
- float mm=smoothstep(.4,.75,m0)*.42+od*.35;c+=g*mm*(pus*1.5+vec3(.05,.026,.012)*od);g*=1.-mm;
- kat(c,g,o,d,-12.,.022,vec2(.13,.41),.0235,1.);
- kat(c,g,o,d,-27.,.017,vec2(.57,.22),.0205,.72);
+ float mm=smoothstep(.44,.78,m0)*.34+od*.3;c+=g*mm*(pus*1.25+vec3(.04,.02,.009)*od);g*=1.-mm;
+ kat(c,g,o,d,-13.,0.,vec2(.13,.41),.0205,.85,.9);
+ kat(c,g,o,d,-28.,.017,vec2(.57,.22),.0180,.62,0.);
  /*DEV*/
- kat(c,g,o,d,-52.,.011,vec2(.31,.77),.0165,.5);
- vec2 p=kes(o,d,-88.);float r=length((p-mz.xy)*vec2(1.,1.1)),n=texture2D(tx,p*.004+vec2(t*.004,t*.003)).a,n2=texture2D(tx,p*.011-vec2(t*.006,-t*.004)).a;
- float q=exp(-r*r/2600.)*(.35+1.5*n*n2*2.2)*(1.+.55*nf);
- c+=g*(hava(-70.)+dip*q);
- c*=ac;gl_FragColor=vec4(c,1.);
+ kat(c,g,o,d,-52.,.011,vec2(.31,.77),.0145,.45,0.);
+ /* en dip: kor ışığı kahramanın önünde, uzakta */
+ vec2 p=kes(o,d,-88.),r=p-mz.xy;float n=texture2D(tx,p*.004+vec2(t*.004,t*.003)).a,n2=texture2D(tx,p*.011-vec2(t*.006,-t*.004)).a;
+ c+=g*(hava(-80.)*.8+dip*exp(-(r.x*r.x*.55+r.y*r.y)/2300.)*(.25+2.6*n*n2)*(1.+.7*nf));
+ gl_FragColor=vec4(c*ac,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`}));}
@@ -89,7 +97,7 @@ void main(){float d=vE.y,u=vE.x;vec2 b=vec2(u/.92,d/.46);b.x+=mod(floor(b.y),2.)
   const o=new THREE.Mesh(g,etekMat());o.name='etek801';o.renderOrder=-5;o.frustumCulled=false;o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;S.n=n/4;return o;
  }
  function gizle(z){ /* eski boşluk: 34'ün düzlemi, 671'in ayakları, uçurumlu katların düz tabanı */
-  z.group.traverse(o=>{if(o.k801)return;let v=o.name==='bosluk671'||o.userData.vd34;if(!v&&o.isMesh&&!o.isInstancedMesh&&o.geometry.type==='PlaneGeometry'&&o.material&&o.material.isMeshBasicMaterial&&o.position.y<-.5&&Math.abs(o.rotation.x+Math.PI/2)<.02&&(o.position.y<-2||o.material===(M557&&M557.pit)))v=1;
+  z.group.traverse(o=>{if(o.k801)return;let v=o.name==='bosluk671'||o.userData.vd34||o.userData.vm14;if(!v&&o.isMesh&&!o.isInstancedMesh&&o.geometry.type==='PlaneGeometry'&&o.material&&o.material.isMeshBasicMaterial&&o.position.y<-.5&&Math.abs(o.rotation.x+Math.PI/2)<.02&&(o.position.y<-2||o.material===(M557&&M557.pit)))v=1;
    if(v){o.k801=1;if(o.visible){o.visible=false;S.giz.push(o);}}});
  }
  function gir(z){
@@ -97,7 +105,7 @@ void main(){float d=vE.y,u=vE.x;vec2 b=vec2(u/.92,d/.46);b.x+=mod(floor(b.y),2.)
   U.tx.value=plan();const p=RK[Object.keys(CEHRE678.PR).find(k=>CEHRE678.PR[k]===(z.pr678||CEHRE678.profil(z)))]||RK.mahzen;U.pus.value.fromArray(p[0]);U.dip.value.fromArray(p[1]);
   const g=new THREE.Group(),B=Math.max(z.W,z.H)+130,pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),kuyuMat());pl.scale.set(B,1,B);pl.position.set(z.W/2,-1.2,z.H/2);pl.renderOrder=60;pl.frustumCulled=false;pl.name='kuyu801';pl.userData.keep12=1;
   g.name='k801';g.userData.keep12=1;g.add(pl);const e=etek(z);if(e){e.userData.keep12=1;g.add(e);}
-  U.mz.value.set(z.W/2,z.H/2,z.floor||1,0);z.group.add(g);S.g=g;gizle(z);
+  z.group.add(g);S.g=g;gizle(z);
  }
  XTICK.push(dt=>{
   if(!Z||!Z.group)return;const ac=on()&&MODE!=='menu';
@@ -106,14 +114,18 @@ void main(){float d=vE.y,u=vE.x;vec2 b=vec2(u/.92,d/.46);b.x+=mod(floor(b.y),2.)
   if(!S.g)return;if(!S.g.visible){S.g.visible=true;for(const o of S.giz)o.visible=false;}
   /* geç eklenen boşluk düzlemleri (34, 671) ilk saniyelerde gelir */
   if(S.k<6&&(S.t-=dt)<=0){S.t=.35;S.k++;gizle(Z);}
-  U.t.value=KG800.S.t;U.nf.value=KG800.D[2];
+  U.t.value=KG800.S.t;U.mz.value.set(P.x*.8+Z.W*.1,camera.position.z*.8+Z.H*.1-104,Z.floor||1,0);U.nf.value=KG800.D[2];
  });
  /* duvar üstü ve üst taşlar: simsiyah kütle yerine aşınmış taş; fenere yakınken ılık, uzakta kuyunun soğuk ışığı */
  if(!off)KG800.ekle('son',`
  if(hy>.72&&dot(d678[1].xyz,N6)>.75&&fg<.05&&d800[8].x>0.){
-  float a8=n678(w6.xz*1.7),b8=n678(w6.xz*6.3+4.);vec2 f8=abs(fract(w6.xz)-.5);float dr=smoothstep(.5,.455,max(f8.x,f8.y));
-  vec3 t8=vec3(.060,.058,.055)*(.35+.9*a8)*(.6+.7*b8)*mix(.35,1.,dr);
-  t8=t8*(.55+.35*(1.-smoothstep(3.,13.,hd)))+t8*mL*vec3(5.5,3.6,2.3);c6=max(c6,t8*d800[8].x);}
+  float a8=n678(w6.xz*1.7),b8=n678(w6.xz*6.3+4.),r8=h678(floor(w6.xz)+.5);vec2 f8=abs(fract(w6.xz)-.5);float dr=smoothstep(.5,.46,max(f8.x,f8.y)),kn=smoothstep(.40,.47,max(f8.x,f8.y))*dr;
+  vec3 t8=vec3(.050,.052,.052)*(.45+.55*a8)*(.55+.8*b8)*(.7+.5*r8)*mix(.3,1.,dr)*(1.+.5*kn);
+  t8=t8*(.5+.4*(1.-smoothstep(3.,13.,hd)))+t8*dot(mL,vec3(.4,.4,.2))*vec3(5.2,3.9,2.7);c6=max(c6*.55,t8*d800[8].x);}
+ /* boşluğa bakan duvar yüzü ayaklarla aynı taş: kapkara şerit kalmaz */
+ else if(hy>-.2&&hy<2.7&&fg<.05&&d800[8].x>0.&&abs(dot(d678[1].xyz,N6))<.3){
+  vec2 b8=vec2((w6.x+w6.z)/.92,(hy+4.)/.46);b8.x+=mod(floor(b8.y),2.)*.5;vec2 f8=fract(b8);float h8=h678(floor(b8)),m8=smoothstep(0.,.06,f8.x)*smoothstep(1.,.94,f8.x)*smoothstep(0.,.12,f8.y)*smoothstep(1.,.88,f8.y);
+  vec3 t8=vec3(.034,.034,.033)*(.4+.8*h8)*mix(.3,1.,m8);t8=t8*(.55+.3*(1.-smoothstep(3.,13.,hd)))+t8*dot(mL,vec3(.4,.4,.2))*vec3(6.,4.,2.5);c6=max(c6,t8*d800[8].x);}
 `);
  KG800.kare('801',()=>{KG800.D[32]=on()&&KG800.mahzen(Z)?1:0;});
  return {S,U,on,gir,plan,mat:kuyuMat};
