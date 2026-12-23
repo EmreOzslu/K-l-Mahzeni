@@ -1,9 +1,18 @@
 {
-"va": {
+"ab": {
 "ekran": "tel",
+"dur": 1000,
 "adimlar": [
 [
+"yeniden",
+"&c800=0&c804=0&c806=0&c807=0&c810=0&c811=0&c812=0&c813=0&c814=0&c815=0&c816=0"
+],
+[
 "basla"
+],
+[
+"ev",
+"window.t9=Date.now()"
 ],
 [
 "kat",
@@ -11,84 +20,193 @@
 7
 ],
 [
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
 "sanal"
 ],
 [
 "adim",
-40,
-"temiz();P.hp=ST.maxHp"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
-],
-[
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"b"
-],
-[
-"adim",
-40,
-"dv()"
-],
-[
-"kare",
-"c"
-],
-[
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"d"
-],
-[
-"adim",
-150,
-"dv()"
-],
-[
-"kare",
-"u0"
-],
-[
-"adim",
-150,
-"dv()"
-],
-[
-"kare",
-"u1"
+60
 ],
 [
 "olc",
-"s",
-"return [KONUM817.S.n,KONUM817.S.ne,KG800.S.err,Z.enemies.filter(e=>e.dead).length,Z.enemies.length,renderer.info.memory.geometries,renderer.info.memory.textures]"
-]
+"K1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
 ],
-"sinif": "avci"
+[
+"yeniden",
+""
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now()"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"A1",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"yeniden",
+"&c800=0&c804=0&c806=0&c807=0&c810=0&c811=0&c812=0&c813=0&c814=0&c815=0&c816=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now()"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"K2",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"yeniden",
+""
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now()"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"A2",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"yeniden",
+"&c800=0&c804=0&c806=0&c807=0&c810=0&c811=0&c812=0&c813=0&c814=0&c815=0&c816=0"
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now()"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"K3",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+],
+[
+"yeniden",
+""
+],
+[
+"basla"
+],
+[
+"ev",
+"window.t9=Date.now()"
+],
+[
+"kat",
+1,
+7
+],
+[
+"ev",
+"return ['yuk',Date.now()-t9]"
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"olc",
+"A3",
+"const g=renderer.getContext(),b=new Uint8Array(4),L=[];for(let i=0;i<9;i++){const t=performance.now0();adim(1);render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);L.push(performance.now0()-t);}L.sort((a,b)=>a-b);const L2=[];for(let i=0;i<60;i++){const t=performance.now0();adim(1);L2.push(performance.now0()-t);}L2.sort((a,b)=>a-b);return {cizim:+L[4].toFixed(1),oyun:+L2[30].toFixed(2),oyun95:+L2[56].toFixed(2),cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles}"
+]
+]
 },
-"vb": {
-"ekran": "ipad",
+"u60": {
+"ekran": "tel",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-2,
-7
+60,
+8
 ],
 [
 "sanal"
@@ -156,10 +274,9 @@
 "s",
 "return [KONUM817.S.n,KONUM817.S.ne,KG800.S.err,Z.enemies.filter(e=>e.dead).length,Z.enemies.length,renderer.info.memory.geometries,renderer.info.memory.textures]"
 ]
-],
-"sinif": "cadi"
+]
 },
-"vr": {
+"u5": {
 "ekran": "masa",
 "adimlar": [
 [
@@ -167,8 +284,8 @@
 ],
 [
 "kat",
-3,
-7
+5,
+4
 ],
 [
 "sanal"
@@ -223,20 +340,10 @@
 "u0"
 ],
 [
-"adim",
-150,
-"dv()"
-],
-[
-"kare",
-"u1"
-],
-[
 "olc",
 "s",
 "return [KONUM817.S.n,KONUM817.S.ne,KG800.S.err,Z.enemies.filter(e=>e.dead).length,Z.enemies.length,renderer.info.memory.geometries,renderer.info.memory.textures]"
 ]
-],
-"sinif": "rahip"
+]
 }
 }
