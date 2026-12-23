@@ -529,6 +529,15 @@
         "ops/cloudflare/account/generation_guard1057.test.mjs",
         "docs/plan/not/DOT1057.md"
       ]
+    },
+    "DOT-V10-FOLLOWUP": {
+      "agent": "dot",
+      "base": "5d3af9896f49236101fa55f086f9da1508b3578f",
+      "branch": "dot/v10-followup",
+      "id": "dot-v10-followup-20261223",
+      "paths": [
+        "docs/plan/not/V10-DOT-FOLLOWUP.md"
+      ]
     }
   },
   "version": 1
