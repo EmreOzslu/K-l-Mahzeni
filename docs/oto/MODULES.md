@@ -8,6 +8,7 @@
 |---|---|---:|
 | `01_a_zaman700.js` | 700 · Zaman orkestrası: oyundaki 120'den fazla zamanlayıcı (setInterval) artık kare ortasına düşmez. | 2 |
 | `01_b_stil703.js` | 703 · Ucuz stil: arayüzde tek sayı değişince bütün sayfanın stili yeniden hesaplanmasın. | 5 |
+| `01_c_nokta706.js` | 706a · Noktalar (kıvılcım, toz, kül) piksel cinsinden boyutlanır; 706 sahneyi daha küçük alana çizince ekranda büyürlerdi. | 1 |
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
 | `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
 | `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 22 |
@@ -352,7 +353,7 @@
 | `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 10 |
 | `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 3 |
 | `x/134_kk.js` | V1-08 · KayKit Dungeon Remastered (CC0) modüler duvar kiti. Zindan/harita duvarı: kutu duvar önce kurulur (çarpışma/görüş/LOW yedeği), parçalar yüklüyse kutular gizlenip | 5 |
-| `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 9 |
+| `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 10 |
 | `x/141_hudtek.js` | V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc / body.hud-mob). Burada: eski yerlesim yazicilari etkisiz, | 2 |
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
@@ -720,6 +721,9 @@
 | `x/699_panel_sira.js` | 699 · Panel sırası: aynı anda iki seçim penceresi üst üste binmez. Üstte bir pencere (.modal) varken ruh seçimi sırasını bekler. | 0 |
 | `x/701_yenilik.js` | 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). | 2 |
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 0 |
+| `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
+| `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
+| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 7 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |

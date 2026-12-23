@@ -214,5 +214,5 @@ const YONTU760=(()=>{
  /* 635'in kapısından girer: aynı çağrı yerleri, aynı kimlik seçimi */
  {const _ap=BESTIARY635.apply;BESTIARY635.apply=function(e,t){let id=BESTIARY635.artId(e,t);if(SOY[id])id=SOY[id];if(ac()&&TAR.has(id)){if(e?.rig?.p760===id)return false;if(tak(e,id))return true;}return _ap.apply(this,arguments);};}
  if(!kapali)XTICK.push(kur);
- return{tarif,LIB,TAR,GEO,S,U:U760,tak,kur,ac,Yontu,sm,mix,cl,hs,ga,PI};
+ return{tarif,LIB,TAR,GEO,S,U:U760,malzeme,tak,kur,ac,Yontu,sm,mix,cl,hs,ga,PI};
 })();
