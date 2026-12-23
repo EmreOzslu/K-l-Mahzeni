@@ -412,6 +412,16 @@
         "tools/tests/p45_04_net.cjs",
         "docs/qa/p45-04-net.md"
       ]
+    },
+    "P45-04-INTEGRATE": {
+      "agent": "codex",
+      "base": "b512585f8d8863bfd924a645886d96d63821fcc1",
+      "branch": "dot/p45-package-04",
+      "id": "dot-p45-04-integrate-20261224",
+      "paths": [
+        "docs/qa/P45-PACKAGE-04.md",
+        "ops/cloudflare/account/patch-game.mjs"
+      ]
     }
   },
   "version": 1
