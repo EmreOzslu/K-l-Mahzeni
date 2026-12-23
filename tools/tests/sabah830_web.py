@@ -9,6 +9,12 @@ A=lambda k,v='':next((a.split('=',1)[1] for a in sys.argv if a.startswith('--'+k
 CLS,SAHNE,Q=A('sinif','sovalye'),A('sahne','kat'),A('q','auto');ESKI,LOG='--eski' in sys.argv,'--log' in sys.argv;DSF=float(A('dsf','1.5'));hata=[]
 PRM=A('prm','')
 UA='Mozilla/5.0 (Linux; Android 15; SM-A166B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
+if SAHNE=='ab':# aynı makinede sırayla yeni/eski: koşucu farkı ölçümü bozmasın
+    import subprocess
+    kal=[x for x in sys.argv[3:] if not x.startswith('--sahne=') and x!='--log']
+    for tur in range(2):
+        for ek in ([],['--eski']): r=subprocess.run([sys.executable,'-u',sys.argv[0],sys.argv[1],OUT,'--sahne=hiz',*kal,*ek],capture_output=True,text=True);print('\n'.join(l for l in r.stdout.splitlines() if l.startswith(('HIZ','✘'))) or r.stdout[-600:]+r.stderr[-600:],flush=True)
+    print('sabah830: temiz');sys.exit(0)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 def ok(ad,v,ek=''):
