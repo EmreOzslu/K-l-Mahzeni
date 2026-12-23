@@ -381,6 +381,17 @@
         "src/js/oynanis/07_combat.js",
         "tools/tests/pol49_enemy.cjs"
       ]
+    },
+    "DOT-POL49-COMBAT": {
+      "agent": "dot",
+      "base": "90d49dbe13c443790b387fa950449a1e09a0dab7",
+      "branch": "dot/pol49-combat",
+      "id": "dot-pol49-combat-20261223",
+      "paths": [
+        "src/js/gorsel/99zzz_body12.js",
+        "src/js/gorsel/23_hero.js",
+        "tools/tests/pol49_cloth_cpu.cjs"
+      ]
     }
   },
   "version": 1
