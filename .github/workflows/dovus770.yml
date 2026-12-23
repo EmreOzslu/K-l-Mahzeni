@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [iz-cadi]
+        is: [k-cadi, k-sovalye, b-cadi-1, b-cadi-2, b-sovalye-1, b-sovalye-2, g-cadi, kural-cadi, kural-sovalye, hiz-cadi, hiz-sovalye]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [d1, d2, d3, d4, d5, d6, d7, d8, m1, m2, m3, m4, m5, m6, m7, m8]
+        test: ['qa.py --quick', 'tests/ad750.py --parca=1', 'tests/ad750.py --parca=3 cadi', tests/audio580.py, tests/storm589.py, tests/kor579.py, tests/game_cadi_agirlik466.py]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -56,6 +56,7 @@ jobs:
           C="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"; echo "KM_CHROMIUM=$C" >> $GITHUB_ENV; echo "KM_CHROME=$C" >> $GITHUB_ENV
       - name: Dalda dene, kırılırsa main ile karşılaştır
         run: |
-          T=tools/tests/game_cadi_agirlik466.py; Y=dal
-          case "${{ matrix.test }}" in m*) Y=main; git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban;; esac
-          python3 -u $T 2>&1 | tail -2 && echo "YAN $Y bitti ${PIPESTATUS[0]}"
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN dal temiz: ${{ matrix.test }}"; exit 0; fi
+          echo "YAN dal kırık: ${{ matrix.test }}"
+          git fetch -q --depth=1 origin main && git worktree add -q /tmp/taban FETCH_HEAD && cd /tmp/taban
+          if timeout 600 python3 -u tools/${{ matrix.test }}; then echo "YAN main temiz, YENİ HATA: ${{ matrix.test }}"; exit 1; else echo "YAN main de kırık: ${{ matrix.test }}"; fi
