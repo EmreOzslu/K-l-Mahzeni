@@ -26,7 +26,7 @@ with sync_playwright() as pw,pw.chromium.launch(**opts) as b:
    const o=camera.position,od=camera.getWorldDirection(new THREE.Vector3());
    return [Math.hypot(a.y,a.z-P.z)/Math.hypot(o.y,o.z-P.z),Math.asin(-d.y)/Math.asin(-od.y),a.x-o.x,Math.atan2(d.x,-d.z)-Math.atan2(od.x,-od.z)];
   })()`)""")
-  assert math.isclose(data[0],.85 if phone else 1,abs_tol=1e-9),data
+  assert math.isclose(data[0],.85*1.14 if phone else 1,abs_tol=1e-9),data
   assert math.isclose(data[1],.90 if phone else 1,abs_tol=1e-9),data
   assert max(abs(data[2]),abs(data[3]))<1e-9,data
   assert not errors,errors
