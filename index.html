@@ -14108,15 +14108,11 @@ class PSys{
   PSys.dirty(a.size,start,end);
   if(color)PSys.dirty(a.color,start*3,end*3);
  }
-<<<<<<< HEAD
- emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1,readabilitySpark=false){/* onlarca çağrı tek renk yerine renk listesi veriyordu: NaN renk ekranda siyah kareler çiziyordu */if(!col)col=[1,.8,.5];else if(Array.isArray(col[0]))col=pick(col);if(!(size>0))size=.12;if(!(life>0))life=.4;const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
-=======
  emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1,readabilitySpark=false){
   /* çağrıların bir kısmı renk listesi, onaltılık renk ya da eksik boy/ömür veriyor: NaN renk siyah kare çiziyor, NaN ömür parçacığı hiç göstermiyordu */
   if(typeof col==='number')col=[(col>>16&255)/255,(col>>8&255)/255,(col&255)/255];else if(col&&typeof col[0]!=='number'&&Array.isArray(col[0]))col=pick(col);
   if(!(size>0))size=size===0?0:.6;if(life!==life)life=1;
   const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
->>>>>>> origin/main
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
   this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.baseAlpha[k]=readabilitySpark?-opacity:opacity;this.a[k]=opacity;this.syncSlots(k,k+1,true);
   if(life>0){
@@ -14160,12 +14156,7 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  PA.sparkCount=(PA.sparkCount||0)+limit;
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0,1,!!MOBILE);}}
 const GROUND_DUST_WHITE334=[1,1,1];
-<<<<<<< HEAD
-/* boyu ve ömrü verilmeyen duman NaN taşıyordu: hiç ölmeyen siyah kare tanecikler havada kalıyordu */
-function smoke(x,y,z,n,col,size=.55,life=.85,opacity=1){
-=======
 function smoke(x,y,z,n,col,size=.7,life=.9,opacity=size===.7&&life===.9?.5:1){
->>>>>>> origin/main
  if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=.11;}
  for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
