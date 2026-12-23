@@ -104,6 +104,6 @@ function yonga781(d,t){if(/[acqs]/i.test(d))return d;let x=0,y=0,sx=0,sy=0,o='';
  h.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0">'+Object.entries(DAMGA781).map(([k,[g,c,o]],t)=>`<symbol id="dm-${k}" viewBox="0 0 32 32"><path fill-rule="evenodd" d="${yonga781(g,t)}"/>${c?`<path class="ct781" fill-rule="evenodd" d="${c}"/>`:''}${o?`<path class="kr781" d="${o}"/>`:''}</symbol>`).join('')+'</svg>';
  document.body.prepend(h);}
 function dmg781(k,c){return `<svg class="dm781${c?' '+c:''}" data-dm="${k}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#dm-${k}"/></svg>`;}
-/* iksir düğmesinin silueti de damgadan gelir */
-{const [g,,k]=DAMGA781.iksir,u=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><mask id='m'><path fill='#fff' fill-rule='evenodd' d='${yonga781(g)}'/><path fill='none' stroke='#000' stroke-width='2' d='${k}'/></mask><path mask='url(#m)' d='M0 0h32v32H0z'/></svg>`;
- document.documentElement.style.setProperty('--ik780',`url("data:image/svg+xml,${encodeURIComponent(u)}")`);}
+/* iksir düğmesinin ve kilitli yeteneğin silueti de damgadan gelir (maske) */
+for(const [n,v] of [['iksir','--ik780'],['kilit','--kl780']]){const [g,,k]=DAMGA781[n],u=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><mask id='m'><path fill='#fff' fill-rule='evenodd' d='${yonga781(g)}'/><path fill='none' stroke='#000' stroke-width='2' d='${k||''}'/></mask><path mask='url(#m)' d='M0 0h32v32H0z'/></svg>`;
+ document.documentElement.style.setProperty(v,`url("data:image/svg+xml,${encodeURIComponent(u)}")`);}

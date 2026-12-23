@@ -4595,7 +4595,7 @@ html:root body.mh780.hud-mob :is(.og131k,#hud .k){display:none!important}
 html:root body.mh780.hud-mob #kmver#kmver{display:none!important}
 /* menü, parti, sözleşme: aynı küçük demir taş, ortada damga */
 html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609,#ct63#ct63){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;clip-path:none!important;opacity:1!important;display:grid;place-items:center!important;padding:0!important;color:#ecdcb8!important}
-html:root body.mh780.hud-mob #ct63#ct63{width:44px;height:44px;translate:-96px 0}
+html:root body.mh780 #ct63#ct63{width:44px;height:44px;translate:-96px 0}
 html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609,#ct63#ct63)::before{content:""!important;position:absolute!important;inset:5px!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;
  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)!important;background:linear-gradient(#ffe7c440,#ffe7c400 40%),linear-gradient(0deg,#00000059,#0000 40%),#251c16e8!important;pointer-events:none}
 html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609)::after{display:none!important}
@@ -4645,6 +4645,17 @@ html:root body.mh780 #dlg#dlg{border:0!important;border-radius:0!important;box-s
 html:root body.mh780 #dlg#dlg button{border:0!important;background:none!important;box-shadow:none!important}
 /* açılır başlıklar: çizgi kutu yerine levha */
 html:root body.mh780 #panel#panel[data-m673] #pBody details:not(.skillPart618){border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c414,#ffe7c400 40%),#1f1813b3!important;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+html:root body.mh780 .hs.empty .lkv::before{-webkit-mask:var(--kl780) center/contain no-repeat!important;mask:var(--kl780) center/contain no-repeat!important;background:#b9a88a!important;border:0!important;width:14px!important;height:14px!important}
+/* bilgisayar: menü ve sözleşme taşı, alt sıradaki çanta/beceri/ağaç düğmeleri */
+html:root body.mh780.hud-pc :is(#drwb10#drwb10#drwb10,#ct63#ct63){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;clip-path:none!important;opacity:1!important;display:grid;place-items:center!important;padding:0!important;color:#ecdcb8!important}
+html:root body.mh780.hud-pc :is(#drwb10#drwb10#drwb10,#ct63#ct63)::before{content:""!important;position:absolute!important;inset:3px!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;
+ clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)!important;background:linear-gradient(#ffe7c440,#ffe7c400 40%),#251c16e8!important;pointer-events:none}
+html:root body.mh780.hud-pc #drwb10#drwb10#drwb10::after{display:none!important}
+html:root body.mh780.hud-pc :is(#drwb10#drwb10,#ct63#ct63) .dm781{position:relative;z-index:1;width:22px!important;height:22px!important}
+html:root body.mh780 :is(#bInv,#bSk,#bPas) .dm781{width:22px!important;height:22px!important;color:#ecdcb8}
+/* duyuru bandı ve beceri kartı */
+html:root body.mh780 #banner#banner.show{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c426,#ffe7c400 40%),#17110de0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .skd{border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(#ffe7c41f,#ffe7c400 40%),#1f1813!important}
 
 /* ===== x81 · HUD (tasarım: mobil yatay/dikey HUD) ===== */
 /* saat hapı: küçük, saydam, kıl çizgi */
@@ -83349,6 +83360,7 @@ const MUHUR780=(()=>{
   const m=$i('ml17');if(m){const k=m.querySelector('.k17');if(k&&!k.querySelector('.dm781')){const t=k.textContent.trim(),r=t.replace(/^\D*?(?=[IVX]+\s*$)/,'');k.title=t;k.innerHTML=dmg781('canavar')+`<b>${esc(r)}</b>`;}}
   const w=$i('sv16');if(w&&!w.querySelector('.dm781'))w.innerHTML=dmg781('gunluk');
   const d=$i('drwb10');if(d&&!d.querySelector('.dm781')){const s=d.querySelector('svg');if(s)s.replaceWith(mk(dmg781('canta')));}
+  for(const [i,q] of [['bInv','canta'],['bSk','beceri'],['bPas','agac']]){const e=$i(i),v=e&&!e.querySelector('.dm781')&&e.querySelector('svg');if(v)v.replaceWith(mk(dmg781(q)));}
   const s=$i('social609');if(s&&!s.querySelector('.dm781')){const v=s.querySelector('svg');if(v)v.replaceWith(mk(dmg781('parti')));}
   for(const e of D.querySelectorAll('#touch .hs.empty .ic.lk,#hud .hs.empty .ic.lk'))if(!e.querySelector('.dm781'))e.innerHTML=dmg781('kilit');
   const z=$i('ct63');if(z&&!z.querySelector('.dm781')){const t=z.textContent.trim();z.title=t;z.setAttribute('aria-label',t);z.innerHTML=dmg781('yemin');}
@@ -83495,9 +83507,9 @@ function yonga781(d,t){if(/[acqs]/i.test(d))return d;let x=0,y=0,sx=0,sy=0,o='';
  h.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0">'+Object.entries(DAMGA781).map(([k,[g,c,o]],t)=>`<symbol id="dm-${k}" viewBox="0 0 32 32"><path fill-rule="evenodd" d="${yonga781(g,t)}"/>${c?`<path class="ct781" fill-rule="evenodd" d="${c}"/>`:''}${o?`<path class="kr781" d="${o}"/>`:''}</symbol>`).join('')+'</svg>';
  document.body.prepend(h);}
 function dmg781(k,c){return `<svg class="dm781${c?' '+c:''}" data-dm="${k}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#dm-${k}"/></svg>`;}
-/* iksir düğmesinin silueti de damgadan gelir */
-{const [g,,k]=DAMGA781.iksir,u=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><mask id='m'><path fill='#fff' fill-rule='evenodd' d='${yonga781(g)}'/><path fill='none' stroke='#000' stroke-width='2' d='${k}'/></mask><path mask='url(#m)' d='M0 0h32v32H0z'/></svg>`;
- document.documentElement.style.setProperty('--ik780',`url("data:image/svg+xml,${encodeURIComponent(u)}")`);}
+/* iksir düğmesinin ve kilitli yeteneğin silueti de damgadan gelir (maske) */
+for(const [n,v] of [['iksir','--ik780'],['kilit','--kl780']]){const [g,,k]=DAMGA781[n],u=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><mask id='m'><path fill='#fff' fill-rule='evenodd' d='${yonga781(g)}'/><path fill='none' stroke='#000' stroke-width='2' d='${k||''}'/></mask><path mask='url(#m)' d='M0 0h32v32H0z'/></svg>`;
+ document.documentElement.style.setProperty(v,`url("data:image/svg+xml,${encodeURIComponent(u)}")`);}
 
 })();
 </script>

@@ -138,6 +138,7 @@ const MUHUR780=(()=>{
   const m=$i('ml17');if(m){const k=m.querySelector('.k17');if(k&&!k.querySelector('.dm781')){const t=k.textContent.trim(),r=t.replace(/^\D*?(?=[IVX]+\s*$)/,'');k.title=t;k.innerHTML=dmg781('canavar')+`<b>${esc(r)}</b>`;}}
   const w=$i('sv16');if(w&&!w.querySelector('.dm781'))w.innerHTML=dmg781('gunluk');
   const d=$i('drwb10');if(d&&!d.querySelector('.dm781')){const s=d.querySelector('svg');if(s)s.replaceWith(mk(dmg781('canta')));}
+  for(const [i,q] of [['bInv','canta'],['bSk','beceri'],['bPas','agac']]){const e=$i(i),v=e&&!e.querySelector('.dm781')&&e.querySelector('svg');if(v)v.replaceWith(mk(dmg781(q)));}
   const s=$i('social609');if(s&&!s.querySelector('.dm781')){const v=s.querySelector('svg');if(v)v.replaceWith(mk(dmg781('parti')));}
   for(const e of D.querySelectorAll('#touch .hs.empty .ic.lk,#hud .hs.empty .ic.lk'))if(!e.querySelector('.dm781'))e.innerHTML=dmg781('kilit');
   const z=$i('ct63');if(z&&!z.querySelector('.dm781')){const t=z.textContent.trim();z.title=t;z.setAttribute('aria-label',t);z.innerHTML=dmg781('yemin');}

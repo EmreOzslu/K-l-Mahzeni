@@ -213,7 +213,7 @@ html:root body.mh780.hud-mob :is(.og131k,#hud .k){display:none!important}
 html:root body.mh780.hud-mob #kmver#kmver{display:none!important}
 /* menü, parti, sözleşme: aynı küçük demir taş, ortada damga */
 html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609,#ct63#ct63){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;clip-path:none!important;opacity:1!important;display:grid;place-items:center!important;padding:0!important;color:#ecdcb8!important}
-html:root body.mh780.hud-mob #ct63#ct63{width:44px;height:44px;translate:-96px 0}
+html:root body.mh780 #ct63#ct63{width:44px;height:44px;translate:-96px 0}
 html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609,#ct63#ct63)::before{content:""!important;position:absolute!important;inset:5px!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;
  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)!important;background:linear-gradient(#ffe7c440,#ffe7c400 40%),linear-gradient(0deg,#00000059,#0000 40%),#251c16e8!important;pointer-events:none}
 html:root body.mh780.hud-mob :is(#drwb10#drwb10#drwb10,#social609#social609)::after{display:none!important}
@@ -263,3 +263,14 @@ html:root body.mh780 #dlg#dlg{border:0!important;border-radius:0!important;box-s
 html:root body.mh780 #dlg#dlg button{border:0!important;background:none!important;box-shadow:none!important}
 /* açılır başlıklar: çizgi kutu yerine levha */
 html:root body.mh780 #panel#panel[data-m673] #pBody details:not(.skillPart618){border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c414,#ffe7c400 40%),#1f1813b3!important;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+html:root body.mh780 .hs.empty .lkv::before{-webkit-mask:var(--kl780) center/contain no-repeat!important;mask:var(--kl780) center/contain no-repeat!important;background:#b9a88a!important;border:0!important;width:14px!important;height:14px!important}
+/* bilgisayar: menü ve sözleşme taşı, alt sıradaki çanta/beceri/ağaç düğmeleri */
+html:root body.mh780.hud-pc :is(#drwb10#drwb10#drwb10,#ct63#ct63){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;clip-path:none!important;opacity:1!important;display:grid;place-items:center!important;padding:0!important;color:#ecdcb8!important}
+html:root body.mh780.hud-pc :is(#drwb10#drwb10#drwb10,#ct63#ct63)::before{content:""!important;position:absolute!important;inset:3px!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;
+ clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)!important;background:linear-gradient(#ffe7c440,#ffe7c400 40%),#251c16e8!important;pointer-events:none}
+html:root body.mh780.hud-pc #drwb10#drwb10#drwb10::after{display:none!important}
+html:root body.mh780.hud-pc :is(#drwb10#drwb10,#ct63#ct63) .dm781{position:relative;z-index:1;width:22px!important;height:22px!important}
+html:root body.mh780 :is(#bInv,#bSk,#bPas) .dm781{width:22px!important;height:22px!important;color:#ecdcb8}
+/* duyuru bandı ve beceri kartı */
+html:root body.mh780 #banner#banner.show{border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(#ffe7c426,#ffe7c400 40%),#17110de0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+html:root body.mh780 #panel#panel[data-m673] #pBody .skd{border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(#ffe7c41f,#ffe7c400 40%),#1f1813!important}
