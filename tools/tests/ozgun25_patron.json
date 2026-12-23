@@ -367,7 +367,8 @@
     "kare",
     "yarik"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "s7": {
   "ekran": "tel",
@@ -462,7 +463,8 @@
     "s",
     "return [SIRT972.S.err,SIRT972.S.e,!!Z.lord.e,Z.enemies.length,renderer.info.render.calls]"
    ]
-  ]
+  ],
+  "kapali": 1
  },
  "s8": {
   "ekran": "masa",
@@ -557,6 +559,7 @@
     "s",
     "return [SIRT972.S.err,SIRT972.S.e,!!Z.lord.e,Z.enemies.length,renderer.info.render.calls]"
    ]
-  ]
+  ],
+  "kapali": 1
  }
 }

@@ -2,7 +2,7 @@ name: Özgün 25 gözü
 on:
   push:
     branches: ['claude/ozgun25-patron*']
-    paths: ['tools/tests/ozgun25_patron.json']
+    paths: ['tools/tests/ozgun25_patron.json', 'tools/tests/ozgun25_denet.txt']
 concurrency:
   group: ozgun25-${{ github.ref }}
   cancel-in-progress: true
@@ -38,3 +38,21 @@ jobs:
       - name: Dene
         env: { AD: '${{ matrix.ad }}' }
         run: timeout 1000 python3 -u tools/tests/gece800_web.py tools/tests/ozgun25_patron.json "$AD" qa_out
+  denet: # tools/ship.sh'in tarayıcı isteyen iki kapısı (yerelde tarayıcı yok)
+    strategy:
+      fail-fast: false
+      matrix: { kapi: ['qa.py --quick', 'hud.py'] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Kapı
+        run: timeout 1300 python3 -u tools/${{ matrix.kapi }}
