@@ -1,14 +1,14 @@
 {
-"r1": {
-"ekran": "tel",
+"w1": {
+"ekran": "ipad",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-13,
-3
+2,
+7
 ],
 [
 "sanal"
@@ -45,31 +45,21 @@
 "c"
 ],
 [
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"d"
-],
-[
-"olc",
-"s",
-"return [KONUM817.S,P.x,P.z]"
+"ev",
+"const cv=document.createElement('canvas');cv.width=275;cv.height=191;const g=cv.getContext('2d',{willReadFrequently:true});const al=()=>{render();g.drawImage(renderer.domElement,0,0,275,191);return g.getImageData(0,0,275,191).data;};\nconst o=[],v=new THREE.Vector3(),b3=new THREE.Box3();const L=[];scene.updateMatrixWorld(true);scene.traverse(m=>{if(!m.isMesh||!m.visible||m.isSkinnedMesh)return;let q=m;while(q){if(!q.visible)return;q=q.parent;}if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();if(m.isInstancedMesh){if(m.count<60&&/Plane|Circle|Buffer/.test(m.geometry.type))L.push(m);return;}b3.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);const h=b3.max.y-b3.min.y,w=b3.max.x-b3.min.x,d=b3.max.z-b3.min.z;if(h<.6&&w>1&&w<6&&d>1&&d<6&&Math.hypot((b3.max.x+b3.min.x)/2-P.x,(b3.max.z+b3.min.z)/2-P.z)<12)L.push(m);});\nconst T0=Date.now();const A=al();for(const m of L.slice(0,60)){if(Date.now()-T0>200000)break;const B=al();m.visible=false;const C=al();m.visible=true;let s=0,n=0;for(let i=0;i<B.length;i+=4){const d=B[i+2]-C[i+2];if(d>25){n++;s+=d;}}if(n>150){const n2=[];let q=m;while(q){n2.push(q.name||q.type);q=q.parent;}const M=[].concat(m.material)[0],im=M.map&&M.map.image;o.push([n,(s/n)|0,n2.slice(0,4).join('<'),m.geometry.type,M.type,M.color&&M.color.getHexString(),M.opacity,M.blending,im&&(im.width+' '+(im.src||im.nodeName||'').slice(-50)),m.position.toArray().map(a=>+a.toFixed(1)),m.scale.toArray().map(a=>+a.toFixed(1)),Object.keys(m.userData),M.name].join('|'));}}\nreturn [L.length,(Date.now()-T0)/1000|0,...o];"
 ]
 ]
 },
-"r2": {
-"ekran": "tel",
+"w2": {
+"ekran": "ipad",
 "adimlar": [
 [
 "basla"
 ],
 [
 "kat",
-13,
-3
+2,
+7
 ],
 [
 "sanal"
@@ -106,129 +96,9 @@
 "c"
 ],
 [
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"d"
-],
-[
-"olc",
-"s",
-"return [KONUM817.S,P.x,P.z]"
-]
-]
-},
-"r3": {
-"ekran": "tel",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-13,
-3
-],
-[
-"sanal"
-],
-[
-"adim",
-40,
-"temiz();P.hp=ST.maxHp"
-],
-[
-"kare",
-"a"
-],
-[
 "ev",
-"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
-],
-[
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"b"
-],
-[
-"adim",
-40,
-"dv()"
-],
-[
-"kare",
-"c"
-],
-[
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"d"
-],
-[
-"olc",
-"s",
-"return [KONUM817.S,P.x,P.z]"
+"const cv=document.createElement('canvas');cv.width=275;cv.height=191;const g=cv.getContext('2d',{willReadFrequently:true});const al=()=>{render();g.drawImage(renderer.domElement,0,0,275,191);return g.getImageData(0,0,275,191).data;};\nconst o=[],v=new THREE.Vector3(),b3=new THREE.Box3();const L=[];scene.updateMatrixWorld(true);scene.traverse(m=>{if(!m.isMesh||!m.visible||m.isSkinnedMesh)return;let q=m;while(q){if(!q.visible)return;q=q.parent;}if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();if(m.isInstancedMesh){if(m.count<60&&/Plane|Circle|Buffer/.test(m.geometry.type))L.push(m);return;}b3.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);const h=b3.max.y-b3.min.y,w=b3.max.x-b3.min.x,d=b3.max.z-b3.min.z;if(h<.6&&w>1&&w<6&&d>1&&d<6&&Math.hypot((b3.max.x+b3.min.x)/2-P.x,(b3.max.z+b3.min.z)/2-P.z)<12)L.push(m);});\nconst T0=Date.now();const A=al();for(const m of L.slice(0,60)){if(Date.now()-T0>200000)break;const B=al();m.visible=false;const C=al();m.visible=true;let s=0,n=0;for(let i=0;i<B.length;i+=4){const d=B[i+2]-C[i+2];if(d>25){n++;s+=d;}}if(n>150){const n2=[];let q=m;while(q){n2.push(q.name||q.type);q=q.parent;}const M=[].concat(m.material)[0],im=M.map&&M.map.image;o.push([n,(s/n)|0,n2.slice(0,4).join('<'),m.geometry.type,M.type,M.color&&M.color.getHexString(),M.opacity,M.blending,im&&(im.width+' '+(im.src||im.nodeName||'').slice(-50)),m.position.toArray().map(a=>+a.toFixed(1)),m.scale.toArray().map(a=>+a.toFixed(1)),Object.keys(m.userData),M.name].join('|'));}}\nreturn [L.length,(Date.now()-T0)/1000|0,...o];"
 ]
 ]
-},
-"m33": {
-"ekran": "masa",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-33,
-3
-],
-[
-"sanal"
-],
-[
-"adim",
-40,
-"temiz();P.hp=ST.maxHp"
-],
-[
-"kare",
-"a"
-],
-[
-"ev",
-"let b=null,m=-1;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(!f.dead&&Math.hypot(e.x-f.x,e.z-f.z)<6)n++;if(n>m&&!e.guard){m=n;b=e;}}if(b){P.x=b.x+1;P.z=b.z+2;}window.si=0;window.dv=()=>{temiz();P.hp=ST.maxHp;P.mp=ST.maxMp;const e=Z.enemies.filter(e=>!e.dead&&!e.hidden).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e){P.face=Math.atan2(e.x-P.x,e.z-P.z);if(Math.hypot(e.x-P.x,e.z-P.z)>1.7&&Math.hypot(e.x-P.x,e.z-P.z)<8){P.x+=(e.x-P.x)*.2;P.z+=(e.z-P.z)*.2;}}if(P.busy<=0)useSkill([0,0,0,1,0,2,0,3][si++%8]);}"
-],
-[
-"adim",
-60,
-"dv()"
-],
-[
-"kare",
-"b"
-],
-[
-"adim",
-40,
-"dv()"
-],
-[
-"olc",
-"s",
-"return [KONUM817.S,P.x,P.z]"
-]
-],
-"q": "mid"
 }
 }
