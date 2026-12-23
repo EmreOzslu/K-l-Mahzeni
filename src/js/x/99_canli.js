@@ -52,13 +52,22 @@ function plant99(r,dt,me){let st=r.fp99;if(st===0)return;if(!st){const a=r.kneeL
   plant99(r,dt,me);}catch(e){r.fp99=0;console.warn('plant99',e);}return res;};}
 /* temas gölgesi tek çizim: kasaba halkı, hayvanlar, kahraman ve yoldaşların kök gölgesi (blobMat) düşmanlarınkiyle aynı örneklenmiş havuza (fps17 bar17) yazılır.
    Gölgeler 3 sn'de bir sahneden toplanır (düşmanınkiler bar17'de, atlanır); asıl gölge layer 31'e alınır; görünürlük ebeveyn→sahne zincirinden okunur. */
-const BL99={L:[],t:0,z:null};
-function blobScan99(){const L=BL99.L;L.length=0;scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.material!==blobMat)return;const u=o.userData;
-  if(!u.bp99){if(o.layers.mask!==1&&!o.layers.test(camera.layers))return;/* bar17 (düşman) ya da başka bir sistem gizlemiş */u.bp99=1;o.layers.set(FPS17.L);}L.push(o);});}
-function blobs99(dt){if(typeof FPS17==='undefined')return;if(BL99.z!==Z||(BL99.t-=1/60)<=0){BL99.z=Z;BL99.t=3;blobScan99();}const L=BL99.L;let pool=null;
- for(let i=0;i<L.length;i++){const bl=L[i];if(!bl.visible)continue;let q=bl.parent,ok=false;while(q){if(!q.visible)break;if(q===scene){ok=true;break;}q=q.parent;}if(!ok)continue;
-  bl.updateWorldMatrix(true,false);if(!pool){const k=bl.geometry.uuid+'|'+bl.material.uuid;pool=BAR17.P.get(k)||barPool17(bl.geometry,bl.material,bl.renderOrder,64);}
-  if(pool.count>=pool.instanceMatrix.count)pool=barPool17(bl.geometry,bl.material,bl.renderOrder,pool.count+1);pool.setMatrixAt(pool.count++,bl.matrixWorld);pool.visible=true;pool.instanceMatrix.needsUpdate=true;}}
+const BL99={L:[],t:0,z:null,G:new Map()};
+function blobRelease99(o){const u=o.userData;if(!u.bp99)return;if(o.layers.mask===((1<<FPS17.L)>>>0))o.layers.mask=u.bpMask99??1;delete u.bp99;delete u.bpMask99;}
+function blobScan99(){const L=BL99.L;for(const o of L)if(o.material!==blobMat||!o.geometry)blobRelease99(o);L.length=0;BL99.G.clear();scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.material!==blobMat||!o.geometry)return;const u=o.userData;
+  if(!u.bp99){if(o.layers.mask!==1&&!o.layers.test(camera.layers))return;/* bar17 (düşman) ya da başka bir sistem gizlemiş */u.bp99=1;u.bpMask99=o.layers.mask;o.layers.set(FPS17.L);}L.push(o);});}
+function blobs99(dt){if(typeof FPS17==='undefined')return;if(BL99.z!==Z||(BL99.t-=1/60)<=0){BL99.z=Z;BL99.t=3;blobScan99();}const L=BL99.L,G=BL99.G;
+ /* Havuz kimliği geometriye aittir. Aynı havuzun sayacı/dirty işareti
+    bir karede bir kez alınır, asıl matrisler eskisiyle aynı sırada. */
+ for(const g of G.values()){g.pool=null;g.used=false;}
+ let sonGeo=null,sonGrup=null;for(let i=0;i<L.length;i++){const bl=L[i];if(bl.material!==blobMat||!bl.geometry){blobRelease99(bl);continue;}if(bl.userData.bp99&&bl.layers.mask!==((1<<FPS17.L)>>>0)){blobRelease99(bl);continue;}if(!bl.userData.bp99||!bl.visible)continue;let q=bl.parent,ok=false;while(q){if(!q.visible)break;if(q===scene){ok=true;break;}q=q.parent;}if(!ok)continue;
+  const geo=bl.geometry;let g=geo===sonGeo?sonGrup:G.get(geo);if(!g){g={key:geo.uuid+'|'+bl.material.uuid,pool:null,used:false};G.set(geo,g);}sonGeo=geo;sonGrup=g;
+  let pool=g.pool;if(!pool)pool=g.pool=BAR17.P.get(g.key)||barPool17(bl.geometry,bl.material,bl.renderOrder,64);
+  /* Büyüme sırasında barPool17 eski ağı kaldırır. O karede daha önce
+     yazılmış düşman/temas matrislerini de yeni ağa taşı. */
+  if(pool.count>=pool.instanceMatrix.count){const count=pool.count,old=pool.instanceMatrix.array;pool=g.pool=barPool17(bl.geometry,bl.material,bl.renderOrder,count+1);pool.instanceMatrix.array.set(old.subarray(0,count*16));pool.count=count;}
+  bl.updateWorldMatrix(true,false);pool.setMatrixAt(pool.count++,bl.matrixWorld);g.used=true;}
+ for(const g of G.values())if(g.used){g.pool.visible=true;g.pool.instanceMatrix.needsUpdate=true;}}
 if(typeof bars17==='function'){const _b=bars17;bars17=function(){const r=_b.apply(this,arguments);try{blobs99();}catch(e){if(!BAR17.e99){BAR17.e99=1;console.warn('blobs99',e);}}return r;};}
 /* ---------- V6-06 · Katmanlı giysi: dış katman yay zinciri ----------
    Pelerin iki kemikli (r.cape99: omuz + orta menteşe), etek tek kemikli (r.skirt99), asılı aksesuarlar (kemer/kalça soketleri) sönümlü yay.
