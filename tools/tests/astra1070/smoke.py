@@ -46,6 +46,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as srv,s
     p.wait_for_timeout(500)
     buttons="""[...document.querySelectorAll('#slots .hs,#f0,#f1')].map(b=>{let r=b.getBoundingClientRect();return [b.id,Math.round(r.x),Math.round(r.y),Math.round(r.width),b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),b.classList.contains('btnMove607')]})"""
     def verify_layout():
+        # The software renderer can take seconds to deliver the first resize frame.
+        ready("KONTROL1073.left() && document.body.classList.contains('left1073') && $('#s0').getBoundingClientRect().right < innerWidth*.49")
+        p.evaluate("()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
         buttons_now=ev(buttons)
         w,h=ev('[innerWidth,innerHeight]')
         active=[r for r in buttons_now if r[0].startswith('s')]
