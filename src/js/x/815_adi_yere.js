@@ -10,7 +10,7 @@ const ADI815=(()=>{
  function basla(b){const A=Z.arena&&!b.guard?Z.arena:b,a=ad(b);if(!a)return;S.b=b;S.t=0;S.son=-1;S.n++;S.vur=0;S.ad=a;
   const L=a.length>17&&a.includes(' ')?(()=>{const w=a.split(' '),n=Math.ceil(w.length/2);return[w.slice(0,n).join(' '),w.slice(n).join(' ')];})():[a];
   /* yazı patronla oyuncunun arasına değil, ayağının altına düşer; duvara taşarsa daralır */
-  const x=A.x,z=A.z+.6;let w=MOBILE?9.4:10.5;const acik=(X,Y)=>{const g=Z.grid[(Y|0)*Z.W+(X|0)];return g===0;};while(w>5&&!(acik(x-w*.44,z)&&acik(x+w*.44,z)))w-=.7;
+  const x=A.x,z=A.z+2.7;let w=MOBILE?9.4:10.5;const acik=(X,Y)=>{const g=Z.grid[(Y|0)*Z.W+(X|0)];return g===0;};while(w>5&&!(acik(x-w*.44,z)&&acik(x+w*.44,z)))w-=.7;
   S.m=HATIRA811.yaziYap(S.m,L,w,x,z,L.length>1?132:172);S.m.name='adi815';const u=S.m.material.uniforms;u.k.value=u.c.value=0;S.x=x;S.w=w;S.zz=z;
   if(typeof NEFES804!=='undefined'){NEFES804.hava(1.5,900,140,.30,0);NEFES804.bogaz(2.2,44,.20);}}
  KG800.kare('815',dt=>{

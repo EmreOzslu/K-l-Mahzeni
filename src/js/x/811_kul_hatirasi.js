@@ -13,13 +13,13 @@ const HATIRA811=(()=>{
 float r811(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 n=vec4(0.,57.,113.,170.)+dot(i,vec3(1.,57.,113.));vec4 a=fract(sin(n)*43758.5453),b=fract(sin(n+1.)*43758.5453);vec4 x=mix(a,b,f.x);vec2 y=mix(x.xz,x.yw,f.y);return mix(y.x,y.y,f.z);}
 `+h.fragmentShader.replace('float b678=0.;','float b678=.35;').replace('#include <color_fragment>',`#include <color_fragment>
  {float h8=clamp((v811.y-y811)/b811,0.,1.15),n8=r811(v811*7.+vec3(0.,-t811*.35,0.)),m8=r811(v811*19.);float a8=k811*1.75-h8*1.05-n8*.55,d8=1.32-c811*1.95-h8*.62+n8*.42;float q8=min(a8,d8);if(q8<0.)discard;
- e811=1.-smoothstep(0.,.13,q8);/* kor damarlar: iki gürültünün kesiştiği ince çizgiler */s811=(1.-smoothstep(0.,.055,abs(r811(v811*4.3+3.)-.5)*(1.+.8*m8)))*smoothstep(.30,.62,n8+.14*sin(t811*2.3+v811.y*3.))*(.45+.55*g811);diffuseColor.rgb=vec3(.088,.083,.080)*(.40+.85*m8)*(.6+.7*n8);}`)
+ e811=1.-smoothstep(0.,.13,q8);/* kor damarlar: iki gürültünün kesiştiği ince çizgiler */s811=(1.-smoothstep(0.,.038,abs(r811(v811*3.6+3.)-.5)*(1.+.6*m8)))*smoothstep(.30,.62,n8+.14*sin(t811*2.3+v811.y*3.))*(.45+.55*g811);diffuseColor.rgb=vec3(.088,.083,.080)*(.40+.85*m8)*(.6+.7*n8);}`)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n ');
-   /* 678'in son satırında: gövde kömür, damarlar ve kenar kor kalır, kalabalık zeminde okunur */h.fragmentShader=h.fragmentShader.replace(' gl_FragColor.rgb=max(c6,vec3(0.));\n}',' {float f8=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));c6=c6*vec3(.42,.42,.45)+vec3(1.3,.40,.07)*(e811*1.5+s811*1.15)+vec3(.62,.30,.12)*pow(f8,2.6)*(.55+.25*g811);}gl_FragColor.rgb=max(c6,vec3(0.));\n}');};
+   /* 678'in son satırında: gövde kömür, damarlar ve kenar kor kalır, kalabalık zeminde okunur */h.fragmentShader=h.fragmentShader.replace(' gl_FragColor.rgb=max(c6,vec3(0.));\n}',' {float f8=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));c6=c6*vec3(.17,.17,.19)+vec3(1.35,.40,.06)*(e811*1.5+s811*.95)+vec3(.95,.40,.12)*pow(f8,3.4)*(.55+.25*g811);}gl_FragColor.rgb=max(c6,vec3(0.));\n}');};
   m.customProgramCacheKey=()=>'k811';return m;}
  /* ---- figür ---- */
  function figur(o){const g=o.g,C=CLASSES[g.cls]||CLASSES.sovalye,L=C.look;/* oyunun kendi maceracı bedenleri: sekiz sınıf, kendi silahıyla */
-  const r=buildRig({rig:'hum',hero:1,cls:g.cls,col:L.col,skin:L.skin,eye:0x202020,cloak:L.cloak,hood:L.hood,pads:L.pads,helm:L.helm,crown:g.crown}),m=mat();if(g.wpn!==0)try{setWeapon(r,g.wpn||C.wpn[0],0xffd090);}catch(e){}if(g.sc)r.root.scale.setScalar(g.sc);let n=0;const at=[];
+  const r=buildRig({rig:'hum',hero:1,cls:g.cls,col:L.col,skin:L.skin,eye:0x202020,cloak:L.cloak,hood:L.hood,pads:L.pads,helm:L.helm,crown:g.crown}),m=mat();if(g.wpn!==0)try{setWeapon(r,g.wpn||C.wpn[0],0xffd090);}catch(e){}r.root.scale.setScalar((g.sc||1)*1.14);let n=0;const at=[];
   r.root.traverse(x=>{if(!x.isMesh){if(x.isSprite||x.isLine)at.push(x);return;}if(x.material===blobMat||x.geometry===RG.blob||x.userData.ol17||x.material&&(x.material.side===THREE.BackSide||x.material.transparent&&!x.userData.sk17)){at.push(x);return;}x.material=m;x.castShadow=false;n++;});
   for(const x of at)x.visible=false;try{if(typeof sk17==='function')sk17(r);}catch(e){}
   r.root.traverse(x=>{if(x.isMesh)x.frustumCulled=false;});r.root.userData.keep12=1;
@@ -95,7 +95,7 @@ void main(){vec2 q=u*vec2(1.,.25);float a=n(q*26.),b=n(q*90.+t*.4);vec2 d=(vec2(
  function hazirla(s){sok();s=s||sec();S.s=s;for(const o of s.g()){const f=figur(o);f.r.root.position.set(P.x,(gY10(P.x,P.z)||0)-26,P.z);scene.add(f.r.root);f.uu=f.m.userData.u811;f.uu.k.value=1;S.F.push(f);}S.isi=.4;S.haz=Z;}
  function sok(){for(const f of S.F){scene.remove(f.r.root);try{f.r.sk17&&unsk17(f.r);f.m.dispose();}catch(e){}}S.F.length=0;S.haz=null;}
  function basla(s,y){s=s||sec();y=y||yer();if(!s||!y)return false;if(S.haz!==Z||S.s!==s)hazirla(s);S.y=y;S.t=0;S.v=0;S.n++;S.b=0;S.bi=s.T;S.isi=0;const h=gY10(y.x,y.z)||0;S.h=h;
-  for(const f of S.F){f.u=f.v=0;f.u1=0;f.p0=9;f.geri=0;f.cek=0;f.yon=0;f.diz=0;f.ok=0;f.act=null;f.bi=0;f.r.root.visible=true;f.uu.y.value=h;f.uu.b.value=1.75*(f.o.g.sc||1);f.uu.k.value=0;f.uu.c.value=0;f.uu.g.value=1;}
+  for(const f of S.F){f.u=f.v=0;f.u1=0;f.p0=9;f.geri=0;f.cek=0;f.yon=0;f.diz=0;f.ok=0;f.act=null;f.bi=0;f.r.root.visible=true;f.uu.y.value=h;f.uu.b.value=2*(f.o.g.sc||1);f.uu.k.value=0;f.uu.c.value=0;f.uu.g.value=1;}
   yazi(EN12()?s.e:s.y,MOBILE?7.4:8.4,y.x,y.z+2.05);ses(3);return true;}
  const EN12=()=>typeof LANG12!=='undefined'&&LANG12==='en';
  function bitir(){S.t=-1;sok();if(YZ)scene.remove(YZ);}
