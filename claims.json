@@ -428,7 +428,8 @@
       "paths": [
         "src/js/x/114_harita.js",
         "src/js/x/782_kasif.js",
-        "tools/tests/pol45_world.cjs"
+        "tools/tests/pol45_world.cjs",
+        "src/js/x/115_takip.js"
       ]
     },
     "DOT-POL45-CONTROLS": {
