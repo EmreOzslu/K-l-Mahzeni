@@ -31702,11 +31702,10 @@ XTICK.push(()=>{if(!Z||VD34.z===Z)return;VD34.z=Z;
  En dış updateCamera katmanı: kameranın baktığı zemin noktasını bulur, konumu o noktadan ×1,18 uzaklaştırır.
  Böylece dikey/yatay, zoom, patron arenası, NPC yakınlaşması gibi tüm alt katmanlar oranıyla korunur. Yaratma ekranı ve
  ara sahneler (MODE!=='play') etkilenmez. Kare başına new yok. Ayar: CAMD34.k (1 = eski). */
-/* mahzen: Emre, 23 Ara: mahzende %15 daha yakın (kasaba, deniz ve açık dünya aynı kalır) */
-const CAMD34={k:1.18,mahzen:1/1.15,d:new THREE.Vector3(),t:new THREE.Vector3()};
-{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{const K=CAMD34.k*(Z&&Z.kind==='dungeon'?CAMD34.mahzen:1);if(MODE!=='play'||K===1)return r;
+const CAMD34={k:1.18,d:new THREE.Vector3(),t:new THREE.Vector3()};
+{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(MODE!=='play'||CAMD34.k===1)return r;
   const d=camera.getWorldDirection(CAMD34.d);if(d.y>-.05)return r;const t=-camera.position.y/d.y;CAMD34.t.copy(camera.position).addScaledVector(d,t);
-  camera.position.sub(CAMD34.t).multiplyScalar(K).add(CAMD34.t);}catch(e){}return r;};}
+  camera.position.sub(CAMD34.t).multiplyScalar(CAMD34.k).add(CAMD34.t);}catch(e){}return r;};}
 
 /* ================= V1-04/05/07 · Animasyon paketi (prosedürel, hazır klip yok) =================
  V1-04 · Silah türüne göre temel saldırı kombosu: ağır iki el (büyük kılıç, gürz, çekiç, tırpan) balyoz/savuruş/yarma;
@@ -78499,7 +78498,7 @@ const HIS681=(()=>{
    c.x=dx*l*e;c.z=dz*l*e;c.m=1-.24*e;P.ifr=Math.max(P.ifr||0,.12);return;}
   /* sürü ağırlık merkezi: saniyede 5 kez */
   S.scan-=dt;if(S.scan<=0){S.scan=.2;let n=0,x=0,z=0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&e.aggro){const a=e.x-P.x,b=e.z-P.z;if(a*a+b*b<100){n++;x+=a;z+=b;}}S.n=n;S.cx=n?x/n:0;S.cz=n?z/n:0;}
-  if(S.n&&!sakin()&&c.zone===Z&&!S.b?.aggro){const k=1-Math.exp(-dt*3),h=S.n<=2?.9:1;c.x+=(S.cx*.2-c.x)*k;c.z+=(S.cz*.2-c.z)*k;/* CAM7 aynı anda 1'e çeker (hız 1,9): denge tam h'de kursun diye fark kadar öteye nişan al */if(h<1)c.m+=(h-(1-h)*.73-c.m)*(1-Math.exp(-dt*2.6));}
+  if(S.n&&!sakin()&&c.zone===Z&&!S.b?.aggro){const k=1-Math.exp(-dt*3),h=S.n<=2?.9:1;c.x+=(S.cx*.2-c.x)*k;c.z+=(S.cz*.2-c.z)*k;if(h<1)c.m+=(h-c.m)*(1-Math.exp(-dt*2.6));}
   /* ölümün kıyısı */
   const C=CEHRE678;if(C.S.pr&&C.S.z===Z){const q=P.hp/Math.max(1,ST.maxHp),h=P.dead?1:q<.35?1-q/.35:0;S.k+=(h-S.k)*(1-Math.exp(-dt*4));C.D[23]=C.S.pr.d*(1-.72*S.k);}
   if(S.zt>0){S.zt-=dt;if(S.zt<=0)S.zinc=0;}

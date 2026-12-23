@@ -77,8 +77,7 @@ XTICK.push(()=>{if(!Z||VD34.z===Z)return;VD34.z=Z;
  En dış updateCamera katmanı: kameranın baktığı zemin noktasını bulur, konumu o noktadan ×1,18 uzaklaştırır.
  Böylece dikey/yatay, zoom, patron arenası, NPC yakınlaşması gibi tüm alt katmanlar oranıyla korunur. Yaratma ekranı ve
  ara sahneler (MODE!=='play') etkilenmez. Kare başına new yok. Ayar: CAMD34.k (1 = eski). */
-/* mahzen: Emre, 23 Ara: mahzende %15 daha yakın (kasaba, deniz ve açık dünya aynı kalır) */
-const CAMD34={k:1.18,mahzen:1/1.15,d:new THREE.Vector3(),t:new THREE.Vector3()};
-{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{const K=CAMD34.k*(Z&&Z.kind==='dungeon'?CAMD34.mahzen:1);if(MODE!=='play'||K===1)return r;
+const CAMD34={k:1.18,d:new THREE.Vector3(),t:new THREE.Vector3()};
+{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(MODE!=='play'||CAMD34.k===1)return r;
   const d=camera.getWorldDirection(CAMD34.d);if(d.y>-.05)return r;const t=-camera.position.y/d.y;CAMD34.t.copy(camera.position).addScaledVector(d,t);
-  camera.position.sub(CAMD34.t).multiplyScalar(K).add(CAMD34.t);}catch(e){}return r;};}
+  camera.position.sub(CAMD34.t).multiplyScalar(CAMD34.k).add(CAMD34.t);}catch(e){}return r;};}
