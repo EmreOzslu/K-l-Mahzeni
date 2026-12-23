@@ -48,4 +48,4 @@ const SON807=(()=>{
  return {S,on,basla,bitir};
 })();
 /* gece paketinin programları bölge kartının altında derlenir: ilk kesikte ve ilk nefeste takılma olmaz */
-{const _s=switchZone;switchZone=function(){const r=_s.apply(this,arguments);try{if(Z&&KG800.mahzen(Z)&&P&&P.rig&&!LOW&&!KG800.off){KESIK806.isit();NEFES804.isit();if(typeof HATIRA811!=='undefined')HATIRA811.isit();if(typeof BOCEK812!=='undefined')BOCEK812.isit();if(typeof ADI815!=='undefined')ADI815.isit();if(typeof YAY814!=='undefined')YAY814.isit();}}catch(e){console.warn('807 ısıtma',e);}return r;};}
+{let z8=null;XTICK.push(()=>{if(Z===z8)return;z8=Z;try{if(Z&&KG800.mahzen(Z)&&P&&P.rig&&!LOW&&!KG800.off){KESIK806.isit();NEFES804.isit();if(typeof HATIRA811!=='undefined')HATIRA811.isit();if(typeof BOCEK812!=='undefined')BOCEK812.isit();if(typeof ADI815!=='undefined')ADI815.isit();if(typeof YAY814!=='undefined')YAY814.isit();}}catch(e){console.warn('807 ısıtma',e);}});}
