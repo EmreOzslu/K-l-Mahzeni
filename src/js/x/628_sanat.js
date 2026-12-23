@@ -41,7 +41,7 @@ function sancakGeo628(pts,ux,uz){const P3=[],C=[],I=[];
   quad(x-ux*.36,.93,z-uz*.36,x+ux*.36,.93,z+uz*.36,.12,hem);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P3,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g;}
 function esikKur628(z){
- const a=z.arena,s=(z.rooms||[])[0];if(!a||!s)return;
+ const a=z.arena,s=(z.rooms||[])[0];if(!a||!s||z.sirt972)return;
  let dx=s.cx+.5-a.x,dz=s.cy+.5-a.z;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;
  const ring=new THREE.Mesh(esikGeo628(a.r-2.2,56),new THREE.MeshBasicMaterial({color:0xd9ccb4,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}));
  ring.position.set(a.x,.035,a.z);ring.renderOrder=1;ring.frustumCulled=false;
