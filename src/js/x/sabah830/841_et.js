@@ -14,3 +14,16 @@ const ET841=(()=>{
   XTICK.push(()=>{U.value=SB830.on()&&Z&&Z.kind==='dungeon'?1:0;});}
  return{U};
 })();
+/* Yenilikler listesine Asılı Mahzen bölümü (27_v103'e dokunmadan) */
+if(typeof kmNews==='function'){const _kn=kmNews;kmNews=function(){const r=_kn.apply(this,arguments);try{const d=document.getElementById('kmnew'),s=d&&d.querySelector('.in .s');if(s&&!d.querySelector('.yen830')){const T=T16,L=[
+ ['Gerçek gölge','Real shadows','Meşalen duvarlara, sütunlara ve düşmanlara takılır; gölgeler sen yürüdükçe döner.','Your torch is blocked by walls, pillars and enemies; shadows turn as you walk.'],
+ ['Uçurum','The abyss','Mahzen dipsiz bir boşluğun üstünde asılı. Rengi beş katta bir değişir.','The cellar hangs over a bottomless void. Its color shifts every five floors.'],
+ ['Canlı ateş','Living fire','Meşale, mangal ve ocaklar hacimli alevle yanar.','Torches, braziers and hearths burn with volumetric flame.'],
+ ['Mahzen mimarisi','Architecture','Vitraylı ve kırık pencereler, taş nöbetçiler, payandalar, yere düşen renkli ışık.','Stained and broken windows, stone sentinels, buttresses, colored light on the floor.'],
+ ['İz tutan kül','Ash that remembers','Adımların, darbelerin ve ateşin külde kalır.','Your steps, blows and fire stay in the ash.'],
+ ['Uçuruma at','Into the abyss','Kenardaki düşmana takla at ya da ağır vur: duvardan, camdan ya da çukurdan aşağı düşer.','Roll into or heavy-hit an enemy at the edge: over the wall, through the glass, into the pit.'],
+ ['Kül Kuyusu','The Ash Well','Kaledeki kuyunun içi artık gerçekten derin.','The well in the keep is now truly deep.'],
+ ['Çöken arena','Collapsing arena','Patronun canı düştükçe zemin halka halka boşluğa iner.','As the boss weakens, the floor falls away ring by ring.'],
+ ['Dipteki','The One Beneath','Uçurumdan bir dev bakar. Ona on beden at, payını bıraksın.','A giant watches from below. Feed it ten bodies and it leaves your share.'],
+ ['Küle dönüş','Return to ash','Ölünce küle dağılır, dirilince külden toplanırsın.','You fall to ash in death and gather from ash in rebirth.']];
+ s.insertAdjacentHTML('beforebegin',`<div class="s yen830">${T('Asılı Mahzen','The Hanging Cellar')}</div><ul class="yen830">${L.map(a=>`<li><b>${T(a[0],a[1])}</b>: ${T(a[2],a[3])}</li>`).join('')}</ul>`);}}catch(e){}return r;};}
