@@ -22292,7 +22292,7 @@ const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,g
  if(kr>=1&&Math.abs(k-kr)<.04){if(kr>1&&FGOV.vr&&Math.round((now-FGOV.vr)/vs)<kr&&now-FGOV.vr<I*3){requestAnimationFrame(loop);return;}FGOV.vr=now;FGOV.next=0;}
  else{if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
  if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);}
- if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
+ if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;FGOV.agir=d<400?0:(FGOV.agir|0)+1;/* art arda üç 400+ ms kare takılma değil, gerçekten ağır yüktür: sayılmazsa kalite hiç inmiyordu */if(d<400||FGOV.agir>2)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*(FGOV.agir>2?.35:.08);/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
 try{drsTick=function(){};}catch(e){}
 const FG_PR=[1,.9,.85,.75,.65,.55];/* lv2+: bloom kapalı (en pahalı GPU işi) */
@@ -28910,7 +28910,8 @@ function lowHG17(H){const a=new THREE.Box3(),b=new THREE.Box3();let n0=0,n1=0;fo
   const c=x=>(x.index?x.index.count:x.attributes.position.count)/3;n0+=c(g);n1+=c(n);H[k]=n;}FPS17.st.hg=[n0,n1];}
 {const _hg=hg;hg=function(){const first=!HG.ok;const r=_hg.apply(this,arguments);try{if(first&&(typeof QL==='undefined'||QL!=='high')&&!(typeof SET!=='undefined'&&SET.lod17===false))lowHG17(r);}catch(e){console.warn('lod17',e);}return r;};}
 /* sonradan görünür olan (oda keşfiyle açılan) dekor: 2,5 sn'de bir artımlı geçiş; yalnız yeni adaylar işlenir */
-{let t=0;XTICK.push(dt=>{t+=dt;if(t<2.5)return;t=0;if(Z&&Z.group&&Z.dec17)dec17(Z);});}
+/* tarama kalabalık sahnede ~13 ms: yalnız sahneye yeni kök parça eklenince (ya da 20 sn'de bir) ve 700'ün kare sonrası kuyruğunda */
+{let z=null,n=-1,k=0;setInterval(()=>{if(MODE!=='play'||!Z||!Z.group||!Z.dec17)return;const c=Z.group.children.length-(Z.decals?Z.decals.length:0);if(z===Z&&c<=n&&++k<8){n=c;return;}z=Z;n=c;k=0;dec17(Z);},2500);}
 
 /* V7-35: HUD16 yerleşim iticisi (hudLay16, inline translate) kaldırıldı; HUD tek sabit düzen. Aşağıda yalnız Hata 9 (odak işareti). */
 
@@ -80244,6 +80245,18 @@ const MENU698=(()=>{
 {let v=false;const c=document.createElement('style');c.textContent=`html:root body.sira699 #boonO#boonO{visibility:hidden!important}
 html:root body.km-odak :is(#social609#social609,#kmBrorestRoster#kmBrorestRoster,#clk584#clk584){visibility:hidden!important}`;document.head.appendChild(c);
  setInterval(()=>{const m=MODE==='play'&&typeof BOON_OPEN!=='undefined'&&BOON_OPEN?[...document.querySelectorAll('.modal')].some(e=>e.id!=='boonO'&&e.getClientRects().length>0):false;if(m!==v){v=m;document.body.classList.toggle('sira699',m);}},250);}
+
+/* 701 · V9-A paketinin yenilikler notu: sürüm rozetindeki listeye "Kül ve Taç" bölümü eklenir (920 ile aynı yol). */
+{const _k=kmNews;kmNews=function(){const r=_k.apply(this,arguments);try{const d=document.getElementById('kmnew'),s=d&&!d.querySelector('.yen701')&&d.querySelector('.in .s');if(s){const T=(a,b)=>typeof T16==='function'?T16(a,b):a;
+ const L=[['Canlı giriş ekranı','Living title screen','kahramanın, kendi zırhı ve silahıyla Kül Kalesi’nin karşısında bekler','your hero waits before Ash Keep in their own armor and weapon'],
+ ['Suret','Avatar','Tanrı Çağrısı dolunca 12 saniyeliğine Kül Devi ya da Fırtına Ecesi ol (Y ya da ekrandaki mühür)','when Divine Call fills, become the Ash Colossus or Storm Queen for 12 seconds (Y or the on-screen seal)'],
+ ['Uçurum şehri','City below','çift katlarda mahzenin altında ışıkları yanan gotik bir şehir uzanır','on even floors a lit gothic city stretches beneath the dungeon'],
+ ['Derindeki','The Deep One','kulelerin arasından süzülen dev; geçerken zemin inler, pencereler söner, gözü seni izler','a giant sliding between the towers; the floor groans, windows go dark, its eye follows you'],
+ ['Pelerin','Capes','gerçek kumaş gibi savrulur; işlemesi ve yanan armaları nadirlikle zenginleşir','moves like real cloth; trim and burning crests grow with rarity'],
+ ['Silah ocağı','Weapon forge','bütün silahlar yeniden dövüldü; nadirlik arttıkça biçimleri ve ışıkları değişir','every weapon reforged; shape and glow change with rarity'],
+ ['Işık','Light','ıslak taşta uzanan fener yansımaları, kabaran taş dokusu, sıcak gece','lantern reflections on wet stone, raised stonework, warm nights'],
+ ['Akıcılık','Smoothness','ağır işler kare aralarına dağıtılır; kalabalık dövüşte takılma azaldı','heavy work is spread between frames; fewer hitches in crowded fights']];
+ s.insertAdjacentHTML('beforebegin',`<div class="s yen701">${T('Kül ve Taç','Ash and Crown')}</div><ul class="yen701">${L.map(l=>`<li><b>${T(l[0],l[1])}</b>: ${T(l[2],l[3])}.</li>`).join('')}</ul>`);}}catch(e){}return r;};}
 
 /* 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır.
    Sınıf kuralı: en çok 3 tuzak durur; patlayan tuzak yakalar (kısa sersem) ve yakındaki tuzakları zincirler.

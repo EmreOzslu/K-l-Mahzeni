@@ -200,4 +200,5 @@ function lowHG17(H){const a=new THREE.Box3(),b=new THREE.Box3();let n0=0,n1=0;fo
   const c=x=>(x.index?x.index.count:x.attributes.position.count)/3;n0+=c(g);n1+=c(n);H[k]=n;}FPS17.st.hg=[n0,n1];}
 {const _hg=hg;hg=function(){const first=!HG.ok;const r=_hg.apply(this,arguments);try{if(first&&(typeof QL==='undefined'||QL!=='high')&&!(typeof SET!=='undefined'&&SET.lod17===false))lowHG17(r);}catch(e){console.warn('lod17',e);}return r;};}
 /* sonradan görünür olan (oda keşfiyle açılan) dekor: 2,5 sn'de bir artımlı geçiş; yalnız yeni adaylar işlenir */
-{let t=0;XTICK.push(dt=>{t+=dt;if(t<2.5)return;t=0;if(Z&&Z.group&&Z.dec17)dec17(Z);});}
+/* tarama kalabalık sahnede ~13 ms: yalnız sahneye yeni kök parça eklenince (ya da 20 sn'de bir) ve 700'ün kare sonrası kuyruğunda */
+{let z=null,n=-1,k=0;setInterval(()=>{if(MODE!=='play'||!Z||!Z.group||!Z.dec17)return;const c=Z.group.children.length-(Z.decals?Z.decals.length:0);if(z===Z&&c<=n&&++k<8){n=c;return;}z=Z;n=c;k=0;dec17(Z);},2500);}
