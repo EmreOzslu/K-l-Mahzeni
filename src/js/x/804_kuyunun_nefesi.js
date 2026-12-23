@@ -16,7 +16,7 @@ const NEFES804=(()=>{
   M=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,fog:false,side:THREE.DoubleSide,
    vertexShader:`attribute vec4 a1,a2;varying vec2 v;varying vec2 k;void main(){v=position.xy*2.;k=a2.zw;float c=cos(a1.w),s=sin(a1.w);vec2 q=vec2(position.x*a2.x,position.y*a2.y);
  vec4 w=vec4(a1.x+q.x*c-q.y*s,a1.y+position.y*a2.y*.35,a1.z+q.x*s+q.y*c,1.);gl_Position=projectionMatrix*viewMatrix*w;}`,
-   fragmentShader:`varying vec2 v;varying vec2 k;void main(){float a=(1.-v.x*v.x)*(1.-smoothstep(.0,1.,abs(v.y)));a*=k.x;vec3 c=k.y>.5?vec3(1.,.42,.10)*2.2:vec3(.80,.74,.66);gl_FragColor=vec4(c*a,k.y>.5?a*.2:a*.75);
+   fragmentShader:`varying vec2 v;varying vec2 k;void main(){float q=v.x*.5+.5,a=q*q*(1.-q)*6.75*(1.-smoothstep(.0,1.,abs(v.y)/(.25+.75*q)));a*=k.x;vec3 c=k.y>.5?vec3(1.,.42,.10)*2.2:vec3(.66,.60,.53);gl_FragColor=vec4(c*a,k.y>.5?a*.2:a*.75);
 #include <encodings_fragment>
 }`}));M.frustumCulled=false;M.renderOrder=7;M.name='nefes804';M.userData.keep12=1;M.castShadow=false;}
  /* çıkışa giden yol, en çok 30 birim; eşit aralıklı noktalar */
@@ -33,10 +33,10 @@ const NEFES804=(()=>{
   return O.length>5?O:null;}
  function akit(dt){
   const O=S.yol;if(!M)return;let n=0;const a=A.array,b=B.array;
-  if(O&&S.ev===3&&S.e<3.4&&Q.length<N){S.dog=(S.dog||0)+dt*N*.5;while(S.dog>1&&Q.length<N){S.dog--;Q.push({s:-1+Math.random()*3,v:7+Math.random()*6,y:.06+Math.pow(Math.random(),2)*1.1,o:(Math.random()-.5)*2.2,f:Math.random()*6.28,l:.9+Math.random()*2.4,w:.07+Math.random()*.13,k:Math.random()<.2?1:0,t:0});}}
+  if(O&&S.ev===3&&S.e<3.4&&Q.length<N){S.dog=(S.dog||0)+dt*N*.5;while(S.dog>1&&Q.length<N){S.dog--;Q.push({s:-1+Math.random()*3,v:7+Math.random()*6,y:.06+Math.pow(Math.random(),2)*1.1,o:(Math.random()-.5)*2.2,f:Math.random()*6.28,l:.9+Math.random()*2.4,w:.035+Math.random()*.10,k:Math.random()<.2?1:0,t:0});}}
   for(let i=Q.length-1;i>=0;i--){const q=Q[i];q.t+=dt;q.s+=q.v*dt*2;if(!O||q.s>=O.length-2||q.t>3.6){Q.splice(i,1);continue;}
    const j=Math.max(0,q.s|0),f=Math.max(0,q.s-j),p=O[j],r=O[j+1],dx=r[0]-p[0],dz=r[1]-p[1],m=Math.hypot(dx,dz)||1,u=q.o+Math.sin(q.t*3.1+q.f)*.35,x=p[0]+dx*f-dz/m*u,z=p[1]+dz*f+dx/m*u,al=Math.min(1,q.t*3)*Math.min(1,(O.length-2-q.s)/12)*Math.min(1,(3.6-q.t)*2),o=n*4;
-   a[o]=x;a[o+1]=KG800.D[3]+q.y+Math.sin(q.t*2.3+q.f)*.12;a[o+2]=z;a[o+3]=Math.atan2(dz,dx)+Math.cos(q.t*3.1+q.f)*.14;b[o]=q.k?.22:q.l;b[o+1]=q.k?.075:q.w;b[o+2]=al*(q.k?.95:.6);b[o+3]=q.k;n++;}
+   a[o]=x;a[o+1]=KG800.D[3]+q.y+Math.sin(q.t*2.3+q.f)*.12;a[o+2]=z;a[o+3]=Math.atan2(dz,dx)+Math.cos(q.t*3.1+q.f)*.14;b[o]=q.k?.22:q.l;b[o+1]=q.k?.075:q.w;b[o+2]=al*(q.k?.95:.5);b[o+3]=q.k;n++;}
   M.geometry.instanceCount=n;M.visible=n>0;if(n){A.needsUpdate=B.needsUpdate=true;if(M.parent!==scene)scene.add(M);}
  }
  /* ---- ses: çekiş, sessizlik, veriş ---- */
@@ -70,7 +70,7 @@ const NEFES804=(()=>{
   S.e+=dt;const ti=.86+.14*Math.sin(S.e*23+Math.sin(S.e*7)*3);
   if(S.ev===1){const f=yum(S.e/3.3);S.k=1+(.10-1)*f*(1-.0)*(f<.9?ti:1);D[2]=f*1.7;D[6]=f*(f<.9?.94+.06*ti:1);if(S.e>=3.3){S.ev=2;S.e=0;}}
   else if(S.ev===2){S.k=.10;D[2]=1.7+.2*Math.sin(S.e*2);D[6]=1;if(S.e>=S.tut)ver();}
-  else{const f=S.e/4.6;S.k=f<.08&&!S.yu?.1+f/.08*1.35:1+.45*Math.pow(Math.max(0,1-(f-.08)/.5),2);D[2]=1.7*Math.pow(1-Math.min(1,f*1.3),2);D[6]=S.yu?0:Math.max(0,1-f/.1);
+  else{const f=S.e/4.6;S.k=f<.08&&!S.yu?.1+f/.08*1.2:1+.3*Math.pow(Math.max(0,1-(f-.08)/.5),2);D[2]=1.7*Math.pow(1-Math.min(1,f*1.3),2);D[6]=S.yu?0:Math.max(0,1-f/.1);
    /* akıntının geçtiği yerde kül taranır */
    if(S.yol){const j=Math.min(S.yol.length-4,S.e*13|0);while((S.j||0)<j){const i=S.j||0;S.j=i+3;const a=S.yol[i],b=S.yol[i+3];if(a&&b&&typeof KUL803!=='undefined'){const an=-Math.atan2(b[1]-a[1],b[0]-a[0]),nx=-(b[1]-a[1])/1.5,nz=(b[0]-a[0])/1.5,o=(Math.random()-.5)*1.5;KUL803.iz((a[0]+b[0])/2+nx*o,(a[1]+b[1])/2+nz*o,2.3,.26+Math.random()*.3,an,3,.42);}}}
    if(S.e>2)kis(0);if(f>=1){S.ev=0;S.j=0;S.k=1;S.t=S.kis?26:58+Math.random()*34;S.kis=0;}}

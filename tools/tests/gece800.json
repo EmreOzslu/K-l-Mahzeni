@@ -1,5 +1,5 @@
 {
-"b1": {
+"h1": {
 "ekran": "tel",
 "adimlar": [
 [
@@ -31,16 +31,16 @@
 "dur()"
 ],
 [
-"kare",
-"once"
+"ev",
+"render()"
 ],
 [
 "ev",
-"const e=Z.enemies.find(e=>e.guard);e.dead=.001;e.hp=0;killFX(e,{dx:1,dz:-1,crit:1})"
+"const e=Z.enemies.find(e=>e.guard);e.rig.root.visible=true;e.dead=.001;e.hp=0;killFX(e,{dx:1,dz:-1,crit:1})"
 ],
 [
 "adim",
-3,
+4,
 "0"
 ],
 [
@@ -49,7 +49,7 @@
 ],
 [
 "adim",
-9,
+10,
 "0"
 ],
 [
@@ -58,21 +58,12 @@
 ],
 [
 "adim",
-9,
-"0"
-],
-[
-"kare",
-"p3"
-],
-[
-"adim",
 10,
 "0"
 ],
 [
 "kare",
-"p4"
+"p3"
 ],
 [
 "adim",
@@ -87,102 +78,15 @@
 "olc",
 "s",
 "return [SON807.S.t,SON807.S.err,KESIK806.S.err,KESIK806.S.n,KG800.S.err,SON807.S.n]"
-]
-]
-},
-"b2": {
-"ekran": "masa",
-"q": "mid",
-"adimlar": [
-[
-"basla"
-],
-[
-"kat",
-2,
-9
-],
-[
-"sanal"
-],
-[
-"adim",
-50
-],
-[
-"ev",
-"window.dur=()=>{P.hp=ST.maxHp;NEFES804.S.t=99;for(const e of Z.enemies)if(!e.dead&&e.k9){e.act=null;e.cd=9;e.x=e.k9[0];e.z=e.k9[1];}};window.koy=()=>{let i=0;for(const e of Z.enemies){if(e.dead||e.boss||e.guard)continue;if(i<4){const a=i/4*6.28+.3;e.k9=[P.x+Math.cos(a)*2.7,P.z+Math.sin(a)*2.3];}else e.k9=[5,5];i++;e.x=e.k9[0];e.z=e.k9[1];}};window.hask=(f)=>{const e=Z.enemies.find(e=>e.guard);e.hidden=false;e.k9=[P.x+1.6,P.z-1.7];e.x=e.k9[0];e.z=e.k9[1];e.aggro=1;return e;}"
-],
-[
-"ev",
-"for(const e of Z.enemies)if(!e.guard)e.k9=[3,3];hask()"
-],
-[
-"adim",
-25,
-"dur()"
-],
-[
-"kare",
-"once"
-],
-[
-"ev",
-"const e=Z.enemies.find(e=>e.guard);e.dead=.001;e.hp=0;killFX(e,{dx:1,dz:-1,crit:1})"
-],
-[
-"adim",
-3,
-"0"
-],
-[
-"kare",
-"p1"
-],
-[
-"adim",
-9,
-"0"
-],
-[
-"kare",
-"p2"
-],
-[
-"adim",
-9,
-"0"
-],
-[
-"kare",
-"p3"
-],
-[
-"adim",
-10,
-"0"
-],
-[
-"kare",
-"p4"
-],
-[
-"adim",
-30,
-"0"
-],
-[
-"kare",
-"p5"
 ],
 [
 "olc",
-"s",
-"return [SON807.S.t,SON807.S.err,KESIK806.S.err,KESIK806.S.n,KG800.S.err,SON807.S.n]"
+"siyah",
+"const rt=new THREE.WebGLRenderTarget(700,330);const say=()=>{renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);const b=new Uint8Array(700*330*4);renderer.readRenderTargetPixels(rt,0,0,700,330,b);renderer.setRenderTarget(null);return b;};\nconst T0=say();const out=[];const L=[];scene.traverseVisible(o=>{if(o.isPoints||o.isInstancedMesh||o.geometry&&o.geometry.isInstancedBufferGeometry||(o.isMesh&&o.material&&o.material.transparent))L.push(o)});\nfor(const o of L){o.visible=false;const b=say();o.visible=true;let k=0;for(let i=0;i<b.length;i+=4){const a=T0[i]+T0[i+1]+T0[i+2],c=b[i]+b[i+1]+b[i+2];if(a<30&&c>a+25)k++;}if(k>25)out.push([k,o.name,o.type,o.geometry.type,o.count||0,o.material.type,o.material.color&&o.material.color.getHexString(),o.parent&&o.parent.name,o.material.blending]);}\nout.sort((a,b)=>b[0]-a[0]);return [L.length,out.slice(0,12)]"
 ]
 ]
 },
-"k4": {
+"h9": {
 "ekran": "ipad",
 "adimlar": [
 [
@@ -190,15 +94,15 @@
 ],
 [
 "kat",
-4,
-5
+9,
+7
 ],
 [
 "sanal"
 ],
 [
 "adim",
-40
+50
 ],
 [
 "ev",
@@ -215,6 +119,14 @@
 ],
 [
 "ev",
+"render()"
+],
+[
+"ev",
+"Z.enemies.filter(e=>e.k9&&!e.dead).slice(0,4).forEach(e=>{e.rig.root.visible=true})"
+],
+[
+"ev",
 "Z.enemies.filter(e=>e.k9&&!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<4).slice(0,4).forEach(e=>KESIK806.bol(e,{crit:1,dx:e.x-P.x,dz:e.z-P.z}))"
 ],
 [
@@ -228,7 +140,7 @@
 ],
 [
 "adim",
-6,
+7,
 "dur()"
 ],
 [
@@ -237,7 +149,7 @@
 ],
 [
 "adim",
-7,
+12,
 "dur()"
 ],
 [
@@ -245,69 +157,73 @@
 "c"
 ],
 [
-"adim",
-25,
-"dur()"
-],
-[
-"kare",
-"d"
-],
-[
 "olc",
-"pn",
-"const o={};const f=PN.emit;PN.emit=function(){const a=[...arguments];const k=(a[8]&&a[8].map?a[8].map(q=>(+q).toFixed(2)).join():a[8])+'|'+(+a[7]).toFixed(1)+'|'+(new Error().stack.split('\\n')[2]||'').slice(-60);o[k]=(o[k]||0)+1;return f.apply(this,arguments)};adim(60);PN.emit=f;return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,14)"
+"s",
+"return [KESIK806.S.err,KESIK806.S.n,KG800.S.err]"
 ]
 ]
 },
-"n2": {
+"m1": {
 "ekran": "tel",
 "adimlar": [
 [
-"basla"
-],
-[
-"kat",
-2,
-7
-],
-[
-"sanal"
-],
-[
-"adim",
-10
-],
-[
-"ev",
-"window.d2=()=>{temiz();P.hp=ST.maxHp;}"
-],
-[
-"adim",
-30,
-"d2()"
-],
-[
-"ev",
-"NEFES804.basla()"
-],
-[
-"adim",
-150,
-"d2()"
+"bekle",
+3500
 ],
 [
 "kare",
-"k"
+"m1"
 ],
 [
-"adim",
-70,
-"d2()"
+"bekle",
+2500
 ],
 [
 "kare",
-"v1"
+"m2"
+],
+[
+"ev",
+"KAPAK808.S.t=17"
+],
+[
+"bekle",
+900
+],
+[
+"kare",
+"goz"
+],
+[
+"olc",
+"k",
+"return [KAPAK808.S.err,KAPAK808.S.t,KAPAK808.S.oran,KAPAK808.S.fps,!!KAPAK808.S.c]"
+]
+]
+},
+"m2": {
+"ekran": "ipad",
+"adimlar": [
+[
+"bekle",
+3500
+],
+[
+"ev",
+"KAPAK808.S.t=16;KAPAK808.ciz(.01)"
+],
+[
+"bekle",
+700
+],
+[
+"kare",
+"goz"
+],
+[
+"olc",
+"k",
+"return [KAPAK808.S.err,KAPAK808.S.t,KAPAK808.S.oran,KAPAK808.S.fps,!!KAPAK808.S.c]"
 ]
 ]
 }

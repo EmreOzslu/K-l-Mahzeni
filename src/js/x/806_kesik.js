@@ -9,35 +9,34 @@ const KESIK806=(()=>{
  const mat=()=>MB||(MB=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:.05,side:THREE.DoubleSide}),MB.onBeforeCompile=h=>{h.fragmentShader=h.fragmentShader.replace('float b678=0.;','float b678=1.;');},MB.customProgramCacheKey=()=>'k806',MB);
  /* birden çok kemiğe bağlı köşe: ağırlıklı ortak dönüşüm */
  const KR=new Float64Array(16),kar=(B,si,sw,k)=>{KR.fill(0);let t=0;for(const[i,w]of[[si.getX(k),sw.getX(k)],[si.getY(k),sw.getY(k)],[si.getZ(k),sw.getZ(k)],[si.getW(k),sw.getW(k)]]){if(!w||!B[i])continue;t+=w;for(let q=0;q<16;q++)KR[q]+=B[i][q]*w;}if(t>0)for(let q=0;q<16;q++)KR[q]/=t;return KR;};
- /* ---- düşmanın o anki duruşu: dünya uzayında üçgenler ---- */
+ /* ---- düşmanın o anki duruşu: dünya uzayında köşeler (her köşe bir kez), üçgen dizini ---- */
+ const EK=5200;
  function topla(r){
-  const P0=[],N0=[],C0=[],bas=[];r.root.updateMatrixWorld(true);
+  const L=[];let V9=0,I9=0;r.root.updateMatrixWorld(true);
   r.root.traverseVisible(o=>{
    if(!o.isMesh||o.isInstancedMesh||o.userData.ol17||o.userData.sk17==null&&!o.layers.test(camera.layers))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.transparent||m.isMeshBasicMaterial||m.isShaderMaterial)return;
-   const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,c=g.attributes.color,ix=g.index,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,say=ix?ix.count:p.count;if(!n||say>26000)return;
-   const mc=m.color||{r:1,g:1,b:1};let MW=null,B=null;
-   if(o.isSkinnedMesh&&si){B=o.skeleton.bones.map((b,i)=>new THREE.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[i]).multiply(o.bindMatrix).elements);}else MW=o.matrixWorld.elements;
-   bas.push(P0.length/3);
-   for(let i=0;i<say;i++){const k=ix?ix.array[i]:i,e=B?(sw&&sw.getX(k)<.985?kar(B,si,sw,k):B[si.getX(k)]):MW,x=p.getX(k),y=p.getY(k),z=p.getZ(k),a=n.getX(k),b=n.getY(k),d=n.getZ(k);
-    P0.push(e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14]);
-    let X=e[0]*a+e[4]*b+e[8]*d,Y=e[1]*a+e[5]*b+e[9]*d,Z1=e[2]*a+e[6]*b+e[10]*d;const l=Math.hypot(X,Y,Z1)||1;N0.push(X/l,Y/l,Z1/l);
-    if(c)C0.push(mc.r*c.getX(k),mc.g*c.getY(k),mc.b*c.getZ(k));else C0.push(mc.r,mc.g,mc.b);}
-  });
-  return {P0,N0,C0,bas};}
- /* ---- düzlem (nx,ny,nz,d) ile kes: üst ve alt üçgen listesi, kesit parçaları ---- */
- function kes(T,nx,ny,nz,d){
-  const U={p:[],n:[],c:[]},A={p:[],n:[],c:[]},G=[],{P0,N0,C0}=T,s=[0,0,0];
-  const ek=(o,i)=>{const k=i*3;o.p.push(P0[k],P0[k+1],P0[k+2]);o.n.push(N0[k],N0[k+1],N0[k+2]);o.c.push(C0[k],C0[k+1],C0[k+2]);};
-  const ar=(o,i,j,t)=>{const a=i*3,b=j*3;for(let q=0;q<3;q++){o.p.push(P0[a+q]+(P0[b+q]-P0[a+q])*t);o.n.push(N0[a+q]+(N0[b+q]-N0[a+q])*t);o.c.push(C0[a+q]+(C0[b+q]-C0[a+q])*t);}};
-  let bi=0;
-  for(let i=0,n=P0.length/3;i<n;i+=3){while(bi+1<T.bas.length&&i>=T.bas[bi+1])bi++;
-   for(let q=0;q<3;q++){const k=(i+q)*3;s[q]=P0[k]*nx+P0[k+1]*ny+P0[k+2]*nz-d;}
-   const w=(s[0]>=0)+(s[1]>=0)+(s[2]>=0);if(w===3||w===0){const o=w?U:A;ek(o,i);ek(o,i+1);ek(o,i+2);continue;}
-   const tek=w===1?(s[0]>=0?0:s[1]>=0?1:2):(s[0]<0?0:s[1]<0?1:2),a=i+tek,b=i+(tek+1)%3,c=i+(tek+2)%3,o1=w===1?U:A,o2=w===1?A:U,sa=s[tek],tb=sa/(sa-s[(tek+1)%3]),tc=sa/(sa-s[(tek+2)%3]);
-   ek(o1,a);ar(o1,a,b,tb);ar(o1,a,c,tc);ar(o2,a,b,tb);ek(o2,b);ek(o2,c);ar(o2,a,b,tb);ek(o2,c);ar(o2,a,c,tc);
-   const l=o1.p.length;G.push([bi,o1.p[l-6],o1.p[l-5],o1.p[l-4],o1.p[l-3],o1.p[l-2],o1.p[l-1]]);
-  }
-  return {U,A,G};}
+   const g=o.geometry,p=g.attributes.position;if(!g.attributes.normal||p.count>40000)return;const say=g.index?g.index.count:p.count;L.push([o,m,g,V9,say]);V9+=p.count;I9+=say;});
+  const n=V9+EK,T1={n:V9,say:I9,P0:new Float32Array(n*3),N0:new Float32Array(n*3),C0:new Float32Array(n*3),I0:new Uint32Array(I9),bas:[]},{P0,N0,C0,I0}=T1;let iw=0;
+  for(const[o,m,g,v0,say]of L){const p=g.attributes.position,nr=g.attributes.normal,c=g.attributes.color,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,mc=m.color||{r:1,g:1,b:1};let MW=null,B=null;
+   if(o.isSkinnedMesh&&si)B=o.skeleton.bones.map((b,i)=>new THREE.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[i]).multiply(o.bindMatrix).elements);else MW=o.matrixWorld.elements;
+   for(let k=0,w=v0*3;k<p.count;k++,w+=3){const e=B?(sw&&sw.getX(k)<.985?kar(B,si,sw,k):B[si.getX(k)]):MW,x=p.getX(k),y=p.getY(k),z=p.getZ(k),a=nr.getX(k),b=nr.getY(k),d=nr.getZ(k);
+    P0[w]=e[0]*x+e[4]*y+e[8]*z+e[12];P0[w+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P0[w+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+    N0[w]=e[0]*a+e[4]*b+e[8]*d;N0[w+1]=e[1]*a+e[5]*b+e[9]*d;N0[w+2]=e[2]*a+e[6]*b+e[10]*d;
+    if(c){C0[w]=mc.r*c.getX(k);C0[w+1]=mc.g*c.getY(k);C0[w+2]=mc.b*c.getZ(k);}else{C0[w]=mc.r;C0[w+1]=mc.g;C0[w+2]=mc.b;}}
+   T1.bas.push(iw);const ix=g.index&&g.index.array;for(let k=0;k<say;k++)I0[iw++]=v0+(ix?ix[k]:k);}
+  return T1;}
+ /* ---- düzlem (nx,ny,nz,d) ile kes: iki üçgen dizini aynı köşeleri paylaşır; kesilen kenarlara yeni köşe eklenir ---- */
+ function kes(T1,nx,ny,nz,d){
+  const{P0,N0,C0,I0}=T1,D1=new Float32Array(T1.n),U=new Uint32Array(T1.say+EK*3),A=new Uint32Array(T1.say+EK*3),G=[],son=T1.n+EK;let u=0,a9=0,yn=T1.n,bi=0;
+  for(let k=0,w=0;k<T1.n;k++,w+=3)D1[k]=P0[w]*nx+P0[w+1]*ny+P0[w+2]*nz-d;
+  const ara=(i,j)=>{const t=D1[i]/(D1[i]-D1[j]),a=i*3,b=j*3,w=yn*3;for(let q=0;q<3;q++){P0[w+q]=P0[a+q]+(P0[b+q]-P0[a+q])*t;N0[w+q]=N0[a+q]+(N0[b+q]-N0[a+q])*t;C0[w+q]=C0[a+q]+(C0[b+q]-C0[a+q])*t;}return yn++;};
+  for(let i=0;i<T1.say;i+=3){while(bi+1<T1.bas.length&&i>=T1.bas[bi+1])bi++;
+   const a=I0[i],b=I0[i+1],c=I0[i+2],p=D1[a]>=0,q=D1[b]>=0,r=D1[c]>=0,w=p+q+r;
+   if(w===3||w===0||yn+2>son){if(w>1){U[u++]=a;U[u++]=b;U[u++]=c;}else{A[a9++]=a;A[a9++]=b;A[a9++]=c;}continue;}
+   const tek=w===1?(p?0:q?1:2):(!p?0:!q?1:2),x=I0[i+tek],y=I0[i+(tek+1)%3],z=I0[i+(tek+2)%3],m=ara(x,y),n=ara(x,z);
+   if(w===1){U[u++]=x;U[u++]=m;U[u++]=n;A[a9++]=m;A[a9++]=y;A[a9++]=z;A[a9++]=m;A[a9++]=z;A[a9++]=n;}else{A[a9++]=x;A[a9++]=m;A[a9++]=n;U[u++]=m;U[u++]=y;U[u++]=z;U[u++]=m;U[u++]=z;U[u++]=n;}
+   const e=m*3,f=n*3;G.push([bi,P0[e],P0[e+1],P0[e+2],P0[f],P0[f+1],P0[f+2]]);}
+  return {U:U.subarray(0,u),A:A.subarray(0,a9),G,yn};}
  /* kesit yüzü: birbirine değen kenarlar bir halka; halkanın ortasına yelpaze. Ortası parlak et ve kor, kenarı koyu */
  function kapak(G,ko){
   if(!G.length)return null;const f=new Map(),bul=k=>{let r=k;while(f.get(r)!==r)r=f.get(r);while(f.get(k)!==r){const n=f.get(k);f.set(k,r);k=n;}return r;},an=(b,x,y,z)=>b+'|'+Math.round(x*70)+','+Math.round(y*70)+','+Math.round(z*70),K=[];
@@ -46,19 +45,20 @@ const KESIK806=(()=>{
   const p=[],c=[];for(const h of H.values()){if(h.L.length<3)continue;const x=h.x/h.n,y=h.y/h.n,z=h.z/h.n;for(const g of h.L){p.push(x,y,z,g[1],g[2],g[3],g[4],g[5],g[6]);c.push(...ko[0],...ko[1],...ko[1]);}}
   return p.length?{p,c}:null;}
  const geo=(o,x,y,z)=>{const g=new THREE.BufferGeometry(),p=new Float32Array(o.p);for(let i=0;i<p.length;i+=3){p[i]-=x;p[i+1]-=y;p[i+2]-=z;}g.setAttribute('position',new THREE.BufferAttribute(p,3));if(o.n)g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(o.n),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(o.c),3));return g;};
- const orta=o=>{let x=0,y=0,z=0,n=o.p.length/3||1,ym=9;for(let i=0;i<o.p.length;i+=3){x+=o.p[i];y+=o.p[i+1];z+=o.p[i+2];if(o.p[i+1]<ym)ym=o.p[i+1];}return [x/n,y/n,z/n,ym];};
+ const orta=(P0,W)=>{let x=0,y=0,z=0,n=0,ym=99;for(let i=0;i<W.length;i++){const w=W[i]*3,q=P0[w+1];if(q<ym)ym=q;if(i%7===0){x+=P0[w];y+=q;z+=P0[w+2];n++;}}n=n||1;return [x/n,y/n,z/n,ym];};
  const RENK={flesh:[[2.1,.62,.18],[.75,.07,.03]],bone:[[1.2,.95,.6],[.5,.42,.32]],stone:[[1.6,.55,.12],[.35,.12,.05]],mist:[[.5,1,1.3],[.1,.3,.4]]};
  const tur=e=>{const r=e.d?.rig||e.rig?.kind||'';return r==='skel'?'bone':r==='golem'?'stone':r==='wraith'?'mist':'flesh';};
  function bol(e,info){
-  const r=e.rig,t0=performance.now();if(!r?.root?.visible||e.gone)return false;const T1=topla(r),n=T1.P0.length/3;if(n<60||n>(e.boss||e.lord||e.guard?60000:16000))return false;
+  const r=e.rig,t0=performance.now();if(!r?.root?.visible||e.gone)return false;const T1=topla(r);if(T1.say<60||T1.say>110000)return false;
   /* kesim düzlemi: savuruşa dik değil, savuruşla aynı; insansıda bel ile göğüs arası, dört ayaklıda gövdenin ortasından dik */
-  let y0=9,y1=-9;for(let i=1;i<T1.P0.length;i+=3){const y=T1.P0[i];if(y<y0)y0=y;if(y>y1)y1=y;}
+  let y0=99,y1=-99;for(let i=1;i<T1.n*3;i+=3){const y=T1.P0[i];if(y<y0)y0=y;if(y>y1)y1=y;}
   const dx=info.dx||e.x-P.x,dz=info.dz||e.z-P.z,l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l,yan=(S.n%2?1:-1),hay=r.kind==='beast',eg=hay?1.12:.28+Math.random()*.5;
   /* normal: yukarı ile yan yön karışımı; öne hafif yatık */
   let nx=-uz*yan*Math.sin(eg)+ux*.18,ny=Math.cos(eg),nz=ux*yan*Math.sin(eg)+uz*.18;{const q=Math.hypot(nx,ny,nz);nx/=q;ny/=q;nz/=q;}
-  const cy=y0+(y1-y0)*(hay?.5:.52+Math.random()*.1),D=e.x*nx+cy*ny+e.z*nz,R1=kes(T1,nx,ny,nz,D);if(R1.U.p.length<27||R1.A.p.length<27)return false;
+  const cy=y0+(y1-y0)*(hay?.5:.52+Math.random()*.1),D=e.x*nx+cy*ny+e.z*nz,R1=kes(T1,nx,ny,nz,D);if(R1.U.length<9||R1.A.length<9)return false;
   const k=tur(e),kp=kapak(R1.G,RENK[k]),G=new THREE.Group(),yer=gY10(e.x,e.z)||0,o={G,t:0,e,nx,ny,nz,ux,uz,yer,h:[],k,fin:!!info.fin437,z:Z};G.name='kesik806';
-  for(const[W,ust]of[[R1.U,1],[R1.A,0]]){const c=orta(W),g=new THREE.Group();g.position.set(c[0],c[1],c[2]);const b=new THREE.Mesh(geo(W,c[0],c[1],c[2]),mat());b.castShadow=true;b.receiveShadow=false;b.frustumCulled=false;g.add(b);let kb=null;
+  const oz=[T1.P0,T1.N0,T1.C0].map(a=>new THREE.BufferAttribute(a.subarray(0,R1.yn*3),3));
+  for(const[W,ust]of[[R1.U,1],[R1.A,0]]){const c=orta(T1.P0,W),g=new THREE.Group();g.position.set(c[0],c[1],c[2]);const bg=new THREE.BufferGeometry();bg.setAttribute('position',oz[0]);bg.setAttribute('normal',oz[1]);bg.setAttribute('color',oz[2]);bg.setIndex(new THREE.BufferAttribute(W,1));const b=new THREE.Mesh(bg,mat());b.position.set(-c[0],-c[1],-c[2]);b.castShadow=true;b.receiveShadow=false;b.frustumCulled=false;g.add(b);let kb=null;
    if(kp){kb=new THREE.Mesh(geo(kp,c[0]+(ust?1:-1)*nx*.004,c[1]+(ust?1:-1)*ny*.004,c[2]+(ust?1:-1)*nz*.004),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false}));kb.frustumCulled=false;g.add(kb);}
    G.add(g);o.h.push({g,ust,kb,c,vx:0,vy:0,vz:0,wx:0,wy:0,wz:0,yb:c[1]-c[3],r:Math.max(.12,(c[1]-c[3])*.42),d:0});}
   scene.add(G);S.L.push(o);S.n++;while(S.L.length>EN)at(0);
