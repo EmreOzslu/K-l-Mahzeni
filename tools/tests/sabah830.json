@@ -1,1 +1,1 @@
-{"tur": ["--sahne=dipteki --kat=11 --hudsuz", "--sahne=dipteki --kat=3 --hudsuz"], "yan": ["tests/game_hareket_yuku852.py"]}
+{"tur": ["--sahne=dipteki --kat=11 --hudsuz", "--sahne=dipteki --kat=3 --hudsuz", "--sahne=kuyu --hudsuz", "--sahne=arena --kat=50 --hudsuz", "--sahne=savas --kat=2"], "yan": ["qa.py --quick"]}

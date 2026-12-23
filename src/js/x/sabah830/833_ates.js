@@ -8,8 +8,8 @@ const ATS833=(()=>{
    vertexShader:BIL+'uniform float t;void main(){u=position.xy;r=rk;f=fract(yer.x*3.7+yer.z*5.1);vec3 c=yer.xyz,k=cameraPosition-c;vec2 d=normalize(k.xz+1e-4);vec3 s=vec3(d.y,0.,-d.x);float h=yer.w;vec3 p=c+s*(position.x-.5)*h*.92+vec3(-d.x*.42,1.,-d.y*.42)*position.y*h*1.18;p.xz+=vec2(sin(t*2.1+f*20.),cos(t*1.7+f*31.))*.05*h*position.y;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
    fragmentShader:`uniform float t;uniform sampler2D n;varying vec2 u;varying vec4 r;varying float f;
    void main(){float y=u.y,x=(u.x-.5)*2.;vec2 q=vec2(u.x*.33+f*7.,y*.36-t*(.62+f*.2)+f*3.);float a=texture2D(n,q).r,b=texture2D(n,q*2.3+vec2(.3,-t*.35)).g;
-    x+=(a-.5)*1.25*y+(b-.5)*.35*y;float en=mix(.52,.05,pow(y,.85))*(1.-smoothstep(.0,-.12,y-.02))*smoothstep(-.02,.13,y);
-    float g=1.-smoothstep(en*.45,en+.10,abs(x));g*=smoothstep(1.02,.42,y+(1.-a)*.55);g*=smoothstep(.12,.42,a*.75+b*.55+(1.-y)*.45);
+    x+=(a-.5)*1.25*y+(b-.5)*.35*y;float en=mix(.52,.05,pow(y,.85))*(1.-(1.-smoothstep(-.12,.0,y-.02)))*smoothstep(-.02,.13,y);
+    float g=1.-smoothstep(en*.45,en+.10,abs(x));g*=(1.-smoothstep(.42,1.02,y+(1.-a)*.55));g*=smoothstep(.12,.42,a*.75+b*.55+(1.-y)*.45);
     float ic=clamp(g*1.35-y*.62+(b-.5)*.5,0.,1.);vec3 dis=r.rgb*r.rgb*vec3(1.,.55,.5),or=r.rgb*1.25,k=mix(dis*.85,or,smoothstep(.12,.5,ic));k=mix(k,mix(or,vec3(1.,.93,.72),.78)*1.22,smoothstep(.48,.92,ic));
     float al=clamp(g*1.25,0.,1.)*r.a;if(al<.012)discard;gl_FragColor=vec4(k*al,al*.82);}`});
   mH=new THREE.ShaderMaterial({uniforms:{t},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,

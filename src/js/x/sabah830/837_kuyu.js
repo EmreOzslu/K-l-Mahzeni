@@ -10,7 +10,7 @@ const KUY837=(()=>{
    void main(){float d=-p.y;/* sıra yüksekliği aşağı indikçe büyür: göz derinliği uzun okur */
     float s=d/.62,sr=floor(s),x=u.x*26.+mod(sr,2.)*.5+fract(sin(sr*7.1)*43.)*.3;vec2 f=vec2(fract(x),fract(s));vec2 id=vec2(floor(x),sr);float k=fract(sin(dot(id,vec2(12.9,78.2)))*43758.5);
     float dz=min(min(f.x,1.-f.x)*1.7,min(f.y,1.-f.y));float tas=smoothstep(.02,.13,dz);float b=texture2D(n,vec2(u.x*5.,d*.13)).r,c=texture2D(n,vec2(u.x*17.,d*.51)).g;
-    float ust=smoothstep(.13,.0,f.y)*tas;vec3 r=mix(vec3(.34,.30,.26),vec3(.22,.19,.17),k)*(.45+.75*b)*(.6+.6*c)*(.22+.78*tas)*.42+ust*.02;
+    float ust=(1.-smoothstep(.0,.13,f.y))*tas;vec3 r=mix(vec3(.34,.30,.26),vec3(.22,.19,.17),k)*(.45+.75*b)*(.6+.6*c)*(.22+.78*tas)*.42+ust*.02;
     float isik=exp(-d*.30);/* ağızdan inen gün ışığı */float kor=exp(-max(0.,34.-d)*.115)*nefes(t-d*.03);
     float dal=smoothstep(.5,1.,texture2D(n,vec2(u.x*3.+.1*sin(t*.2),d*.035+t*.035)).r);
     vec3 o=r*vec3(1.,.88,.74)*(isik*.52+.022)+r*vec3(1.,.42,.14)*(kor*6.+dal*1.1*smoothstep(1.,9.,d))+vec3(1.,.30,.05)*(1.-tas)*pow(kor,1.4)*.8;

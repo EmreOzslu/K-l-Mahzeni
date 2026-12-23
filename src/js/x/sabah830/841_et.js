@@ -9,7 +9,7 @@ const ET841=(()=>{
   /* kalkan küreleri: yarı saydam süt topu yerine kenarı yanan mühür kabuğu; ortası boş, düşman okunur */
   const KM={},kab=c=>KM[c]||(KM[c]=SB830.boya(new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:SB830.zaman,n:{value:SB830.gurultu()},c:{value:new THREE.Color(c).convertSRGBToLinear()}},
    vertexShader:'varying vec3 N,V,O;void main(){O=position;vec4 m=modelViewMatrix*vec4(position,1.);N=normalMatrix*normal;V=-m.xyz;gl_Position=projectionMatrix*m;}',
-   fragmentShader:`uniform float t;uniform sampler2D n;uniform vec3 c;varying vec3 N,V,O;void main(){float f=1.-abs(dot(normalize(N),normalize(V))),e=pow(f,3.2);float a=atan(O.z,O.x);vec4 k=texture2D(n,vec2(a*.48+t*.03,O.y*.55-t*.05));float cz=smoothstep(.06,.0,abs(k.r-.5))*(.25+.75*f),y=smoothstep(.03,.0,abs(fract(O.y*3.+.25)-.5))*step(.35,fract(a*2.546+floor(O.y*3.)*.37));gl_FragColor=vec4(c*(e*.55+cz*.20+y*.10*f),1.);}`})));
+   fragmentShader:`uniform float t;uniform sampler2D n;uniform vec3 c;varying vec3 N,V,O;void main(){float f=1.-abs(dot(normalize(N),normalize(V))),e=pow(f,3.2);float a=atan(O.z,O.x);vec4 k=texture2D(n,vec2(a*.48+t*.03,O.y*.55-t*.05));float cz=(1.-smoothstep(.0,.06,abs(k.r-.5)))*(.25+.75*f),y=(1.-smoothstep(.0,.03,abs(fract(O.y*3.+.25)-.5)))*step(.35,fract(a*2.546+floor(O.y*3.)*.37));gl_FragColor=vec4(c*(e*.55+cz*.20+y*.10*f),1.);}`})));
   let kt=0;XTICK.push(dt=>{if(!SB830.on()||!Z||(kt-=dt)>0)return;kt=.3;for(const e of Z.enemies)for(const m of[e.shieldM,e.bm&&e.bm.sh])if(m&&m.isMesh&&!m.userData.k841){m.userData.k841=1;m.material=kab(m.material.color?m.material.color.getHex():0xffe080);}});
   XTICK.push(()=>{U.value=SB830.on()&&Z&&Z.kind==='dungeon'?1:0;});}
  return{U};

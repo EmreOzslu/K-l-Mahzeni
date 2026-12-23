@@ -85381,8 +85381,8 @@ const ATS833=(()=>{
    vertexShader:BIL+'uniform float t;void main(){u=position.xy;r=rk;f=fract(yer.x*3.7+yer.z*5.1);vec3 c=yer.xyz,k=cameraPosition-c;vec2 d=normalize(k.xz+1e-4);vec3 s=vec3(d.y,0.,-d.x);float h=yer.w;vec3 p=c+s*(position.x-.5)*h*.92+vec3(-d.x*.42,1.,-d.y*.42)*position.y*h*1.18;p.xz+=vec2(sin(t*2.1+f*20.),cos(t*1.7+f*31.))*.05*h*position.y;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
    fragmentShader:`uniform float t;uniform sampler2D n;varying vec2 u;varying vec4 r;varying float f;
    void main(){float y=u.y,x=(u.x-.5)*2.;vec2 q=vec2(u.x*.33+f*7.,y*.36-t*(.62+f*.2)+f*3.);float a=texture2D(n,q).r,b=texture2D(n,q*2.3+vec2(.3,-t*.35)).g;
-    x+=(a-.5)*1.25*y+(b-.5)*.35*y;float en=mix(.52,.05,pow(y,.85))*(1.-smoothstep(.0,-.12,y-.02))*smoothstep(-.02,.13,y);
-    float g=1.-smoothstep(en*.45,en+.10,abs(x));g*=smoothstep(1.02,.42,y+(1.-a)*.55);g*=smoothstep(.12,.42,a*.75+b*.55+(1.-y)*.45);
+    x+=(a-.5)*1.25*y+(b-.5)*.35*y;float en=mix(.52,.05,pow(y,.85))*(1.-(1.-smoothstep(-.12,.0,y-.02)))*smoothstep(-.02,.13,y);
+    float g=1.-smoothstep(en*.45,en+.10,abs(x));g*=(1.-smoothstep(.42,1.02,y+(1.-a)*.55));g*=smoothstep(.12,.42,a*.75+b*.55+(1.-y)*.45);
     float ic=clamp(g*1.35-y*.62+(b-.5)*.5,0.,1.);vec3 dis=r.rgb*r.rgb*vec3(1.,.55,.5),or=r.rgb*1.25,k=mix(dis*.85,or,smoothstep(.12,.5,ic));k=mix(k,mix(or,vec3(1.,.93,.72),.78)*1.22,smoothstep(.48,.92,ic));
     float al=clamp(g*1.25,0.,1.)*r.a;if(al<.012)discard;gl_FragColor=vec4(k*al,al*.82);}`});
   mH=new THREE.ShaderMaterial({uniforms:{t},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -85600,7 +85600,7 @@ const KUY837=(()=>{
    void main(){float d=-p.y;/* sıra yüksekliği aşağı indikçe büyür: göz derinliği uzun okur */
     float s=d/.62,sr=floor(s),x=u.x*26.+mod(sr,2.)*.5+fract(sin(sr*7.1)*43.)*.3;vec2 f=vec2(fract(x),fract(s));vec2 id=vec2(floor(x),sr);float k=fract(sin(dot(id,vec2(12.9,78.2)))*43758.5);
     float dz=min(min(f.x,1.-f.x)*1.7,min(f.y,1.-f.y));float tas=smoothstep(.02,.13,dz);float b=texture2D(n,vec2(u.x*5.,d*.13)).r,c=texture2D(n,vec2(u.x*17.,d*.51)).g;
-    float ust=smoothstep(.13,.0,f.y)*tas;vec3 r=mix(vec3(.34,.30,.26),vec3(.22,.19,.17),k)*(.45+.75*b)*(.6+.6*c)*(.22+.78*tas)*.42+ust*.02;
+    float ust=(1.-smoothstep(.0,.13,f.y))*tas;vec3 r=mix(vec3(.34,.30,.26),vec3(.22,.19,.17),k)*(.45+.75*b)*(.6+.6*c)*(.22+.78*tas)*.42+ust*.02;
     float isik=exp(-d*.30);/* ağızdan inen gün ışığı */float kor=exp(-max(0.,34.-d)*.115)*nefes(t-d*.03);
     float dal=smoothstep(.5,1.,texture2D(n,vec2(u.x*3.+.1*sin(t*.2),d*.035+t*.035)).r);
     vec3 o=r*vec3(1.,.88,.74)*(isik*.52+.022)+r*vec3(1.,.42,.14)*(kor*6.+dal*1.1*smoothstep(1.,9.,d))+vec3(1.,.30,.05)*(1.-tas)*pow(kor,1.4)*.8;
@@ -85653,7 +85653,7 @@ const ARN838=(()=>{
  const kural=b=>typeof PRD715!=='undefined'&&!/[?&]c715=0/.test(location.search)&&b&&PRD715.M[b.t]!==undefined?PRD715.M[b.t]:-1;
  const patron=z=>z.lordArena?z.lord&&z.lord.e:z.bossE;
  function uyari(z,A,r0,r1){if(!mU){U.n.value=SB830.gurultu();mU=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-    fragmentShader:'uniform float t,k;uniform sampler2D n;uniform vec4 a;varying vec3 w;void main(){vec2 q=w.xz-a.xy;float r=length(q);if(r<a.z||r>a.w)discard;float b=texture2D(n,w.xz*.09).b,c=texture2D(n,w.xz*.021+t*.02).r;float ct=smoothstep(.92-.42*k,.99-.30*k,b);float ic=smoothstep(a.z+.5,a.z,r);float v=.75+.25*sin(t*(9.+22.*k)+c*8.);vec3 o=vec3(1.,.24,.04)*(ct*(.6+1.7*k)+.10*k+ic*(.5+.8*k))*v+vec3(1.,.7,.3)*ct*k*k*.8;gl_FragColor=vec4(o*smoothstep(0.,.12,k),1.);}'});}
+    fragmentShader:'uniform float t,k;uniform sampler2D n;uniform vec4 a;varying vec3 w;void main(){vec2 q=w.xz-a.xy;float r=length(q);if(r<a.z||r>a.w)discard;float b=texture2D(n,w.xz*.09).b,c=texture2D(n,w.xz*.021+t*.02).r;float ct=smoothstep(.92-.42*k,.99-.30*k,b);float ic=(1.-smoothstep(a.z,a.z+.5,r));float v=.75+.25*sin(t*(9.+22.*k)+c*8.);vec3 o=vec3(1.,.24,.04)*(ct*(.6+1.7*k)+.10*k+ic*(.5+.8*k))*v+vec3(1.,.7,.3)*ct*k*k*.8;gl_FragColor=vec4(o*smoothstep(0.,.12,k),1.);}'});}
   const m=mU.clone();m.uniforms={t:U.t,n:U.n,k:{value:0},a:{value:new THREE.Vector4(A.x,A.z,r1,r0+2)}};const o=new THREE.Mesh(new THREE.RingGeometry(r1-.05,r0+2,56,1),m);o.rotation.x=-Math.PI/2;o.position.set(A.x,.06,A.z);o.renderOrder=3;o.name='uyari838';z.group.add(o);return o;}
  function basla(z,b,ph){const A=z.arena;if(!S.R0||S.z!==z){S.z=z;S.R0=A.r;S.katman=[];}
   const r1=S.R0*(ph>=2?.45:.62),r0=S.katman.length?S.katman[S.katman.length-1].r1:S.R0;if(r1>=r0-.8||S.katman.some(k=>k.ph===ph))return;
@@ -85722,11 +85722,11 @@ const DIP839=(()=>{
  const U={t:SB830.zaman,dip:{value:new THREE.Color(0xff5a14)},sis:{value:new THREE.Color(0x2a1a14)},isi:{value:new THREE.Vector4()},uy:{value:0}};
  let bas=null,el=null,kol=null,goz=null,yuk=0;
  /* gövde: omuzdan aşağısı saydamlaşıp karanlığa karışır, kesik yer görünmez */
- const mat=(gov)=>SB830.boya(new THREE.ShaderMaterial({uniforms:U,fog:false,transparent:!!gov,depthWrite:true,defines:gov?{GOVDE:1}:{},vertexShader:'attribute vec4 renk;varying vec4 c;varying vec3 w,k;varying float g;void main(){g=smoothstep(-1.0,-2.9,position.y);c=vec4(renk.rgb*renk.rgb,renk.a);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;k=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}',
+ const mat=(gov)=>SB830.boya(new THREE.ShaderMaterial({uniforms:U,fog:false,transparent:!!gov,depthWrite:true,defines:gov?{GOVDE:1}:{},vertexShader:'attribute vec4 renk;varying vec4 c;varying vec3 w,k;varying float g;void main(){g=(1.-smoothstep(-2.9,-1.0,position.y));c=vec4(renk.rgb*renk.rgb,renk.a);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;k=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}',
   fragmentShader:`uniform float t,uy;uniform vec3 dip,sis;uniform vec4 isi;varying vec4 c;varying vec3 w,k;varying float g;
-  void main(){vec3 n=normalize(k);float alt=.5-.5*n.y;vec3 d=isi.xyz-w;float m=length(d);vec3 l=dip*(alt*alt*1.25+.10)*smoothstep(3.,-13.,w.y)+vec3(.055,.068,.095)*(.55+.6*n.y);
+  void main(){vec3 n=normalize(k);float alt=.5-.5*n.y;vec3 d=isi.xyz-w;float m=length(d);vec3 l=dip*(alt*alt*1.25+.10)*(1.-smoothstep(-13.,3.,w.y))+vec3(.055,.068,.095)*(.55+.6*n.y);
    l+=vec3(1.,.60,.32)*(max(0.,dot(n,d/m))*isi.w/(1.+m*m*.022));vec3 o=c.rgb*l*1.45;float nab=.55+.45*sin(t*1.5+w.y*.7+w.x*.25);o+=(vec3(1.,.27,.045)*(.35+1.35*nab)+vec3(.5,.28,.10)*nab*nab)*c.a*uy;
-   float v=pow(1.-abs(dot(n,normalize(cameraPosition-w))),3.);o+=dip*v*.10*smoothstep(4.,-12.,w.y);o=mix(o,sis*.9,smoothstep(-6.5,-13.5,w.y)*.92);
+   float v=pow(1.-abs(dot(n,normalize(cameraPosition-w))),3.);o+=dip*v*.10*(1.-smoothstep(-12.,4.,w.y));o=mix(o,sis*.9,(1.-smoothstep(-13.5,-6.5,w.y))*.92);
 #ifdef GOVDE
    if(g>.985)discard;o*=1.-.75*g;gl_FragColor=vec4(o,1.-g);
 #else
@@ -85834,7 +85834,7 @@ const ET841=(()=>{
   /* kalkan küreleri: yarı saydam süt topu yerine kenarı yanan mühür kabuğu; ortası boş, düşman okunur */
   const KM={},kab=c=>KM[c]||(KM[c]=SB830.boya(new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:SB830.zaman,n:{value:SB830.gurultu()},c:{value:new THREE.Color(c).convertSRGBToLinear()}},
    vertexShader:'varying vec3 N,V,O;void main(){O=position;vec4 m=modelViewMatrix*vec4(position,1.);N=normalMatrix*normal;V=-m.xyz;gl_Position=projectionMatrix*m;}',
-   fragmentShader:`uniform float t;uniform sampler2D n;uniform vec3 c;varying vec3 N,V,O;void main(){float f=1.-abs(dot(normalize(N),normalize(V))),e=pow(f,3.2);float a=atan(O.z,O.x);vec4 k=texture2D(n,vec2(a*.48+t*.03,O.y*.55-t*.05));float cz=smoothstep(.06,.0,abs(k.r-.5))*(.25+.75*f),y=smoothstep(.03,.0,abs(fract(O.y*3.+.25)-.5))*step(.35,fract(a*2.546+floor(O.y*3.)*.37));gl_FragColor=vec4(c*(e*.55+cz*.20+y*.10*f),1.);}`})));
+   fragmentShader:`uniform float t;uniform sampler2D n;uniform vec3 c;varying vec3 N,V,O;void main(){float f=1.-abs(dot(normalize(N),normalize(V))),e=pow(f,3.2);float a=atan(O.z,O.x);vec4 k=texture2D(n,vec2(a*.48+t*.03,O.y*.55-t*.05));float cz=(1.-smoothstep(.0,.06,abs(k.r-.5)))*(.25+.75*f),y=(1.-smoothstep(.0,.03,abs(fract(O.y*3.+.25)-.5)))*step(.35,fract(a*2.546+floor(O.y*3.)*.37));gl_FragColor=vec4(c*(e*.55+cz*.20+y*.10*f),1.);}`})));
   let kt=0;XTICK.push(dt=>{if(!SB830.on()||!Z||(kt-=dt)>0)return;kt=.3;for(const e of Z.enemies)for(const m of[e.shieldM,e.bm&&e.bm.sh])if(m&&m.isMesh&&!m.userData.k841){m.userData.k841=1;m.material=kab(m.material.color?m.material.color.getHex():0xffe080);}});
   XTICK.push(()=>{U.value=SB830.on()&&Z&&Z.kind==='dungeon'?1:0;});}
  return{U};

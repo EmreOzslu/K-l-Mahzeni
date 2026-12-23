@@ -6,11 +6,11 @@ const DIP839=(()=>{
  const U={t:SB830.zaman,dip:{value:new THREE.Color(0xff5a14)},sis:{value:new THREE.Color(0x2a1a14)},isi:{value:new THREE.Vector4()},uy:{value:0}};
  let bas=null,el=null,kol=null,goz=null,yuk=0;
  /* gövde: omuzdan aşağısı saydamlaşıp karanlığa karışır, kesik yer görünmez */
- const mat=(gov)=>SB830.boya(new THREE.ShaderMaterial({uniforms:U,fog:false,transparent:!!gov,depthWrite:true,defines:gov?{GOVDE:1}:{},vertexShader:'attribute vec4 renk;varying vec4 c;varying vec3 w,k;varying float g;void main(){g=smoothstep(-1.0,-2.9,position.y);c=vec4(renk.rgb*renk.rgb,renk.a);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;k=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}',
+ const mat=(gov)=>SB830.boya(new THREE.ShaderMaterial({uniforms:U,fog:false,transparent:!!gov,depthWrite:true,defines:gov?{GOVDE:1}:{},vertexShader:'attribute vec4 renk;varying vec4 c;varying vec3 w,k;varying float g;void main(){g=(1.-smoothstep(-2.9,-1.0,position.y));c=vec4(renk.rgb*renk.rgb,renk.a);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;k=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}',
   fragmentShader:`uniform float t,uy;uniform vec3 dip,sis;uniform vec4 isi;varying vec4 c;varying vec3 w,k;varying float g;
-  void main(){vec3 n=normalize(k);float alt=.5-.5*n.y;vec3 d=isi.xyz-w;float m=length(d);vec3 l=dip*(alt*alt*1.25+.10)*smoothstep(3.,-13.,w.y)+vec3(.055,.068,.095)*(.55+.6*n.y);
+  void main(){vec3 n=normalize(k);float alt=.5-.5*n.y;vec3 d=isi.xyz-w;float m=length(d);vec3 l=dip*(alt*alt*1.25+.10)*(1.-smoothstep(-13.,3.,w.y))+vec3(.055,.068,.095)*(.55+.6*n.y);
    l+=vec3(1.,.60,.32)*(max(0.,dot(n,d/m))*isi.w/(1.+m*m*.022));vec3 o=c.rgb*l*1.45;float nab=.55+.45*sin(t*1.5+w.y*.7+w.x*.25);o+=(vec3(1.,.27,.045)*(.35+1.35*nab)+vec3(.5,.28,.10)*nab*nab)*c.a*uy;
-   float v=pow(1.-abs(dot(n,normalize(cameraPosition-w))),3.);o+=dip*v*.10*smoothstep(4.,-12.,w.y);o=mix(o,sis*.9,smoothstep(-6.5,-13.5,w.y)*.92);
+   float v=pow(1.-abs(dot(n,normalize(cameraPosition-w))),3.);o+=dip*v*.10*(1.-smoothstep(-12.,4.,w.y));o=mix(o,sis*.9,(1.-smoothstep(-13.5,-6.5,w.y))*.92);
 #ifdef GOVDE
    if(g>.985)discard;o*=1.-.75*g;gl_FragColor=vec4(o,1.-g);
 #else
