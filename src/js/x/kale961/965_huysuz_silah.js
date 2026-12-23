@@ -101,7 +101,7 @@ const HUY965=(()=>{
   ON.add('roll',()=>{const h=hz(),w=h&&h.w;if(w&&DL[w.i].roll&&Z.enemies)ilerle(DL[w.i].roll(w));},-10,'huy965');
   ON.add('hurt',d=>{const h=hz(),w=h&&h.w;if(d>0&&w&&DL[w.i].hurt)ilerle(DL[w.i].hurt(w));return undefined;},-90,'huy965');
   ON.add('floor',()=>{const h=hz();S.kuy=14;S.ka=0;if(!h||!realFloor(Z))return;const w=h.w;if(w){if(DL[w.i].kat){ilerle(DL[w.i].kat());return;}if(--w.k<=0){kus();return;}}satir();},-10,'huy965');
-  XTICK.push(dt=>{if(!dt||!P)return;if(S.sn>0&&(S.sn-=dt)<=0&&S.b)S.b.classList.remove('on');if(S.sev>0&&(S.sev-=dt)<=0)calcStats();if((S.tk+=dt)<.25)return;const d=S.tk;S.tk=0;const it=P.eq.weapon||null;
+  XTICK.push(dt=>{if(!dt||!P)return;if(S.sn>0&&(S.sn-=dt)<=0&&S.b)S.b.classList.remove('on');if(S.sev>0&&(S.sev-=dt)<=0)calcStats();if((S.tk+=dt)<.25)return;const d=S.tk;S.tk=0;const dg=!!(typeof DLG!=='undefined'&&DLG.on);if(dg!==S.dg){S.dg=dg;document.body.classList.toggle('konusma961',dg);}const it=P.eq.weapon||null;
    if((it&&it.id)!==S.id){const e=S.it;if(e&&e.hz965&&it&&S.id!=null&&P.inv.includes(e)){S.it=e;soz('de',true);}S.id=it&&it.id;S.it=it;satir();return;}
    S.it=it;const h=hz();if(!h)return;if(P.dead||panelOpen())return;const w=h.w;if(Z.kind==='town'){if(!S.ka){S.ka=1;S.cz=S.cz||'-';satir();after(3,()=>{if(Z&&Z.kind==='town')soz('ka');});}return;}if(!realFloor(Z))return;
    if(w){if(DL[w.i].tick)ilerle(DL[w.i].tick(d,w));}else if(!(h.kus>0)&&S.kuy>0&&(S.kuy-=d)<=0)dile();
