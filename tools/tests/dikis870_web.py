@@ -24,11 +24,20 @@ if SAHNE=='ocak':
     ev("closePanel();openX('dikis870');1");pg.wait_for_timeout(500);gez('.dkS');gez('.dkS');ok('söküldü',fn("return P.dikis870.length===0&&!P.load.some(k=>k&&k.startsWith('dk_'))&&P.load.length===5"))
 if SAHNE=='dovus':
     kat_git(katlar[0]);C={'cadi':[('c_atestopu','c_buzhalka'),('c_buzhalka','c_atestopu'),('c_zincir','c_goktasi'),('c_ejder','c_kar')],'sovalye':[('s_ezici','s_alev'),('s_hamle','s_gok'),('s_kasirga','s_deprem'),('s_kilic','s_zincir')]}[CLS]
+    # Yavaş koşucuda yazılım çizici bağlamı kaybedebilir ya da yükleme kartı geç kapanabilir; oyun o sırada bilerek donar.
+    HAL=lambda:fn("return[LOADCARD297.paused(),!!GFX69.lost,renderer.getContext().isContextLost(),MODE]")
+    def acik():
+        for _ in range(60):
+            h=HAL()
+            if not(h[0] or h[1] or h[2]): return
+            print('BEKLE İZ',h,flush=True);ev('window.__dur=0;requestAnimationFrame(loop);1');pg.wait_for_timeout(1000);dondur()
     for n,(a,z) in enumerate(C):
+        acik()
         r=fn(f"const k=DIKIS870.ac('{a}','{z}',P.cls);P.dikis870=[['{a}','{z}']];P.skLock=1;P.load=[CLASSES[P.cls].load[0],k,null,null,null];DIKIS870.benim();bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);P.face=Math.PI/2;adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,4);[[3.4,.2],[4.4,1.6],[4.6,-1.5],[6.2,.3],[5.8,2.4],[2.4,-1.9]].forEach((q,i)=>dogur(M[i%M.length],q[0],q[1],{{don:1,can:9}}));adim(6,()=>{{temiz();tut();}});tam();P.face=Math.PI/2;const r=useSkill(1);return[r,SKILLS[k].n]")
         ok('atıldı',r[0],r[1]);G=[]
         for i in range(9): ev("adim(%d,()=>{temiz();tut();});1"%(3 if i<6 else 5));G.append((f'{r[1]} {i}',kare()))
         levha(f'{n}',G,gen=560)
+        h=HAL();ok('sahne akıyor',not(h[0] or h[1] or h[2]),str(h))
         print('İZ',fn("return[DIKIS870.S.oz,DIKIS870.S.err,DIL773.S.zirve]"),flush=True)
 if SAHNE=='hizd':
     kat_git(katlar[0]);a,z=('c_atestopu','c_buzhalka') if CLS=='cadi' else ('s_ezici','s_alev')
