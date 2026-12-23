@@ -7,7 +7,8 @@ function gez131(on){const c=document.body.classList;if(on!==c.contains('km-gez')
 function ctx131(){const ov=typeof padOverlay==='function'?padOverlay():null;if(ov)return ov;
  if(PANEL){const p=$('#panel');if(p&&ovVisible(p))return p;}
  if(typeof BOON_OPEN!=='undefined'&&BOON_OPEN){const b=$('#boonO');if(b&&!b.classList.contains('hide'))return b;}
- const m=[...document.querySelectorAll('.modal')].filter(ovVisible).pop();return m||null;}
+ // Last visible modal wins; stop once it is found, without allocating two arrays.
+ const m=document.querySelectorAll('.modal');for(let i=m.length-1;i>=0;i--)if(ovVisible(m[i]))return m[i];return null;}
 function dlgCtx131(){return typeof DLG!=='undefined'&&DLG.on&&!dlgPassive146()&&MODE==='play'&&!PANEL&&!P.dead&&!(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!ctx131();}
 /* uzamsal gezinme: yöndeki en yakın öğe */
 function gezDir131(root,dx,dy){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;const cur=L.includes(ae)?ae:(PFE&&L.includes(PFE)?PFE:null);
@@ -17,7 +18,7 @@ function gezDir131(root,dx,dy){const L=navCands(root);if(!L.length)return;const 
  if(best)padMark(best);}
 function gezSeq131(root,d){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;let i=L.indexOf(L.includes(ae)?ae:PFE);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;padMark(L[i]);}
 function gezSonra131(root,rect){setTimeout(()=>{const c=ctx131();if(!c)return;const ae=document.activeElement;if(ae&&ae!==document.body&&c.contains(ae)&&document.body.contains(ae))return;
- const L=navCands(c);if(!L.length)return;let best=L[0],bd=1e9;for(const x of L){const q=x.getBoundingClientRect(),d=Math.hypot(q.left-rect.left,q.top-rect.top);if(d<bd){bd=d;best=x;}}padMark(best);},70);}
+ const L=navCands(c);if(!L.length)return;let best=L[0],bd=1e9;for(const x of L){const q=x.getBoundingClientRect(),dx=q.left-rect.left,dy=q.top-rect.top;if(Math.abs(dx)>=bd||Math.abs(dy)>=bd)continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=x;}}padMark(best);},70);}
 /* padMark: gerçek DOM odağı da taşınır (klavye Enter/Space doğal çalışır); kumanda kullanıldığında halka görünür */
 {const _pm=padMark;padMark=function(b){const r=_pm.apply(this,arguments);gez131(true);if(b&&b!==document.activeElement&&!(b.tagName==='INPUT'&&b.type!=='checkbox'&&b.type!=='range'||b.tagName==='TEXTAREA'))try{b.focus({preventScroll:true});}catch(e){}return r;};}
 /* ---- diyalog: atla + ipucu ---- */
@@ -30,10 +31,10 @@ function skip131(quiet=false){
 }
 function ipucu131(){const el=$('#dlg');if(!el||!DLG.on)return;let h=el.querySelector('.og131');const d=dev131();
  const passive=dlgPassive146();
- const html=passive?'<button type="button" class="d146-dlg-x" aria-label="'+T16('Diyaloğu kapat','Close dialogue')+'" title="'+T16('Diyaloğu kapat','Close dialogue')+'">×</button>':d==='pad'?`<kbd>A</kbd>${T16('İleri','Next')}<kbd>B</kbd>${T16('Atla','Skip')}`:d==='kb'?`<kbd>Enter</kbd>${T16('İleri','Next')}<kbd>Esc</kbd>${T16('Atla','Skip')}`:`<button type="button" class="og131s">${T16('Atla','Skip')}</button>`;
  if(!h){h=document.createElement('div');h.className='og131';el.appendChild(h);}
- const key=passive?'ambient':d;
- if(h.dataset.d!==key){h.dataset.d=key;h.innerHTML=html;const b=h.querySelector('button');if(b){b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();skip131();};}}}
+ const key=passive?'ambient':d;if(h.dataset.d===key)return;
+ const html=passive?'<button type="button" class="d146-dlg-x" aria-label="'+T16('Diyaloğu kapat','Close dialogue')+'" title="'+T16('Diyaloğu kapat','Close dialogue')+'">×</button>':d==='pad'?`<kbd>A</kbd>${T16('İleri','Next')}<kbd>B</kbd>${T16('Atla','Skip')}`:d==='kb'?`<kbd>Enter</kbd>${T16('İleri','Next')}<kbd>Esc</kbd>${T16('Atla','Skip')}`:`<button type="button" class="og131s">${T16('Atla','Skip')}</button>`;
+ h.dataset.d=key;h.innerHTML=html;const b=h.querySelector('button');if(b){b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();skip131();};}}
 {const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was&&!dlgPassive146()){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu131();}return r;};}
 function dev131set(d){if(OG131.dev===d)return;OG131.dev=d;if(typeof DLG!=='undefined'&&DLG.on)ipucu131();}
 /* klavye */

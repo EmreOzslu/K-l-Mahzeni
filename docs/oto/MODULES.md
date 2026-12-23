@@ -29,7 +29,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 32 |
-| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 55 |
+| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 57 |
 | `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 25 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
@@ -691,10 +691,10 @@
 | `x/637_canta_karar.js` | 637 · Mobil çantada karar özeti ve kuşanma şeridi; mevcut stat/işlem motorunu kullanır. | 4 |
 | `x/638_mobil_bildirim.js` | 638 · Rutin mobil bildirim kuyruğu, bilinmeyen/önemli mesajlar anında. Kare döngüsüne girmez. | 2 |
 | `x/670_kor_baskisi.js` | 670 · Hostile PvE impact +35%; no change to drops, HP pools, warning windows or save schema. | 2 |
-| `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 17 |
+| `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 18 |
 | `x/672_gorsel_beden.js` | 672 · Kahraman bedeni (20 maddelik görsel paket: 1, 2, 3, 5, 6, 7, 8) · yalnız yerel oyuncunun GLB iskeleti, görsel | 10 |
 | `x/673_yatay_ui.js` | 673 · Panel dili ve yatay telefon düzeni. Heybe (çanta), yanık kitap (beceriler), demir pano (ayarlar): malzeme 673_yatay_ui.css'te. | 6 |
-| `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 14 |
+| `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 16 |
 | `x/675_motionstudy.js` | AshEngine · contact-relative visual motion, evaluated after the body layers. | 5 |
 | `x/676_kul_yuku.js` | 676 · Kül Yükü görünür (522 sayacı üstüne) | 4 |
 | `x/677_hasim.js` | 677 · Hasım (61'deki intikamcı P.nem üstüne) | 4 |
@@ -806,7 +806,7 @@
 | `x/840_kul.js` | 840 · Külden küle: ölünce beden kor çizgisiyle aşağı doğru küle döner, rüzgârla savrulur; ekran kararıp mühür çatlar, kart sonra gelir. Dirilince aynı kül yerden toplanıp bedeni kurar. | 5 |
 | `x/841_et.js` | 841 · Et ve kumaş: düşman gövdeleri alçı gibi soluk durmasın. Dokunun açık grisi koyulaşır, köşe renginin kendi tonu (kan, küf, kor, is) öne çıkar; | 5 |
 | `x/842_okunur.js` | 842 · Patron dövüşü okunur: dört şey tek bakışta ayrılır. | 5 |
-| `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 7 |
+| `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 8 |
 | `x/852_hareket_yuku.js` | 852 · Son pozda hareket teması ve ivme karşılığı (Kül Şövalyesi / Fırtına Cadısı). | 12 |
 | `x/854_kartografya.js` | x854 · Haritacı: optional surveyed route planning and discovered landmark directory. | 18 |
 | `x/856_savas_tamponu.js` | 856 · Can çubuğu, temas gölgesi ve sürü ağları: GPU'ya yalnız çizilen örneklerin değişmiş matris aralığı gider. | 2 |
@@ -854,7 +854,7 @@
 | `x/962_sefer_hazirligi.js` | 962 · Sefer Hazırlığı: mevcut Kül Kuyusu kat seçiminin salt okunur hazırlık levhası. | 7 |
 | `x/963_kale_rehberi.js` | 963 · Kale Rehberi: sık kullanılan gerçek kale hizmetlerini bul. Menü kartı, | 8 |
 | `x/963_orste_ritim.js` | 963 · Örste ritim: Demirhane'deki örste eşyanı kendin döversin. Notalar soldaki kor çizgiye gelince vur; çekiç de vuruştan önce kalkar, yani ses kapalıyken de gözle çalınır. | 15 |
-| `x/964_ozellik_avcisi.js` | 964 · Özellik Avcısı. Sınıfa göre üç kesin özellik hedefi, bilinen eşyaya | 9 |
+| `x/964_ozellik_avcisi.js` | 964 · Özellik Avcısı. Sınıfa göre üç kesin özellik hedefi, bilinen eşyaya | 10 |
 | `x/964_vitray_gunlugu.js` | 964 · Vitray günlüğü: kuyunun doğusundaki yıkık şapel duvarında beş sivri kemerli pencere. Devrilen her bölüm patronu kendi cam sahnesini, her Kat Lordu kendi küçük camını yakar. | 21 |
 | `x/965_huysuz_silah.js` | 965 · Huysuz silah: elindeki silahla yeterince düşman devirince uyanır, adını söyler ve bir şeyler istemeye başlar. | 19 |
 | `x/965_ses_yonu.js` | 965 · Sesin yönü. Gerçek düşman telegraph alanı oyuncuya artık temas | 4 |

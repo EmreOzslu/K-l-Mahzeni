@@ -55,6 +55,9 @@ const suites = [
   game + 'pol48_asset_fps.cjs',
   game + 'pol48_world.cjs',
   game + 'pol48_iconperf.cjs',
+  game + 'pol49_shader_scan.cjs',
+  game + 'pol49_enemy.cjs',
+  game + 'pol49_affixperf.cjs',
 ];
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };

@@ -70,7 +70,22 @@ function spawnZone(z){if(z.kind==='town'||z.boss)return;const A=ACTS[z.act],m=z.
   for(let k=0;k<3;k++){const q=randIn(z,er);if(q)spawnEnemy(z,t,q.x,q.z,1);}}
  if(z.kind==='map'){const er=z.exitRoom,bk=ACTS[z.act].boss;const p=randIn(z,er,2)||{x:er.cx+.5,z:er.cy+.5};const b=spawnEnemy(z,bk,p.x,p.z,3,{boss:true,hpMul:.55});b.mapBoss=1;}
 }
-function aggro(e){if(e.aggro)return;e.aggro=true;for(const o of Z.enemies)if(!o.aggro&&!o.dead&&dist(o.x,o.z,e.x,e.z)<6)o.aggro=true;}
+function aggro(e){if(e.aggro)return;e.aggro=true;for(const o of Z.enemies)if(!o.aggro&&!o.dead){const dx=o.x-e.x,dz=o.z-e.z;if(Math.abs(dx)>6||Math.abs(dz)>6)continue;if(Math.hypot(dx,dz)<6)o.aggro=true;}}
+/* Only actual equal Three Color values can skip a redundant emissive write.
+   Compare components, not a per-rig timestamp: materials may be shared or
+   changed by a different effect. Respect the renderer's current colour mode. */
+const EMIT07={mode:null,fn:null,convert:null,pal:new Map()};
+function enemyGlow07(r,hex){
+ const cm=THREE.ColorManagement,mode=cm?.legacyMode,fn=THREE.Color.prototype.setHex,convert=cm?.toWorkingColorSpace;
+ if(EMIT07.mode!==mode||EMIT07.fn!==fn||EMIT07.convert!==convert){EMIT07.mode=mode;EMIT07.fn=fn;EMIT07.convert=convert;EMIT07.pal.clear();}
+ let wanted=null;
+ const mats=r.mats,n=mats.length;for(let i=0;i<n;i++){if(!(i in mats))continue;const c=mats[i].emissive;if(!c)continue;
+  // Custom materials retain the original method call, even on equal RGB.
+  if(c.constructor!==THREE.Color||c.setHex!==fn){c.setHex(hex);continue;}
+  if(!wanted){wanted=EMIT07.pal.get(hex);if(!wanted){wanted=new THREE.Color().setHex(hex);EMIT07.pal.set(hex,wanted);}}
+  if(!Object.is(c.r,wanted.r)||!Object.is(c.g,wanted.g)||!Object.is(c.b,wanted.b))c.setHex(hex);
+ }
+}
 function enemyAct(e,act,dur){e.actStamp=(e.actStamp||0)+1;e.act=act;e.actT=0;e.actDur=dur;e.hitDone=0;}
 function shootAt(e,kind,spdP,dmgM){const lead=.35,tx=P.x+(INP.mv.x*ST.move*lead),tz=P.z+(INP.mv.z*ST.move*lead);const a=Math.atan2(tx-e.x,tz-e.z);
  spawnProj({kind,x:e.x+Math.sin(a)*.5,z:e.z+Math.cos(a)*.5,y:1.1*(e.d.sc||1),ang:a,spd:spdP||7.5,life:2.4,own:'e',dmg:e.dmg*(dmgM||1),el:e.d.el,src:e,r:.25});}
@@ -100,13 +115,12 @@ function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW
   if(d<14)for(const o of (SG6.on?sgNear6(e):L)){if(o===e||o.dead)continue;const ox=e.x-o.x,oz=e.z-o.z;if(Math.abs(ox)>1.5||Math.abs(oz)>1.5)continue;const od=Math.hypot(ox,oz),mn=e.r+o.r+.05;if(od<mn&&od>.001){const p=(mn-od)*.5;moveEnt(e,ox/od*p,oz/od*p,e.r);}}
   // Yapay zekâ adımından sonraki gerçek konum; aynı noktada yön yine tanımlı.
   if(dt>0&&d<e.r+.8){
-   const ox=e.x-P.x,oz=e.z-P.z,gap=Math.hypot(ox,oz),contact=e.r+.32;
-   if(gap<contact){const push=(contact-gap)*.5,deg=Number.isFinite(e.face)?e.face:0;
-    moveEnt(e,(gap>.0001?ox/gap:Math.sin(deg))*push,(gap>.0001?oz/gap:Math.cos(deg))*push,e.r);}
+   const ox=e.x-P.x,oz=e.z-P.z,contact=e.r+.32;
+   if(!(Math.abs(ox)>contact||Math.abs(oz)>contact)){const gap=Math.hypot(ox,oz);if(gap<contact){const push=(contact-gap)*.5,deg=Number.isFinite(e.face)?e.face:0;
+    moveEnt(e,(gap>.0001?ox/gap:Math.sin(deg))*push,(gap>.0001?oz/gap:Math.cos(deg))*push,e.r);}}
   }
   const R0=e.rig;R0.root.position.set(e.x,R0.root.position.y,e.z);R0.yaw.rotation.y+=angDiff(e.face,R0.yaw.rotation.y)*Math.min(1,dt*10);
-  if(e.ail.frozen>0){R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(0x3080b0));}
-  else R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(e.flash>.06?0xffffff:e.flash>0?0x803020:e.ail.shock>0&&Math.sin(T*30)>0?0x403060:e.breach?0x5a1080:e.ail.stunned>0?0x302810:0));
+  enemyGlow07(R0,e.ail.frozen>0?0x3080b0:e.flash>.06?0xffffff:e.flash>0?0x803020:e.ail.shock>0&&Math.sin(T*30)>0?0x403060:e.breach?0x5a1080:e.ail.stunned>0?0x302810:0);
   if(!TEMAS272.held(e)&&!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.boss?(BOSSPREP285?.clock(e)??e.actT):e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
   if(e.boss)BOSSPREP285?.apply(e,R0);
   if(e.ail.stunned>0&&chance(.15))PA.emit(e.x+R(-.3,.3),(1.9*(e.d.sc||1)),e.z+R(-.3,.3),R(-.5,.5),.3,R(-.5,.5),.4,.08,[1,1,.6],0,0,0);
@@ -152,7 +166,7 @@ function basicAI(e,dt,d,dx,dz,slow){let[tg,td]=pickTarget(e,d);const tx=tg.x-e.x
  if(ai==='exploder'){if(d<1.8&&!e.fuse){e.fuse=1;enemyAct(e,'claw',.9);e.hitAt=5;sfx('summon');const ex=e;
    tele({shape:'circle',x:e.x,z:e.z,r:2.3,delay:.85,dmg:e.dmg*1.6,el:'fire',own:'e',src:e,col:0xffa020,onRes:()=>{if(ex.dead)return;fireBurst(ex.x,.8,ex.z,1.6);sfx('boom');shake(.4);impactDecal(TEX.scorch,ex.x,ex.z,3.5,0xffffff,.9,20);
     for(const o of Z.enemies)if(o!==ex&&!o.dead&&dist(o.x,o.z,ex.x,ex.z)<2.3){o.hp-=ex.dmg;if(o.hp<=0)killEnemy(o);}ex.xpm=1;killEnemy(ex,null,{dx:0,dz:0,over:1,el:'fire',big:1});}});
-   e.onAct=()=>{const s=1+Math.sin(T*30)*.06;e.rig.body.scale.setScalar((e.d.sc||1)*s*1.08);e.rig.mats.forEach(m=>m.emissive&&m.emissive.setHex(Math.sin(T*25)>0?0x804000:0x200000));};return 0;}}
+   e.onAct=()=>{const s=1+Math.sin(T*30)*.06;e.rig.body.scale.setScalar((e.d.sc||1)*s*1.08);enemyGlow07(e.rig,Math.sin(T*25)>0?0x804000:0x200000);};return 0;}}
  let gx=dx,gz=dz,gd=d;if(tg!==P){gx=tx;gz=tz;gd=td;}
  if(ai==='flank'&&gd>reach&&tg===P&&los){
   const a=(e.tm.lane||1)*.86*clamp((gd-reach)/2,0,1),sn=Math.sin(a),cs=Math.cos(a);
