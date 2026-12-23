@@ -13982,7 +13982,9 @@ const STIL703=(()=>{
  S.yaz=()=>{const B=document.body;if(!B)return;for(const o of S.L){if(o.kap==='body'){const v=!!B.querySelector(o.q);if(v!==o.v){o.v=v;B.classList.toggle(o.c,v);}}
   else for(const e of document.querySelectorAll(o.kap)){const v=!!e.querySelector(o.q);if(v!==e.classList.contains(o.c))e.classList.toggle(o.c,v);}}};
  let ist=0;const iste=()=>{if(!ist){ist=1;queueMicrotask(()=>{ist=0;S.tara();});}};
- const basla=()=>{S.tara();new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});let n=0;const f=()=>{requestAnimationFrame(f);S.yaz();if(++n%60===0)S.tara();};requestAnimationFrame(f);};
+ const basla=()=>{S.tara();if(!S.erken)new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});let n=0;const f=()=>{requestAnimationFrame(f);S.yaz();if(++n%60===0)S.tara();};requestAnimationFrame(f);};
+ /* ilk çeviri hemen: tarayıcı bir öğeyi bir kez ":has çapası" diye işaretlerse işaret kalıcıdır ve sayfaya giren her öğe gövdeyi yine baştan hesaplatır */
+ if(document.body)try{S.tara();new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});S.erken=1;}catch(e){S.err=String(e);}
  if(document.readyState==='complete')setTimeout(basla,0);else addEventListener('load',()=>setTimeout(basla,0));
  return S;
 })();
@@ -96927,6 +96929,19 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
   scene.onAfterRender=function(){ac();return a.apply(this,arguments);};
   const _r=render;render=function(){try{return _r.apply(this,arguments);}finally{if(GIZ.length)ac();}};}
  window.__km1011=v=>{if(v!=null)S.on=!!v;return{on:S.on,n:S.n,grup:S.grup,cizim:S.cizim,tek:S.tek,havuz:GR.size,mal:[...MAL.keys()],err:S.err};};
+ return S;
+})();
+
+/* 1012 · Dövüşte sayfa işi (V10-A2). Hasar sayısı WebGL'de çizilir (99zzz_perf12 drawDn12); 09_ui yine de her vuruşta sayfaya görünmez bir .dn ekleyip siliyordu.
+   Gövde bir kez :has çapası sayıldığından sayfaya giren her öğe ~280 öğenin stilini yeniden hesaplatır: ölçüm (4× yavaş işlemci, 70 düşman) kare başına 40 ms.
+   Artık öğe sayfaya girmez; ömrünü sprite'a bildirmek için bağlı görünür, remove() ile düşer. SET.dnGL12=false (sayılar DOM'da) eski yolu kullanır.
+   Kapatma: ?c1012=0 */
+const SADE1012=(()=>{
+ const S={off:/[?&]c1012=0\b/.test(location.search),n:0};if(S.off||typeof LBL==='undefined'||!LBL)return S;
+ const ek=LBL.appendChild,bagli={get(){return this._b1012;},configurable:true};
+ const sil=function(){if(this._b1012)this._b1012=false;else Element.prototype.remove.call(this);};
+ LBL.appendChild=function(el){if(!el||el.className!=='dn'||SET.dnGL12===false)return ek.apply(this,arguments);
+  el._b1012=true;Object.defineProperty(el,'isConnected',bagli);el.remove=sil;S.n++;return el;};
  return S;
 })();
 

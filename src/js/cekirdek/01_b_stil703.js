@@ -39,7 +39,9 @@ const STIL703=(()=>{
  S.yaz=()=>{const B=document.body;if(!B)return;for(const o of S.L){if(o.kap==='body'){const v=!!B.querySelector(o.q);if(v!==o.v){o.v=v;B.classList.toggle(o.c,v);}}
   else for(const e of document.querySelectorAll(o.kap)){const v=!!e.querySelector(o.q);if(v!==e.classList.contains(o.c))e.classList.toggle(o.c,v);}}};
  let ist=0;const iste=()=>{if(!ist){ist=1;queueMicrotask(()=>{ist=0;S.tara();});}};
- const basla=()=>{S.tara();new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});let n=0;const f=()=>{requestAnimationFrame(f);S.yaz();if(++n%60===0)S.tara();};requestAnimationFrame(f);};
+ const basla=()=>{S.tara();if(!S.erken)new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});let n=0;const f=()=>{requestAnimationFrame(f);S.yaz();if(++n%60===0)S.tara();};requestAnimationFrame(f);};
+ /* ilk çeviri hemen: tarayıcı bir öğeyi bir kez ":has çapası" diye işaretlerse işaret kalıcıdır ve sayfaya giren her öğe gövdeyi yine baştan hesaplatır */
+ if(document.body)try{S.tara();new MutationObserver(iste).observe(document.head,{childList:true,subtree:true});S.erken=1;}catch(e){S.err=String(e);}
  if(document.readyState==='complete')setTimeout(basla,0);else addEventListener('load',()=>setTimeout(basla,0));
  return S;
 })();
