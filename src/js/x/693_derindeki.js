@@ -45,7 +45,7 @@ const DERINDEKI693=(()=>{
   if(typeof ses693==='function')ses693();
  }
  /* derin inilti: yalnız mevcut ses düğümleri, dosya yok */
- function ses693(){try{const A=typeof AC!=='undefined'&&AC;if(!A||A.state!=='running'||SET.sound===false)return;const n=A.currentTime,G=A.createGain(),F=A.createBiquadFilter();F.type='lowpass';F.frequency.value=190;G.gain.setValueAtTime(0,n);G.gain.linearRampToValueAtTime(.22,n+3);G.gain.linearRampToValueAtTime(.12,n+7);G.gain.linearRampToValueAtTime(0,n+11);F.connect(G);G.connect(typeof MG!=='undefined'&&MG?MG:A.destination);for(const [f,h] of [[41,33],[62.5,47],[83,71]]){const o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,n);o.frequency.linearRampToValueAtTime(h,n+10);o.connect(F);o.start(n);o.stop(n+11.2);}}catch(_){}}
+ function ses693(){try{const A=AU.ctx;if(!A||A.state!=='running'||SET.sound===false)return;const n=A.currentTime,G=A.createGain(),F=A.createBiquadFilter();F.type='lowpass';F.frequency.value=190;G.gain.setValueAtTime(0,n);G.gain.linearRampToValueAtTime(.22,n+3);G.gain.linearRampToValueAtTime(.12,n+7);G.gain.linearRampToValueAtTime(0,n+11);F.connect(G);G.connect(AU.sfx10||AU.m);for(const [f,h] of [[41,33],[62.5,47],[83,71]]){const o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,n);o.frequency.linearRampToValueAtTime(h,n+10);o.connect(F);o.start(n);o.stop(n+11.2);}}catch(_){}}
  XTICK.push(dt=>{if(S.err)return;const uy=on()&&Z&&Z.kind==='dungeon'&&UCURUM692.S.z===Z&&!UCURUM692.S.err;
   if(!uy){if(S.m)S.m.visible=false;S.t=-1;return;}
   try{if(S.z!==Z){S.z=Z;S.t=-1;if(S.m)S.m.visible=false;S.cd=Z.boss?rr0(14,22):rr0(22,46);}
