@@ -139,7 +139,7 @@ const DIKIS870=(()=>{
  };
 
  /* ---------- dikiş izi: iki renkli çapraz dikiş, tek çizim ---------- */
- const IZ=[],IN=72,RNK={phys:0xe2c08a,fire:0xff5a10,cold:0x3aa0ff,light:0x9a5cff};let izM=null;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_p=new THREE.Vector3(),_o=new THREE.Vector3(),_y=new THREE.Vector3(0,1,0),_c=new THREE.Color();
+ const IZ=[],IN=72,RNK={phys:0xffbe62,fire:0xff5a10,cold:0x3aa0ff,light:0x9a5cff};let izM=null;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_p=new THREE.Vector3(),_o=new THREE.Vector3(),_y=new THREE.Vector3(0,1,0),_c=new THREE.Color();
  function izKur(){const g=new THREE.BufferGeometry(),V=[],I=[],serit=(a,L,w)=>{const c=Math.cos(a),s=Math.sin(a),i=V.length/3;for(const[u,v]of[[-w,-L],[w,-L],[w,L],[-w,L]])V.push(u*c+v*s,0,v*c-u*s);I.push(i,i+2,i+1,i,i+3,i+2);};
   serit(0,.27,.022);serit(.72,.2,.042);serit(-.72,.2,.042);g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setIndex(I);
   izM=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,toneMapped:false}),IN);izM.frustumCulled=false;izM.renderOrder=5;izM.name='dikis870';izM.count=0;izM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);izM.setColorAt(0,_c);scene.add(izM);}

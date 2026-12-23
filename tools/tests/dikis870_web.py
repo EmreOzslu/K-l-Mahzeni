@@ -5,10 +5,11 @@ import os,sys
 SAHNELER=r'''
 MAL="P.gold=9e4;P.mats.demir=99;P.mats.ruh=40;P.mats.kor=9;1"
 def gez(sec,ad=None):
-    q=pg.locator(sec).first;q.scroll_into_view_if_needed(timeout=8000)
-    (q.click if '--masa' in sys.argv else q.tap)(timeout=8000);pg.wait_for_timeout(260)
+    r=pg.evaluate("s=>{const e=document.querySelector(s);if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return[x,y,!!h&&(h===e||e.contains(h)),h&&h.className]}",sec)
+    ok('basılabilir '+sec,bool(r and r[2]),str(r))
+    if r: (pg.mouse.click if '--masa' in sys.argv else pg.touchscreen.tap)(r[0],r[1]);pg.wait_for_timeout(260)
 if SAHNE=='ocak':
-    pg.wait_for_timeout(3000);ev(MAL);ev("document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#boonO').forEach(x=>x.remove());openNpc('smith');1");pg.wait_for_timeout(700)
+    pg.wait_for_timeout(3000);ev('render=()=>{};1');ev(MAL);ev("document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#boonO').forEach(x=>x.remove());openNpc('smith');1");pg.wait_for_timeout(700)
     yolla('1demirci',ham());gez('[data-dkac]');yolla('2bos',ham())
     A,B={'cadi':('c_atestopu','c_buzhalka'),'sovalye':('s_ezici','s_alev')}[CLS]
     gez(f'[data-dkb="{A}"]');gez(f'[data-dkb="{B}"]');yolla('3secili',ham());ad1=ev(f"SKILLS['dk_{A}__{B}'].n")
