@@ -15,10 +15,10 @@ const SEC952=(()=>{
   const fx=Math.sin(p.face||0),fz=Math.cos(p.face||0),f0=(x*fx+y*fz)/dd;
   let best=null,score=-Infinity;
   for(const it of z.inter){
-   if(it===native||!safe(it)||!Number.isFinite(it.r)||it.r<=0)continue;
+   if(it===native||!it||!Number.isFinite(it.r)||it.r<=0)continue;
    const dx=it.x-p.x,dz=it.z-p.z,lim=Math.min(it.r,dd+.48);
    if(Math.abs(dx)>=lim||Math.abs(dz)>=lim)continue;
-   const q=d2(dx,dz);if(q>=lim*lim||q<.0144)continue;
+   const q=d2(dx,dz);if(q>=lim*lim||q<.0144||!safe(it))continue;
    const d=Math.sqrt(q),f=(dx*fx+dz*fz)/d;
    // Clearly faced alternative only: never silently jump to a side/behind or distant target.
    if(f<.80||f-f0<.52)continue;

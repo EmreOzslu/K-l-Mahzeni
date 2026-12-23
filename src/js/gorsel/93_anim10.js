@@ -8,8 +8,8 @@ function whipElbow10(t){if(t<.22)return 1.05*smooth(t/.22);if(t<.36)return lerp(
  if(s.act&&ANIMS[s.act]&&s.actDur>0){const t=clamp(s.actT/s.actDur,0,1);const w=t>.88?(1-t)/.12:1;
   const keys=ANIMS[s.act],foot=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
   const lead=Math.min(1,foot+.08/s.actDur),fw=foot>.88?(1-foot)/.12:1;
-  const cy=poseAt(keys,foot).chY||0,ly=poseAt(keys,lead).chY||0;
-  const hl=(ly-cy)*.45*fw;r.hips.rotation.y+=hl;r.chest.rotation.y-=hl*.75;
+  let hl=0;if(lead!==foot){const cy=poseAt(keys,foot,'chY')||0,ly=poseAt(keys,lead,'chY')||0;hl=(ly-cy)*.45*fw;}
+  r.hips.rotation.y+=hl;r.chest.rotation.y-=hl*.75;
   const e=whipElbow10(t);const bR=-r.elbowR.rotation.x;r.elbowR.rotation.x=-(bR+(e-bR)*w);
   if(twoH10(s.act)){const bL=-r.elbowL.rotation.x;r.elbowL.rotation.x=-(bL+(e*.85-bL)*w);}}
  /* --- sınıfa özel takla (yalnız yerel oyuncu; Avcı klasik akrobatik perendeyi korur) --- */

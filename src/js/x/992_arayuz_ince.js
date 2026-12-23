@@ -27,14 +27,14 @@ const INCE992=(()=>{
  function kur(){if(R)return R;const T=THREE,s=new T.Scene(),L=(c,g,x,y,z)=>{const l=new T.DirectionalLight(c,g);l.position.set(x*6,y*6,z*6);s.add(l,l.target);return[l,x*6,y*6,z*6];};
   s.add(new T.HemisphereLight(0xdccfb8,0x33241c,.5));const ls=[L(0xffd2a0,1.3,-.7,.9,1),L(0x7fb2c8,.5,1,.3,.7),L(0xffe3bd,1,-.6,.8,-1)];const rt=new T.WebGLRenderTarget(W,H);rt.texture.encoding=T.sRGBEncoding;
   return R={s,ls,rt,cam:new T.PerspectiveCamera(25,W/H,.1,40),px:new Uint8Array(W*H*4),im:null,vp:new T.Vector4(),sc:new T.Vector4(),cc:new T.Color()};}
- function cek(cv){const r=P.rig&&P.rig.root,par=r&&r.parent;if(!par)return false;const K=kur(),x=cv.getContext('2d');if(!K.im)K.im=x.createImageData(W,H);
+ function cek(cv,son){if(S.bek&&performance.now()-S.bek<1500)return false;const r=P.rig&&P.rig.root,par=r&&r.parent;if(!par)return false;const K=kur(),x=cv.getContext('2d');
   const sira=par.children.indexOf(r),rt0=renderer.getRenderTarget(),st=renderer.getScissorTest(),ac=renderer.autoClear,ca=renderer.getClearAlpha(),sh=renderer.shadowMap.autoUpdate,vis=r.visible;renderer.getViewport(K.vp);renderer.getScissor(K.sc);renderer.getClearColor(K.cc);
   const d6=THREE.ShaderLib.standard.uniforms.d678,D6=d6&&d6.value,d0=D6?D6[12]:0,a=P.face+.62,px=r.position.x,py=r.position.y,pz=r.position.z;
   try{if(D6)D6[12]=0;K.s.environment=scene.environment;K.s.add(r);r.visible=true;for(const[l,lx,ly,lz]of K.ls){const c=Math.cos(a),q=Math.sin(a);l.position.set(px+lx*c+lz*q,py+ly,pz-lx*q+lz*c);l.target.position.set(px,py+1,pz);}
    K.cam.position.set(px+Math.sin(a)*5.6,py+1.9,pz+Math.cos(a)*5.6);K.cam.lookAt(px,py+1.14,pz);
-   renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(K.rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(K.s,K.cam);renderer.readRenderTargetPixels(K.rt,0,0,W,H,K.px);
+   renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(K.rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(K.s,K.cam);S.bek=performance.now();PANEL995.oku(K.rt,W,H,im=>{S.bek=0;x.putImageData(im,0,0);if(son)son();});
   }finally{if(D6)D6[12]=d0;r.visible=vis;par.add(r);const z=par.children;z.splice(z.indexOf(r),1);z.splice(sira,0,r);renderer.shadowMap.autoUpdate=sh;renderer.setRenderTarget(rt0);renderer.setViewport(K.vp);renderer.setScissor(K.sc);renderer.setScissorTest(st);renderer.autoClear=ac;renderer.setClearColor(K.cc,ca);}
-  const D=K.im.data;for(let y=0;y<H;y++)D.set(K.px.subarray(y*W*4,(y+1)*W*4),(H-1-y)*W*4);x.putImageData(K.im,0,0);return true;}
+  return true;}
  function etki(x,s,t){const c=ELC[s.el]||'#e8c890',g=s.tags||[],h=t<.35?0:(t-.35)/.65;x.save();x.globalCompositeOperation='lighter';x.strokeStyle=x.fillStyle=c;x.shadowColor=c;x.shadowBlur=14;const al=h>0?1-h:0;x.globalAlpha=al;x.lineCap='round';
   if(h>0){if(g.includes('chain')){x.lineWidth=3;x.beginPath();x.moveTo(134,98);for(let i=1;i<8;i++)x.lineTo(134+i*14,98+((i*37+((t*20)|0)*17)%23-11));x.stroke();}
    else if(g.includes('projectile')){const p=134+h*100;x.beginPath();x.arc(p,98,7,0,7);x.fill();x.lineWidth=5;x.globalAlpha=al*.5;x.beginPath();x.moveTo(p-34*Math.min(1,h*3),98);x.lineTo(p,98);x.stroke();}
@@ -46,10 +46,10 @@ const INCE992=(()=>{
   let cv=d.querySelector('canvas.gs992');if(!cv){cv=document.createElement('canvas');cv.className='gs992';cv.width=W;cv.height=H;cv.setAttribute('aria-hidden','true');d.appendChild(cv);}
   if(S.sk!==k){S.sk=k;S.at=1.2;}S.at+=dt;
   if(S.at>1.7&&!P.act&&!(P.busy>0)){S.at=0;P.act=s.anim||'cast';P.actSk=s;P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=.62;}
-  const t0=performance.now();if(cek(cv)){const t=S.at/.62;if(t<1.5)etki(cv.getContext('2d'),s,Math.min(1,t/1.5));S.n++;}S.ms=performance.now()-t0;}
+  const t0=performance.now(),t=S.at/.62;if(cek(cv,()=>{if(t<1.5)etki(cv.getContext('2d'),s,Math.min(1,t/1.5));})){S.n++;}S.ms=performance.now()-t0;}
  if(AK)XTICK.push(dt=>{if(S.err>3||!P||(S.t-=dt)>0)return;S.t=.25;try{if(!PANEL)yuva();if(typeof OG131!=='undefined'&&OG131.dev==='kb'&&dok())OG131.dev='ptr';}catch(e){S.err++;console.warn('992',e);}});
  /* panel açıkken tek oyunculuda oyun durur, XTICK işlemez: paneli kendi saatiyle sürer; panel kapalıyken yalnız bir koşul bakar */
  let bos=0,cu=0;if(AK)setInterval(()=>{const acik=PANEL==='skills'&&MODE==='play'&&!document.hidden&&P&&P.rig;if(!acik&&S.sk){S.sk=null;if(!NET.on)P.act=null;}if(!PANEL||S.err>3||!P)return;
   try{if((cu=(cu+1)%4)===0){cubuk();kart();}if(!acik||S.ms>40&&(bos=(bos+1)%3))return;const dt=.08;gosteri(dt);if(S.sk&&!NET.on){if(P.act){P.actT+=dt;if(P.actT>=P.actDur)P.act=null;}updatePlayerVisual(dt);}}catch(e){S.err++;console.warn('992',e);}},80);
- return{AK,S,cubuk,yuva,gosteri};
+ return{AK,S,cubuk,yuva,gosteri,isit:()=>cek(Object.assign(document.createElement('canvas'),{width:W,height:H}))};
 })();

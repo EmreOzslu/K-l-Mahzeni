@@ -194,7 +194,7 @@ const QPOOL=[{k:'kill',n:'{x} düşman öldür',a:80,b:160},{k:'elite',n:'{x} na
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function qEnsure(){X0();if(P.qd&&P.qd.day===today())return;const rnd=mulberry((Date.now()/864e5|0)*31+7);const pool=QPOOL.filter(q=>q.k!=='kuyu'||kuyuOpen());const L=[];while(L.length<3&&pool.length){const q=pool.splice(Math.floor(rnd()*pool.length),1)[0];L.push({k:q.k,n:q.n,x:Math.round(q.a+(q.b-q.a)*rnd()),p:0,done:0});}P.qd={day:today(),L};}
 function qProg(k,n,e){if(!P||MODE!=='play')return;qEnsure();for(const q of P.qd.L){if(q.done)continue;if(q.k===k||(q.k==='elite'&&k==='kill'&&e&&e.rar>=2)){if(q.k==='kill'&&k!=='kill')continue;q.p+=(q.k==='elite'?1:n);if(q.p>=q.x){q.p=q.x;q.done=1;qReward(q);}}}}
-function qReward(q){const g=Math.round(150*(1+P.lvl*.6));P.gold+=g;gainXp(Math.round(xpNeed(Math.min(99,P.lvl))*.12));for(let i=0;i<2;i++)dropCur(rollCurrency(),P.x+R(-1,1),P.z+R(-1,1));banner('Görev tamamlandı',esc(q.n.replace('{x}',q.x))+` · +${g} altın`);sfx('vo_win');stat('quests');}
+function qReward(q){const g=Math.round(150*(1+P.lvl*.6));P.gold+=g;gainXp(Math.round(xpNeed(Math.min(99,P.lvl))*.12));for(let i=0;i<2;i++)dropCur(rollCurrency(),P.x+R(-1,1),P.z+R(-1,1));banner(T16('Görev tamamlandı','Quest complete'),esc(questTitle13(q))+T16(` · +${g} altın`,` · +${g} gold`));sfx('vo_win');stat('quests');}
 {const _og=openGuardChest;openGuardChest=function(it){_og(it);qProg('chest',1);stat('chests');};}
 {const _ef2=enterFloor;enterFloor=function(f,s){const b=Z;_ef2(f,s);if(Z!==b&&inDungeon())qProg('floor',1);};}
 const ACHS=[
@@ -216,15 +216,27 @@ function achCheck(){X0();for(const a of ACHS){if(P.ach[a[0]])continue;let ok=fal
 let ACHT=0;XTICK.push(dt=>{ACHT-=dt;if(ACHT<=0){ACHT=2;achCheck();qEnsure();}});
 {const _di=dropItem;dropItem=function(it,x,z){if(it&&it.rar===5)stat('mythic');return _di(it,x,z);};}
 /* Görev Panosu: hedef ve ilerleme ilk bakışta; ödülün işleyişi isteğe bağlı. */
+const QEN13={kill:'Defeat {x} enemies',elite:'Defeat {x} rare or elite enemies',floor:'Descend {x} floors',chest:'Open {x} floor guardian chests',cast:'Use {x} skills',rescue:'Rescue {x} lost adventurers',kuyu:'Descend {x} depths in the Ash Well'};
+function questTitle13(q){
+ const raw=String(q?.n??'');if(!raw)return T16('Bilinmeyen görev','Unknown quest');const canon=QPOOL.some(x=>x.k===q?.k&&x.n===raw);
+ const en=canon?(q.k==='rescue'&&Number(q.x)===1?'Rescue 1 lost adventurer':QEN13[q.k]||raw):raw;
+ return T16(raw,en).replace('{x}',q?.x??'—');
+}
+// Presentation only: never rewrite saved quest counts or award eligibility.
+function questProgress13(q){
+ const max=Number(q?.x),p=Number(q?.p),valid=q?.x!=null&&q?.p!=null&&Number.isFinite(max)&&max>0&&Number.isFinite(p);
+ const progress=valid?Math.max(0,Math.min(max,p)):0;
+ return{valid,max,progress,count:valid?progress+' / '+max:'—',pct:valid?Math.round(progress/max*100):0};
+}
 function dailyQuestBoard13(){
- const en={kill:'Defeat {x} enemies',elite:'Defeat {x} rare or elite enemies',floor:'Descend {x} floors',chest:'Open {x} floor guardian chests',cast:'Use {x} skills',rescue:'Rescue {x} lost adventurers',kuyu:'Descend {x} depths in the Ash Well'};
  const done=T16('Tamamlandı','Completed');
- const rows=P.qd.L.map((q,i)=>{
-  const title=esc(T16(q.n,QPOOL.some(x=>x.k===q.k&&x.n===q.n)?(en[q.k]||q.n):q.n).replace('{x}',q.x));
-  const id='quest13-title-'+i,max=Number(q.x),progress=Number(q.p),count=progress+' / '+max;
-  return `<div class="xqi${q.done?' done':''}"><b id="${id}">${title}</b><span class="quest13count" aria-hidden="true">${q.done?done:count}</span><div class="xqb" role="progressbar" aria-labelledby="${id}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${progress}" aria-valuetext="${q.done?done+' · ':''}${count}"><i style="width:${Math.round(progress/max*100)}%"></i></div></div>`;
- }).join('');
- return `<div class="xq quest13"><section class="quest13list" aria-label="${T16('Günlük görevler','Daily quests')}">${rows}</section><div class="quest13info"><button type="button" aria-expanded="false" aria-controls="quest13-rules">${T16('Ödüller ve yenilenme','Rewards and reset')}</button><p class="xnote" id="quest13-rules" hidden>${T16('Görevler her gün yenilenir. Tamamlayınca altın ve tecrübe otomatik eklenir; iki para birimi yere düşer.','Quests reset daily. When you finish one, gold and experience are added automatically; two currency items drop at your feet.')}</p></div></div>`;
+ const L=Array.isArray(P?.qd?.L)?P.qd.L.filter(q=>q&&typeof q==='object'):[];
+ const rows=L.map((q,i)=>{
+  const title=esc(questTitle13(q)),id='quest13-title-'+i,{valid,max,progress,count,pct}=questProgress13(q);
+  const val=valid?` aria-valuemax="${max}" aria-valuenow="${progress}"`:'';
+  return `<div class="xqi${q.done?' done':''}"><b id="${id}">${title}</b><span class="quest13count" aria-hidden="true">${q.done?done:count}</span><div class="xqb" role="progressbar" aria-labelledby="${id}" aria-valuemin="0"${val} aria-valuetext="${q.done?done+' · ':''}${count}"><i style="width:${pct}%"></i></div></div>`;
+ }).join('')||`<p class="xnote">${T16('Günlük görev bilgisi şu anda gösterilemiyor.','Daily quest information is unavailable right now.')}</p>`;
+ return `<div class="xq quest13"><section class="quest13list" aria-label="${T16('Günlük görevler','Daily quests')}">${rows}</section><div class="quest13info"><button type="button" aria-expanded="false" aria-controls="quest13-rules">${T16('Ödüller ve yenilenme','Rewards and reset')}</button><p class="xnote" id="quest13-rules" hidden>${T16('Görevler her gün yenilenir. Tamamlayınca altın ve tecrübe otomatik eklenir; iki para birimi yere düşer. Tüm günlük görevleri bitirince Çanta → Cephanelik → Kodex üzerinden ayrıca günlük pano ödülünü alabilirsin.','Quests reset daily. When you finish one, gold and experience are added automatically; two currency items drop at your feet. Finish all daily quests to claim the extra board reward from Inventory → Armoury → Codex.')}</p></div></div>`;
 }
 XP.board={t:'Görev Panosu',get tabs(){return [['q',T16('Günlük Görevler','Daily Quests')],['a',T16('Başarımlar','Achievements')]];},html(){X0();qEnsure();if((PTAB||'q')==='q')return dailyQuestBoard13();
  const n=ACHS.filter(a=>P.ach[a[0]]).length;return `<div class="xa"><p class="xnote">${n} / ${ACHS.length} başarım · ödüller Gardırop'ta</p>${ACHS.map(a=>{const ok=P.ach[a[0]];return `<div class="xai${ok?' ok':''}"><i>${ok?'★':'☆'}</i><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>`;}).join('')}</div>`;},

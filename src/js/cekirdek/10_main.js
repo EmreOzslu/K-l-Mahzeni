@@ -182,7 +182,7 @@ function render(){contrastMobile610.value=activeContrast610()?1:0;if(composer){t
 function previewTick(dt){T+=dt;if(MODE==='title'){const a=T*.08;camera.position.set(30+Math.sin(a)*18,12,26+Math.cos(a)*18);camera.lookAt(30,1,26);}
  else if(MODE==='create'&&P&&P.rig){P.rig.yaw.rotation.y+=dt*.6;camera.position.set(30.2,2.4,20.5+5.6);camera.lookAt(30.2,1.1,20.5);torch.position.set(30.5,2.8,22.6);torch.intensity=2.2;
   animRig(P.rig,dt,{spd:0,act:P.act,actT:P.actT,actDur:P.actDur,hurt:0,T});if(P.act){P.actT+=dt;if(P.actT>P.actDur)P.act=null;}if(!P.rig.gm)gmPlayer(0);if(P.rig.gm){if(!P.rig.gmCheer){P.rig.gmCheer=1;gmPlay(P.rig,'Spellcast_Raise',{once:true});setTimeout(()=>{if(P.rig&&P.rig.gm)gmPlay(P.rig,'Idle');},1600);}P.rig.gm.mixer.update(dt);}}}
-let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.min(.05,(now-last)/1000);
+let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.max(0,Math.min(.05,(now-last)/1000));/* FERAH 7: eski damgalı kare eksi süre verirse kamera sonsuza kaçıyordu (boş sahne) */
  const sideways=typeof landscapeBlock87==='function'&&landscapeBlock87();
  if(sideways&&!(MODE==='play'&&NET.on)){last=now;if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;return;}
  try{if(!sideways)updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}

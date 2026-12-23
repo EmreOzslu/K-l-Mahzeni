@@ -23,44 +23,16 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
-    // Haftalık yasa (V9-B22): hafta başına hesap başına TEK belge; değiştirilemez, silinemez. Puan istemcinin formülüyle birebir tutmalı.
+    // V10 C5 staging: the old browser-direct market/weekly documents are
+    // not a trusted economy or run attestation. Do not accept client purchase,
+    // ownership, score writes, or expose stale legacy results as verified.
+    // The authenticated same-origin server contract has separate D1 storage;
+    // this file alone never enables it. Existing unrelated rules are unchanged.
     match /weekly/{week}/r/{uid} {
-      function i(k) { return request.resource.data[k] is int; }
-      function hafta() { return int((request.time.toMillis() / 86400000 + 3) / 7); }
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['uid','n','c','l','p','kat','s','ol','w'])
-        && request.resource.data.uid == uid
-        && request.resource.data.n is string && request.resource.data.n.size() <= 20
-        && request.resource.data.c is string && request.resource.data.c.size() <= 12
-        && i('l') && i('p') && i('kat') && i('s') && i('ol') && i('w')
-        && request.resource.data.w == hafta() && week == string(hafta())
-        && request.resource.data.l >= 1 && request.resource.data.l <= 120
-        && request.resource.data.kat >= 0 && request.resource.data.kat <= 3
-        && request.resource.data.ol >= 0 && request.resource.data.ol <= 600
-        && request.resource.data.s >= 0 && request.resource.data.s <= 14400
-        && (request.resource.data.kat < 3 || request.resource.data.s >= 45)
-        && request.resource.data.p == request.resource.data.kat * 1000
-          + (request.resource.data.ol > 300 ? 300 : request.resource.data.ol) * 2
-          + (request.resource.data.kat == 3 && request.resource.data.s < 900 ? 900 - request.resource.data.s : 0);
+      allow read, write: if false;
     }
-    // Pazar (V9-B24): belge kimliği eşyanın mührü; silinmez, bu yüzden aynı eşya iki kez ilan edilemez.
-    // open → sold (başkası alır) → paid (satıcı parasını alır) ya da open → back (satıcı geri çeker). Başka geçiş yok.
     match /market/{id} {
-      function eski() { return resource.data; }
-      function yeni() { return request.resource.data; }
-      function yalniz(k) { return yeni().diff(eski()).affectedKeys().hasOnly(k); }
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && yeni().uid == request.auth.uid
-        && yeni().keys().hasOnly(['uid','n','it','p','st','b','t'])
-        && yeni().st == 'open' && yeni().b == ''
-        && yeni().p is int && yeni().p >= 1 && yeni().p <= 50000000
-        && yeni().t is int && yeni().n is string && yeni().n.size() <= 20
-        && yeni().it is string && yeni().it.size() <= 6000;
-      allow update: if request.auth != null && (
-        (eski().st == 'open' && yeni().st == 'sold' && eski().uid != request.auth.uid && yeni().b == request.auth.uid && yalniz(['st','b']))
-        || (eski().st == 'open' && yeni().st == 'back' && eski().uid == request.auth.uid && yalniz(['st']))
-        || (eski().st == 'sold' && yeni().st == 'paid' && eski().uid == request.auth.uid && yalniz(['st'])));
+      allow read, write: if false;
     }
     // Hata raporları (isteğe bağlı, B31): giriş yapan yalnız kendi uid'siyle, kısa metinle EKLER; okuma/değiştirme/silme yok (Emre konsoldan okur)
     match /errors/{day}/r/{id} {

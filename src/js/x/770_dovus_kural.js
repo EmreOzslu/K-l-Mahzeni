@@ -64,6 +64,6 @@ const DVS770=(()=>{
  }
  const v=new THREE.Vector3();
  function yon(src,k){dom();let a=null;if(src&&src.x!=null&&(src.x!==P.x||src.z!==P.z)){v.set(P.x,1,P.z).project(camera);const x=v.x,y=v.y;v.set(src.x,1,src.z).project(camera);a=Math.atan2((v.x-x)*innerWidth,-(v.y-y)*innerHeight);}
-  S.vuran=k;vur.className=a===null?'':'y';vur.style.setProperty('--a',a===null?'0rad':(-a).toFixed(3)+'rad');if(a!==null)vur.style.setProperty('--r',Math.min(innerWidth/2/Math.max(.01,Math.abs(Math.sin(a))),innerHeight/2/Math.max(.01,Math.abs(Math.cos(a)))).toFixed(0)+'px');vur.style.setProperty('--g',Math.min(.95,.22+k*2.6).toFixed(2));void vur.offsetWidth;vur.classList.add('f');}
+  S.vuran=k;S.es^=1;const ad=(a===null?'':'y ')+(S.es?'g':'f');vur.style.setProperty('--a',a===null?'0rad':(-a).toFixed(3)+'rad');if(a!==null)vur.style.setProperty('--r',Math.min(innerWidth/2/Math.max(.01,Math.abs(Math.sin(a))),innerHeight/2/Math.max(.01,Math.abs(Math.cos(a)))).toFixed(0)+'px');vur.style.setProperty('--g',Math.min(.95,.22+k*2.6).toFixed(2));vur.className=ad;/* iki eş canlandırma sırayla: her vuruşta sayfayı yeniden ölçtürmeden baştan başlar */}
  return{acik,on,CFG,S,sakin,dovuste:()=>S.dovus};
 })();

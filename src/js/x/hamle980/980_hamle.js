@@ -44,7 +44,8 @@ const HAMLE980=(()=>{
  /* telefonda yer, beceri yayının dışındaki boşluktur: 2. ve 3. beceri düğmesinin arasından dışarı. Ölçü yalnız kat açılışında ve boyut değişince */
  function yerles(){const b=S.btn;if(!b)return;const f=i=>{const r=document.getElementById(i)?.getBoundingClientRect();return r&&r.width?[r.left+r.width/2,r.top+r.height/2,r.width/2]:null;};
   const a=f('s2'),c=f('s3'),o=f('s0');if(!document.body.classList.contains('hud-mob')||!a||!c||!o){b.style.left=b.style.top=b.style.bottom='';return;}
-  const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2,k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
+  const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2; let k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
+  while(k<150&&[a,c].some(q=>Math.hypot(mx+dx/l*k-q[0],my+dy/l*k-q[1])<q[2]+31))k+=3;/* büyük ekranda komşu düğmeye binmez */
   b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';}
  addEventListener('resize',()=>setTimeout(yerles,300));if(typeof KUY146!=='undefined'&&KUY146.obs)KUY146.obs.push('hm980');/* yakındaki sandık/kişi düğmesi bu düğmeden kaçar */
  /* çark: telefonda düğmenin çevresinde yelpaze, klavye ve kumandada ekranın ortasında tam halka */
@@ -74,7 +75,7 @@ const HAMLE980=(()=>{
  addEventListener('keyup',e=>{if(S.p&&S.p.tip==='tus'&&e.code===S.p.kod)birak();},true);
  if(typeof KB12!=='undefined')KB12.push([T16('Hamle (basılı tut: çark)','Move (hold: wheel)'),'Backquote']);
  /* kumanda: yukarı yön tuşu. Yakında etkileşim varsa eskisi gibi etkileşir */
- {const _up=updatePad;updatePad=function(dt){try{const g=yer()&&!PANEL&&padGet(),b=g&&g.buttons[12],v=!!b&&(b.pressed||b.value>.5);if(S.p&&S.p.tip==='kum'){if(!v||!g)birak(!g);else if(S.ac)acidan(g.axes[2]||0,g.axes[3]||0,.45);}else if(v&&!S.pv&&!S.p&&!nearestInter())bas({tip:'kum'});S.pv=v;}catch(e){}return _up.apply(this,arguments);};}
+ {const _up=updatePad;updatePad=function(dt){try{const g=yer()&&!PANEL&&padGet(),b=g&&g.buttons[12],v=!!b&&(b.pressed||b.value>.5);if(S.p&&S.p.tip==='kum'){if(!v||!g)birak(!g);else if(S.ac)acidan(g.axes[2]||0,g.axes[3]||0,.45);}else if(v&&!S.pv&&!S.p&&!nearestInter()&&!(typeof kart131==='function'&&kart131()))bas({tip:'kum'});S.pv=v;}catch(e){}return _up.apply(this,arguments);};}
 
  /* ---------- süre rozeti: tek öğe, çubuğu CSS oynatır ---------- */
  function rozet(t,sn,c){let r=S.rz;if(!r){r=S.rz=document.createElement('div');r.id='hmr980';r.innerHTML='<b></b><i></i>';(document.getElementById('hud')||document.body).appendChild(r);}

@@ -38,7 +38,7 @@ const UEFF={
  elitkal:{d:'Elit öldürdüğünde 5 sn boyunca canının %40\'ı kadar kalkan kazanırsın.',kill(e){if(e.rar>=2){P.shield=ST.maxHp*.4;P.shieldT=5;P.shieldC=0xffd060;sfx('shield');}}},
  cekim:{d:'Vuruşların düşmanları sana doğru çeker.',hit(e){if(!e.boss){const l=dist(e.x,e.z,P.x,P.z)||1;if(l>1.4){e.kb[0]-=(e.x-P.x)/l*3;e.kb[1]-=(e.z-P.z)/l*3;}}}},
  sonsuztakla:{d:'Taklanın bekleme süresi yoktur ama her takla canının %3\'ünü yakar.',roll(){after(.01,()=>{P.rollCd=0;});P.hp=Math.max(1,P.hp-ST.maxHp*.03);}},
- goktasi:{d:'Her 15 saniyede gökten en güçlü düşmanın üstüne bir göktaşı düşer.',tick(dt){P.ugk=(P.ugk||0)+dt;if(P.ugk>=15){let b=null;for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<12&&(!b||e.max>b.max))b=e;if(b){P.ugk=0;const s=uS();if(s)tele({shape:'circle',x:b.x,z:b.z,r:2.6,delay:.7,dmg:0,own:'p',s,mult:3,col:0xff8030,onRes:()=>{fireBurst(b.x,.5,b.z,2);shake(.4);sfx('boom');hitArea(b.x,b.z,2.6,s,3,{kb:6});}});}}}},
+ goktasi:{d:'Her 15 saniyede gökten en güçlü düşmanın üstüne bir göktaşı düşer.',tick(dt){P.ugk=(P.ugk||0)+dt;if(P.ugk>=15){let b=null;for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,P.x,P.z,12)&&(!b||e.max>b.max))b=e;if(b){P.ugk=0;const s=uS();if(s)tele({shape:'circle',x:b.x,z:b.z,r:2.6,delay:.7,dmg:0,own:'p',s,mult:3,col:0xff8030,onRes:()=>{fireBurst(b.x,.5,b.z,2);shake(.4);sfx('boom');hitArea(b.x,b.z,2.6,s,3,{kb:6});}});}}}},
  altin3:{d:'Düşmanlar her zaman fazladan altın düşürür.',kill(e){if(chance(.6))dropGold(RI(3,9)*(1+Z.alvl*.3),e.x,e.z);}},
  manadolu:{d:'Manan dolu olduğunda %35 daha fazla hasar verirsin.',hit(e,s,t){if(P.mp>=ST.maxMp*.98)e.hp-=t*.35;}},
  lanetli:{d:'Lanetli: %50 daha fazla hasar, ama maksimum canın %20 azalır.',st:{physMore:50,fireMore:50,coldMore:50,lightMore:50,lifeP:-20}},
@@ -89,20 +89,20 @@ UNI.push(
 
 /* ---------- skill combos (chain two skills within 1.6 s) ---------- */
 const COMBO=[
- {n:'Buhar Patlaması',t:(a,b)=>a.el==='fire'&&b.el==='cold'||a.el==='cold'&&b.el==='fire',c:0xe0f0ff,go(s,x,z){frostBurst(x,1,z,1.2);fireBurst(x,1,z,1.2);hitArea(x,z,3.4,s,1.8,{kb:6});for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<3.4)e.ail.stunB+=.6;}},
- {n:'Kırılgan Şimşek',t:(a,b)=>a.el==='cold'&&b.el==='light',c:0xb0d0ff,go(s,x,z){for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<5&&e.ail.frozen>0){e.hp-=e.max*.18;dmgNum(e.x,e.z,'PARÇALANDI','cold',true,2);if(e.hp<=0)killEnemy(e);}chainFrom(x,z,1.2,s,new Set(),true);}},
+ {n:'Buhar Patlaması',t:(a,b)=>a.el==='fire'&&b.el==='cold'||a.el==='cold'&&b.el==='fire',c:0xe0f0ff,go(s,x,z){frostBurst(x,1,z,1.2);fireBurst(x,1,z,1.2);hitArea(x,z,3.4,s,1.8,{kb:6});for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,x,z,3.4))e.ail.stunB+=.6;}},
+ {n:'Kırılgan Şimşek',t:(a,b)=>a.el==='cold'&&b.el==='light',c:0xb0d0ff,go(s,x,z){for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,x,z,5)&&e.ail.frozen>0){e.hp-=e.max*.18;dmgNum(e.x,e.z,'PARÇALANDI','cold',true,2);if(e.hp<=0)killEnemy(e);}chainFrom(x,z,1.2,s,new Set(),true);}},
  {n:'Hücum Darbesi',t:(a,b)=>['dash','leap'].includes(a.a)&&b.tags.includes('attack'),c:0xffb060,go(s,x,z){hitArea(x,z,2.8,s,1.6,{kb:7});impactDecal(TEX.crack,x,z,3,0xffffff,.8,10);}},
  {n:'Öfke Patlaması',t:(a,b)=>a.a==='buff'&&b.tags.includes('attack'),c:0xff6030,go(s,x,z){fireBurst(x,1,z,1.5);hitArea(x,z,3.2,s,1.4,{kb:5});}},
- {n:'Lanet Yayılımı',t:(a,b)=>a.a==='curse'&&b.tags.includes('area'),c:0xc060ff,go(s,x,z){for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<6){e.ail.curse=6;e.ail.vuln=6;}ringFx(x,z,0xc060ff,.4,6,.6);}},
+ {n:'Lanet Yayılımı',t:(a,b)=>a.a==='curse'&&b.tags.includes('area'),c:0xc060ff,go(s,x,z){for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,x,z,6)){e.ail.curse=6;e.ail.vuln=6;}ringFx(x,z,0xc060ff,.4,6,.6);}},
  {n:'Yaylım Ateşi',t:(a,b)=>a.tags.includes('projectile')&&b.tags.includes('projectile')&&a.key!==b.key,c:0xfff0b0,go(s,x,z){const b0=Math.atan2(x-P.x,z-P.z);for(let i=-3;i<=3;i++)spawnProj({kind:'arrowbig',x:P.x,z:P.z,y:1.2,ang:b0+i*.12,spd:26,life:.8,own:'p',s,r:.3,pierce:2,bounce:0,mult:.6});}},
  {n:'Kemik Fırtınası',t:(a,b)=>a.tags.includes('minion')&&(b.a==='corpse'||b.tags.includes('spell')),c:0xe8dcc0,go(s,x,z){for(let i=0;i<10;i++){const an=i/10*6.28;spawnProj({kind:'spear',x:P.x,z:P.z,y:1,ang:an,spd:16,life:.6,own:'p',s,r:.3,pierce:3,bounce:0,mult:.5});}}},
  {n:'Fırtına Çarpması',t:(a,b)=>a.el==='light'&&b.el==='light'&&a.key!==b.key,c:0xd0e0ff,go(s,x,z){for(let i=0;i<5;i++)after(i*.08,()=>{const px=x+R(-2.5,2.5),pz=z+R(-2.5,2.5);flashFx(px,2,pz,0xd0e0ff,1.2,.12);hitArea(px,pz,1.5,s,.8,{kb:2});sfx('zap');});}},
- {n:'Kor Zinciri',t:(a,b)=>a.el==='fire'&&b.el==='fire'&&a.key!==b.key,c:0xff8a30,go(s,x,z){for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<4.5){e.ail.ign=Math.max(e.ail.ign,4);e.ail.ignD=Math.max(e.ail.ignD,s.pk.fire*.4+P.lvl);}fireBurst(x,.6,z,1.8);}},
+ {n:'Kor Zinciri',t:(a,b)=>a.el==='fire'&&b.el==='fire'&&a.key!==b.key,c:0xff8a30,go(s,x,z){for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,x,z,4.5)){e.ail.ign=Math.max(e.ail.ign,4);e.ail.ignD=Math.max(e.ail.ignD,s.pk.fire*.4+P.lvl);}fireBurst(x,.6,z,1.8);}},
  {n:'Demir Yankısı',t:(a,b)=>a.el==='phys'&&b.el==='phys'&&a.key!==b.key&&a.tags.includes('area')&&b.tags.includes('area'),c:0xd0d0e0,go(s,x,z){after(.35,()=>{ringFx(x,z,0xe0e0f0,.3,3.6,.4);hitArea(x,z,3.6,s,1.1,{kb:5});shake(.3);sfx('slam');});}}
 ];
 let LASTSK=null;
 function comboCheck(sk,s,t){const now=performance.now();const prev=LASTSK;LASTSK={sk,t:now};if(!prev||now-prev.t>1600||prev.sk===sk)return;
- for(const c of COMBO)if(c.t(Object.assign({key:prev.sk.key},prev.sk),Object.assign({key:sk.key},sk))){const x=t?t.x:P.x,z=t?t.z:P.z;LASTSK=null;
+ const a=Object.assign({key:prev.sk.key},prev.sk),b=Object.assign({key:sk.key},sk);for(const c of COMBO)if(c.t(a,b)){const x=t?t.x:P.x,z=t?t.z:P.z;LASTSK=null;
   after(.18,()=>{try{c.go(s,x,z);}catch(e){}flashFx(x,1,z,c.c,3,.3);ringFx(x,z,c.c,.3,4,.5);shake(.45*feel());hitstop(.08);rumble(1,.8,250);sfx('phase');comboPop(c.n);P.combos=(P.combos||0)+1;});return;}}
 function comboPop(n){const el=$('#cmbfx');if(!el)return;el.innerHTML=`<small>KOMBO</small><b>${esc(n)}</b>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
 for(const k in SKILLS)SKILLS[k].key=k;

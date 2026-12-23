@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """800 · Gece turu gözü. Oyunu gerçek tarayıcıda (yazılım çizici) adım adım sürer, kareleri günlüğe base64 yazar.
 Kullanım: gece800_web.py senaryo.json AD [çıktı]. Senaryo: {AD:{ekran,url,sinif,sv,adimlar:[[iş,...]]}}
-İşler: basla · kasaba · kat n tohum · ev js · adim n · kare ad · bekle ms · canli · sanal · olc ad (js sonucu yazar) · bak ad js (doğru değilse hata)"""
+İşler: basla · kasaba · kat n tohum · ev js · adim n · kare ad · bekle ms · canli · sanal · olc ad (js sonucu yazar) · bak ad js (doğru değilse hata) · boyut en boy · ust ad"""
 import base64,functools,http.server,io,json,os,sys,threading,time
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -11,6 +11,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));srv.handle_error=lambda *a:None;threading.Thread(target=srv.serve_forever,daemon=True).start()
 E={'tel':(915,422,1.6,1),'kucuk':(667,375,1.6,1),'ipad':(1180,820,1,1),'masa':(1440,810,1,0)}[S.get('ekran','tel')]
+UA=['Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36','Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1']  # 'ua':1 gerçek telefon/iPad kimliği
 INIT="""{let s=77;window.__tohum=v=>{s=v};if(%T%)Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
 if(!localStorage.getItem('km_s1_seen')&&%K%){localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');}
 if(!localStorage.getItem('km2set'))localStorage.setItem('km2set',JSON.stringify(Object.assign({q:'%Q%',sound:false,k21cin:false,lang:'%L%'},%S%)));
@@ -24,10 +25,16 @@ G.bos=()=>{for(const e of Z.enemies){e.dead=9;if(e.rig){e.rig.root.visible=false
 G.git=(x,z)=>{const q=freeSpot(Z,x,z);P.x=q.x;P.z=q.z;return q;};
 G.dogur=(t,dx,dz,o)=>{o=o||{};const e=spawnEnemy(Z,t,P.x+dx,P.z+dz,o.rar||0,{aggro:!!o.ag});if(!e)return null;e.rise=e.rise35=0;e.rise10=null;e.max*=o.can||1;e.hp=e.max;if(o.don){e.spd=0;e.cd=99;}return e;};
 return 1})()"""
+UST=r"""()=>{const W=innerWidth,H=innerHeight,vis=e=>{for(let p=e;p&&p!==document.documentElement;p=p.parentElement){const q=getComputedStyle(p);if(q.display==='none'||q.visibility==='hidden'||+q.opacity<.06)return false}return true};
+const A=[...document.querySelectorAll('body *')].filter(e=>{if(/CANVAS|SCRIPT|STYLE/.test(e.tagName))return false;const s=getComputedStyle(e),P=e.parentElement;if(s.position!=='fixed'&&!(s.position==='absolute'&&P&&(P===document.body||['hud','slots','labels','ui'].includes(P.id))))return false;
+ if(s.pointerEvents==='none'&&!e.textContent.trim())return false;const r=e.getBoundingClientRect();return r.width>5&&r.height>5&&r.width*r.height<W*H*.45&&r.right>0&&r.bottom>0&&r.left<W&&r.top<H&&vis(e)});
+const T=A.filter(e=>!A.some(o=>o!==e&&o.contains(e))),B=T.map(e=>{const r=e.getBoundingClientRect();return{n:e.id||'.'+[...e.classList].slice(0,3).join('.'),k:[r.left,r.top,r.right,r.bottom].map(Math.round),x:e.textContent.replace(/\s+/g,' ').trim().slice(0,48),o:+(+getComputedStyle(e).opacity).toFixed(2),f:parseFloat(getComputedStyle(e).fontSize)}}),C=[];
+for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i].k,b=B[j].k,x=Math.min(a[2],b[2])-Math.max(a[0],b[0]),y=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(x>3&&y>3)C.push(B[i].n+'×'+B[j].n+' '+x+'x'+y)}
+return{W,H,n:B.length,cak:C,B:B.map(b=>b.n+' '+b.k.join(',')+' o'+b.o+' f'+b.f+(b.x?' «'+b.x+'»':''))}}"""
 W="!(document.querySelector('#kmWellLoad297')?.getClientRects().length)"
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],executable_path=os.getenv('KM_CHROME') or None)
-    c=b.new_context(viewport={'width':E[0],'height':E[1]},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block')
+    c=b.new_context(viewport={'width':E[0],'height':E[1]},device_scale_factor=E[2],is_mobile=bool(E[3]),has_touch=bool(E[3]),service_workers='block',**({} if not E[3] or not S.get('ua') else {'user_agent':UA[S.get('ekran')=='ipad']}))
     eks=set()
     def yol(r):
         u=r.request.url
@@ -65,6 +72,11 @@ with sync_playwright() as p:
             elif i=='bekle': pg.wait_for_timeout(a[1])
             elif i=='sanal': sanal()
             elif i=='canli': canli()
+            elif i=='boyut':  # telefonu döndür: [boyut,en,boy]
+                try: pg.set_viewport_size({'width':a[1],'height':a[2]})
+                except Exception: c.new_cdp_session(pg).send('Emulation.setDeviceMetricsOverride',{'width':a[1],'height':a[2],'deviceScaleFactor':E[2],'mobile':bool(E[3]),'screenOrientation':{'type':'landscapePrimary' if a[1]>a[2] else 'portraitPrimary','angle':90 if a[1]>a[2] else 0}})
+                pg.wait_for_timeout(1500)
+            elif i=='ust': print('UST',a[1],json.dumps(pg.evaluate(UST),ensure_ascii=False)[:7000],flush=True)  # görünen HUD kutuları ve çakışanlar
             elif i=='tikla': pg.locator(a[1]).first.click(timeout=8000,force=True)
             elif i=='dokun': pg.mouse.click(a[1],a[2])
             elif i=='tus': pg.keyboard.press(a[1])

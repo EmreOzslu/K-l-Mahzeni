@@ -20,7 +20,7 @@ const KM603=(()=>{
  const fn=f=>typeof f==='function';
  const mode=()=>typeof SET!=='undefined'&&SET&&SET.mus603==='katmanli'?'katmanli':'klasik';
  const low=()=>typeof LOW!=='undefined'&&!!LOW;
- function active(){return mode()==='katmanli'&&(!!S.bufs||!!S.ustOn)&&!low()&&!S.fail;}/* S.ust: 736 diyar müziği */
+ function active(){return mode()==='katmanli'&&(!!S.ustOn||!!S.bufs&&!S.fail)&&!low();}/* S.ust: 736 diyar müziği */
  function resting(){return typeof DIN457!=='undefined'&&DIN457&&(DIN457.st===1||DIN457.st===2);}
  function place(){return typeof MODE!=='undefined'&&MODE==='play'&&typeof Z!=='undefined'&&Z&&Z.kind!=='town'&&!Z.world&&typeof SET!=='undefined'&&SET.sound&&!resting();}
  /* ---- durum ---- */
@@ -56,26 +56,27 @@ const KM603=(()=>{
  function start(){
   const c=AU.ctx;if(S.src||!S.bufs)return;
   if(!S.mg){S.mg=c.createGain();S.mg.gain.value=MASTER;S.mg.connect(out());S.g=S.bufs.map(()=>{const g=c.createGain();g.gain.value=0;g.connect(S.mg);return g;});}
-  const when=c.currentTime+.06;
-  S.src=S.bufs.map((b,i)=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+LEN;s.connect(S.g[i]);s.start(when,PAD);return s;});
-  S.started=1;
+  const when=c.currentTime+.06,src=[];
+  try{for(let i=0;i<S.bufs.length;i++){const s=c.createBufferSource();src.push(s);s.buffer=S.bufs[i];s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+LEN;s.connect(S.g[i]);s.start(when,PAD);}}
+  catch(e){for(const s of src){try{s.stop();}catch(_){}try{s.disconnect();}catch(_){}}throw e;}
+  S.src=src;S.started=1;
  }
- function stop(){if(!S.src)return;for(const s of S.src){try{s.stop();s.disconnect();}catch(e){}}S.src=null;}
+ function stop(){if(!S.src)return;for(const s of S.src){try{s.stop();}catch(e){}try{s.disconnect();}catch(e){}}S.src=null;S.offT=0;}
  function mix(st){
   const c=AU.ctx,v=MIX[st]||MIX.off,now=c.currentTime;
   for(let i=0;i<4;i++){const g=S.g[i].gain,up=v[i]>g.value;g.setTargetAtTime(v[i],now,up?(st==='boss'?.35:.6):1.4);}
  }
  function classicBoss(on){
   try{if(typeof MU6==='undefined'||!MU6||!MU6.b||!MU6.bOn)return;const c=AU.ctx;
-   if(on){if(MU6.b.paused){MU6.b.play().catch(()=>{});}if(MU6.bg)MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);}
-   else{if(MU6.bg)MU6.bg.gain.setTargetAtTime(0,c.currentTime,.3);if(!MU6.b.paused&&!MU6.k603)MU6.k603=setTimeout(()=>{MU6.k603=0;if(active())MU6.b.pause();},900);}
+   if(on){if(MU6.k603){clearTimeout(MU6.k603);MU6.k603=0;}if(MU6.b.paused){MU6.b.play().catch(()=>{});}if(MU6.bg)MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);}
+   else{if(MU6.bg)MU6.bg.gain.setTargetAtTime(0,c.currentTime,.3);if(!MU6.b.paused&&!MU6.k603){const b=MU6.b;MU6.k603=setTimeout(()=>{MU6.k603=0;if(active()&&MU6.bOn&&MU6.b===b)b.pause();},900);}}
   }catch(e){}
  }
  function step(dt){
   if(typeof AU==='undefined'||!AU||!AU.ctx)return;
   if(mode()==='katmanli'&&!low())load();
   const act=active();
-  if(!act){if(S.src){mix('off');S.offT+=dt;if(S.offT>2.5)stop();}classicBoss(true);S.state='off';return;}
+  if(!act){if(S.src){if(S.state!=='off')mix('off');S.offT+=dt;if(S.offT>2.5)stop();}classicBoss(true);S.state='off';return;}
   if(S.mg&&fn(typeof volRoute10!=='undefined'?volRoute10:null))volRoute10(S.mg);
   const st=decide(dt);
   if(st==='off'){if(S.src){if(S.state!=='off')mix('off');S.offT+=dt;if(S.offT>4)stop();}S.state='off';return;}

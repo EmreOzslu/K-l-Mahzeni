@@ -15,9 +15,9 @@ const KMI548=(()=>{
   cadi:{armor:{eva:2,es:5,arm:6,armes:3},helm:{eva:1,es:5,armes:4},boots:{eva:2,es:0}}
  };
  const examples=new Map();
- function example(it){
+ function example(it,knownBase){
   if(it.uid||it.rar>=4)return null;
-  const base=baseOf(it.base),cls=it.cls||base?.cls||P?.cls;
+  const base=knownBase===undefined?baseOf(it.base):knownBase,cls=it.cls||base?.cls||P?.cls;
   if((!base&&it.slot!=='weapon')||!Object.hasOwn(families,cls))return null;
   const slot=it.slot,grade=Math.max(0,Math.min(4,Number(it.bt??base?.t)||0)),
    m=it.m||base?.m,d=base?.d,key=cls+'|'+slot+'|'+(slot==='weapon'?m:d)+'|'+grade;
@@ -46,8 +46,8 @@ const KMI548=(()=>{
  }
  const usable=id=>typeof id==='string'&&Object.hasOwn(icons,id)?id:null;
  /* kuşanılan tam görünüm: her resim ailesinden önce gelir */
- const exact=it=>it?.kind!=='gear'||it.unid?null:usable(selected(it)||it.id);
- const family=it=>it?.kind!=='gear'||it.unid?null:usable(example(it));
+ const exact=(it,knownSelected)=>it?.kind!=='gear'||it.unid?null:usable((knownSelected===undefined?selected(it):knownSelected)||it.id);
+ const family=(it,knownBase)=>it?.kind!=='gear'||it.unid?null:usable(example(it,knownBase));
  const draw=(id,it,siluet)=>{const r=Math.max(0,Math.min(4,it.rar|0));return sprite(id,siluet,r,r>=3?(1+r*.4)+'px':'0px',siluet);};
  const before=KMI541.pick;
  KMI541.pick=function(it,cls,fallback,slot){

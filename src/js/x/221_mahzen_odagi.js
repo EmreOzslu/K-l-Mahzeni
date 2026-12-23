@@ -12,7 +12,7 @@ function soonOpen221(){
  XP.soon221.t=soonTitle221();
  openX('soon221');
 }
-XP.soon221={t:'Çok Yakında',html:()=>`<section class="soon221" aria-label="${soonTitle221()}"><p>${T16('Şimdilik ana rota: Kül Kalesi → Kül Kuyusu → Mahzen.','For now, follow the main route: Ashen Keep → Ash Well → Crypt.')}</p><ul>${SOON221.map(([tr,en,trd,end])=>`<li><b>${T16(tr,en)}</b><small>${T16(trd,end)}</small></li>`).join('')}</ul></section>`};
+XP.soon221={t:'Çok Yakında',html:()=>`<section class="soon221" aria-label="${soonTitle221()}"><p>${T16('Şimdilik ana rota: Kül Kalesi → Kül Kuyusu → Mahzen.','For now, follow the main route: Ash Keep → Ash Well → Crypt.')}</p><ul>${SOON221.map(([tr,en,trd,end])=>`<li><b>${T16(tr,en)}</b><small>${T16(trd,end)}</small></li>`).join('')}</ul></section>`};
 function scrubTown221(z){
  if(!z||z!==TOWN||z.focus221)return;
  z.focus221=true;

@@ -211,7 +211,7 @@ const COMBAT740=(()=>{
  geom.setAttribute('position',points.setUsage(THREE.DynamicDrawUsage));
  geom.setAttribute('color',colors.setUsage(THREE.DynamicDrawUsage));
  const ribbons=new THREE.Mesh(geom,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,depthWrite:false}));
- ribbons.visible=false;ribbons.frustumCulled=false;ribbons.castShadow=false;
+ ribbons.visible=false;ribbons.frustumCulled=false;ribbons.castShadow=false;ribbons.renderOrder=31;/* zemin 30'da çizilir */
  const anchor=V(),tint=new THREE.Color();
  let count=0;
  function vertex(x,y,z){

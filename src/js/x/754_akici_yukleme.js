@@ -47,6 +47,45 @@ const AKICI754=(()=>{
   const ek=[];dene(()=>{for(let i=DN12.pool.length;i<24;i++){const s=dnSprite12('\u0000'+i,'#fff',0);ek.push(s);}});/* hasar sayılarının tuvalleri: ilk büyük dövüşte onlarcası birden kuruluyordu */
   for(const s of ek){s.position.set(x,y,z);s.visible=true;scene.add(s);}
   return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}for(let i=fxl.length-1;i>=n0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}fxl.length=n0;FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
+ /* --- derlenen program bir daha silinmez: efekt bitip malzemesi atılınca three.js programı da siliyor, aynı efekt sonraki vuruşta oyunun ortasında
+    sıfırdan derleniyordu. Program sabitlenir; hazır yazılmış gölgelendiricilerde (ShaderMaterial) kimlik kaynak metne bağlı olduğu için her metinden bir malzeme de tutulur. --- */
+ let FZ=0;const BOS={seq:[],map:{}},BK=[],GORT=new Set();
+ if(AK&&!/[?&]c754p=0\b/.test(location.search)){const PR=renderer.info.programs,tut=new Set(),d0=THREE.Material.prototype.dispose;S.sabit=0;
+  PR.push=function(p){if(FZ&&p&&p.getUniforms){const f=p.getUniforms;p.getUniforms=function(){return FZ?BOS:f.call(this);};BK.push(p);}if(p&&p.usedTimes===1&&PR.length<700){p.usedTimes++;S.sabit++;if(!S.on&&MODE==='play')S.gec=(S.gec||0)+1;}return Array.prototype.push.call(this,p);};
+  THREE.Material.prototype.dispose=function(){if(this.isShaderMaterial&&tut.size<160){const k=this.vertexShader+'\u0000'+this.fragmentShader;if(!tut.has(k)&&renderer.properties.get(this).programs){tut.add(k);return;}}return d0.apply(this,arguments);};}
+ /* --- gölgelendiriciler iki aşamada: three.js (r147) her programı kurar kurmaz değişken listesini sorar, sürücü de o derleme bitene dek oyunu durdurur;
+    yüzlerce program böylece SIRAYLA derlenirdi. 1) hepsi başlatılır, liste sorulmaz: sürücü çekirdeklerde yan yana derler, kart akar.
+    2) biten programlar malzemelere bağlanır. Yarıda kalırsa malzemeler yeniden kurulacak diye işaretlenir. --- */
+ async function derle(canli){const L=[],g=new Set(),MT=new Set();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;let ek=0;for(const m of Array.isArray(o.material)?o.material:[o.material]){const k=m.uuid+(o.isSkinnedMesh?'s':'')+(o.isInstancedMesh?'i':'')+(o.receiveShadow?'r':'');if(!g.has(k)&&!m.isShaderMaterial){g.add(k);MT.add(m);ek=1;}}if(ek)L.push(o);});
+  const PR=renderer.info.programs,PP=renderer.properties,isik=lights17(),Y=[],n0=PR.length;let faz=1;
+  const tek=o=>{const c=o.children;if(!o.parent)return;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=isik.concat([o]);FZ=faz===1?1:0;try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;for(const p of BK)Y.push(p);BK.length=0;}};
+  const tur=async(a,b)=>{let i=0;while(i<L.length&&canli()){const t=simdi(),n=PR.length;do tek(L[i++]);while(i<L.length&&simdi()-t<8&&PR.length-n<8);yaz(a+(b-a)*i/L.length);await kare();}return i>=L.length;};
+  let tam=false,ts=simdi();
+  try{await tur(84,86);const t0=simdi(),bek=Y.slice();if(PSC)while(canli()&&bek.length&&simdi()-t0<20000){for(let i=bek.length;i--;)if(bitti(bek[i]))bek.splice(i,1);yaz(86+3*(1-bek.length/Math.max(1,Y.length)));await kare();}
+  }finally{faz=2;const yeni=new Set(Y),kir=[];for(const m of MT){const q=PP.get(m);if(q.programs&&[...q.programs.values()].some(p=>yeni.has(p))){q.currentProgram=undefined;kir.push(m);}}
+   try{if(canli())tam=await tur(89,91);}finally{for(const m of kir)if(!PP.get(m).currentProgram)m.needsUpdate=true;S.derle={yeni:PR.length-n0,ms:Math.round(simdi()-ts),tam};}}}
+ const PSC=(()=>{try{return renderer.getContext().getExtension('KHR_parallel_shader_compile');}catch(e){return null;}})(),bitti=p=>!p.program||renderer.getContext().getProgramParameter(p.program,PSC.COMPLETION_STATUS_KHR);
+ /* --- oyun sırasında ilk kez beliren efekt türü: derlemesi arka planda başlar, bitene kadar o malzeme çizilmez (birkaç kare); eskiden oyun o derlemeyi beklerdi --- */
+ const YENI=[],BEKM=[];
+ const imza=(o,m)=>m.type+(m.isShaderMaterial?m.fragmentShader.length+'.'+m.vertexShader.length+'.'+m.fragmentShader.slice(0,120)+m.fragmentShader.slice(-90)+(m.defines?JSON.stringify(m.defines):''):'')+[m.transparent,m.side,!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.alphaMap,!!m.roughnessMap,!!m.envMap,m.vertexColors,m.fog,m.flatShading,m.blending===0,m.alphaTest>0,m.toneMapped,!!o.isInstancedMesh,!!o.instanceColor,!!o.receiveShadow,o.type,m.onBeforeCompile.length?m.customProgramCacheKey().length:0];
+ function turleriYaz(){scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))GORT.add(imza(o,m));});}
+ /* kare başına en çok BİR yeni program başlar: aynı anda beliren efektler karelere yayılır; sırasını bekleyen malzeme çizilmez */
+ const KUY=[],BKI=new Map(),birak=(m,a)=>{m.visible=true;const n=(BKI.get(a)||1)-1;if(n>0)BKI.set(a,n);else BKI.delete(a);};
+ function sahnede(o){while(o.parent)o=o.parent;return o===scene;}
+ function gecTik(){const PP=renderer.properties;
+  if(YENI.length){const L=YENI.splice(0);if(!S.on&&MODE==='play'&&PSC)for(const k of L){if(!sahnede(k))continue;
+    k.traverse(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isSkinnedMesh||m.visible===false||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;const a=imza(o,m);if(GORT.has(a)&&!BKI.has(a))return;
+     GORT.add(a);if(PP.get(m).currentProgram)return;m.visible=false;BKI.set(a,(BKI.get(a)||0)+1);KUY.push({o,m,a});});}}
+  const n0=PR.length;while(KUY.length&&PR.length===n0){const {o,m,a}=KUY.shift(),pq=PP.get(m);if(pq.currentProgram){birak(m,a);continue;}if(!sahnede(o)){birak(m,a);if(!BKI.has(a))GORT.delete(a);continue;}
+   const c=o.children;o.children=[];m.visible=true;TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);FZ=1;
+   try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;}
+   const ps=BK.splice(0);if(!ps.length&&pq.currentProgram)ps.push(pq.currentProgram);
+   if(ps.length){BEKM.push({m,a,ps,t:simdi()});m.visible=false;S.arka=(S.arka||0)+1;}else birak(m,a);}
+  for(let i=BEKM.length;i--;){const g=BEKM[i];if(simdi()-g.t<3000&&!g.ps.every(bitti))continue;BEKM.splice(i,1);const q=PP.get(g.m),p=q.currentProgram;
+   if(p&&q.uniforms)q.uniformsList=p.getUniforms().seq.filter(u=>u.id in q.uniforms);birak(g.m,g.a);}}
+ if(AK&&!/[?&]c754p=0\b/.test(location.search)){
+  const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.length<400)YENI.push(o);return a0.apply(this,arguments);};
+  const _r=render;render=function(){if(YENI.length||KUY.length||BEKM.length)try{gecTik();}catch(e){YENI.length=0;for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);S.hata=String(e);}return _r.apply(this,arguments);};}
  /* --- ekran kartı gerçekten bitirdi mi --- */
  async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
   while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
@@ -63,10 +102,10 @@ const AKICI754=(()=>{
  /* bölgenin o katta bulunmayan türleri: takviye ya da pusu ilk kez dövüşün ortasında gelince derleniyordu. Oturumda tür başına bir kez, geçici olarak kurulur, perde kalkmadan silinir. */
  const TUR=new Set(),GEC=[];
  async function turler(canli){const z=Z,A=ACTS[z.act];if(!A||!A.mobs)return;
-  if(z.boss){/* patron sahneye sonradan iner: bedeni o anda derlenmesin */const k='P'+z.act;if(TUR.has(k)||z.enemies.some(e=>e.boss)||!BOSS[A.boss])return;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,A.boss,P.x,P.z,0,{boss:true});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();return;}for(const e of z.enemies)TUR.add(z.act+e.t);
+  if(z.boss){/* patron sahneye sonradan iner: bedeni o anda derlenmesin */const k='P'+z.act;if(TUR.has(k)||z.enemies.some(e=>e.boss)||!BOSS[A.boss])return;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,A.boss,P.x,P.z,0,{boss:true});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();return;}for(const e of z.enemies)GORT.add(z.act+e.t);
   for(const t of A.mobs){if(!canli()||Z!==z)return;const k=z.act+t;if(TUR.has(k)||!ENEMY[t])continue;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,t,P.x,P.z,0,{});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();}}
  function turSil(){for(const [z,e] of GEC){const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);const r=e.rig&&e.rig.root;if(r&&r.parent)r.parent.remove(r);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}GEC.length=0;}
- async function isle(q,canli){try{await isle0(q,canli);}finally{turSil();}}
+ async function isle(q,canli){/* kart açıkken bölge değişirse hazırlık yeni bölge için baştan yapılır (yoksa orası hazırlıksız ve ölçümsüz açılıyordu) */for(let n=0,z;n<3;n++){z=Z;try{await isle0(q,canli);}finally{turSil();}if(Z===z||!canli())return;}}
  async function isle0(q,canli){
   S.on=1;S.pct=0;S.asama=[];S.kat=Z&&Z.kind==='dungeon';let t=simdi();const z=Z,bas=t;
   yaz(6,T('Yol açılıyor','Clearing the way'));
@@ -81,6 +120,8 @@ const AKICI754=(()=>{
   t=simdi();if(S.kat)await turler(canli);
   if(S.kat&&typeof birlesT674==='function'){const n=Math.max(1,birlesecek());P674.yeni=90;for(let i=0;i<60&&canli()&&birlesecek()>0;i++){yaz(40+12*(1-birlesecek()/n),T('Aşağıdakiler uyanıyor','Those below are stirring'));birlesT674();await kare();}}
   if(S.kat){tara();await kare();}
+  /* dövüşte ilk kez üretilen sesler: oda yankısı (737, ~22 ms) ve efor nefesleri (260) */
+  if(AU.ctx&&SET.sound){try{if(S.kat)SES737.kur();}catch(e){}await kare();for(let j=0;j<3;j++){try{EFFORT276.hazir(j);}catch(e){}await kare();}}
   say('beden',t);if(!canli()||Z!==z)return;
   /* 3 efektler ve düşmanların saydam hâli */
   t=simdi();yaz(54,T('Büyüler sınanıyor','Testing the spells'));await kare();let topla=null;
@@ -101,12 +142,17 @@ const AKICI754=(()=>{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
    say('doku',t);if(!canli()||Z!==z)return;
    /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
-   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
-  /* 6 deneme kareleri: üst üste üç kare düzgün akınca (ya da 1,8 sn) perde kalkar */
-  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi();while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi();iyi=n-o<40?iyi+1:0;o=n;}
-  say('deneme',t);S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
+  /* 6 deneme kareleri: üst üste üç kare düzgün ya da birbirine eşit akınca (en çok 1,8 sn) perde kalkar */
+  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi(),d0=0;while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi(),d=n-o;/* yavaş telefon 40 ms'ye hiç inmez: kareler eşitlenince de hazır sayılır, 1,8 sn boşuna beklenmez */iyi=d<40||Math.abs(d-d0)<d*.2?iyi+1:0;d0=d;o=n;}
+  say('deneme',t);
+  /* panellerin ilk açılışı ve portrenin gölgelendiricileri (995) */
+  t=simdi();if(typeof PANEL995!=='undefined')try{await PANEL995.isit(canli,kare);}catch(e){S.hata=String(e);}say('panel',t);if(!canli()||Z!==z)return;
+  /* 7 kalibrasyon: 60'ı tutan en yüksek görüntü burada seçilir (995) */
+  t=simdi();if(typeof KAL995!=='undefined')try{await KAL995.olc(canli);}catch(e){S.hata=String(e);}say('ayar',t);if(!canli()||Z!==z)return;
+  turleriYaz();S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
  }
  /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
  function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])S.gor.add(m);});}

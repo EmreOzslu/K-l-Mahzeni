@@ -1,0 +1,2431 @@
+{
+"panel_tel_0": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g0",
+"const k=FERAH.kokler()[0];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g4",
+"const k=FERAH.kokler()[4];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g8",
+"const k=FERAH.kokler()[8];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g12",
+"const k=FERAH.kokler()[12];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g16",
+"const k=FERAH.kokler()[16];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g20",
+"const k=FERAH.kokler()[20];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g24",
+"const k=FERAH.kokler()[24];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g28",
+"const k=FERAH.kokler()[28];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g32",
+"const k=FERAH.kokler()[32];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g36",
+"const k=FERAH.kokler()[36];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g40",
+"const k=FERAH.kokler()[40];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g44",
+"const k=FERAH.kokler()[44];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g48",
+"const k=FERAH.kokler()[48];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g52",
+"const k=FERAH.kokler()[52];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_tel_1": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g1",
+"const k=FERAH.kokler()[1];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g5",
+"const k=FERAH.kokler()[5];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g9",
+"const k=FERAH.kokler()[9];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g13",
+"const k=FERAH.kokler()[13];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g17",
+"const k=FERAH.kokler()[17];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g21",
+"const k=FERAH.kokler()[21];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g25",
+"const k=FERAH.kokler()[25];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g29",
+"const k=FERAH.kokler()[29];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g33",
+"const k=FERAH.kokler()[33];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g37",
+"const k=FERAH.kokler()[37];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g41",
+"const k=FERAH.kokler()[41];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g45",
+"const k=FERAH.kokler()[45];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g49",
+"const k=FERAH.kokler()[49];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g53",
+"const k=FERAH.kokler()[53];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_tel_2": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g2",
+"const k=FERAH.kokler()[2];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g6",
+"const k=FERAH.kokler()[6];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g10",
+"const k=FERAH.kokler()[10];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g14",
+"const k=FERAH.kokler()[14];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g18",
+"const k=FERAH.kokler()[18];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g22",
+"const k=FERAH.kokler()[22];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g26",
+"const k=FERAH.kokler()[26];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g30",
+"const k=FERAH.kokler()[30];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g34",
+"const k=FERAH.kokler()[34];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g38",
+"const k=FERAH.kokler()[38];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g42",
+"const k=FERAH.kokler()[42];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g46",
+"const k=FERAH.kokler()[46];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g50",
+"const k=FERAH.kokler()[50];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g54",
+"const k=FERAH.kokler()[54];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_tel_3": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g3",
+"const k=FERAH.kokler()[3];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g7",
+"const k=FERAH.kokler()[7];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g11",
+"const k=FERAH.kokler()[11];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g15",
+"const k=FERAH.kokler()[15];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g19",
+"const k=FERAH.kokler()[19];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g23",
+"const k=FERAH.kokler()[23];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g27",
+"const k=FERAH.kokler()[27];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g31",
+"const k=FERAH.kokler()[31];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g35",
+"const k=FERAH.kokler()[35];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g39",
+"const k=FERAH.kokler()[39];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g43",
+"const k=FERAH.kokler()[43];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g47",
+"const k=FERAH.kokler()[47];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g51",
+"const k=FERAH.kokler()[51];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g55",
+"const k=FERAH.kokler()[55];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_masa_0": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g0",
+"const k=FERAH.kokler()[0];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g4",
+"const k=FERAH.kokler()[4];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g8",
+"const k=FERAH.kokler()[8];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g12",
+"const k=FERAH.kokler()[12];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g16",
+"const k=FERAH.kokler()[16];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g20",
+"const k=FERAH.kokler()[20];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g24",
+"const k=FERAH.kokler()[24];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g28",
+"const k=FERAH.kokler()[28];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g32",
+"const k=FERAH.kokler()[32];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g36",
+"const k=FERAH.kokler()[36];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g40",
+"const k=FERAH.kokler()[40];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g44",
+"const k=FERAH.kokler()[44];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g48",
+"const k=FERAH.kokler()[48];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g52",
+"const k=FERAH.kokler()[52];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_masa_1": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g1",
+"const k=FERAH.kokler()[1];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g5",
+"const k=FERAH.kokler()[5];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g9",
+"const k=FERAH.kokler()[9];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g13",
+"const k=FERAH.kokler()[13];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g17",
+"const k=FERAH.kokler()[17];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g21",
+"const k=FERAH.kokler()[21];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g25",
+"const k=FERAH.kokler()[25];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g29",
+"const k=FERAH.kokler()[29];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g33",
+"const k=FERAH.kokler()[33];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g37",
+"const k=FERAH.kokler()[37];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g41",
+"const k=FERAH.kokler()[41];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g45",
+"const k=FERAH.kokler()[45];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g49",
+"const k=FERAH.kokler()[49];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g53",
+"const k=FERAH.kokler()[53];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_masa_2": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g2",
+"const k=FERAH.kokler()[2];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g6",
+"const k=FERAH.kokler()[6];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g10",
+"const k=FERAH.kokler()[10];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g14",
+"const k=FERAH.kokler()[14];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g18",
+"const k=FERAH.kokler()[18];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g22",
+"const k=FERAH.kokler()[22];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g26",
+"const k=FERAH.kokler()[26];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g30",
+"const k=FERAH.kokler()[30];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g34",
+"const k=FERAH.kokler()[34];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g38",
+"const k=FERAH.kokler()[38];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g42",
+"const k=FERAH.kokler()[42];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g46",
+"const k=FERAH.kokler()[46];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g50",
+"const k=FERAH.kokler()[50];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g54",
+"const k=FERAH.kokler()[54];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"panel_masa_3": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"g3",
+"const k=FERAH.kokler()[3];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g7",
+"const k=FERAH.kokler()[7];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g11",
+"const k=FERAH.kokler()[11];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g15",
+"const k=FERAH.kokler()[15];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g19",
+"const k=FERAH.kokler()[19];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g23",
+"const k=FERAH.kokler()[23];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g27",
+"const k=FERAH.kokler()[27];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g31",
+"const k=FERAH.kokler()[31];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g35",
+"const k=FERAH.kokler()[35];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g39",
+"const k=FERAH.kokler()[39];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g43",
+"const k=FERAH.kokler()[43];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g47",
+"const k=FERAH.kokler()[47];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g51",
+"const k=FERAH.kokler()[51];return k?FERAH.gez([k],80):0"
+],
+[
+"olc",
+"g55",
+"const k=FERAH.kokler()[55];return k?FERAH.gez([k],80):0"
+]
+]
+},
+"ilk_tel": {
+"ekran": "tel",
+"ilk": 1,
+"sinif": "sovalye",
+"sv": 1,
+"adimlar": [
+[
+"bekle",
+4000
+],
+[
+"kare",
+"menu"
+],
+[
+"tikla",
+"#bNew"
+],
+[
+"bekle",
+2500
+],
+[
+"kare",
+"sinif"
+],
+[
+"tikla",
+"#cName"
+],
+[
+"yaz",
+"Emre"
+],
+[
+"tikla",
+"#cGo"
+],
+[
+"bekle",
+9000
+],
+[
+"kare",
+"giris1"
+],
+[
+"bekle",
+9000
+],
+[
+"kare",
+"giris2"
+],
+[
+"bekle",
+9000
+],
+[
+"kare",
+"giris3"
+]
+]
+},
+"ilk_masa": {
+"ekran": "masa",
+"ilk": 1,
+"sinif": "sovalye",
+"sv": 1,
+"adimlar": [
+[
+"bekle",
+4000
+],
+[
+"kare",
+"menu"
+],
+[
+"tikla",
+"#bNew"
+],
+[
+"bekle",
+2500
+],
+[
+"kare",
+"sinif"
+],
+[
+"tikla",
+"#cName"
+],
+[
+"yaz",
+"Emre"
+],
+[
+"tikla",
+"#cGo"
+],
+[
+"bekle",
+9000
+],
+[
+"kare",
+"giris1"
+],
+[
+"bekle",
+9000
+],
+[
+"kare",
+"giris2"
+],
+[
+"bekle",
+9000
+],
+[
+"kare",
+"giris3"
+]
+]
+},
+"hud_tel": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"olc",
+"hudkale",
+"return FERAH.hud(90)"
+],
+[
+"canli"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"once"
+],
+[
+"olc",
+"hud7",
+"return FERAH.hud(120)"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"sonra"
+]
+]
+},
+"hud_masa": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"olc",
+"hudkale",
+"return FERAH.hud(90)"
+],
+[
+"canli"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+60
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"once"
+],
+[
+"olc",
+"hud7",
+"return FERAH.hud(120)"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"sonra"
+]
+]
+},
+"ruh_tel": {
+"ekran": "tel",
+"sinif": "cadi",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);banner('Zemin çöküyor','kirişe koş');P.boonF=[];offerBoons();"
+],
+[
+"adim",
+12,
+"P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"ruh"
+],
+[
+"canli"
+],
+[
+"bekle",
+1500
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"ruh2"
+]
+]
+},
+"ruh_masa": {
+"ekran": "masa",
+"sinif": "sovalye",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);banner('Zemin çöküyor','kirişe koş');P.boonF=[];offerBoons();"
+],
+[
+"adim",
+12,
+"P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"ruh"
+],
+[
+"canli"
+],
+[
+"bekle",
+1500
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"ruh2"
+]
+]
+},
+"ruh_ipad": {
+"ekran": "ipad",
+"sinif": "cadi",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+7,
+41
+],
+[
+"sanal"
+],
+[
+"adim",
+30,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"say('Kalekâhya Maren',['Mahzenin ağzı yine nefes alıyor. Kül, aşağıdan yukarı yağıyor bu sefer.']);banner('Zemin çöküyor','kirişe koş');P.boonF=[];offerBoons();"
+],
+[
+"adim",
+12,
+"P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"ruh"
+],
+[
+"canli"
+],
+[
+"bekle",
+1500
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"ruh2"
+]
+]
+},
+"geri_tel": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"x:safe958",
+"return FERAH.gez(['x:safe958'],70)"
+],
+[
+"olc",
+"x:hub26",
+"return FERAH.gez(['x:hub26'],70)"
+],
+[
+"olc",
+"x:ach5",
+"return FERAH.gez(['x:ach5'],70)"
+],
+[
+"olc",
+"x:soon221",
+"return FERAH.gez(['x:soon221'],70)"
+],
+[
+"olc",
+"npc:smith",
+"return FERAH.gez(['npc:smith'],70)"
+],
+[
+"olc",
+"npc:stash",
+"return FERAH.gez(['npc:stash'],70)"
+],
+[
+"olc",
+"x:ors963",
+"return FERAH.gez(['x:ors963'],70)"
+]
+]
+},
+"yuz_tel": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();FERAH.sabit();return 1"
+],
+[
+"ev",
+"FERAH.ac('inv');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas inv",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"inv"
+],
+[
+"ev",
+"FERAH.ac('set');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas set",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"set"
+],
+[
+"ev",
+"FERAH.ac('x:hub26');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:hub26",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_hub26"
+],
+[
+"ev",
+"FERAH.ac('x:safe958');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:safe958",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_safe958"
+],
+[
+"ev",
+"FERAH.ac('x:diary959');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:diary959",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_diary959"
+],
+[
+"ev",
+"FERAH.ac('x:sefer');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:sefer",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_sefer"
+],
+[
+"ev",
+"FERAH.ac('x:kb961');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:kb961",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_kb961"
+],
+[
+"ev",
+"FERAH.ac('x:tezgah');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:tezgah",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_tezgah"
+],
+[
+"ev",
+"FERAH.ac('npc:smith');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas npc:smith",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"npc_smith"
+],
+[
+"ev",
+"FERAH.ac('x:dikis870');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:dikis870",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_dikis870"
+],
+[
+"ev",
+"FERAH.ac('x:board');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:board",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_board"
+],
+[
+"ev",
+"FERAH.ac('skills');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas skills",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"skills"
+]
+]
+},
+"geri_masa": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();return 1"
+],
+[
+"olc",
+"x:safe958",
+"return FERAH.gez(['x:safe958'],70)"
+],
+[
+"olc",
+"x:hub26",
+"return FERAH.gez(['x:hub26'],70)"
+],
+[
+"olc",
+"x:ach5",
+"return FERAH.gez(['x:ach5'],70)"
+],
+[
+"olc",
+"x:soon221",
+"return FERAH.gez(['x:soon221'],70)"
+],
+[
+"olc",
+"npc:smith",
+"return FERAH.gez(['npc:smith'],70)"
+],
+[
+"olc",
+"npc:stash",
+"return FERAH.gez(['npc:stash'],70)"
+],
+[
+"olc",
+"x:ors963",
+"return FERAH.gez(['x:ors963'],70)"
+]
+]
+},
+"yuz_masa": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 30,
+"adimlar": [
+[
+"basla"
+],
+[
+"sanal"
+],
+[
+"ev",
+"return fetch('/tools/tests/ferah/panel.js').then(r=>r.text()).then(t=>__ev(t)).then(()=>1)"
+],
+[
+"ev",
+"FERAH.zengin();FERAH.sabit();return 1"
+],
+[
+"ev",
+"FERAH.ac('inv');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas inv",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"inv"
+],
+[
+"ev",
+"FERAH.ac('set');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas set",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"set"
+],
+[
+"ev",
+"FERAH.ac('x:hub26');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:hub26",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_hub26"
+],
+[
+"ev",
+"FERAH.ac('x:safe958');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:safe958",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_safe958"
+],
+[
+"ev",
+"FERAH.ac('x:diary959');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:diary959",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_diary959"
+],
+[
+"ev",
+"FERAH.ac('x:sefer');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:sefer",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_sefer"
+],
+[
+"ev",
+"FERAH.ac('x:kb961');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:kb961",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_kb961"
+],
+[
+"ev",
+"FERAH.ac('x:tezgah');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:tezgah",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_tezgah"
+],
+[
+"ev",
+"FERAH.ac('npc:smith');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas npc:smith",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"npc_smith"
+],
+[
+"ev",
+"FERAH.ac('x:dikis870');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:dikis870",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_dikis870"
+],
+[
+"ev",
+"FERAH.ac('x:board');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas x:board",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"x_board"
+],
+[
+"ev",
+"FERAH.ac('skills');return 1"
+],
+[
+"adim",
+16,
+"P.hp=ST.maxHp"
+],
+[
+"olc",
+"tas skills",
+"return FERAH.tas()"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"skills"
+]
+]
+},
+"tek_tel_2": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 6,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+2,
+37
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_tel_6": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 6,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+6,
+105
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_tel_9": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 9,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+9,
+156
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_tel_12": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 12,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+12,
+207
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_tel_16": {
+"ekran": "tel",
+"sinif": "sovalye",
+"sv": 16,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+16,
+275
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_masa_3": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 6,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+3,
+54
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_masa_8": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 8,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+8,
+139
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_masa_11": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 11,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+11,
+190
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_masa_14": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 14,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+14,
+241
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+},
+"tek_masa_22": {
+"ekran": "masa",
+"sinif": "cadi",
+"sv": 22,
+"adimlar": [
+[
+"basla"
+],
+[
+"kat",
+22,
+377
+],
+[
+"sanal"
+],
+[
+"adim",
+40,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"giris"
+],
+[
+"ev",
+"const L=Z.enemies.filter(e=>!e.dead&&e.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(L){const q=freeSpot(Z,L.x+2,L.z+1);P.x=q.x;P.z=q.z;for(const e of Z.enemies)if(Math.hypot(e.x-P.x,e.z-P.z)<9)e.aggro=true;}INP.hold[0]=true;"
+],
+[
+"adim",
+50,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus"
+],
+[
+"adim",
+120,
+"temiz();P.hp=ST.maxHp"
+],
+[
+"ev",
+"typeof STIL703!=='undefined'&&STIL703.yaz&&STIL703.yaz();return 1"
+],
+[
+"kare",
+"dovus2"
+]
+]
+}
+}

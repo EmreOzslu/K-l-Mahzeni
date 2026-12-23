@@ -51,8 +51,8 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
    {const g=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshBasicMaterial({colorWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.renderOrder=-99;s.add(g);dis.push(g.material,g.geometry);}
    cam.position.set(Math.sin(a)*uz,boy*.44,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
    renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(s,cam);
-   const px=new Uint8Array(W*H*4);renderer.readRenderTargetPixels(rt,0,0,W,H,px);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const x=cv.getContext('2d'),im=x.createImageData(W,H);
-   for(let y=0;y<H;y++)im.data.set(px.subarray(y*W*4,(y+1)*W*4),(H-1-y)*W*4);x.putImageData(im,0,0);
+   /* 995: ekran kartı beklenmeden okunur, görüntü birkaç kare sonra yerine geçer; eski görüntü o ana dek durur */
+   const no=cv.no995=(cv.no995||0)+1;PANEL995.oku(rt,W,H,im=>{if(cv.no995-no>2&&cv.son995>no)return;cv.son995=no;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}cv.getContext('2d').putImageData(im,0,0);});
    const d=cv.parentElement;if(d){d.style.setProperty('--nadir',rar?RARC[rar]:'#c99a62');d.dataset.kademe=rar;}
   }finally{
    if(D6)D6[12]=d6x;for(const[x,b]of mt)x.material=b;

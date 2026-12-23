@@ -21,7 +21,7 @@ const ADI815=(()=>{
   if(S.t<0||!S.m)return;S.t+=dt;const t=S.t,u=S.m.material.uniforms;u.t.value=t;
   /* karartma: 804 sırada değilse lambalar çekilir, damga sürerken yarım, sonra geri gelir */
   const kr=t<.35?t/.35:t<1.35?1:Math.max(0,1-(t-1.35)/.55);if(!NEFES804.S.ev&&!(SON807.S.t>=0))NEFES804.dis815(kr*.82);
-  const k=Math.min(1.55,Math.max(0,(t-.25)/1.05*1.5));u.k.value=k;u.s.value=t<1.6?1:Math.max(.0,1-(t-1.6)/4.2);
+  const k=Math.min(1.55,Math.max(0,(t-.25)/1.05*1.5));u.k.value=k;u.s.value=t<1.6?1:Math.max(.0,1-(t-1.6)/1.9)/* tehlike halkası çıkmadan soğur */;
   const n=Math.min(6,Math.floor((t-.28)/.17));if(t>.28&&n>S.vur&&S.vur<6){S.vur=n;damga(n);shake(.10+.03*n);const X=S.x-S.w*.44+S.w*.88*(n-.5)/6;for(let i=0;i<(MOBILE?4:9);i++)PA.emit(X+(Math.random()-.5)*S.w*.14,.08,S.zz+(Math.random()-.5)*1.1,(Math.random()-.5)*1.6,1.4+Math.random()*3,(Math.random()-.5)*1.6,.6+Math.random()*.5,.055,[1,.55,.16],5,1,0);}
   if(S.son<0&&S.b&&S.b.dead)S.son=0;
   if(S.son>=0){S.son+=dt;const q=S.son;u.s.value=q<.7?Math.min(1.25,q*4):1;u.c.value=Math.max(0,Math.min(1,(q-1.4)/1.8));if(q>3.4)temiz();}

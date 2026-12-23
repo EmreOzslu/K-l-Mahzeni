@@ -175,7 +175,7 @@ const TOP29={
   ['kaz',"Kül aşağıdakilerin nefesi. Nefes alan bir şey öldürülebilir de."],
   ['*',"Varnholm'a kül buradan önce yağdı derler. Kuyu tek ağız değil belki. Belki sadece en büyüğü."]]},
  efs:{n:'Sigvald',ic:'⚔',L:[
-  ['*',"Sigvald… Otuz Yedi Sigvald. Kimsenin inemediği kadar indi: otuz yedinci mahzen. Kırk gün sonra döndü."],
+  ['*',"Sigvald… Otuz Yedi Sigvald. Otuz yedinci mahzene kadar indi. Kırk gün sonra döndü."],
   ['*',"Sigvald döndüğünde saçları bembeyazdı. Otuz yaşındaydı."],
   ['*',"Ne gördüğünü sordular. 'Bir merdiven' dedi. Başka bir şey demedi."],
   ['kaz',"Sigvald'ın kılıcı Mühürhane'de saklanıyor derler. Ağzı hiç körelmemiş. Hiç kullanılmamış gibi."],

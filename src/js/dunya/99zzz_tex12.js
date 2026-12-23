@@ -47,8 +47,8 @@ const WUV12=new WeakSet();
    Normal/pürüzlülük aynı dönüşümle örneklenir, normal yönü döndürmeye göre geri çevrilir → ışık ve gölge de tekrar etmez.
    Bölgenin 2. zemin dokusu geniş ölçekli gürültüyle araya karışır; derz/çatlak boşlukları koyulaşır (boşluk gölgesi). */
 const WUVN12=`uniform float uQ12;uniform sampler2D map2_12;uniform float uM2_12;uniform vec3 uT12;uniform float uAO12;varying float vY12;uniform sampler2D uGAO12;uniform vec2 uGS12;uniform float uFl12;uniform float uShade613;uniform float uR12;uniform vec2 uC12;uniform sampler2D map3_12,nor2_12,nor3_12;float WA12=1.,WB12=0.,WC12=0.;
-float h12(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-vec4 hh12(vec2 p){return fract(sin(vec4(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9)),dot(p,vec2(97.3,53.1))))*43758.5453);}
+/* sinüssüz karma: piksel başına ~70 sin() gidiyordu */float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+vec4 hh12(vec2 p){vec4 q=fract(vec4(p.xyxy)*vec4(.1031,.1030,.0973,.1099));q+=dot(q,q.wzxy+33.33);return fract((q.xxyz+q.yzzw)*q.zywx);}
 float n12(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h12(i),h12(i+vec2(1,0)),u.x),mix(h12(i+vec2(0,1)),h12(i+vec2(1,1)),u.x),u.y);}
 mat2 rot12(float h){float k=floor(h*4.);float c=k<.5?1.:(k<1.5?0.:(k<2.5?-1.:0.));float s=k<.5?0.:(k<1.5?1.:(k<2.5?0.:-1.));return mat2(c,s,-s,c);}
 #if __VERSION__>=300
@@ -64,16 +64,17 @@ void stInit12(vec2 uv){
  GX12=vec2(0.);GY12=vec2(0.);
 #endif
 }
-vec4 st12(sampler2D t,vec2 uv){if(uQ12<.25)return texture2D(t,uv);if(uQ12<.75){vec2 u2=mat2(.8,.6,-.6,.8)*uv*.77+vec2(.37,.61);return mix(texture2D(t,uv),texture2D(t,u2),smoothstep(.3,.7,n12(uv*.21+u2*.07)));}vec2 ip=floor(uv),w=smoothstep(.22,.78,fract(uv));vec4 o=vec4(0.);
- for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 c=ip+vec2(float(i),float(j));vec4 h=hh12(c);mat2 R=rot12(h.x);vec2 fl=h.y>.5?vec2(-1.,1.):vec2(1.);
-  float ww=(i==0?1.-w.x:w.x)*(j==0?1.-w.y:w.y);o+=TS12(t,R*(uv*fl)+h.zw,R*(GX12*fl),R*(GY12*fl))*ww;}return o;}
+vec4 st12(sampler2D t,vec2 uv){if(uQ12<.25)return texture2D(t,uv);if(uQ12<.75){vec2 u2=mat2(.8,.6,-.6,.8)*uv*.77+vec2(.37,.61);return mix(texture2D(t,uv),texture2D(t,u2),smoothstep(.3,.7,n12(uv*.21+u2*.07)));}vec2 ip=floor(uv),w=smoothstep(.27,.73,fract(uv));vec4 o=vec4(0.);
+ /* ağırlığı sıfır olan komşu hücre okunmaz: hücrenin ortasında 4 yerine 1, kenarında 2 okuma */
+ for(int j=0;j<2;j++)for(int i=0;i<2;i++){float ww=(i==0?1.-w.x:w.x)*(j==0?1.-w.y:w.y);if(ww<.004)continue;vec2 c=ip+vec2(float(i),float(j));vec4 h=hh12(c);mat2 R=rot12(h.x);vec2 fl=h.y>.5?vec2(-1.,1.):vec2(1.);
+  o+=TS12(t,R*(uv*fl)+h.zw,R*(GX12*fl),R*(GY12*fl))*ww;}return o;}
 vec3 st12N(sampler2D t,vec2 uv){
 #ifdef LITE12
 return texture2D(t,uv).xyz*2.-1.;
 #endif
-if(uQ12<.75)return texture2D(t,uv).xyz*2.-1.;vec2 ip=floor(uv),w=smoothstep(.22,.78,fract(uv));vec3 o=vec3(0.);
- for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 c=ip+vec2(float(i),float(j));vec4 h=hh12(c);mat2 R=rot12(h.x);vec2 fl=h.y>.5?vec2(-1.,1.):vec2(1.);
-  float ww=(i==0?1.-w.x:w.x)*(j==0?1.-w.y:w.y);vec3 n=TS12(t,R*(uv*fl)+h.zw,R*(GX12*fl),R*(GY12*fl)).xyz*2.-1.;n.xy=(n.xy*R)*fl;o+=n*ww;}return normalize(o+vec3(0.,0.,.001));}`;
+if(uQ12<.75)return texture2D(t,uv).xyz*2.-1.;vec2 ip=floor(uv),w=smoothstep(.27,.73,fract(uv));vec3 o=vec3(0.);
+ for(int j=0;j<2;j++)for(int i=0;i<2;i++){float ww=(i==0?1.-w.x:w.x)*(j==0?1.-w.y:w.y);if(ww<.004)continue;vec2 c=ip+vec2(float(i),float(j));vec4 h=hh12(c);mat2 R=rot12(h.x);vec2 fl=h.y>.5?vec2(-1.,1.):vec2(1.);
+  vec3 n=TS12(t,R*(uv*fl)+h.zw,R*(GX12*fl),R*(GY12*fl)).xyz*2.-1.;n.xy=(n.xy*R)*fl;o+=n*ww;}return normalize(o+vec3(0.,0.,.001));}`;
 function wuv12(m,sc,m2,tone,ao){if(!m)return;const ud=m.userData;ud.m2u12=ud.m2u12||{value:null};ud.m2u12.value=m2||m.map;ud.t12=ud.t12||{value:new THREE.Vector3(1,1,1)};if(tone)ud.t12.value.set(tone[0],tone[1],tone[2]);ud.ao12=ud.ao12||{value:0};ud.ao12.value=ao||0;ud.r12=ud.r12||{value:0};ud.c12=ud.c12||{value:new THREE.Vector2(23,19)};ud.m3=ud.m3||{value:m.map};ud.n2=ud.n2||{value:m.normalMap||m.map};ud.n3=ud.n3||{value:m.normalMap||m.map};
  if(WUV12.has(m))return;WUV12.add(m);const prev=m.onBeforeCompile;const U2=ud.m2u12,UT=ud.t12,UA=ud.ao12;
  m.onBeforeCompile=function(sh,r){if(prev&&prev!==THREE.Material.prototype.onBeforeCompile)try{prev.call(this,sh,r);}catch(e){}
@@ -101,7 +102,7 @@ if(uQ12>.75)m12=smoothstep(.5,.85,n12(vW12*.11)*.6+n12(vW12*.37+5.)*.3+n12(vW12*
 #endif
 
    vec4 sampledDiffuseColor;
-   if(uR12<.5){sampledDiffuseColor=st12(map,vUv);if(m12>.002){vec4 l2_12=st12(map2_12,vUv*1.13+vec2(.31,.17));l2_12.rgb*=mix(vec3(1.),uT12,.85);sampledDiffuseColor=mix(sampledDiffuseColor,l2_12,m12);}}
+   if(uR12<.5){sampledDiffuseColor=st12(map,vUv);if(m12>.02){vec4 l2_12=st12(map2_12,vUv*1.13+vec2(.31,.17));l2_12.rgb*=mix(vec3(1.),uT12,.85);sampledDiffuseColor=mix(sampledDiffuseColor,l2_12,m12);}}
    if(uR12>.5){/* Kül Kalesi bölgeleri: meydan büyük döşeme, bazı mahalleler dikdörtgen taş, sokaklar küçük kaldırım */
     float wob=(n12(vW12*.35)-.5)*2.2;WB12=1.-smoothstep(8.5,12.,length(vW12-uC12)+wob);
     WC12=smoothstep(.46,.58,n12(vW12*.075+3.7)*.8+n12(vW12*.3)*.2)*(1.-WB12);WA12=1.-WB12-WC12;

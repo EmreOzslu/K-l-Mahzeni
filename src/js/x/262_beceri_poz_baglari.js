@@ -1,7 +1,7 @@
 /* 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır.
    Sadece animasyon; hareket, güç, hasar, giriş ve bekleme saati değiştirilmez. */
 const SKILLPOSE279=(()=>{
- const byClass=Object.create(null),bySkill=new WeakMap();
+ const byClass=Object.create(null),bySkill=new WeakMap(),motionPose279={};
  const moving=new Set(['dash','leap','whirl']);
  const bowRelease=new Set(['a_hizli','a_coklu','a_geri','a_yagmur','a_patlayici','a_buzoku','a_yildirim','a_delici','a_olum']);
  const keysValid=['aR','aL','aRz','aLz','chX','chY','chZ','fw','lg','lk','hd'];
@@ -40,7 +40,7 @@ const SKILLPOSE279=(()=>{
    (1-action.t/((action.s?.p?.dur||2.4)*(action.s?.dur||1)));
   const t=unit180(phase),w=ease180(t/.16)*(1-ease180((t-.83)/.17));
   if(w<.001)return;
-  const v=poseAt(q.keys,t);
+  const v=poseAt(q.keys,t,motionPose279);
   if(!r.chest||!r.armL||!r.armR||!r.head)return;
   let old=r.motion279;
   if(!old){const bones=[r.chest,r.head,r.armR,r.armL];old=r.motion279={bones,prev:bones.map(b=>b.quaternion.clone()),on:false};}

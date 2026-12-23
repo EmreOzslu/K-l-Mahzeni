@@ -13,7 +13,7 @@ const HUY965=(()=>{
    br:[['Peki. Kan kanı unutturur.','Fine. Blood washes out blood.']],
    dz:[['Senin kanın olmaz. Onu bana verme!','Not your blood. Do not give me yours!']],
    el:[['Bu iyiydi. Kalındı.','That one was good. Thick.'],['Yenisi yok mu?','No more?']],
-   ka:[['Kale mi? Burada kimseyi kesemiyoruz ki.','The castle? We cannot cut anyone here.']],
+   ka:[['Kale mi? Burada kimseyi kesemiyoruz ki.','The keep? We cannot cut anyone here.']],
    bo:[['Sessizlik beni kaşındırıyor.','Silence makes me itch.'],['Ses duydum. Sen de duydun. Yürü.','I heard something. So did you. Walk.']],
    de:[['Onu mu seçtin? Soğuk elle gezersin artık.','You chose that one? Enjoy the cold hand.']]},
   kib:{c:'#ffd77a',p:156,n:T('Kibirli','Proud'),u:['Dik Başlı','the Haughty'],o:T('Kendini krallara layık görür. Senin de öyle dövüşmeni ister.','It thinks itself fit for kings and expects you to fight like one.'),sir:T('Hiçbir kralın elinde olmadım. Hep duvarda asılıydım. Kimseye söyleme.','No king ever held me. I hung on a wall. Tell no one.'),

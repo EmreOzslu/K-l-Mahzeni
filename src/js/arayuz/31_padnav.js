@@ -7,11 +7,13 @@ let OVC={t:0,el:null};
 function padOverlay(force=false){const now=performance.now();if(!force&&now-OVC.t<120&&(!OVC.el||OVC.el.isConnected&&!OVC.el.hidden&&!OVC.el.classList.contains('hide')))return OVC.el;OVC.t=now;let found=null;
  for(const id of OV_IDS){const e=$(id);if(e&&ovVisible(e)&&e.querySelector('button,[data-door],[data-sl],[data-bc]')){found=e;break;}}
  if(!found&&!PANEL){const rest=$('#rest457');if(rest?.classList.contains('on'))found=rest;}
- if(!found){const vw=innerWidth*innerHeight;for(const e of document.body.children){if(OV_SKIP.has(e.id)||e.tagName==='CANVAS'||e.tagName==='SCRIPT')continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='absolute')continue;if(!ovVisible(e))continue;const r=e.getBoundingClientRect();if(r.width*r.height<vw*.12)continue;if(!e.querySelector('button,[data-door],input,select'))continue;if((+cs.zIndex||0)<15)continue;found=e;}}
+ if(!found){const vw=innerWidth*innerHeight;for(const e of document.body.children){if(OV_SKIP.has(e.id)||e.tagName==='CANVAS'||e.tagName==='SCRIPT'||e.classList.contains('hide'))continue;
+ const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='absolute'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;
+ const r=e.getBoundingClientRect();if(!(r.width>40&&r.height>40)||r.width*r.height<vw*.12)continue;if(!e.querySelector('button,[data-door],input,select'))continue;if((+cs.zIndex||0)<15)continue;found=e;}}
  OVC.el=found;return found;}
-function navCands(root){const sel='button,a[href],input,select,textarea,[data-node],.ic5[data-i],.ic5[data-eq],[role=button],[tabindex]:not([tabindex="-1"]),[data-door],[data-sl],[data-bc]';const L=[...root.querySelectorAll(sel)];
- /* tıklanabilir div'ler: data-* + el imleci */for(const e of root.querySelectorAll('[class] [data-k],[data-act],[data-x],[data-id],[data-t],[data-tab],[data-upk],[data-n],[data-c],[data-v]')){if(L.includes(e))continue;const cs=getComputedStyle(e);if(cs.cursor==='pointer')L.push(e);}
- return [...new Set(L)].filter(b=>{if(b.disabled||b.classList.contains('hide'))return false;const r=b.getBoundingClientRect();if(r.width<3||r.height<3)return false;const cs=getComputedStyle(b);return cs.visibility!=='hidden'&&cs.display!=='none'&&cs.pointerEvents!=='none';});}
+function navCands(root){const sel='button,a[href],input,select,textarea,[data-node],.ic5[data-i],.ic5[data-eq],[role=button],[tabindex]:not([tabindex="-1"]),[data-door],[data-sl],[data-bc]';const L=new Set(root.querySelectorAll(sel));
+ /* tıklanabilir div'ler: data-* + el imleci */for(const e of root.querySelectorAll('[class] [data-k],[data-act],[data-x],[data-id],[data-t],[data-tab],[data-upk],[data-n],[data-c],[data-v]')){if(L.has(e))continue;const cs=getComputedStyle(e);if(cs.cursor==='pointer')L.add(e);}
+ return [...L].filter(b=>{if(b.disabled||b.classList.contains('hide'))return false;const r=b.getBoundingClientRect();if(r.width<3||r.height<3)return false;const cs=getComputedStyle(b);return cs.visibility!=='hidden'&&cs.display!=='none'&&cs.pointerEvents!=='none';});}
 {const _fo=focusables;focusables=function(){const ov=padOverlay();if(ov)return navCands(ov);if(BOON_OPEN&&$('#boonO')&&!$('#boonO').classList.contains('hide'))return navCands($('#boonO'));if(PANEL){const p=$('#panel');return p?navCands(p):_fo();}return _fo();};}
 /* seç: select döner, range artar, checkbox değişir, metin klavye açar, div'lere işaretçi olayı */
 {const _pc=padClick;padClick=function(){const b=padClickTarget11();if(!b)return;
@@ -40,9 +42,17 @@ function cmdMenu(){if(MODE!=='play'){return;}let o=$('#cmdO');if(o){o.remove();r
  const all=CMDS.concat(extra);o.innerHTML=`<div class="cw"><div class="ch">KOMUTA MENÜSÜ <small>✕ seç · ○ kapat</small></div><div class="cg">${all.map((c,i)=>`<button data-cmd="${i}"><i>${c[0]}</i><b>${esc(c[1])}</b>${c[2]?`<small>${c[2]}</small>`:''}</button>`).join('')}</div></div>`;
  document.body.appendChild(o);o.addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b){o.remove();OVC.t=0;try{all[+b.dataset.cmd][3]();}catch(x){console.warn(x);}}else if(e.target===o){o.remove();}});OVC.t=0;}
 /* ekran altı ipucu çubuğu: o an hangi tuş ne yapar */
-let PH=null,PHs='';setInterval(()=>{if(!PAD.active){if(PH)PH.style.display='none';return;}if(!PH){PH=document.createElement('div');PH.id='padhint';document.body.appendChild(PH);}
- const ov=padOverlay();let t;if(ov||PANEL||BOON_OPEN||MODE!=='play'||(P&&P.dead))t=`<span><b>✛</b>Gez</span><span><b>✕</b>Seç</span><span><b>○</b>${ov||PANEL?'Geri':'—'}</span>${PANEL?'<span><b>L1 R1</b>Sekme</span><span><b>L2 R2</b>Panel</span>':''}${PANEL==='inv'?'<span><b>□</b>Kuşan</span><span><b>△</b>Sat</span>':''}`;
- else if(typeof SAR!=='undefined'&&SAR)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';else if(typeof DLG!=='undefined'&&DLG.on)t='';/* ipucu: x/131_odak */else t='';if(t!==PHs){PHs=t;PH.innerHTML=t;}PH.style.display=t?'flex':'none';},150);
+let PH=null,PHs='',PHstate31=-1;
+function padHintDisplay31(v){if(PH&&PH.style.display!==v)PH.style.display=v;}
+setInterval(()=>{if(!PAD.active){padHintDisplay31('none');return;}if(!PH){PH=document.createElement('div');PH.id='padhint';document.body.appendChild(PH);}
+ const ov=padOverlay(),menu=!!(ov||PANEL||BOON_OPEN||MODE!=='play'||(P&&P.dead));
+ const state=menu?(1|(ov||PANEL?2:0)|(PANEL?4:0)|(PANEL==='inv'?8:0)):(typeof SAR!=='undefined'&&SAR?16:0);
+ if(state!==PHstate31){PHstate31=state;let t='';
+  if(menu)t=`<span><b>✛</b>Gez</span><span><b>✕</b>Seç</span><span><b>○</b>${ov||PANEL?'Geri':'—'}</span>${PANEL?'<span><b>L1 R1</b>Sekme</span><span><b>L2 R2</b>Panel</span>':''}${PANEL==='inv'?'<span><b>□</b>Kuşan</span><span><b>△</b>Sat</span>':''}`;
+  else if(state===16)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';
+  if(t!==PHs){PHs=t;PH.innerHTML=t;}
+ }
+ padHintDisplay31(state?'flex':'none');},150);
 /* yedekleme ve istatistik pencereleri (kolla da kullanılır) */
 function openBackup(){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(slotDump()))));}catch(e){code='';}
  modal(`<div class="rcw xbk"><small>KAYIT GÜVENLİĞİ</small><h3>Yedekle / Aktar</h3><span>Kodu kopyala, notlarına yapıştır. Başka cihazda ya da tarayıcı temizlenince geri yükle.</span><textarea id="bkT" rows="5">${code}</textarea><div class="xbkb"><button class="btn" data-bk="c">Kopyala</button><button class="btn" data-bk="f">Dosya indir</button><button class="btn pri" data-bk="i">Koddan yükle</button><button class="btn" data-bk="x">Kapat</button></div><em>Otomatik yedek: ${autoBkInfo()}</em></div>`,o=>{

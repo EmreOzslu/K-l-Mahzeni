@@ -49,7 +49,8 @@ function sT9(){if(!document.body.classList.contains('mh9'))return;const t=$('#sT
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{sT9();llFit();}catch(e){}return r;};}
 setInterval(sT9,1500);setTimeout(sT9,400);
 /* savaş tuşlarının üstüne düşen dünya etiketleri soluklaşır */
-setInterval(()=>{if(!document.body.classList.contains('mh9'))return;const E=document.querySelectorAll('#labels .lbl');if(!E.length)return;let top=1e9,left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;top=Math.min(top,r.top);left=Math.min(left,r.left);}
+const TK80={t:-1e9,w:0,h:0,top:1e9,left:1e9};
+setInterval(()=>{if(!document.body.classList.contains('mh9'))return;const E=document.querySelectorAll('#labels .lbl');if(!E.length)return;/* tuşların yeri saniyede bir okunur (yerleşim değişince hemen) */const nw=performance.now();if(nw-TK80.t>1000||TK80.w!==innerWidth||TK80.h!==innerHeight){TK80.t=nw;TK80.w=innerWidth;TK80.h=innerHeight;TK80.top=TK80.left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;TK80.top=Math.min(TK80.top,r.top);TK80.left=Math.min(TK80.left,r.left);}}const top=TK80.top,left=TK80.left;
  /* önce hepsi okunur, sonra yalnız değişen yazılır: aralarda yerleşim yeniden hesaplanmaz */const V=[];for(const l of E){const r=l.getBoundingClientRect();V.push(r.right>left-10&&r.bottom>top-10);}
  for(let i=0;i<V.length;i++)if(E[i].classList.contains('dim9')!==V[i])E[i].classList.toggle('dim9',V[i]);},250);
 /* mobil bildirim şeridi: satırlar yavaş akar, ~10 sn kalır, üstte yumuşakça silinir */

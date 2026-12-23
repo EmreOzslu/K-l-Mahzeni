@@ -18,7 +18,7 @@ const HAMLE850=(()=>{
   o.src&&(o.src.boss||o.src.lord||o.src.mid||o.src.elite||o.src.guard||o.src.rar>=2)&&!(o.src.dead&&o.cancelOnDeath));}
  const inside=o=>teleHits(o,P.x,P.z);
  function reset(){
-  S.z=Z;S.p=P;S.shown=null;S.watch.clear();S.due.length=0;S.exits.length=0;S.last=null;S.resultT=0;S.inside=0;S.t=0;
+  S.z=Z;S.p=P;S.shown=null;S.watch.clear();S.due.length=0;S.exits.length=0;S.last=null;S.resultT=0;S.inside=0;S.t=0;hide();
  }
  let dom=null,card,lead,sub,time,bar,arrow,result;
  const write=(el,k,v)=>{if(el[k]!==v){el[k]=v;S.writes++;}};
@@ -67,34 +67,42 @@ const HAMLE850=(()=>{
  // Her gerçek enemyHitPlayer çağrısı yalnız updateTele çözülürken gözlenir.
  // Kaybedilen can/koruma, saldırının verdiği ham hasar veya rastgele sonuç değildir.
  let resolving=false,observed=0,escaped=0,oh=0,ow=0,op=0,oe=0;
+ // Membership indexes only for crowded scans; clear immediately (never retain telegraphs).
+ const liveIndex=new Set(),exitIndex=new Set();
+ function indexList(index,list,checks){if(checks<8||list.length<16)return false;for(const o of list)index.add(o);return true;}
+ function hasDueSource(src){for(const o of S.due)if(o.src===src)return true;return false;}
  function begin(dt){
   if(S.z!==Z||S.p!==P)reset();
   resolving=false;S.due.length=0;S.exits.length=0;observed=escaped=oh=ow=op=oe=0;
   if(!game()||!Z.tele?.length)return;
   for(const o of Z.tele){
    if(!valid(o))continue;
+   const due=o.t+dt>=o.delay,watched=S.watch.has(o);
+   // A previously entered area cannot add new information until its resolution.
+   if(watched&&!due)continue;
    const i=inside(o);
    // Kayıt yalnız bu alana gerçekten girmiş oyuncu içindir; uzaktan boş
    // kalan saldırı "başarı" sayılmaz.
-   if(i)S.watch.set(o,true);
-   if(o.t+dt>=o.delay){S.due.push(o);if(!i&&S.watch.has(o))S.exits.push(o);}
+   if(i&&!watched)S.watch.set(o,true);
+   if(due){S.due.push(o);if(!i&&watched)S.exits.push(o);}
   }
   resolving=S.due.length>0;
  }
  function finish(){
   if(!resolving)return;resolving=false;
   if(S.z!==Z||S.p!==P){reset();return;}
-  for(const o of S.due){
-   if(Z.tele.includes(o)||!valid(o))continue;
-   if(S.exits.includes(o)&&!inside(o))escaped++;
+  const hasLive=indexList(liveIndex,Z.tele,S.due.length),hasExit=indexList(exitIndex,S.exits,S.due.length);
+  try{for(const o of S.due){
+   if((hasLive?liveIndex.has(o):Z.tele.includes(o))||!valid(o))continue;
+   if((hasExit?exitIndex.has(o):S.exits.includes(o))&&!inside(o))escaped++;
    S.watch.delete(o);
-  }
+  }}finally{liveIndex.clear();exitIndex.clear();}
   if(oh>0)assign('hit',oh,ow);else if(ow>0)assign('ward',0,ow);else if(op)assign('perfect');else if(oe)assign('evade');else if(escaped&&!observed)assign('escape');
   S.due.length=0;S.exits.length=0;
  }
  {const _hurt=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){
   let p=null,h=0,w=0,pd=0,ifr=false;
-  try{if(resolving&&kind==='aoe'&&S.due.some(o=>o.src===src)&&P===S.p&&!P.dead&&dmg>0){
+  try{if(resolving&&kind==='aoe'&&hasDueSource(src)&&P===S.p&&!P.dead&&dmg>0){
    p=P;h=p.hp;w=(p.es||0)+(p.shield||0);pd=p.pdBuff||0;ifr=!!(p.ifr>0&&p.roll>0);
   }}catch(_){}
   const r=_hurt.apply(this,arguments);
@@ -115,11 +123,12 @@ const HAMLE850=(()=>{
   S.resultT=Math.max(0,S.resultT-dt);if(!S.resultT)S.last=null;
   S.t+=dt;if(S.t<.1)return;S.t=0;S.scans++;
   const L=Z.tele;let best=null,count=0,insideBest=false,score=Infinity;
-  for(const o of S.watch.keys())if(!L.includes(o)||!valid(o))S.watch.delete(o);
+  const indexed=indexList(liveIndex,L,S.watch.size);
+  try{for(const o of S.watch.keys())if(!(indexed?liveIndex.has(o):L.includes(o))||!valid(o))S.watch.delete(o);}finally{liveIndex.clear();}
   for(const o of L){
    if(!valid(o))continue;
    const i=inside(o),left=o.delay-o.t;if(left<=0)continue;
-   if(i){count++;S.watch.set(o,true);}else if(!S.watch.has(o)&&!teleHits(o,P.x,P.z,1.5))continue;
+   if(i){count++;if(!S.watch.has(o))S.watch.set(o,true);}else if(!S.watch.has(o)&&!teleHits(o,P.x,P.z,1.5))continue;
    const s=left+(i?0:100);
    if(s<score){score=s;best=o;insideBest=i;}
   }
