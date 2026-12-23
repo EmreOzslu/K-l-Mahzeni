@@ -35978,7 +35978,7 @@ const ACC79=[
  (h,c,M)=>{for(const s of[-1,1]){const m=new THREE.Mesh(new THREE.ConeGeometry(.05,.5,6),M(0x2a2420));m.position.set(s*.1,.32,-.06);m.rotation.set(-.5,0,-s*.25);h.add(m);}}];
 function hash79(s){let h=7;s=String(s||'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 XTICK.push(()=>{const n=performance.now();if(n<AC79.t||!Z||!Z.enemies)return;AC79.t=n+700;
- for(const e of Z.enemies){if(!e||!e.boss||e.acc79||!e.rig||e.dead)continue;e.acc79=1;const r=e.rig,h=r.head,c=r.chest||r.body;if(!h&&!c)continue;
+ for(const e of Z.enemies){if(!e||!e.boss||e.acc79||!e.rig||e.dead)continue;e.acc79=1;const r=e.rig,h=r.head,c=r.chest||r.body;if(!h&&!c)continue;if(r.p760)continue;/* yontulmuş gövdenin tacı ve takısı kendinden (763): eski ölçülü rastgele halka başının üstünde boşta kalıyordu */
   const hs=hash79(e.t||(e.d&&e.d.n));const pick=[hs%20,(hs>>3)%20,(hs>>7)%20];const used=new Set();
   for(const i of pick){if(used.has(i))continue;used.add(i);try{ACC79[i](h||c,c||h,acMat79);}catch(x){}}}});
 
@@ -83529,7 +83529,7 @@ const PORTRE761=(()=>{const{tarif,LIB:L,sm,mix,hs,PI}=YONTU760,LR=['L','R'];
  /* ===== KÜL KRALI ===== yorgun, kürk pelerinli; iki eli dev kılıcının kabzasında */
  tarif('king',{sk:{hy:.96,ox:.27,oy:.60,hd:.80,hz:.05,ua:.33,fa:.30,lx:.13,th:.46,chX:.1},yk:.35,durus:Object.assign({},daya,{chest:[.14,0,0],head:[.12,.18,0]}),yap(Y){
   zirh(Y,[0x443c33,0x94866f],{tut:'LR'});for(const k of LR)omuzluk(Y,k,{ol:1.25,kat:4});
-  Y.k('head').m('et',0x7a6855,0xc9b497).bas({tip:'insan',ag:.1,zayif:1,ol:1.10,goz:0xff9a40,gg:1.8,gb:.0085});tac(Y,{r:.128,h:.21,n:11,y:.13});Y.m('sac',0x6b6256,0xc4b9a6).sac(40,.46,{w:.016,bos:.62,tepe:.3,s:4});Y.sakal(34,.42,{w:.017,s:5});Y.m('sac',0x6b6256,0xb8ad9a);for(const e of[-1,1])for(let i=0;i<4;i++)Y.tel([e*.018,-.030,.145],[e*(.6+.2*i),-.45,.35],.13,.014,{dus:.6});boyun(Y,.065);
+  Y.k('head').m('et',0x7a6855,0xc9b497).bas({tip:'insan',ag:.1,zayif:1,ol:1.10,goz:0xff9a40,gg:1.8,gb:.0085});tac(Y,{r:.121,h:.155,n:11,y:.108});Y.m('cul',0x35110d,0x7a2a1e).top(0,.158,-.004,.116,.066,.132,{n:14,m:6});Y.m('sac',0x6b6256,0xc4b9a6).sac(40,.46,{w:.016,bos:.62,tepe:.3,s:4});Y.sakal(34,.42,{w:.017,s:5});Y.m('sac',0x6b6256,0xb8ad9a);for(const e of[-1,1])for(let i=0;i<4;i++)Y.tel([e*.018,-.030,.145],[e*(.6+.2*i),-.45,.35],.13,.014,{dus:.6});boyun(Y,.065);
   Y.m('bez',0x4a4034,0x94866c);Y.k('chest').kumas({y:.56,len:1.42,r0:[.20,.16],r1:[.40,.36],us:.7,kiv:11,der:.05,yir:.5,n:60,s:9,W:L.wCubbe()});Y.m('cul',0x5a4e3e,0xa89a7c);Y.k('hips').kumas({y:.10,len:.70,r0:[.24,.19],r1:[.37,.33],kiv:11,der:.045,yir:.6,n:51,s:6,W:etekW});
   Y.m('cul',...kizil);Y.k('chest').kumas({y:.66,len:1.62,r0:[.24,.15],r1:[.78,.62],a0:.95,a1:PI*2-.95,us:.7,kiv:12,der:.065,yir:.42,n:66,s:11,arka:.30,W:L.wPel});Y.m('cul',0x524636,0xa3947a);Y.kumas({y:.68,len:1.18,r0:[.24,.16],r1:[.62,.48],a0:.85,a1:PI*2-.85,us:.65,kiv:12,der:.06,yir:.6,n:60,s:8,arka:.14,W:L.wPel});L.manto(Y,{y:.74,len:.36,r0:[.13,.13],gen:.44,der:.34,kat:3,yir:.65,n:48});kurkYaka(Y,90,{y:.76,g:.62});
   Y.m('deri',0x3f2c1e,0x80623f);kemer(Y,.10,.235,.19,{h:.04});kemer(Y,.02,.245,.2,{h:.03,egik:.03});Y.m('demir',...ALT,-.85).k('hips').halka(0,.10,.205,.05,.013);

@@ -1,1 +1,1 @@
-{"tur": ["--sahne=vorhyakin --kat=50 --hudsuz", "--sahne=kirilim --kat=3"], "yan": []}
+{"tur": ["--sahne=vorh --kat=50", "--sahne=vorh --kat=50 --sinif=cadi", "--sahne=vorhyakin --kat=50 --hudsuz", "--sahne=arenayuk --kat=50", "--sahne=yonetici --kat=3"], "yan": ["qa.py --quick"]}
