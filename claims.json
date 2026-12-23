@@ -433,6 +433,18 @@
         "src/js/x/174_secim_resim.js",
         "tools/tests/pol47_assets.cjs"
       ]
+    },
+    "DOT-POL47-COMBAT": {
+      "agent": "codex",
+      "base": "bf3dc4c0a4cec49d06e235ae3941f3441bda7ebd",
+      "branch": "dot/pol47-combat",
+      "id": "dot-pol47-combat-20261223",
+      "paths": [
+        "src/js/x/258_silah_izi.js",
+        "src/js/x/771_dovus_cikis.js",
+        "src/js/x/850_hamle_ongorusu.js",
+        "tools/tests/pol47_visual_lifecycle.cjs"
+      ]
     }
   },
   "version": 1
