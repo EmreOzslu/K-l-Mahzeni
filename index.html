@@ -5786,6 +5786,56 @@ html:root body #hud #slots#slots .hs.empty:has(.gl992) .lkv{z-index:1;text-shado
 /* kısa pencerede (fareyle) olay yazısı kürenin ve panel düğmelerinin üstüne binmesin */
 @media (max-height:480px){html:root body.hud-pc #lootlog#lootlog{top:140px!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;max-width:30vw!important}}
 
+/* 994 · No layout, targeting or pointer changes on action controls. */
+@layer km218{
+ html:root body.rest994:not(.savas950) #hud #plate:not(:is(:hover,:focus-within,:active)){opacity:.72!important}
+ html:root body.rest994 #hud #plate:not(:is(:hover,:focus-within,:active)) :is(#pTx,#pXp){opacity:0!important}
+ html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #mmc{opacity:.65!important}
+ html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #info{opacity:.40!important}
+ html:root body.rest994 :is(#kmver,#ml17,#xpb):not(:is(:hover,:focus-within,:active)){opacity:.36!important}
+ html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active))>div{display:none!important}
+ html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active)){opacity:.62!important}
+ html:root body.rest994 #labels .lbl.npc:not(.hl126,.pl){opacity:.24!important}
+ html:root body.rest994:not(.savas950) #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(:is(:hover,:active,:focus,.cd,.down,.pressed,.no,.lack10)):not(:has(.ct:not(:empty))){opacity:.49!important}
+ html:root body.rest994:not(.savas950) #hud #slots .hs.empty{opacity:.24!important}
+ html:root body.rest994 #hud #slots .hs:has(.ct:not(:empty)){opacity:1!important}
+ html:root body.rest994 #hud #slots .hs .ct:not(:empty){font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+ html:root body.rest994 #joyb:not(:active){opacity:.35!important}
+ html:root body.full994 #hud :is(#oH,#oM):not(:is(:hover,:active,:focus-within)){opacity:.62!important}
+ html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row{
+   clip-path:polygon(0 50%,4% 25%,96% 25%,100% 50%,96% 75%,4% 75%);
+   background:#17120f!important;box-shadow:none!important;
+ }
+ html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row>:is(span,em){opacity:0!important}
+ html:root body.full994 #hud #hgm .hg-row::after{display:none!important}
+ html:root body.full994 #hud #hgm #mbH>i{background:linear-gradient(90deg,#692623,#d9765f 47%,#f3b593 50%,#d9765f 53%,#692623)!important}
+ html:root body.full994 #hud #hgm #mbM>i{background:linear-gradient(90deg,#244252,#539098 47%,#bbe4da 50%,#539098 53%,#244252)!important}
+ html:root body.rest994 #hud :is(#f0,#f1):not(:is(:hover,:active,:focus)){opacity:.72!important}
+ html:root body.risk994:not(.km932-flash) #critfx{filter:opacity(.16)}
+ html:root body.risk994 :is(#streak,#cmbfx){filter:opacity(.38)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.km932-still) body.rest994 :is(#plate,#mmc,#info,#kmver,#ml17,#xpb,#pTx,#oH,#oM,#xqt){transition:opacity .52s ease-out}
+ html:not(.km932-still) body.full994 #hud #hgm .hg-row{transition:clip-path .42s ease-out}
+}
+html:root:not(.km932-fixedHud) body.ipek994:not(.km-landscape-blocked) #lootlog .ll:not(.out),
+html:root:not(.km932-fixedHud) body.ipek994 #msgs .msg{
+ border-inline-start:2px solid #b89b6aab;
+ background:linear-gradient(90deg,#100f0ee0,#151412aa 78%,transparent)!important;
+ text-shadow:0 1px 2px #000;line-height:1.32;
+}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll:not(.out):nth-last-child(n+3){opacity:.58}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll:last-child{border-inline-start-color:#8cbcb0}
+
+html:root body.risk994 #hamle850 .h850-card[data-danger="1"]{
+ background:linear-gradient(110deg,#351c16fa,#17110ff5 76%);border-color:#db9563;
+ box-shadow:inset 3px 0 #d98149,0 2px 8px #0007}
+html:root body.risk994 #hamle850 .h850-card[data-urgent="1"]{
+ border-color:#f5ce92;box-shadow:inset 3px 0 #ffdc94,0 2px 8px #0009}
+html:root body.risk994 #hamle850 .h850-time{font-variant-numeric:tabular-nums;color:#fff1d0}
+html:root body.risk994 #hamle850 .h850-track i{background:linear-gradient(90deg,#cd6a38,#ffdb8f)}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll .x68{font-variant-numeric:tabular-nums;color:#a3d5bf}
+
 /* N01 · HUD'u tasarım ekranlarına dizme (docs/tasarim, Stitch referansı; oyunun gotik diline uyarlanmış)
    1) Dikey mobil: seçili düşman/patron çubuğu (#bb) oyuncu çubuğunun (#pst10, y 40–53) ÜSTÜNE biniyordu → altına; etkiler (#buffs)
       sayaçlar + can çubuğu ile kesişiyordu → çubukların altına, patron çubuğu açıksa onun da altına. Yatayda #buffs can çubuğunu kesiyordu.
@@ -51849,13 +51899,16 @@ const TRACE271=(()=>{
     uv=new THREE.Float32BufferAttribute(new Float32Array((N-1)*24),2).setUsage(THREE.DynamicDrawUsage);
   geom.setAttribute('position',pos);geom.setAttribute('uv',uv);
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
-   uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
+   uniforms:{clarity:typeof IPEK994==='undefined'?{value:0}:IPEK994.edge,tint:{value:new THREE.Color()},punch:{value:0}},
    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
+   fragmentShader:`uniform vec3 tint;uniform float punch,clarity;varying vec2 v;
     void main(){
      float age=1.-v.x;
      float ridge=.89-.10*age*age;
      float d=abs(v.y-ridge);
+     // Preserve the hot contact ridge. Let the inner gauze and echo cool first.
+     float clean=min(1.,clarity*2.4);
+     d*=1.+clean*(.46+.54*age)*(1.-.52*min(1.,punch));
      float hot=1.-smoothstep(.006,.038+.026*punch,d);
      float glow=exp(-9.*d);
      // Two cooling filaments separate from the bright edge behind the tip.
@@ -51866,6 +51919,7 @@ const TRACE271=(()=>{
      float fade=smoothstep(0.,.80,v.x);
      vec3 ink=tint*(.68+.84*glow+.46*lines)+vec3(1.,.86,.68)*hot*(.5+punch);
      float a=(.17*veil+.34*glow+.58*hot+.39*lines)*fade*(.47+.66*punch);
+     a*=1.-clean*(.20+.50*age+.16*(1.-hot));
      gl_FragColor=vec4(ink,min(.97,a));
     #include <tonemapping_fragment>
     #include <encodings_fragment>
@@ -91214,6 +91268,8 @@ const KONFOR932=(()=>{
  const key='km_comfort932', root=document.documentElement, tr=(a,b)=>T16(a,b);
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const rows=[
+  ['fixedHud','HUD hep açık','Keep HUD visible','Keşifte de tam arayüz','Full interface while exploring'],
+  ['richFx','Tam efektler','Full effects','Özgün iz ve parçacık yoğunluğu','Original trails and particle density'],
   ['steady','Sabit kamera','Steady camera','Darbe sarsıntısını yumuşat','Soften hit shake'],
   ['flash','Yumuşak ışık','Gentle light','Kritik flaşını kaldır','Skip critical flashes'],
   ['still','Sakin arayüz','Still interface','Nabız ve döngüleri durdur','Pause HUD pulses and loops'],
@@ -91364,7 +91420,7 @@ const KONFOR932=(()=>{
   cancelAnimationFrame(pending);if(dialog?.open)dialog.close();button?.remove();
   return close.apply(this,arguments);
  };
- return {show};
+ return {show,has:k=>flags.has(k)};
 })();
 
 /* 940 · Ara katlar: iki katın arasında kalan, numarası olmayan yerler. Aşağı inerken yol bazen kesilir ve olay orada geçer:
@@ -95168,6 +95224,126 @@ const SAHNE993=(()=>{
  /* aynı değeri yeniden yazan gizle/göster çağrısı bütün sayfanın stilini kirletmesin */
  {const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');if(!S.off&&d&&d.set&&d.configurable)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:d.enumerable,get:d.get,set(v){if(typeof v!=='boolean'||d.get.call(this)!==v)d.set.call(this,v);}});}
  return S;
+})();
+
+/* 994 · Idle HUD and effect hierarchy. Never write combat, telegraph or save state.
+   The same module runs in the restricted demo. */
+const IPEK994=(()=>{
+ const body=document.body,off=/[?&]c994=0\b/.test(location.search);
+ const edge={value:0},state={rest:false,full:false,danger:false,pressure:0,trimmed:0};
+ let zone,owner,until=0,hp=0,mp=0,scan=0,enabled=false,high=false;
+ const stationary=()=>KONFOR932.has('fixedHud')||SET.cbt67===false;
+ function display(rest,full,danger){
+  if(rest!==state.rest){body.classList.toggle('rest994',rest);state.rest=rest;}
+  if(full!==state.full){body.classList.toggle('full994',full);state.full=full;}
+  if(danger!==state.danger){body.classList.toggle('risk994',danger);state.danger=danger;}
+ }
+ function wake(){
+  until=performance.now()+3400;
+  if(state.rest)display(false,false,state.danger);
+ }
+ function clear(){
+  display(false,false,false);edge.value=state.pressure=0;
+  zone=owner=null;enabled=high=false;scan=0;
+ }
+ function tick(){
+  if(MODE!=='play'||!P||P.dead||!Z||PANEL||BOON_OPEN||document.hidden||
+    (typeof MAP114!=='undefined'&&MAP114.on)||(typeof SHIP176!=='undefined'&&SHIP176.active)){
+   if(zone)clear();return;
+  }
+  const now=performance.now();
+  if(zone!==Z||owner!==P){
+   clear();zone=Z;owner=P;hp=P.hp;mp=P.mp;until=now+4200;
+  }
+  const hit=hp>P.hp||mp>P.mp;hp=P.hp;mp=P.mp;
+  if(hit||P.act||P.whirl||P.leap||P.dashS||P.roll>0)wake();
+  if(now<scan&&!hit&&!(state.rest&&Z.tele?.length))return;
+  scan=now+100;
+  let danger=false,near=0;
+  if(Z.kind==='dungeon'){
+   for(const o of Z.tele||[]){
+    if(o.own!=='e'||o.cancelOnDeath&&o.src?.dead)continue;
+    const dx=o.x-P.x,dz=o.z-P.z,reach=(o.len||o.r||0)+6;
+    if(dx*dx+dz*dz<reach*reach||teleHits(o,P.x,P.z)){danger=true;break;}
+   }
+   if(!danger&&Z.hazards?.length)for(const h of Z.hazards){
+    if(h.own!=='e')continue;
+    const dx=h.x-P.x,dz=h.z-P.z;
+    if(dx*dx+dz*dz<(h.r+2)**2){danger=true;break;}
+   }
+   for(const e of Z.enemies){
+    if(e.dead||e.gone||e.ally||e.hidden||!e.aggro)continue;
+    const dx=e.x-P.x,dz=e.z-P.z;
+    if(dx*dx+dz*dz<121&&++near>=7)break;
+   }
+  }
+  const combat=near||danger||body.classList.contains('cbt67')||body.classList.contains('savas950')||
+    (typeof DVS770!=='undefined'&&DVS770.acik&&DVS770.dovuste());
+  enabled=Z.kind==='dungeon'&&!KONFOR932.has('richFx');
+  high=enabled&&(danger||near>=5||PA.alive>PA.n*.34);
+  const pressure=enabled?(danger?1:high?.78:near>=3?.5:.18):0;
+  state.pressure=pressure;edge.value=pressure;
+  if(combat||P.hp<ST.maxHp*.999||stationary()||body.classList.contains('cin27')||
+     body.classList.contains('km-landscape-blocked')||body.classList.contains('pan14'))until=now+2400;
+  const rest=now>=until;
+  display(rest,rest&&P.hp>=ST.maxHp&&P.mp>=ST.maxMp&&!KONFOR932.has('type')&&!KONFOR932.has('ink'),enabled&&danger);
+ }
+ // Only thin secondary sparks. Sampling still happens inside sparks, so the RNG
+ // stream, skill shape, lightning path, projectile and enemy wind-up are untouched.
+ const original=sparks,emit=PA.emit,mist=smoke;
+ let inside=false,used=0,serial=0,stamp=-1;
+ function burst(x,y,z,col,n){
+  if(!enabled||zone!==Z||PANEL)return original.apply(this,arguments);
+  if(stamp!==T){stamp=T;used=serial=0;}
+  const prev=inside;inside=true;
+  try{return original.apply(this,arguments)}finally{inside=prev}
+ }
+ function particle(x,y,z,vx,vy,vz,life,size,col,g,d,gr,alpha=1,marked){
+  if(!inside)return emit.apply(this,arguments);
+  const limit=high?(MOBILE?14:24):(MOBILE?36:60);
+  if(++used>limit){
+   if(++serial%(high?4:2)!==0){state.trimmed++;return;}
+  }
+  const k=used>limit?1:state.pressure;
+  return emit.call(this,x,y,z,vx,vy,vz,life*(1-.34*k),size*(1-.18*k),col,g,d,gr,alpha*(1-.32*k),marked);
+ }
+ function haze(x,y,z,n,col,size,life,opacity=1){
+  if(!enabled||zone!==Z||PANEL)return mist.apply(this,arguments);
+  const k=state.pressure;
+  return mist.call(this,x,y,z,n,col,size*(1-.13*k),life*(1-.32*k),opacity*(1-.63*k));
+ }
+ // Only secondary fireball tails and flare mist. The core, wall, frost outline,
+ // hostile casts, lightning paths and their timing stay in the original renderer.
+ function spellLayer(spell){
+  const trail=spell.trail;
+  spell.trail=function(p){
+   const prev=p?.fire282,r=trail.apply(this,arguments);
+   if(enabled&&zone===Z&&p?.own==='p'&&p.fire282&&p.fire282!==prev){
+    const k=state.pressure,tail=p.fire282;
+    tail.scale.x*=1-.32*k;tail.scale.y*=1-.21*k;
+    const u=tail.material?.uniforms;
+    if(u?.gain)u.gain.value*=1-.34*k;
+   }
+   return r;
+  };
+ }
+ if(!off){
+  if(typeof SPELL282!=='undefined'&&typeof SPELL282.trail==='function')spellLayer(SPELL282);
+  body.classList.add('ipek994');
+  sparks=burst;PA.emit=particle;smoke=haze;
+  XTICK.push(tick);
+  addEventListener('pagehide',clear);
+  document.addEventListener('visibilitychange',clear);
+  document.addEventListener('pointerdown',e=>{
+   if(e.target.closest?.('#hud,#lootlog,#drwb10,#joyb,#reh96'))wake();
+  },{capture:true,passive:true});
+  document.addEventListener('focusin',wake);
+  document.addEventListener('pointerover',e=>{
+   if(e.pointerType==='mouse'&&e.target.closest?.('#plate,#mmw,#slots,#hgm,#oM,#oH,#xqt'))wake();
+  },{passive:true});
+  document.addEventListener('keydown',e=>{if(!e.repeat)wake()},true);
+ }
+ return {edge,state,wake,tick};
 })();
 
 })();

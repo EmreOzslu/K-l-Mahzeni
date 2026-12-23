@@ -1,0 +1,49 @@
+/* 994 · No layout, targeting or pointer changes on action controls. */
+@layer km218{
+ html:root body.rest994:not(.savas950) #hud #plate:not(:is(:hover,:focus-within,:active)){opacity:.72!important}
+ html:root body.rest994 #hud #plate:not(:is(:hover,:focus-within,:active)) :is(#pTx,#pXp){opacity:0!important}
+ html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #mmc{opacity:.65!important}
+ html:root body.rest994 #hud #mmw:not(:is(:hover,:focus-within,:active)) #info{opacity:.40!important}
+ html:root body.rest994 :is(#kmver,#ml17,#xpb):not(:is(:hover,:focus-within,:active)){opacity:.36!important}
+ html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active))>div{display:none!important}
+ html:root body.rest994 #hud #xqt:not(:is(:hover,:focus-within,:active)){opacity:.62!important}
+ html:root body.rest994 #labels .lbl.npc:not(.hl126,.pl){opacity:.24!important}
+ html:root body.rest994:not(.savas950) #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(:is(:hover,:active,:focus,.cd,.down,.pressed,.no,.lack10)):not(:has(.ct:not(:empty))){opacity:.49!important}
+ html:root body.rest994:not(.savas950) #hud #slots .hs.empty{opacity:.24!important}
+ html:root body.rest994 #hud #slots .hs:has(.ct:not(:empty)){opacity:1!important}
+ html:root body.rest994 #hud #slots .hs .ct:not(:empty){font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+ html:root body.rest994 #joyb:not(:active){opacity:.35!important}
+ html:root body.full994 #hud :is(#oH,#oM):not(:is(:hover,:active,:focus-within)){opacity:.62!important}
+ html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row{
+   clip-path:polygon(0 50%,4% 25%,96% 25%,100% 50%,96% 75%,4% 75%);
+   background:#17120f!important;box-shadow:none!important;
+ }
+ html:root body.full994 #hud #hgm:not(:is(:hover,:focus-within,:active)) .hg-row>:is(span,em){opacity:0!important}
+ html:root body.full994 #hud #hgm .hg-row::after{display:none!important}
+ html:root body.full994 #hud #hgm #mbH>i{background:linear-gradient(90deg,#692623,#d9765f 47%,#f3b593 50%,#d9765f 53%,#692623)!important}
+ html:root body.full994 #hud #hgm #mbM>i{background:linear-gradient(90deg,#244252,#539098 47%,#bbe4da 50%,#539098 53%,#244252)!important}
+ html:root body.rest994 #hud :is(#f0,#f1):not(:is(:hover,:active,:focus)){opacity:.72!important}
+ html:root body.risk994:not(.km932-flash) #critfx{filter:opacity(.16)}
+ html:root body.risk994 :is(#streak,#cmbfx){filter:opacity(.38)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.km932-still) body.rest994 :is(#plate,#mmc,#info,#kmver,#ml17,#xpb,#pTx,#oH,#oM,#xqt){transition:opacity .52s ease-out}
+ html:not(.km932-still) body.full994 #hud #hgm .hg-row{transition:clip-path .42s ease-out}
+}
+html:root:not(.km932-fixedHud) body.ipek994:not(.km-landscape-blocked) #lootlog .ll:not(.out),
+html:root:not(.km932-fixedHud) body.ipek994 #msgs .msg{
+ border-inline-start:2px solid #b89b6aab;
+ background:linear-gradient(90deg,#100f0ee0,#151412aa 78%,transparent)!important;
+ text-shadow:0 1px 2px #000;line-height:1.32;
+}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll:not(.out):nth-last-child(n+3){opacity:.58}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll:last-child{border-inline-start-color:#8cbcb0}
+
+html:root body.risk994 #hamle850 .h850-card[data-danger="1"]{
+ background:linear-gradient(110deg,#351c16fa,#17110ff5 76%);border-color:#db9563;
+ box-shadow:inset 3px 0 #d98149,0 2px 8px #0007}
+html:root body.risk994 #hamle850 .h850-card[data-urgent="1"]{
+ border-color:#f5ce92;box-shadow:inset 3px 0 #ffdc94,0 2px 8px #0009}
+html:root body.risk994 #hamle850 .h850-time{font-variant-numeric:tabular-nums;color:#fff1d0}
+html:root body.risk994 #hamle850 .h850-track i{background:linear-gradient(90deg,#cd6a38,#ffdb8f)}
+html:root:not(.km932-fixedHud) body.ipek994 #lootlog .ll .x68{font-variant-numeric:tabular-nums;color:#a3d5bf}
