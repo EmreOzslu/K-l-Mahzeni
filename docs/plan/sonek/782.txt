@@ -1,0 +1,3 @@
+dal: codex/gece-iz
+tarih: 2026-12-23
+modül: src/js/x/782_--help.js
