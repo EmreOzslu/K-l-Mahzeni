@@ -8,14 +8,15 @@ const TK115={acc:0}
 PERSIST.push('tk115')
 function tkGoal115(){if(!Z)return null
 try{const g=typeof navGoal11==='function'?navGoal11(Z):null
-if(g&&!g.hidden){const gz=g.z!=null?g.z:g.y,k=Math.floor(gz)*Z.W+Math.floor(g.x)
-if(Z.kind==='town'||!Z.seen||Z.seen[k])return {k:'goal',x:g.x,z:gz,n:g.guide96?g.name:Z.kind==='town'?t18('Kafes','Cage'):(g.pk==='bossexit'?t18('Patron kapısı','Boss gate'):t18('Kat çıkışı','Floor exit'))}}}catch(e){}
+if(g&&!g.hidden&&!g.used){const gz=g.z!=null?g.z:g.y,k=Math.floor(gz)*Z.W+Math.floor(g.x)
+if(Number.isFinite(g.x)&&Number.isFinite(gz)&&g.x>=0&&gz>=0&&g.x<Z.W&&gz<Z.H&&(Z.kind==='town'||!Z.seen||Z.seen[k]))return {k:'goal',x:g.x,z:gz,n:g.guide96?g.name:Z.kind==='town'?t18('Kafes','Cage'):(g.pk==='bossexit'?t18('Patron kapısı','Boss gate'):t18('Kat çıkışı','Floor exit'))}}}catch(e){}
 if(Z.kind==='dungeon')return {k:'explore',n:t18('Çıkışı bul · keşfet','Find the exit · explore')}
 return null
 }
 /* en yakın keşif kenarı: görülmüş zeminden, görülmemiş zemine komşu kare (BFS, yalnız dokununca) */
 function tkFrontier115(){if(!Z||!Z.grid||!Z.seen)return null
  const W=Z.W,H=Z.H,g=Z.grid,s=Z.seen,st=Math.floor(P.z)*W+Math.floor(P.x)
+ if(!Number.isFinite(P.x)||!Number.isFinite(P.z)||P.x<0||P.z<0||P.x>=W||P.z>=H||g[st]!==0)return null
  const seen=new Uint8Array(W*H),q=new Int32Array(W*H)
  let h=0,t=0
 q[t++]=st
@@ -35,7 +36,7 @@ setGoal(x,z)}}
  const G=tkGoal115()
 if(kind==='q'){/* günlük görev: zindanda en yakın görülen düşmana ya da hedefe, kalede Geçit Taşı'na */
 if(Z.kind==='dungeon'&&Z.enemies){let b=null,bd=1e9
-for(const e of Z.enemies){if(e.dead||e.ally)continue
+for(const e of Z.enemies){if(e.dead||e.ally||e.hidden||e.gone||!Number.isFinite(e.x)||!Number.isFinite(e.z)||e.x<0||e.z<0||e.x>=Z.W||e.z>=Z.H)continue
  const k=Math.floor(e.z)*Z.W+Math.floor(e.x)
 if(!Z.seen[k])continue
  const d=Math.hypot(e.x-P.x,e.z-P.z)
@@ -45,7 +46,7 @@ if(b)return go(b.x,b.z)}}
 if(G&&G.k==='goal')return go(G.x,G.z)
  const f=tkFrontier115()
 if(f)return go(f.x,f.z)
-try{msg(t18('Bu katın tamamı keşfedildi','This floor is fully explored'))}catch(e){}
+try{msg(t18('Bilinen keşif yolu bulunamadı','No known exploration route'))}catch(e){}
 }
 function tkRows115(){const G=tkGoal115()
  const L=P.qd&&P.qd.L?P.qd.L.filter(q=>!q.done).slice(0,G?2:3):[]
@@ -56,7 +57,9 @@ function tkRows115(){const G=tkGoal115()
 return {h,done}}
 {const _qt=qTracker
 qTracker=function(){const el=$('#xqt')
- const r=_qt.apply(this,arguments)
+ let r
+if(el&&el.dataset.tk115&&P&&P.qd){X0();if(P.qd)r=undefined}/* kutu bizim: alttaki katman aynı kutuyu her çağrıda önce kendi düzeniyle, biz bir daha yazıyorduk */
+else r=_qt.apply(this,arguments)
 try{const e=el||$('#xqt')
 if(!e||!P)return r
  const show=P.qtrack!==false,R=tkRows115(),rows=R.h,done=R.done

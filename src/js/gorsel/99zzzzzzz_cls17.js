@@ -202,8 +202,7 @@ Object.assign(SX2.P,{
  bekci_atk:[{w:3,a:.001,s:.01,d:.04,v:.12,lp:.3},{w:3,a:.001,s:.01,d:.04,v:.1,lp:.3,del:.05},{w:3,a:.001,s:.01,d:.05,v:.09,lp:.3,del:.1},{w:0,duty:.3,f:300,r:-2,a:.001,s:.01,d:.1,v:.05,lp:.6}],
  dansci_atk:[{w:2,f:2093,vd:.01,vs:12,a:.002,s:.02,d:.35,v:.05},{w:3,a:.001,s:.005,d:.05,v:.06,lp:.7}]});
 function snd17(k,v){try{if(SX2.P[k])SX2.play(k,v);}catch(e){}}
-/* ısıtma: ilk çalışta üretim (≤55 ms) savaşta takılma yapmasın; zindan dışındayken 0,7 sn'de bir tek ses önceden üretilir */
-XTICK.push(dt=>{if(!AU.ctx||!P||CLS17.warm===P.cls)return;CLS17.wt=(CLS17.wt||0)-dt;if(CLS17.wt>0)return;CLS17.wt=.7;
- if(typeof inDungeon==='function'&&inDungeon())return;
- const k=[P.cls+'_atk',P.cls+'_fin','soul'].find(k=>SX2.P[k]&&!SX2.buf[k]);if(!k){CLS17.warm=P.cls;return;}
- try{SX2.buf[k]=SX2.gen(k);}catch(e){CLS17.warm=P.cls;}});
+/* ısıtma: ses açılınca bütün imzalar sıraya girer (önce sınıfınki), kare başına en çok 1 ms üretilir. Eskiden her biri tek karede
+   üretiliyordu: kasabaya girince 0,7 sn arayla 20-35 ms, ilk efsanevi düşüşte ve ilk kritikte daha da uzun bir takılma */
+XTICK.push(()=>{if(!AU.ctx||!P)return;if(CLS17.warm!==P.cls){CLS17.warm=P.cls;for(const k of['_atk','_fin'])SX2.hazirla(P.cls+k);for(const k of['crit','thud','legend','soul'])SX2.hazirla(k);for(const k in SX2.P)SX2.hazirla(k);}
+ SX2.tik(1);});

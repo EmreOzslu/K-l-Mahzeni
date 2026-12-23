@@ -24,7 +24,7 @@ with sync_playwright() as p:
     if 'netlik' in KIS:
         ev("""window.__cek=()=>{const k=new THREE.PerspectiveCamera(24,1,.1,200),s=Math.sin(P.rig.yaw.rotation.y),z=Math.cos(P.rig.yaw.rotation.y);k.position.set(P.x+s*5.2,2.4,P.z+z*5.2);k.lookAt(P.x,1.1,P.z);k.updateMatrixWorld();const ac=renderer.autoClear;renderer.setRenderTarget(null);renderer.autoClear=true;__ciz=true;renderer.render(scene,k);__ciz=false;renderer.autoClear=ac;return renderer.domElement.toDataURL('image/jpeg',.92)};1""")
         cek=lambda n:on and open(f'{on}{cls}_{n}.jpg','wb').write(base64.b64decode(ev('__cek()').split(',')[1]))
-        ev("window.__dok=()=>{const o=[];P.rig.kg170.s.traverse(m=>{if(m.isMesh&&m.visible)o.push([m.name,m.material.type,m.material.opacity,m.material.transparent,m.material.emissive?m.material.emissive.getHex():0])});return JSON.stringify(o.sort())};1")
+        ev("window.__dok=()=>{const o=[];P.rig.kg170.s.traverse(m=>{if(m.isMesh&&m.visible&&m.name!=='hat708')o.push([m.name,m.material.type,m.material.opacity,m.material.transparent,m.material.emissive?m.material.emissive.getHex():0])});return JSON.stringify(o.sort())};1")
         cek('duz');a=ev('__dok()')
         ev("P.shield=500;P.shieldT=99;P.shieldC=undefined;1");bek('P.shieldM&&P.shieldM.visible&&P.shieldM.userData.n690');ev("visFix16(true);1");pg.wait_for_timeout(700)
         z=J("[P.shieldM.visible,P.shieldM.material.type]");ok('kalkan gövdeyi örtmez',z==[True,'ShaderMaterial'],z);cek('kalkan');ev("P.shield=0;1")
@@ -46,10 +46,13 @@ with sync_playwright() as p:
                 pg.wait_for_timeout(120);z=J("(()=>{const r=P.rig,v=new THREE.Vector3();r.kg170.bones.find(e=>e.n==='pelvis').b.getWorldPosition(v);return[Math.max(...[r.yaw,r.kg170.s].map(o=>Math.max(Math.abs(o.rotation.x),Math.abs(o.rotation.z)))),v.y]})()");en=max(en,z[0]);alt=min(alt,z[1]);ust=max(ust,z[1])
         ok('çanta sonrası karakter dik ve yerde',en<.4 and alt>.9 and ust<1.7,[round(en,3),round(alt,2),round(ust,2)])
     if 'taban' in KIS:
+        # 706 açıkken tuval hiç yeniden kurulmaz; küçülme sahne ölçeğindedir (takilma995). 674'ün merdiveni 706 kapalıyken yedektir
+        w=J("(()=>{const L=[],l=FGOV.lv;for(const v of[0,1,2,3]){FGOV.lv=v;fgApply();L.push(renderer.domElement.width)}FGOV.lv=l;fgApply();return [sabit706(),L]})()");ok('taban: kademe tuvali değiştirmez',w[0] and len(set(w[1]))==1,w)
+        ev("SET.net706=false;1")
         r=J("""(()=>{const o={},g=()=>+renderer.getPixelRatio().toFixed(2),ld=T63.tik;let n=performance.now()+1e6;const kos=(fps,k)=>{for(let i=0;i<k;i++){n+=2000;T63.tik(n,fps);}fgApply();return[T63.i,FGOV.lv,g()]};
          const sifir=()=>{T63.i=0;T63.s=1;T63.need=32;T63.up=0;T63.hold=0;FGOV.lv=0;FGOV.grace=0;fgApply()};
          const u=mode132;for(const ultra of[false,true]){mode132=()=>ultra?'ultra':'dengeli';for(const hz of[144,120,90,60]){sifir();HZ64.disp=hz;HZ64.r=0;HZ64.tgt=0;hzPick64();const bas=g();for(let i=0;i<4;i++)hzDown64(n);const h=FGOV.hz,dus=kos(hz>63?55:50,3);const iyi=kos(hz,400);o[(ultra?'ultra ':'')+hz]={bas,hz:h,dus,iyi}}}
-         mode132=u;sifir();FGOV.grace=Infinity;return o})()""")
+         mode132=u;sifir();FGOV.grace=Infinity;return o})()""");ev("delete SET.net706;1")
         for k,z in r.items():
             h=int(k.split()[-1]);ok('taban '+k,(z['hz']>=63 or h==60) and z['dus'][2]<z['bas'] and z['iyi'][2]==z['bas'],z)
     ok('hata yok',not js,js[:3]);b.close()

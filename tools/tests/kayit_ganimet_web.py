@@ -27,7 +27,10 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
   assert ev("SLOT===4&&SAVEK===slotKey(4)&&loadSave().name==='Sağlam'")
   assert p.locator('#bCont').is_visible() and 'Sağlam' in p.locator('#bCont').inner_text()
   p.locator('#bSlots').tap()
-  p.locator('[data-sl=p0]').tap()
+  p.locator('#slotO [data-sl=s0]').tap()
+  assert p.locator('#slotO [data-sl=s0]').get_attribute('aria-pressed')=='true'
+  assert ev("SLOT===4&&localStorage.getItem(SAVE_SLOT_PICK)==='4'")
+  p.locator('#slotO .slotArchivePlay[data-sl=p0]').tap()
   assert ev("SLOT===4&&localStorage.getItem(SAVE_SLOT_PICK)==='4'&&slotMeta(0).name==='Bozuk'")
   assert 'okunamadı' in p.locator('#slotO [role=status]').inner_text()
   p.locator('[data-sl=x]').tap()

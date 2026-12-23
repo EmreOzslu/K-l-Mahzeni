@@ -54,9 +54,9 @@ const PELERIN694=(()=>{
   for(let n=0;n<3;n++){
    for(let b=0;b<B.length;b+=4){const i=B[b]*3,j=B[b+1]*3,dx=X[j]-X[i],dy=X[j+1]-X[i+1],dz=X[j+2]-X[i+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,fi=B[b]<NX,fj=B[b+1]<NX;if(fi&&fj)continue;const f=(d-B[b+2]*S.ol)/d*B[b+3],a=fi?0:fj?1:.5,c=1-a;X[i]+=dx*f*a;X[i+1]+=dy*f*a;X[i+2]+=dz*f*a;X[j]-=dx*f*c;X[j+1]-=dy*f*c;X[j+2]-=dz*f*c;}
    for(let k=NX*3;k<N*3;k+=3){/* gövde ve bacak silindiri: kumaş bedenin içine girmez, önüne de geçmez */
-    const t=Math.max(0,Math.min(1,(X[k+1]-by)/(ty-by||1))),cx=qx+(gx-qx)*t,cz=qz+(gz-qz)*t,r=S.cls==='cadi'?(t>0?.27:.27+Math.min(.13,(by-X[k+1])*.2)):t>0?.225:.25;let dx=X[k]-cx,dz=X[k+2]-cz;const d=Math.hypot(dx,dz);if(d<r&&d>1e-5){X[k]=cx+dx/d*r;X[k+2]=cz+dz/d*r;}
+    const t=Math.max(0,Math.min(1,(X[k+1]-by)/(ty-by||1))),cx=qx+(gx-qx)*t,cz=qz+(gz-qz)*t,r=S.cls==='cadi'?(t>0?.27:.27+Math.min(.13,(by-X[k+1])*.2)):t>0?.225:.25;let dx=X[k]-cx,dz=X[k+2]-cz;const d=Math.sqrt(dx*dx+dz*dz);if(d<r&&d>1e-5){X[k]=cx+dx/d*r;X[k+2]=cz+dz/d*r;}
     const o=(X[k]-cx)*S.bx+(X[k+2]-cz)*S.bz;if(o<.02){X[k]+=S.bx*(.02-o)*.5;X[k+2]+=S.bz*(.02-o)*.5;}if(X[k+1]<yer){X[k+1]=yer;O[k]+=(X[k]-O[k])*.5;O[k+2]+=(X[k+2]-O[k+2])*.5;}}}}
- function normal(){const n=S.na.array;for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=(j*NX+Math.max(0,i-1))*3,b=(j*NX+Math.min(NX-1,i+1))*3,c=(Math.max(0,j-1)*NX+i)*3,d=(Math.min(NY-1,j+1)*NX+i)*3,ux=X[b]-X[a],uy=X[b+1]-X[a+1],uz=X[b+2]-X[a+2],vx=X[d]-X[c],vy=X[d+1]-X[c+1],vz=X[d+2]-X[c+2];let x=vy*uz-vz*uy,y=vz*ux-vx*uz,z=vx*uy-vy*ux;const l=Math.hypot(x,y,z)||1,k=(j*NX+i)*3;n[k]=x/l;n[k+1]=y/l;n[k+2]=z/l;}S.na.needsUpdate=S.pa.needsUpdate=true;}
+ function normal(){const n=S.na.array;for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=(j*NX+Math.max(0,i-1))*3,b=(j*NX+Math.min(NX-1,i+1))*3,c=(Math.max(0,j-1)*NX+i)*3,d=(Math.min(NY-1,j+1)*NX+i)*3,ux=X[b]-X[a],uy=X[b+1]-X[a+1],uz=X[b+2]-X[a+2],vx=X[d]-X[c],vy=X[d+1]-X[c+1],vz=X[d+2]-X[c+2];let x=vy*uz-vz*uy,y=vz*ux-vx*uz,z=vx*uy-vy*ux;const l=Math.sqrt(x*x+y*y+z*z)||1,k=(j*NX+i)*3;n[k]=x/l;n[k+1]=y/l;n[k+2]=z/l;}S.na.needsUpdate=S.pa.needsUpdate=true;}
  let kare=0,son=-1,DT=0,TT=0;
  XTICK.push(dt=>{kare++;DT+=Math.min(.05,dt);TT+=dt;
   if(S.err||!on()||!P||!P.rig||!Z||MODE!=='play'){if(S.m)S.m.visible=false;return;}

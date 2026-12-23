@@ -62,12 +62,12 @@ function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead
    +vec3(.008,.009,.010)*shade170*(.22+.78*key170);
   float nv170=dot(normalize(vNormal),normalize(vViewPosition));
   float edge170=smoothstep(0.,.08,nv170)*(1.-smoothstep(.08,.33,nv170));
-  if(gl_FrontFacing)totalEmissiveRadiance+=rimC170*${hem?'vRobe170*':''}(.19*edge170);
+  if(gl_FrontFacing)totalEmissiveRadiance+=rimC170*${hem?'vRobe170*':''}(.0*edge170);/* kenar parıltısı yerine mürekkep çizgisi: 708 */
   ${MOBILE?`
   // Metalness comes from the original material AND its metalness texture.
   // Cloth/skin stay matte; only a short upper edge on metal catches a warm neutral highlight.
   float rimMetal610=smoothstep(.32,.76,metalnessFactor);
-  if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.095,.084,.067)*contrastRim610*rimMetal610*edge170*(.26+.74*key170);
+  if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.095,.084,.067)*contrastRim610*rimMetal610*edge170*(.08+.22*key170);
   `:''}${MOBILE&&this.userData.ashChest170?`
   float crease170=1.-smoothstep(.045,.27,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
   float fold170=.12+.88*smoothstep(.23,.82,key170);

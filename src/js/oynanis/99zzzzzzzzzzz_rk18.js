@@ -93,13 +93,14 @@ function ml18(){try{const D=dpX17(),r=RK18.rival;if(r){const n=need18(r.s);retur
  if(Z&&Z.kind==='dungeon'){const n=need18(D.all);if(n>0)return ` · <span class="r18">rekora ${n} kat</span>`;return ` · <span class="r18">rekor bölgesi</span>`;}
  return ` · <span class="r18">${tiN18(D.all)}</span>`;}catch(e){return'';}}
 /* ---- (11) mühürler + (17) sefer özeti + (22) parti üyesi de puan alır ---- */
-function seal18(z){if(!z||z.kind!=='dungeon'||z.kuyu||!z.floor)return;const H=h18(),t=P.tier||0;const top=Math.floor(z.floor/10)*10;let got=null;
+// Gecikmeli sefer/rekor işleri başladıkları karaktere aittir; yeni yuvaya taşınmaz.
+function seal18(z,owner=P,t=owner?.tier||0){if(MODE!=='play'||P!==owner||!owner||!z||z.kind!=='dungeon'||z.kuyu||!z.floor)return;const H=h18();const top=Math.floor(z.floor/10)*10;let got=null;
  for(let f=10;f<=top;f+=10){const k=t+'_'+f;if(!H.seal[k]){H.seal[k]=Date.now();got=f;}}
- if(got)setTimeout(()=>{try{banner('Derinlik Mührü',`Kademe ${tierN17()} · ${got}. kat mühürlendi`);sfx('drop4');}catch(e){}},2600);}
-{const _sz=switchZone;switchZone=function(z){const prev=Z;const r=_sz.apply(this,arguments);try{const H=h18(),D=dpX17();
-  if(z&&z.kind==='dungeon'){if(!H.run||(prev&&prev.kind==='town'))H.run={f0:z.floor,a0:D.all,b0:D.best,fm:z.floor,t0:Date.now()};if(z.floor>H.run.fm)H.run.fm=z.floor;setTimeout(()=>seal18(z),1300);
-   if(NET&&NET.on&&!NET.host)setTimeout(()=>dpClient18(z),1250);}
-  else if(z&&z.kind==='town'&&H.run&&prev&&prev.kind==='dungeon'){const R=H.run;H.run=null;setTimeout(()=>runSum18(R),900);}}catch(e){}return r;};}
+ if(got)setTimeout(()=>{try{if(MODE==='play'&&P===owner&&(P.tier||0)===t){banner('Derinlik Mührü',`Kademe ${tierN17()} · ${got}. kat mühürlendi`);sfx('drop4');}}catch(e){}},2600);}
+{const _sz=switchZone;let previousOwner=null;switchZone=function(z){const prev=Z,was=previousOwner;const r=_sz.apply(this,arguments);const owner=P,t=owner?.tier||0;previousOwner=owner;try{const H=h18(),D=dpX17();
+  if(z&&z.kind==='dungeon'){if(!H.run||(prev&&prev.kind==='town')||was!==owner)H.run={f0:z.floor,a0:D.all,b0:D.best,fm:z.floor,t0:Date.now()};if(z.floor>H.run.fm)H.run.fm=z.floor;setTimeout(()=>seal18(z,owner,t),1300);
+   if(NET&&NET.on&&!NET.host)setTimeout(()=>{if(MODE==='play'&&P===owner&&(P.tier||0)===t)dpClient18(z);},1250);}
+  else if(z&&z.kind==='town'&&H.run&&prev&&prev.kind==='dungeon'&&was===owner){const R=H.run;H.run=null;setTimeout(()=>{if(MODE==='play'&&P===owner&&Z===z)runSum18(R);},900);}}catch(e){}return r;};}
 /* oda sahibi olmayan parti üyesi: dpCheck17 onları atlıyor; aynı kuralla puanı burada yaz */
 function dpClient18(z){try{if(!z||z.kind!=='dungeon'||z.kuyu||Z!==z)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;D.best=s;D.wf=z.floor;D.wt=P.tier||0;
  if(s>D.all){D.all=s;D.f=z.floor;D.t=P.tier||0;banner('Yeni Derinlik Rekoru',`${s} DP · ${mahzen17(z)} · parti ile`);try{sfx('streak');}catch(e){}}

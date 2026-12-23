@@ -1,5 +1,5 @@
 /* 870 Dikişli Beceri: 8 sınıfın bütün çiftleri atılır; öz açılır, hasar verir, yuva ve soluk doğru döner, kayıt bozulmaz (DOM'suz sahne) */
-const assert=require('node:assert/strict'),yol=require('path').resolve(__dirname,'../..');
+const assert=require('node:assert/strict'),yol=process.env.KOK||require('path').resolve(__dirname,'../..');
 const SINIF=(process.argv[2]||'sovalye,cadi,avci,rahip,arbalet,rahibe,bekci,dansci').split(','),DOK=process.argv.includes('--dok'),[PI,PN]=(process.argv.find(a=>/^\d+\/\d+$/.test(a))||'0/1').split('/').map(Number);/* 0/4: çiftlerin dörtte biri */
 (async()=>{const S=await require('./sahne766.cjs').bas(yol,{query:'?c703=0'}),j=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())'));
  {const g=S.document.getElementById,yok=new Set();S.document.getElementById=i=>{if(S.byId[i])return S.byId[i];if(yok.has(i))return null;const e=g(i);if(!e)yok.add(i);return e;};}/* olmayan kimlik her karede 10 MB'ı taramasın */
@@ -37,7 +37,20 @@ const SINIF=(process.argv[2]||'sovalye,cadi,avci,rahip,arbalet,rahibe,bekci,dans
  console.log('Dikiş 870:',toplam,'çift geçti.');process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});
 function SKILLSn(S,k){return S.ev(`SKILLS['${k}'].n`);}
-/* --denge: dikişin bir atışı, iki kaynağın ayrı ayrı birer atışının toplamına oranla ne vurur (2 tekrar) */
-async function denge(S,j,L,c){S.ev("window.can8=1e6;window.v8=0;window.k8='';ON.add('hit',(e,s,d,crit)=>{if(s.key===k8)v8+=crit?d/ST.critM:d;},0,'qa8');1");const at=async k=>{let t=0;for(let n=0;n<2;n++){j(`P.load=[CLASSES[P.cls].load[0],'${k}',null,null,null];P.skLock=1;kur8();v8=0;k8='${k}';return useSkill(1)`);for(let i=0;i<60;i++)S.adim(50);t+=j("return v8");await new Promise(q=>setImmediate(q));}return t/2;};
- const tek={};for(const k of L)tek[k]=await at(k);const O=[];let n=0;for(const a of L)for(const b of L){if(a===b||(Math.imul(++n,2654435761)>>>0)%PN!==PI)continue;const k=j(`const k=DIKIS870.ac('${a}','${b}',P.cls);P.dikis870=[['${a}','${b}']];DIKIS870.benim();return k`);const h=await at(k);O.push([+(h/(tek[a]+tek[b]||1)).toFixed(2),a,b,Math.round(h),Math.round(tek[a]),Math.round(tek[b])]);}
- O.sort((p,q)=>p[0]-q[0]);console.log(c,'oran ortanca',O[O.length>>1][0],'%10',O[Math.floor(O.length*.1)][0],'%90',O[Math.floor(O.length*.9)][0]);O.forEach(o=>console.log('  ',o.join(' ')));}
+/* --denge: dikişin bir atışı, iki kaynağın aynı düşmanlara art arda (iki sırayla, iyisi; biri ötekini kesiyorsa tek başına olanı) atılmasına oranla ne vurur.
+   Taban art arda atıştır, çünkü 751'in element birleşimleri (aşırı yük, plazma…) iki kaynak yan yana gelince de patlar; ayrı ayrı ölçüm bunu dikişe yazıyordu.
+   Yarısı önde küme, yarısı çevrede halka; süren beceri bitene dek beklenir; kritik kapalı. Sütunlar: oran, taşıyan, öz, dikiş, a→b, b→a, özün payı, dikişte birleşim payı.
+   --tekrar=4, --json=dosya, --cift=a+b,c+d, --kritik (kritikler açık); KOK=başka derleme klasörü */
+async function denge(S,j,L,c){
+ if(!process.argv.includes('--kritik'))S.ev("{const f=skillInst;skillInst=function(){const s=f.apply(this,arguments);if(s)s.crit=-1e3;return s;};}ST.luckyChain=0;1");S.ev("window.can8=Math.round(ENEMY.zombie.hp*zoneMul({...Z,floor:38,alvl:40}).hp);window.v8=0;window.o8=0;window.c8=0;window.k8={};ON.add('hit',(e,s,d)=>{if(!k8[s.key])return;v8+=d;if(s.oz870)o8+=d;if(s.call)c8+=d;},0,'qa8');1");
+ const arg=(a,v)=>(process.argv.find(x=>x.startsWith('--'+a+'='))||'='+v).replace(/^.*?=/,''),TEK=+arg('tekrar',4);
+ const at=async(...K)=>{const R=[0,0,0];for(let n=0;n<TEK;n++){
+   j(`P.load=[null,'${K[0]}',${K[1]?`'${K[1]}'`:'null'},null,null];P.skLock=1;kur8();if(${n%2})Z.enemies.forEach((e,i)=>{const r=[1.9,2.7,2.9,3.8][i],a=i*1.571;e.x=P.x+Math.sin(a)*r;e.z=P.z+Math.cos(a)*r;});for(const e of Z.enemies){e.ux=e.x;e.uz=e.z;}try{TER.length=0;}catch(e){}for(const e of Z.enemies){e.max=can8;e.hp=1e9;}v8=o8=c8=0;k8={'${K[0]}':1,'${K[1]||''}':1};window.ik8=${K[1]?1:0};return useSkill(1)`);
+   let son=0,sessiz=0;for(let i=0;i<300;i++){S.ev('for(const e of Z.enemies){e.x=e.ux;e.z=e.uz;e.hp=1e9;}if(ik8&&!(P.busy>0||P.pend||P.whirl||P.leap||P.dashS)&&useSkill(2))ik8=0;1');S.adim(50);if(i%10===9){const v=S.ev('v8');sessiz=v>son||S.ev('ik8')?0:sessiz+1;son=v;if(i>=39&&sessiz>=3)break;}}
+   const v=j('return[v8,o8,c8,ik8]');if(v[3])console.log('   ikinci atılamadı',K.join('+'));R[0]+=v[0];R[1]+=v[1];R[2]+=v[2];await new Promise(q=>setImmediate(q));}return R.map(x=>x/TEK);};
+ const TC=arg('cift','').split(',').filter(Boolean).map(x=>x.split('+')),tek={};
+ const cift=TC.length?TC.filter(([a,b])=>L.includes(a)&&L.includes(b)):L.flatMap((a,i)=>L.slice(i+1).map(b=>[a,b])).filter((_,n)=>(Math.imul(n+1,2654435761)>>>0)%PN===PI).flatMap(([a,b])=>[[a,b],[b,a]]);
+ const O=[],yaz=()=>{if(arg('json',''))require('fs').writeFileSync(arg('json',''),JSON.stringify(O));};
+ for(const[a,b]of cift){for(const[x,y]of[[a,b],[b,a]])tek[x+y]=tek[x+y]||(await at(x,y))[0];for(const x of[a,b])tek['|'+x]=tek['|'+x]??(await at(x))[0];const k=j(`const k=DIKIS870.ac('${a}','${b}',P.cls);P.dikis870=[['${a}','${b}']];DIKIS870.benim();return k`),h=await at(k),t=Math.max(tek[a+b],tek[b+a],tek['|'+a],tek['|'+b]);O.push([+(h[0]/(t||1)).toFixed(2),a,b,Math.round(h[0]),Math.round(tek[a+b]),Math.round(tek[b+a]),Math.round(h[1]),Math.round(h[2])]);yaz();}
+ if(!O.length)return;O.sort((p,q)=>p[0]-q[0]);
+ console.log(c,O.length,'çift · oran ortanca',O[O.length>>1][0],'%10',O[Math.floor(O.length*.1)][0],'%90',O[Math.floor(O.length*.9)][0]);O.forEach(o=>console.log('  ',o.join(' ')));}

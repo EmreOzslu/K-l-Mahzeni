@@ -4,7 +4,7 @@
    liste satırları (.li, .card, .st116 seçenekleri) metinleriyle eşleşir. Uyan: altın çerçeve; uymayan: soluk.
    Ad, taban, tür (yuva), nadirlik ve özellik metinleri aranır; Türkçe harfler gevşek (ı=i, ş=s …).
    Arama paneli yeniden çizmez: yazarken yalnız sınıflar değişir. Sorgu panel+istasyon başına saklanır. Kare maliyeti yok. */
-const SR120={it:[],q:{},min:5}
+const SR120={it:[],q:{},min:5,corpus:new WeakMap()}
 function srNorm120(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i')}
 function srKey120(){return (PANEL||'')+':'+(PANEL==='npc'?NPCK||'':PANEL==='x'?XK||'':'')+':'+(PTAB||'')}
 function srText120(it){if(!it)return''
@@ -17,6 +17,32 @@ if(it.unid)a.push('tanımsız','unidentified')
 if(!hidden&&it.asp&&typeof ASP!=='undefined'&&ASP[it.asp.k])a.push(ASP[it.asp.k].n)
 if(it.k&&typeof CURR!=='undefined'&&CURR[it.k])a.push(CURR[it.k].n)
 if(it.k&&typeof MATS!=='undefined'&&MATS[it.k])a.push(MATS[it.k].n)}catch(e){}return srNorm120(a.filter(Boolean).join(' '))}
+/* Aynı eşyanın metnini her tuşta yeniden biçimlendirme. Görülen tüm kaynaklar
+   değişiklik için karşılaştırılır; tanımsız teçhizatın gizli ad/özelliklerine dokunulmaz.
+   Yeni panel çiziminde ve dil değişiminde önbellek geçersizdir. */
+function srIndexed120(it){if(!it||typeof it!=='object')return srText120(it)
+ const hidden=it.kind==='gear'&&it.unid
+ const a=[typeof LANG12!=='undefined'?LANG12:null,it.kind,it.base,it.unid,it.slot,it.rar,it.k]
+ if(!hidden)a.push(it.name,it.desc,it.asp?.k)
+ try{
+ if(it.slot&&typeof SLN!=='undefined')a.push(SLN[it.slot])
+ if(it.rar!=null&&typeof RARN!=='undefined')a.push(RARN[it.rar])
+ if(!hidden&&it.kind==='gear')for(const m of it.mods||[]){
+  a.push(m.k,m.v,typeof AFFK!=='undefined'?AFFK[m.k]?.t:null,typeof SPT!=='undefined'?SPT[m.k]:null)
+  if(typeof AFFK!=='undefined'&&!AFFK[m.k]&&typeof SPT!=='undefined'&&!SPT[m.k]&&typeof WMODS!=='undefined')a.push(WMODS.find(x=>x.k===m.k)?.t)
+ }
+ if(!hidden&&it.asp&&typeof ASP!=='undefined')a.push(ASP[it.asp.k]?.n)
+ if(it.k&&typeof CURR!=='undefined')a.push(CURR[it.k]?.n)
+ if(it.k&&typeof MATS!=='undefined')a.push(MATS[it.k]?.n)
+ }catch(e){return srText120(it)}
+ const old=SR120.corpus.get(it)
+ if(old&&old.a.length===a.length&&a.every((v,i)=>Object.is(v,old.a[i])))return old.t
+ const t=srText120(it);SR120.corpus.set(it,{a,t});return t}
+function srMark120(e,w,ok=false){
+ const h=w&&ok,d=w&&!ok,cl=e.classList
+ if(cl.contains('sr120h')!==!!h)cl.toggle('sr120h',!!h)
+ if(cl.contains('sr120d')!==!!d)cl.toggle('sr120d',!!d)
+}
 /* hücreleri işaretle */
 {const _c=cellHTML
 cellHTML=function(it,attr,sel){if(it&&SR120.it.length<4000){SR120.it.push(it)
@@ -31,26 +57,25 @@ if(!B)return
  const m=t=>W.every(w=>t.includes(w))
 B.querySelectorAll('[data-sr120]').forEach(e=>{const it=SR120.it[+e.dataset.sr120]
 n++
-if(!W){e.classList.remove('sr120h','sr120d')
+if(!W){srMark120(e,false)
 return}
- const ok=m(srText120(it))
+ const ok=m(srIndexed120(it))
 if(ok)hit++
-e.classList.toggle('sr120h',ok)
-e.classList.toggle('sr120d',!ok)})
+srMark120(e,true,ok)})
 B.querySelectorAll('.li,.card,.st116i').forEach(e=>{if(e.querySelector('[data-sr120]')||e.closest('.sr120'))return
 n++
-if(!W){e.classList.remove('sr120h','sr120d')
+if(!W){srMark120(e,false)
 return}
  const ok=m(srNorm120(e.textContent))
 if(ok)hit++
-e.classList.toggle('sr120h',ok)
-e.classList.toggle('sr120d',!ok)})
+srMark120(e,true,ok)})
 if(box){const c=box.querySelector('.sr120n')
-if(c)c.textContent=W?hit+'/'+n:''
-box.classList.toggle('on',!!W)}
+const label=W?hit+'/'+n:''
+if(c&&c.textContent!==label)c.textContent=label
+if(box.classList.contains('on')!==!!W)box.classList.toggle('on',!!W)}
 return {hit,n}}
 {const _rp=renderPanel
-renderPanel=function(){SR120.it.length=0
+renderPanel=function(){SR120.it.length=0;SR120.corpus=new WeakMap()
 /* 55_qol'ün eski çanta süzgeci (#invq, eşyayı gizler) bu tek kutuya devredildi: vurgular, gizlemez */
 try{QVINQ=''}catch(e){}
  const ae=document.activeElement,had=ae&&ae.dataset&&ae.dataset.sr120q,pos=had?ae.selectionStart:0

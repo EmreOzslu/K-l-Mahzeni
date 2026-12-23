@@ -20,11 +20,13 @@ function placeGLB(g,name,o,cb){o=o||{};let geri=null;const put=A=>{if(geri)geri(
  if(GLBW[name])put(GLBW[name]);else{if(o.hide!==false&&glbLoader()){const L=g.children.filter(ch=>!ch.userData.glb&&!ch.userData.keep);if(L.length)geri=GORSEL744.siluet3(L);}loadGLB(name).then(put).catch(()=>{});}}
 /* ---------- PBR doku kütüphanesi ---------- */
 const PBRT={};
-/* V9-A27: açılışta istenen dokular menü ve resmi gelene kadar bekler, sonra altışar altışar iner; oyuna girilince (MODE≠title) sıra beklemez */
-const DOKUQ={L:[],ac:false,n:0};
-function dokuAl(t,u){DOKUQ.n++;let ilk=true;const say=()=>{if(ilk){ilk=false;DOKUQ.n--;dokuSira();}};GORSEL744.iste('doku:'+u,(tm,no)=>new THREE.ImageLoader().load(GORSEL744.yol(u),tm,undefined,no),im=>{t.image=im;t.needsUpdate=true;say();},say);}
-function dokuSira(){if(!DOKUQ.ac)return;const hep=typeof MODE!=='undefined'&&MODE!=='title';while(DOKUQ.L.length&&(hep||DOKUQ.n<6)){const q=DOKUQ.L.shift();dokuAl(q[0],q[1]);}}
-function dokuYukle(t,u){if(DOKUQ.ac&&!DOKUQ.L.length)dokuAl(t,u);else{DOKUQ.L.push([t,u]);dokuSira();}}
+/* V9-A27 + PERF45: açılışta istenen dokular menü ve resmi gelene kadar bekler; başlıkta, oyunda ve ağ tekrarında eşzamanlı altı indirme sınırı korunur. */
+// Her gerçek indirme denemesi tek FIFO'dan geçer: başlık, oyun ve ağ tekrarları.
+const DOKUQ={L:[],ac:false,n:0,pumping:false};
+function dokuAl(q){DOKUQ.n++;let bitti=false;const bitir=(f,v)=>{if(bitti)return;bitti=true;DOKUQ.n--;try{f(v);}finally{dokuSira();}};
+ try{new THREE.ImageLoader().load(GORSEL744.yol(q.u),im=>bitir(q.tm,im),undefined,e=>bitir(q.no,e));}catch(e){bitir(q.no,e);}}
+function dokuSira(){if(!DOKUQ.ac||DOKUQ.pumping)return;DOKUQ.pumping=true;try{while(DOKUQ.L.length&&DOKUQ.n<6)dokuAl(DOKUQ.L.shift());}finally{DOKUQ.pumping=false;}}
+function dokuYukle(t,u){GORSEL744.iste('doku:'+u,(tm,no)=>{DOKUQ.L.push({u,tm,no});dokuSira();},im=>{t.image=im;t.needsUpdate=true;});}
 {const ac=()=>{if(!DOKUQ.ac){DOKUQ.ac=true;dokuSira();}};const im=new Image();im.onload=im.onerror=()=>setTimeout(ac,60);im.src='assets/ui/esik.webp';setTimeout(ac,4000);addEventListener('pointerdown',ac,{once:true,capture:true});}
 function pbr(name,kind){const k=name+'_'+kind;if(PBRT[k])return PBRT[k];const t=new THREE.Texture();dokuYukle(t,ASSET_BASE+'tex/'+name+'_'+kind+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;if(kind==='diff')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PBRT[k]=t;}
 /* ---------- ortam: zemin + duvar PBR ---------- */

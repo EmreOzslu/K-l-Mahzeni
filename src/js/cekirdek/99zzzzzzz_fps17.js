@@ -69,6 +69,9 @@ function sk17(r){
  return r;}
 function unsk17(r){if(!r||!r.sk17)return;for(const sm of r.sk17){if(sm.parent)sm.parent.remove(sm);if(sm.geometry.userData.own17)THREE.BufferGeometry.prototype.dispose.call(sm.geometry);}
  if(r.ol17){for(const h of r.ol17)if(h.parent)h.parent.remove(h);r.ol17=null;}
+ // sk17 constructed this skeleton; outline shares it. Retire only after removing
+ // both sets of meshes, and keep any lingering same-rig reference.
+ const sk=r.skel17;if(sk?.boneTexture){const S=new Set([sk]);freeSk12(S,r===(typeof P!=='undefined'&&P?.rig)?[r.root,scene]:[r.root]);}
  for(const s of r.s17)s.m.layers.set(0);r.sk17=null;r.s17=null;r.skel17=null;const i=FPS17.rigs.indexOf(r);if(i>=0)FPS17.rigs.splice(i,1);}
 /* bir parça kendi başına değişti mi: dönüşüm, geometri, görünürlük (atalar dahil), yer */
 function dyn17(r,s){const m=s.m;if(m.parent!==s.p||m.geometry!==s.g||m.geometry.attributes.position.version!==s.v)return true;

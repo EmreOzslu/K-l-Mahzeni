@@ -1,5 +1,7 @@
 const $=id=>document.getElementById(id);
 const status=s=>{$('status').textContent=s;};
+const retry=show=>{$('authRetry').hidden=!show;};
+$('authRetry').addEventListener('click',()=>location.reload());
 let busy=false, google;
 const params=new URLSearchParams(location.search);
 const applying=params.get('apply')==='google';
@@ -30,15 +32,16 @@ const sdkRoot='https://www.gstatic.com/firebasejs/13.5.0/';
 async function initGoogle(){
  const config=await json('/api/auth/config');
  const apiKey=config.apiKey;
- if(config.googleEnabled!==true){$('google-wait').hidden=true;status('Google girişi şu anda kullanılamıyor. Biraz sonra tekrar dene.');return;}
- const [a,f]=await Promise.all([import(sdkRoot+'firebase-app.js'),import(sdkRoot+'firebase-auth.js')]);
+ if(config.googleEnabled!==true){$('google-wait').hidden=true;retry(true);status('Google girişi şu anda kullanılamıyor. Biraz sonra tekrar dene.');return;}
+ // The CDN can leave a module request pending. Never leave a permanent spinner.
+ let timer;const [a,f]=await Promise.race([Promise.all([import(sdkRoot+'firebase-app.js'),import(sdkRoot+'firebase-auth.js')]),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Google yükleme zaman aşımı')),18000);})]).finally(()=>clearTimeout(timer));
  const app=a.initializeApp({apiKey,authDomain:'kul-mahzeni.firebaseapp.com',projectId:'kul-mahzeni'},'km-google');
  const auth=f.initializeAuth(app,{persistence:f.inMemoryPersistence,popupRedirectResolver:f.browserPopupRedirectResolver});
  google={f,auth};
  if(applying)$('google').textContent='Google ile erişim iste';
  else if(ownerMode)$('google').textContent='Google ile sahip girişi';
  $('google-wait').hidden=true;
- $('google').hidden=false;
+ $('google').hidden=false;retry(false);
 }
 // Close/dismiss is reported by the provider; a bounded wait also keeps the form usable
 // in embedded mobile browsers that don't deliver the popup return event.
@@ -66,12 +69,14 @@ async function startGoogle(){
 }
 
 async function json(url,init={}){
- let r;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
- try{r=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',...init,signal:controller.signal});}
- catch{throw new Error('Sunucuya bağlanılamadı veya yanıt gecikti. Tekrar dene.');}
+ let r,b;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{
+  r=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',...init,signal:controller.signal});
+  try{b=await r.json();}catch(e){if(controller.signal.aborted)throw e;b=null;}
+ }catch{throw new Error('Sunucuya bağlanılamadı veya yanıt gecikti. Tekrar dene.');}
  finally{clearTimeout(timer);}
- const b=await r.json().catch(()=>({}));
- if(!r.ok)throw Object.assign(new Error('İşlem tamamlanamadı.'),{http:r.status,code:b.error?.message||b.error});
+ if(!r.ok)throw Object.assign(new Error('İşlem tamamlanamadı.'),{http:r.status,code:b?.error?.message||b?.error});
+ if(!b||typeof b!=='object'||Array.isArray(b))throw new Error('Sunucu geçerli yanıt vermedi. Tekrar dene.');
  return b;
 }
 const post=(method,body)=>({method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -142,6 +147,7 @@ $('refresh').addEventListener('click',()=>lock(loadLists));
 $('grant').addEventListener('submit',e=>{e.preventDefault();lock(async()=>{await setGrant($('add-email').value.trim(),true);$('grant').reset();});});
 try{
  const who=await json('/api/account');
+ if(typeof who.email!=='string'||!who.email||typeof who.isAdmin!=='boolean')throw new Error('Oturum bilgileri doğrulanamadı. Tekrar dene.');
  if(dashboard){
   if(!who.isAdmin)location.replace('/signin.html?mode=owner');
   else await show(who);
@@ -154,10 +160,10 @@ try{
  }else status('Bir testçi oturumu açık. Sahip hesabıyla giriş yapabilirsin.');
 }catch(e){
  if(dashboard&&e.http===401)location.replace('/signin.html?mode=owner&session=missing');
- else if(e.http!==401)status(explain(e));
+ else if(e.http!==401){status(explain(e));retry(true);}
 }
 
-if(!$('signin').hidden) void initGoogle().catch(()=>{$('google-wait').hidden=true;status('Google girişi yüklenemedi. Sayfayı Safari veya Chrome’da yeniden açıp tekrar dene.');});
+if(!$('signin').hidden) void initGoogle().catch(()=>{$('google-wait').hidden=true;retry(true);status('Google girişi yüklenemedi. Bağlantını kontrol edip yeniden dene.');});
 
 /* Presentation only. Auth routes, permissions and stored character data are untouched. */
 (()=>{
