@@ -34,7 +34,7 @@ SAHNE_=r'''
                 ok(f'{t}: hamleler havuzdan çıktı',all(p not in d['pat'] for p in (d['bit'] or [])) and len(d['pat'])>=1,f"{p0} -> {d['pat']}")
                 ok(f'{t}: kapı kapalı',fn("return !doPattern(B,B.bit860[0],2,0,1)"))
                 n=fn("return[B.rig.y760.geometry.index.count/3,B.rig.y760.geometry===B.uz860.K.G,B.ail.stunned>0]");ok(f'{t}: gövde üçgeni eksildi, sersem',not n[1] and n[2],str(n))
-                print('  uçuş izi',fn(f"const L=[],T0=T;let ip=0;for(let i=0;i<16;i++){{adim(6,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});if(!ip)L.push([+(T-T0).toFixed(2),+SLOW.toFixed(2),+HS.toFixed(2)]);if(UZSIL861.H||UZUV860.S.L[0]&&UZUV860.S.L[0].yer)ip=1;}}return L"),flush=True);d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
+                print('  uçuş izi',fn(f"const L=[],T0=T;let ip=0;for(let i=0;i<16;i++){{adim(6,()=>{{{SAKLA}const o=UZUV860.S.L[0];if(o&&o.yer)o.t=Math.min(o.t,.25);}});if(!ip)L.push([+(T-T0).toFixed(2),+SLOW.toFixed(2),+HS.toFixed(2),!!GFX69.lost,!!wake10.native,+(FGOV.next-performance.now()).toFixed(0),+(last-performance.now()).toFixed(0),MODE,panelOpen(),!!SET.bat14]);if(UZSIL861.H||UZUV860.S.L[0]&&UZUV860.S.L[0].yer)ip=1;}}return L"),flush=True);d=durum();ok(f'{t}: uzuv yere indi ya da ele geçti',bool(d['el']) or (d['yer'] and d['yer'][0][0]==1),str([d['yer'],d['el']]))
                 if not d['el']: ev(f"const o=UZUV860.S.L[0];o.t=1;git(o.x1,o.z1);adim(6,()=>{{{SAKLA}}});1")
                 d=durum();ok(f'{t}: ele alındı',bool(d['el']) and d['el'][0]==8,str(d['el']))
                 g=fn("const H=UZSIL861.H,v=new THREE.Vector3(),w=new THREE.Vector3();H.g.updateWorldMatrix(true,true);v.set(0,0,0).applyMatrix4(H.g.matrixWorld);w.set(0,0,H.q.uz).applyMatrix4(H.g.matrixWorld);return[+v.distanceTo(w).toFixed(2),+Math.hypot(v.x-P.x,v.z-P.z).toFixed(2),+v.y.toFixed(2),H.w===P.rig.weapon]");ok(f'{t}: eldeki boy ve yer doğru',1.1<g[0]<2.7 and g[1]<1.2 and g[3],str(g))
@@ -75,7 +75,7 @@ SAHNE_=r'''
     if SAHNE=='poz':
         # yakın bakış: HUD'suz, uzuv elde; duruş ve savuruş, sonra patronun kopuk hali
         ev("window.__hudsuz=1;1");K=[]
-        kes=lambda k,b=.42: k.crop((int(k.width*(.5-b/2)),int(k.height*.12),int(k.width*(.5+b/2)),int(k.height*.12+k.width*b*.42)))
+        kes=lambda k,b=.42: k.crop((int(k.width*(.5-b/2)),int(k.height*.28),int(k.width*(.5+b/2)),int(k.height*.28+k.width*b*.42)))
         for t in PT:
             patron(t,KT)
             for no_ in (0,1):
