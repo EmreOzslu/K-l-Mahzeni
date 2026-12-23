@@ -225,7 +225,8 @@
         "src/js/arayuz/99zzz_a11y12.js",
         "src/css/99_n141_hudtek.css",
         "tools/tests/polish47_controls.cjs",
-        "tools/tests/hud_memo498.cjs"
+        "tools/tests/hud_memo498.cjs",
+        "ops/cloudflare/account/hud-orb-checks.cjs"
       ]
     },
     "DOT-POL47-PANELS": {
