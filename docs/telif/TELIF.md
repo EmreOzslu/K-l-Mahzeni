@@ -44,7 +44,7 @@ Taranan diğer adlar (Tolkien, Warcraft, Witcher, Zelda, Souls, Star Wars, Poké
 
 | Dosya | Kaynak | Risk |
 |---|---|---|
-| `assets/muzik/kat603_0..3.mp3` | 603 katmanlı zindan müziği: `tools/katmanli_muzik603.py` ile NumPy + ffmpeg prosedürel, dış örnek veya kayıt yok. CREDITS Eşleme'de kayıtlı. Varsayılan "katmanlı" ayarında zindanda Suno parçalarının yerine çalar; "klasik" seçilirse eski parçalar döner. | yok |
+| `assets/muzik/kat603_0..3.mp3` | 603 katmanlı zindan müziği: `tools/katmanli_muzik603.py` ile NumPy + ffmpeg prosedürel, dış örnek veya kayıt yok. CREDITS Eşleme'de kayıtlı. Yalnız "katmanlı" seçilirse zindanda Suno parçalarının yerine çalar; varsayılan "klasik", yani Suno parçaları (2026-12-23). | yok |
 
 ## Sonraki adım
 

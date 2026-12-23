@@ -25,3 +25,11 @@ test('kaynakta döndürdüğü söz karşılanmayan geri çağrılı ses çözü
  for(const f of gez('src/js').filter(f=>!f.startsWith('src/js/veri/')))for(const m of oku(f).matchAll(/(.{0,12})\b\w*(?:\.\w+)*\.decodeAudioData\(([^()]*),/g))if(!/\w=$/.test(m[1])&&!/^\s*$/.test(m[2]))kotu.push(f+': '+m[0]);
  assert.deepEqual(kotu,[]);
 });
+test('oyunun çaldığı her seslendirme ve müzik web beta paketinde',()=>{
+ const L=new Set(oku('ops/cloudflare/beta.assets').split('\n')),ad=new Set();
+ for(const m of oku('src/js/ses/42_vo.js').matchAll(/\bf:'(\w+)'/g))ad.add(m[1]);
+ for(const m of oku('src/js/x/738_ses_ve_dil.js').matchAll(/VO\.\w+\.f='(\w+)'/g))ad.add(m[1]);
+ assert(ad.has('hask738')&&ad.size>=11);
+ const dosya=[...[...ad].map(a=>'assets/vo/'+a+'_v2.mp3'),...readdirSync(join(KOK,'assets/muzik')).filter(f=>f.endsWith('.mp3')).map(f=>'assets/muzik/'+f)];
+ assert.deepEqual(dosya.filter(f=>!L.has(f)),[]);
+});

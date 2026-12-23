@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-510 fonksiyon sarılıyor, toplam 1942 sarmalayıcı.
+513 fonksiyon sarılıyor, toplam 1947 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -96,8 +96,8 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `dropItem` | 08_events.js | 18 | 08_events → 13_content → 15_big → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99zzzzzz_dov16 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 34_v1 → 44_akis → 66_ganimet → 76_faz1 → 493_yemin → 518_buyuk_gelistirme |
 | `calcStats` | 05_items.js | 17 | 53_design → 54_craft → 65_combat2 → 65_combat2 → 66_combat3 → 99zzz_di15c → 99zzz_en12 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 → 159_efsmuc → 164_set6 → 225_ilk_kiyafet → 436_ofke_zinciri → 522_slop_gelistirme → 711_kan_rahibi → 729_zorluk_egrisi |
 | `tipHTML` | 05_items.js | 16 | 13_content → 15_big → 18_km2 → 77_r2 → 99zzz_di15c → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_ui25 → 156_mucevher → 160_guclendir → 164_set6 → 273_esya_imzasi → 493_yemin → 498_silah_tarzi → 523_item_uretim → 600_kadim_ganimet → 725_guc_muhru |
+| `eq170` | 170_sovalye.js | 16 | 183_kiyamet → 213_pelerin_akisi → 223_yeni_zirh → 225_ilk_kiyafet → 424_esya_kademesi → 429_mobil_online → 451_sovalye_ocak → 452_cadi_gok_isligi → 520_bes_emanet → 531_koleksiyon_kusan → 539_zirh_oturusu → 540_migfer_uyumu → 546_alt_kusanis → 553_kusanilan_gorunum → 628_sanat → 686_yeni_beden |
 | `gainXp` | 07_combat.js | 15 | 15_big → 17_gfx → 18_km2 → 21_fun2 → 99r_coop10 → 99zzz_di15b → 99zzz_di15f → 99zzzzzzzzzzzz_fix26 → 99zzzzzzzzzzzzzz_gate27 → 36_denge → 76_faz1 → 80_faz5 → 155_yuva → 583_canli_ses → 588_mocap_yuz |
-| `eq170` | 170_sovalye.js | 15 | 183_kiyamet → 213_pelerin_akisi → 223_yeni_zirh → 225_ilk_kiyafet → 424_esya_kademesi → 429_mobil_online → 451_sovalye_ocak → 452_cadi_gok_isligi → 520_bes_emanet → 531_koleksiyon_kusan → 539_zirh_oturusu → 540_migfer_uyumu → 546_alt_kusanis → 553_kusanilan_gorunum → 628_sanat |
 | `setWeapon` | 04_rig.js | 14 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 → 38_suslem → 72_varlik → 191_tutulma_ciftesi → 199_hilal_bicaklari → 205_ay_kanatlari → 208_km20_silah_a → 224_yeni_silahlar → 498_silah_tarzi → 531_koleksiyon_kusan → 553_kusanilan_gorunum |
 | `sfx` | 01_util.js | 14 | 47_fix → 49_kahya → 90_flow10 → 99p_sfx10 → 99zzz_di15 → 99zzz_snd12 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 97_studyo → 580_ashbelow_ses → 583_canli_ses → 592_ses_miks → 628_sanat → 629_mahzen_adim |
 | `dropLoot` | 08_events.js | 13 | 13_content → 15_big → 18_km2 → 28_balance → 39_wave3 → 45_town3 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 44_akis → 47_cimri → 66_ganimet → 76_faz1 → 415_ganimet_orani |
@@ -292,6 +292,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `gemGive` | 15_big.js | 2 | 159_efsmuc → 159_efsmuc |
 | `shipShow176` | 176_gemi_acilis.js | 2 | 211_ux_baslangic → 233_npc_diyalog |
 | `updateTele` | 07_combat.js | 2 | 217_tehlike_isareti → 752_cumbus_patron |
+| `look170` | 170_sovalye.js | 2 | 225_ilk_kiyafet → 686_yeni_beden |
 | `show29` | 29_halk.js | 2 | 233_npc_diyalog → 721_yasayan_halk |
 | `prfFrame25` | 99zzzzzzzzzzz_prf25.js | 2 | 260_rota → 338_kare_tampon |
 | `doPattern` | 07_combat.js | 2 | 270_patron_hamle_silueti → 625_yz_patron |
@@ -481,7 +482,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `mapOpen114` | 114_harita.js | 1 | 221_mahzen_odagi |
 | `enterSea` | 18_km2.js | 1 | 221_mahzen_odagi |
 | `soonOpen221` | 221_mahzen_odagi.js | 1 | 221_mahzen_odagi |
-| `look170` | 170_sovalye.js | 1 | 225_ilk_kiyafet |
 | `upToast` | 09c_icons.js | 1 | 235_ilk_yukseltme |
 | `primary` | 215_savas_pozu.js | 1 | 265_kayitli_darbe_sesi |
 | `pwarp` | 59_music.js | 1 | 297_yukleme |
@@ -571,6 +571,9 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `kenarE628` | 628_sanat.js | 1 | 671_gorsel |
 | `arcFx` | 07b_skills.js | 1 | 678_cehre |
 | `bindPas` | 09_ui.js | 1 | 684_panel |
+| `load170` | 170_sovalye.js | 1 | 686_yeni_beden |
+| `clone170` | 170_sovalye.js | 1 | 686_yeni_beden |
+| `att170` | 170_sovalye.js | 1 | 686_yeni_beden |
 | `pathHTML` | 15_big.js | 1 | 710_golge_avcisi |
 | `hitTarget` | 07_combat.js | 1 | 717_dusman_kavgasi |
 | `rec269` | 269_para.js | 1 | 728_okunur_para |

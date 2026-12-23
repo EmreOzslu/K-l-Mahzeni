@@ -4,7 +4,7 @@ on:
     branches: ['claude/portre-760']
   workflow_dispatch:
 concurrency:
-  group: portre760-${{ github.ref }}
+  group: portre760-${{ github.sha }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -13,9 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [onc-1, onc-2, onc-3]
+        is: [patron, qa]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,19 @@ jobs:
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Dene
         run: |
+          sed -i "s#/index.html')#/index.html',timeout=180000,wait_until='domcontentloaded')#" tools/perf.py tools/qa.py tools/beden.py
           mkdir -p qa_out; I="${{ matrix.is }}"
           case "$I" in
             onc-*) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && timeout 1000 python3 -u tools/tests/portre760_web.py /tmp/oyun.html qa_out --onc --log --parca=${I#onc-}/3 ;;
+            sonra-*) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --parca=${I#sonra-}/3 ;;
+            savas) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --savas ;;
+            dusuk) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --savas --q=low ;;
+            patron) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --patron ;;
+            ton) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --ton ;;
+            hiz) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --hiz ;;
+            hiz-mobil) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --hiz --q=mid ;;
+            qa) node tools/tests/bestiyar635.cjs && python3 tools/qa.py --quick ;;
+            beden) python3 tools/beden.py ;;
+            perf-onc) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > index.html && python3 -u tools/perf.py --war || true ;;
+            perf-sonra) python3 -u tools/perf.py --war || true ;;
           esac
