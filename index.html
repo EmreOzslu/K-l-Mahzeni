@@ -89204,8 +89204,8 @@ const BAG971=(()=>{
   const s=SOZ[e.t];after(.8,()=>{if(S.d&&S.d.e===e)msg(`<b style="color:${tr(e.lord&&e.lord.c||0xffb870)}">${esc(e.name)}</b>: “${T(s[0],s[1])}”`);});
   after(1.5,()=>{if(S.d&&S.d.e===e)msg(`<b style="color:#ff9a6a">${T('Vur','Strike')}</b>: ${T('biter, ganimeti alırsın.','it ends, the loot is yours.')} <b style="color:#7ff0dc">${T('Bağışla','Spare')}</b>: ${T('ganimet yok, bir kez canını kurtarır.','no loot, it saves your life once.')}`);});
   const it={kind:'bag971',x:e.x,z:e.z,r:2.5+(e.r||.6),label:T('Bağışla','Spare'),g:null,act(){if(this.used||!S.d||S.d.t<1)return;this.used=true;bagisla();}};S.d.it=it;z.inter.push(it);
-  if(typeof HATIRA811!=='undefined'){try{S.y=HATIRA811.yaziYap(S.y,[T('Bağışla','Spare'),T('ya da bitir','or finish')],MOBILE?5.6:6.2,e.x,e.z+2.35+(e.r||.6),150);const u=S.y.material.uniforms;u.k.value=0;u.c.value=0;u.s.value=.9;}catch(x){S.y=null;}}}
- function kapat(){const d=S.d;if(!d)return;S.d=null;if(d.it){const i=d.z.inter.indexOf(d.it);if(i>=0)d.z.inter.splice(i,1);}if(S.y)S.y.userData.son=0;}
+  if(typeof HATIRA811!=='undefined'){try{S.y=HATIRA811.yaziYap(S.y,[T('Bağışla','Spare'),T('ya da bitir','or finish')],MOBILE?5.6:6.2,e.x,e.z+2.35+(e.r||.6),150);const u=S.y.material.uniforms;u.k.value=0;u.c.value=0;u.s.value=.9;const a=ADI815.S.m;if(a){S.ad=a;a.visible=false;}}catch(x){S.y=null;}}}
+ function kapat(){const d=S.d;if(!d)return;S.d=null;if(d.it){const i=d.z.inter.indexOf(d.it);if(i>=0)d.z.inter.splice(i,1);}if(S.ad){S.ad.visible=true;S.ad=null;}}
  /* duruş: tek diz yerde, baş önde; animRig her kare sıfırladığı için üstüne eklenir */
  function diz(r,k,sc){if(r.gm){r.root.position.y=-.30*sc*k;r.root.rotation.x=.16*k;return;}if(r.legL&&!r.float){r.hips.position.y-=.34*k;r.legL.rotation.x=lerp(r.legL.rotation.x,-1.45,k);r.legR.rotation.x=lerp(r.legR.rotation.x,.12,k);if(r.kneeL){r.kneeL.rotation.x=lerp(r.kneeL.rotation.x,1.45,k);r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,1.6,k);}}else if(r.body)r.body.position.y-=.30*k;
   if(r.chest)r.chest.rotation.x+=.42*k;if(r.head)r.head.rotation.x+=.55*k;if(r.armL){r.armL.rotation.x=lerp(r.armL.rotation.x,-.55,k);r.armR.rotation.x=lerp(r.armR.rotation.x,-.9,k);}}
@@ -89225,8 +89225,8 @@ const BAG971=(()=>{
  /* ---- borç: ölümün eşiğinde bir kez ---- */
  const yakin=(x,z,r)=>{let b=null,k=r;for(const e of Z.enemies){if(e.dead||e.ally||e.hidden||e.gone)continue;const d=Math.hypot(e.x-x,e.z-z)-(e.r||.4);if(d<k){k=d;b=e;}}return b;};
  const olur=()=>on()&&P.bag971&&BOSS[P.bag971.t]&&!S.a&&!S.d&&!S.v&&Z&&Z.kind==='dungeon'&&!Z.pvp&&!Z.train;
- function hazirla(){const B=P.bag971,d=BOSS[B.t];if(S.hz&&S.hz.t===B.t)return S.hz.r;const r=buildRig({rig:d.rig,col:d.col,skin:d.skin,eye:0x54ffe0,sc:d.sc||1.6,horns:d.horns,crown:d.crown,antlers:d.antlers,wpn:d.wpn==='sword'?'great':d.wpn,wcol:0x54ffe0});if(d.wpn==='staff')r.holdStaff=1;
-  r.root.traverse(m=>{if(m.material&&m.material.emissive&&!m.userData.own){m.material=m.material.clone();m.material.emissive.setHex(0x1f8f80);m.material.emissiveIntensity=.55;}});S.hz={t:B.t,r};return r;}
+ /* beden, oyunun kendi patron doğuşundan alınır (portre yontusu dahil), düşman listesine hiç girmez */
+ function hazirla(){const B=P.bag971;if(S.hz&&S.hz.t===B.t&&S.hz.z===Z)return S.hz.r;const z=Z,n=z.nidC,e=spawnEnemy(z,B.t,P.x,P.z,0,{boss:true});z.nidC=n;const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);try{BESTIARY635.apply(e,B.t);}catch(x){}z.group.remove(e.rig.root);S.hz={t:B.t,z,r:e.rig};return e.rig;}
  function yardim(){const B=P.bag971,r=hazirla(),e=yakin(P.x,P.z,12);P.bag971=null;S.hz=null;const d=BOSS[B.t],sc=d.sc||1.6,a=e?Math.atan2(e.x-P.x,e.z-P.z):P.face,q=freeSpot(Z,P.x+Math.sin(a)*1.9,P.z+Math.cos(a)*1.9);
   P.hp=Math.max(P.hp,ST.maxHp*.55);P.ifr=Math.max(P.ifr||0,2.4);P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};if(!SB830.sakin())slowmo(1);S.a={r,z:Z,x:q.x,y:q.z,h:12,t:0,f:a,act:null,at:0,cd:0,bos:0,n:B.n,sc,son:-1};r.root.position.set(q.x,12,q.z);Z.group.add(r.root);
   banner(B.n,T('Borcunu ödemeye geldi','Here to repay the debt'));tele({shape:'circle',x:q.x,z:q.z,r:6.4,delay:.5,own:'p',s:skillInst(P.load[0]),mult:0,col:0x54ffe0});try{tone(900,.5,'sawtooth',.04,90);}catch(x){}save();}
@@ -89239,7 +89239,8 @@ const BAG971=(()=>{
    if(A.t>16||A.bos>3.5){A.son=0;msg(`<b style="color:#7ff0dc">${esc(A.n)}</b>: “${T('Ödeştik.','We are even.')}”`);ringFx(A.x,A.y,0x54ffe0,.4,3,.8);}}
   r.root.position.x=A.x;r.root.position.z=A.y;if(r.yaw)r.yaw.rotation.y=A.f;animRig(r,dt,{spd:sp,act:A.act,actT:A.at,actDur:.95,hurt:0,T:T9()});
   if(A.son>=0){A.son+=dt;diz(r,Math.min(1,A.son/.5),A.sc);if(A.son>1.1)batir(r,A.x,A.y,(A.son-1.1)/1.5,A.sc,dt);if(A.son>2.6){A.z.group.remove(r.root);S.a=null;}}
-  else if(A.h<=0&&Math.random()<dt*14)PA.emit(A.x+(Math.random()-.5),.3+Math.random()*A.sc,A.y+(Math.random()-.5),0,.8+Math.random(),0,.7,.06,[.33,1,.88],-.3,.6,0);}
+  else if(A.h<=0&&(A.ha=(A.ha||0)-dt)<0){A.ha=.7;ringFx(A.x,A.y,0x54ffe0,1.0,1.25,.75,.06,.75);}
+  if(A.son<0&&A.h<=0&&Math.random()<dt*14)PA.emit(A.x+(Math.random()-.5),.3+Math.random()*A.sc,A.y+(Math.random()-.5),0,.8+Math.random(),0,.7,.06,[.33,1,.88],-.3,.6,0);}
  if(!off){
   {const _k=killFX;killFX=function(e){if(S.gec&&S.gec===e)return;return _k.apply(this,arguments);};}
   /* bağışlanan patronun ganimeti: gecikmeli düşüşler dahil beş saniye yutulur */
