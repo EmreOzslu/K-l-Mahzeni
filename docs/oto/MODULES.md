@@ -771,7 +771,7 @@
 | `x/836_ucurma.js` | 836 · Uçuruma at: boşluğa yakın düşmana ağır vur ya da takla atıp göm: duvarın üstünden, pencereyse camı kırarak uçurumdan düşer. | 6 |
 | `x/837_kuyu.js` | 837 · Kül Kuyusu: kaledeki pembe tabak yerine gerçek bir ağız. Taş örgü boğaz karanlığa iner, duvarına dolanan basamaklar ve fenerler derinliği söyler, | 7 |
 | `x/838_arena.js` | 838 · Çöken arena: patronun her fazında arenanın dış halkası kızarır, titrer ve uçuruma dökülür. Savaş alanı gerçekten daralır (%62, sonra %45). | 12 |
-| `x/839_dipteki.js` | 839 · Dipteki: mahzeni sırtında taşıyan kül devi. Başına kırık sütunlar saplı, ağzı demir mühürle kapalı. Arada bir kor denizinden doğrulur, gözleri seni izler; | 10 |
+| `x/839_dipteki.js` | 839 · Dipteki: mahzeni sırtında taşıyan kül devi. Başına kırık sütunlar saplı, ağzı demir mühürle kapalı. Arada bir kor denizinden doğrulur, gözleri seni izler; | 11 |
 | `x/840_kul.js` | 840 · Külden küle: ölünce beden kor çizgisiyle aşağı doğru küle döner, rüzgârla savrulur; ekran kararıp mühür çatlar, kart sonra gelir. Dirilince aynı kül yerden toplanıp bedeni kurar. | 5 |
 | `x/841_et.js` | 841 · Et ve kumaş: düşman gövdeleri alçı gibi soluk durmasın. Dokunun açık grisi koyulaşır, köşe renginin kendi tonu (kan, küf, kor, is) öne çıkar; | 2 |
 | `x/850_hamle_ongorusu.js` | 850 · Gerçek dövüş saatiyle hamle öngörüsü ve savunma geri bildirimi. | 7 |

@@ -75,18 +75,18 @@ if SAHNE=='arena':
         ev(f"Z.bossE.hp=Z.bossE.max*{k};1");K=[]
         for i in range(9):
             ev("adim(14,()=>{temiz();tam();if(Z.bossE)Z.bossE.cd=2;});1");K.append((f'{(i+1)*.46:.1f}',kare()))
-            if i==1: print('IŞIN çöküş',json.dumps(fn("render();const A=Z.arena,rc=new THREE.Raycaster(),o={};for(const[x,y]of[[-11.5,-3],[11.5,-3],[8.5,-8.5]]){rc.set(new THREE.Vector3(A.x+x,6,A.z+y),new THREE.Vector3(0,-1,0));const h=[];try{for(const q of rc.intersectObjects(scene.children,true)){let v=q.object,g=1;while(v){if(!v.visible)g=0;v=v.parent;}if(g)h.push([q.object.name||q.object.geometry.type,q.object.material.type,q.object.material.color?q.object.material.color.getHexString():'',+q.point.y.toFixed(3),q.object.material.transparent?1:0,q.object.renderOrder,q.instanceId]);}}catch(e){h.push(String(e))}o[x+','+y]=h.slice(0,14);}return o"),ensure_ascii=False),flush=True)
+            if i==1: print('IŞIN çöküş',json.dumps(fn("render();const A=Z.arena,rc=new THREE.Raycaster(),o={};rc.camera=camera;for(const[x,y]of[[-11.5,-3],[11.5,-3],[8.5,-8.5]]){rc.set(new THREE.Vector3(A.x+x,6,A.z+y),new THREE.Vector3(0,-1,0));const h=[];try{for(const q of rc.intersectObjects(scene.children,true)){let v=q.object,g=1;while(v){if(!v.visible)g=0;v=v.parent;}if(g)h.push([q.object.name||q.object.geometry.type,q.object.material.type,q.object.material.color?q.object.material.color.getHexString():'',+q.point.y.toFixed(3),q.object.material.transparent?1:0,q.object.renderOrder,q.instanceId]);}}catch(e){h.push(String(e))}o[x+','+y]=h.slice(0,14);}return o"),ensure_ascii=False),flush=True)
         levha('c'+ad,K);tek('s'+ad);print('ARENA',fn("return[Z.arena.r,ARN838.S.katman.map(k=>[k.s,k.H.length,k.M.length,k.P.length,+k.t.toFixed(1)]),blocked(P.x,P.z,.3),Z.bossE&&blocked(Z.bossE.x,Z.bossE.z,.3)]"),flush=True)
     fn("const e=Z.bossE;e.hp=0;killEnemy(e,null,{dx:0,dz:1,over:0,el:'phys'});return 1");K=[]
-    for i in range(9): ev("adim(14,()=>{temiz();tam();});1");K.append((f'{(i+1)*.46:.1f}',kare()))
+    for i in range(9): ev("adim(24,()=>{temiz();tam();});1");K.append((f'{(i+1)*.8:.1f}',kare()))
     levha('son',K);print('SON',fn("return[Z.arena.r,ARN838.S.katman.length,Z.grid[Math.floor(Z.arena.z)*Z.W+Math.floor(Z.arena.x+Z.arena.r-1.5)],Z.inter.map(i=>[i.kind,i.pk,i.x|0,i.z|0])]"),flush=True)
 if SAHNE=='kirilim':
     # aynı işte katman katman: kapatılan parçanın çizim süresine etkisi
     kat_git(katlar[0]);fn("bos();genis();__tohum(4242);tam();git(orta[0],orta[1]);adim(40,()=>temiz());const M=[...new Set(ACTS[Z.act].mobs)].slice(0,5);for(let i=0;i<20;i++){const a=i*.7,d=3+(i%5)*1.1,q=freeSpot(Z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);dogur(M[i%M.length],q.x-P.x,q.z-P.z,{ag:1,can:60});}adim(10,()=>temiz());window.OL=(n)=>{const gl=renderer.getContext(),b=new Uint8Array(4),T=[];for(let i=0;i<n;i++){const t=performance.now0();render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);T.push(performance.now0()-t);}T.sort((x,y)=>x-y);return +T[n>>1].toFixed(0);};window.GIZ=(re,v)=>{for(const o of Z.group.children)if(re.test(o.name||''))o.visible=v;};OL(3);return 1")
     R={}
     R['tam']=fn("return OL(5)")
-    for ad,a,b in(('831 gölge',"GLG831.dur=1","GLG831.dur=0"),('832 uçurum',"GIZ(/832/,false)","GIZ(/832/,true)"),('833 ateş',"GIZ(/833/,false)","GIZ(/833/,true)"),('834 mimari',"GIZ(/834/,false)","GIZ(/834/,true)"),('835 iz',"IZ835.dur=1","IZ835.dur=0")):
-        R[ad+' yok']=fn(a+";OL(1);const r=OL(5);"+b+";return r")
+    for ad,a,b_ in(('831 gölge',"GLG831.dur=1","GLG831.dur=0"),('832 uçurum',"GIZ(/832/,false)","GIZ(/832/,true)"),('833 ateş',"GIZ(/833/,false)","GIZ(/833/,true)"),('834 mimari',"GIZ(/834/,false)","GIZ(/834/,true)"),('835 iz',"IZ835.dur=1","IZ835.dur=0")):
+        R[ad+' yok']=fn(a+";OL(1);const r=OL(5);"+b_+";return r")
     R['tam2']=fn("return OL(5)");R['hepsi yok']=fn("GLG831.dur=IZ835.dur=1;GIZ(/83[234]/,false);OL(1);return OL(5)");print('KIRILIM',json.dumps(R,ensure_ascii=False),flush=True)
 if SAHNE=='isin':
     # ekrandaki noktalarda ne çizili: yukarıdan ışın + ekran ışını
@@ -100,7 +100,7 @@ if SAHNE=='dipteki':
     for kat in katlar:
         kat_git(kat);pg.wait_for_timeout(3000)
         print('HAZIR',kat,fn("return[DIP839.hazir,DIP839.S.ank.length]"),flush=True)
-        r=fn("let b=null,k=1e9;const o=[];for(let y=3;y<Z.H-3;y+=1)for(let x=3;x<Z.W-3;x+=1){if(cellAt(Z,x,y)!==0||blocked(x+.5,y+.5,.45))continue;P.x=x+.5;P.z=y+.5;const a=DIP839.sec();if(!a)continue;const q=Math.abs(a[0]-P.x)+Math.abs(a[1]-P.z+5);if(q<k){k=q;b=[x+.5,y+.5,a];}}if(!b)return null;bos();git(b[0],b[1]);tam();adim(40,()=>temiz());DIP839.S.bek=0;adim(3,()=>temiz());return b")
+        r=fn("let b=null,k=1e9;const o=[];for(let y=3;y<Z.H-3;y+=1)for(let x=3;x<Z.W-3;x+=1){if(cellAt(Z,x,y)!==0||blocked(x+.5,y+.5,.45))continue;P.x=x+.5;P.z=y+.5;const a=DIP839.sec();if(!a)continue;const q=Math.abs(Math.abs(a[0]-P.x)-6)+Math.abs(a[1]-P.z+11);if(q<k){k=q;b=[x+.5,y+.5,a];}}if(!b)return null;bos();git(b[0],b[1]);tam();adim(40,()=>temiz());DIP839.S.bek=0;adim(3,()=>temiz());return b")
         print('YER',r,flush=True)
         if not r: coz();continue
         K=[]

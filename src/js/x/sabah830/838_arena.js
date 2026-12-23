@@ -4,7 +4,7 @@
 const ARN838=(()=>{
  const AK=SB830.acik(838),{mat}=SB830,G=13,S={z:null,b:null,ph:0,is:null,katman:[],R0:0,n:0,kz:0,kx:0,kk:0};
  const U={t:SB830.zaman,n:{value:null},k:{value:0}};let mU=null;
- const uygun=z=>AK&&SB830.on()&&z&&SB830.zindan(z)&&z.arena&&z.arena.r>=9&&!z.k557&&!z.g557&&(z.boss||z.lordArena)&&!NET.on;
+ const uygun=z=>AK&&SB830.on()&&z&&SB830.zindan(z)&&z.arena&&(z.arena.r>=9||S.z===z&&S.katman.length)&&!z.k557&&!z.g557&&(z.boss||z.lordArena)&&!NET.on;
  const patron=z=>z.lordArena?z.lord&&z.lord.e:z.bossE;
  function uyari(z,A,r0,r1){if(!mU){U.n.value=SB830.gurultu();mU=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
     fragmentShader:'uniform float t,k;uniform sampler2D n;uniform vec4 a;varying vec3 w;void main(){vec2 q=w.xz-a.xy;float r=length(q);if(r<a.z||r>a.w)discard;float b=texture2D(n,w.xz*.09).b,c=texture2D(n,w.xz*.021+t*.02).r;float ct=smoothstep(.92-.42*k,.99-.30*k,b);float ic=smoothstep(a.z+.5,a.z,r);float v=.75+.25*sin(t*(9.+22.*k)+c*8.);vec3 o=vec3(1.,.24,.04)*(ct*(.6+1.7*k)+.10*k+ic*(.5+.8*k))*v+vec3(1.,.7,.3)*ct*k*k*.8;gl_FragColor=vec4(o*smoothstep(0.,.12,k),1.);}'});}

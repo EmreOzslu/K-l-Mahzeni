@@ -1,1 +1,1 @@
-{"tur": ["--sahne=arena --kat=50 --hudsuz", "--sahne=hiz --kat=4", "--sahne=hiz --kat=4 --eski"], "yan": ["qa.py --quick", "tests/ad764.py", "tests/ad767.py plan", "tests/ad767.py ilk 3,4,6", "tests/hamle850_web.py", "tests/kartografya854_web.py", "tests/game_hareket_yuku852.py"]}
+{"tur": ["--sahne=dipteki --kat=1,4 --hudsuz", "--sahne=dipteki --kat=2,8 --hudsuz", "--sahne=dipteki --kat=12,23 --hudsuz", "--sahne=arena --kat=50 --hudsuz", "--sahne=kat --kat=6,9 --hudsuz"], "yan": []}
