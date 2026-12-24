@@ -12,7 +12,7 @@ function visFix16(force){if(!pClean16())return 0;const r=P.rig;let n=0;if(!r.roo
   if(!s){/* ilk kez temizken görüldü: bunu taban say (hayalet klonu değilse) */if(mt.opacity<.6&&!force)return;s={op:Math.max(mt.opacity,.6),tr:mt.transparent};FIX16.seen.set(mt,s);return;}
   if(mt.opacity<s.op-.05){mt.opacity=s.op;mt.transparent=s.tr;n++;}});
  if(n&&!FIX16.warned){FIX16.warned=1;try{console.warn('fix16: oyuncu görünürlüğü onarıldı',n);}catch(e){}}return n;}
-XTICK.push(()=>{const now=performance.now();if(now<FIX16.t||!nobet1081())return;FIX16.t=now+500;try{visFix16();}catch(e){}});
+XTICK.push(()=>{const now=performance.now();if(now<FIX16.t||!nobet1084())return;FIX16.t=now+500;try{visFix16();}catch(e){}});
 /* her diriliş yolundan sonra anında onar (düğmeler eski başvuruyu tutabilir; bekçi 0,5 sn içinde yine yakalar) */
 {const _rs=respawn;respawn=function(){const r=_rs.apply(this,arguments);try{visFix16(true);}catch(e){}return r;};}
 {const _nr=netRevived;netRevived=function(){const r=_nr.apply(this,arguments);try{visFix16(true);}catch(e){}return r;};}

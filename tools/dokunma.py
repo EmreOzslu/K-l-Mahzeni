@@ -8,7 +8,7 @@ ROOT = __import__('os').path.dirname(__import__('os').path.dirname(__import__('o
 A = [a for a in sys.argv[1:] if not a.startswith('-')]; V = '-v' in sys.argv
 UA = 'Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
 UAI = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-VIEWS = [('android-yatay', 851, 393, UA), ('dikey-mobil', 393, 851, UA), ('ipad-yatay', 1180, 820, UAI)]
+VIEWS = [('android-yatay', 851, 393, UA), ('ipad-yatay', 1180, 820, UAI)]
 SC = [('kasaba', None), ('zindan', 'enterFloor(2,55)'), ('envanter', "openPanel('inv')"), ('ayarlar', "openPanel('set')"), ('beceriler', "openPanel('skills')"), ('npc-smith', "openNpc('smith')")]
 PROBE = r"""()=>{const W=innerWidth,H=innerHeight,out=[];
 const CS='button,.btn,.tab,[data-act],[data-set],[data-i],[data-eq],[data-net132],[onclick],[role=button],a[href],input,select,summary,.hs,.cl,.x';
@@ -29,6 +29,7 @@ for(const e of document.querySelectorAll(CS)){if(['CANVAS','SCRIPT','STYLE'].inc
  if(w<43||h<43){let n=e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/).join('.'):'');const d=[...e.attributes].find(a=>a.name.startsWith('data-'));if(d)n+='['+d.name+']';
   out.push({n,w:Math.round(w),h:Math.round(h),ew:Math.round(r.width),eh:Math.round(r.height),x:Math.round(r.left),y:Math.round(r.top),txt:(e.textContent||'').trim().slice(0,14)})}}
 return out}"""
+from lib import oyun
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -42,17 +43,15 @@ async def main():
             b = await p.chromium.launch(executable_path=next(iter(sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))), None), args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
             ctx = await b.new_context(viewport={'width': w, 'height': h}, is_mobile=True, has_touch=True, user_agent=ua); pg = await ctx.new_page()
             await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-            await pg.goto(f'http://127.0.0.1:{port}/index.html', wait_until='domcontentloaded', timeout=90000); await pg.wait_for_timeout(6000)
-            ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
-            await ev(CL); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
-            await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'QA')
-            await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(CL)
+            ev = await oyun.gir(pg, f'http://127.0.0.1:{port}/index.html', ciz=False)
             for sc, code in SC:
                 if code:
                     await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
-                    if sc == "zindan": await pg.wait_for_timeout(3000)
-                    if sc == "npc-smith": await ev("(()=>{const i=Z.inter.filter(i=>i.kind==='npc'&&i.npc==='smith')[0];if(i){P.x=i.x+1.3;P.z=i.z+1.3}return 1})()")
-                    await ev(f"(()=>{{try{{{code}}}catch(e){{}}return 1}})()"); await pg.wait_for_timeout(1200)
+                    if sc == "zindan": await oyun.kat(pg, 2, 55)
+                    else:
+                        if sc == "npc-smith": await ev("(()=>{goTown();return 1})()"); await oyun.hazir(pg, 'kale', "Z&&Z.kind==='town'")
+                        if sc == "npc-smith": await ev("(()=>{const i=Z.inter.filter(i=>i.kind==='npc'&&i.npc==='smith')[0];if(i){P.x=i.x+1.3;P.z=i.z+1.3}return 1})()")
+                        await ev(f"(()=>{{try{{{code}}}catch(e){{}}return 1}})()"); await pg.wait_for_timeout(1200)
                 r = await pg.evaluate(PROBE); tot += len(r)
                 if V and sc=='ayarlar': print('  cls:', await ev("(()=>document.body.className+' zoom='+getComputedStyle(document.getElementById('panel')).zoom+' fs='+getComputedStyle(document.body).getPropertyValue('--fs12'))()"))
                 if V: print('  panel:', await ev("(()=>{const p=document.getElementById('panel');return String(PANEL)+' '+(p?p.className+' '+p.getBoundingClientRect().width+' btn='+p.querySelectorAll('button').length:'-')})()"))

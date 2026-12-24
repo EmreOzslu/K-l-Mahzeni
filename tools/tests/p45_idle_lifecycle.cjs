@@ -82,7 +82,7 @@ document.querySelector('#out').textContent=JSON.stringify(result);
 function run(old){
  const html='<!doctype html><meta charset="utf-8"><style>#xqt{position:absolute;top:100px;left:100px;width:100px;height:100px} #bark10{position:absolute;left:130px;top:120px;width:40px;height:20px;display:none} #lootlog{position:absolute;left:110px;top:140px;height:40px;width:90px} #ml17{position:absolute;left:150px;top:5px;width:180px;height:22px} .k17{display:inline-block;width:40px;height:18px}</style><div id="pBody"></div><div id="ml17"><span class="k17">X</span></div><button id="drwb10"></button><div id="xqt">Quest</div><div id="bark10">Bark</div><div id="lootlog">Loot</div><pre id="out">pending</pre><script>'+init+['126_cila.js','609_social_top.js','632_kare_olcum.js','1050_cihaz_raporu.js'].map(f=>source(f,old)).join('\n')+test+'</script>';
  const file=path.join(dir,old?'base.html':'candidate.html');fs.writeFileSync(file,html);
- const output=cp.execFileSync(chromium,['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--dump-dom','file://'+file],{encoding:'utf8',timeout:60000,stdio:['ignore','pipe','pipe']});
+ const output=cp.execFileSync(chromium,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--dump-dom','file://'+file],{encoding:'utf8',timeout:60000,stdio:['ignore','pipe','pipe']});
  const raw=output.match(/<pre id="out">(.*?)<\/pre>/s)?.[1];assert(raw,'browser output missing');const res=JSON.parse(raw.replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'));assert(!res.error,res.error);return res;
 }
 try{

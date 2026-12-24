@@ -74,6 +74,8 @@ const hemi=new THREE.HemisphereLight(0x4a546e,0x180c06,.6);scene.add(hemi);
 const dirL=new THREE.DirectionalLight(0x6fd0c8,.3);dirL.position.set(-6,12,3);scene.add(dirL);scene.add(dirL.target);
 const torch=new THREE.PointLight(0xffb070,1.3,11,1.6);scene.add(torch);
 const LP=[];for(let i=0;i<(LOW?2:MID?3:5);i++){const l=new THREE.PointLight(0xff9050,0,8.5,2);scene.add(l);LP.push(l);}
+/* 1075 · alan efektinin opaklığı: göze %30 daha saydam. Bloom'lu masaüstünde karışım doğrusal ışıkta olduğundan aynı sonuç ×0,5 ister (ölçüm: masaüstü 0,71, telefon 0,70). */
+const ALAN03=(LOW||MOBILE)?.7:.5;
 let composer=null,NEEDG=false;
 function setupComposer(){composer=null;if(LOW||MOBILE||!THREE.EffectComposer||!THREE.UnrealBloomPass)return;/* mobilde tam ekran bloom pus yapıyordu: doğrudan keskin render */
  try{composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));

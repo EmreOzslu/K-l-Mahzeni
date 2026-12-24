@@ -8,13 +8,15 @@ yazı tipi ve arka plana karşı kontrastı.
 Görünümler: dikey-mobil, android-yatay, masaustu · durumlar: kasaba, zindan, inv/set panelleri.
 Çıkış kodu: Cinzel'de ≤9 px metin varsa ya da (--kontrast ile) 3:1 altı metin varsa 1."""
 import asyncio, functools, http.server, os, socketserver, sys, threading, glob
+from lib import oyun
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
+s=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
 UA='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
-VIEWS=[('dikey-mobil',393,851,True,UA),('android-yatay',851,393,True,UA),('masaustu',1366,768,False,None)]
+# telefon dikeyi yok: 87_portrait.js oyunu orada kapatır, hud.py çevirme kartını denetler
+VIEWS=[('android-yatay',851,393,True,UA),('masaustu',1366,768,False,None)]
 A=sys.argv[1:]; KON='--kontrast' in A; V='-v' in A
 PAL=A[A.index('--palet')+1] if '--palet' in A else ''
 PROBE=r"""()=>{
@@ -41,13 +43,7 @@ async def main():
             ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob,user_agent=ua)
             pg=await ctx.new_page()
             await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-            await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(3500)
-            ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
-            clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#soft64,#hi64').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-            await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1200)
-            await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-            await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(4500); await ev(clean)
-            await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1800); await ev(clean)
+            ev=await oyun.gir(pg,f'http://127.0.0.1:{s.server_address[1]}/index.html',ciz=False)
             if os.environ.get('KM_OK0'): await ev("(()=>{try{SET.ok109=false;okApply109()}catch(e){}return 1})()")
             if PAL: await ev(f"(()=>{{try{{SET.cb109='{PAL}';okApply109()}}catch(e){{}}return 1}})()")
             rows=[]
@@ -57,7 +53,7 @@ async def main():
             await probe('kasaba')
             for k in ('inv','set'):
                 await ev(f"(()=>{{try{{openPanel('{k}')}}catch(e){{}}return 1}})()"); await probe(k); await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
-            await ev("(()=>{enterFloor(1,11);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean); await probe('zindan')
+            await oyun.kat(pg,1,11); await probe('zindan')
             if KON:
                 bad=[r for r in rows if r['cr']<4.5]; hard=[r for r in bad if r['cr']<3]
                 fail+=len(hard)

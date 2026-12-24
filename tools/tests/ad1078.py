@@ -4,8 +4,11 @@ python3 tools/tests/ad1078.py hepsi      bütün bölümler, üçer üçer paral
 python3 tools/tests/ad1078.py sim|kat|kale|ses|mob|en|kapali   tek bölüm (paralel koşulabilir)"""
 import sys
 from ad710_ortak import kos
-G = ("const git=async f=>{enterFloor(f,77+(window.__sd=(window.__sd||0)+1));for(let i=0;i<220&&!(Z.floor===f&&Z.kind==='dungeon');i++)await new Promise(r=>setTimeout(r,100));"
-     "BOON_OPEN=false;P.dead=false;P.lvl=60;calcStats();P.hp=ST.maxHp;await new Promise(r=>setTimeout(r,250));return Z};const W=ms=>new Promise(r=>setTimeout(r,ms));const C=CK1078;"
+G = ("const W=ms=>new Promise(r=>setTimeout(r,ms)),C=CK1078;"
+     "const bek=async(f,ad)=>{for(let i=0;i<600;i++){if(f())return;await W(50)}throw Error(ad)};"
+     "const git=async(f,seed)=>{await bek(()=>!HAZIR297.is(),'önceki kat kartı');HAZIR297.kur(null);const once=Z;enterFloor(f,seed??(77+(window.__sd=(window.__sd||0)+1)));"
+     "await bek(()=>Z!==once&&Z.floor===f&&Z.kind==='dungeon','yeni kat '+f);await bek(()=>!HAZIR297.is(),'kat kartı '+f);"
+     "BOON_OPEN=false;P.dead=false;P.lvl=60;calcStats();P.hp=ST.maxHp;await W(250);return Z};"
      "const yak=k=>Z.inter.find(i=>i.kind===k&&!i.used);const dug=()=>[...document.querySelectorAll('.iki719o')];"
      "const perde=async()=>{for(let i=0;i<450;i++){const e=document.getElementById('kmWellLoad297');if(!e||e.hidden)return 1;await W(100);}return 0};")
 def J(t, js): return t.pg.evaluate("s=>window.__ev(s)", "(async()=>{" + G + js + "})()")
@@ -29,11 +32,11 @@ const b=JSON.stringify(P.k1078).length;P.k1078=null;P.halk721=null;P.maxFloor=eM
 async def kat(t):
     r = await J(t, HAZIR + """const o={};
 let r=C.rec();r.b[2]=[1.8,1.8,1.4];let sof=0,alf=0;for(const f of [22,23,24,26,27,28]){await git(f);sof+=EKO1078.S.sofra.length;alf+=EKO1078.S.alfa?1:0;}o.sofra=sof;o.alfa=alf;
-r.b[2]=[.1,.1,.1];await git(22);const az=Z.enemies.length;r.b[2]=[2.1,1.2,1];await git(22);o.say=[az,Z.enemies.length];
+r.sk=22;r.b[2]=[.1,.1,.1];await git(22,876543);const az=Z.enemies.length,sd=Z.seed,ck=EKO1078.S.ck;r.b[2]=[2.1,1.2,1];await git(22,876543);o.say=[az,Z.enemies.length];o.density=[sd,Z.seed,ck,EKO1078.S.ek];
 await git(23);const b0=C.rec().b[2].slice(),L=Z.enemies.filter(e=>!e.dead&&!e.boss).slice(0,14);for(const e of L)try{killEnemy(e)}catch(x){o.kh=String(x)}o.nuf=[b0,C.rec().b[2].slice()].map(q=>q.map(v=>+v.toFixed(3)));return o""")
     print('  ekoloji:', r)
     t.ok(r['sofra'] > 0 and r['alfa'] > 0, f"altı katta {r['sofra']} sofra, {r['alfa']} alfa kuruldu")
-    t.ok(r['say'][1] > r['say'][0] * 1.25, f"tükenmiş katman {r['say'][0]}, taşan katman {r['say'][1]} düşman")
+    t.ok(r['say'][1] > r['say'][0] * 1.25 and r['density'][0] == r['density'][1] and r['density'][2] > 0 and r['density'][3] > 0, f"tükenmiş katman {r['say'][0]}, taşan katman {r['say'][1]} düşman")
     t.ok(sum(r['nuf'][1][:2]) < sum(r['nuf'][0][:2]) and 'kh' not in r, f"öldürmek nüfusu düşürüyor {r['nuf']}")
     r = await J(t, HAZIR + """const r=C.rec(),o={};EKP1078.rec();EKP1078.yolla(0,2);const e=r.ekp[0];e.d='kayip';e.f=24;e.s=5;const t0=P.gold;await git(24);const it=yak('ekip1078');o.var=!!it;if(!it)return o;o.uzak=Math.min(...Z.inter.filter(i=>i!==it&&!i.used).map(i=>Math.hypot(i.x-it.x,i.z-it.z)));it.act();o.once=r.ekp.length;const E=Z.enemies.filter(d=>!d.dead&&Math.hypot(d.x-it.x,d.z-it.z)<9);o.kus=E.length;for(const d of EKP1078.S.E)killEnemy(d);it.act();o.sonra=r.ekp.length;o.bag=r.bagU&&r.bagU[e.u];o.gold=P.gold>t0;return o""")
     t.ok(r.get('var') and r['once'] == 1 and r['kus'] >= 3 and r['sonra'] == 0 and r['bag'] and r['gold'] and r['uzak'] > 2, f'kuşatılmış ekip bulunuyor, çember temizlenince kurtuluyor {r}')

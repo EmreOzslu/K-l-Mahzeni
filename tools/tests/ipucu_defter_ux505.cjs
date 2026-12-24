@@ -3,14 +3,15 @@ const {readFileSync:r}=require('node:fs'), vm=require('node:vm'), assert=require
 const root=process.argv[2]||'.';
 const click=r(root+'/src/js/arayuz/10b_click.js','utf8');
 let cur='';
-const ctx={INP:{mouse:true,cx:10,cy:20},P:{x:0,z:0},MODE:'play',PANEL:null,Z:{enemies:[],inter:[]},CLK:{},HOVRING:{visible:true,position:{set(){}},scale:{setScalar(){}},material:{color:{setHex(){}}}},setCur:k=>cur=k,T:0};
+const ctx={INP:{mouse:true,cx:10,cy:20},P:{x:0,z:0},MODE:'play',PANEL:null,Z:{enemies:[],inter:[]},CLK:{},HOVRING:{visible:true,position:{set(){}},scale:{setScalar(){}},material:{color:{setHex(){}}}},setCur:k=>cur=k,T:0,hoverSurface10b:true,dist:()=>99/* imleç seçimi yok: yalnız kilitli hedef halkası */};
 vm.runInNewContext(click.slice(click.indexOf('function clearHoverClick()'),click.indexOf('let CURK=')),ctx);
-ctx.CLK={kind:'enemy',tgt:{x:1,z:1}};ctx.hoverUpdate(); assert.equal(ctx.HOVRING.visible,true);
+ctx.CLK={kind:'enemy',tgt:{x:1,z:1}};ctx.Z.enemies.push(ctx.CLK.tgt);ctx.hoverUpdate(); assert.equal(ctx.HOVRING.visible,true);
 ctx.PANEL='set';ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,false);assert.equal(cur,'');
 ctx.PANEL=null;ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,true);
 ctx.CLK.tgt.gone=true;ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,false);
 ctx.CLK.tgt.gone=false;ctx.P.dead=true;ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,false);
 ctx.P.dead=false;ctx.INP.cx=-1;ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,false);
+ctx.INP.cx=10;ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,true);ctx.Z.enemies.length=0;ctx.hoverUpdate();assert.equal(ctx.HOVRING.visible,false);/* sahneden çıkan hedefte halka kalmaz */
 const main=r(root+'/src/js/cekirdek/10_main.js','utf8');
 assert.match(main,/MODE!=='play'\)\{AIL283\?\.clear\(\);clearHoverClick\(\);\}/);
 assert.match(main,/!NET\.on&&\(panelOpen\(\)\|\|P\.dead\|\|BOON_OPEN\)\)\{dt=0;clearHoverClick\(\);\}/);

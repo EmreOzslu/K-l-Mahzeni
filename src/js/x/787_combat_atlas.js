@@ -109,11 +109,11 @@ const ATLAS787=(()=>{
   if(lastOwner!==P){lastOwner=P;opened=null;filters={element:'all',role:'all',state:'all'};}
   const owner=P,list=entries(frames);let known=0,filled=0;for(const x of list){if(x.ok)known++;if(x.slot>=0)filled++;}
   const root=el('details','atlas787'),head=el('summary','atlasHead787');
-  root.open=opened==null?!matchMedia('(pointer:coarse)').matches:opened;
+  root.open=opened==null?SET.atlas787===true:opened;/* 1076: önce masaüstünde hep açıktı, beceri seçimini ekran dışına itiyordu; açarsan açık kaldığı hatırlanır */
   const label=el('div','atlasLabel787');
   label.append(el('b','',T16('SAVAŞ ATLASI','COMBAT ATLAS')),el('small','',T16('Beceri keşfi ve hazırlık','Skill discovery & preparation')));
   const counts=el('div','atlasCounts787');counts.append(el('span','',known+'/'+list.length+' '+T16('açık','open')),el('span','',filled+'/5 '+T16('yuva','slots')));head.append(label,counts);root.append(head);
-  root.addEventListener('toggle',()=>{if(root.isConnected&&lastOwner===owner&&P===owner)opened=root.open;});
+  root.addEventListener('toggle',()=>{if(root.isConnected&&lastOwner===owner&&P===owner){opened=root.open;if((SET.atlas787===true)!==opened){SET.atlas787=opened;saveSet();}}});
   const intro=el('p','intro787',selected()?slotName(SKSEL)+T16(' seçili. Uygun bir beceriyi doğrudan bu yuvaya al.',' selected. Use an available skill in this slot.'):T16('Önce yukarıdan yuva seç; aşağıdan sınıfının tüm becerilerini karşılaştır.','Choose a slot above; compare all your class skills below.'));
   const controls=el('div','atlasFilters787'),all=T16('Tümü','All');
   controls.append(select('element',T16('Element','Element'),[['all',all],...Object.keys(names).map(k=>[k,one(names,k)])]),

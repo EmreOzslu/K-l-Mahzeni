@@ -51,7 +51,7 @@
   if(a<.015)discard;
   vec3 c=mix(vec3(.43,.035,.009),vec3(.99,.24,.024),smoothstep(.03,.55,heat));
   c=mix(c,vec3(1.,.84,.48),smoothstep(.42,.86,heat));
-  gl_FragColor=vec4(c,a*.83);
+  gl_FragColor=vec4(c,a*(burst<.5?.83:.83*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)}));/* 1075: patlama %30 saydam, uçan top aynı */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`;

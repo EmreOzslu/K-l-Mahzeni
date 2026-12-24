@@ -11,6 +11,7 @@ Hedef dinlenme duruşunda donar; yine de kumaş/iş canlandırması/dönen aktö
 örtüşme (IoU), bant profili; tolerans --ref'teki üç çekimden varlık başına (taban: boy %3, en %10, alan %8, bant profili 9 puan, IoU .80). Kaybolan/uçan parça, ölçek
 hatası, gömülen ayak bunlardan birini bozar. --ui yalnız arayüz, --beden yalnız siluetler."""
 import asyncio, functools, http.server, os, socketserver, sys, threading, glob
+from lib import oyun
 import numpy as np
 from PIL import Image
 from playwright.async_api import async_playwright
@@ -20,7 +21,7 @@ ESIK=float(os.environ.get('KM_ESIK','2.5'))
 REF='--ref' in sys.argv
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
+s=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
 UA='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
 VIEWS=[('android-yatay',851,393,True,UA),('masaustu',1366,768,False,None)]
 HIDE="""(()=>{let st=document.getElementById('gv');if(!st){st=document.createElement('style');st.id='gv';document.head.appendChild(st);}
@@ -43,21 +44,7 @@ async def main():
             ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob,user_agent=ua)
             pg=await ctx.new_page()
             await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');Math.random=(()=>{let x=12345;return()=>((x=(x*16807)%2147483647)/2147483647)})();")
-            await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html',timeout=180000); await pg.wait_for_timeout(3500)
-            ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
-            clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#soft64,#hi64').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-            await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1200)
-            await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-            await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(4500); await ev(clean)
-            # açılış (gemi 176, giriş 27) bitmeden çekilen kare paneli değil perdeyi ölçer: ikisi de iki yoklama üst üste kapalı olana dek bekle
-            kapali=0
-            for _ in range(60):
-                on=await ev("(()=>{let a=0;try{if(SHIP176.active){a=1;shipFinish176()}}catch(e){}try{if(IN27.on){a=1;end27()}}catch(e){}return a||[...document.querySelectorAll('button')].some(b=>/^(Skip opening|Açılışı geç)/.test(b.textContent)&&b.offsetParent)?1:0})()")
-                kapali=0 if on else kapali+1
-                if kapali>=2: break
-                await pg.wait_for_timeout(700)
-            # yükleme kartı (297/754) kapanmadan çekilen kare kasabayı değil kartı ölçer
-            await pg.wait_for_function("()=>{const k=document.querySelector('#kmWellLoad297');return !k||k.hidden}",timeout=120000)
+            ev=await oyun.gir(pg,f'http://127.0.0.1:{s.server_address[1]}/index.html',ciz=False); clean=oyun.TEMIZ   # tuval karşılaştırmada gizli: sahneyi çizmeye gerek yok
             await pg.wait_for_timeout(1800); await ev(clean)
             rows=[]
             async def shot(tag):
@@ -70,8 +57,7 @@ async def main():
             await shot('kasaba')
             for k in ('inv','set','skills','pas'):
                 await ev(f"(()=>{{try{{PTAB=null;openPanel('{k}')}}catch(e){{}}return 1}})()"); await shot('panel-'+k); await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
-            await ev("(()=>{enterFloor(1,11);return 1})()"); await pg.wait_for_timeout(1500)
-            await pg.wait_for_function("()=>{const k=document.querySelector('#kmWellLoad297');return !k||k.hidden}",timeout=90000); await pg.wait_for_timeout(3000); await ev(clean)  # yükleme kartı (754) işi bitince kalkar
+            await oyun.kat(pg,1,11); await pg.wait_for_timeout(1500); await ev(clean)
             await shot('zindan')
             for tag,v in rows:
                 if v is None: print(f"  {nm:14s} {tag:14s} referans kaydedildi"); continue

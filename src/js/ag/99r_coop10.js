@@ -25,7 +25,7 @@ XTICK.push(dt=>{if(!Z||!COOP10.list.length)return;const host=!(typeof guestNet==
   else if(o.k==='breach'){o.m.rotation.y+=dt*(o.on?6:1.2);o.m.scale.setScalar(o.on?1.4+Math.sin(T*8)*.1:1);if(!o.on||!host)continue;o.t-=dt;o.sp-=dt;
    if(o.sp<=0){o.sp=1.1;for(let i=0;i<2;i++){const e=coopMob10(Z,o.x,o.y,['shade','wraith','fiend']);if(e)e.br10=o;}}
    if(o.t<=0){o.done=true;o.on=false;o.g.visible=false;coopMsg10('◈ Yarık kapandı · '+o.kills+' gölge','#c890ff');coopReward10(o.x,o.y,1+o.kills/12);}}}});
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&e.br10)e.br10.kills++;}catch(x){}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* elit pusu: iki seçkin gizlice bekler; biri 6 birim içine girince birlikte saldırır */
 EV.ambush10=function(z,x,y){const es=[];for(let i=0;i<2;i++){const fp=freeSpot(z,x+(i?1.6:-1.6),y);const e=spawnEnemy(z,pick(ACTS[z.act].mobs),fp.x,fp.z,2,{});if(e){e.aggro=false;e.amb10=1;e.spd0=e.spd;e.spd=0;es.push(e);}}COOP10.list.push({k:'ambush',z,x,y,es,done:false});};
 /* etkinlik zarı: katta %22 (partide %50) bir co-op etkinliği */

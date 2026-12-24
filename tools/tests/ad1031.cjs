@@ -1,6 +1,6 @@
 /* 1031 · V10-B5: 50. kat patronunun dövüş saati. node tools/tests/ad1031.cjs [kök] */
 (async()=>{const S=await require('./sahne766.cjs').bas(process.argv[2]);let bad=0;
- const ok=(a,b,n)=>{if(!b)bad++;console.log((b?'✔ ':'✘ ')+a+(n!==undefined?' · '+n:''));},ev=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())')),bekle=ms=>S.kos(ms);
+ const ok=(a,b,n)=>{if(!b)bad++;console.log((b?'✔ ':'✘ ')+a+(n!==undefined?' · '+n:''));},ev=s=>JSON.parse(S.ev('JSON.stringify((()=>{'+s+'})())')),bekle=async ms=>{for(let t=0;t<ms;t+=300){ev('P.ifr=9;return 1');await S.kos(Math.min(300,ms-t));}};/* oyuncu ölürse patron saati durur; ölçülen oyuncunun dayanması değil */
  const gir=async f=>{ev("P.lvl=43;calcStats();P.hp=ST.maxHp;return 1");await S.kat(f,5);ev("const p=Z.arena||Z.start;P.x=p.x+3;P.z=p.z;return 1");await bekle(4000);},PT="const e=Z.enemies.find(e=>e.boss);",
   VUR="P.x=e.x+3;P.z=e.z;P.hp=ST.maxHp;const s=skillInst(P.load[0]);";
  ok('saat açık',ev('return PAT1031.AK'));

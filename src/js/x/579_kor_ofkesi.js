@@ -41,6 +41,9 @@ const KOR579=(()=>{
  }
  const active=()=>MODE==='play'&&!!P&&!P.dead&&Z?.kind==='dungeon'&&(P.cls==='sovalye'||P.cls==='cadi');
  const rage=()=>P?.cls==='sovalye'&&P.buff?.nara>0&&!P.dead;
+ /* 1078: güç bitince kılıç meşale olarak yanmayı sürdürür; alev namlunun dibine çekilir ki gücün bittiği görülsün */
+ const lit=()=>rage()||P?.cls==='sovalye'&&P.buff?.mesale>0&&!P.dead;
+ const KAT=SKILLS.s_nara.p.kat;
  const effects=()=>!SET.nf12&&FX13.on&&fxLv110()>0&&VURUS428.lv()>0;
  const quiet=()=>KOR182.reduce.matches||SET.shake===false;
  const sound=()=>SET.sound&&AU.ctx?.state==='running';
@@ -51,8 +54,8 @@ const KOR579=(()=>{
   if(!s?.atk||!s.pk||!book[s.key]||s.cosm||!rage()||s.kor579)return s;
   const p=s.pk,base=(p.phys||0)+(p.cold||0)+(p.fire||0)+(p.light||0);
   if(base>0){
-   p.fire=(p.fire||0)+base*(3/1.3-1);
-   s.total=base*3/1.3;
+   p.fire=(p.fire||0)+base*(KAT/1.3-1);
+   s.total=base*KAT/1.3;
    s.ign=Math.max(s.ign||0,.72);s.kor579=true;
   }
   return s;
@@ -299,7 +302,7 @@ const KOR579=(()=>{
  function blade(r,sample){
   if(focus?.parent||cast&&P?.cls==='cadi')charge(r);
   restore();
-  if(!active()||!rage()||!r||r!==P.rig||!r.weapon?.visible||r.weapon.parent!==r.handR||r.kgw||P.riding){hide();return;}
+  if(!active()||!lit()||!r||r!==P.rig||!r.weapon?.visible||r.weapon.parent!==r.handR||r.kgw||P.riding){hide();return;}
   if(!effects()){hide();return;}
   const w=r.weapon,u=cast?.id==='s_nara'?phase():-1;
   const lift=u>0&&!quiet()?smooth(u/.34)*smooth((1-u)/.23):0;
@@ -320,15 +323,16 @@ const KOR579=(()=>{
   const f=flame.material.uniforms,calm=quiet();
   f.clock.value=calm?0:T;
   f.power.value=calm?0:Math.max(lift,1-clamp((T-lastHit)/.22,0,1));
-  f.front.value=u>=0?smooth((u-.05)/.54):1;
+  const hot=rage(),want=u>=0?smooth((u-.05)/.54):hot?1:.42;
+  f.front.value=u>=0||hot?want:Math.max(want,f.front.value-.03);
   if(lift>.97&&!calm&&!cast.flared){
    cast.flared=true;
    plume(cast.row,tip.x,tip.y-.23,tip.z,P.face,true,false);
   }
   if(T>=nextFire){
-   nextFire=T+(LOW?.115:.054);
+   nextFire=T+(LOW?.115:.054)*(hot?1:2);
    if(!calm){
-    for(let j=0;j<(LOW?2:5);j++){
+    for(let j=0;j<(LOW||!hot?2:5);j++){
      const v=(j+.5)/5,a=13*T+j*2.4;
      dir.lerpVectors(startPoint,tip,((v+T*.62)%1)*f.front.value);
      PA.emit(dir.x,dir.y,dir.z,.32*Math.sin(a),1.03+v,.32*Math.cos(a),.23+.12*v,.086+.044*v,j%2?gold:orange,-1.8,1,-.94);
@@ -342,13 +346,13 @@ const KOR579=(()=>{
    cast=null;nextSound=nextFire=lastHit=nextFx=nextDebris=-1;
    if(focus?.parent)focus.removeFromParent();
   }
-  if(!active()||!rage()){
+  if(!active()||!lit()){
    if(flame?.parent||tilted)hide();
    crackle=-1;return;
   }
   if(T>=crackle&&sound()){
    crackle=T+.54+.11*Math.sin(T*7);
-   nz(.73,285,.061,.78,149,'lowpass');nz(.056,2300,.026,1.8,900,'bandpass',.12);
+   nz(.73,285,rage()?.061:.03,.78,149,'lowpass');if(rage())nz(.056,2300,.026,1.8,900,'bandpass',.12);
   }
  }
  ON.add('preHit',measure,-90,'kor579');

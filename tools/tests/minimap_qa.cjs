@@ -6,6 +6,7 @@ function run(f){
  const trace=[];let hypot=0;const dist=(x,z,a,b)=>(hypot++,Math.hypot(x-a,z-b));
  const P={x:61.5,z:61.5,face:0},cam={zoom:1},Z={act:1,W:128,H:128,grid:new Uint8Array(16384).fill(1),seen:new Uint8Array(16384).fill(1),enemies:[],inter:[{x:61,z:61,kind:'portal'}]};
  const ctx=new Proxy({createRadialGradient:()=>({addColorStop(){}})},{get(t,k){return t[k]||((...v)=>trace.push([k,...v]));},set(t,k,v){if(k!=='fillStyle'||typeof v==='string')trace.push([k,v]);return true;}});
+ const document={createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>t[k]||(()=>({addColorStop(){}})),set:(t,k,v)=>(t[k]=v,true)})})};
  const $=()=>({getContext:()=>ctx}),mmParty=()=>{},mmX=()=>{};
  `+source+`
  for(let i=0;i<280;i++)Z.enemies.push({x:2+(i*29)%125,z:2+(i*43)%125,dead:i%13===0,rar:i%4});

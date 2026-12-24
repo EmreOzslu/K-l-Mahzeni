@@ -28,7 +28,7 @@
 
 **Model** · `assets/sabah830/dipteki_kaynak.py` (bpy) → `dipteki_bas.bin`, `dipteki_el.bin`. Yayında görünmesi için `ops/cloudflare/beta.assets` listesindeler.
 
-**Test** · `python3 tools/tests/sabah830_web.py index.html qa_out --sahne=kat|savas|patron|arena|ucurma|dipteki|olum|kuyu|kirilim|hiz --kat=N`. CI: `.github/workflows/sabah830.yml`, liste `tools/tests/sabah830.json`.
+**Test** · `python3 tools/tests/sabah830_web.py index.html qa_out --sahne=kat|savas|patron|arena|ucurma|dipteki|olum|kuyu|kirilim|hiz --kat=N`. CI: `.github/workflows/sabah830.yml` (dal bitti, iş akışı kaldırıldı; gerekirse git geçmişinde), liste `tools/tests/sabah830.json`.
 
 **Yük** · Yazılım çizicide, aynı koşucuda (`--sahne=ab`, `kirilim`). Paketin toplam bedeli kat 4'te yaklaşık %10, en pahalı parça vitraylı cepheler. Patron arenası çit malzemesi ucuzlayınca 4011 ms'den 3018 ms'ye indi. Kare yöneticisi 45 ms karelerde yaklaşık 2 saniyede bu katmanları kapatıyor, 60 kareye dönünce 25-30 saniyede geri açıyor (`--sahne=yonetici`); kata girişte ilk 6,5 saniye ısınma payı var.
 

@@ -15,7 +15,7 @@ const YARIK460=(()=>{
   float elapsed=age460-vPulse460.x;
   float a=smoothstep(-.005,.018,elapsed)*(1.-smoothstep(vPulse460.z*.27,vPulse460.z,elapsed))*vPulse460.y;
   if(a<.006)discard;
-  gl_FragColor=vec4(vInk460,a);
+  gl_FragColor=vec4(vInk460,a*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)});/* 1075 */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`;

@@ -1,0 +1,16 @@
+/* 1076 · üstüne gelince açıklama kartı */
+#ip1076{position:fixed;left:0;top:0;z-index:88;width:max-content;max-width:min(290px,calc(100vw - 16px));padding:10px 12px 11px;box-sizing:border-box;pointer-events:none;opacity:0;visibility:hidden;
+ background:linear-gradient(#17110cf5,#0e0a07f8);border:1px solid #6b5333;border-radius:6px;box-shadow:0 10px 26px #000b,inset 0 1px #f0d9b014;color:#d9ccb4;font:500 13.5px/1.42 Alegreya Sans,Inter,sans-serif;text-align:left;transition:opacity .12s,visibility .12s}
+#ip1076.on{opacity:1;visibility:visible}
+#ip1076 header{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
+#ip1076 header b{font-size:16px;line-height:1.15;font-weight:700}
+#ip1076 header small{font-size:12px;color:#a5967e}
+#ip1076 kbd{margin-left:auto;font:600 11px/1 Inter,sans-serif;color:#e8d6b4;border:1px solid #6b5333;border-radius:3px;padding:3px 5px;background:#241a11}
+#ip1076 .c{display:flex;flex-wrap:wrap;gap:3px 14px;margin:0 0 6px;font-size:12.5px;color:#a5967e}
+#ip1076 .c b{color:#f3e6cb;font-weight:700;font-variant-numeric:tabular-nums}
+#ip1076 p{margin:0}
+#ip1076 em{display:block;margin-top:7px;font-style:normal;font-weight:700;color:#ff9a78}
+#ip1076 s{display:block;height:2px;margin:9px auto 0;width:22px;background:#6b5333;border-radius:2px}
+#ip1076 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:9px 0 0;padding-top:8px;border-top:1px solid #6b533366;font-size:12.5px;line-height:1.35}
+#ip1076 dt{color:#a5967e}#ip1076 dd{margin:0;color:#e6dac2}#ip1076 dd i{font-style:normal}
+@media (prefers-reduced-motion:reduce){#ip1076{transition:none}}

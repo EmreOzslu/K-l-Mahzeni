@@ -1,4 +1,5 @@
 import {brorestTitle} from './account/brorest-title.mjs';
+import {splitPage} from './split-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -61,8 +62,13 @@ execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output])
 const html=brorestTitle(fs.readFileSync(output,'utf8'));
 if(!html.includes('KM_PRIVATE_SAVE_BOOTSTRAP')||html.includes('d2v1:')||!html.includes('</body>'))throw Error('Wrong private game artifact');
 fs.copyFileSync(path.join(ops,'km-version.js'),path.join(candidate,'km-version.js'));
-fs.writeFileSync(output,compact(html).replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
+// Code and styles leave the page: a returning player downloads them again only when their content changes.
+const page=splitPage(compact(html));
+if(![...page.files.keys()].some(n=>n.endsWith('.js'))||page.files.size>8)throw Error('Unexpected page split');
+for(const [name,text] of page.files)fs.writeFileSync(path.join(candidate,name),text);
+fs.writeFileSync(output,page.html.replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
 fs.writeFileSync(path.join(candidate,'version.json'),JSON.stringify({release})+'\n');
+console.log('Page',page.html.length,'+',[...page.files].map(([n,t])=>n+' '+t.length).join(', '));
 console.log('Verified private asset set:',list.length);
 
 

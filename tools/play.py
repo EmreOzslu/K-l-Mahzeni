@@ -5,11 +5,12 @@
   → kasabaya dönüş → kayıt localStorage'da → sayfa hatası 0, konsol hatası (ağ hariç) 0.
 Kullanım: python3 tools/play.py [-v]   Çıkış kodu: kural bozulursa 1. Süre ≈ 2–3 dk (yazılım çizici)."""
 import asyncio, functools, glob, http.server, json, os, socketserver, sys, threading
+from lib import oyun
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
+srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 NETERR = ('WebSocket', 'net::', 'Failed to load resource', 'mqtt', 'firebase', 'ERR_')
 
@@ -24,17 +25,9 @@ async def main():
         pg.on('pageerror', lambda e: errs.append('PAGE ' + str(e)[:200]))
         pg.on('console', lambda m: errs.append('CON ' + m.text[:200]) if m.type == 'error' and not any(k in m.text for k in NETERR) else None)
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-        await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html'); await pg.wait_for_timeout(4000)
-        ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
-        clean = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-        await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
-        await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'Bot')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
-        # V8-04: yeni karakter gemi açılışıyla (MODE ship176) ve giriş rehberiyle başlar; bot oynanışı dener, sinematiği geçer
-        await ev("(()=>{try{if(MODE==='ship176'&&typeof shipFinish176==='function')shipFinish176();}catch(e){}return 1})()"); await pg.wait_for_timeout(2500); await ev(clean)
-        await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)
+        ev = await oyun.gir(pg, f'http://127.0.0.1:{srv.server_address[1]}/index.html', ad='Bot', ciz=False); clean = oyun.TEMIZ
         ok(await ev("MODE==='play'&&!!P"), 'oyun başladı')
-        await ev("(()=>{enterFloor(1,1);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean)
+        await oyun.kat(pg, 1, 1)
         ok(await ev("inDungeon()"), 'zindana girildi')
         x0 = json.loads(await ev("JSON.stringify({xp:P.xp,lvl:P.lvl,k:P.kills||0})"))
         await ev("(()=>{try{closePanel()}catch(e){};const ks=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,4);for(let i=0;i<12;i++){const a=i*.52,r=2+(i%3);spawnEnemy(Z,ks[i%ks.length],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,0);}return Z.enemies.length})()")

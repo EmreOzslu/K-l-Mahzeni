@@ -59,7 +59,8 @@ async def f(t):
         i = await t.fn("P.load[1]='s_nara';P.cds={};return 1"); await t.bekle(500); await yaz(t, 'karanlik')
         await t.pg.keyboard.down('Digit1'); await t.bekle(120); await t.pg.keyboard.up('Digit1'); await t.bekle(2600); await yaz(t, 'yanan')
         A(await t.ev("P.buff.nara>0&&MES999.yanan()"), 'Köz Öfkesi yanan kılıcı meşale yaptı')
-        await t.fn("P.buff.nara=.05;return 1"); await t.bekle(2000); A(await t.ev("MES999.S.k<.1"), 'öfke bitince ışık çekilir'); await isik(t)
+        await t.fn("P.buff.nara=.05;return 1"); await t.bekle(600); A(await t.ev("!(P.buff.nara>0)&&MES999.yanan()"), 'güç bitince kılıç meşale kalır')
+        await t.fn("P.buff.mesale=.05;return 1"); await t.bekle(2000); A(await t.ev("MES999.S.k<.1"), 'öfke bitince ışık çekilir'); await isik(t)
 async def g(t):
     global A
     A = t.ok; await f(t)

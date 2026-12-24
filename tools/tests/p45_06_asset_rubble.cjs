@@ -3,7 +3,7 @@
    KM_CHROMIUM required. No live network or real account data. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),base=process.env.BASE_ROOT||null,sha='68351ef218465d3f5251c1ee5ff489553d7b07dc',file='src/js/dunya/30_tex.js';
-const read=(r,p)=>r?fs.readFileSync(path.join(r,p),'utf8'):require('node:child_process').execFileSync('git',['show',sha+':'+p],{cwd:root,encoding:'utf8'});
+const read=(r,p)=>r?fs.readFileSync(path.join(r,p),'utf8'):require('node:child_process').execFileSync('git',['show',sha+':'+p],{cwd:root,encoding:'utf8',maxBuffer:1e8});
 const original=read(base,file),candidate=read(root,file),hash2=read(base,'src/js/cekirdek/01_util.js').match(/function hash2\(x,y,s\)\{[^\n]+/)[0],chrome=process.env.KM_CHROMIUM;
 assert(chrome,'KM_CHROMIUM required');
 const counted=s=>s.includes('for(const[x,y]of spots){')?s.replace('for(const[x,y]of spots){','for(const[x,y]of spots){C.outer++;'):s.replace('for(let j=0;j<spots.length&&k<n;j++){','for(let j=0;j<spots.length&&k<n;j++){C.outer++;');

@@ -68,7 +68,7 @@ function parAdd25(f){if(!P||!P.par25)return;const p=P.par25;for(const [k,,,N] of
 /* mod anahtarları gatherStats'a girer (eşyalarla aynı yol); allP yalnız calcStats'ta ST.more.all çarpanı */
 {const _g=gatherStats;gatherStats=function(){const s=_g.apply(this,arguments);try{parAdd25((k,v)=>{if(k!=='allP')s[k]=(s[k]||0)+v;});}catch(e){}return s;};}
 function parStats25(){let m=1;parAdd25((k,v)=>{if(k==='allP')m*=1+v/100;});if(m!==1)ST.more.all*=m;}
-{const _kE=killEnemy;killEnemy=function(e,s,info){const was=e&&e.dead;_kE.apply(this,arguments);try{if(!e||was||!(e.rar>=1||e.elite||e.boss)||!P.par25)return;for(const k in P.par25.g)if(P.par25.g[k])P.par25.gx[k]=(P.par25.gx[k]||0)+(e.boss?5:1);}catch(x){}};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* ---------- G3 Güç Kodeksi: eşsizi sökünce etkisi kopyalanır ---------- */
 {const _sv=salvage;salvage=function(it){try{const k=it&&uEffOf(it);if(k&&UEFF[k]){p25();if(!P.asp25.includes(k)){P.asp25.push(k);msg('✦ Güç Kodeksi: '+(UEFF[k].d||k).slice(0,60));}}}catch(e){}return _sv.apply(this,arguments);};}
 {const _u=uEffOf;uEffOf=function(it){if(it&&it.asp25&&it.rar!==4&&UEFF[it.asp25])return it.asp25;return _u.apply(this,arguments);};}

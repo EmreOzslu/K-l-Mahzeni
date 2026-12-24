@@ -34,7 +34,7 @@ function make(o={}){
   function setHTML(){return '<div class="list"></div>';}`,ctx);
  vm.runInContext(s584,ctx);vm.runInContext(s590,ctx);
  return{ctx,vib,nat,ids,winL,timers,tick:ms=>{clock+=ms;},run:c=>vm.runInContext(c,ctx),H:vm.runInContext('HIS590',ctx),
-  down:(b,x=50,y=50)=>{for(const f of winL.pointerdown||[])f({target:{closest:q=>b},clientX:x,clientY:y,pointerId:1,stopPropagation(){},preventDefault(){}});}};
+  down:(b,x=50,y=50)=>{for(const f of winL.pointerdown||[])f({target:{closest:q=>b},clientX:x,clientY:y,pointerId:1,pointerType:'touch',stopPropagation(){},preventDefault(){}});}};
 }
 const total=p=>Array.isArray(p)?p.filter((_,i)=>i%2===0).reduce((a,b)=>a+b,0):p;
 let n=0;const ok=(name,f)=>{f();n++;console.log('✓',name);};
@@ -60,7 +60,8 @@ ok('panel açıkken savaş titreşimi susar, arka planda hepsi susar (12)',()=>{
 ok('kumanda bağlıyken telefon susar, kumanda rumble yolu korunur (40)',()=>{const T=make();T.run('pad={}');T.H.play('agir');assert.equal(T.vib.length,0);});
 ok('pil %15 altı ve şarjda değilse güç yarıya iner (13)',()=>{const a=make(),b=make();b.H.S.bat={level:.1,charging:false};a.H.play('orta');b.H.play('orta');assert.ok(total(b.vib[0])<total(a.vib[0]));});
 ok('APK: yerel tık kullanılır, tarayıcı vibrate çağrılmaz (16)',()=>{const T=make({apk:1});T.H.play('basari');assert.equal(T.vib.length,0);assert.equal(T.nat[0][0],'c');for(const f of T.timers)f();assert.equal(T.nat.length,3);assert.equal(T.nat[2][0],'h');});
-ok('APK: eski 7 ms tuş titreşimi yerel tıka döner (18)',()=>{const T=make({apk:1});T.down(T.ids.s1);assert.ok(T.nat.length>=1);});
+ok('APK: beceri tuşu basınca değil, beceri gerçekten çıkınca yerel tık verir (18, 607)',()=>{const T=make({apk:1});T.down(T.ids.s1);assert.equal(T.nat.length,0);
+ T.run("ON.emit('skill',1)");assert.equal(T.nat.length,1);assert.notEqual(T.nat[0][0],'old');T.run("ON.emit('skill',2)");assert.equal(T.nat.length,1);});
 ok('APK motorsuz cihaz: ayar desteksiz der',()=>{const T=make({apk:2});assert.match(T.run('setHTML()'),/desteklemiyor/);});
 ok('iPhone (Vibration API yok): sessiz düşer ve ayar söyler (14)',()=>{const T=make({vib:false});assert.equal(T.H.play('tus'),false);assert.match(T.run('setHTML()'),/desteklemiyor/);});
 ok('ayar bloğu: 584 titreşim satırı taşındı, 6 kademe ve Dene düğmeleri (9, 11)',()=>{const T=make();const h=T.run('setHTML()');assert.equal((h.match(/Titreşim gücü/g)||[]).length,1);
@@ -75,8 +76,8 @@ ok('basılma halkası (19)',()=>{const T=make();T.down(T.ids.s0);assert.equal(T.
 ok('iksir: içilince onay, boşsa ret ve sallanma (24)',()=>{const T=make();T.run('flask(0)');assert.equal(T.H.S.last,'onay');T.tick(500);T.down(T.ids.f1);T.run('P.fl[1]=0;flask(1)');assert.equal(T.H.S.last,'ret');assert.equal(T.ids.f1.anims,1);});
 ok('seviye atlama başarı deseni, eski 450 ms vızıltı yok (36)',()=>{const T=make();T.run('levelUpFx()');assert.equal(T.vib.length,1);assert.equal(T.H.S.last,'basari');});
 ok('ölüm deseni (38) ve tehlike görsel eşi (15)',()=>{const T=make();T.run("P.dead=true;ON.emit('die')");for(const f of T.timers)f();assert.equal(T.H.S.last,'olum');assert.ok(T.ids.ed590.anims>=1);});
-ok('ağır saldırı uyarısı 7 m içinde (39)',()=>{const T=make();T.ctx.document.body.classList.add('cbt67');T.run("var ENS=[{x:3,z:0,act:'e40_heavy'}];P.x=0;P.z=0");T.H.telTick();assert.equal(T.H.S.last,'uyari');
- const T2=make();T2.ctx.document.body.classList.add('cbt67');T2.run("var ENS=[{x:30,z:0,act:'e40_heavy'}];P.x=0;P.z=0");T2.H.telTick();assert.equal(T2.vib.length,0);});
+ok('ağır saldırı uyarısı 7 m içinde (39)',()=>{const T=make();T.ctx.document.body.classList.add('cbt67');T.run("var Z={enemies:[{x:3,z:0,act:'e40_heavy'}]};P.x=0;P.z=0");T.H.telTick();assert.equal(T.H.S.last,'uyari');
+ const T2=make();T2.ctx.document.body.classList.add('cbt67');T2.run("var Z={enemies:[{x:30,z:0,act:'e40_heavy'}]};P.x=0;P.z=0");T2.H.telTick();assert.equal(T2.vib.length,0);});
 ok('bekleme sayısı 3 sn ve üstünde, yalnız değişince yazılır (33)',()=>{const T=make();T.run('P.cds.b=4.2');T.H.cdTick();const e=T.ids.s1.children[0];assert.equal(e.textContent,'5');e.textContent='x';T.H.cdTick();assert.equal(e.textContent,'x');T.run('P.cds.b=2');T.H.cdTick();assert.equal(e.textContent,'');});
 ok('düşük canda iksir nabzı (34)',()=>{const T=make();T.run('P.hp=20');T.H.hpTick();assert.ok(T.ctx.document.body.classList.contains('pot590'));T.run('P.fl[0]=0');T.H.hpTick();assert.ok(!T.ctx.document.body.classList.contains('pot590'));});
 ok('584 ana anahtarı kapalıyken 590 etkisiz',()=>{const T=make();T.run('SET.mr584=false');T.ctx.navigator.vibrate(30);assert.deepEqual(T.vib,[30]);assert.equal(T.H.play('tus'),false);assert.doesNotMatch(T.run('setHTML()'),/Titreşim ve tuş hissi/);});
