@@ -17,7 +17,7 @@ Yalnız bir üst kattan yürüyerek inerken. İlk inişte ve türü hiç görmem
 
 **Kayıt.** `ara940` (tür başına sayaç), `ip941`, `ip944` kaydedilmez. Eski kayıt etkilenmez.
 
-**Sınama.** `node tools/tests/ara940/ara940.cjs` dördünü de tarayıcısız gerçek oyunda baştan sona oynatır (plan, kafes, coken, cokendur, cokenplan, zifiri, vagon). Görüntü: `.github/workflows/ara940.yml` + `tools/tests/ara940/goz.json`.
+**Sınama.** `node tools/tests/ara940/ara940.cjs` dördünü de tarayıcısız gerçek oyunda baştan sona oynatır (plan, kafes, coken, cokendur, cokenplan, zifiri, vagon). Görüntü: `.github/workflows/ara940.yml` (dal bitti, iş akışı kaldırıldı; gerekirse git geçmişinde) + `tools/tests/ara940/goz.json`.
 
 **Eski dosyaya dokunan tek satır.** 297'de `HAZIR297.kuy`: aynı yükleme kartını kendi bölgesiyle açar.
 

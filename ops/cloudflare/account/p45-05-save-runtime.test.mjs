@@ -20,7 +20,7 @@ function workerHarness(src){
   'for(const item of measureFlat([...next.inv,...next.stash,...Object.values(next.eq||{})]))');
  const context=vm.createContext({URL,Response,TextDecoder,TextEncoder,Uint8Array:countedBytes,
   measureFlat(a){metrics.flattenReferences+=a.length;return a;}});
- vm.runInContext(src.replaceAll('export async function ','async function ').replaceAll('export function ','function ')
+ vm.runInContext((src.includes("from './cache-policy.mjs'")?freshSource('cache-policy.mjs').replaceAll('export function ','function ')+'\n'+src.replace(/^import .*cache-policy\.mjs';\n/m,''):src).replaceAll('export async function ','async function ').replaceAll('export function ','function ')
    .replace('export default createSavesWorker();',''),context);
  const worker=vm.runInContext('createSavesWorker(async req=>({sub:req.headers.get("x-fixture-account")}))',context);
  const seals=vm.runInContext('validSeals',context);

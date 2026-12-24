@@ -40,7 +40,7 @@ let n=0;
 {
  const n0=(opts={})=>Object.assign({hidden:false,classList:{contains:()=>false},getClientRects:()=>[1],style:{}},opts);
  const b=n0(),button=n0(),d=n0({querySelectorAll:()=>[button]});
- let t;const c=vm.createContext({BOON_OPEN:true,MODE:'play',document:{hidden:false},getComputedStyle:e=>e.style,$:k=>k==='#boonO'?b:d,setInterval:f=>{t=f;}});
+ let t;const c=vm.createContext({BOON_OPEN:true,MODE:'play',document:{hidden:false,querySelectorAll:()=>[]},getComputedStyle:e=>e.style,$:k=>k==='#boonO'?b:d,setInterval:f=>{t=f;}});
  vm.runInContext(part(read('src/js/paket/99e_fix10.js'),'function boonChoiceVisible10','/* menü ve kale müziği'),c);
  t();assert.equal(c.BOON_OPEN,true);n++;
  b.hidden=true;t();assert.equal(c.BOON_OPEN,true);n++;

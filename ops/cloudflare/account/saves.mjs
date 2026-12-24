@@ -1,3 +1,4 @@
+import {cacheControl,cacheVary} from './cache-policy.mjs';
 const dec=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const td=new TextDecoder(), enc=new TextEncoder();
 const unpack=s=>JSON.parse(td.decode(dec(s)));
@@ -97,7 +98,7 @@ export function createSavesWorker(identify=identity){return {async fetch(req,env
  const user=await identify(req,env);if(!user)return response({error:'unauthenticated'},401);
  if(url.pathname==='/api/account'&&req.method==='GET')return response({email:user.email,isAdmin:user.isAdmin,accountId:user.sub});
  const m=/^\/api\/saves\/(0|[1-9]|1[0-5])$/.exec(url.pathname);
- if(!m){if(url.pathname.startsWith('/api/'))return response({error:'not_found'},404); const r=await env.ASSETS.fetch(req);const h=new Headers(r.headers);h.set('Cache-Control','private, no-store');return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});}
+ if(!m){if(url.pathname.startsWith('/api/'))return response({error:'not_found'},404); const r=await env.ASSETS.fetch(req);const h=new Headers(r.headers);const policy=cacheControl(url.pathname,r.status);h.set('Cache-Control',policy);if(policy==='private, no-cache')cacheVary(h);return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});}
  const slot=Number(m[1]),db=env.SAVES;
  if(!db)return response({error:'unavailable'},503);
  try{

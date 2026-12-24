@@ -59,7 +59,7 @@
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 28 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
-| `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
+| `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 46 |
 | `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
 | `20_mid.js` | BÖLÜM ORTASI MUHAFIZI (25. kat) + 25 sonrası zorluk rampası | 5 |
 | `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 21 |
@@ -161,7 +161,7 @@
 | `99o_gfx10.js` | 1.0.7+ · Grafik: zemin/duvar/PBR dokularında 8× anizotropik filtre; Yüksek profilde bloom yoluna FXAA kenar yumuşatma | 3 |
 | `99p_sfx10.js` | 1.0.7+ · Yeni sesler (WebAudio sentezi, dosya gerektirmez): yay çekişi/bırakışı, arbalet kurma, görev al/teslim, kapı, köpek, kuzgun, at, toplanma, çekmece | 2 |
 | `99q_netfx10.js` | 1.0.7+ · Online görünürlük: şarj pozu ('ch' alanı) ve nihai beceri efekti ('sa10' paketi) uzak oyunculara gider (yalnız görsel) | 3 |
-| `99r_coop10.js` | 1.0.7+ · Co-op etkinlikleri: Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); | 6 |
+| `99r_coop10.js` | 1.0.7+ · Co-op etkinlikleri: Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); | 5 |
 | `99s_mig10.js` | 1.0.7+ · Oda sahibi göçü: oda sahibi ayrılıp geri gelmezse en küçük oyuncu numaralı konuk aynı oda koduyla odayı devralır, diğerleri ona bağlanır. | 1 |
 | `99t_world10.js` | 1.0.7+ · Açık dünya: Kül Kalesi'nden 4 yöne çıkış (her yön ayrı seed + bölge paleti) ve her açık dünyada Büyük Mahzen girişi | 2 |
 | `99u_train10.js` | 1.0.7+ · Antrenman alanı: 3 kukla (tek hedef, 4'lü grup, zırhlı patron) + canlı 5 sn DPS sayacı. Kaledeki "Talim Alanı" taşından girilir, kale portalıyla çıkılır | 4 |
@@ -575,7 +575,7 @@
 | `x/458_buz_halkasi.js` | 458 · Buz Halkası'nın alçak kırağı dalgası ve doğrulanmış donma işareti. | 3 |
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
-| `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 3 |
+| `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 4 |
 | `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 9 |
 | `x/466_cadi_agirlik.js` | 466 · Fırtına Cadısı: büyüyü taşıyan bacaklar. | 5 |
 | `x/467_sovalye_garda_gecis.js` | 467 · Ezici Darbe ve Deprem: alt gövdeyi tek karede bekleme pozuna kapatma. | 1 |
@@ -782,7 +782,7 @@
 | `x/781_damga.js` | 781 · Damga seti: oyunun tek ikon dili. Kural: eldeki şey boyalıdır (assets/ic12), eylem ve sayı damgadır. | 16 |
 | `x/782_kasif.js` | Kâşif defteri · keşif yalnız o oturum ve bölge içindir. | 24 |
 | `x/786_forge_appraisal.js` | 786 · Demirci gözü: yalnız tanımlanan eşyanın ÖZELLİKLERİNİ taban işçilik aralığına karşı gösterir. | 8 |
-| `x/787_combat_atlas.js` | 787 · Savaş Atlası: sınıfa özgü beceri keşfi ve hazırlık. Mevcut native yuvaya bağlanır. | 15 |
+| `x/787_combat_atlas.js` | 787 · Savaş Atlası: sınıfa özgü beceri keşfi ve hazırlık. Mevcut native yuvaya bağlanır. | 16 |
 | `x/800_goz.js` | 800 · Göz: gece turunun ortak gölgelendirici eki. 678'in tek bloğuna (GOV) ve renk aşamasına parça takar; yeni geçiş, yeni gerçek ışık yok. | 4 |
 | `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 11 |
 | `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 15 |
@@ -908,7 +908,7 @@
 | `x/1030_deger.js` | 1030 · V10-B1 · Ganimetin değeri: efsanevi ve üstü eşya, düştüğü katın gelirine göre para eder ve sıradan nadirden belirgin güçlü düşer. | 2 |
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
-| `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 32 |
+| `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 33 |
 | `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 7 |
 | `x/1050_cihaz_raporu.js` | V10 C1 — opt-in 15 s device report. X632 is the sole sampler; no frame hook, | 9 |
 | `x/1070_sefer.js` | D1 · One tutor, real contacts, optional practice. No simulated input or progress. | 3 |
@@ -916,6 +916,9 @@
 | `x/1072_dil.js` | D5/6/9/10 · Read the already computed comparison. No preview or equip side effects. | 6 |
 | `x/1073_kontrol.js` | Keep the native control nodes, gesture IDs, and pad mappings. | 5 |
 | `x/1074_kutsal.js` | 1074 · Kutsal kuşam: Mitik ve İlahi gövde zırhı ile başlık, 36 özgün modelden biriyle görünür (şövalye ve cadı). | 21 |
+| `x/1075_alan.js` | 1075 · Sakin alan efekti (Emre, 24 Ara: "her yerde patlama çatlama çok oluyor, %30 saydamlaştır"). | 1 |
+| `x/1076_ipucu.js` | 1076 · Üstüne gelince açıklama (Emre, 24 Ara: "mouse'la skill'in üzerinde bir saniye bekleyince ne işe yaradığı gözüksün"). | 12 |
+| `x/1077_seckin_duellosu.js` | 1077 · Seçkin düellosu (Emre, 24 Ara: "savaşlar yeterince zorlayıcı ve epik değil; animasyon ve davranış olarak epikleştir"). | 9 |
 | `x/1078a_cekirdek.js` | 1078 · Canlı Kuyu, çekirdek. Kuyu ve kale tek bir küçük dünya olarak yaşar; ekoloji, kül, mevsim, ambar, Konsey, kazı ekipleri, grev, inişçiler, dirilenin müritleri, | 3 |
 | `x/1078b_ekoloji.js` | 1078b · Ekoloji: düşmanlar tükenen, göçen, birbirini yiyen üç takımdır. Kuyu 25 katmandır (10'ar kat); her katmanda sürü, avcı ve leşçil ayrı sayılır (1 = olağan). | 10 |
 | `x/1078c_kale.js` | 1078c · Kalenin nabzı: mevsim, kül, ambar, kül öksürüğü ve kafesçilerin öfkesi. Hepsi birbirini besler. | 11 |
@@ -934,3 +937,5 @@
 | `x/1079d_verdra.js` | 1079d · Kök Ana Verdra. Geyik kafatası giymiş kök yığını: yosunlu dallanan boynuz, kök kaburgaların arasında atan tohum yürek, yere değen pençeler. | 8 |
 | `x/1079e_kethra.js` | 1079e · Demirci Ana Kethra. Kendini ocağa çeviren usta: zırhın içi kor, sırtında perçinli kazan ve iki baca, elinde yüzü erimiş örs çekiç. | 10 |
 | `x/1079f_aurel.js` | 1079f · Kül Piskoposu Aurel. Katedralin kendisini giyer: sırtında yelpaze gibi açılan org boruları, elinde fener kulesi biçimli asa, kafasında demir kaburgalı uzun başlık. | 9 |
+| `x/1080_kanca_goc.js` | KANCA1080 · V8-02 · Kanca göçü, ikinci parti: 13 killEnemy sarmalayıcısı tek 'kill' olayına taşındı. Gövdeler aynıdır. | 1 |
+| `x/1081_seckin_dayaniklilik.js` | 1081 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap"). | 4 |

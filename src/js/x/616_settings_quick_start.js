@@ -29,8 +29,8 @@ const SETTINGS616=(()=>{
  const classify=[
   ['oyun','[data-v5],[data-r591],[data-set^="pick:"]'],
   ['loot','.gn66,.gf25,[data-set^="filt:"],[data-s6^="lp:"],[data-s9],[data-yem493]'],
-  ['feel','[data-imp],[data-flw],.pdw2,[data-shk110],[data-gore437],[data-klip130],[data-hsr262]'],
-  ['alerts','.mu14,.gl14s,.ok67,[data-s6^="ntf:"],[data-unut601],[data-eo113]'],
+  ['feel','[data-sert1077],[data-imp],[data-flw],.pdw2,[data-shk110],[data-gore437],[data-klip130],[data-hsr262]'],
+  ['alerts','[data-ip1076s],.mu14,.gl14s,.ok67,[data-s6^="ntf:"],[data-unut601],[data-eo113]'],
   ['gorsel','[data-set^="q:"],.grup138'],
   ['perf','[data-hz],[data-s6^="pre:"],[data-s6^="bat:"],[data-opt^="save:"],[data-prf25s],[data-fgl25],.kb70r,[data-rota260]'],
   ['video','[data-start613],[data-lan25],[data-opt^="grain:"],[data-hb12],[data-fxl110]'],

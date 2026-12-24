@@ -1,5 +1,5 @@
 /* 999 · V9-MESALE · Meşale: beceriler ışık kaynağı olur, mahzen %20 daha karanlık.
-     Şövalye  Köz Öfkesi sürdükçe yanan kılıç meşaledir (süre narasının kendi süresi).
+     Şövalye  Savaş Narası'ndan sonra kılıç 30 sn meşaledir (güç 12 sn, 1078).
      Cadı     Ateş Topu düğmesine tek dokunuş kibrit çakar: asanın ucunda 25 sn alev. Basılı tutunca şarj olur, bırakınca atılır (94_grip10 CHG10).
      Işık     oyuncunun kendi ışığı (torch + LANT) büyür; yeni ışık yok, kare başına yeni nesne yok. Yanmıyorken mahzen ekranda %20 daha karanlık:
               görüntünün çoğu ışıktan gelmediği için (su, köz, sis) asıl kısma son geçişin pozlamasında (900 ex); o geçiş kapalıysa ışıklar daha çok kısılır.
@@ -50,7 +50,7 @@ const MES999=(()=>{
   LANT.intensity=S.lw=h*lerp(mz?S.ky:1,GUC*.85,S.k);LANT.distance=S.ew=e*lerp(1,ERIM,S.k);
   if(typeof SIN900!=='undefined'){const x=SIN900.U.ex,h9=x.value===S.xw?S.xr:x.value;S.xr=h9;x.value=S.xw=h9*(mz?lerp(POZ,1,S.k):1);}
   /* asa ucundaki alev */
-  const al=P.buff.mesale>0&&!P.dead&&P.rig&&P.rig.root.visible;
+  const al=P.buff.mesale>0&&P.cls!=='sovalye'/* 579 kendi alevini kılıçta çizer */&&!P.dead&&P.rig&&P.rig.root.visible;
   if(!al&&!S.f)return;if(!S.f)alevKur();const f=S.f;
   f.visible=!!al;if(!al)return;f.position.copy(uc());f.material.uniforms.t.value=T;
   f.material.uniforms.g.value=Math.min(1,P.buff.mesale/1.5)*(1+.35*S.oz)*(CHG10.on?1+.5*Math.min(1,CHG10.c):1);

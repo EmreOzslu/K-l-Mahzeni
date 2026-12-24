@@ -182,7 +182,7 @@ const KAT1033=(()=>{
  });
  const f70=F[70].sutun;
  /* sonradan kurulan sürüler kilitli bölmeye düşebiliyor: komşu salona al */
- const bosalt=z=>{if(Z!==z||!host())return;const v=Rm(z,'v'),h=Rm(z,'h')||Rm(z,'s');if(!v||!h)return;for(const e of z.enemies)if(!e.dead&&inR(v,e.x,e.z,-1)){const p=freeSpot(z,h.x+R(3,h.w-3),h.y+R(3,h.h-3));e.x=p.x;e.z=p.z;}};
+ const bosalt=z=>{if(Z!==z||!host())return;const v=Rm(z,'v'),h=Rm(z,'h')||Rm(z,'s');if(!v||!h)return;/* kapıyla oda arasındaki koridor da kapalı bölmedir */const[gx,gy,gw,gh]=z.f713.kapi||[0,0,0,0],ara=e=>gw>=gh?e.x>=gx&&e.x<gx+gw&&e.z>=Math.min(gy,v.y+v.h)&&e.z<Math.max(gy+gh,v.y):e.z>=gy&&e.z<gy+gh&&e.x>=Math.min(gx,v.x+v.w)&&e.x<Math.max(gx+gw,v.x);for(const e of z.enemies)if(!e.dead&&(inR(v,e.x,e.z,-1)||ara(e))){const p=freeSpot(z,h.x+R(3,h.w-3),h.y+R(3,h.h-3));e.x=p.x;e.z=p.z;}};
  ON.add('floor',()=>{const z=Z;if(!z||!(z.el713>50))return;if(z.f713.kapi)bosalt(z);},-900,'kat1033b');
  ON.add('kill',e=>{if(Z&&Z.kill1033&&e&&!e.summon&&!e.ally)try{Z.kill1033(e);}catch(x){}},-20,'kat1033');
  return{AK};

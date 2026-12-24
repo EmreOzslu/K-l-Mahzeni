@@ -85,35 +85,3 @@ html body.duz593 #panel #pBody[data-settings537] .sub{margin-top:calc(16px / var
 /* 6 · HUD üst kümesi: küçük bilgi düğmesine 44 px dokunma alanı; sosyal rozet sabit kayma yerine minimap'e bağlı (JS). */
 html body.duz593 #hud #info::after{content:"";position:absolute;inset:calc(-12px / var(--pz,1))}
 html body.duz593 #kmBrorestBadge{transform:none!important}
-
-/* Cephanelik: tek giriş; açılan yuvalar aramadan ve toplu işlemlerden ayrı. */
-html body #panel[data-k02="inv"] #pBody>.arm15{
- --a15:calc(1px / var(--pz,1));position:relative;min-width:0;overflow:visible!important;touch-action:manipulation!important}
-html body #panel[data-k02="inv"] #pBody>.arm15.armOpen15{z-index:12}
-html body #panel #pBody .arm15 #arm15toggle{
- width:min(100%,calc(132 * var(--a15)));min-width:0!important;display:flex;justify-content:space-between;align-items:center;gap:calc(5 * var(--a15));white-space:nowrap}
-#panel #arm15toggle>span:first-child{overflow:hidden;text-overflow:ellipsis}
-#panel #arm15toggle[aria-expanded="true"]{border-color:#d7aa67;background:#35291c}
-#panel #arm15toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
-html body #panel #pBody .arm15 #arm15pop{
- display:grid;gap:calc(8 * var(--a15));position:absolute;top:calc(100% + 6 * var(--a15));left:0;
- width:min(calc(284 * var(--a15)),calc((100vw - 24px) / var(--pz,1)));box-sizing:border-box;
- max-height:calc((100vh - 108px) / var(--pz,1));max-height:calc((100dvh - 108px) / var(--pz,1));overflow:auto;
- padding:calc(9 * var(--a15));border:1px solid #8d6d47;border-radius:7px;
- background:linear-gradient(#29211a,#161310);color:#efd9b5;box-shadow:0 8px 24px #000b;overscroll-behavior:contain;z-index:2}
-html body #panel #pBody .arm15 #arm15pop[hidden]{display:none!important}
-#panel #arm15hint{margin:0;font:600 calc(12 * var(--a15))/1.3 system-ui,sans-serif;color:#e3cba1}
-#panel #arm15pop :is(.arm15slots,.arm15actions){display:grid;gap:calc(4 * var(--a15))}
-#panel #arm15pop .arm15slots{grid-template-columns:repeat(4,minmax(0,1fr))}
-#panel #arm15pop .arm15actions{grid-template-columns:1fr 1fr}
-html body #panel #pBody .arm15 :is(#arm15toggle,#arm15pop .btn){
- min-height:calc(44 * var(--a15))!important;min-width:0!important;
- padding:calc(4 * var(--a15)) calc(7 * var(--a15))!important;font:650 calc(12 * var(--a15))/1.16 system-ui,sans-serif!important}
-html body #panel #pBody #arm15pop .arm15slots .btn{padding-inline:calc(2 * var(--a15))!important}
-#panel #arm15pop .arm15slots .btn :is(b,small){display:block}
-#panel #arm15pop .arm15slots small{font:500 calc(10 * var(--a15))/1.2 system-ui,sans-serif;color:#c5b59a}
-#panel #arm15pop .arm15slots .on small{color:#c6e9cb}
-html body #panel #pBody .arm15 .btn.dot15::after{
- inset:calc(3 * var(--a15)) calc(3 * var(--a15)) auto auto!important;
- width:calc(6 * var(--a15));height:calc(6 * var(--a15))}
-#panel .arm15 .btn:focus-visible{outline:2px solid #ffda96;outline-offset:-2px}

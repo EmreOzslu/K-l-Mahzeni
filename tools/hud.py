@@ -8,12 +8,12 @@ döndürür (yatay → dikey → yatay) ve her duruşu ayrı sahne olarak ölçe
 "geçici"dir (ganimet günlüğü, bölge afişi gibi anlık geçişler).
 Süs çerçeveleri (hL hR hC) ve soluk filigran (alfa) bilerek taşar; sayılmaz.
 
-Kullanım: python3 tools/hud.py [görünüm-adı]       (ör. python3 tools/hud.py dikey-mobil)
+Kullanım: python3 tools/hud.py [görünüm-adı] [--resim: görüntülerde 3B sahne de çizilsin, yavaş]       (ör. python3 tools/hud.py dikey-mobil)
 Gerekenler: pip install playwright (tarayıcı: /opt/pw-browsers/chromium-*). Çıktı: qa_out/hud/ ve res.json
 Çıkış kodu: kalıcı çakışma ya da ekran dışı öğe varsa 1.
 """
 import asyncio, functools, http.server, os, socketserver, sys, threading, json
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, 'qa_out', 'hud'); ONLY = sys.argv[1] if len(sys.argv) > 1 else ''
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, 'qa_out', 'hud'); ONLY = next((x for x in sys.argv[1:] if not x.startswith('--')), '')
 UA = 'Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
 UAI = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
 VIEWS = [('android-yatay', 851, 393, True, UA), ('kucuk-android', 740, 360, True, UA), ('iphone-yatay', 844, 390, True, UAI),
@@ -32,6 +32,8 @@ for(const e of top){const r=e.getBoundingClientRect();out.push({n:e.id||('.'+[..
 return {W,H,out}}"""
 # Bilerek üst üste duran çiftler: ml17 bölge satırı minimap çerçevesinin üst kenarına yerleşir (99zzz_rk17).
 OK = {frozenset(('mmw', 'ml17')), frozenset(('mmw', 'mnb135'))}  # mnb135: simge sütunu hep mini harita çerçevesine oturdu; 44 px menü düğmesi aynı yerde
+from lib import oyun
+RESIM='--resim' in sys.argv   # görüntülerde 3B sahne de olsun (yazılım çizicide çok yavaş; yerleşim ölçümü için gerekmez)
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self,*a): pass
@@ -44,22 +46,21 @@ async def run(p,port,name,w,h,mob,ua):
     pg=await ctx.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
     await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-    await pg.goto(f'http://127.0.0.1:{port}/index.html',wait_until='domcontentloaded',timeout=90000); await pg.wait_for_timeout(6000)
-    ev=lambda c:pg.evaluate('c=>window.__ev(c)',c)
-    clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-    await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
+    url=f'http://127.0.0.1:{port}/index.html'; clean=oyun.TEMIZ
     if mob and h>w:  # telefon dikeyi bilerek kapalı (87_portrait.js): ölçülecek HUD yok, "yatay çevir" kartı tam ekran ve taşmadan durmalı
+        await oyun.menu(pg,url); await pg.evaluate("()=>document.querySelector('#bNew').click()")   # kart menüden çıkınca gelir
+        await pg.wait_for_function("()=>document.querySelector('#kmRotate87')?.hidden===false",timeout=20000); await oyun.kare(pg,6)
         k=await pg.evaluate("()=>{const p=document.querySelector('#kmRotate87');if(!p||p.hidden||!document.body.classList.contains('km-landscape-blocked'))return null;const q=p.getBoundingClientRect();return [q.width>=innerWidth-1&&q.height>=innerHeight-1,[...p.querySelectorAll('h1,p,svg,small')].filter(e=>{const r=e.getBoundingClientRect();return r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight}).map(e=>e.tagName)]}")
         await pg.screenshot(path=os.path.join(OUT,f'{name}-cevir.png'),timeout=90000); await b.close()
         if not k or not k[0]: raise RuntimeError('dikeyde çevirme kartı yok ya da ekranı kaplamıyor')
         return {'cevir':{'ov':[],'off':k[1],'boxes':[],'gec':[]}},errs
-    await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-    await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
+    ev=await oyun.gir(pg,url,ciz=RESIM)
     res={}
     SC=[('kasaba',None,None),('zindan',"(()=>{enterFloor(2,55);return 1})()",None),('konusma',"(()=>{say('Test',['a','b','c','d','e','f','g','h','i','j']);return 1})()",None)]
     if name=='donus': SC=[('zindan',"(()=>{enterFloor(2,55);return 1})()",None),('dikey',None,(h,w)),('geri-yatay',None,(w,h))]
     for sc,code,vp in SC:
-        if code: await ev(code); await pg.wait_for_timeout(1500 if sc=='konusma' else 4000); await ev(clean if sc!='konusma' else '1')
+        if sc=='zindan': await oyun.kat(pg,2,55); await pg.wait_for_timeout(1500)   # bölge adı ve ipucu yazıları otursun
+        elif code: await ev(code); await pg.wait_for_timeout(1500)
         if vp: await pg.set_viewport_size({'width':vp[0],'height':vp[1]}); await pg.wait_for_timeout(2500); await ev(clean)
         cw,ch=vp or (w,h)
         sets=[]
@@ -82,10 +83,12 @@ async def main():
     from playwright.async_api import async_playwright
     os.makedirs(OUT,exist_ok=True); s,port=serve(); allr={}; olmadi=[]
     async with async_playwright() as p:
-        for v in VIEWS:
-            if ONLY and v[0]!=ONLY: continue
-            try: r,e=await run(p,port,*v)
-            except Exception as ex: print(v[0],'HATA',str(ex)[:120],flush=True); olmadi.append(v[0]); continue
+        L=[v for v in VIEWS if not ONLY or v[0]==ONLY]; kapi=asyncio.Semaphore(1 if RESIM else 3)   # sahne çizilmediği için üç ekran birbirini yavaşlatmaz
+        async def tek(v):
+            async with kapi: return await run(p,port,*v)
+        for v,x in zip(L,await asyncio.gather(*map(tek,L),return_exceptions=True)):
+            if isinstance(x,Exception): print(v[0],'HATA',str(x)[:120],flush=True); olmadi.append(v[0]); continue
+            r,e=x
             allr[v[0]]={'r':r,'e':e}
             for sc,x in r.items(): print(flush=True,*[]) or print(f"{v[0]:14} {sc:7} kalıcı {len(x['ov']):2} dışarıda {len(x['off'])} geçici {len(x['gec'])}  {x['ov'][:12]} {x['off'][:4]} {x['gec'][:4]}")
             if e: print('   hata:',e[:2])

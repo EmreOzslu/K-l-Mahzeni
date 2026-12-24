@@ -37,3 +37,7 @@ docs/oto/HOOKS.md
 docs/oto/CSS_AUDIT.md
 docs/oto/STUDYO.md
 .claude/worktrees/
+
+# Yerel beta/demo paketleri (assemble.mjs, package-release.py)
+ops/cloudflare/out-beta/
+ops/cloudflare/out-demo/

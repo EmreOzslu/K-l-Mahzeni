@@ -51,7 +51,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
    except Exception as exc:
     state=ev("[MODE,P?.cls,!!P?.rig?.kg170,Z?.kind,KG170.err,KG170.C?.sovalye?.st]")
     raise AssertionError((stage,state,errs)) from exc
-  ev("renderer.compile=()=>{};SET.k21cin=false;true")
+  ev("renderer.compile=()=>{};SET.k21cin=false;SET.startLoad473=false;SHIP176.pass=true;true")
   p.locator('#bNew').click();p.locator('#cName').fill('Taro')
   card=p.locator('#clsCards [data-cls="sovalye"]')
   p.wait_for_function("""()=>typeof document.querySelector('#clsCards [data-cls="sovalye"]')?.onclick==='function'""")
@@ -60,9 +60,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
    card.evaluate('el=>el.click()');p.wait_for_timeout(120)
   assert ev("SELCLS==='sovalye'")
   p.locator('#cGo').click()
-  try:p.locator('#shipIntro176 .shipSkip176').evaluate('el=>el.click()',timeout=18000)
-  except Exception:assert ev("MODE==='play'&&!SHIP176.active")
-  ready('town')
+  if ev("!!SHIP176.active"):ev('shipFinish176();true')
+  ready('town');ev('SHIP176.pass=false;true')
   assert ev("bank173('sovalye').p.then(d=>!!d)")
 
   ev('fixtureRandom();enterFloor(1,55);true')
@@ -109,7 +108,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
    const before=DEB.length;enemy.kb=[0,0];const dealt=dealHit(enemy,hot,1,{fx:P.x,fz:P.z,kb:2.5});const kb=Math.hypot(...enemy.kb);
    const bits=DEB.length-before;enemy.shieldT=1;enemy.kb=[0,0];
    if(dealHit(enemy,hot,1,{fx:P.x,fz:P.z,kb:2.5})||Math.hypot(...enemy.kb)||DEB.length!==before+bits)throw Error('block');
-   enemy.shieldT=0;P.buff.nara=.005;step();step();
+   enemy.shieldT=0;P.buff.nara=.005;P.buff.mesale=.005;step();step();
    enemy.kb=[0,0];dealHit(enemy,skillInst('s_yarma'),1,{fx:P.x,fz:P.z,kb:2.5});
    return {audio:AU.ctx?.state,bits,kbRatio:kb/Math.hypot(...enemy.kb),pose:!!r.kg170.kor579,ratio,left,cd,frames,height,dealt,kb,after:sum(skillInst('s_yarma'))/start,clean:!scene.getObjectByName('Köz Öfkesi'),errors:ON.err};
   })()""")
@@ -125,7 +124,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
    for(const id of Object.keys(KOR579.book)){
     if(id==='c_kivilcim'){P.cls='cadi';buildPlayerRig();calcStats();}
     P.load[1]=id;P.cds[id]=0;P.mp=999;P.busy=P.roll=P.hurt=P.ail.frozen=0;P.whirl=P.dashS=P.leap=P.act=P.pend=null;
-    if(!useSkill(1))throw Error('skill '+id);
+    if(id==='c_atestopu'&&MES999.AK){
+     // V9 torch: a short use lights the staff, actual casting requires held charge.
+     const tick=XTICK.find(f=>String(f).includes('CHG10.t+=dt'));if(!tick)throw Error('charge tick');
+     INP.hold[1]=true;const tap=useSkill(1);if(tap!==false||!CHG10.on)throw Error('charge start');
+     for(let j=0;j<36;j++)tick(d);INP.hold[1]=false;
+     if(!chgRelease10()||CHG10.on)throw Error('charged fireball');
+    }else if(!useSkill(1))throw Error('skill '+id);
     if(MOCAP455.cur&&MOCAP455.cast?.skill===SKILLS[id])clips++;
     for(let j=0;j<52;j++){
      last=t+=1000*d;T+=d;updatePlayer(d);updateTimers(d);updatePlayerVisual(d);u170(P.rig);TRACE271.frame(P.rig,last);KOR579.tick();
@@ -141,10 +146,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
   })()""")
   print(skills,errs,flush=True)
   b.close()
-  assert not errs and skills['count']==32 and skills['clips']==27
+  assert not errs and skills['count']==32 and skills['clips']==32
   assert not out['errors'] and not skills['errors'] and skills['palm']>15
   assert skills['rig']=='cadi' and skills['pose'] and out['pose']
   assert 3<=out['kbRatio']<=4 and out['bits'] in (4,5)
-  assert abs(out['ratio']-3)<.001 and 28<out['left']<30 and out['cd']>30
+  assert abs(out['ratio']-1.8)<.001 and 10<out['left']<12 and 20<out['cd']<30
   assert out['height']>.5 and out['frames']>30 and out['dealt']>0 and out['kb']>7
   assert out['clean'] and abs(out['after']-1)<.001

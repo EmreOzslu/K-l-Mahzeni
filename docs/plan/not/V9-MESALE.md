@@ -2,7 +2,7 @@
 
 **İstek (Emre, 23 Ara):** şövalyenin yanan kılıcı mahzende meşale olsun; cadının Ateş Topu tek dokunuşta kibrit/çakmak sesiyle asada yansın, basılı tutunca şarj olup atılsın; mahzen %20 daha karanlık, yanan ışık biraz daha geniş yayılsın.
 
-- **Şövalye:** Köz Öfkesi (`buff.nara`) sürdükçe kılıç meşaledir.
+- **Şövalye:** Savaş Narası'ndan sonra kılıç 30 sn meşaledir (`buff.mesale`). Güç (`buff.nara`) 12 sn; bitince alev namlunun dibine çekilir (1078).
 - **Cadı:** dokunuş (< 0,22 sn) = kibrit, 25 sn alev (`buff.mesale`), bedava. Basılı tut, bırak = tek atış. Klavye, sağ tık, kumanda ve telefon aynı kural. Telefondaki "temas anında at, basılı tutunca tekrar at" yolu Ateş Topu için kalktı; Kıvılcım'da duruyor.
 - **Denge:** art arda atılamadığı için tam şarj 2× yerine 2,8× vurur (1 sn, delici, büyük patlama).
 - **Karanlık:** ekrandaki parlaklığın çoğu ışıktan değil (su, köz, sis). Asıl kısma son geçişin pozlamasında (`SIN900.U.ex` ×.82) + bölge ışığı ×.88. Sinematik ton kapalıysa ışıklar ×.62.
