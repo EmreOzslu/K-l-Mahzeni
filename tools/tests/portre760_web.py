@@ -20,6 +20,7 @@ localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');
 {const n=performance.now.bind(performance);window.__vt=null;performance.now0=n;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}"""
 INIT=INIT.replace("%Q%",Q)
 KUR="""(()=>{const G=window;
+/* 1014 kare bekçisi derlenmeyen malzemeyi çizmez; sanal saat durduğu için hiç bitmezdi ve patron karede görünmezdi */self.KM1014=p=>{p.h1014=1;return false;};
 G.adim=n=>{const R0=render;render=()=>{};try{for(let i=0;i<n;i++){__vt+=33;__cb.length=0;loop(__vt);}}finally{render=R0;}__cb.length=0;return 1;};
 G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;MODE='play';P.dead=false;P.hp=ST.maxHp;};
 G.bos=()=>{for(const e of Z.enemies){e.dead=9;e.rig&&scene.traverse&&(e.rig.root.visible=false,e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root));}Z.enemies.length=0;};
@@ -95,6 +96,9 @@ with sync_playwright() as p:
                 r=ev(f"SET.portre760={'true' if y else 'false'};temiz();diz(['{t}'],4)");ok(f"patron {t} {'yeni' if y else 'eski'}",len(r)==1 and (not y or bool(r[0][1])),str(r))
                 if y: ev("{const e=Z.enemies[0],v=new THREE.Vector3();e.rig.root.updateMatrixWorld(true);e.rig.head.getWorldPosition(v);window.boy7=Math.max(2.5,v.y*1.3);}boy7")
                 ev(f"yakin(['{t}'],Math.min(4,boy7),boy7*1.25)");cek(f"tek{'1' if y else '0'}_{t}")
+                if y and not t.startswith('ash_'):   # 1079: can düşünce beden değişir (üç evre)
+                    q=ev("[.45,.15].map(h=>{const e=Z.enemies[0];e.hp=e.max*h;for(let k=0;k<70;k++){e.cd=99;e.act=null;adim(1);}const v=e.rig.v79||{};return[+(v.iki||0).toFixed(2),+(v.uc||0).toFixed(2)];}).concat([[BEDEN1079.S.err]])")
+                    ok(f"patron {t} evreleri",q[0][0]>.85 and q[0][1]<.05 and q[1][1]>.85 and not q[2][0],str(q))
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
         try: r=ev(f"temiz();diz({json.dumps(g)},{ara})")

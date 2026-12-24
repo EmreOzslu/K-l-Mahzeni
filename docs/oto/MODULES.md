@@ -927,3 +927,9 @@
 | `x/1078j_panel.js` | 1078j · Kuyu Defteri: Canlı Kuyu'nun tek penceresi. Altı bölüm: Kesit (canlı maket + katman kartı), Konsey, Ekipler, İnişçiler, Kale, Olaylar. | 20 |
 | `x/1078k_icses.js` | 1078k · İç sesler: karakterin içinde altı ses var. Sınıftan değil, oynayışından büyürler: öldürdükçe El, kazandıkça Tartı, birini geride bıraktıkça Utanç, | 11 |
 | `x/1078l_esya.js` | 1078l · Eşya biyografisi: silah nerede ilk kan akıttığını, kaç can aldığını, en çok neyi öldürdüğünü ve hangi lordları bitirdiğini taşır; başka bir inişçiden kaldıysa onun adını da. | 2 |
+| `x/1079a_ortak.js` | 1079 · Patron bedenleri baştan (öneri 84). 763'ün beş patronu kartındaki kişiye benzemiyordu: hepsi aynı kahverengi kumaş şeritleriydi. | 8 |
+| `x/1079b_vorh.js` | 1079b · Mezar Kralı Vorh. Omuzlarının arkasında zincirli mezar taşları taşır: gömdüklerinin ağırlığı. Turkuaz gözlü kurukafa, dişli demir taç, cellat kılıcı. | 7 |
+| `x/1079c_ilse.js` | 1079c · Boğulmuş Rahibe Ilse. Yere basmaz; hâlâ suyun içindeymiş gibi süzülür, eteği akıntıya kapılmış, ayağının altında kendi suyu döner. Elinde zincirli buhurdan. | 8 |
+| `x/1079d_verdra.js` | 1079d · Kök Ana Verdra. Geyik kafatası giymiş kök yığını: yosunlu dallanan boynuz, kök kaburgaların arasında atan tohum yürek, yere değen pençeler. | 8 |
+| `x/1079e_kethra.js` | 1079e · Demirci Ana Kethra. Kendini ocağa çeviren usta: zırhın içi kor, sırtında perçinli kazan ve iki baca, elinde yüzü erimiş örs çekiç. | 10 |
+| `x/1079f_aurel.js` | 1079f · Kül Piskoposu Aurel. Katedralin kendisini giyer: sırtında yelpaze gibi açılan org boruları, elinde fener kulesi biçimli asa, kafasında demir kaburgalı uzun başlık. | 9 |
