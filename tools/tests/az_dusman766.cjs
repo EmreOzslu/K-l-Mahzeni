@@ -2,6 +2,7 @@
 const {bas}=require('./sahne766.cjs');const A=(c,m)=>{console.log((c?'✔ ':'✘ ')+m);if(!c)process.exitCode=1;};
 const OZET=`(()=>{const L=Z.enemies.filter(e=>!e.dead),S=Z.mng766;BOT739.spread(Math.floor(Z.start.x),Math.floor(Z.start.z));return JSON.stringify({n:L.length,S:S&&{once:S.once,sonra:S.sonra,pay:S.pay,can:S.can,kb:S.kalabalik,m:S.manga.map(M=>M.length)},hab:L.filter(e=>e.hab766).length,kal:L.filter(e=>e.kal766).length,erisim:L.filter(e=>e.mng766!=null&&BOT739.near(e.x,e.z)<0).length,duvar:L.filter(e=>e.mng766!=null&&blocked(e.x,e.z,.25)).length,bekci:L.filter(e=>e.guard).length})})()`;
 (async()=>{const S=await bas(),ev=S.ev,J=s=>JSON.parse(ev(s));
+/* 1078 ekolojisi düşman karışımını kayıttan kayda değiştirir; burada yalnız 766 ölçülür (ekolojinin testi: ad1078.py kat) */ev("ON.off('havuz','eko1078');ON.off('floor','eko1078');1");
 for(const f of [18,34,43]){await S.kat(f,f*31+5);const r=J(OZET);console.log(JSON.stringify(r));
  A(r.S&&r.S.sonra<=r.S.once*.8,`${f}. kat: ${r.S.once} yerine ${r.S.sonra}`);A(r.S.m.every(n=>n>=2&&n<=5)&&r.S.m.length>=3,'mangalar 2–5 kişi');A(r.S.kb>=1&&r.S.kb<=2,'kalabalık oda duruyor');A(r.S.pay>1&&r.S.pay<=5&&r.S.can<=2.3,'pay ve can sınırda');A(!r.erisim&&!r.duvar,'herkes ulaşılır, duvarda kimse yok');A(r.bekci===1,'bekçi duruyor');A(r.kal>0,'kalkanlı öncü var');}
 /* ödül: aynı tohumda açık ve kapalı kat toplamı */

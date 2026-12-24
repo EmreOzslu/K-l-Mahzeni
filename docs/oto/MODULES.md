@@ -745,7 +745,7 @@
 | `x/725_guc_muhru.js` | 725 · V9-B16 · Güç mührü: Efsun Masası'nın "Öz Aktarma" sekmesi bedelli ve geri dönüşsüz oldu. | 5 |
 | `x/726_oynayis_esyasi.js` | 726 · V9-B17 · Oynayışı değiştiren eşyalar. Yüzde değil davranış; her birinin bedeli var. | 12 |
 | `x/727_fotograf.js` | 727 · V9-B29 · Fotoğraf modu ve koşu kartı. | 14 |
-| `x/728_okunur_para.js` | 728 · V9-B18 · Okunur para, gerçek gider, enflasyon raporu. | 5 |
+| `x/728_okunur_para.js` | 728 · V9-B18 · Okunur para, gerçek gider, enflasyon raporu. | 6 |
 | `x/729_zorluk_egrisi.js` | 729 · V9-B19 · Birinci bölümün zorluk eğrisi. tools/tests/ad729.py ile ölçüldü (beklenen seviye, 4 sınıf × 3 takım). | 2 |
 | `x/730_sonsuz_inis.js` | 730 · V9-B20 · Sonsuz iniş: 50. kat bitince mahzen dibe doğru sürer. Her 5 katta üç lanetten biri seçilir, koşu bitene kadar kalır. | 13 |
 | `x/731_hiz_kosusu.js` | 731 · V9-B21 · Hız koşusu: beş katlık parkur, günün tohumu herkeste aynı. Yanında kendi en iyi koşunun hayaleti koşar. | 6 |
@@ -912,3 +912,15 @@
 | `x/1072_dil.js` | D5/6/9/10 · Read the already computed comparison. No preview or equip side effects. | 6 |
 | `x/1073_kontrol.js` | Keep the native control nodes, gesture IDs, and pad mappings. | 5 |
 | `x/1074_kutsal.js` | 1074 · Kutsal kuşam: Mitik ve İlahi gövde zırhı ile başlık, 36 özgün modelden biriyle görünür (şövalye ve cadı). | 21 |
+| `x/1078a_cekirdek.js` | 1078 · Canlı Kuyu, çekirdek. Kuyu ve kale tek bir küçük dünya olarak yaşar; ekoloji, kül, mevsim, ambar, Konsey, kazı ekipleri, grev, inişçiler, dirilenin müritleri, | 3 |
+| `x/1078b_ekoloji.js` | 1078b · Ekoloji: düşmanlar tükenen, göçen, birbirini yiyen üç takımdır. Kuyu 25 katmandır (10'ar kat); her katmanda sürü, avcı ve leşçil ayrı sayılır (1 = olağan). | 10 |
+| `x/1078c_kale.js` | 1078c · Kalenin nabzı: mevsim, kül, ambar, kül öksürüğü ve kafesçilerin öfkesi. Hepsi birbirini besler. | 11 |
+| `x/1078d_konsey.js` | 1078d · Konsey: yedi sandalye, sekiz günde bir oylama, on altı gün süren gerçek kararlar. | 9 |
+| `x/1078e_ekip.js` | 1078e · Kazı ekipleri: kendi ekibini kurar, ustasını seçer, indiği en derin yere kadar herhangi bir katmana yollarsın. | 8 |
+| `x/1078f_inisci.js` | 1078f · Rakip inişçiler: kuyuya yalnız sen inmiyorsun. Kırk adlı inişçiden on ikisi her an yaşıyor; kendi hızlarıyla iner, yorulunca çıkar, rekor kırar, ölür. Ölenin yerini yenisi alır, adı defterde kalır. | 15 |
+| `x/1078g_murit.js` | 1078g · Dirilenin müritleri: ölüp geri dönen tek kişi sensin ve bunu gören insanlar var. Her ölümün kuyunun başına birkaç kişi daha diz çöktürür; onları kalede mumlarıyla görürsün. | 8 |
+| `x/1078h_tore.js` | 1078h · Düşman töresi: beş bölümün halkı seni tanır. Nasıl öldürdüğün sayılır; bir alışkanlık baskınlaşınca o bölümün düşmanı buna karşı töre edinir ve on iki gün taşır. | 6 |
+| `x/1078i_kesit.js` | 1078i · Kuyunun kesiti: 250 katın tamamı tek canlı maket. Üstte kale (mevsim, kül yığını, mumlar, grev), altta her kat bir oda; her bölümün mimarisi ayrı. | 18 |
+| `x/1078j_panel.js` | 1078j · Kuyu Defteri: Canlı Kuyu'nun tek penceresi. Altı bölüm: Kesit (canlı maket + katman kartı), Konsey, Ekipler, İnişçiler, Kale, Olaylar. | 20 |
+| `x/1078k_icses.js` | 1078k · İç sesler: karakterin içinde altı ses var. Sınıftan değil, oynayışından büyürler: öldürdükçe El, kazandıkça Tartı, birini geride bıraktıkça Utanç, | 11 |
+| `x/1078l_esya.js` | 1078l · Eşya biyografisi: silah nerede ilk kan akıttığını, kaç can aldığını, en çok neyi öldürdüğünü ve hangi lordları bitirdiğini taşır; başka bir inişçiden kaldıysa onun adını da. | 2 |

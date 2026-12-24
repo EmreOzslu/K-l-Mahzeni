@@ -59,7 +59,7 @@ function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d
   bg.renderOrder=20;fg.renderOrder=21;sb.renderOrder=21;fg.position.z=.001;sb.position.set(0,-.07,.001);sb.scale.set(0,.45,1);bar.add(bg,fg,sb);
   bar.position.set(-.45,(d.rig==='golem'?2.2:1.8)*(d.sc||1)*sz+.15,0);bar.scale.x=.9;bar.visible=false;rig.root.add(bar);e.bar=bar;e.fg=fg;e.sb=sb;}
  z.enemies.push(e);netOnSpawn(z,e);return e;}
-function spawnZone(z){if(z.kind==='town'||z.boss)return;const A=ACTS[z.act],m=z.mods||{};
+function spawnZone(z){if(z.kind==='town'||z.boss)return;const h8=ON.has('havuz')?ON.first('havuz',z,ACTS[z.act].mobs):0,A=h8?Object.assign({},ACTS[z.act],{mobs:h8}):ACTS[z.act]/* 1078: nüfusa göre ağırlıklı düşman havuzu */,m=z.mods||{};
  z.rooms.forEach((r,i)=>{if(i===0)return;let n=RI(3,6)+Math.floor(Math.min(z.alvl,30)/9);n=Math.min(13,Math.round(n*1.6*(1+(m.packs||0)/100)*(1+Math.min(.3,(z.ff||0)*.006))));if(r===z.exitRoom)n+=2;if(z.enemies.length>(LOW?110:150))return;
   const magic=chance(.18),aff=magic?[pick(['vamp','hiz','ates','dirc','kalkan'])]:null,mainT=pick(A.mobs);
   for(let k=0;k<n;k++){const p=randIn(z,r);if(!p)continue;spawnEnemy(z,chance(.65)?mainT:packPick266(A.mobs,mainT),p.x,p.z,magic?1:0,{aff});}});
