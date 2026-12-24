@@ -30,7 +30,7 @@ const sig=e=>{const s=[];for(let p=e,i=0;p&&p!==document.body&&i<3;p=p.parentEle
 const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const seen=new Set();
 while(tw.nextNode()){const t=tw.currentNode;if(!t.nodeValue.trim())continue;const e=t.parentElement;if(!e||seen.has(e))continue;seen.add(e);
  if(e.closest('script,style,svg,canvas,textarea'))continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.right<0||r.bottom<0||r.left>W||r.top>H)continue;if(!vis(e))continue;
- const q=getComputedStyle(e);const px=parseFloat(q.fontSize)*zoom(e);const fc=rgb(q.color);const b=bg(e);
+ const q=getComputedStyle(e);const px=parseFloat(q.fontSize)*zoom(e);if(!px)continue;/* font-size:0 = harf bilerek gizli, yerinde simge var (679) */const fc=rgb(q.color);const b=bg(e);
  const l1=lum(fc),l2=lum(b);const cr=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
  out.push({s:sig(e),px:Math.round(px*10)/10,f:q.fontFamily.split(',')[0].replace(/['"]/g,''),cr:Math.round(cr*10)/10,t:t.nodeValue.trim().slice(0,24)});}
 return out}"""

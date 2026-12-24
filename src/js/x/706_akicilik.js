@@ -7,6 +7,10 @@ const AKICI706=(()=>{
  const off=/[?&]c706=0/.test(location.search),zorla=+(/[?&]c706=(0?\.\d+)/.exec(location.search)||[])[1]||0;
  const S={s:1,h:1,ema:0,son:0,cpu:0,gpu:0,t:0,iyi:0,bek:2500,uyku:0,dene:0,e0:0,s0:1,yuk:0,adim:0,q:null,ex:undefined,kul:0,n:0,kare:0};
  const on=()=>!off&&SET.akici706!==false;
+ /* GPU query and extension handles are per context generation. Do not poll/delete old handles after restoration. */
+ const sorguTemizle=()=>{S.q=null;S.ex=undefined;S.acik=0;S.bos=0;S.gpu=0;};
+ renderer.domElement.addEventListener('webglcontextlost',sorguTemizle);
+ renderer.domElement.addEventListener('webglcontextrestored',sorguTemizle);
  /* netlik tabanı: ekranın piksel başına en az çizimi. Eskiden üç yönetici (69, 674, 706) habersizce çarpılıp görüntüyü çeyreğe indirebiliyordu.
     Güçlü ya da orta cihazda taban telefonda 1,9 · bilgisayarda ,9'dur; kart kanıtlı biçimde yetişmiyorsa (12 sn, S.zor) bir kademe daha iner.
     Zayıf cihaz, pil tasarrufu ve elle seçilen düşük çözünürlük eski sınırlarında kalır */
@@ -18,7 +22,7 @@ const AKICI706=(()=>{
  const islemci=()=>S.gpu>0?S.gpu<hedef()*.72:S.cpu>S.ema*.78&&S.ema>0;
  const hedef=()=>1000/(SET.bat?30:FGOV.hz||60);
  KL138.once=()=>{const r=KL138.rt,s=S.s,w=Math.max(2,Math.round(KL138.w*s)),h=Math.max(2,Math.round(KL138.h*s));r.viewport.set(0,0,w,h);KL138.mu.dr.value.set(w/KL138.w,h/KL138.h);NOKTA706.value=s;S.kul=1;S.kare++;sor();};
- KL138.sonra=()=>{NOKTA706.value=1;const gl=renderer.getContext();if(S.acik){gl.endQuery(S.ex.TIME_ELAPSED_EXT);S.acik=0;}};
+ KL138.sonra=()=>{NOKTA706.value=1;const gl=renderer.getContext();if(S.acik){try{if(!gl.isContextLost()&&S.ex)gl.endQuery(S.ex.TIME_ELAPSED_EXT);}finally{S.acik=0;}}};
  const FSB=`uniform sampler2D tDiffuse;uniform vec2 px,dr;varying vec2 vUv;
 vec4 O7(float x,float y){return texture2D(tDiffuse,min(vec2(x,y),dr-px*.5));}
 void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),c=f*(.5+f*(2.-1.5*f)),d=f*f*(-.5+.5*f),e=b+c,q=(t-1.)*px,r=(t+2.)*px,m=(t+c/e)*px;vec4 o=O7(m.x,m.y);
@@ -50,7 +54,7 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
   }finally{KL138.busy=false;}};
  /* kart süresi: on karede bir, sonucu beklemeden */
  function sor(){
-  const gl=renderer.getContext();if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){}}
+  const gl=renderer.getContext();if(gl.isContextLost())return;if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){}}
   const x=S.ex;if(!x||off)return;if(S.q){if(!gl.getQueryParameter(S.q,gl.QUERY_RESULT_AVAILABLE)){if(++S.bos>90){gl.deleteQuery(S.q);S.q=null;S.ex=null;S.gpu=0;}return;}const v=gl.getQueryParameter(S.q,gl.QUERY_RESULT)/1e6,d=gl.getParameter(x.GPU_DISJOINT_EXT);gl.deleteQuery(S.q);S.q=null;if(!d&&v>.05&&v<400)S.gpu=S.gpu?S.gpu+(v-S.gpu)*.35:v;}
   if(S.kare%10===0){S.q=gl.createQuery();S.bos=0;gl.beginQuery(x.TIME_ELAPSED_EXT,S.q);S.acik=1;}}
  function karar(now){

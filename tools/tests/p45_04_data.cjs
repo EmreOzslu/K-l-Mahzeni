@@ -5,7 +5,7 @@ const sources=[cp.execFileSync('git',['show',base+':'+file],{encoding:'utf8'}),f
 (async()=>{const b=await chromium.launch({executablePath:process.env.KM_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{const run=async src=>{const p=await b.newPage({viewport:{width:1000,height:700}});await p.setContent('<div id="panel"><div id="pBody"></div></div>');
 const out=await p.evaluate(src=>{const ctr={bag:0,req:0,load:0,skill:0};const n=24;
-const SKILLS={},SKLIST=[],CLASSES={sovalye:{res:'Rage',sk:SKLIST}},SUPP={};const kinds=['melee','area','projectile','attack','spell'];
+const SKILLS={},SKLIST=[],CLASSES={sovalye:{res:'Rage',sk:SKLIST}},SUPP={},SET={atlas787:true},saveSet=()=>{};/* 1076'dan beri atlas kapalı başlar; eski sürümle karşılaştırma açık hâldedir */const kinds=['melee','area','projectile','attack','spell'];
 for(let i=0;i<n;i++){const k='s'+i;SKLIST.push(k);const x={lvl:i<20?1:100,a:'arc',tags:[kinds[i%5],kinds[(i+1)%5]],el:i%2?'fire':'phys',n:k,d:'Data',cost:2,cd:1,pk:{phys:7}};Object.defineProperty(SKILLS,k,{enumerable:true,get(){ctr.skill++;return x;}});}
 SKLIST.push('s0','unknown');for(let i=0;i<6;i++){const req=i===5?[]:[kinds[i%5],kinds[(i+1)%5]];SUPP['g'+i]={get req(){ctr.req++;return req;}};}
 const inv=Array.from({length:144},(_,i)=>({get kind(){ctr.bag++;return i<120?'support':'gear';},sk:'g'+(i%6)}));const load=new Proxy(['s0','s4','s0','s23',null],{get(t,k){if(/^\d+$/.test(String(k)))ctr.load++;return Reflect.get(t,k);}});
@@ -38,7 +38,7 @@ for(const src of sources){const html=baseHtml.replace(oldSource,src.trim()),url=
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:mob,hasTouch:mob,serviceWorkers:'block'});
   await ctx.route('**/*',r=>r.request().url()===url?r.fulfill({body:html,contentType:'text/html; charset=utf-8'}):r.abort());await ctx.routeWebSocket('**/*',()=>{});
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.addInitScript(`localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'low',sound:false}));const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);let seed=9981;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);Date.now=()=>1730000000000;`);
+  await page.addInitScript(`localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'low',sound:false,atlas787:${!mob}}));const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);let seed=9981;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);Date.now=()=>1730000000000;`);
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:120000});await page.waitForFunction("typeof __ev==='function'");
   const action=`(()=>{for(const e of document.querySelectorAll(GSEL+',#startO,#slotO,#cmdO,#atl7,#dly5,#s1intro,#kmnew'))if(e.id!=='panel')e.style.setProperty('display','none','important');MODE='play';P=newPlayer('${cls}','QA Data');P.lvl=30;P.inv=[];Z=TOWN;PANEL=null;calcStats();openPanel('skills');if(!document.querySelector('.atlas787'))throw Error('no actual atlas');return true;})()`;
   A(await page.evaluate(s=>__ev(s),action));const rootLoc=page.locator('.atlas787');await rootLoc.waitFor();

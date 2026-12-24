@@ -1,0 +1,15 @@
+# 25 Aralık 2026 · Grafik toparlanması ve bekleyen geliştirmeler
+
+## Grafik arızası
+
+Kullanıcı gözlemi: ağır karelerden sonra kısa siyah ekran, kaybolan kahraman, yerinde kalan silah/zırh parçaları ve çevre çizim bozuklukları. WebGL r147'nin bağlam yenilemesinde `renderer.properties` nesnesi değişiyor; 1010 ve 1011 modülleri eski nesneyi sakladığından geçersiz kemik dokusu adresine yazabiliyordu. Gerçek WebGL2 kaybet/geri getir deneyinde eski sürüm 1282 (INVALID_OPERATION), 240→64 kahraman pikseli ve 944 farklı RGBA kanalı üretti. Güncel özellik nesnesiyle ilk bağlam + iki gerçek yenileme, hareketli dört poz/bağlam ve yerel çizimle birebir RGBA; sıfır GL hatası. 706 GPU zaman sorguları da bağlam değişince temizlenir.
+
+Bağlam dönüşünün ilk görünür karesi ayrıca gerçek oyun sahnesinde sınandı: Android UA'da ilk siyah kare (301.493→0 aydınlık piksel) ve sonraki canlı kare; iPad boyutu/UA'da karanlık postprocess çıktısı (724.329→4.564), doğrudan çizimle 674.379 ve sonraki ölçekli çizimle 704.691. 69 grafik dönüşü artık önce doğrudan sahneyi, ardından normal kalite/efekt yolunu çiziyor; iki yol da geçerli görüntü verene kadar mevcut toparlanma paneli ve tek oyunculu duraklama korunuyor. Yalnız kaynak yenilenirken küçük piksel örnekleri alınır; normal karede ek okuma yapılmaz. Gerçek r147 shader derlemesi ortasında bağlam kaybettirilince oluşan null `.trim()` hatası yalnız GL gerçekten kayıpsa kesilir; sağlam bağlam hataları yutulmaz. Birleşik Android Şövalye iki dönüşte 329.544→329.627 ve 328.660→330.704; iPad UA Cadı 723.189→701.691 ve 678.785→682.849 aydınlık piksel, her kare 256 renk, GL ve JS hatası yok, gövde ve silah bağlı, sınıf/seviye/altın/kat aynı. Düzeltme testleri fiziksel cihaz FPS ölçümü değildir.
+
+## Bekleyen dallar
+
+- `claude/keen-davinci-jqbbg0` (`5c952732`): mobil HUD ve 44px hedefleri, okunabilirlik, taban konumu, uzun sersemletme görsel sınırı. Android kontrollerinde engellenen düğme, taşma ve çakışma 0. İki gerçek sınıf oyun modeli başına 8 sonlu ayak noktası; soğuk hesap 0,9–1,7ms, 1.000 sıcak okuma en çok 0,1ms.
+- `claude/exciting-hypatia-1dtkqr` (`2a66e648`): gerçek karakter güverte vitrini. 1083/1084 ana dal anahtarları korunarak 1089/1088 ayrıldı; yeni 1087 kamera rezervasyonu korundu. Masaüstü ve Android görünümünde iki sınıf, sürükleme, iki model önbelleği, portre yedeği, oyuna giriş/temizlik; kapalı anahtar ilk mobil portre denemesinde zamanlama başarısız, aynı ölçüm tekrarında geçti; iPad görünümünde çizimci hatası portre yedeği geçti.
+- `claude/keen-hypatia-t0mvtc` (`01fde48a`) açıkça ara/geliştirme durumunda; kent ve açılış varlıkları tamamlanmamış, kabul testi yok ve mevcut modül numarası çakışıyor. Dal korunur, üretime katılmaz. `ops/ajan-kilitleri` PR #11 yalnız koordinasyon, oyun dalı değildir.
+
+Bu paket hazırlanırken ana dal e0094a4 ile ilerledi; yeni patron sahnesi ve sağlık testleri korunarak birleştirildi. Yerel derleme ve 62/62 kritik test, 473 depo bağlantısı, hesap kuralları ve yayın ön uç kontrolü yeşil. Gerçek oyuncu kayıtlarında yazma yapılmadı. Fiziksel iPad/Safari, Android cihaz ve kesintisiz 60 FPS ayrıca doğrulanmalıdır.

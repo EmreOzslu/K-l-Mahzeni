@@ -16,7 +16,7 @@ html body #banner.show[data-note230] :is(h2,p){
  font:600 10px/1.35 var(--ft76,Cinzel),serif!important;letter-spacing:.025em!important;
  margin:0!important;text-shadow:none!important;text-overflow:clip!important;
 }
-html body #banner.show[data-note230] p{font-size:9px!important;font-weight:500!important;color:#c4b298!important}
+html body #banner.show[data-note230] p{font-size:10px!important;font-weight:500!important;color:#c4b298!important}
 html body #banner.show[data-note230="a"]{animation:note230a 2.1s linear both!important}
 html body #banner.show[data-note230="b"]{animation:note230b 2.1s linear both!important}
 @keyframes note230a{0%,83%{opacity:.96}100%{opacity:0}}

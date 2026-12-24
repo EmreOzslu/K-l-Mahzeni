@@ -262,7 +262,7 @@ body.hud-pc #drwb10 svg{width:22px!important;height:22px!important}
 body.hud-pc #drw10{left:auto!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 + 30px)!important;max-height:calc(100vh - var(--t-st) - var(--t-mt) - var(--t-mm)/2 - 60px);overflow-y:auto;z-index:30}
 body.hud-pc #drw10 button{min-height:44px;cursor:pointer;touch-action:manipulation}
 body.hud-pc #plate #pXp{display:none!important}
-body.hud-pc #pxy{font-size:5.2px!important;letter-spacing:.02em}
+body.hud-pc #pxy{font-size:9.5px!important;letter-spacing:.02em}
 body.hud-pc :is(#f2,#f3,#hgLock){display:none!important}
 body.hud-pc :is(.hg-orb,#esR,.hg-bar,.hg-fk,#slots,#bInv,#bSk,#bPas){opacity:.8}
 body.hud-pc #slots::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:#100d0b;border-top:1px solid var(--line);pointer-events:none;z-index:-1}

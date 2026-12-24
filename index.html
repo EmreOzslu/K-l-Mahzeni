@@ -1994,6 +1994,47 @@ body.left1073 #joyb{left:auto!important;right:10vw!important}
 .biy1078 b{color:#d4ba8a;font-style:normal}
 @media(max-width:640px){#panel .ck8oy{grid-template-columns:1fr}}
 
+/* 1085 · HUD çakışmaları ve 44 px dokunma hedefleri. Ölçen: tools/hud.py, tools/dokunma.py */
+/* ince zindan diyaloğu: masaüstü ve tablette 5 px yazı ve %40 opaklıktı, okunmuyordu; telefondaki (673) okunurluğa gelir */
+@media(min-height:541px){
+ html:root body.dun60 #dlg#dlg.thin146{transform:translateX(-50%) scale(.9)!important}
+ html:root body.dun60 #dlg#dlg.thin146.on{opacity:.88!important}
+ html:root body.dun60 #dlg#dlg.thin146 .d146-dlg-x::before{inset:-4px}
+ /* tablette menü düğmesi 30 px'ti: resim aynı boyda ve yerde, yakalama alanı 44 */
+ html:root body.mh780.hud-mob #drwb10#drwb10#drwb10{width:44px!important;height:44px!important;margin:-7px!important}
+ html:root body.mh780.hud-mob #drwb10#drwb10#drwb10::before{inset:12px!important}
+}
+/* Kül Yükü diyalogla aynı yerdedir: konuşma sürerken çekilir */
+html:root body:not(*):has(#dlg.thin146.on) #ash522#ash522{visibility:hidden}
+/* telefonda fener düğmesi diyaloğun (82 px'ten başlar, 4 satıra kadar) altında durur */
+@media(orientation:landscape) and (max-height:540px){
+ html:root body.hud-mob #fk952#fk952{bottom:min(52%,calc(100% - 218px - var(--st,0px)))}
+}
+/* masaüstü: beceri yuvaları ve can küresi ekranla büyür, komşuları da onlarla kayar (1440 px'ten itibaren üst üste biniyordu) */
+html:root body.hud-pc #hm980#hm980{left:calc(50% + 3.5 * var(--t-sk,48px) + 38px)}
+html:root body.hud-pc #fk952#fk952{bottom:max(128px,calc(var(--t-d,100px) + 14px))}
+/* Sosyal rozeti şeride oturur; tıklanan alan da şerit kadar, mini haritanın köşesini kapmaz */
+html:root body.hud-pc #social609#social609,html:root body.hud-pc #kmBrorestRoster.social609 #kmBrorestToggle#kmBrorestToggle{height:24px!important}
+/* --- 44 px. --q (673): panel .75 yakınlaştırılmışken de 1 ekran pikseli --- */
+html:root body:is(.mob,.tch68) #panel#panel :is([data-sr120q],.more615>summary,.skillPart618>summary,.avSummary964,.sort615,[data-smith530],.dkLevha,[data-itab]){min-height:calc(44 * var(--q,1px))!important}
+/* başlık şeridi ve rehber dar: görünüm aynı kalır, yakalama alanı büyür (932 static!important verir: relative olmazsa alan bütün başlığı kaplar) */
+html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x]){position:relative!important}
+html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x])::after{content:"";position:absolute;inset:-12px -4px}
+/* Çantadaki "Düzenle" menüsü kutusunun dışına açılır: 780'in details köşe kırpması telefonda menüyü bütünüyle siliyordu */
+html:root body.mh780 #panel#panel[data-m673] #pBody#pBody details.more615{clip-path:none!important}
+/* 9 px altı HUD yazıları (okunur.py): plaka .75 yakınlaştırmada, seviye 13,4 → 10 px */
+html:root body.hud-mob #lvT#lvT{font-size:13.4px!important}
+html:root body:is(.mob,.tch68) #panel#panel .ic5>:is(.up,.dn){font-size:calc(10 * var(--q,1px))!important}
+html:root body #hud #bReinf#bReinf>small{font-size:10px!important}
+html:root body.hud-mob #hud #hgm .hg-row>span{translate:0 1px}
+
+/* 1089 · Güverte vitrini: resim yerine tuval görünür; panel ve şerit düzeni 178'in aynısı */
+body.creator-art174.vit1089 #wrap canvas.tuval1089{visibility:visible}
+html body.vit1089 #createO.cr5.folio178.art174-on{background:none!important}
+html body.vit1089 #createO.cr5.folio178 .classArt174{background:linear-gradient(0deg,#0b0f11d9 0,transparent 34%);transition:none}
+html body.vit1089 #createO.cr5.folio178 .classArt174::before{background:linear-gradient(90deg,transparent 45%,#0c1012b0 96%)}
+html body.vit1089 #createO.cr5.folio178 .classArt174::after{display:none}
+
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
 /* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
@@ -2222,7 +2263,7 @@ body.mob #dlg .og131 .og131s{min-width:59px!important;min-height:59px!important}
 #dlg:has(.og131s) i{display:none!important}
 
 body.mob:not(.land) #dlg .og131:has(.og131s){right:0;bottom:calc(100% + 2px)}
-#tut25 .og131k,#reh96 .og131k{display:block;width:fit-content;margin:3px auto 0;font:600 9px/1.2 var(--fb76,Inter),sans-serif;letter-spacing:.06em;text-transform:none;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:1px 5px;background:rgba(23,20,18,.7)}
+#tut25 .og131k,#reh96 .og131k{display:block;width:fit-content;margin:3px auto 0;font:600 10px/1.2 var(--fb76,Inter),sans-serif;letter-spacing:.06em;text-transform:none;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:1px 5px;background:rgba(23,20,18,.7)}
 
 /* ===== x133 · V7-16 · dokunma hedefi >= 44 px + 8 px ızgara + güvenli alan =====
    Görünüş korunur: büyük hedef ya gerçek min boyut (panel düğmeleri, sekmeler) ya da görünmez ::after alanı (sık simgeler). Denetim: tools/dokunma.py */
@@ -3201,7 +3242,7 @@ body.pnlo10 #skillstick312,body.tv10 #skillstick312{display:none!important}
    height:var(--row429)!important;min-height:0!important;padding:0 7px!important;border-radius:3px!important;gap:4px!important;
    line-height:1!important;align-items:center!important;
   }
-  html body.hud-mob #hud #hgm .hg-row>span{font-size:9px!important;line-height:1!important;letter-spacing:.02em!important}
+  html body.hud-mob #hud #hgm .hg-row>span{font-size:10.5px!important;line-height:1!important;letter-spacing:.02em!important}
   html body.hud-mob #hud #hgm .hg-row>em{font-size:8px!important;line-height:1!important;letter-spacing:.05em!important}
   html body.hud-mob #hud #hgm .hg-row::after{inset:auto 0 1px!important;height:2px!important}
   html body.hud-mob #hud #xpb{
@@ -4206,8 +4247,8 @@ html:root body #panel#panel[data-m673="deri"] #pBody .tipw>.tip{border:0!importa
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .more615>.row #arm15toggle{height:calc(44*var(--q))!important;padding:0 calc(12*var(--q))!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .more615>.row>.arm15>*{width:100%!important;min-height:calc(44*var(--q))!important;margin:0!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw{display:flex!important;flex-direction:column;overflow:hidden!important;height:100%}
- html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5{flex:none!important;margin:0!important;flex-wrap:nowrap!important;gap:0!important;min-height:calc(40*var(--q))!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:flex-start!important;align-items:center}
- html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5>.tab{flex:none;min-height:calc(40*var(--q))!important;padding:0 calc(11*var(--q))!important;font-size:calc(12.5*var(--q))!important}
+ html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5{flex:none!important;margin:0!important;flex-wrap:nowrap!important;gap:0!important;min-height:calc(44*var(--q))!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:flex-start!important;align-items:center}
+ html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5>.tab{flex:none;min-height:calc(44*var(--q))!important;padding:0 calc(11*var(--q))!important;font-size:calc(12.5*var(--q))!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5>.cap5{margin-left:auto;flex:none;min-width:calc(56*var(--q))}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bag5{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;align-content:start;overscroll-behavior:contain;scrollbar-width:thin;padding:calc(4*var(--q))!important;margin:0!important;gap:calc(4*var(--q))!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.xflt{display:none!important}
@@ -4258,7 +4299,7 @@ html:root body #panel#panel[data-m673="deri"] #pBody .tipw>.tip{border:0!importa
  html:root body.hud-mob.dun60 #dlg#dlg.thin146.on{opacity:.88!important}
  html:root body.hud-mob.dun60 #dlg#dlg.thin146 p{font-size:11px!important;line-height:1.3!important}
  html:root body.hud-mob.dun60 #dlg#dlg.thin146 .d146-dlg-x::before{inset:-13px}
- html:root body.hud-mob #ml17#ml17 *{font-size:11px!important}
+ html:root body.hud-mob #ml17#ml17 *{font-size:14px!important}
  html:root body.hud-mob #xact small{display:none!important}
  html:root body.hud-mob #hgm em{font-size:10px!important}
  html:root body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607:not(.no):not(.empty){opacity:.92!important}
@@ -6828,7 +6869,7 @@ body.hud-pc #drwb10 svg{width:22px!important;height:22px!important}
 body.hud-pc #drw10{left:auto!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 + 30px)!important;max-height:calc(100vh - var(--t-st) - var(--t-mt) - var(--t-mm)/2 - 60px);overflow-y:auto;z-index:30}
 body.hud-pc #drw10 button{min-height:44px;cursor:pointer;touch-action:manipulation}
 body.hud-pc #plate #pXp{display:none!important}
-body.hud-pc #pxy{font-size:5.2px!important;letter-spacing:.02em}
+body.hud-pc #pxy{font-size:9.5px!important;letter-spacing:.02em}
 body.hud-pc :is(#f2,#f3,#hgLock){display:none!important}
 body.hud-pc :is(.hg-orb,#esR,.hg-bar,.hg-fk,#slots,#bInv,#bSk,#bPas){opacity:.8}
 body.hud-pc #slots::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:#100d0b;border-top:1px solid var(--line);pointer-events:none;z-index:-1}
@@ -7919,7 +7960,7 @@ html body.mob #panel #pBody .row.bt5>:not(.tab):not(.bar14){padding-left:4px!imp
  html:root body.hud-mob #lootlog#lootlog{zoom:1!important;top:auto!important;left:auto!important;bottom:calc(var(--t-cy) + var(--t-D)*1.2)!important;right:calc(var(--t-cx) + var(--t-D)*2.3)!important;
   width:max-content!important;max-width:min(128px,12vw)!important;max-height:7.2vh!important;overflow:hidden!important;margin:0!important;
   align-items:flex-end!important;justify-content:flex-end!important;gap:1px!important}
- html:root body.hud-mob #lootlog#lootlog :is(.ll,.ll9){font-size:8.5px!important;line-height:1.25!important;letter-spacing:.01em;text-align:right!important;
+ html:root body.hud-mob #lootlog#lootlog :is(.ll,.ll9){font-size:10px!important;line-height:1.25!important;letter-spacing:.01em;text-align:right!important;
   background:rgba(16,13,11,.65)!important;padding:1px 5px!important;margin:0 0 1px!important;border-radius:2px;white-space:normal!important}
 }
 
@@ -8671,7 +8712,7 @@ html body #banner.show[data-note230] :is(h2,p){
  font:600 10px/1.35 var(--ft76,Cinzel),serif!important;letter-spacing:.025em!important;
  margin:0!important;text-shadow:none!important;text-overflow:clip!important;
 }
-html body #banner.show[data-note230] p{font-size:9px!important;font-weight:500!important;color:#c4b298!important}
+html body #banner.show[data-note230] p{font-size:10px!important;font-weight:500!important;color:#c4b298!important}
 html body #banner.show[data-note230="a"]{animation:note230a 2.1s linear both!important}
 html body #banner.show[data-note230="b"]{animation:note230b 2.1s linear both!important}
 @keyframes note230a{0%,83%{opacity:.96}100%{opacity:0}}
@@ -8965,11 +9006,11 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
 /* Telefon: sakin, küçük dünya etiketleri ve ince hedef çubuğu. */
 @layer km218 {
  @media (orientation:landscape){
-  html body.hud-mob #labels .lbl.npc:not(.pl){font-size:7.7px!important;padding:2.1px 4.9px;line-height:1.3}
-  html body.hud-mob #labels .lbl.npc:not(.pl)>span{font-size:7px!important}
+  html body.hud-mob #labels .lbl.npc:not(.pl){font-size:10px!important;padding:2.1px 4.9px;line-height:1.3}
+  html body.hud-mob #labels .lbl.npc:not(.pl)>span{font-size:9.5px!important}
   html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472){padding:2.8px 9.8px!important}
-  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) h2{font-size:9.1px!important}
-  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) p{font-size:7.35px!important}
+  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) h2{font-size:11.5px!important}
+  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) p{font-size:10px!important}
   html body.hud-mob #hud #bb .hb{
    height:3px!important;scale:none!important;box-shadow:0 0 0 1px #92704488!important;
    background:#190c09;border-radius:2px;margin-top:2px
@@ -18707,7 +18748,7 @@ function showSlots(note){
    <span class="mark" aria-hidden="true">${num}</span>
    ${rank?`<span class="rank">${tr('İlah','Divine')} ${rank}</span>`:specialization?`<span class="rank">${tr('Yükseliş','Ascended')}</span>`:''}
    <button type="button" class="slp" data-sl="s${i}" aria-pressed="${selected===i}"${ok?'':' disabled'}>
-    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
+    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':/^(sovalye|cadi)$/.test(m.cls)?'guverte1':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
     <b class="slotName">${specialization?esc(specialization):title}</b>
     <small class="slotClass">${specialization?title+' · ':''}${esc(C.n)}${path&&asc&&path!==asc?' · '+esc(asc):''}</small>
     <span class="record"><b>${tr('Seviye','Level')} ${level??'—'} · ${tr('Mahzen','Crypt')} ${floor??'—'}</b>
@@ -18814,7 +18855,7 @@ function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const
  go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
  $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':k==='sovalye'||k==='cadi'?'guverte1':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
  root.querySelectorAll('.kaPortrait').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail();});
  const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
  $('#clsInfo').innerHTML=`<h3 id="classTitle178" style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
@@ -24142,13 +24183,14 @@ XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.a
 setInterval(()=>{try{if(P&&typeof TIERS!=='undefined'&&(P.tiersOpen||0)<Math.min(4,TIERS.length))P.tiersOpen=Math.min(4,TIERS.length);}catch(e){self.KH&&KH(e)}},500);
 
 /* ===== 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) ===== */
-const GFX69={lost:false,node:null,retry:null,timer:0};
+const GFX69={lost:false,recover:null,node:null,retry:null,timer:0};
 const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,grace:0,need:20,upT:0,pb0:null};
 /* 1) 90/120 Hz ekranlarda oyunu 60'a sabitle: gereksiz işi kes, ısınma/kısma olmasın */
 {const _lp=loop;loop=function(now){
- if((GFX69.lost||wake10.native)&&!NET.on){
+ if((GFX69.lost||GFX69.recover||wake10.native)&&!NET.on){
   requestAnimationFrame(loop);last=now;
   if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;
+  if(GFX69.recover&&!GFX69.lost&&!wake10.native&&!document.hidden)render();
   return;
  }
  const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz ekran hızı ya da tam böleni */
@@ -24197,14 +24239,14 @@ function queueQuality69(){
  });
 }
 /* 3) karar: belirgin düşüşte in, 8 sn kesintisiz 55+ FPS'te geri çık; kısa sürede yine düşerse bekleme ikiye katlanır (titreşim yok) */
-setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||wake10.native||GFX69.lost)return;const now=performance.now();if(now<FGOV.grace){FGOV.bad=0;FGOV.good=0;return;}
+setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||wake10.native||GFX69.lost||GFX69.recover)return;const now=performance.now();if(now<FGOV.grace){FGOV.bad=0;FGOV.good=0;return;}
  const fps=1000/FGOV.ema*(SET.bat?2:FGOV.hz>0&&FGOV.hz<59?60/FGOV.hz:1)/* 995: 45'e sabitlenen cihazda 45 tam puandır */;
  if(fps<56.5){FGOV.good=0;if(++FGOV.bad>=(fps<48?1:2)&&FGOV.lv<FG_PR.length-1){if(FGOV.upT>0&&now-FGOV.upT<20000){FGOV.need=Math.min(80,FGOV.need*2);if(typeof SAGLIK1015!=='undefined')SAGLIK1015.dustu(now);}FGOV.lv++;FGOV.bad=0;FGOV.lockUp=now+3000;queueQuality69();}}
  else{FGOV.bad=0;const cabuk=typeof SAGLIK1015!=='undefined'&&SAGLIK1015.cabuk(now);/* 1015: dövüş bitti ve kartla işlemcide pay var: iki kademe 36 değil ~2 sn'de geri gelir */if(fps>=(cabuk?57.5:59)&&now>FGOV.lockUp&&FGOV.lv>0){if(++FGOV.good>=(cabuk?4:FGOV.need)){FGOV.lv-=cabuk&&FGOV.lv>1?2:1;FGOV.good=0;FGOV.upT=now;FGOV.lockUp=now+(cabuk?400:2000);queueQuality69();}}else FGOV.good=0;
   if(FGOV.lv===0&&now-FGOV.upT>120000)FGOV.need=20;}},400);
 addEventListener('resize',()=>{if(!gfxReady69()||resizeTimer69||backFrame69)return;resizeTimer69=setTimeout(()=>{resizeTimer69=0;if(gfxReady69())fgApply();},60);});
 /* 4) sekme/arka plan dönüşü: ölçümü dondur, 3,5 sn ısınma koruması, bir kare sonra çözünürlüğü yeniden kur */
-function visBack10(){if(!gfxVisible69()){FGOV.grace=Infinity;return;}const now=performance.now();FGOV.next=0;FGOV.last=0;FGOV.ema=16.7;FGOV.bad=0;FGOV.good=0;FGOV.grace=now+3500;try{last=now;}catch(e){self.KH&&KH(e)}
+function visBack10(){if(!gfxVisible69()){FGOV.grace=Infinity;return;}const now=performance.now();FGOV.next=0;FGOV.last=0;FGOV.ema=16.7;FGOV.bad=0;FGOV.good=0;FGOV.grace=GFX69.recover?Infinity:now+3500;try{last=now;}catch(e){self.KH&&KH(e)}
  if(backFrame69)return;
  if(resizeTimer69){clearTimeout(resizeTimer69);resizeTimer69=0;}
  if(qualityFrame69){cancelAnimationFrame(qualityFrame69);qualityFrame69=0;}
@@ -24220,7 +24262,8 @@ function releaseGfx69(){
 function showGfx69(e){
  e.preventDefault();
  if(GFX69.lost)return;
- GFX69.lost=true;FGOV.grace=Infinity;cancelGfxWork69();releaseGfx69();
+ GFX69.lost=true;GFX69.recover=null;FGOV.grace=Infinity;cancelGfxWork69();releaseGfx69();
+ if(GFX69.node)return;/* second loss while the same recovery overlay is active */
  const n=document.createElement('section');n.id='gfxRepair69';
  const heading=document.createElement('h2'),status=document.createElement('p'),retry=document.createElement('button');
  const tr=typeof LANG12==='undefined'?SET.lang!=='en':LANG12!=='en';
@@ -24231,27 +24274,71 @@ function showGfx69(e){
  retry.type='button';retry.className='btn';retry.hidden=true;
  retry.textContent=tr?'Sayfayı yenile':'Reload page';retry.onclick=()=>location.reload();
  n.append(heading,status,retry);document.body.appendChild(n);GFX69.node=n;GFX69.retry=retry;
- GFX69.timer=setTimeout(()=>{if(!GFX69.lost||GFX69.retry!==retry)return;GFX69.timer=0;retry.hidden=false;
+ GFX69.timer=setTimeout(()=>{if((!GFX69.lost&&!GFX69.recover)||GFX69.retry!==retry)return;GFX69.timer=0;retry.hidden=false;
   if(!document.hidden&&!document.body.classList.contains('km-landscape-blocked'))retry.focus({preventScroll:true});
  },4500);
 }
+/* Actual restored GPU state is not necessarily a visible frame yet. In a
+   live dungeon the direct scene is warmed first, then the original quality
+   pipeline. Keep the overlay and single-player pause over both frames. */
+function finishGfx69(){
+ GFX69.recover=null;clearTimeout(GFX69.timer);GFX69.timer=0;
+ GFX69.node?.remove();GFX69.node=GFX69.retry=null;
+}
 function restoreGfx69(){
  if(!GFX69.lost)return;
- {GFX69.lost=false;clearTimeout(GFX69.timer);GFX69.timer=0;
-  GFX69.node?.remove();GFX69.node=GFX69.retry=null;releaseGfx69();}
+ GFX69.lost=false;releaseGfx69();
+ if(MODE==='play'&&typeof P!=='undefined'&&P?.rig&&!P.dead&&typeof Z!=='undefined'&&Z&&!(typeof HAZIR297!=='undefined'&&HAZIR297.is())&&renderer.getContext?.()?.readPixels)
+  GFX69.recover={phase:0,tries:0,busy:false,pixels:new Uint8Array(4*4*4)};
+ else finishGfx69();
  visBack10();
+}
+function visibleGfx69(q){
+ const gl=renderer.getContext(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+ if(gl.isContextLost()||w<4||h<4||renderer.getRenderTarget()!==null)return false;
+ let base=-1,distinct=0,litTiles=0;
+ /* Small samples from the entire frame, not an expensive screen readback.
+    Even very dark scenes qualify on variation, not a brightness threshold. */
+ for(const a of [.15,.5,.85])for(const b of [.2,.5,.8]){
+  const p=q.pixels;let lit=false;p.fill(0);gl.readPixels(Math.min(w-4,Math.floor(w*a)),Math.min(h-4,Math.floor(h*b)),4,4,gl.RGBA,gl.UNSIGNED_BYTE,p);
+  for(let i=0;i<p.length;i+=4){const v=(p[i]<<16)|(p[i+1]<<8)|p[i+2];if(v)lit=true;if(base<0)base=v;else if(v!==base)distinct++;
+   }if(lit)litTiles++;if(litTiles>=3&&distinct>=2)return true;
+ }
+ return false;
 }
 for(const k of ['keydown','keyup','pointerdown','pointerup','touchstart','touchend','click','wheel']){
  addEventListener(k,e=>{
-  if(!GFX69.lost||e.ctrlKey||e.metaKey)return;
+  if((!GFX69.lost&&!GFX69.recover)||e.ctrlKey||e.metaKey)return;
   if(e.type==='keydown'||e.type==='keyup'){
    if(e.target===GFX69.retry&&e.type==='keydown'&&(e.key==='Enter'||e.key===' '))GFX69.retry.click();
   }else if(e.target instanceof Node&&GFX69.node?.contains(e.target))return;
   if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();
  },{capture:true,passive:false});
 }
-{const _r=render;render=function(){if(!GFX69.lost)return _r.apply(this,arguments);};}
-{const _p=updatePad;updatePad=function(){if(!GFX69.lost)return _p.apply(this,arguments);};}
+{const _r=render;render=function(){
+ if(GFX69.lost)return;
+ const q=GFX69.recover;if(!q)return _r.apply(this,arguments);
+ if(q.busy||document.hidden||wake10.native||q.tries>=8)return;
+ q.busy=true;q.tries++;const direct=q.phase===0,c=composer,kl=typeof KL138!=='undefined'&&KL138,b=kl&&kl.busy,ac=renderer.autoClear;
+ try{
+  if(direct){composer=null;if(kl)kl.busy=true;renderer.setRenderTarget(null);
+   const v=renderer.getSize(new THREE.Vector2());renderer.setViewport(0,0,v.x,v.y);renderer.setScissorTest(false);renderer.autoClear=true;}
+  const out=_r.apply(this,arguments);
+  if(GFX69.recover===q&&!GFX69.lost&&visibleGfx69(q)){
+   if(direct)q.phase=1;else{GFX69.recovered=(GFX69.recovered|0)+1;finishGfx69();FGOV.grace=performance.now()+3500;last=performance.now();}
+  }else if(!direct)q.phase=0;
+  return out;
+ }catch(e){if(!q.error){q.error=String(e);console.warn('GFX69 recovery',e);}}
+ finally{if(direct){composer=c;if(kl)kl.busy=b;renderer.autoClear=ac;}q.busy=false;if(q.tries>=8&&GFX69.recover===q&&GFX69.retry)GFX69.retry.hidden=false;}
+};}
+{const _p=updatePad;updatePad=function(){if(!GFX69.lost&&!GFX69.recover)return _p.apply(this,arguments);};}
+/* A loss may happen mid-link, before the DOM contextlost event. r147 then
+   calls .trim() on null shader/program logs. Discard only incomplete work
+   on a truly lost context; preserve every healthy-context exception. */
+for(const ad of ['compile','render']){
+ const f=renderer[ad];if(typeof f!=='function')continue;
+ renderer[ad]=function(){try{return f.apply(this,arguments);}catch(e){if(this===renderer&&renderer.getContext?.()?.isContextLost?.())return;throw e;}};
+}
 try{const cv=renderer.domElement;cv.addEventListener('webglcontextlost',showGfx69);
  cv.addEventListener('webglcontextrestored',restoreGfx69);}catch(_){self.KH&&KH(_)}
 
@@ -43945,10 +44032,23 @@ function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=s
  off168(r,r.kneeR&&r.kneeR.rotation,'x',fL*.22);off168(r,r.legR&&r.legR.rotation,'x',-fL*.08);off168(r,r.kneeL&&r.kneeL.rotation,'x',fR*.22);off168(r,r.legL&&r.legL.rotation,'x',-fR*.08);
 }
 const PL168={v:new THREE.Vector3()};
-function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw;
+/* kahramanın GÖRÜNEN tabanı: st.S gizli eski ayaklardan çıkar, deri gövde (686) onlardan 7–8 cm kalındır → şövalye dışındaki sınıflar yere gömülüyordu.
+   Giyili deri ağların ayak/parmak kemiğine bağlı köşelerinden bağlanma pozunda taban dikdörtgeni alınır (kemik-yerel, ayak başına 4 nokta); kuşam değişince yenilenir. */
+function taban168(r,dt){const D=r.tb168||(r.tb168={t:0,k:'',S:null});if((D.t-=dt)>0)return D.S;D.t=.5;
+ const L=[];let k='';r.root.traverseVisible(o=>{if(o.isSkinnedMesh&&o.userData.h76&&o.skeleton&&o.layers.mask&1){L.push(o);k+=o.id+',';}});
+ if(k===D.k)return D.S;D.k=k;D.S=null;const V=PL168.v,M=new THREE.Matrix4(),Y={};
+ for(const o of L){const g=o.geometry.attributes,pa=g.position,si=g.skinIndex,sw=g.skinWeight,B=o.skeleton.bones,I=o.skeleton.boneInverses;if(!si||!sw)continue;
+  const yan=B.map(b=>{let q=b;for(let i=0;q&&q.isBone&&i<4;i++,q=q.parent)if(/foot|ayak/i.test(q.name))return q;return null;}),n=pa.count;
+  for(let i=0;i<n;i++){let j=0,w=-1;for(let c=0;c<4;c++){const x=sw.array[i*sw.itemSize+c];if(x>w){w=x;j=si.array[i*si.itemSize+c];}}const f=yan[j];if(!f)continue;
+   V.fromBufferAttribute(pa,i).applyMatrix4(o.bindMatrix);const q=Y[f.uuid]||(Y[f.uuid]={b:f,I:I[B.indexOf(f)],P:[],mn:1e9});q.P.push(V.x,V.y,V.z);if(V.y<q.mn)q.mn=V.y;}}
+ const A=Object.values(Y).filter(q=>q.I&&q.P.length>30);if(A.length!==2)return null;const S=[];
+ for(const q of A){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<q.P.length;i+=3){if(q.P[i+1]>q.mn+.02)continue;x0=Math.min(x0,q.P[i]);x1=Math.max(x1,q.P[i]);z0=Math.min(z0,q.P[i+2]);z1=Math.max(z1,q.P[i+2]);}
+  for(const x of[x0,x1])for(const z of[z0,z1])S.push([q.b,new THREE.Vector3(x,q.mn,z).applyMatrix4(q.I)]);}
+ return D.S=S;}
+function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw,S=me&&taban168(r,dt)||st.S;
  if(me&&(P.roll>0||P.dead||P.riding||P.jump||P.leap))return;if(r.roll10)return;
  const b0=B.position.y;B.position.y=0;r.root.updateWorldMatrix(true,false);const ry=r.root.matrixWorld.elements[13];let mn=1e9;
- for(let k=0;k<8;k++){const s=st.S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
+ for(let k=0;k<8;k++){const s=S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
  const tg=mn<-.003?Math.min(.22,-mn):mn>.005?-Math.min(.085,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(tg>o?26:12)));B.position.y=r.pl168;}
 setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);const k=who168(r);if(!k||!dt||SET.fp99===false)return res;
  try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)return res;}plant168(r,dt,k===2);}catch(e){if(!r.err168p){r.err168p=1;console.warn('plant168',e);}}return res;};},0);
@@ -44641,10 +44741,11 @@ function applyCreator173(r,K){
    if(!id||!Object.hasOwn(palette,id)){visible174(false);folio.replaceChildren();return;}
    const existing=store.get(id);
    if(existing){show174(id,existing);return;}
+   if(typeof VIT1089!=='undefined'&&VIT1089.sinif(id)){/* oynanabilir sınıflar resim değil: güvertede oyundaki model (1089) */visible174(true);folio.replaceChildren();return;}
    // Clear the old portrait immediately; pending or failed loads use the same matte.
    visible174(true);
    folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
-   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':'folio1'),first=!pending.has(id);
+   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':(id==='sovalye'||id==='cadi')?'guverte1':'folio1'),first=!pending.has(id);
    if(first)pending.add(id);
    GORSEL744.resim(u,first?im=>{pending.delete(id);if(!im.naturalWidth)return;im.alt='';im.decoding='async';store.set(id,im);show174(id,im);}:undefined);
   }
@@ -44659,12 +44760,13 @@ function applyCreator173(r,K){
    };
   }
   sync174();
+  addEventListener('vitrin1089yok',()=>{selected='';sync174();});/* 3B kurulamazsa eski portre */
  }
 }
 
 /* 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler.
    Dünya, ışıkları ve kaynakları yalnız ara sahneye aittir. */
-function shipScene175({renderer,heroClass,player,reducedMotion}={}){
+function shipScene175({renderer,heroClass,player,reducedMotion,oyuncusuz}={}){
  if(!renderer||typeof THREE==='undefined')return null;
  const T=THREE,world=new T.Scene(),cam=new T.PerspectiveCamera(41,1,.048,180);
  const reduce=reducedMotion??(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -45167,7 +45269,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const motes=new T.Points(airG,motesMat);hold.add(motes);
  /* Gerçek rigler 177'de; sahnenin blokajı 175'te. */
  const actors=group(world);
- const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce,seats:castSeats}):null;
+ const cast=!oyuncusuz&&typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce,seats:castSeats}):null;
  if(cast){
   if(cast.extras)actors.add(cast.extras);
   if(cast.hero)actors.add(cast.hero);
@@ -45270,12 +45372,12 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    gl_FragColor=vec4(.014,.009,.007,.36*ink);
   }`}));
  const feet=[],silhouettes=[];
- if(cast)for(let i=0;i<6;i++){
+ if(cast||oyuncusuz)for(let i=0;i<(cast?6:1);i++){
   const mark=mesh(actors,plate,shadeMat,0,0,0,.46,.65,1);
   mark.rotation.x=-Math.PI/2;feet.push(mark);
   const body=mesh(actors,plate,castShadow);body.rotation.x=-Math.PI/2;silhouettes.push(body);
  }
- function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced}={}){
+ function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced,vitrin}={}){
   if(dead)return;
   const b=beat==='wake'?'hold':beat==='arrival'?'harbor':shot==='rise'?'rise':beat;
   const inside=time<19.14,port=b==='harbor'||b==='land';
@@ -45369,6 +45471,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
     shadow.scale.y=.47+stretch*.82;shadow.rotation.z=inside?-.16:.62;
    }
   }
+  /* 1089 güverte vitrini: aynı gemi, kendi kadrajı ve ışığı */
+  if(vitrin)vitrin({skyPlane,feet,silhouettes,world,cam,actors,ship,ambient,key,rim,lamp,fill,sky,seaMood,aspect});
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?.89:1.05;renderer.render(world,cam);}
   finally{renderer.toneMappingExposure=exposure;}
@@ -46265,7 +46369,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false,seats=[]}={}){
    plate.querySelector('div').textContent=idx+' / '+String(items.length).padStart(2,'0');
    rail.setAttribute('role','group');rail.setAttribute('aria-label',title('Sekiz sınıf','Eight classes'));
    for(const item of items){
-    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':'folio1';
+    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':slug==='sovalye'||slug==='cadi'?'guverte1'/* 1089: oyundan çekilmiş kare */:'folio1';
     item.style.setProperty('--folioThumb','url("assets/intro/class-'+slug+'.webp?v='+version+'")');
    }
    const old=info.querySelector(':scope > .folioDetail178');
@@ -83349,6 +83453,10 @@ const AKICI706=(()=>{
  const off=/[?&]c706=0/.test(location.search),zorla=+(/[?&]c706=(0?\.\d+)/.exec(location.search)||[])[1]||0;
  const S={s:1,h:1,ema:0,son:0,cpu:0,gpu:0,t:0,iyi:0,bek:2500,uyku:0,dene:0,e0:0,s0:1,yuk:0,adim:0,q:null,ex:undefined,kul:0,n:0,kare:0};
  const on=()=>!off&&SET.akici706!==false;
+ /* GPU query and extension handles are per context generation. Do not poll/delete old handles after restoration. */
+ const sorguTemizle=()=>{S.q=null;S.ex=undefined;S.acik=0;S.bos=0;S.gpu=0;};
+ renderer.domElement.addEventListener('webglcontextlost',sorguTemizle);
+ renderer.domElement.addEventListener('webglcontextrestored',sorguTemizle);
  /* netlik tabanı: ekranın piksel başına en az çizimi. Eskiden üç yönetici (69, 674, 706) habersizce çarpılıp görüntüyü çeyreğe indirebiliyordu.
     Güçlü ya da orta cihazda taban telefonda 1,9 · bilgisayarda ,9'dur; kart kanıtlı biçimde yetişmiyorsa (12 sn, S.zor) bir kademe daha iner.
     Zayıf cihaz, pil tasarrufu ve elle seçilen düşük çözünürlük eski sınırlarında kalır */
@@ -83360,7 +83468,7 @@ const AKICI706=(()=>{
  const islemci=()=>S.gpu>0?S.gpu<hedef()*.72:S.cpu>S.ema*.78&&S.ema>0;
  const hedef=()=>1000/(SET.bat?30:FGOV.hz||60);
  KL138.once=()=>{const r=KL138.rt,s=S.s,w=Math.max(2,Math.round(KL138.w*s)),h=Math.max(2,Math.round(KL138.h*s));r.viewport.set(0,0,w,h);KL138.mu.dr.value.set(w/KL138.w,h/KL138.h);NOKTA706.value=s;S.kul=1;S.kare++;sor();};
- KL138.sonra=()=>{NOKTA706.value=1;const gl=renderer.getContext();if(S.acik){gl.endQuery(S.ex.TIME_ELAPSED_EXT);S.acik=0;}};
+ KL138.sonra=()=>{NOKTA706.value=1;const gl=renderer.getContext();if(S.acik){try{if(!gl.isContextLost()&&S.ex)gl.endQuery(S.ex.TIME_ELAPSED_EXT);}finally{S.acik=0;}}};
  const FSB=`uniform sampler2D tDiffuse;uniform vec2 px,dr;varying vec2 vUv;
 vec4 O7(float x,float y){return texture2D(tDiffuse,min(vec2(x,y),dr-px*.5));}
 void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),c=f*(.5+f*(2.-1.5*f)),d=f*f*(-.5+.5*f),e=b+c,q=(t-1.)*px,r=(t+2.)*px,m=(t+c/e)*px;vec4 o=O7(m.x,m.y);
@@ -83392,7 +83500,7 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
   }finally{KL138.busy=false;}};
  /* kart süresi: on karede bir, sonucu beklemeden */
  function sor(){
-  const gl=renderer.getContext();if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){self.KH&&KH(e)}}
+  const gl=renderer.getContext();if(gl.isContextLost())return;if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){self.KH&&KH(e)}}
   const x=S.ex;if(!x||off)return;if(S.q){if(!gl.getQueryParameter(S.q,gl.QUERY_RESULT_AVAILABLE)){if(++S.bos>90){gl.deleteQuery(S.q);S.q=null;S.ex=null;S.gpu=0;}return;}const v=gl.getQueryParameter(S.q,gl.QUERY_RESULT)/1e6,d=gl.getParameter(x.GPU_DISJOINT_EXT);gl.deleteQuery(S.q);S.q=null;if(!d&&v>.05&&v<400)S.gpu=S.gpu?S.gpu+(v-S.gpu)*.35:v;}
   if(S.kare%10===0){S.q=gl.createQuery();S.bos=0;gl.beginQuery(x.TIME_ELAPSED_EXT,S.q);S.acik=1;}}
  function karar(now){
@@ -86159,7 +86267,7 @@ const CMB750=(()=>{
   if(!Z?.enemies||!lv())return;
   for(const e of Z.enemies){if(!(e.k750>0)){if(e.stun>2.6&&!e.dead){e.k750=e.stun;S.brk++;kirildi(e);}else continue;}const R0=e.rig?.root;if(!R0)continue;
    if(e.dead||!(e.stun>0)){e.k750=0;if(!e.dead){R0.rotation.x=R0.rotation.z=0;R0.position.y=0;}continue;}
-   e.k750=e.stun;const sc=e.rig.sc||e.d?.sc||1,k=Math.min(1,(3-e.stun)*5)*Math.min(1,e.stun*3),a=e.face||0,sw=Math.sin(T*3.1)*.05;
+   e.k750=e.stun;const sc=e.rig.sc||e.d?.sc||1,k=clamp((3-e.stun)*5,0,1)*Math.min(1,e.stun*3),a=e.face||0,sw=Math.sin(T*3.1)*.05;
    if(R0.rotation.order!=='XZY')R0.rotation.order='XZY';
    R0.position.y=-.17*sc*k;R0.rotation.x=(.24*Math.cos(a)+sw)*k;R0.rotation.z=(-.24*Math.sin(a)+sw)*k;
    if(fxOk()&&rnd()<dt*14){const q=T*5+rnd();PA.emit(e.x+Math.cos(q)*.55*sc,2.15*sc,e.z+Math.sin(q)*.55*sc,0,.1,0,.35,.13,[1,.86,.4],0,1,0);}
@@ -98370,7 +98478,7 @@ function kesif996(f){const q=P&&P.tq10&&P.tq10.mira;if(!q||q.s!==1)return true;i
    73_front'un showTitle'ı her açılışta çizer; kare başına iş yok. Kapatma: ?c996=0 */
 const VITRIN996=(()=>{
  const AK=acik710(996),T=(a,b)=>T16(a,b),S={ac:false,n:0},st=document.getElementById('startO');let el=null,imza='';
- const POR={sovalye:'assets/intro/class-sovalye.webp',cadi:'assets/intro/class-cadi.webp'};
+ const POR={sovalye:'assets/intro/class-sovalye.webp?v=guverte1',cadi:'assets/intro/class-cadi.webp?v=guverte1'};
  const ad=c=>typeof semanticLabel473==='function'?semanticLabel473(CLASSES[c].n):CLASSES[c].n;
  const ne=t=>{if(!t)return'';const d=Math.max(0,Date.now()-t)/6e4,h=d/60,g=h/24;return d<2?T('Az önce','Just now'):h<1?T((d|0)+' dk önce',(d|0)+'m ago'):h<24?T((h|0)+' saat önce',(h|0)+'h ago'):g<2?T('Dün','Yesterday'):g<60?T((g|0)+' gün önce',(g|0)+'d ago'):T((g/30|0)+' ay önce',(g/30|0)+'mo ago');};
  function liste(){const L=[];for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m&&classPlayable406(m.cls))L.push(Object.assign({i},m));}return L.sort((a,b)=>b.t-a.t||a.i-b.i);}
@@ -98603,7 +98711,7 @@ function pumpBackgroundAudio45(){
 const KALABALIK1010=(()=>{
  const S={off:/[?&]c1010=0\b/.test(location.search),on:true,dok:0,tam:0,ps:0,gizli:0,err:null};
  if(S.off||typeof renderer==='undefined'||!renderer)return S;
- const gl=renderer.getContext(),W2=renderer.capabilities.isWebGL2,PR=renderer.properties;
+ const gl=renderer.getContext(),W2=renderer.capabilities.isWebGL2;
  /* --- pixelStorei --- */
  const D=new Map([[37440,false],[37441,false],[3317,4],[37443,37444]]),ps0=gl.pixelStorei;/* WebGL başlangıç değerleri */
  gl.pixelStorei=function(k,v){if(S.on&&D.has(k)&&D.get(k)===v){S.ps++;return;}ps0.call(this,k,v);if(D.has(k))D.set(k,v);};
@@ -98611,7 +98719,8 @@ const KALABALIK1010=(()=>{
  /* --- kemik dokusu --- */
  const SK=THREE.Skeleton.prototype,u0=SK.update;
  SK.update=function(){const T=this.boneTexture;if(!T||!S.on||!W2)return u0.apply(this,arguments);
-  const p=PR.get(T),src=T.source,q=src&&PR.get(src),im=T.image;
+  /* r147 context restore creates a new WebGLProperties. Never reuse the old texture handles. */
+  const PR=renderer.properties,p=PR.get(T),src=T.source,q=src&&PR.get(src),im=T.image;
   if(!p.__webglTexture||p.__version!==T.version||!q||q.__version!==src.version||im.data!==this.boneMatrices||T.type!==THREE.FloatType||T.format!==THREE.RGBAFormat||gl.isContextLost()){S.tam++;return u0.apply(this,arguments);}
   this.boneTexture=null;try{u0.apply(this,arguments);}finally{this.boneTexture=T;}
   renderer.state.bindTexture(3553,p.__webglTexture);gl.pixelStorei(37440,false);gl.pixelStorei(37441,false);gl.pixelStorei(3317,4);gl.pixelStorei(37443,0);
@@ -98645,7 +98754,7 @@ const KALABALIK1010=(()=>{
 const TOPLU1011=(()=>{
  const S={off:/[?&]c1011=0\b/.test(location.search),on:true,n:0,grup:0,cizim:0,tek:0,err:null};
  if(S.off||typeof renderer==='undefined'||!renderer||!renderer.capabilities.isWebGL2||typeof YONTU760==='undefined'||!YONTU760)return S;
- const gl=renderer.getContext(),PR=renderer.properties,GEN=256,SAT=64,KAP=GEN*SAT/4,VERI=new Float32Array(GEN*SAT*4);
+ const gl=renderer.getContext(),GEN=256,SAT=64,KAP=GEN*SAT/4,VERI=new Float32Array(GEN*SAT*4);
  const T=new THREE.DataTexture(VERI,GEN,SAT,THREE.RGBAFormat,THREE.FloatType);T.name='kemik1011';T.needsUpdate=true;
  const U={value:T},I=new THREE.Matrix4(),M=new THREE.Matrix4(),FR=new THREE.Frustum(),K=new THREE.Sphere();
  const ISK={bones:[],boneInverses:[],boneMatrices:VERI,boneTexture:T,boneTextureSize:GEN,frame:-1,update(){},dispose(){}};
@@ -98690,7 +98799,8 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
    const G=grup(g,b,ad,cs),h=r.yo760,hv=h&&G.hat&&h.visible&&h.parent===R&&h.material===HM&&h.geometry===g&&h.layers.mask===1;
    G.L.push(y,m,bas,hv?h:null);if(hv)G.nh++;bas+=B.length;S.n++;}
   if(bas)yukle(Math.ceil(bas*4/GEN));bitir();}
- function yukle(sat){const p=PR.get(T),q=PR.get(T.source);
+ function yukle(sat){/* Context recovery replaces the renderer's WebGLProperties in r147. */
+  const PR=renderer.properties,p=PR.get(T),q=PR.get(T.source);
   if(!p.__webglTexture||p.__version!==T.version||q.__version!==T.source.version||gl.isContextLost()){T.needsUpdate=true;return;}
   renderer.state.bindTexture(3553,p.__webglTexture);gl.pixelStorei(37440,false);gl.pixelStorei(37441,false);gl.pixelStorei(3317,4);gl.pixelStorei(37443,0);gl.texSubImage2D(3553,0,0,0,GEN,sat,6408,5126,VERI);}
  function bitir(){for(const G of GR.values()){const L=G.L,n=L.length/4;if(!n){G.gov.visible=false;if(G.hat)G.hat.visible=false;if(++G.bos>1800)at(G);continue;}G.bos=0;
@@ -101437,6 +101547,88 @@ const GECE1083=(()=>{
    koşuyordu; tek tek 2-4 ms, ama ara sıra üçü dördü aynı kareye düşünce 16 ms aşılıyordu ("rastgele takılma"). Artık bir karede en çok biri koşar, sırası gelmeyen
    sonraki kareyi bekler. Kare çizilmiyorsa (perde, kare bekçisi) 120 ms sonra yine izin verilir: hiçbir iş aç kalmaz. */
 function nobet1084(){const f=renderer.info.render.frame,t=performance.now(),N=nobet1084;if(N.f===f&&t-(N.t||0)<120){N.b=(N.b||0)+1;return false;}N.f=f;N.t=t;N.v=(N.v||0)+1;return true;}
+
+/* 1089 · Güverte vitrini (Emre, 24 Ara: "şövalye ve cadı dediğin gibi olsun, yakında olacak olanların portresi kalsın").
+   Karakter yaratmada oynanabilir iki sınıf boyalı portreyle değil, oyuna gireceğin modelle görünür: açılıştaki geminin güvertesinde,
+   başlangıç zırhı ve silahıyla. Sınıf değişince yolcu değişir; ışık, kamera ve deniz aynı kalır. Sürükleyince yolcu döner.
+   Yalnız yaratma ekranı açıkken çizer, ekran kapanınca sahneyi ve iskeletleri siler. Oyundaki P'ye dokunmaz: vitrin kendi kişisini
+   yalnız kendi işi süresince P yerine koyar. Sahne kurulamazsa 174 eski portreyi gösterir. Kapatma: ?c1089=0 */
+const VIT1089=(()=>{
+ const off=/[?&]c1089=0\b/.test(location.search),L=new Set(['sovalye','cadi']);
+ const S={sahne:null,kisi:new Map(),sec:null,t:0,son:0,don:0,tut:null,hata:off,ac:0,ilk:0,kare:0,durus:0,y:0,l:1.9,foto:0,az:.85,bak:-.36};
+ const kok=()=>document.getElementById('createO');
+ const sinif=id=>!S.hata&&L.has(id)&&typeof shipScene175==='function'&&typeof KG170!=='undefined'&&!GFX69.lost;
+ const acik=()=>{const k=kok();return !S.hata&&MODE==='create'&&k&&!k.classList.contains('hide')&&L.has(SELCLS);};
+ /* vitrin kişisi yalnız f() süresince oyuncu sayılır */
+ function yerine(p,f){const o=P,s=ST;P=p;try{return f();}finally{P=o;ST=s;}}
+ function silah(p){const C=CLASSES[p.cls],w=makeGear(1,0,'weapon'),b=BASES.weapon.find(x=>x.n===C.start);if(!b)return;w.base=b.n;w.m=b.m;w.cls=b.cls;w.name=b.n;p.eq.weapon=w;p.eq.armor=makeGear(1,0,'armor');}
+ function kisi(){const id=SELCLS+'|'+SELCLOAK;let k=S.kisi.get(id);if(k)return k;
+  const p=newPlayer(SELCLS,'',SELCLOAK);k={p,r:null,c:SELCLS};S.kisi.set(id,k);for(const [i,x] of [...S.kisi])if(S.kisi.size>2&&x!==k)sil(i,x);/* en çok iki yolcu bellekte */
+  yerine(p,()=>{silah(p);buildPlayerRig();k.r=p.rig;if(k.r)k.r.root.parent?.remove(k.r.root);});
+  const r=k.r;if(!r)throw Error('iskelet yok');
+  /* model sonradan inerse: o anda P başkasıdır, 170 kendisi takamaz */
+  load170(k.c,()=>hazirla183(k.c,()=>{if(S.kisi.get(id)===k&&!r.kg170)yerine(p,()=>tak170(r,k.c));}));
+  return k;}
+ /* kamera omuz hizasından biraz aşağıda, yolcu panelin solunda kalan boşluğun ortasında */
+ const BOY=.78,TABAN=.035;/* oyundaki kahraman ~2,3 birim, gemi insan ölçüsünde */
+ const goz=new THREE.Vector3(),bak=new THREE.Vector3();
+ function kadraj(o){const {skyPlane,feet,silhouettes,ship,world,cam,actors,ambient,key,rim,lamp,fill,sky,seaMood}=o,k=S.sec,r=k&&k.r,W=innerWidth,H=innerHeight,dik=H>W,kisa=H<500;
+  /* yolcu güverteyle birlikte kalkar, iner */
+  actors.position.y=ship.position.y+10*Math.sin(ship.rotation.x);actors.rotation.set(ship.rotation.x,0,ship.rotation.z);
+  for(const x of S.kisi.values())if(x!==k&&x.r)x.r.root.visible=false;
+  if(r){if(r.root.parent!==actors)actors.add(r.root);r.root.visible=true;r.root.scale.setScalar(BOY);r.root.position.set(.35,S.y,-4.1);}
+  /* boş alan: sağdaki panel ve alttaki sınıf şeridi dışında kalan yer. Yolcu oraya tam boy sığar, ortalanır */
+  const pan=document.querySelector('#createO .cr')?.getBoundingClientRect(),ser=document.querySelector('#createO .cl')?.getBoundingClientRect();
+  const sag=!dik&&pan&&pan.width>80&&pan.left>W*.35?pan.left:W,ust=S.foto?H*.05:dik?46:kisa?6:16,alt=S.foto?H*1.02:(ser&&ser.top>H*.25?ser.top:H)-(dik?52:kisa?4:22);/* foto: araç kare çekerken arayüz yok (tools/guverte_foto.py) */
+  const f=dik?40:36,boy=S.foto?1.12:dik?1.02:2.02,/* dik ekranda alan kısa: belden yukarısı */uz=Math.min(4.6,Math.max(1.3,boy*H/Math.max(120,alt-ust)/(2*Math.tan(f*Math.PI/360)))),nef=RM1089.matches?0:Math.sin(S.t*.42),dal=actors.position.y*.8;
+  goz.set(.35+Math.sin(S.az)*uz+nef*.05,(dik?1.42:1.32)+nef*.02+dal,-4.1-Math.cos(S.az)*uz);bak.set(.35,(dik?S.foto?1.36:1.4:.95)+dal,-4.1);
+  cam.position.copy(goz);cam.fov=f;cam.lookAt(bak);
+  cam.setViewOffset(W,H,(W-sag)/2,H/2-(ust+alt)/2,W,H);cam.updateProjectionMatrix();
+  skyPlane.scale.multiplyScalar(1.75);/* kaydırılmış görüntüde gök kenarı görünmesin */
+  /* soğuk gök, tek sıcak kaynak: küpeştedeki fener. Işık yönleri kameraya göre: r sağ, i ileri */
+  const co=Math.cos(S.az),si=Math.sin(S.az),yer=(l,r,i,y)=>l.position.set(.35-co*r-si*i,y,-4.1-si*r+co*i);
+  ambient.intensity=.55;ambient.color.setHex(0x8fa6b8);key.color.setHex(0x9db8cc);key.intensity=.75;yer(key,-3,-3,4);key.target.position.set(.35,1,-4.1);
+  rim.color.setHex(0xa9c4d6);rim.intensity=1.1;yer(rim,-1.8,2.4,3);
+  lamp.color.setHex(0xffa863);yer(lamp,1.35,-.7,1.6);lamp.distance=9;
+  /* temas gölgesi ve fenerin ters yönüne düşen gölge */
+  feet[0].visible=silhouettes[0].visible=!!r;feet[0].position.set(.35,.012,-4.1);feet[0].scale.set(.95,.8,1);
+  const gx=.35-lamp.position.x,gz=-4.1-lamp.position.z,ga=Math.atan2(gx,gz);silhouettes[0].rotation.z=ga;silhouettes[0].scale.set(.52,.8,1);silhouettes[0].position.set(.35+Math.sin(ga)*.8,.016,-4.1+Math.cos(ga)*.8);
+  lamp.intensity=S.l*(1+(RM1089.matches?0:.05*Math.sin(S.t*6.1)+.04*Math.sin(S.t*17.4)));
+  fill.color.setHex(0x6f8b9c);yer(fill,-1.6,-2,1.2);fill.intensity=.35;
+  sky.color.setRGB(.5,.54,.58);seaMood.value=.6;world.fog.color.setHex(0x34434b);}
+ /* en alçak ayak güverteye değsin: duruş değişince beden batmaz, havada kalmaz */
+ const ay=new THREE.Vector3();
+ function bas(r){const B=r.v1089||(r.v1089=['ball_l','ball_r'].map(n=>r.kg170.s.getObjectByName(n)).filter(Boolean));if(!B.length)return;let y=9;for(const b of B){b.getWorldPosition(ay);r.root.parent.worldToLocal(ay);y=Math.min(y,ay.y);}
+  const d=TABAN-y;S.y+=d;r.root.position.y=S.y;r.root.updateWorldMatrix(false,true);}
+ const RM1089=matchMedia('(prefers-reduced-motion: reduce)');
+ function sil(id,k){S.kisi.delete(id);if(k.r)yerine(k.p,()=>{try{k.r.root.parent?.remove(k.r.root);disposeRig(k.r);}catch(e){self.KH&&KH(e)}k.p.rig=null;});}
+ function kapat(){if(S.sahne){try{S.sahne.dispose();}catch(e){self.KH&&KH(e)}S.sahne=null;}for(const [id,k] of [...S.kisi])sil(id,k);S.sec=null;S.ac=0;document.body.classList.remove('vit1089','vit1089a');}
+ function kare(now){
+  if(!acik()||GFX69.lost){if(S.sahne||S.kisi.size||document.body.classList.contains('vit1089'))kapat();if(MODE!=='create'){S.don=0;setTimeout(()=>requestAnimationFrame(kare),250);return;}requestAnimationFrame(kare);return;}
+  requestAnimationFrame(kare);
+  /* telefon dikeyken oyun kapalı (87): yön kilidi beklenirken de sahne kurulmaz */
+  if(document.hidden||MOBILE&&typeof LAND87!=='undefined'&&LAND87.media.matches){S.son=now;return;}
+  const dt=Math.min(.05,Math.max(0,(now-S.son)/1000));S.son=now;S.t+=dt;
+  try{
+   document.body.classList.add('vit1089');renderer.domElement.classList.add('tuval1089');
+   if(!S.sahne)S.sahne=shipScene175({renderer,oyuncusuz:true,reducedMotion:RM1089.matches});
+   const k=kisi();if(S.sec!==k){S.sec=k;S.don=0;}
+   const r=k.r,p=k.p;
+   yerine(p,()=>{const g=typeof GRIP15!=='undefined'?GRIP15.force:0;if(typeof GRIP15!=='undefined')GRIP15.force=S.durus;
+    try{if(!S.tut)S.don*=Math.exp(-dt*.9);r.yaw.rotation.y=Math.PI-S.az+S.bak+S.don;
+     animRig(r,dt,{spd:0,act:null,actT:0,actDur:0,hurt:0,T:S.t});if(r.kgw)wait170(r);
+     S.sahne.render({time:60+S.t,beat:'deck',shot:'hero',index:6,elapsed:S.t,phase:.5,vitrin:o=>{kadraj(o);if(r.kg170){r.root.updateWorldMatrix(true,true);rimm170();u170(r);bas(r);}}});
+    }finally{const K=r.kg170;if(K&&K.drawBlade279){K.drawBlade279.quaternion.copy(K.original279);K.drawBlade279=null;}if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);if(typeof GRIP15!=='undefined')GRIP15.force=g;}});
+   S.kare++;if(r.kg170&&!S.ac){S.ac=1;document.body.classList.add('vit1089a');}
+  }catch(e){console.warn('1089 vitrin',e);kapat();S.hata=true;S.err=String(e&&e.stack||e);dispatchEvent(new Event('vitrin1089yok'));}
+ }
+ if(!off){requestAnimationFrame(kare);
+  /* #createO dokunuşu geçirir; panel ve düğme dışında bir yere basılıp sürüklenince yolcu döner */
+   addEventListener('pointerdown',e=>{if(!acik()||e.target.closest?.('.cl,.cr,.kmNav210,.folioHead178,button,input,label,a'))return;S.tut={x:e.clientX,o:S.don,id:e.pointerId};},{passive:true});
+   addEventListener('pointermove',e=>{if(S.tut&&e.pointerId===S.tut.id)S.don=S.tut.o+(e.clientX-S.tut.x)*.009;},{passive:true});
+   for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>{if(S.tut&&e.pointerId===S.tut.id)S.tut=null;},{passive:true});}
+ return {S,off,sinif,acik};
+})();
 
 })();
 </script>

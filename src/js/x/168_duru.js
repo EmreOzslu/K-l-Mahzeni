@@ -65,10 +65,23 @@ function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=s
  off168(r,r.kneeR&&r.kneeR.rotation,'x',fL*.22);off168(r,r.legR&&r.legR.rotation,'x',-fL*.08);off168(r,r.kneeL&&r.kneeL.rotation,'x',fR*.22);off168(r,r.legL&&r.legL.rotation,'x',-fR*.08);
 }
 const PL168={v:new THREE.Vector3()};
-function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw;
+/* kahramanın GÖRÜNEN tabanı: st.S gizli eski ayaklardan çıkar, deri gövde (686) onlardan 7–8 cm kalındır → şövalye dışındaki sınıflar yere gömülüyordu.
+   Giyili deri ağların ayak/parmak kemiğine bağlı köşelerinden bağlanma pozunda taban dikdörtgeni alınır (kemik-yerel, ayak başına 4 nokta); kuşam değişince yenilenir. */
+function taban168(r,dt){const D=r.tb168||(r.tb168={t:0,k:'',S:null});if((D.t-=dt)>0)return D.S;D.t=.5;
+ const L=[];let k='';r.root.traverseVisible(o=>{if(o.isSkinnedMesh&&o.userData.h76&&o.skeleton&&o.layers.mask&1){L.push(o);k+=o.id+',';}});
+ if(k===D.k)return D.S;D.k=k;D.S=null;const V=PL168.v,M=new THREE.Matrix4(),Y={};
+ for(const o of L){const g=o.geometry.attributes,pa=g.position,si=g.skinIndex,sw=g.skinWeight,B=o.skeleton.bones,I=o.skeleton.boneInverses;if(!si||!sw)continue;
+  const yan=B.map(b=>{let q=b;for(let i=0;q&&q.isBone&&i<4;i++,q=q.parent)if(/foot|ayak/i.test(q.name))return q;return null;}),n=pa.count;
+  for(let i=0;i<n;i++){let j=0,w=-1;for(let c=0;c<4;c++){const x=sw.array[i*sw.itemSize+c];if(x>w){w=x;j=si.array[i*si.itemSize+c];}}const f=yan[j];if(!f)continue;
+   V.fromBufferAttribute(pa,i).applyMatrix4(o.bindMatrix);const q=Y[f.uuid]||(Y[f.uuid]={b:f,I:I[B.indexOf(f)],P:[],mn:1e9});q.P.push(V.x,V.y,V.z);if(V.y<q.mn)q.mn=V.y;}}
+ const A=Object.values(Y).filter(q=>q.I&&q.P.length>30);if(A.length!==2)return null;const S=[];
+ for(const q of A){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<q.P.length;i+=3){if(q.P[i+1]>q.mn+.02)continue;x0=Math.min(x0,q.P[i]);x1=Math.max(x1,q.P[i]);z0=Math.min(z0,q.P[i+2]);z1=Math.max(z1,q.P[i+2]);}
+  for(const x of[x0,x1])for(const z of[z0,z1])S.push([q.b,new THREE.Vector3(x,q.mn,z).applyMatrix4(q.I)]);}
+ return D.S=S;}
+function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw,S=me&&taban168(r,dt)||st.S;
  if(me&&(P.roll>0||P.dead||P.riding||P.jump||P.leap))return;if(r.roll10)return;
  const b0=B.position.y;B.position.y=0;r.root.updateWorldMatrix(true,false);const ry=r.root.matrixWorld.elements[13];let mn=1e9;
- for(let k=0;k<8;k++){const s=st.S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
+ for(let k=0;k<8;k++){const s=S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
  const tg=mn<-.003?Math.min(.22,-mn):mn>.005?-Math.min(.085,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(tg>o?26:12)));B.position.y=r.pl168;}
 setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);const k=who168(r);if(!k||!dt||SET.fp99===false)return res;
  try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)return res;}plant168(r,dt,k===2);}catch(e){if(!r.err168p){r.err168p=1;console.warn('plant168',e);}}return res;};},0);
