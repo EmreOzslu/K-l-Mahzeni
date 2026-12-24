@@ -433,6 +433,17 @@
         "ops/cloudflare/account/p45-07-save-runtime.test.mjs",
         "tools/tests/p45_07_backup_native.cjs"
       ]
+    },
+    "P45-07-NETWORK2": {
+      "agent": "codex",
+      "base": "a5c50aeddca8cf3f1e1c171bc726585519ccce93",
+      "branch": "dot/p45-07-network2",
+      "id": "p45-07-network2",
+      "paths": [
+        "ops/cloudflare/account/brorest-game.js",
+        "tools/tests/p45_07_brorest.cjs",
+        "docs/qa/p45-07-brorest.md"
+      ]
     }
   },
   "version": 1
