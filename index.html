@@ -73791,8 +73791,8 @@ const HIS590=(()=>{
  }
  /* 39 · ağır saldırı uyarısı: 7 m içindeki düşman ağır vuruşa kalkınca */
  function telTick(){
-  try{if(!on()||!cbt()||typeof ENS==='undefined'||typeof P==='undefined'||!P||P.dead)return;const t=now();if(t-S.tel<1200)return;
-   for(const e of ENS){if(!e||e.dead||e.act!=='e40_heavy')continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz<49){S.tel=t;play('uyari','alrt');return;}}}catch(e){self.KH&&KH(e)}
+  try{if(!on()||!cbt()||typeof Z==='undefined'||!Z||!Z.enemies||typeof P==='undefined'||!P||P.dead)return;const t=now();if(t-S.tel<1200)return;
+   for(const e of Z.enemies){if(!e||e.dead||e.ally||e.act!=='e40_heavy')continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz<49){S.tel=t;play('uyari','alrt');return;}}}catch(e){self.KH&&KH(e)}
  }
  function ctxWatch(){
   try{const c=document.getElementById('ctx');if(!c||typeof MutationObserver==='undefined')return;let vis=c.style.display!=='none'&&c.style.display!=='';
