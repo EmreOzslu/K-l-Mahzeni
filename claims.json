@@ -345,6 +345,18 @@
       "paths": [
         "docs/qa/P45-PACKAGE-07.md"
       ]
+    },
+    "P45-07-ASSETS": {
+      "agent": "codex",
+      "base": "a5c50aeddca8cf3f1e1c171bc726585519ccce93",
+      "branch": "dot/p45-package-07",
+      "id": "dot-p45-07-assets-20261224",
+      "paths": [
+        "src/js/x/100_deri.js",
+        "src/js/x/101_malzeme.js",
+        "tools/tests/p45_07_asset_materials.cjs",
+        "docs/qa/p45-07-assets-materials.md"
+      ]
     }
   },
   "version": 1
