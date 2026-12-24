@@ -109,7 +109,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
    const before=DEB.length;enemy.kb=[0,0];const dealt=dealHit(enemy,hot,1,{fx:P.x,fz:P.z,kb:2.5});const kb=Math.hypot(...enemy.kb);
    const bits=DEB.length-before;enemy.shieldT=1;enemy.kb=[0,0];
    if(dealHit(enemy,hot,1,{fx:P.x,fz:P.z,kb:2.5})||Math.hypot(...enemy.kb)||DEB.length!==before+bits)throw Error('block');
-   enemy.shieldT=0;P.buff.nara=.005;step();step();
+   enemy.shieldT=0;P.buff.nara=.005;P.buff.mesale=.005;step();step();
    enemy.kb=[0,0];dealHit(enemy,skillInst('s_yarma'),1,{fx:P.x,fz:P.z,kb:2.5});
    return {audio:AU.ctx?.state,bits,kbRatio:kb/Math.hypot(...enemy.kb),pose:!!r.kg170.kor579,ratio,left,cd,frames,height,dealt,kb,after:sum(skillInst('s_yarma'))/start,clean:!scene.getObjectByName('Köz Öfkesi'),errors:ON.err};
   })()""")
@@ -145,6 +145,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
   assert not out['errors'] and not skills['errors'] and skills['palm']>15
   assert skills['rig']=='cadi' and skills['pose'] and out['pose']
   assert 3<=out['kbRatio']<=4 and out['bits'] in (4,5)
-  assert abs(out['ratio']-3)<.001 and 28<out['left']<30 and out['cd']>30
+  assert abs(out['ratio']-1.8)<.001 and 10<out['left']<12 and 20<out['cd']<30
   assert out['height']>.5 and out['frames']>30 and out['dealt']>0 and out['kb']>7
   assert out['clean'] and abs(out['after']-1)<.001

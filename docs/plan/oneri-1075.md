@@ -118,6 +118,8 @@ Yuva payı önerisi, 100 kuşanılabilir eşyada [Y]:
 22. **Yarma sonrası boşluk.** Kısa beklemeli Ezici (×2,0, 16 öfke) çoğu durumda diğerlerini eziyor. Ezici ×1,8; Alev Yarması ×1,65. [H]
 23. **Kan Yarığı ucuz ve can emiyor** (12 öfke, ×1,6, %3). Can emme yalnız %50 canın altında tam çalışsın.
 24. **Savaş Narası** 30 sn sürüyor, beklemesi 48; zamanın %62'sinde açık. Bu sürede saldırı hasarı ×3, diğer hasar +%30: şövalyenin gücünün çoğu tek tuşta. **En büyük denge sorunu bence bu.** Süre 30 → 12 sn, çarpan ×3 → ×1,8; aradaki güç Yarma'ya ve silah tabanına dağıtılsın ki şövalye toplamda zayıflamasın.
+    - ✅ **Yapıldı (1078, 24 Ara).** Güç 30 → 12 sn, ×3 → ×1,8, bekleme 48 → 30 sn. Meşale ışığı 30 sn kaldı. Nara'nın rotasyona katkısı 4. katta +%45 → +%16, 22. katta +%99 → +%30 (48 sn, tek hedef, becerinin kendi hasarı). **Yarma'ya güç dağıtılmadı:** Nara'sız şövalye zaten düşük çıkmadı.
+    - **Asıl sorun başka yerde:** seviyesine uygun tam takım giyen oyuncu taze seçkini Nara'sız 0,8 sn'de, 2–3 vuruşta öldürüyor (4. ve 22. kat, 10'ar deneme). `dealHit` 69 kat sarmalı; duruma bağlı çarpanlar (zayıf nokta ×3, sersem ×1,5, arkadan ×1,4, seri vuruş…) çarpışarak birikiyor. Öneri: bu ek çarpanların toplamına yumuşak tavan ve seçkine dayanıklılık.
 25. **Deprem** (28 öfke, 7 sn) artçısıyla iyi. Dokunma; diğerlerini buna göre ayarla.
 26. **Demir Duruş** 6 sn %40 azaltma ve %15 iyileşme, 18 sn bekleme. Doğru anda basana ödül: ilk 0,4 sn'de gelen darbe tam bloklansın, iyileşme %15 → %8.
 27. **Öfke savaş dışında erisin ama sıfırlanmasın.** 30'da dursun; her odaya boş başlamak yavaşlatıyor.
