@@ -323,15 +323,6 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
-    },
-    "P45-06-ROOT": {
-      "agent": "codex",
-      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
-      "branch": "dot/p45-package-06",
-      "id": "dot-p45-06-root-20261224",
-      "paths": [
-        "docs/qa/P45-PACKAGE-06.md"
-      ]
     }
   },
   "version": 1
