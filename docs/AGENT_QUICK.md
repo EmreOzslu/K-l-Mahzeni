@@ -6,6 +6,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 
 | İş | Oku |
 | --- | --- |
+| Düz sözle gelen istek → dosya, kural, test | `python3 tools/is.py "istek"` (rehber açmadan önce) |
 | Görev seçme, düzenleme ve test | §2–3 |
 | Uzun istek → kısa görev fişi | [Ash Engine Görev Atölyesi](../tools/ash-brief/README.md); çıktı adaydır, ham istek ve bu rehber geçerlidir |
 | Kare başı kod, model, ışık, efekt veya doku | §1–3 |
@@ -27,9 +28,9 @@ Terminalde önce `rg -n '^## ' docs/AGENT_QUICK.md` ile sınırları bul; yalnı
 
 ## 2 · Bir iş nasıl yapılır
 1. Verilmiş iş kodunu `python3 tools/plan.py bak KOD` ile aç. İş seçmen istendiyse `python3 tools/plan.py siradaki -n 3`. Paralel çalışma için önce §8; başkasıyla aynı kodu alma.
-2. Kodu `python3 tools/kx.py --kisa d AD` veya `python3 tools/kx.py --kisa g 'desen' -n 8 [-f dosya]` ile bul. Kesit için `--kisa s dosya:satır@ofset`; modül için `--kisa m 'anahtar'`.
+2. Nereden başlayacağını `python3 tools/is.py "istek"` söyler (isabet ölçümü: `is.py --olc`). Kodu `python3 tools/kx.py --kisa d AD` veya `python3 tools/kx.py --kisa g 'desen' -n 8 [-f dosya]` ile bul. Kesit için `--kisa s dosya:satır@ofset`; modül için `--kisa m 'anahtar'`.
 3. Yeni modül: `plan.py sonek <ad>` → `src/js/x/<NN>_<ad>.js` (globaller `…NN` ile biter). Yeni stil: `src/css/<NN>_<ad>.css`. `99zzz…` dosya açma, `style.css`'e ekleme.
-4. Kapılar (işe göre): `tools/build.py` · `qa.py --quick` · `perf.py` · HUD/CSS → `hud.py` (7 ekran, kalıcı çakışma 0) · tuş → `tik.py` · oyuncu deneyimi (HUD/dokunma/NPC/şehir) → `deneyim.py` · yeni varlık → `lisans.py` · görünüş → `gorsel.py --ref` önce, `gorsel.py` sonra · beden/model → `beden.py --kapi`.
+4. Çalışırken `tools/dene.py` (yalnız ilgili testler; `--web` tarayıcılılar, `--hepsi` tümü). Teslim kapıları (işe göre): `tools/build.py` · `qa.py --quick` · `perf.py` · HUD/CSS → `hud.py` (7 ekran, kalıcı çakışma 0) · tuş → `tik.py` · oyuncu deneyimi (HUD/dokunma/NPC/şehir) → `deneyim.py` · yeni varlık → `lisans.py` · görünüş → `gorsel.py --ref` önce, `gorsel.py` sonra · beden/model → `beden.py --kapi`.
 5. Yetkilendirilmiş görev dalına göndermek için `tools/ship.sh "Türkçe mesaj" --nomain` kullan. `main` sevkiyatı yalnız Emre'nin görevlendirdiği tek yayıncıya ait. Bitti kaydını kullanıcıya teslim ve birleştirme doğrulanmadan yazma.
 6. Emre'ye 3–6 satır: yapılan, doğrulanmayan, commit.
 
@@ -80,7 +81,7 @@ Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Kü
 ## 7 · Belge haritası (yalnız gerekince)
 | Yer | Ne | Nasıl |
 |---|---|---|
-| `docs/plan/` | **Tek iş listesi** V1–V7 + 5 faz sırası (`README.md` başı) | `plan.py durum / siradaki / bak KOD` |
+| `docs/plan/` | **Tek iş listesi** V1–V7 + 5 faz sırası (`README.md` başı) | `plan.py durum / siradaki / bak KOD` (V9–V10 kodları ve notları da `bak` ile) |
 | `docs/PLAN.md` | FPS durumu, Emre'nin açık hata tablosu, bekleyen kararlar | `kx.py plan` |
 | `docs/tasarim/` | HUD/panel tasarım referansı | ilgili PNG'ye bak |
 | `docs/fikir/` | yaşayan standartlar: BEDEN_ANAYASA, ISIMLER, HIKAYE_KUYU, DOVUS_POSE, DOKU_PAKET, ARAC_KAYNAKLARI (bedava varlıklar), ATOLYE, STUDYO, GITHUB_ADAYLAR | `grep -n` |

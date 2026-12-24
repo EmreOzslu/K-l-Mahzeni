@@ -39,22 +39,38 @@ async def run(p, port, name, w, h, mob):
     pg.on('console', lambda m: errs.append('konsol: ' + m.text[:200]) if m.type == 'error' and not ('WebSocket connection' in m.text and '/mqtt' in m.text) else None)
     pg.on('response', lambda r: errs.append(f'HTTP {r.status}: {r.url[-90:]}') if r.status >= 400 else None)
     await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-    await pg.goto(f'http://127.0.0.1:{port}/index.html',timeout=90000)
-    await pg.wait_for_timeout(4000)
     ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
+
+    async def hazir(ad, kosul, sn=120):
+        """Sabit bekleme yerine: koşul doğru ve yükleme kartı kalkmış olana dek bekle. Olmazsa ekran doğrulanmadı = kırmızı."""
+        k = f"(()=>{{const y=document.getElementById('kmWellLoad297');return !!({kosul})&&(!y||y.hidden)}})()"
+        try:
+            await pg.wait_for_function('c=>window.__ev&&window.__ev(c)', arg=k, timeout=sn * 1000, polling=250)
+            await pg.wait_for_timeout(700)
+        except Error:
+            errs.append(f'{ad}: {sn} sn içinde açılmadı (yükleme ekranında kaldı)')
+    await pg.goto(f'http://127.0.0.1:{port}/index.html', timeout=90000, wait_until='commit')
+    await hazir('menü', "document.querySelector('#bNew')")
     clean = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
     await ev(clean)
     await pg.evaluate("()=>document.querySelector('#bNew').click()")
-    await pg.wait_for_timeout(1500)
     await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'QA')
-    await pg.evaluate("()=>document.querySelector('#cGo').click()")
-    await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
-    await pg.wait_for_timeout(5000)
+    for deneme in range(6):   # ilk 'Maceraya başla' basışı ara sıra yutuluyor (nedeni açık); yeniden bas ama raporla
+        await pg.evaluate("()=>document.querySelector('#cGo')?.click()")
+        try:
+            await pg.locator('#shipIntro176 .shipSkip176').click(timeout=8000)
+            if deneme:
+                print(f'  uyarı {name}: "Maceraya başla" {deneme + 1}. basışta çalıştı')
+            break
+        except Error:
+            if deneme == 5 or await ev("MODE") not in ('create', 'ship176'):
+                raise
+    await hazir('kasaba', "MODE==='play'&&Z&&Z.kind==='town'")
     await ev(clean)
     os.makedirs(OUT, exist_ok=True)
     await pg.screenshot(path=os.path.join(OUT, f'{name}-kasaba.png'))
     await ev("(()=>{enterFloor(2,55);return 1})()")
-    await pg.wait_for_timeout(4000)
+    await hazir('zindan', "MODE==='play'&&Z&&Z.kind!=='town'")
     await ev(clean)
     await pg.screenshot(path=os.path.join(OUT, f'{name}-zindan.png'))
     overlaps = []
@@ -71,7 +87,7 @@ async def run(p, port, name, w, h, mob):
                     overlaps.append(f'{a[0]}×{c[0]}')
         off = [bx[0] for bx in boxes if bx[1] < -2 or bx[2] < -2 or bx[3] > w + 2 or bx[4] > h + 2]
         overlaps += [f'{o} ekran dışında' for o in off]
-    for tab in ('inv', 'tree'):
+    for tab in ('inv', 'pas'):   # pas = yetenek ağacı
         try:
             await ev(f"(()=>{{openPanel('{tab}');return 1}})()")
             await pg.wait_for_timeout(1200)

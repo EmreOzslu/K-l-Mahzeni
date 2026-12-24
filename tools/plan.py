@@ -137,10 +137,28 @@ def cmd_liste(a):
         print(f'{"🔧" if st[k][0] == "sahip" else "⬜"} {k} [{it[k]["boy"]}] {it[k]["madde"][:80]}' + (f'  ⛓ {",".join(um)}' if um else '') + (f'  → {st[k][1]}' if st[k][1] else ''))
 
 
+def serbest(k):
+    """V9-B07, V10-A2 gibi tablo düzeni farklı kodlar: madde satırı ve varsa not dosyaları."""
+    rx = re.compile(r'(?<![\w-])' + re.escape(k) + r'(?![\w-])', re.I); S = []
+    for f in sorted(glob.glob(os.path.join(PLAN, '*.md'))):
+        for n, l in enumerate(open(f, encoding='utf-8'), 1):
+            if l.lstrip()[:1] in ('|', '#', '-', '*') and rx.search(l[:len(k) + 12]):
+                S.append((l.lstrip()[:1] != '|', f, n, l.strip()))
+    N = [f for f in sorted(glob.glob(os.path.join(PLAN, 'not', k + '*.md'))) if not re.match(r'\w', os.path.basename(f)[len(k):])]
+    if not S and not N:
+        sys.exit('böyle bir madde yok: ' + k)
+    print(f'kod     {k}')
+    for _, f, n, l in sorted(S)[:3]:
+        print(f'madde   {l[:420]}\n  yer   {os.path.relpath(f, ROOT)}:{n}')
+    for f in N[:6]:
+        ilk = next((x.strip('# \n') for x in open(f, encoding='utf-8') if x.strip()), '')
+        print(f'not     {os.path.relpath(f, ROOT)} · {ilk[:110]}')
+
+
 def cmd_bak(a):
     it = items(); k = a[0].upper()
     if k not in it:
-        sys.exit('böyle bir madde yok: ' + k)
+        return serbest(k)
     for f, v in it[k].items():
         print(f'{f:7} {v}')
 
