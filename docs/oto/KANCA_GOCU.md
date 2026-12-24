@@ -6,12 +6,12 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 |---|---:|---:|---:|---:|---|
 | `killEnemy` | 67 | 52 | 10 | 5 | kill |
 | `dealHit` | 60 | 8 | 44 | 8 | hit |
-| `enterFloor` | 47 | 9 | 34 | 4 | floor |
+| `enterFloor` | 46 | 9 | 34 | 3 | floor |
 | `renderPanel` | 51 | 46 | 4 | 1 | — |
 | `enemyHitPlayer` | 29 | 4 | 24 | 1 | hurt |
-| `useSkill` | 28 | 9 | 16 | 3 | skill |
+| `useSkill` | 25 | 9 | 13 | 3 | skill |
 | `spawnProj` | 1 | 1 | 0 | 0 | — |
-| `switchZone` | 35 | 24 | 11 | 0 | — |
+| `switchZone` | 34 | 23 | 11 | 0 | — |
 
 ## Taşınabilir (sonra) · küçükten büyüğe
 
@@ -29,18 +29,18 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `enemyHitPlayer` | `src/js/paket/15_big.js:81` | 149 |
 | `enemyHitPlayer` | `src/js/oynanis/46_lords.js:125` | 281 |
 | `enemyHitPlayer` | `src/js/gorsel/99zzz_en12.js:31` | 483 |
-| `enterFloor` | `src/js/cekirdek/70_perf.js:57` | 77 |
+| `enterFloor` | `src/js/cekirdek/70_perf.js:63` | 77 |
 | `enterFloor` | `src/js/paket/77_r2.js:100` | 93 |
 | `enterFloor` | `src/js/dunya/99zzzzzzzzzzz_cnt25.js:56` | 110 |
 | `enterFloor` | `src/js/dunya/39_wave3.js:65` | 145 |
-| `enterFloor` | `src/js/ag/78_r3.js:82` | 147 |
+| `enterFloor` | `src/js/ag/78_r3.js:107` | 147 |
 | `enterFloor` | `src/js/oynanis/99x_bal11.js:29` | 254 |
 | `enterFloor` | `src/js/ag/86_net10.js:10` | 263 |
 | `enterFloor` | `src/js/paket/77_r2.js:69` | 334 |
 | `enterFloor` | `src/js/ag/78_r3.js:52` | 1245 |
 | `killEnemy` | `src/js/paket/18_km2.js:133` | 70 |
-| `killEnemy` | `src/js/arayuz/31_padnav.js:65` | 88 |
-| `killEnemy` | `src/js/cekirdek/99zzzzzz_on.js:41` | 97 |
+| `killEnemy` | `src/js/arayuz/31_padnav.js:97` | 88 |
+| `killEnemy` | `src/js/cekirdek/99zzzzzz_on.js:45` | 97 |
 | `killEnemy` | `src/js/paket/18_km2.js:212` | 103 |
 | `killEnemy` | `src/js/ag/52_sefer.js:21` | 110 |
 | `killEnemy` | `src/js/paket/14_more.js:113` | 115 |
@@ -48,7 +48,7 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `killEnemy` | `src/js/paket/40_wave4.js:36` | 120 |
 | `killEnemy` | `src/js/paket/90_flow10.js:10` | 126 |
 | `killEnemy` | `src/js/paket/99zzz_content12.js:42` | 133 |
-| `killEnemy` | `src/js/ag/78_r3.js:79` | 148 |
+| `killEnemy` | `src/js/ag/78_r3.js:104` | 148 |
 | `killEnemy` | `src/js/dunya/45_town3.js:110` | 152 |
 | `killEnemy` | `src/js/dunya/84_regions2.js:21` | 152 |
 | `killEnemy` | `src/js/paket/40_wave4.js:23` | 164 |
@@ -83,15 +83,15 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `killEnemy` | `src/js/gorsel/99zzzzzzz_cls17.js:113` | 571 |
 | `killEnemy` | `src/js/paket/18_km2.js:220` | 639 |
 | `killEnemy` | `src/js/dunya/39_wave3.js:57` | 681 |
-| `killEnemy` | `src/js/oynanis/54_craft.js:85` | 684 |
+| `killEnemy` | `src/js/oynanis/54_craft.js:86` | 684 |
 | `killEnemy` | `src/js/dunya/99zzzzzzzzzzz_cnt25.js:78` | 734 |
 | `killEnemy` | `src/js/oynanis/20_mid.js:21` | 841 |
-| `killEnemy` | `src/js/paket/21_fun2.js:112` | 1186 |
+| `killEnemy` | `src/js/paket/21_fun2.js:114` | 1186 |
 | `killEnemy` | `src/js/oynanis/46_lords.js:101` | 1296 |
 | `killEnemy` | `src/js/paket/61_v15.js:40` | 1536 |
 | `killEnemy` | `src/js/paket/21_fun2.js:73` | 1658 |
 | `useSkill` | `src/js/paket/99zzzzzzzzzzzz_fix26.js:11` | 145 |
-| `useSkill` | `src/js/oynanis/54_craft.js:88` | 162 |
+| `useSkill` | `src/js/oynanis/54_craft.js:89` | 162 |
 | `useSkill` | `src/js/paket/90_flow10.js:5` | 189 |
 | `useSkill` | `src/js/paket/15_big.js:83` | 286 |
 | `useSkill` | `src/js/oynanis/63_innov.js:16` | 300 |
