@@ -10,7 +10,7 @@ const BAG971=(()=>{
  const uygun=e=>on()&&Z&&Z.kind==='dungeon'&&typeof realFloor==='function'&&realFloor(Z)&&!Z.sir714&&!Z.sirt972&&!Z.train&&!Z.prolog10&&e.boss&&BOSS[e.t]&&!e.summon&&!e.mapBoss&&!e.wboss&&!e.practice10&&!e.dummy10&&!P.bag971&&!P.dead&&!S.d&&!S.v;
  const tr=c=>'#'+(c||0x7ff0dc).toString(16).padStart(6,'0');
  /* can alanı yalnız patronda izlenir: sıfıra inen ilk yazış diz çöktürür */
- function kur(e){e.kur971=1;let h=e.hp;Object.defineProperty(e,'hp',{configurable:true,enumerable:true,get:()=>h,set(v){if(e.dead){h=v;return;}if(e.diz971){if(S.d&&S.d.bit||v>h)h=v;return;}if(v<=0&&uygun(e)){h=1;basla(e);return;}h=v;}});}
+ function kur(e){e.kur971=1;let h=e.hp;Object.defineProperty(e,'hp',{configurable:true,enumerable:true,get:()=>h,set(v){if(e.dead){h=v;return;}if(e.diz971){if(S.d?S.d.bit:v>h)h=v;return;}/* diz çökmüşken iyileşmez: iyileşirse ikinci vuruş bitirmiyordu */if(v<=0&&uygun(e)){h=1;basla(e);return;}h=v;}});}
  const ses=k=>{try{if(!AU.ctx||!SET.sound)return;if(k===0){tone(52,1.8,'sine',.5,30);nz(.5,260,.45,.8,60,'lowpass');tone(196,3.4,'sine',.05,194,.35);tone(233,3.4,'sine',.035,231,.5);}else if(k===1){tone(261.6,2.6,'sine',.07,262);tone(329.6,2.8,'sine',.05,330,.12);tone(392,3,'sine',.045,392,.26);}else{tone(44,1.4,'sine',.7,22);nz(.8,300,.7,.7,50,'lowpass');nz(.2,1900,.3,1.2,400);}}catch(e){}};
  /* patron çoğu kez bir alan vuruşunun, yani uyarı döngüsünün içinden diz çöker: listeyi orada kısaltmak döngüyü o karede kırıyordu. Uyarı hemen susar, listeden kare dışında çıkar */
  function temizle(z){const L=z.tele.filter(o=>o.own==='e');for(const o of L){o.delay=1e9;o.g.visible=false;z.group.remove(o.g);}if(L.length)after(0,()=>{z.tele=z.tele.filter(o=>!L.includes(o));});for(const p of PROJ)if(p.own==='e')p.life=0;}

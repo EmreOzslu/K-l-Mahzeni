@@ -7,7 +7,7 @@ const candidate=process.argv[2]||path.join(root,'src/js/arayuz/10b_click.js');
 function run(f){return JSON.parse(vm.runInNewContext(`
 let alloc=0,mesh=0,add=0,existing=0,zoff=0,classes={},Z;
 const VP03={w:800,h:500},P={x:0,z:0},K21={cx:4,cz:3},INP={mouse:true},camera={};
-let T=0,PANEL=false,MODE='play';const addEventListener=()=>{};
+let T=0,PANEL=false,MODE='play';const addEventListener=()=>{};let switchZone=()=>{},openPanel=()=>{},modal=()=>{};
 const _v3={set(x,y,z){this.x=x;this.y=y;this.z=z;return this},project(){this.x=this.x/13+zoff;this.y=(this.z-this.y)/12;this.z=.4}};
 const dist=(x,z,s,t)=>Math.hypot(x-s,z-t),clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
 const document={body:{classList:{toggle(k,v){classes[k]=v}}}},scene={add(){add++}};

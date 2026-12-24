@@ -85,15 +85,25 @@ def anadal(K, T):
     return R
 
 
-def kos(t, kok=ROOT, web=False):
+def parcala(L, kok=ROOT):
+    """Başında "// parca: N" yazan test, N bağımsız dilim olarak koşar ("test.cjs@0/3" → argüman 0/3)."""
+    R = []
+    for t in L:
+        m = re.search(r'^// parca: (\d+)', open(os.path.join(kok, t), errors='replace').read(400), re.M) if t.endswith('.cjs') else None
+        R += [f'{t}@{i}/{m[1]}' for i in range(int(m[1]))] if m else [t]
+    return R
+
+
+def kos(tp, kok=ROOT, web=False):
+    t, _, p = tp.partition('@')
     c = [sys.executable] if t.endswith('.py') else ['node', '--expose-gc']
-    s = time.time(); y = os.path.join(LOG, os.path.basename(t) + ('' if kok == ROOT else '.ana') + '.log')
+    s = time.time(); y = os.path.join(LOG, os.path.basename(t) + p.replace('/', '-') + ('' if kok == ROOT else '.ana') + '.log')
     e = dict(os.environ); e.setdefault('KM_CHROMIUM', '/opt/pw-browsers/chromium')
     with open(y, 'w') as f:
-        p = subprocess.Popen(c + [t], cwd=kok, stdout=f, stderr=subprocess.STDOUT, env=e, start_new_session=True)
-        try: r = p.wait(SURE_WEB if web else SURE)
-        except subprocess.TimeoutExpired: os.killpg(p.pid, 9); p.wait(); r = 124
-    return t, r, time.time() - s, y
+        w = subprocess.Popen(c + [t] + ([p] if p else []), cwd=kok, stdout=f, stderr=subprocess.STDOUT, env=e, start_new_session=True)
+        try: r = w.wait(SURE_WEB if web else SURE)
+        except subprocess.TimeoutExpired: os.killpg(w.pid, 9); w.wait(); r = 124
+    return tp, r, time.time() - s, y
 
 
 def neden(y, r):
@@ -104,10 +114,14 @@ def neden(y, r):
 
 
 def havuz(L, n, **k):
-    D = sureler(); L = sorted(L, key=lambda t: -D.get(t, 0))
+    D = sureler(); L = sorted(parcala(L, k.get('kok', ROOT)), key=lambda t: -D.get(t, 0))
     with F.ThreadPoolExecutor(n) as x: R = list(x.map(lambda t: kos(t, **k), L))
     if k.get('kok', ROOT) == ROOT: sureler({t: round(s, 1) for t, r, s, y in R if r != 124})
-    return R
+    B = {}   # dilimleri tek sonuçta birleştir: biri kırmızıysa test kırmızı, süre toplam, günlük kırmızı olanınki
+    for tp, r, s, y in R:
+        t = tp.partition('@')[0]; o = B.get(t)
+        B[t] = (t, r, s, y) if o is None else (t, o[1] or r, o[2] + s, o[3] if o[1] else y)
+    return list(B.values())
 
 
 def main(a):
@@ -129,7 +143,7 @@ def main(a):
     K = [x for x in R if x[1]]
     if K:   # kırmızı benden mi? ana dalda da kırmızıysa eski; değilse tek başına bir kez daha koş (yük altında zaman aşımı olmasın)
         E = anadal([x[0] for x in K], T); yeni = [x for x in K if not E[x[0]]]
-        tekrar = {x[0]: kos(x[0], web=T[x[0]][1]) for x in yeni}
+        tekrar = {x[0]: havuz([x[0]], ISCI, web=T[x[0]][1])[0] for x in yeni}
         for t, r, sn, y in K:
             ad = os.path.basename(t)
             if E[t]: print(f'· eskiden kırmızı {ad} · {neden(y, r)}')
