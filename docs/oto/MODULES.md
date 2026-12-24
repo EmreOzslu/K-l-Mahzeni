@@ -575,7 +575,7 @@
 | `x/458_buz_halkasi.js` | 458 · Buz Halkası'nın alçak kırağı dalgası ve doğrulanmış donma işareti. | 3 |
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
-| `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 3 |
+| `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 4 |
 | `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 9 |
 | `x/466_cadi_agirlik.js` | 466 · Fırtına Cadısı: büyüyü taşıyan bacaklar. | 5 |
 | `x/467_sovalye_garda_gecis.js` | 467 · Ezici Darbe ve Deprem: alt gövdeyi tek karede bekleme pozuna kapatma. | 1 |
@@ -908,3 +908,4 @@
 | `x/1072_dil.js` | D5/6/9/10 · Read the already computed comparison. No preview or equip side effects. | 6 |
 | `x/1073_kontrol.js` | Keep the native control nodes, gesture IDs, and pad mappings. | 5 |
 | `x/1074_kutsal.js` | 1074 · Kutsal kuşam: Mitik ve İlahi gövde zırhı ile başlık, 36 özgün modelden biriyle görünür (şövalye ve cadı). | 21 |
+| `x/1075_alan.js` | 1075 · Sakin alan efekti (Emre, 24 Ara: "her yerde patlama çatlama çok oluyor, %30 saydamlaştır"). | 1 |

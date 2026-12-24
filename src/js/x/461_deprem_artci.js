@@ -12,7 +12,7 @@ const DEPREM461=(()=>{
  void main(){
   float d=t461-vMark461.x;
   float a=vMark461.y*smoothstep(-.007,.022,d)*(1.-smoothstep(.12,vMark461.z,d));
-  if(a<.005)discard;gl_FragColor=vec4(vColor461,a);
+  if(a<.005)discard;gl_FragColor=vec4(vColor461,a*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)});/* 1075 */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }
