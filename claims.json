@@ -324,46 +324,6 @@
         "docs/fikir/DURUM424.md"
       ]
     },
-    "P45-04-RECONCILE": {
-      "agent": "codex",
-      "base": "f0d501e078e02b9e0d9f176a69f791aa85434c2f",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-20261224",
-      "paths": [
-        "ops/cloudflare/account/gameplay-save-canonical.mjs",
-        "src/js/x/754_akici_yukleme.js",
-        "src/js/x/760_yontu.js",
-        "docs/qa/P45-RECONCILE-04.md"
-      ]
-    },
-    "P45-04-RECONCILE-FPS": {
-      "agent": "codex",
-      "base": "068e46de7be1443548e5880cb26cc41bcd3d183e",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-fps-20261224",
-      "paths": [
-        "src/js/cekirdek/69_fps.js",
-        "tools/tests/p45_04_life_web.py"
-      ]
-    },
-    "P45-04-RECONCILE-TEST": {
-      "agent": "codex",
-      "base": "f0d501e078e02b9e0d9f176a69f791aa85434c2f",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-test-20261224",
-      "paths": [
-        "tools/tests/p45_03_gpu.cjs"
-      ]
-    },
-    "P45-04-RECONCILE-WEBTEST": {
-      "agent": "codex",
-      "base": "f0d501e078e02b9e0d9f176a69f791aa85434c2f",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-webtest-20261224",
-      "paths": [
-        "tools/tests/p45_03_gpu_web.py"
-      ]
-    },
     "V10-HATA2": {
       "agent": "opus",
       "base": "98a6340ff9d7b72bc5da1cd20457a3ae8b5ec580",
@@ -373,34 +333,6 @@
         "tools/tests/saglik1015_web.py",
         "src/js/x/1015_saglik.js",
         "docs/plan/not/V10-HATA.md"
-      ]
-    },
-    "P45-04-RECONCILE-C3TEST": {
-      "agent": "codex",
-      "base": "068e46de7be1443548e5880cb26cc41bcd3d183e",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-c3test-20261224",
-      "paths": [
-        "tools/tests/v10_projectile1053.cjs"
-      ]
-    },
-    "P45-04-RECONCILE-SESSIONTEST": {
-      "agent": "codex",
-      "base": "068e46de7be1443548e5880cb26cc41bcd3d183e",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-sessiontest-20261224",
-      "paths": [
-        "tools/tests/pol45_session.cjs"
-      ]
-    },
-    "P45-04-RECONCILE-PROOF": {
-      "agent": "codex",
-      "base": "068e46de7be1443548e5880cb26cc41bcd3d183e",
-      "branch": "dot/p45-package-04-reconciled",
-      "id": "dot-p45-04-reconcile-proof-20261224",
-      "paths": [
-        "tools/tests/p45_reconcile_floor55_web.py",
-        "tools/tests/p45_reconcile_paired96_web.py"
       ]
     }
   },
