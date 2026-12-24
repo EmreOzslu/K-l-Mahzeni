@@ -2015,6 +2015,11 @@ html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 
 html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x])::after{content:"";position:absolute;inset:-12px -4px}
 /* Çantadaki "Düzenle" menüsü kutusunun dışına açılır: 780'in details köşe kırpması telefonda menüyü bütünüyle siliyordu */
 html:root body.mh780 #panel#panel[data-m673] #pBody#pBody details.more615{clip-path:none!important}
+/* 9 px altı HUD yazıları (okunur.py): plaka .75 yakınlaştırmada, seviye 13,4 → 10 px */
+html:root body.hud-mob #lvT#lvT{font-size:13.4px!important}
+html:root body:is(.mob,.tch68) #panel#panel .ic5>:is(.up,.dn){font-size:calc(10 * var(--q,1px))!important}
+html:root body #hud #bReinf#bReinf>small{font-size:10px!important}
+html:root body.hud-mob #hud #hgm .hg-row>span{translate:0 1px}
 
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
@@ -2244,7 +2249,7 @@ body.mob #dlg .og131 .og131s{min-width:59px!important;min-height:59px!important}
 #dlg:has(.og131s) i{display:none!important}
 
 body.mob:not(.land) #dlg .og131:has(.og131s){right:0;bottom:calc(100% + 2px)}
-#tut25 .og131k,#reh96 .og131k{display:block;width:fit-content;margin:3px auto 0;font:600 9px/1.2 var(--fb76,Inter),sans-serif;letter-spacing:.06em;text-transform:none;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:1px 5px;background:rgba(23,20,18,.7)}
+#tut25 .og131k,#reh96 .og131k{display:block;width:fit-content;margin:3px auto 0;font:600 10px/1.2 var(--fb76,Inter),sans-serif;letter-spacing:.06em;text-transform:none;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:1px 5px;background:rgba(23,20,18,.7)}
 
 /* ===== x133 · V7-16 · dokunma hedefi >= 44 px + 8 px ızgara + güvenli alan =====
    Görünüş korunur: büyük hedef ya gerçek min boyut (panel düğmeleri, sekmeler) ya da görünmez ::after alanı (sık simgeler). Denetim: tools/dokunma.py */
@@ -3223,7 +3228,7 @@ body.pnlo10 #skillstick312,body.tv10 #skillstick312{display:none!important}
    height:var(--row429)!important;min-height:0!important;padding:0 7px!important;border-radius:3px!important;gap:4px!important;
    line-height:1!important;align-items:center!important;
   }
-  html body.hud-mob #hud #hgm .hg-row>span{font-size:9px!important;line-height:1!important;letter-spacing:.02em!important}
+  html body.hud-mob #hud #hgm .hg-row>span{font-size:10.5px!important;line-height:1!important;letter-spacing:.02em!important}
   html body.hud-mob #hud #hgm .hg-row>em{font-size:8px!important;line-height:1!important;letter-spacing:.05em!important}
   html body.hud-mob #hud #hgm .hg-row::after{inset:auto 0 1px!important;height:2px!important}
   html body.hud-mob #hud #xpb{
@@ -4280,7 +4285,7 @@ html:root body #panel#panel[data-m673="deri"] #pBody .tipw>.tip{border:0!importa
  html:root body.hud-mob.dun60 #dlg#dlg.thin146.on{opacity:.88!important}
  html:root body.hud-mob.dun60 #dlg#dlg.thin146 p{font-size:11px!important;line-height:1.3!important}
  html:root body.hud-mob.dun60 #dlg#dlg.thin146 .d146-dlg-x::before{inset:-13px}
- html:root body.hud-mob #ml17#ml17 *{font-size:11px!important}
+ html:root body.hud-mob #ml17#ml17 *{font-size:14px!important}
  html:root body.hud-mob #xact small{display:none!important}
  html:root body.hud-mob #hgm em{font-size:10px!important}
  html:root body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607:not(.no):not(.empty){opacity:.92!important}
@@ -6850,7 +6855,7 @@ body.hud-pc #drwb10 svg{width:22px!important;height:22px!important}
 body.hud-pc #drw10{left:auto!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 + 30px)!important;max-height:calc(100vh - var(--t-st) - var(--t-mt) - var(--t-mm)/2 - 60px);overflow-y:auto;z-index:30}
 body.hud-pc #drw10 button{min-height:44px;cursor:pointer;touch-action:manipulation}
 body.hud-pc #plate #pXp{display:none!important}
-body.hud-pc #pxy{font-size:5.2px!important;letter-spacing:.02em}
+body.hud-pc #pxy{font-size:9.5px!important;letter-spacing:.02em}
 body.hud-pc :is(#f2,#f3,#hgLock){display:none!important}
 body.hud-pc :is(.hg-orb,#esR,.hg-bar,.hg-fk,#slots,#bInv,#bSk,#bPas){opacity:.8}
 body.hud-pc #slots::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:#100d0b;border-top:1px solid var(--line);pointer-events:none;z-index:-1}
@@ -7941,7 +7946,7 @@ html body.mob #panel #pBody .row.bt5>:not(.tab):not(.bar14){padding-left:4px!imp
  html:root body.hud-mob #lootlog#lootlog{zoom:1!important;top:auto!important;left:auto!important;bottom:calc(var(--t-cy) + var(--t-D)*1.2)!important;right:calc(var(--t-cx) + var(--t-D)*2.3)!important;
   width:max-content!important;max-width:min(128px,12vw)!important;max-height:7.2vh!important;overflow:hidden!important;margin:0!important;
   align-items:flex-end!important;justify-content:flex-end!important;gap:1px!important}
- html:root body.hud-mob #lootlog#lootlog :is(.ll,.ll9){font-size:8.5px!important;line-height:1.25!important;letter-spacing:.01em;text-align:right!important;
+ html:root body.hud-mob #lootlog#lootlog :is(.ll,.ll9){font-size:10px!important;line-height:1.25!important;letter-spacing:.01em;text-align:right!important;
   background:rgba(16,13,11,.65)!important;padding:1px 5px!important;margin:0 0 1px!important;border-radius:2px;white-space:normal!important}
 }
 
@@ -8693,7 +8698,7 @@ html body #banner.show[data-note230] :is(h2,p){
  font:600 10px/1.35 var(--ft76,Cinzel),serif!important;letter-spacing:.025em!important;
  margin:0!important;text-shadow:none!important;text-overflow:clip!important;
 }
-html body #banner.show[data-note230] p{font-size:9px!important;font-weight:500!important;color:#c4b298!important}
+html body #banner.show[data-note230] p{font-size:10px!important;font-weight:500!important;color:#c4b298!important}
 html body #banner.show[data-note230="a"]{animation:note230a 2.1s linear both!important}
 html body #banner.show[data-note230="b"]{animation:note230b 2.1s linear both!important}
 @keyframes note230a{0%,83%{opacity:.96}100%{opacity:0}}
@@ -8987,11 +8992,11 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
 /* Telefon: sakin, küçük dünya etiketleri ve ince hedef çubuğu. */
 @layer km218 {
  @media (orientation:landscape){
-  html body.hud-mob #labels .lbl.npc:not(.pl){font-size:7.7px!important;padding:2.1px 4.9px;line-height:1.3}
-  html body.hud-mob #labels .lbl.npc:not(.pl)>span{font-size:7px!important}
+  html body.hud-mob #labels .lbl.npc:not(.pl){font-size:10px!important;padding:2.1px 4.9px;line-height:1.3}
+  html body.hud-mob #labels .lbl.npc:not(.pl)>span{font-size:9.5px!important}
   html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472){padding:2.8px 9.8px!important}
-  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) h2{font-size:9.1px!important}
-  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) p{font-size:7.35px!important}
+  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) h2{font-size:11.5px!important}
+  html body.hud-mob.dun60 :is(#banner,#w1title):not(.compact-marker472) p{font-size:10px!important}
   html body.hud-mob #hud #bb .hb{
    height:3px!important;scale:none!important;box-shadow:0 0 0 1px #92704488!important;
    background:#190c09;border-radius:2px;margin-top:2px
@@ -43962,10 +43967,23 @@ function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=s
  off168(r,r.kneeR&&r.kneeR.rotation,'x',fL*.22);off168(r,r.legR&&r.legR.rotation,'x',-fL*.08);off168(r,r.kneeL&&r.kneeL.rotation,'x',fR*.22);off168(r,r.legL&&r.legL.rotation,'x',-fR*.08);
 }
 const PL168={v:new THREE.Vector3()};
-function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw;
+/* kahramanın GÖRÜNEN tabanı: st.S gizli eski ayaklardan çıkar, deri gövde (686) onlardan 7–8 cm kalındır → şövalye dışındaki sınıflar yere gömülüyordu.
+   Giyili deri ağların ayak/parmak kemiğine bağlı köşelerinden bağlanma pozunda taban dikdörtgeni alınır (kemik-yerel, ayak başına 4 nokta); kuşam değişince yenilenir. */
+function taban168(r,dt){const D=r.tb168||(r.tb168={t:0,k:'',S:null});if((D.t-=dt)>0)return D.S;D.t=.5;
+ const L=[];let k='';r.root.traverseVisible(o=>{if(o.isSkinnedMesh&&o.userData.h76&&o.skeleton&&o.layers.mask&1){L.push(o);k+=o.id+',';}});
+ if(k===D.k)return D.S;D.k=k;D.S=null;const V=PL168.v,M=new THREE.Matrix4(),Y={};
+ for(const o of L){const g=o.geometry.attributes,pa=g.position,si=g.skinIndex,sw=g.skinWeight,B=o.skeleton.bones,I=o.skeleton.boneInverses;if(!si||!sw)continue;
+  const yan=B.map(b=>{let q=b;for(let i=0;q&&q.isBone&&i<4;i++,q=q.parent)if(/foot|ayak/i.test(q.name))return q;return null;}),n=pa.count;
+  for(let i=0;i<n;i++){let j=0,w=-1;for(let c=0;c<4;c++){const x=sw.array[i*sw.itemSize+c];if(x>w){w=x;j=si.array[i*si.itemSize+c];}}const f=yan[j];if(!f)continue;
+   V.fromBufferAttribute(pa,i).applyMatrix4(o.bindMatrix);const q=Y[f.uuid]||(Y[f.uuid]={b:f,I:I[B.indexOf(f)],P:[],mn:1e9});q.P.push(V.x,V.y,V.z);if(V.y<q.mn)q.mn=V.y;}}
+ const A=Object.values(Y).filter(q=>q.I&&q.P.length>30);if(A.length!==2)return null;const S=[];
+ for(const q of A){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<q.P.length;i+=3){if(q.P[i+1]>q.mn+.02)continue;x0=Math.min(x0,q.P[i]);x1=Math.max(x1,q.P[i]);z0=Math.min(z0,q.P[i+2]);z1=Math.max(z1,q.P[i+2]);}
+  for(const x of[x0,x1])for(const z of[z0,z1])S.push([q.b,new THREE.Vector3(x,q.mn,z).applyMatrix4(q.I)]);}
+ return D.S=S;}
+function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw,S=me&&taban168(r,dt)||st.S;
  if(me&&(P.roll>0||P.dead||P.riding||P.jump||P.leap))return;if(r.roll10)return;
  const b0=B.position.y;B.position.y=0;r.root.updateWorldMatrix(true,false);const ry=r.root.matrixWorld.elements[13];let mn=1e9;
- for(let k=0;k<8;k++){const s=st.S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
+ for(let k=0;k<8;k++){const s=S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
  const tg=mn<-.003?Math.min(.22,-mn):mn>.005?-Math.min(.085,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(tg>o?26:12)));B.position.y=r.pl168;}
 setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);const k=who168(r);if(!k||!dt||SET.fp99===false)return res;
  try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)return res;}plant168(r,dt,k===2);}catch(e){if(!r.err168p){r.err168p=1;console.warn('plant168',e);}}return res;};},0);
@@ -86174,7 +86192,7 @@ const CMB750=(()=>{
   if(!Z?.enemies||!lv())return;
   for(const e of Z.enemies){if(!(e.k750>0)){if(e.stun>2.6&&!e.dead){e.k750=e.stun;S.brk++;kirildi(e);}else continue;}const R0=e.rig?.root;if(!R0)continue;
    if(e.dead||!(e.stun>0)){e.k750=0;if(!e.dead){R0.rotation.x=R0.rotation.z=0;R0.position.y=0;}continue;}
-   e.k750=e.stun;const sc=e.rig.sc||e.d?.sc||1,k=Math.min(1,(3-e.stun)*5)*Math.min(1,e.stun*3),a=e.face||0,sw=Math.sin(T*3.1)*.05;
+   e.k750=e.stun;const sc=e.rig.sc||e.d?.sc||1,k=clamp((3-e.stun)*5,0,1)*Math.min(1,e.stun*3),a=e.face||0,sw=Math.sin(T*3.1)*.05;
    if(R0.rotation.order!=='XZY')R0.rotation.order='XZY';
    R0.position.y=-.17*sc*k;R0.rotation.x=(.24*Math.cos(a)+sw)*k;R0.rotation.z=(-.24*Math.sin(a)+sw)*k;
    if(fxOk()&&rnd()<dt*14){const q=T*5+rnd();PA.emit(e.x+Math.cos(q)*.55*sc,2.15*sc,e.z+Math.sin(q)*.55*sc,0,.1,0,.35,.13,[1,.86,.4],0,1,0);}

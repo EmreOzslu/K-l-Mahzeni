@@ -26,3 +26,8 @@ html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 
 html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x])::after{content:"";position:absolute;inset:-12px -4px}
 /* Çantadaki "Düzenle" menüsü kutusunun dışına açılır: 780'in details köşe kırpması telefonda menüyü bütünüyle siliyordu */
 html:root body.mh780 #panel#panel[data-m673] #pBody#pBody details.more615{clip-path:none!important}
+/* 9 px altı HUD yazıları (okunur.py): plaka .75 yakınlaştırmada, seviye 13,4 → 10 px */
+html:root body.hud-mob #lvT#lvT{font-size:13.4px!important}
+html:root body:is(.mob,.tch68) #panel#panel .ic5>:is(.up,.dn){font-size:calc(10 * var(--q,1px))!important}
+html:root body #hud #bReinf#bReinf>small{font-size:10px!important}
+html:root body.hud-mob #hud #hgm .hg-row>span{translate:0 1px}
