@@ -941,3 +941,5 @@
 | `x/1079f_aurel.js` | 1079f · Kül Piskoposu Aurel. Katedralin kendisini giyer: sırtında yelpaze gibi açılan org boruları, elinde fener kulesi biçimli asa, kafasında demir kaburgalı uzun başlık. | 9 |
 | `x/1080_kanca_goc.js` | KANCA1080 · V8-02 · Kanca göçü, ikinci parti: 13 killEnemy sarmalayıcısı tek 'kill' olayına taşındı. Gövdeler aynıdır. | 1 |
 | `x/1081_seckin_dayaniklilik.js` | 1081 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap"). | 4 |
+| `x/1083_soguk_gece.js` | 1083 · Soğuk gece: Kül Kalesi'nin ikinci renk dili (öneri 86). Süzgeç değildir, ekranın tamamını boyamaz: gölge, ıslak taş ve uzaklık lacivert-turkuaza iner, | 2 |
+| `x/1084_nobet.js` | 1084 · Tarama nöbeti: sahneyi baştan sona gezen dönemsel işler (fix16 görünürlük, kale21 yerleşim, 671 malzeme, 674 ısıtma, 678 geç sis) kendi saatleriyle | 0 |
