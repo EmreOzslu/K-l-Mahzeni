@@ -12,7 +12,9 @@ XTICK.push(dt=>{if(!Z||!P)return;FLW10.kill=Math.max(0,FLW10.kill-dt);FLW10.ct=(
  const b=FLW10.kill>0?12:(FLW10.calm>=3&&inDungeon()?18:0);if(b!==FLW10.b){FLW10.b=b;calcStats();}});
 XSTAT.push(add=>{if(FLW10.b)add('move',FLW10.b);});
 /* --- adil zafer: patron/lord ölünce sahnedeki düşman mermileri ve zemin tehlikeleri temizlenir --- */
-{const _ke=killEnemy;killEnemy=function(e){const big=e&&!e.dead&&(e.boss||e.lord);const r=_ke.apply(this,arguments);if(big){try{for(let i=PROJ.length-1;i>=0;i--)if(PROJ[i].own!=='p')killProj(i);/* liste tehlike döngüsünün içinden de boşaltılabiliyordu (alev patronu öldürünce): döngü o karede hata verip kalanları atlıyordu. Süresi biten zaten kendi karesinde ağıyla birlikte kalkar */if(Z&&Z.hazards)for(const h of Z.hazards){h.t=0;h.tick=9;}if(typeof TELE!=='undefined'&&Array.isArray(TELE))TELE.length=0;P.ifr=Math.max(P.ifr||0,1);}catch(x){}}return r;};}
+/* tehlikenin kendisi öldürdüyse (alevde yanan patron) liste o döngünün içinden boşaltılmaz, süresi bitirilir: yoksa döngü o karede hata verip kalanları atlıyordu */
+{const _uh=updateHaz;updateHaz=function(){FLW10.haz=1;try{return _uh.apply(this,arguments);}finally{FLW10.haz=0;}};}
+{const _ke=killEnemy;killEnemy=function(e){const big=e&&!e.dead&&(e.boss||e.lord);const r=_ke.apply(this,arguments);if(big){try{for(let i=PROJ.length-1;i>=0;i--)if(PROJ[i].own!=='p')killProj(i);if(Z&&Z.hazards){if(typeof FLW10!=='undefined'&&FLW10.haz)for(const h of Z.hazards){h.t=0;h.tick=9;}else Z.hazards.length=0;}if(typeof TELE!=='undefined'&&Array.isArray(TELE))TELE.length=0;P.ifr=Math.max(P.ifr||0,1);}catch(x){}}return r;};}
 /* --- patron arenasında kamera %12 geniş --- */
 {const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(Z&&Z.boss&&Z.arena&&MODE==='play'&&dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r+2){const k=.12;const tx=cam.x,tz=cam.z;camera.position.x=tx+(camera.position.x-tx)*(1+k);camera.position.y*=1+k;camera.position.z=tz+(camera.position.z-tz)*(1+k);}}catch(e){}return r;};}
 /* --- ses: tür başına en fazla 3 eşzamanlı kanal; kritik/nadir anlarda müziği 250 ms bastır --- */
