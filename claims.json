@@ -365,6 +365,17 @@
         "tools/tests/p45_06_data.cjs",
         "docs/qa/p45-06-data.md"
       ]
+    },
+    "P45-06-NETWORK": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-network-20261224",
+      "paths": [
+        "ops/cloudflare/account/brorest-game.js",
+        "tools/tests/p45_06_brorest.cjs",
+        "docs/qa/p45-06-brorest.md"
+      ]
     }
   },
   "version": 1
