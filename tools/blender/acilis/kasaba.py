@@ -132,7 +132,7 @@ for yf in (-1.35, 1.35):
         a, b = PI * i / n, PI * (i + 1) / n
         def P(t, r): return V(-math.cos(t) * r, yf, 2.0 + math.sin(t) * r * .72)
         q = [P(a, AR), P(b, AR), V(P(b, AR).x, yf, 5.6), V(P(a, AR).x, yf, 5.6)]; q = q if yf < 0 else q[::-1]; z.yuz('tas', q, [(p.x, p.z) for p in q], 1.)
-        c = (a + b) / 2; p = P(c, AR + .16); z.kutu('tas', p + V(0, -.06 * (1 if yf < 0 else -1), 0), (.36, .34, (P(a, AR) - P(b, AR)).length * 1.02), r=(0, math.atan2(math.sin(c) * .72, math.cos(c)) * -1 + PI / 2 - PI / 2 if False else -(c - PI / 2) * .82 + PI / 2, 0), t=1.18)
+        z.kiris('tas', P(a + .02, AR + .17) + V(0, -.07 if yf < 0 else .07, 0), P(b - .02, AR + .17) + V(0, -.07 if yf < 0 else .07, 0), .36, .40, t=R.uniform(1.08, 1.26), yuk=(0, 1, 0))
     for s in (-1, 1): z.kutu('tas', (s * (AR + .1), yf * .98, 1.0), (.5, .4, 2.2), t=1.12, yok='-z')
 for i in range(n):  # kemer içi
     a, b = PI * i / n, PI * (i + 1) / n; P = lambda t, y: V(-math.cos(t) * AR, y, 2.0 + math.sin(t) * AR * .72); z.yuz('tas', [P(a, 1.35), P(b, 1.35), P(b, -1.35), P(a, -1.35)], [(0, i * .5), (0, i * .5 + .5), (2.7, i * .5 + .5), (2.7, i * .5)], .7)

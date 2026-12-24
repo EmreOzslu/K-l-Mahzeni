@@ -919,3 +919,4 @@
 | `x/1081_a_oyuncu.js` | 1081 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 20 |
 | `x/1081_b_gemi.js` | 1081 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
 | `x/1081_c_gemisahne.js` | 1081 · Gemi sahnesinin kurgusu. Süreler SURE1081'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 30 |
+| `x/1081_d_sehir.js` | 1081 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 25 |
