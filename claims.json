@@ -492,6 +492,15 @@
         "tools/tests/p45_06_life2.cjs",
         "docs/qa/p45-06-life2.md"
       ]
+    },
+    "P45-06-GEOMETRY2-WEB": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-geometry2-web-20261224",
+      "paths": [
+        "tools/tests/p45_06_geometry2_web.py"
+      ]
     }
   },
   "version": 1
