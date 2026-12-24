@@ -354,6 +354,15 @@
       "paths": [
         "tools/tests/p45_03_gpu.cjs"
       ]
+    },
+    "P45-04-RECONCILE-WEBTEST": {
+      "agent": "codex",
+      "base": "f0d501e078e02b9e0d9f176a69f791aa85434c2f",
+      "branch": "dot/p45-package-04-reconciled",
+      "id": "dot-p45-04-reconcile-webtest-20261224",
+      "paths": [
+        "tools/tests/p45_03_gpu_web.py"
+      ]
     }
   },
   "version": 1
