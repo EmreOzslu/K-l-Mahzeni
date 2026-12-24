@@ -33,7 +33,7 @@ let OFK5=-1;XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;const sx
 /* 7) Nefes anı: paket temizlenince müzik iner, ganimet parlar, can biraz dolar */
 {let lastFight=0,wasNear=false;XTICK.push(dt=>{if(!Z||Z.kind==='town'||!P||P.dead||typeof FLW==='undefined')return;if(FLW.near){wasNear=true;lastFight=performance.now();return;}
  if(wasNear&&performance.now()-lastFight>1200){wasNear=false;P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.06);document.body.classList.add('breath5');setTimeout(()=>document.body.classList.remove('breath5'),1800);try{for(const o of Z.ground||[])if(o.kind==='item'&&o.g)flashFx(o.x,.6,o.z,0xfff0c0,.6,.4);}catch(e){}
-  try{if(DMG)DMG.gain.setTargetAtTime(.22,AU.ctx.currentTime,.3);setTimeout(()=>{try{if(!BMON&&dmusWant())DMG.gain.setTargetAtTime(.4,AU.ctx.currentTime,1);}catch(e){}},2200);}catch(e){}}});}
+  try{if(DMG)DMG.gain.setTargetAtTime(.22,AU.ctx.currentTime,.3);setTimeout(()=>{try{if(DMG&&!BMON&&dmusWant())DMG.gain.setTargetAtTime(.4,AU.ctx.currentTime,1);}catch(e){}},2200);}catch(e){}}});}
 /* 8) Element sesleri 527 ON.add('hit') ile taşındı */
 /* ===== ÇAKIŞMA ÖNLEME ===== */
 /* büyük yazılar tek sırada: aynı anda en fazla 1 büyük ortalı yazı, diğerleri yukarı kayar */
