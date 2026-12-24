@@ -28,10 +28,11 @@
    if(!id||!Object.hasOwn(palette,id)){visible174(false);folio.replaceChildren();return;}
    const existing=store.get(id);
    if(existing){show174(id,existing);return;}
+   if(typeof VIT1083!=='undefined'&&VIT1083.sinif(id)){/* oynanabilir sınıflar resim değil: güvertede oyundaki model (1083) */visible174(true);folio.replaceChildren();return;}
    // Clear the old portrait immediately; pending or failed loads use the same matte.
    visible174(true);
    folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
-   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':'folio1'),first=!pending.has(id);
+   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':(id==='sovalye'||id==='cadi')?'guverte1':'folio1'),first=!pending.has(id);
    if(first)pending.add(id);
    GORSEL744.resim(u,first?im=>{pending.delete(id);if(!im.naturalWidth)return;im.alt='';im.decoding='async';store.set(id,im);show174(id,im);}:undefined);
   }
@@ -46,5 +47,6 @@
    };
   }
   sync174();
+  addEventListener('vitrin1083yok',()=>{selected='';sync174();});/* 3B kurulamazsa eski portre */
  }
 }

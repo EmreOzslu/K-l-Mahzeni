@@ -1885,6 +1885,13 @@ body.left1073 #joyb{left:auto!important;right:10vw!important}
 #ip1076 dt{color:#a5967e}#ip1076 dd{margin:0;color:#e6dac2}#ip1076 dd i{font-style:normal}
 @media (prefers-reduced-motion:reduce){#ip1076{transition:none}}
 
+/* 1083 · Güverte vitrini: resim yerine tuval görünür; panel ve şerit düzeni 178'in aynısı */
+body.creator-art174.vit1083 #wrap canvas.tuval1083{visibility:visible}
+html body.vit1083 #createO.cr5.folio178.art174-on{background:none!important}
+html body.vit1083 #createO.cr5.folio178 .classArt174{background:linear-gradient(0deg,#0b0f11d9 0,transparent 34%);transition:none}
+html body.vit1083 #createO.cr5.folio178 .classArt174::before{background:linear-gradient(90deg,transparent 45%,#0c1012b0 96%)}
+html body.vit1083 #createO.cr5.folio178 .classArt174::after{display:none}
+
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
 /* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
@@ -18598,7 +18605,7 @@ function showSlots(note){
    <span class="mark" aria-hidden="true">${num}</span>
    ${rank?`<span class="rank">${tr('İlah','Divine')} ${rank}</span>`:specialization?`<span class="rank">${tr('Yükseliş','Ascended')}</span>`:''}
    <button type="button" class="slp" data-sl="s${i}" aria-pressed="${selected===i}"${ok?'':' disabled'}>
-    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
+    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':/^(sovalye|cadi)$/.test(m.cls)?'guverte1':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
     <b class="slotName">${specialization?esc(specialization):title}</b>
     <small class="slotClass">${specialization?title+' · ':''}${esc(C.n)}${path&&asc&&path!==asc?' · '+esc(asc):''}</small>
     <span class="record"><b>${tr('Seviye','Level')} ${level??'—'} · ${tr('Mahzen','Crypt')} ${floor??'—'}</b>
@@ -18705,7 +18712,7 @@ function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const
  go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
  $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':k==='sovalye'||k==='cadi'?'guverte1':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
  root.querySelectorAll('.kaPortrait').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail();});
  const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
  $('#clsInfo').innerHTML=`<h3 id="classTitle178" style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
@@ -44527,10 +44534,11 @@ function applyCreator173(r,K){
    if(!id||!Object.hasOwn(palette,id)){visible174(false);folio.replaceChildren();return;}
    const existing=store.get(id);
    if(existing){show174(id,existing);return;}
+   if(typeof VIT1083!=='undefined'&&VIT1083.sinif(id)){/* oynanabilir sınıflar resim değil: güvertede oyundaki model (1083) */visible174(true);folio.replaceChildren();return;}
    // Clear the old portrait immediately; pending or failed loads use the same matte.
    visible174(true);
    folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
-   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':'folio1'),first=!pending.has(id);
+   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':(id==='sovalye'||id==='cadi')?'guverte1':'folio1'),first=!pending.has(id);
    if(first)pending.add(id);
    GORSEL744.resim(u,first?im=>{pending.delete(id);if(!im.naturalWidth)return;im.alt='';im.decoding='async';store.set(id,im);show174(id,im);}:undefined);
   }
@@ -44545,12 +44553,13 @@ function applyCreator173(r,K){
    };
   }
   sync174();
+  addEventListener('vitrin1083yok',()=>{selected='';sync174();});/* 3B kurulamazsa eski portre */
  }
 }
 
 /* 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler.
    Dünya, ışıkları ve kaynakları yalnız ara sahneye aittir. */
-function shipScene175({renderer,heroClass,player,reducedMotion}={}){
+function shipScene175({renderer,heroClass,player,reducedMotion,oyuncusuz}={}){
  if(!renderer||typeof THREE==='undefined')return null;
  const T=THREE,world=new T.Scene(),cam=new T.PerspectiveCamera(41,1,.048,180);
  const reduce=reducedMotion??(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -45053,7 +45062,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const motes=new T.Points(airG,motesMat);hold.add(motes);
  /* Gerçek rigler 177'de; sahnenin blokajı 175'te. */
  const actors=group(world);
- const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce,seats:castSeats}):null;
+ const cast=!oyuncusuz&&typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce,seats:castSeats}):null;
  if(cast){
   if(cast.extras)actors.add(cast.extras);
   if(cast.hero)actors.add(cast.hero);
@@ -45156,12 +45165,12 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    gl_FragColor=vec4(.014,.009,.007,.36*ink);
   }`}));
  const feet=[],silhouettes=[];
- if(cast)for(let i=0;i<6;i++){
+ if(cast||oyuncusuz)for(let i=0;i<(cast?6:1);i++){
   const mark=mesh(actors,plate,shadeMat,0,0,0,.46,.65,1);
   mark.rotation.x=-Math.PI/2;feet.push(mark);
   const body=mesh(actors,plate,castShadow);body.rotation.x=-Math.PI/2;silhouettes.push(body);
  }
- function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced}={}){
+ function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced,vitrin}={}){
   if(dead)return;
   const b=beat==='wake'?'hold':beat==='arrival'?'harbor':shot==='rise'?'rise':beat;
   const inside=time<19.14,port=b==='harbor'||b==='land';
@@ -45255,6 +45264,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
     shadow.scale.y=.47+stretch*.82;shadow.rotation.z=inside?-.16:.62;
    }
   }
+  /* 1083 güverte vitrini: aynı gemi, kendi kadrajı ve ışığı */
+  if(vitrin)vitrin({skyPlane,feet,silhouettes,world,cam,actors,ship,ambient,key,rim,lamp,fill,sky,seaMood,aspect});
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?.89:1.05;renderer.render(world,cam);}
   finally{renderer.toneMappingExposure=exposure;}
@@ -46151,7 +46162,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false,seats=[]}={}){
    plate.querySelector('div').textContent=idx+' / '+String(items.length).padStart(2,'0');
    rail.setAttribute('role','group');rail.setAttribute('aria-label',title('Sekiz sınıf','Eight classes'));
    for(const item of items){
-    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':'folio1';
+    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':slug==='sovalye'||slug==='cadi'?'guverte1'/* 1083: oyundan çekilmiş kare */:'folio1';
     item.style.setProperty('--folioThumb','url("assets/intro/class-'+slug+'.webp?v='+version+'")');
    }
    const old=info.querySelector(':scope > .folioDetail178');
@@ -98251,7 +98262,7 @@ function kesif996(f){const q=P&&P.tq10&&P.tq10.mira;if(!q||q.s!==1)return true;i
    73_front'un showTitle'ı her açılışta çizer; kare başına iş yok. Kapatma: ?c996=0 */
 const VITRIN996=(()=>{
  const AK=acik710(996),T=(a,b)=>T16(a,b),S={ac:false,n:0},st=document.getElementById('startO');let el=null,imza='';
- const POR={sovalye:'assets/intro/class-sovalye.webp',cadi:'assets/intro/class-cadi.webp'};
+ const POR={sovalye:'assets/intro/class-sovalye.webp?v=guverte1',cadi:'assets/intro/class-cadi.webp?v=guverte1'};
  const ad=c=>typeof semanticLabel473==='function'?semanticLabel473(CLASSES[c].n):CLASSES[c].n;
  const ne=t=>{if(!t)return'';const d=Math.max(0,Date.now()-t)/6e4,h=d/60,g=h/24;return d<2?T('Az önce','Just now'):h<1?T((d|0)+' dk önce',(d|0)+'m ago'):h<24?T((h|0)+' saat önce',(h|0)+'h ago'):g<2?T('Dün','Yesterday'):g<60?T((g|0)+' gün önce',(g|0)+'d ago'):T((g/30|0)+' ay önce',(g/30|0)+'mo ago');};
  function liste(){const L=[];for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m&&classPlayable406(m.cls))L.push(Object.assign({i},m));}return L.sort((a,b)=>b.t-a.t||a.i-b.i);}
@@ -99908,6 +99919,88 @@ const DAY1079=(()=>{
  /* uzayan kavga: vuruş altında geçen 9. saniyeden 20.'ye kadar aldığı hasar 2,2 katına çıkar; zayıf takım ya da iri tür yüzünden kavga sürünmesin */
  const yorgun=e=>{const v=e.s1079,Y=K.yor;return v>Y[0]?1+(Y[2]-1)*Math.min(1,(v-Y[0])/(Y[1]-Y[0])):1;};
  return{AK,K,kur,sifa,yorgun,tavan,uygun};
+})();
+
+/* 1083 · Güverte vitrini (Emre, 24 Ara: "şövalye ve cadı dediğin gibi olsun, yakında olacak olanların portresi kalsın").
+   Karakter yaratmada oynanabilir iki sınıf boyalı portreyle değil, oyuna gireceğin modelle görünür: açılıştaki geminin güvertesinde,
+   başlangıç zırhı ve silahıyla. Sınıf değişince yolcu değişir; ışık, kamera ve deniz aynı kalır. Sürükleyince yolcu döner.
+   Yalnız yaratma ekranı açıkken çizer, ekran kapanınca sahneyi ve iskeletleri siler. Oyundaki P'ye dokunmaz: vitrin kendi kişisini
+   yalnız kendi işi süresince P yerine koyar. Sahne kurulamazsa 174 eski portreyi gösterir. Kapatma: ?c1083=0 */
+const VIT1083=(()=>{
+ const off=/[?&]c1083=0\b/.test(location.search),L=new Set(['sovalye','cadi']);
+ const S={sahne:null,kisi:new Map(),sec:null,t:0,son:0,don:0,tut:null,hata:off,ac:0,ilk:0,kare:0,durus:0,y:0,l:1.9,foto:0,az:.85,bak:-.36};
+ const kok=()=>document.getElementById('createO');
+ const sinif=id=>!S.hata&&L.has(id)&&typeof shipScene175==='function'&&typeof KG170!=='undefined'&&!GFX69.lost;
+ const acik=()=>{const k=kok();return !S.hata&&MODE==='create'&&k&&!k.classList.contains('hide')&&L.has(SELCLS);};
+ /* vitrin kişisi yalnız f() süresince oyuncu sayılır */
+ function yerine(p,f){const o=P,s=ST;P=p;try{return f();}finally{P=o;ST=s;}}
+ function silah(p){const C=CLASSES[p.cls],w=makeGear(1,0,'weapon'),b=BASES.weapon.find(x=>x.n===C.start);if(!b)return;w.base=b.n;w.m=b.m;w.cls=b.cls;w.name=b.n;p.eq.weapon=w;p.eq.armor=makeGear(1,0,'armor');}
+ function kisi(){const id=SELCLS+'|'+SELCLOAK;let k=S.kisi.get(id);if(k)return k;
+  const p=newPlayer(SELCLS,'',SELCLOAK);k={p,r:null,c:SELCLS};S.kisi.set(id,k);for(const [i,x] of [...S.kisi])if(S.kisi.size>2&&x!==k)sil(i,x);/* en çok iki yolcu bellekte */
+  yerine(p,()=>{silah(p);buildPlayerRig();k.r=p.rig;if(k.r)k.r.root.parent?.remove(k.r.root);});
+  const r=k.r;if(!r)throw Error('iskelet yok');
+  /* model sonradan inerse: o anda P başkasıdır, 170 kendisi takamaz */
+  load170(k.c,()=>hazirla183(k.c,()=>{if(S.kisi.get(id)===k&&!r.kg170)yerine(p,()=>tak170(r,k.c));}));
+  return k;}
+ /* kamera omuz hizasından biraz aşağıda, yolcu panelin solunda kalan boşluğun ortasında */
+ const BOY=.78,TABAN=.035;/* oyundaki kahraman ~2,3 birim, gemi insan ölçüsünde */
+ const goz=new THREE.Vector3(),bak=new THREE.Vector3();
+ function kadraj(o){const {skyPlane,feet,silhouettes,ship,world,cam,actors,ambient,key,rim,lamp,fill,sky,seaMood}=o,k=S.sec,r=k&&k.r,W=innerWidth,H=innerHeight,dik=H>W,kisa=H<500;
+  /* yolcu güverteyle birlikte kalkar, iner */
+  actors.position.y=ship.position.y+10*Math.sin(ship.rotation.x);actors.rotation.set(ship.rotation.x,0,ship.rotation.z);
+  for(const x of S.kisi.values())if(x!==k&&x.r)x.r.root.visible=false;
+  if(r){if(r.root.parent!==actors)actors.add(r.root);r.root.visible=true;r.root.scale.setScalar(BOY);r.root.position.set(.35,S.y,-4.1);}
+  /* boş alan: sağdaki panel ve alttaki sınıf şeridi dışında kalan yer. Yolcu oraya tam boy sığar, ortalanır */
+  const pan=document.querySelector('#createO .cr')?.getBoundingClientRect(),ser=document.querySelector('#createO .cl')?.getBoundingClientRect();
+  const sag=!dik&&pan&&pan.width>80&&pan.left>W*.35?pan.left:W,ust=S.foto?H*.05:dik?46:kisa?6:16,alt=S.foto?H*1.02:(ser&&ser.top>H*.25?ser.top:H)-(dik?52:kisa?4:22);/* foto: araç kare çekerken arayüz yok (tools/guverte_foto.py) */
+  const f=dik?40:36,boy=S.foto?1.12:dik?1.02:2.02,/* dik ekranda alan kısa: belden yukarısı */uz=Math.min(4.6,Math.max(1.3,boy*H/Math.max(120,alt-ust)/(2*Math.tan(f*Math.PI/360)))),nef=RM1083.matches?0:Math.sin(S.t*.42),dal=actors.position.y*.8;
+  goz.set(.35+Math.sin(S.az)*uz+nef*.05,(dik?1.42:1.32)+nef*.02+dal,-4.1-Math.cos(S.az)*uz);bak.set(.35,(dik?S.foto?1.36:1.4:.95)+dal,-4.1);
+  cam.position.copy(goz);cam.fov=f;cam.lookAt(bak);
+  cam.setViewOffset(W,H,(W-sag)/2,H/2-(ust+alt)/2,W,H);cam.updateProjectionMatrix();
+  skyPlane.scale.multiplyScalar(1.75);/* kaydırılmış görüntüde gök kenarı görünmesin */
+  /* soğuk gök, tek sıcak kaynak: küpeştedeki fener. Işık yönleri kameraya göre: r sağ, i ileri */
+  const co=Math.cos(S.az),si=Math.sin(S.az),yer=(l,r,i,y)=>l.position.set(.35-co*r-si*i,y,-4.1-si*r+co*i);
+  ambient.intensity=.55;ambient.color.setHex(0x8fa6b8);key.color.setHex(0x9db8cc);key.intensity=.75;yer(key,-3,-3,4);key.target.position.set(.35,1,-4.1);
+  rim.color.setHex(0xa9c4d6);rim.intensity=1.1;yer(rim,-1.8,2.4,3);
+  lamp.color.setHex(0xffa863);yer(lamp,1.35,-.7,1.6);lamp.distance=9;
+  /* temas gölgesi ve fenerin ters yönüne düşen gölge */
+  feet[0].visible=silhouettes[0].visible=!!r;feet[0].position.set(.35,.012,-4.1);feet[0].scale.set(.95,.8,1);
+  const gx=.35-lamp.position.x,gz=-4.1-lamp.position.z,ga=Math.atan2(gx,gz);silhouettes[0].rotation.z=ga;silhouettes[0].scale.set(.52,.8,1);silhouettes[0].position.set(.35+Math.sin(ga)*.8,.016,-4.1+Math.cos(ga)*.8);
+  lamp.intensity=S.l*(1+(RM1083.matches?0:.05*Math.sin(S.t*6.1)+.04*Math.sin(S.t*17.4)));
+  fill.color.setHex(0x6f8b9c);yer(fill,-1.6,-2,1.2);fill.intensity=.35;
+  sky.color.setRGB(.5,.54,.58);seaMood.value=.6;world.fog.color.setHex(0x34434b);}
+ /* en alçak ayak güverteye değsin: duruş değişince beden batmaz, havada kalmaz */
+ const ay=new THREE.Vector3();
+ function bas(r){const B=r.v1083||(r.v1083=['ball_l','ball_r'].map(n=>r.kg170.s.getObjectByName(n)).filter(Boolean));if(!B.length)return;let y=9;for(const b of B){b.getWorldPosition(ay);r.root.parent.worldToLocal(ay);y=Math.min(y,ay.y);}
+  const d=TABAN-y;S.y+=d;r.root.position.y=S.y;r.root.updateWorldMatrix(false,true);}
+ const RM1083=matchMedia('(prefers-reduced-motion: reduce)');
+ function sil(id,k){S.kisi.delete(id);if(k.r)yerine(k.p,()=>{try{k.r.root.parent?.remove(k.r.root);disposeRig(k.r);}catch(e){self.KH&&KH(e)}k.p.rig=null;});}
+ function kapat(){if(S.sahne){try{S.sahne.dispose();}catch(e){self.KH&&KH(e)}S.sahne=null;}for(const [id,k] of [...S.kisi])sil(id,k);S.sec=null;S.ac=0;document.body.classList.remove('vit1083','vit1083a');}
+ function kare(now){
+  if(!acik()||GFX69.lost){if(S.sahne||S.kisi.size||document.body.classList.contains('vit1083'))kapat();if(MODE!=='create'){S.don=0;setTimeout(()=>requestAnimationFrame(kare),250);return;}requestAnimationFrame(kare);return;}
+  requestAnimationFrame(kare);
+  /* telefon dikeyken oyun kapalı (87): yön kilidi beklenirken de sahne kurulmaz */
+  if(document.hidden||MOBILE&&typeof LAND87!=='undefined'&&LAND87.media.matches){S.son=now;return;}
+  const dt=Math.min(.05,Math.max(0,(now-S.son)/1000));S.son=now;S.t+=dt;
+  try{
+   document.body.classList.add('vit1083');renderer.domElement.classList.add('tuval1083');
+   if(!S.sahne)S.sahne=shipScene175({renderer,oyuncusuz:true,reducedMotion:RM1083.matches});
+   const k=kisi();if(S.sec!==k){S.sec=k;S.don=0;}
+   const r=k.r,p=k.p;
+   yerine(p,()=>{const g=typeof GRIP15!=='undefined'?GRIP15.force:0;if(typeof GRIP15!=='undefined')GRIP15.force=S.durus;
+    try{if(!S.tut)S.don*=Math.exp(-dt*.9);r.yaw.rotation.y=Math.PI-S.az+S.bak+S.don;
+     animRig(r,dt,{spd:0,act:null,actT:0,actDur:0,hurt:0,T:S.t});if(r.kgw)wait170(r);
+     S.sahne.render({time:60+S.t,beat:'deck',shot:'hero',index:6,elapsed:S.t,phase:.5,vitrin:o=>{kadraj(o);if(r.kg170){r.root.updateWorldMatrix(true,true);rimm170();u170(r);bas(r);}}});
+    }finally{const K=r.kg170;if(K&&K.drawBlade279){K.drawBlade279.quaternion.copy(K.original279);K.drawBlade279=null;}if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);if(typeof GRIP15!=='undefined')GRIP15.force=g;}});
+   S.kare++;if(r.kg170&&!S.ac){S.ac=1;document.body.classList.add('vit1083a');}
+  }catch(e){console.warn('1083 vitrin',e);kapat();S.hata=true;S.err=String(e&&e.stack||e);dispatchEvent(new Event('vitrin1083yok'));}
+ }
+ if(!off){requestAnimationFrame(kare);
+  /* #createO dokunuşu geçirir; panel ve düğme dışında bir yere basılıp sürüklenince yolcu döner */
+   addEventListener('pointerdown',e=>{if(!acik()||e.target.closest?.('.cl,.cr,.kmNav210,.folioHead178,button,input,label,a'))return;S.tut={x:e.clientX,o:S.don,id:e.pointerId};},{passive:true});
+   addEventListener('pointermove',e=>{if(S.tut&&e.pointerId===S.tut.id)S.don=S.tut.o+(e.clientX-S.tut.x)*.009;},{passive:true});
+   for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>{if(S.tut&&e.pointerId===S.tut.id)S.tut=null;},{passive:true});}
+ return {S,off,sinif,acik};
 })();
 
 })();

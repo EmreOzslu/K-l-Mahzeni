@@ -1,0 +1,6 @@
+/* 1083 · Güverte vitrini: resim yerine tuval görünür; panel ve şerit düzeni 178'in aynısı */
+body.creator-art174.vit1083 #wrap canvas.tuval1083{visibility:visible}
+html body.vit1083 #createO.cr5.folio178.art174-on{background:none!important}
+html body.vit1083 #createO.cr5.folio178 .classArt174{background:linear-gradient(0deg,#0b0f11d9 0,transparent 34%);transition:none}
+html body.vit1083 #createO.cr5.folio178 .classArt174::before{background:linear-gradient(90deg,transparent 45%,#0c1012b0 96%)}
+html body.vit1083 #createO.cr5.folio178 .classArt174::after{display:none}

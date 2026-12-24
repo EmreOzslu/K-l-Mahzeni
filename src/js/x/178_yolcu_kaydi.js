@@ -37,7 +37,7 @@
    plate.querySelector('div').textContent=idx+' / '+String(items.length).padStart(2,'0');
    rail.setAttribute('role','group');rail.setAttribute('aria-label',title('Sekiz sınıf','Eight classes'));
    for(const item of items){
-    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':'folio1';
+    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':slug==='sovalye'||slug==='cadi'?'guverte1'/* 1083: oyundan çekilmiş kare */:'folio1';
     item.style.setProperty('--folioThumb','url("assets/intro/class-'+slug+'.webp?v='+version+'")');
    }
    const old=info.querySelector(':scope > .folioDetail178');
