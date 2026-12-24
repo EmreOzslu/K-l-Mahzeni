@@ -177,7 +177,13 @@ def vendor_script(m):
 BOS_CATCH = re.compile(r'\bcatch\s*(?:\(\s*([A-Za-z_$][\w$]*)\s*\))?\s*\{\s*\}')
 
 
-def hata_defteri(text):
+# web paketleyicisi (ops/cloudflare/account) bu modüllerde boş catch'li satırları harfi harfine arar: metinleri değişmez
+CAPALI = {'99zzzzzzzzzzzzzz_gate27.js', '99zzzzzzzzzzzz_ux26.js', '99zzz_a11y12.js', '56_flow.js', '55_qol.js', '70_perf.js', '09b_hud.js', '10_main.js', '149_npccol.js', '41_thyra.js'}
+
+
+def hata_defteri(path, text):
+    if os.path.basename(path) in CAPALI:
+        return text
     return BOS_CATCH.sub(lambda m: 'catch(%s){self.KH&&KH(%s)}' % ((m.group(1) or '_h',) * 2), text)
 
 
@@ -197,7 +203,7 @@ def build(single=False, *, write_audio=True):
             return re.sub(r'assets/combat-audio/[a-z0-9]+\.mp3', wave, text)
         return inline_audio(name, text)
 
-    js = '\n'.join(hata_defteri(module(f)) for f in modules())
+    js = '\n'.join(hata_defteri(f, module(f)) for f in modules())
     html = read(os.path.join(SRC, 'template.html')).replace('/*CSS*/', css_text()).replace('/*JS*/', js)
     html = re.sub(r'<script src="([^"]+)"[^>]*></script>', vendor_script, html)
     if 'src="https' in html:
