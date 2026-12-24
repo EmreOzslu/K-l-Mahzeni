@@ -48,3 +48,24 @@ with sync_playwright() as p,p.chromium.launch(executable_path=os.getenv('KM_CHRO
  }''',source(root))
  assert invalid==0,invalid
  print(json.dumps({**r,'invalidMarkerPixelChanges':invalid}))
+ # The protected release already had a guarded clip. Prove the unified
+ # native path preserves actual Canvas pixels even with a shifted/filtered
+ # drawing context, where geometric clipping must fall back.
+ fallback=page.evaluate('''src=>{
+ const raw=src.replace(/const clipCanvas=[^;]+;/,'const clipCanvas=false;');
+ if(raw===src)throw Error('native clip guard missing');
+ const modes=['ordinary','small','translate','scale','shadow','offset','filter','composite'];
+ function run(code,mode){
+  const f=new Function('mode',`const canvas=document.createElement('canvas');canvas.width=canvas.height=200;const $=()=>canvas,P={x:50,z:50,face:0},cam={zoom:1},Z={W:128,H:128,act:1,grid:new Uint8Array(16384),seen:new Uint8Array(16384).fill(1),inter:[],enemies:[],allies:[]},dist=(a,b,c,d)=>Math.hypot(a-c,b-d),mmParty=()=>{},mmX=()=>{};`+code+`
+   for(let i=0;i<(mode==='small'?8:120);i++){const v={x:(i*13)%127+.5,z:(i*37)%127+.5,kind:i%2?'shrine':'portal'};Z.inter.push(v);Z.allies.push(v)}
+   Z.inter.push({x:10,z:50,kind:'portal'},{x:78,z:50,kind:'shrine'});
+   if(mode==='translate')mmc.translate(36,-15);if(mode==='scale')mmc.scale(.6,.9);if(mode==='shadow'){mmc.shadowColor='#fff';mmc.shadowBlur=8;}if(mode==='offset'){mmc.shadowColor='#fff';mmc.shadowOffsetX=30;}if(mode==='filter')mmc.filter='blur(3px)';if(mode==='composite')mmc.globalCompositeOperation='copy';
+   const out=[];for(let i=0;i<4;i++){P.x=35+i*7;P.z=50+i*3;cam.zoom=i%2?1.2:1;drawMap();out.push(mmc.getImageData(0,0,200,200).data);}
+   return out;`);
+   return f(mode);
+ }
+ let mismatch=0,channels=0;for(const mode of modes){const a=run(raw,mode),b=run(src,mode);for(let i=0;i<a.length;i++){channels+=a[i].length;for(let j=0;j<a[i].length;j++)if(a[i][j]!==b[i][j])mismatch++;}}
+ return {modes,channels,mismatch};
+ }''',source(root))
+ assert fallback['mismatch']==0,fallback
+ print(json.dumps(fallback))

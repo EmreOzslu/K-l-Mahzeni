@@ -1,0 +1,26 @@
+name: README önizleme
+on:
+  push:
+    branches: ['claude/readme-cekim']
+    paths: ['tools/tests/vitrin/sayfa.txt']
+permissions:
+  contents: read
+jobs:
+  sayfa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: claude/readme-vitrin, path: vitrin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Çek
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for i in $(cat tools/tests/vitrin/sayfa.txt); do python3 -u tools/tests/vitrin/sayfa.py $i vitrin qa_out; done

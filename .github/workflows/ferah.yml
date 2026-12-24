@@ -1,7 +1,7 @@
 name: Ferah gözü
 on:
   push:
-    branches: ['claude/ferah-akici-goruntu', 'claude/ferah-akici-goruntu-*']
+    branches: ['claude/ferah-akici-goruntu', 'claude/ferah-akici-goruntu-*', 'claude/ferah-doku-yukleme*']
     paths: ['tools/tests/ferah_calis.json']
 concurrency: { group: 'ferah-${{ github.ref }}', cancel-in-progress: false }
 permissions: { contents: read }
@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
-        with: { persist-credentials: false, fetch-depth: 40 }
+        with: { persist-credentials: false, fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Kurulum
@@ -30,6 +30,7 @@ jobs:
           python -m playwright install --with-deps chromium-headless-shell chromium >/dev/null
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
           git show 8bd310b48dbf8ffaa3d317b84d2c17c19f5ec8ff:index.html > onc.html || true
+          B=$(jq -r '.onc // empty' tools/tests/ferah_onc.json); git show $B:index.html > onc2.html || true
       - name: Dene
         env: { IS: '${{ matrix.is }}' }
         run: timeout 780 bash -c "$IS"

@@ -4,8 +4,12 @@ const source=fs.readFileSync(process.argv[2]||path.join(root,'index.html'),'utf8
 const patch=fs.readFileSync(require.resolve('./patch-game.mjs'),'utf8');
 const helper=fs.readFileSync(require.resolve('./map-budget.js'),'utf8');
 const rules=JSON.parse(patch.match(/const ashMiniRules=(\[[^\n]+\]);/)[1]);
-const a=source.slice(source.indexOf('/* minimap (circular'),source.indexOf('/* ================= item icons'));
-assert.ok(a.length>2000&&a.length<6500,'actual minimap source');
+const native=source.slice(source.indexOf('/* minimap (circular'),source.indexOf('/* ================= item icons'));
+assert.ok(native.length>2000&&native.length<6500,'actual minimap source');
+const guard='  if(clipMarks&&(X< -8||Y< -8||X>mmc.canvas.width+8||Y>mmc.canvas.height+8)&&Number.isFinite(X)&&Number.isFinite(Y))continue;\n';
+const hasNative=native.includes('const clipMarks=clipCanvas&&Z.inter.length>=12;');
+if(hasNative)assert.equal(native.split(guard).length,2,'one native clip guard');
+const a=hasNative?native.replace(guard,''):native;
 let b=a;
 for(const [old,now] of rules){assert.equal(b.split(old).length,2);b=b.replace(old,()=>now);}
 function run(source,options,steps){
@@ -20,5 +24,6 @@ function run(source,options,steps){
  return {fills:seen,diamonds:counters.diamonds};
 }
 const u=run(a,{},96),v=run(b,{},96);assert.deepEqual(v.fills,u.fills);assert.ok(v.diamonds<u.diamonds*.6);
-for(const unusual of [{transformed:true},{filter:'blur(3px)'},{shadowBlur:5},{shadowOffsetX:8},{globalCompositeOperation:'copy'},{short:true},{getTransform:undefined}])assert.deepEqual(run(a,unusual,3),run(b,unusual,3));
+if(hasNative)assert.deepEqual(run(native,{},96),v,'native path equals legacy protected clip');
+for(const unusual of [{transformed:true},{filter:'blur(3px)'},{shadowBlur:5},{shadowOffsetX:8},{globalCompositeOperation:'copy'},{short:true},{getTransform:undefined}]){assert.deepEqual(run(a,unusual,3),run(b,unusual,3));if(hasNative)assert.deepEqual(run(native,unusual,3),run(a,unusual,3));}
 console.log('Minimap: 96 dense map frames; marker paint state unchanged; diamond attempts',u.diamonds,'→',v.diamonds,'; 7 fallback modes match.');
