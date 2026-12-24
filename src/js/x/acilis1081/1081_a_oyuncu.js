@@ -9,7 +9,12 @@ const OY1081=(()=>{
  const dalga=(t,s)=>(Math.sin(t*.61+s)+Math.sin(t*.37+s*2.3)*.8+Math.sin(t*.171+s*4.1)*.9)/2.7;
  const coz=s=>{const b=atob(s),a=new Int16Array(b.length/2);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i*2)|(b.charCodeAt(i*2+1)<<8);return a;};
  function hareket(){return H.p||(H.p=fetch('assets/kisi/hareket.json').then(r=>{if(!r.ok)throw Error('hareket');return r.json();}).then(j=>{H.kemik=j.kemik;H.k={};for(const k in j.klip){const c=j.klip[k];H.k[k]={...c,q:coz(c.q),p:coz(c.p)};}return H.k;}).catch(e=>{H.p=null;throw e;}));}
- function yukle(ad){if(!KISI.has(ad))KISI.set(ad,new Promise((ok,no)=>{const L=typeof glbLoader==='function'?glbLoader():new T.GLTFLoader();if(!L)return no(Error('GLB'));L.load('assets/kisi/'+ad+'.glb',ok,undefined,no);}).catch(e=>{KISI.delete(ad);throw e;}));return KISI.get(ad);}
+ /* kumaş dokuması: yalnız pürüzlü (kumaş, deri) piksele biner; ten ve metal etkilenmez */
+ let dok=null;function dokuma(m){if(!m||m.userData.d1081)return;m.userData.d1081=1;if(!dok){dok=new T.TextureLoader().load('assets/tex/rough_linen_diff.webp');dok.wrapS=dok.wrapT=T.RepeatWrapping;dok.anisotropy=4;}
+  m.onBeforeCompile=s=>{s.uniforms.dok1081={value:dok};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D dok1081;float dk1081=0.;')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n#ifdef USE_UV\n{float km=smoothstep(.62,.76,roughnessFactor);float a=texture2D(dok1081,vUv*22.).g,b=texture2D(dok1081,vUv*5.3+.37).g;dk1081=(a-.62)*km;diffuseColor.rgb*=1.+km*((a-.62)*1.1+(b-.62)*.55);roughnessFactor=mix(roughnessFactor,.93-(a-.62)*.3,km);}\n#endif')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(dFdx(vViewPosition)*dFdx(dk1081)+dFdy(vViewPosition)*dFdy(dk1081))*-3.5/max(1e-6,dot(dFdx(vViewPosition),dFdx(vViewPosition)))*.004);');};m.customProgramCacheKey=()=>'kisi1081';}
+ function yukle(ad){if(!KISI.has(ad))KISI.set(ad,new Promise((ok,no)=>{const L=typeof glbLoader==='function'?glbLoader():new T.GLTFLoader();if(!L)return no(Error('GLB'));L.load('assets/kisi/'+ad+'.glb',g=>{if(ad!=='gemi')g.scene.traverse(n=>{if(n.isSkinnedMesh)dokuma(n.material);});ok(g);},undefined,no);}).catch(e=>{KISI.delete(ad);throw e;}));return KISI.get(ad);}
  const PARMAK=['thumb','index','middle','ring','pinky'],KOL={l:['upperarm_l','lowerarm_l','hand_l'],r:['upperarm_r','lowerarm_r','hand_r']},BAC={l:['thigh_l','calf_l','foot_l'],r:['thigh_r','calf_r','foot_r']};
  function klon(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});const S=[],D=[];src.traverse(o=>{if(o.isSkinnedMesh)S.push(o);});c.traverse(o=>{if(o.isSkinnedMesh)D.push(o);});
   D.forEach((d,i)=>{const s=S[i];d.bind(new T.Skeleton(s.skeleton.bones.map(b=>by[b.name]),s.skeleton.boneInverses),s.bindMatrix.clone());if(s.morphTargetInfluences)d.morphTargetInfluences=s.morphTargetInfluences.map(()=>0);});return{c,by,D};}
@@ -111,7 +116,7 @@ const OY1081=(()=>{
     const yy=Math.max(yerY+taban*.98,yerY+taban+kalk+(ky-taban)*(1-kil)*(ky>taban?1:.0));void gz;v3.set(px,yy,pz);if(par)par.localToWorld(v3);A.h.copy(v3);
     F.getWorldQuaternion(q1);A.q=(A.q||new T.Quaternion()).copy(q1);
     if(this.oturH&&ot>.4)v4.copy(this._on).addScaledVector(this._ust,.5);else v4.copy(this._on).multiplyScalar(1).addScaledVector(this._sag,-yn*.16);
-    ik(B['thigh_'+y],B['calf_'+y],F,A.h,v5.copy(v4).normalize(),1);
+    ik(B['thigh_'+y],B['calf_'+y],F,A.h,(this._kt||(this._kt=new T.Vector3())).copy(v4).normalize(),1);
     /* taban düz bassın: dururken üst grubun zeminine paralel, yürürken klipteki bilek */
     if(kil>.01){this.kok.getWorldQuaternion(q2);q3.setFromAxisAngle(Y,aci(this.yon,A.yon)+yn*.17);q2.multiply(q3).multiply(this.tabanQ(y));q1.copy(A.q).slerp(q2,kil);dunyaYaz(F,q1);}else dunyaYaz(F,A.q);F.updateWorldMatrix(false,true);}}
   tabanQ(y){const c=this._tq||(this._tq={});if(c[y])return c[y];const zin=[];let b=this.K['foot_'+y];while(b&&b!==this.kok){zin.push(b);b=b.parent;}const q=new T.Quaternion();for(const n of zin.reverse())q.multiply(this.dinlen[n.name]||n.quaternion);return c[y]=q;}

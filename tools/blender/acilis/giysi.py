@@ -108,7 +108,7 @@ def vidar():
 def ingrid():
     org = mat('Zincir', 0x54565a, .5, .85, kind='orgu'); pl = mat('Pelerin', 0x4a2a22, .94, mud=.34); gm = mat('Gambeson', 0x3a3630, .92, mud=.2); der = mat('Deri', 0x32221a, .62, kind='deri', mud=.16); sc = mat('Sac', 0x86827a, .7, kind='sac', hx2=0xb4b0a8); cel = mat('Celik', 0x6e7074, .45, .9, kind='metal')
     P(pantolon(mat('Pan', 0x2c2824, mud=.3), .014))
-    P(ust(gm, .014, .95, wr=.004)); P(ust(org, .024, .28, alt=pz, wr=.004, yaka=-.01)); P(etek(pz + .06, pz - .20, org, flare=.12, off=.040, sal=.012, sub=(40, 8))); _cizme(der, .32, .015); _kemerli(der, cel, off=.050, h=.055); P(pelerin(pl, .92, 1.2, .055, on=.30, kapus=True)); sac_(sc, sacci(.048, .004), lambda c: (c.x * 4, .6, -.6), .017, .05, 1600, 90, .04, .0030, .4, kaba=.006)
+    P(ust(gm, .014, .95, wr=.004)); P(ust(org, .024, .28, alt=pz, wr=.004, yaka=-.01)); P(etek(pz + .06, pz - .20, org, flare=.12, off=.040, sal=.012, sub=(40, 8))); _cizme(der, .32, .015); _kemerli(der, cel, off=.050, h=.055); P(pelerin(pl, .92, 1.2, .088, on=.30, kapus=True)); sac_(sc, sacci(.048, .004), lambda c: (c.x * 4, .6, -.6), .017, .05, 1600, 90, .04, .0030, .4, kaba=.006)
 def _muhafiz():
     org = mat('Zincir', 0x5c5e62, .5, .85, kind='orgu'); tb = mat('Tabard', 0x1f4a4c, .92, mud=.30); gm = mat('Gambeson', 0x3a322a, .93, mud=.3); der = mat('Deri', 0x2a1c14, .62, kind='deri', mud=.16); cel = mat('Celik', 0x7c7e80, .42, .95, kind='metal'); pir = mat('Pirinc', 0xb08c4c, .38, .9, kind='metal')
     P(pantolon(mat('Pan', 0x2c2824, mud=.3), .014))

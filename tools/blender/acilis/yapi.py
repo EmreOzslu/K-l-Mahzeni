@@ -81,8 +81,8 @@ def golge(L, mesafe=1.6, ornek=48, guc=.88, taban=.12, renkle=None, engel=()):
         me = o.data; a = me.color_attributes.new('ao', 'FLOAT_COLOR', 'CORNER'); me.color_attributes.active_color = a
         for m in me.materials: m.use_nodes = True
         bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); C.view_layer.objects.active = o; S.render.bake.target = 'VERTEX_COLORS'; bpy.ops.object.bake(type='AO')
-        n = len(me.loops) * 4; x = np.zeros(n, 'f'); y = np.zeros(n, 'f'); me.color_attributes['ao'].data.foreach_get('color', x); me.color_attributes['Col'].data.foreach_get('color', y); x = x.reshape(-1, 4); y = y.reshape(-1, 4); k = taban + guc * np.clip(x[:, :3], 0, 1) ** 1.15
-        y[:, :3] = np.clip(y[:, :3] * k * .92, 0, 1); 
+        n = len(me.loops) * 4; x = np.zeros(n, 'f'); y = np.zeros(n, 'f'); me.color_attributes['ao'].data.foreach_get('color', x); me.color_attributes['Col'].data.foreach_get('color', y); x = x.reshape(-1, 4); y = y.reshape(-1, 4); ao = np.clip(x[:, 0], 0, 1) ** 1.1
+        y[:, :3] = np.clip(y[:, :3] * (.74 + .26 * ao[:, None]) * .92, 0, 1); y[:, 3] = taban * .4 + (1 - taban * .4) * ao  # rgb: ton, a: yalnız ortam ışığını kısan gölge
         if renkle is not None: renkle(o, y)
         me.color_attributes['Col'].data.foreach_set('color', y.ravel()); me.color_attributes.remove(me.color_attributes['ao']); me.color_attributes.active_color = me.color_attributes['Col']; me.color_attributes.render_color_index = 0
 def yumusat(o, aci=40):

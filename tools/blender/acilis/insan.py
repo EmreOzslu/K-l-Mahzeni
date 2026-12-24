@@ -12,7 +12,7 @@ from mh import mh_build
 from kisiler import KISI
 ARG = sys.argv; AD = ARG[1]; K = KISI[AD]
 def arg(n, d): return type(d)(ARG[ARG.index(n) + 1]) if n in ARG else d
-TRI = arg('--tri', K.get('tri', 9000)); RES = arg('--res', K.get('res', 1024))
+TRI = arg('--tri', K.get('tri', 9000) * 1.3); RES = arg('--res', K.get('res', 1024))
 OUT = os.environ.get('KM_OUT', '/tmp/insan'); os.makedirs(OUT, exist_ok=True)
 random.seed(K.get('seed', 7)); np.random.seed(K.get('seed', 7)); SEED = K.get('seed', 7) * 3.7
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -569,21 +569,22 @@ def koru_(o):
     g = o.vertex_groups.new(name='koru')
     for v in o.data.vertices:
         c = v.co; k_ = 0.
-        if c.z > nz + .05 and c.y < hy + .01: d = min((c - el).length, (c - er).length, (c - Vector(lipc)).length); k_ = .45 + .55 * ss(.050, .020, d)
+        if c.z > nz + .05 and c.y < hy + .01: k_ = 1. if c.z > chinz - .03 and c.y < hy + .03 else .6
         elif abs(c.x) > abs(J['hand_l'][0].x) - .01: k_ = .30
         g.add([v.index], max(k_, .02), 'REPLACE')
 koru_(body); koru_(BASIT)
 for o in PARTS + [body, BASIT]:
-    a = o.data.attributes.new('bolum', 'INT', 'FACE'); a.data.foreach_set('value', [0 if o in (body, BASIT) else 2 if o.get('goz') else 1] * len(o.data.polygons))
+    a = o.data.attributes.new('bolum', 'INT', 'FACE'); a.data.foreach_set('value', [0 if o in (body, BASIT) else 2 if o.get('goz') else 3 if o.data.materials[0].get('kind') == 'sac' else 1] * len(o.data.polygons))
 def ucg(o): return sum(len(p.vertices) - 2 for p in o.data.polygons)
 LOP = []
 if '--bak' not in ARG:
     ag = {}  # parça bütçesi: alan x önem
     for o in [x for x in PARTS if not x.get('hi')] + [body]:
-        al = sum(p.area for p in o.data.polygons); on = 6.0 if o is body else 3.0 if o.data.materials[0].get('kind') == 'sac' else 12. if o.get('goz') else 3.2 if min(v.co.z for v in o.data.vertices) > nz - .10 else 1.; ag[o] = (al + .0012) * on
+        al = sum(p.area for p in o.data.polygons); on = 6.0 if o is body else 5.0 if o.data.materials[0].get('kind') == 'sac' else 12. if o.get('goz') else 3.2 if min(v.co.z for v in o.data.vertices) > nz - .10 else 1.; ag[o] = (al + .0012) * on
     top_ = sum(ag.values())
     for o, w in ag.items():
-        kay = BASIT if o is body else o; c = kay.copy(); c.data = kay.data.copy(); link(c); c.hide_render = False; u = ucg(c); hd = max(24, TRI * w / top_)
+        kay = BASIT if o is body else o; c = kay.copy(); c.data = kay.data.copy(); link(c); c.hide_render = False; u = ucg(c); hd = max(64, TRI * w / top_); hd = max(hd, u * .28) if o.data.materials and o.data.materials[0].get('kind') == 'sac' else max(hd, min(u, 4000) * .13)
+        if o is body: kg_ = c.vertex_groups['koru'].index; kv_ = [max((g.weight for g in v.groups if g.group == kg_), default=0) for v in c.data.vertices]; hd += sum(len(p.vertices) - 2 for p in c.data.polygons if all(kv_[i] > .99 for i in p.vertices))  # yüz hiç azaltılmaz
         for m_ in list(c.modifiers): c.modifiers.remove(m_)
         if u > hd * 1.02:
             sel(c); d = c.modifiers.new('dc', 'DECIMATE'); d.ratio = hd / u; d.use_collapse_triangulate = True
@@ -645,7 +646,7 @@ for p in me.polygons: p.material_index = 0
 bk = S.render.bake; bk.use_selected_to_active = True; bk.margin = 4
 def bol_(o, i):
     c = o.copy(); c.data = o.data.copy(); link(c); bm = bmesh.new(); bm.from_mesh(c.data); la = bm.faces.layers.int['bolum']; bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[la] != i], context='FACES'); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS'); bm.to_mesh(c.data); bm.free(); return c
-CIFT = [(bol_(HI, i), bol_(LO, i), ex, ry) for i, ex, ry in ((1, .012, .030), (0, .005, .013), (2, .002, .005))]; HI.hide_render = LO.hide_render = True
+CIFT = [(bol_(HI, i), bol_(LO, i), ex, ry) for i, ex, ry in ((1, .012, .030), (0, .005, .013), (2, .002, .005), (3, .006, .016)) if any(v.value == i for v in LO.data.attributes['bolum'].data)]; HI.hide_render = LO.hide_render = True
 def bake(t, im, sp, gen=0, **kw):
     tn.image = im; S.cycles.samples = sp
     for i, (h_, l_, ex, ry) in enumerate(CIFT):
