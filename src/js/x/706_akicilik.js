@@ -54,19 +54,19 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
   const x=S.ex;if(!x||off)return;if(S.q){if(!gl.getQueryParameter(S.q,gl.QUERY_RESULT_AVAILABLE)){if(++S.bos>90){gl.deleteQuery(S.q);S.q=null;S.ex=null;S.gpu=0;}return;}const v=gl.getQueryParameter(S.q,gl.QUERY_RESULT)/1e6,d=gl.getParameter(x.GPU_DISJOINT_EXT);gl.deleteQuery(S.q);S.q=null;if(!d&&v>.05&&v<400)S.gpu=S.gpu?S.gpu+(v-S.gpu)*.35:v;}
   if(S.kare%10===0){S.q=gl.createQuery();S.bos=0;gl.beginQuery(x.TIME_ELAPSED_EXT,S.q);S.acik=1;}}
  function karar(now){
-  const H=hedef(),m=alt(),E=S.ema;if(zorla){S.h=zorla;return;}
+  const H=hedef(),m=alt(),E=S.ema,cb=typeof SAGLIK1015!=='undefined'&&SAGLIK1015.cabuk(now),BK=cb?600:S.bek;/* 1015: dövüş bitip pay kalınca netlik ~30 değil ~4 sn'de tam döner */if(zorla){S.h=zorla;return;}
   if(S.uyku>now){S.h=S.uh||1;return;}
   /* kart süresi sahne geçişinindir; son geçiş ve tarayıcı için pay bırakılır */
-  if(S.gpu>0&&E<H*1.08&&S.gpu<H*.8){S.iyi+=200;if(S.iyi>=S.bek&&S.h<1&&S.gpu*1.1<H*.72){S.h=Math.min(1,S.h+.04);S.iyi=0;S.yuk=now;}S.dene=0;return;}
+  if(S.gpu>0&&E<H*1.08&&S.gpu<H*.8){S.iyi+=200;if(S.iyi>=BK&&S.h<1&&S.gpu*1.1<H*.72){S.h=Math.min(1,S.h+(cb?Math.max(.04,Math.min(.1,S.h*(Math.sqrt(H*.7/S.gpu)-1))):.04));S.iyi=0;S.yuk=now;}S.dene=0;return;}
   if(S.h<=m+.005&&taban()&&(S.gpu>0?S.gpu>H*1.02:E>H*1.15&&S.cpu<E*.6)){if((S.zt=(S.zt||0)+200)>12000&&!S.zor){S.zor=1;S.zt=0;queueQuality69();}}else S.zt=Math.max(0,(S.zt||0)-400);
   if(S.zor&&S.gpu>0&&S.gpu<H*.42){if((S.zi=(S.zi||0)+200)>40000){S.zor=0;S.zi=0;queueQuality69();}}else S.zi=0;
-  if(E>H*1.1||S.gpu>H*.95){S.iyi=0;if(S.yuk&&now-S.yuk<2500){S.bek=Math.min(40000,S.bek*2);S.yuk=0;}
+  if(E>H*1.1||S.gpu>H*.95){S.iyi=0;if(S.yuk&&now-S.yuk<2500){S.bek=Math.min(40000,S.bek*2);S.yuk=0;if(typeof SAGLIK1015!=='undefined')SAGLIK1015.dustu(now);}
    if(!(S.gpu>0)&&S.cpu>E*.8){S.dene=0;return;}/* işlemci dolu */
    if(S.gpu>0&&S.gpu<H*.6){S.dene=0;return;}/* kart boşta */
    if(!S.dene){S.e0=E;S.s0=S.h;}else if(S.dene>=5&&E>S.e0*.95&&!(S.gpu>H*.9)){S.uh=S.s0;S.uyku=now+15000;S.h=S.s0;S.dene=0;return;}
    S.dene++;S.h=Math.max(m,S.h*(E>H*1.6?.86:.93));
    /* önce çözünürlük: görüntü özelliklerini kapatan yönetici (69) buna 2,5 sn fırsat verir */if(S.h>m&&S.dene<12){FGOV.bad=0;if(typeof AND474!=='undefined')AND474.bad=0;}}
-  else{S.dene=0;if(E<H*1.045){S.iyi+=200;if(S.iyi>=S.bek&&S.h<1){S.h=Math.min(1,S.h+.03);S.iyi=0;S.yuk=now;}}}}
+  else{S.dene=0;if(E<H*1.045){S.iyi+=200;if(S.iyi>=BK&&S.h<1){S.h=Math.min(1,S.h+(cb?.06:.03));S.iyi=0;S.yuk=now;}}}}
  if(!off){const _r=render;render=function(){const n=performance.now(),d=n-S.son;S.son=n;
    if(!on()&&!zorla){S.h=S.s=1;return _r.apply(this,arguments);}
    if(MODE==='play'&&!document.hidden&&d<1500&&n>FGOV.grace&&FGOV.grace!==Infinity&&!PANEL){S.ema=S.ema?S.ema+(Math.min(d,100)-S.ema)*.1:d;if(n-S.t>200){S.t=n;if(S.kul)karar(n);else S.h=1;S.kul=0;}}else if(zorla)S.h=zorla;

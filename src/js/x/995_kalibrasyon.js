@@ -41,8 +41,8 @@ const KAL995=(()=>{
   const k=oku();if(k){S.i=clamp(k.i|0,0,M.length-1);S.hz=k.hz===45?45:60;}
   /* oyunda: her şey kısıldığı hâlde 6 sn boyunca 52'nin altındaysa titremek yerine 45'e sabitle; 45'te bolca pay kalırsa 60'a dön */
   setInterval(()=>{if(!acik()||!oto()||MODE!=='play'||document.hidden||PANEL||GFX69.lost)return;const n=performance.now(),A=AKICI706.S;if(n<FGOV.grace){S.ay=S.yt=0;return;}
-   if(S.hz!==45){S.ay=FGOV.ema>19.2&&(FGOV.lv>=3||AKICI706.islemci())?S.ay+1:0;if(S.ay>=12){S.hz=45;S.ay=0;S.don=n;hzPick64();FGOV.ema=1000/FGOV.hz;yaz();}}
-   else{const y=Math.max(A.cpu,A.gpu);S.yt=y>0&&y<10&&FGOV.ema<1000/FGOV.hz*1.06?S.yt+1:0;if(S.yt>=60&&n-(S.don||0)>60000){S.hz=60;S.yt=0;hzPick64();FGOV.ema=16.7;yaz();}}},500);
+   if(S.hz!==45){S.ay=FGOV.ema>19.2&&(FGOV.lv>=3||AKICI706.islemci())?S.ay+1:0;if(S.ay>=12){/* 60'a yeni dönmüşken yine düştüyse bekleme uzar */S.bk=S.cik&&n-S.cik<60000?Math.min(240000,(S.bk||15000)*3):15000;S.hz=45;S.ay=0;S.don=n;hzPick64();FGOV.ema=1000/FGOV.hz;yaz();}}
+   else{const y=Math.max(A.cpu,A.gpu);S.yt=y>0&&y<10&&FGOV.ema<1000/FGOV.hz*1.06?S.yt+1:0;if(S.yt>=(typeof SAGLIK1015!=='undefined'&&SAGLIK1015.cabuk(n)?10:60)&&n-(S.don||0)>(S.don?S.bk||15000:60000)){S.hz=60;S.yt=0;S.cik=n;hzPick64();FGOV.ema=16.7;yaz();}}},500);
  }
  window.__km995=()=>({basamak:S.i,hedef:FGOV.hz,ms:+S.m.toFixed(1),betik:+S.c.toFixed(1),sure:S.ms,olcum:S.log,kademe:FGOV.lv,olcek:+AKICI706.S.s.toFixed(2),oran:+renderer.getPixelRatio().toFixed(2)});
  return{S,M,olc,uygula,acik,off};

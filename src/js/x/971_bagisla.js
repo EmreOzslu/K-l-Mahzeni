@@ -21,8 +21,10 @@ const BAG971=(()=>{
   if(typeof HATIRA811!=='undefined'){try{S.y=HATIRA811.yaziYap(S.y,[T('Bağışla','Spare'),T('ya da bitir','or finish')],MOBILE?5.6:6.2,e.x,e.z+2.35+(e.r||.6),150);const u=S.y.material.uniforms;u.k.value=0;u.c.value=0;u.s.value=.9;const a=ADI815.S.m;if(a){S.ad=a;a.visible=false;}}catch(x){S.y=null;}}}
  function kapat(){const d=S.d;if(!d)return;S.d=null;if(d.it){const i=d.z.inter.indexOf(d.it);if(i>=0)d.z.inter.splice(i,1);}if(!S.y)adAc();}
  function adAc(){if(S.ad){S.ad.visible=true;S.ad=null;}}
- /* duruş: tek diz yerde, baş önde; animRig her kare sıfırladığı için üstüne eklenir */
- function diz(r,k,sc){if(r.gm){r.root.position.y=-.30*sc*k;r.root.rotation.x=.16*k;return;}if(r.legL&&!r.float){r.hips.position.y-=.34*k;r.legL.rotation.x=lerp(r.legL.rotation.x,-1.45,k);r.legR.rotation.x=lerp(r.legR.rotation.x,.12,k);if(r.kneeL){r.kneeL.rotation.x=lerp(r.kneeL.rotation.x,1.45,k);r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,1.6,k);}}else if(r.body)r.body.position.y-=.30*k;
+ /* duruş: tek diz yerde, baş önde; animRig'in bu karede sıfırladığı duruşun üstüne eklenir. Ekran dışındaki patronda animRig atlanır:
+    düğüm geçen kare bıraktığımız yerdeyse duruş zaten eklidir (eskiden her karede yeniden eklenip gövdeyi onlarca metre uzatıyordu) */
+ function diz(r,k,sc){const n=!r.gm&&(r.legL&&!r.float?r.hips:r.body);if(n&&n.d971===n.position.y)return;diz1(r,k,sc);if(n)n.d971=n.position.y;}
+ function diz1(r,k,sc){if(r.gm){r.root.position.y=-.30*sc*k;r.root.rotation.x=.16*k;return;}if(r.legL&&!r.float){r.hips.position.y-=.34*k;r.legL.rotation.x=lerp(r.legL.rotation.x,-1.45,k);r.legR.rotation.x=lerp(r.legR.rotation.x,.12,k);if(r.kneeL){r.kneeL.rotation.x=lerp(r.kneeL.rotation.x,1.45,k);r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,1.6,k);}}else if(r.body)r.body.position.y-=.30*k;
   if(r.chest)r.chest.rotation.x+=.42*k;if(r.head)r.head.rotation.x+=.55*k;if(r.armL){r.armL.rotation.x=lerp(r.armL.rotation.x,-.55,k);r.armR.rotation.x=lerp(r.armR.rotation.x,-.9,k);}}
  /* ---- bağış: öldürme akışı aynen çalışır (çıkış, bölge, lord yeteneği), yalnız ganimeti ve kan sahnesi yutulur ---- */
  function bagisla(){const d=S.d,e=d.e,z=d.z,r=e.rig;kapat();P.bag971={t:e.t,n:e.name,c:e.lord&&e.lord.c||0x7ff0dc};e.bag971=1;S.yut=5;S.yz=z;S.gec=e;e.hp=0;
