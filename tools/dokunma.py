@@ -15,7 +15,7 @@ const CS='button,.btn,.tab,[data-act],[data-set],[data-i],[data-eq],[data-net132
 const hid=e=>{for(let p=e;p&&p!==document.documentElement;p=p.parentElement){const q=getComputedStyle(p);if(q.display==='none'||q.visibility==='hidden'||+q.opacity<0.08)return true}return false};
 const SK=new Set(['labels','cine','wrap','touch','grain','vig','errBox']);
 for(const e of document.querySelectorAll(CS)){if(['CANVAS','SCRIPT','STYLE'].includes(e.tagName))continue;let sk=0;for(let p=e;p&&p!==document.body;p=p.parentElement)if(p.id&&SK.has(p.id))sk=1;if(sk)continue;
- const q=getComputedStyle(e);if(q.pointerEvents==='none'||hid(e))continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.right<0||r.bottom<0||r.left>W||r.top>H)continue;
+ const q=getComputedStyle(e);if(q.pointerEvents==='none'||hid(e)||e.checkVisibility&&!e.checkVisibility())continue;/* kapalı <details> içi çizilmez ama kutusu vardır */const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.right<0||r.bottom<0||r.left>W||r.top>H)continue;
  let cl=false;for(let p=e.parentElement;p&&p!==document.documentElement;p=p.parentElement){const o=getComputedStyle(p);if(o.overflowY!=='visible'||o.overflowX!=='visible'){const pr=p.getBoundingClientRect();if(r.bottom>pr.bottom+1||r.top<pr.top-1||r.right>pr.right+1||r.left<pr.left-1){cl=true;break}}}
  if(cl||r.bottom>H+1||r.right>W+1)continue;
  const cx=r.left+r.width/2,cy=r.top+r.height/2;const t0=document.elementFromPoint(Math.min(W-1,Math.max(0,cx)),Math.min(H-1,Math.max(0,cy)));if(!t0||!(e===t0||e.contains(t0)||t0.contains(e)))continue;

@@ -1,0 +1,28 @@
+/* 1085 · HUD çakışmaları ve 44 px dokunma hedefleri. Ölçen: tools/hud.py, tools/dokunma.py */
+/* ince zindan diyaloğu: masaüstü ve tablette 5 px yazı ve %40 opaklıktı, okunmuyordu; telefondaki (673) okunurluğa gelir */
+@media(min-height:541px){
+ html:root body.dun60 #dlg#dlg.thin146{transform:translateX(-50%) scale(.9)!important}
+ html:root body.dun60 #dlg#dlg.thin146.on{opacity:.88!important}
+ html:root body.dun60 #dlg#dlg.thin146 .d146-dlg-x::before{inset:-4px}
+ /* tablette menü düğmesi 30 px'ti: resim aynı boyda ve yerde, yakalama alanı 44 */
+ html:root body.mh780.hud-mob #drwb10#drwb10#drwb10{width:44px!important;height:44px!important;margin:-7px!important}
+ html:root body.mh780.hud-mob #drwb10#drwb10#drwb10::before{inset:12px!important}
+}
+/* Kül Yükü diyalogla aynı yerdedir: konuşma sürerken çekilir */
+html:root body:has(#dlg.thin146.on) #ash522#ash522{visibility:hidden}
+/* telefonda fener düğmesi diyaloğun (82 px'ten başlar, 4 satıra kadar) altında durur */
+@media(orientation:landscape) and (max-height:540px){
+ html:root body.hud-mob #fk952#fk952{bottom:min(52%,calc(100% - 218px - var(--st,0px)))}
+}
+/* masaüstü: beceri yuvaları ve can küresi ekranla büyür, komşuları da onlarla kayar (1440 px'ten itibaren üst üste biniyordu) */
+html:root body.hud-pc #hm980#hm980{left:calc(50% + 3.5 * var(--t-sk,48px) + 38px)}
+html:root body.hud-pc #fk952#fk952{bottom:max(128px,calc(var(--t-d,100px) + 14px))}
+/* Sosyal rozeti şeride oturur; tıklanan alan da şerit kadar, mini haritanın köşesini kapmaz */
+html:root body.hud-pc #social609#social609,html:root body.hud-pc #kmBrorestRoster.social609 #kmBrorestToggle#kmBrorestToggle{height:24px!important}
+/* --- 44 px. --q (673): panel .75 yakınlaştırılmışken de 1 ekran pikseli --- */
+html:root body:is(.mob,.tch68) #panel#panel :is([data-sr120q],.more615>summary,.skillPart618>summary,.avSummary964,.sort615,[data-smith530],.dkLevha,[data-itab]){min-height:calc(44 * var(--q,1px))!important}
+/* başlık şeridi ve rehber dar: görünüm aynı kalır, yakalama alanı büyür (932 static!important verir: relative olmazsa alan bütün başlığı kaplar) */
+html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x]){position:relative!important}
+html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x])::after{content:"";position:absolute;inset:-12px -4px}
+/* Çantadaki "Düzenle" menüsü kutusunun dışına açılır: 780'in details köşe kırpması telefonda menüyü bütünüyle siliyordu */
+html:root body.mh780 #panel#panel[data-m673] #pBody#pBody details.more615{clip-path:none!important}

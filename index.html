@@ -1987,6 +1987,35 @@ body.left1073 #joyb{left:auto!important;right:10vw!important}
 .biy1078 b{color:#d4ba8a;font-style:normal}
 @media(max-width:640px){#panel .ck8oy{grid-template-columns:1fr}}
 
+/* 1085 · HUD çakışmaları ve 44 px dokunma hedefleri. Ölçen: tools/hud.py, tools/dokunma.py */
+/* ince zindan diyaloğu: masaüstü ve tablette 5 px yazı ve %40 opaklıktı, okunmuyordu; telefondaki (673) okunurluğa gelir */
+@media(min-height:541px){
+ html:root body.dun60 #dlg#dlg.thin146{transform:translateX(-50%) scale(.9)!important}
+ html:root body.dun60 #dlg#dlg.thin146.on{opacity:.88!important}
+ html:root body.dun60 #dlg#dlg.thin146 .d146-dlg-x::before{inset:-4px}
+ /* tablette menü düğmesi 30 px'ti: resim aynı boyda ve yerde, yakalama alanı 44 */
+ html:root body.mh780.hud-mob #drwb10#drwb10#drwb10{width:44px!important;height:44px!important;margin:-7px!important}
+ html:root body.mh780.hud-mob #drwb10#drwb10#drwb10::before{inset:12px!important}
+}
+/* Kül Yükü diyalogla aynı yerdedir: konuşma sürerken çekilir */
+html:root body:not(*):has(#dlg.thin146.on) #ash522#ash522{visibility:hidden}
+/* telefonda fener düğmesi diyaloğun (82 px'ten başlar, 4 satıra kadar) altında durur */
+@media(orientation:landscape) and (max-height:540px){
+ html:root body.hud-mob #fk952#fk952{bottom:min(52%,calc(100% - 218px - var(--st,0px)))}
+}
+/* masaüstü: beceri yuvaları ve can küresi ekranla büyür, komşuları da onlarla kayar (1440 px'ten itibaren üst üste biniyordu) */
+html:root body.hud-pc #hm980#hm980{left:calc(50% + 3.5 * var(--t-sk,48px) + 38px)}
+html:root body.hud-pc #fk952#fk952{bottom:max(128px,calc(var(--t-d,100px) + 14px))}
+/* Sosyal rozeti şeride oturur; tıklanan alan da şerit kadar, mini haritanın köşesini kapmaz */
+html:root body.hud-pc #social609#social609,html:root body.hud-pc #kmBrorestRoster.social609 #kmBrorestToggle#kmBrorestToggle{height:24px!important}
+/* --- 44 px. --q (673): panel .75 yakınlaştırılmışken de 1 ekran pikseli --- */
+html:root body:is(.mob,.tch68) #panel#panel :is([data-sr120q],.more615>summary,.skillPart618>summary,.avSummary964,.sort615,[data-smith530],.dkLevha,[data-itab]){min-height:calc(44 * var(--q,1px))!important}
+/* başlık şeridi ve rehber dar: görünüm aynı kalır, yakalama alanı büyür (932 static!important verir: relative olmazsa alan bütün başlığı kaplar) */
+html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x]){position:relative!important}
+html:root body:is(.mob,.tch68) :is(#panel#panel .ph #open932,#reh96#reh96#reh96 [data-reh96x])::after{content:"";position:absolute;inset:-12px -4px}
+/* Çantadaki "Düzenle" menüsü kutusunun dışına açılır: 780'in details köşe kırpması telefonda menüyü bütünüyle siliyordu */
+html:root body.mh780 #panel#panel[data-m673] #pBody#pBody details.more615{clip-path:none!important}
+
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
 /* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
@@ -4199,8 +4228,8 @@ html:root body #panel#panel[data-m673="deri"] #pBody .tipw>.tip{border:0!importa
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .more615>.row #arm15toggle{height:calc(44*var(--q))!important;padding:0 calc(12*var(--q))!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .more615>.row>.arm15>*{width:100%!important;min-height:calc(44*var(--q))!important;margin:0!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw{display:flex!important;flex-direction:column;overflow:hidden!important;height:100%}
- html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5{flex:none!important;margin:0!important;flex-wrap:nowrap!important;gap:0!important;min-height:calc(40*var(--q))!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:flex-start!important;align-items:center}
- html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5>.tab{flex:none;min-height:calc(40*var(--q))!important;padding:0 calc(11*var(--q))!important;font-size:calc(12.5*var(--q))!important}
+ html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5{flex:none!important;margin:0!important;flex-wrap:nowrap!important;gap:0!important;min-height:calc(44*var(--q))!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:flex-start!important;align-items:center}
+ html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5>.tab{flex:none;min-height:calc(44*var(--q))!important;padding:0 calc(11*var(--q))!important;font-size:calc(12.5*var(--q))!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bt5>.cap5{margin-left:auto;flex:none;min-width:calc(56*var(--q))}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.bag5{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;align-content:start;overscroll-behavior:contain;scrollbar-width:thin;padding:calc(4*var(--q))!important;margin:0!important;gap:calc(4*var(--q))!important}
  html:root body.hud-mob.duz593 #panel#panel[data-k02="inv"] .bagw>.xflt{display:none!important}
