@@ -451,6 +451,16 @@
         "tools/tests/p45_06_remote_rig.cjs",
         "docs/qa/p45-06-remote-rig.md"
       ]
+    },
+    "P45-06-SAVE2": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-save2-20261224",
+      "paths": [
+        "ops/cloudflare/account/gameplay-save-canonical.mjs",
+        "ops/cloudflare/account/p45-06-canonical-read.test.mjs"
+      ]
     }
   },
   "version": 1
