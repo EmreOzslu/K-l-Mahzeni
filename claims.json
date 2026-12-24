@@ -345,6 +345,15 @@
         "src/js/x/760_yontu.js",
         "docs/qa/P45-RECONCILE-04.md"
       ]
+    },
+    "P45-04-RECONCILE-TEST": {
+      "agent": "codex",
+      "base": "f0d501e078e02b9e0d9f176a69f791aa85434c2f",
+      "branch": "dot/p45-package-04-reconciled",
+      "id": "dot-p45-04-reconcile-test-20261224",
+      "paths": [
+        "tools/tests/p45_03_gpu.cjs"
+      ]
     }
   },
   "version": 1
