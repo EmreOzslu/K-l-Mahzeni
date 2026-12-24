@@ -21,9 +21,10 @@ const AKICI754=(()=>{
  /* --- dokular --- */
  const surum=t=>{try{return renderer.properties.get(t).__version;}catch(e){return -1;}};
  const hazirDoku=t=>{const g=t.image;return !!g&&t.version>0&&surum(t)!==t.version&&!t.isRenderTargetTexture&&(g.complete===undefined||g.complete&&g.naturalWidth>0);};
- function dokular(){const L=new Set(),kat=t=>{if(t&&t.isTexture&&hazirDoku(t))L.add(t);};const s=new Set();
-  try{tex17(scene,s);for(const k in GLBW)tex17(GLBW[k].scene,s);}catch(e){}
-  s.forEach(kat);for(const k in FX13.T)kat(FX13.T[k]);for(const k in VT)kat(VT[k]);return [...L];}
+ function dokular(){const s=new Set(),seen=new Set(),kat=t=>{if(t&&t.isTexture)s.add(t);};
+  try{tex17(scene,s,seen);for(const k in GLBW)tex17(GLBW[k]?.scene,s,seen);}catch(e){}
+  for(const k in FX13.T)kat(FX13.T[k]);for(const k in VT)kat(VT[k]);const L=[];for(const t of s)if(hazirDoku(t))L.push(t);return L;}
+ function dokuIs754(t){if(!t||!hazirDoku(t))return false;renderer.initTexture(t);return true;}
  /* kuşanılan becerilerin görüntüsü, başka oyuncunun büyüsünü oynatan yolla (12_net, NET.cosm): hasar, mana ve bekleme yok; bu eşzamanlı blokta ses de başlamaz */
  const yapildi=new Set();
  function beceri(){const A=AudioScheduledSourceNode.prototype,B=AudioBufferSourceNode.prototype,a=A.start,b=B.start,h=HTMLMediaElement.prototype,pl=h.play,sv=[P.x,P.z,P.face,NET.cosm];
@@ -60,25 +61,27 @@ const AKICI754=(()=>{
     kodla kurulan kahraman gövdesi ise hazır beden takılınca gizli kalır. 760 gövdeleri 1011 yüzünden yalnız çizim anında katman değiştirir. */
  const cizilmez=o=>!o.layers.test(camera.layers)&&!o.isLight&&!/760/.test(o.name)||GIZ_K.has(o);
  const GIZ_K=new Set(),gizliKah=()=>{GIZ_K.clear();const r=P&&P.rig;if(r&&r.kg170&&r.sk17)for(const o of r.sk17)if(!o.visible)GIZ_K.add(o);};/* warm17 her şeyi görünür yapar, o yüzden önceden yazılır */
- async function derle(canli){const L=[],g=new Set(),MT=new Set();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine)||cizilmez(o))return;let ek=0;for(const m of Array.isArray(o.material)?o.material:[o.material]){const k=m.uuid+(o.isSkinnedMesh?'s':'')+(o.isInstancedMesh?'i':'')+(o.receiveShadow?'r':'');if(!g.has(k)&&!m.isShaderMaterial){g.add(k);MT.add(m);ek=1;}}if(ek)L.push(o);});
+ function derleListe754(){const L=[],g=new Map();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine)||cizilmez(o))return;let ek=0;const bit=1<<((o.isSkinnedMesh?4:0)+(o.isInstancedMesh?2:0)+(o.receiveShadow?1:0));for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||m.isShaderMaterial)continue;const old=g.get(m)||0;if(!(old&bit)){g.set(m,old|bit);ek=1;}}if(ek)L.push(o);});return {L,MT:g.keys()};}
+ function yeniProg754(q,yeni){if(!q.programs)return false;for(const p of q.programs.values())if(yeni.has(p))return true;return false;}
+ async function derle(canli){const {L,MT}=derleListe754();
   const PR=renderer.info.programs,PP=renderer.properties,isik=lights17(),Y=[],n0=PR.length;let faz=1;
   const tek=o=>{const c=o.children;if(!o.parent)return;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=isik.concat([o]);FZ=faz===1?1:0;try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;for(const p of BK)Y.push(p);BK.length=0;}};
   const tur=async(a,b)=>{let i=0;while(i<L.length&&canli()){const t=simdi(),n=PR.length;do tek(L[i++]);while(i<L.length&&simdi()-t<8&&PR.length-n<8);yaz(a+(b-a)*i/L.length);await kare();}return i>=L.length;};
   let tam=false,ts=simdi();
   try{await tur(84,86);const t0=simdi(),bek=Y.slice();if(PSC)while(canli()&&bek.length&&simdi()-t0<20000){for(let i=bek.length;i--;)if(bitti(bek[i]))bek.splice(i,1);yaz(86+3*(1-bek.length/Math.max(1,Y.length)));await kare();}
-  }finally{faz=2;const yeni=new Set(Y),kir=[];for(const m of MT){const q=PP.get(m);if(q.programs&&[...q.programs.values()].some(p=>yeni.has(p))){q.currentProgram=undefined;kir.push(m);}}
+  }finally{faz=2;const yeni=new Set(Y),kir=[];for(const m of MT){const q=PP.get(m);if(yeniProg754(q,yeni)){q.currentProgram=undefined;kir.push(m);}}
    try{if(canli())tam=await tur(89,91);}finally{for(const m of kir)if(!PP.get(m).currentProgram)m.needsUpdate=true;S.derle={yeni:PR.length-n0,ms:Math.round(simdi()-ts),tam};}}}
  const PSC=(()=>{try{return renderer.getContext().getExtension('KHR_parallel_shader_compile');}catch(e){return null;}})(),bitti=p=>!p.program||renderer.getContext().getProgramParameter(p.program,PSC.COMPLETION_STATUS_KHR);
  /* --- oyun sırasında ilk kez beliren efekt türü: derlemesi arka planda başlar, bitene kadar o malzeme çizilmez (birkaç kare); eskiden oyun o derlemeyi beklerdi --- */
- const YENI=[],BEKM=[];
+ const YENI=new Set(),BEKM=[];
  const imza=(o,m)=>m.type+(m.isShaderMaterial?m.fragmentShader.length+'.'+m.vertexShader.length+'.'+m.fragmentShader.slice(0,120)+m.fragmentShader.slice(-90)+(m.defines?JSON.stringify(m.defines):''):'')+[m.transparent,m.side,!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.alphaMap,!!m.roughnessMap,!!m.envMap,m.vertexColors,m.fog,m.flatShading,m.blending===0,m.alphaTest>0,m.toneMapped,!!o.isInstancedMesh,!!o.instanceColor,!!o.receiveShadow,o.type,m.onBeforeCompile.length?m.customProgramCacheKey().length:0];
  function turleriYaz(){scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))GORT.add(imza(o,m));});}
  /* kare başına en çok BİR yeni program başlar: aynı anda beliren efektler karelere yayılır; sırasını bekleyen malzeme çizilmez */
  const KUY=[],BKI=new Map(),birak=(m,a)=>{m.visible=true;const n=(BKI.get(a)||1)-1;if(n>0)BKI.set(a,n);else BKI.delete(a);};
  function sahnede(o){while(o.parent)o=o.parent;return o===scene;}
  function gecTik(){const PP=renderer.properties;
-  if(YENI.length){const L=YENI.splice(0);if(!S.on&&MODE==='play'&&PSC)for(const k of L){if(!sahnede(k))continue;
-    k.traverse(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isSkinnedMesh||m.visible===false||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;const a=imza(o,m);if(GORT.has(a)&&!BKI.has(a))return;
+  if(YENI.size){const L=[...YENI];YENI.clear();const taranan=new Set();if(!S.on&&MODE==='play'&&PSC)for(const k of L){if(!sahnede(k))continue;
+    k.traverse(o=>{if(taranan.has(o))return;taranan.add(o);const m=o.material;if(!m||Array.isArray(m)||o.isSkinnedMesh||m.visible===false||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;const a=imza(o,m);if(GORT.has(a)&&!BKI.has(a))return;
      GORT.add(a);if(PP.get(m).currentProgram)return;m.visible=false;BKI.set(a,(BKI.get(a)||0)+1);KUY.push({o,m,a});});}}
   const n0=PR.length;while(KUY.length&&PR.length===n0){const {o,m,a}=KUY.shift(),pq=PP.get(m);if(pq.currentProgram){birak(m,a);continue;}if(!sahnede(o)){birak(m,a);if(!BKI.has(a))GORT.delete(a);continue;}
    const c=o.children;o.children=[];m.visible=true;TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);FZ=1;
@@ -88,11 +91,11 @@ const AKICI754=(()=>{
   for(let i=BEKM.length;i--;){const g=BEKM[i];if(simdi()-g.t<3000&&!g.ps.every(bitti))continue;BEKM.splice(i,1);const q=PP.get(g.m),p=q.currentProgram;
    if(p&&q.uniforms)q.uniformsList=p.getUniforms().seq.filter(u=>u.id in q.uniforms);birak(g.m,g.a);}}
  if(AK&&!/[?&]c754p=0\b/.test(location.search)){
-  const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.length<400)YENI.push(o);return a0.apply(this,arguments);};
-  const _r=render;render=function(){if(YENI.length||KUY.length||BEKM.length)try{gecTik();}catch(e){YENI.length=0;for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);S.hata=String(e);}return _r.apply(this,arguments);};}
+  if(PSC){const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.size<400)YENI.add(o);return a0.apply(this,arguments);};
+   const _r=render;render=function(){if(YENI.size||KUY.length||BEKM.length)try{gecTik();}catch(e){YENI.clear();for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);S.hata=String(e);}return _r.apply(this,arguments);};}}
  /* --- ekran kartı gerçekten bitirdi mi --- */
- async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
-  while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
+ async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync||gl.isContextLost?.())return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);if(!f)return;const t0=simdi();
+  try{gl.flush();while(canli()&&!gl.isContextLost?.()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}}finally{gl.deleteSync(f);}}
  const birlesecek=()=>{let n=0;for(const e of Z.enemies){const r=e.rig;if(r&&!r.sk17&&!r.gm&&!e.dead&&(r.p674|0)<=2&&r.root.parent&&!(typeof e.wound==='object'&&e.wound))n++;}return n;};
  /* bölge değişince oyun döngüsünde malzemeleri yeniden işaretleyen taramalar (671 görsel, 680 dekor): işaret değişince program da değişir, o yüzden derlemeden önce */
  function tara(){const z=Z;try{if(on671()){G671.z=z;G671.scan=0;G671.t=.4;G671.win=null;ton671(z);alan671(z);tara671(z);bosluk671(z);for(const e of z.enemies)if(!e.g671&&!e.dead&&e.rig)dusman671(e);tara671(z);}}catch(e){S.hata=String(e);}
@@ -146,7 +149,7 @@ const AKICI754=(()=>{
    say('halk',t0);if(!canli()||Z!==z)return;}
   topla=prova();
   try{
-   {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
+   {const L=dokular();await dilim(L.length,i=>{try{if(dokuIs754(L[i]))S.sayi++;}catch(e){}},canli,67,82);}
    say('doku',t);if(!canli()||Z!==z)return;
    /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
    t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();yamala();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
@@ -162,10 +165,16 @@ const AKICI754=(()=>{
   turleriYaz();S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
  }
  /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
- function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])S.gor.add(m);});}
- function artim(){S.kuy.length=0;scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(S.gor.has(m))continue;S.gor.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture&&hazirDoku(v))S.kuy.push(v);}if(!m.isShaderMaterial)S.kuy.push(o);}});}
- function birIs(){const o=S.kuy.shift();if(!o)return;if(o.isTexture){if(hazirDoku(o))renderer.initTexture(o);return;}
-  if(!o.parent)return;const c=o.children;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);try{renderer.compile(TS,camera);}finally{TS.children=[];o.children=c;}}
+ function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)S.gor.add(m);});}
+ let kuyZ754=null;const kuyTex754=new Set(),kuyNes754=new Map(),kuyMat754=new Set();
+ function kuyTemiz754(){S.kuy.length=0;kuyTex754.clear();kuyNes754.clear();kuyMat754.clear();kuyZ754=null;}
+ function artim(){if(kuyZ754!==Z){kuyTemiz754();kuyZ754=Z;}scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||S.gor.has(m)||kuyMat754.has(m))continue;
+  for(const k in m){const v=m[k];if(v&&v.isTexture&&!kuyTex754.has(v)&&hazirDoku(v)){kuyTex754.add(v);S.kuy.push(v);}}
+  if(m.isShaderMaterial){S.gor.add(m);continue;}let ms=kuyNes754.get(o);if(!ms){kuyNes754.set(o,ms=[]);S.kuy.push(o);}ms.push(m);kuyMat754.add(m);}});if(!S.kuy.length)kuyZ754=null;}
+ function birIs(){if(kuyZ754!==Z){kuyTemiz754();return;}const o=S.kuy.shift();if(!o)return;try{if(o.isTexture){kuyTex754.delete(o);dokuIs754(o);return;}
+  const ms=kuyNes754.get(o)||[];kuyNes754.delete(o);for(const m of ms)kuyMat754.delete(m);if(!sahnede(o))return;
+  const now=Array.isArray(o.material)?o.material:[o.material];if(!ms.some(m=>now.includes(m)))return;
+  const c=o.children;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);try{renderer.compile(TS,camera);for(const m of ms)if(now.includes(m))S.gor.add(m);}finally{TS.children=[];o.children=c;}}finally{if(!S.kuy.length)kuyZ754=null;}}
  if(AK){
   const _w=warm17;warm17=function(){if(S.on&&!S.ben)return;/* kart açılırken istenen ilk ısınma: dosyalar gelmeden yapılırdı, isle() sonunda bir kez yapar */if(!S.on&&Z&&S.sicak.get(Z)){try{artim();}catch(e){}return;}const r=_w.apply(this,arguments);if(!S.on&&Z){S.sicak.set(Z,1);gordum();}return r;};
   /* geç gelen dekor yoksa oyun ortasında yeniden birleştirme taraması yapılmaz */

@@ -30,18 +30,32 @@ function snap153(){if(IP153.snap&&IP153.snap.t>performance.now()-1)return;
 if(IP153.hold>performance.now())return;
 try{IP153.snap={w2:W2DR.f,drs:DRS.pr,cap:NET31.cap,lv:FGOV.lv,t:performance.now()};}catch(e){}
 }
-function fixTex153(){try{const seen=new Set(),L=[];
+const TEX153={pending:new WeakMap(),first:0,second:0};
+function fixTex153(){try{const seen=new Set(),mats=new Set(),L=new Map();let count=0;
 scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];
-for(const m of ms)for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap','bumpMap']){const t=m[k];
-if(t&&t.isTexture&&!seen.has(t)){seen.add(t);
-const im=t.image;
-if(im&&im.tagName==='IMG'&&im.src&&im.complete&&!im.naturalWidth)L.push(t);}}});
-for(const t of L){const src=t.image.src,n=new Image();
-n.crossOrigin=t.image.crossOrigin;
-n.onload=()=>{t.image=n;t.needsUpdate=true;};
-n.src=src;}
-return L.length;
+for(const m of ms){if(!m||mats.has(m))continue;mats.add(m);
+for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap','bumpMap']){const t=m[k];
+if(t&&t.isTexture&&!seen.has(t)){seen.add(t);const im=t.image;
+if(im&&im.tagName==='IMG'&&im.src&&im.complete&&!im.naturalWidth){let l=L.get(im);if(!l)L.set(im,l=[]);l.push(t);count++;}}}}});
+for(const [im,ts] of L){const src=im.src,cors=im.crossOrigin;let q=TEX153.pending.get(im);
+if(q&&q.src===src&&q.cors===cors){for(const t of ts)q.ts.set(t,t.source);continue;}
+if(q)q.cancel();
+const n=new Image();q={src,cors,ts:new Map(ts.map(t=>[t,t.source])),n,tm:null};TEX153.pending.set(im,q);
+const done=()=>{if(TEX153.pending.get(im)!==q)return false;TEX153.pending.delete(im);clearTimeout(q.tm);q.n.onload=q.n.onerror=null;return true;};
+n.crossOrigin=cors;
+if(im.referrerPolicy)n.referrerPolicy=im.referrerPolicy;
+n.onload=()=>{if(!done()||im.src!==src||im.crossOrigin!==cors)return;
+// Capture eligible targets before assigning shared Three.js Source.image.
+const live=[];for(const[t,source]of q.ts)if(t.source===source&&t.image===im)live.push(t);
+for(const t of live){t.image=n;t.needsUpdate=true;}};
+n.onerror=done;
+q.cancel=()=>{if(done())n.removeAttribute('src');};
+q.tm=setTimeout(q.cancel,12000);
+try{n.src=src;}catch(e){done();}}
+return count;
 }catch(e){return 0;}}
+function queueTex153(){if(!TEX153.first)TEX153.first=setTimeout(()=>{TEX153.first=0;if(document.hidden)return;try{fixTex153();resize();}catch(e){}},500);
+if(!TEX153.second)TEX153.second=setTimeout(()=>{TEX153.second=0;if(document.hidden)return;try{fixTex153();}catch(e){}},4000);}
 function back153(){const now=performance.now();
 IP153.hold=now+8000;
 clearTimeout(IP153.tm);
@@ -56,8 +70,7 @@ if(typeof W2DR!=='undefined'&&W2DR.base){try{renderer.setPixelRatio(W2DR.base*W2
 resize();}}
 IP153.snap=null;
 }catch(e){}},8000);
-setTimeout(()=>{try{fixTex153();resize();}catch(e){}},500);
-setTimeout(()=>{try{fixTex153();}catch(e){}},4000);
+queueTex153();
 }
 /* gizlenme: sahne bayat durumu yakalasın */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)snap153();else back153();});

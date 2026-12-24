@@ -5,7 +5,7 @@ async function check(release,validContent=true,ok=true,hidden=false,mode='title'
  let fetched=0,reload=0; const body=node('body');
  const document={currentScript:{dataset:{release:sha},src:'https://example.org/km-version.js'},hidden,documentElement:{lang:'tr'},getElementById:id=>id==='startO'?{classList:{contains:()=>false}}:null,querySelector:()=>null,createElement:node,addEventListener(){},body};
  let probe;const window={addEventListener(ev,fn){if(ev==='load')probe=fn},confirm:()=>true,location:{reload(){reload++}}};
- vm.runInNewContext(source,{document,window,URL,Date,AbortSignal,MODE:mode,SV5:{d:dirty},setInterval(){},clearInterval(){},fetch:async(url,opt)=>{fetched++;assert.equal(url.href,'https://example.org/version.json');assert.equal(opt.cache,'no-store');return {ok,headers:{get:()=>validContent?'application/json':'text/html'},json:async()=>({release})};}});
+ vm.runInNewContext(source,{document,window,navigator:{onLine:true},URL,Date,AbortSignal,AbortController,MODE:mode,SV5:{d:dirty},setInterval(){return 1;},clearInterval(){},setTimeout(){return 1;},clearTimeout(){},fetch:async(url,opt)=>{fetched++;assert.equal(url.href,'https://example.org/version.json');assert.equal(opt.cache,'no-store');return {ok,headers:{get:()=>validContent?'application/json':'text/html'},json:async()=>({release})};}});
  await probe();
  assert.equal(body.children.length,Number(!hidden&&ok&&validContent&&release===next));
  assert.equal(fetched,Number(!hidden));

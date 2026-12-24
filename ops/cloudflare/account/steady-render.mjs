@@ -138,10 +138,15 @@ export function patchSteadyRender(html){
  edit('{let w=0;const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);if(!w){w=1;setTimeout(warm5,400);}return r;};}', '');
  // Source warm5 owns the persistent five-material group; protected warm17 compiles it together with the scene.
  edit('scene.add(g);try{renderer.compile(scene,camera);}finally{scene.remove(g);}}catch(e){}}','return g;}catch(e){return null;}}');
- edit('const s=new Set();try{renderer.compile(scene,camera);tex17(scene,s);',`const s=new Set();try{
+ // P45-03 warm17 has an outer try/finally that also restores the prior scissor.
+ const warmLegacy='const s=new Set();try{renderer.compile(scene,camera);tex17(scene,s);';
+ const warmNative='const s=new Set();renderer.compile(scene,camera);tex17(scene,s);';
+ const warmCompile=`
    const warm=warm5();if(warm)scene.add(warm);
    try{renderer.compile(scene,camera);}finally{if(warm)scene.remove(warm);}
-   tex17(scene,s);`);
+   tex17(scene,s);`;
+ if(html.includes(warmNative)){if(html.includes(warmLegacy))throw Error('steady-render mixed warm17 anchors');edit(warmNative,'const s=new Set();'+warmCompile);}
+ else edit(warmLegacy,'const s=new Set();try{'+warmCompile);
  edit("if(typeof warm5==='function')warm5();}catch(e){console.warn('warm17',e);}", "}catch(e){console.warn('warm17',e);}");
  return html;
 }

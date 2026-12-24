@@ -62,12 +62,19 @@ function warm5(){try{if(!warmGroup5){const g=new THREE.Group();const mk=m=>{cons
  scene.add(g);try{renderer.compile(scene,camera);}finally{scene.remove(g);}}catch(e){}}
 {let w=0;const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);if(!w){w=1;setTimeout(warm5,400);}return r;};}
 /* 6) Kayıt yazımını savaştan ayır: anlık JSON+localStorage yerine boşta/2,5 sn'de bir tek yazım; arka plana geçince hemen yaz */
-const SV5={d:0,t:0};{const _sv=save;window.__saveNow=_sv;
- save=function(){SV5.d=1;if(SV5.t)return;SV5.t=setTimeout(()=>{SV5.t=0;const go=()=>{if(SV5.d){SV5.d=0;_sv();}};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:1500});else go();},2500);};
- const fl=()=>{if(SV5.d){SV5.d=0;_sv();}};addEventListener('pagehide',fl);addEventListener('beforeunload',fl);document.addEventListener('visibilitychange',()=>{if(document.hidden)fl();});}
-{const S=Storage.prototype,_g=S.getItem,_s=S.setItem,_r=S.removeItem;let own=0;
- const flush=()=>{if(SV5.d){SV5.d=0;own=1;try{window.__saveNow();}finally{own=0;}}};
- S.getItem=function(k){if(k===SAVEK&&SV5.d&&!own)flush();return _g.apply(this,arguments);};
- S.setItem=function(k){if(k===SAVEK&&!own&&SV5.d)SV5.d=0;return _s.apply(this,arguments);};
- S.removeItem=function(k){if(k===SAVEK)SV5.d=0;return _r.apply(this,arguments);};
- const _ss=setSlot;setSlot=function(){flush();return _ss.apply(this,arguments);};}
+const SV5={d:0,t:0,i:0};{
+ const _sv=save,S=Storage.prototype,_g=S.getItem,_s=S.setItem,_r=S.removeItem;let own=0,seq=0;
+ window.__saveNow=_sv;
+ const cancel=()=>{seq++;if(SV5.t)clearTimeout(SV5.t);if(SV5.i&&window.cancelIdleCallback)cancelIdleCallback(SV5.i);SV5.t=SV5.i=0;};
+ const flush=()=>{if(!SV5.d)return;cancel();SV5.d=0;own=1;try{window.__saveNow();}finally{own=0;}};
+ save=function(){SV5.d=1;if(SV5.t||SV5.i)return;const tok=++seq;
+  SV5.t=setTimeout(()=>{if(tok!==seq)return;SV5.t=0;if(!SV5.d)return;
+   const go=()=>{if(tok!==seq)return;SV5.i=0;flush();};
+   if(window.requestIdleCallback){try{SV5.i=requestIdleCallback(go,{timeout:1500});}catch(e){go();}}else go();
+  },2500);};
+ addEventListener('pagehide',flush);addEventListener('beforeunload',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
+ S.getItem=function(k){if(k===SAVEK&&SV5.d&&!own&&this===localStorage)flush();return _g.apply(this,arguments);};
+ S.setItem=function(k){const r=_s.apply(this,arguments);if(k===SAVEK&&!own&&SV5.d&&this===localStorage){SV5.d=0;cancel();}return r;};
+ S.removeItem=function(k){const r=_r.apply(this,arguments);if(k===SAVEK&&SV5.d&&this===localStorage){SV5.d=0;cancel();}return r;};
+ const _ss=setSlot;setSlot=function(){flush();return _ss.apply(this,arguments);};
+}

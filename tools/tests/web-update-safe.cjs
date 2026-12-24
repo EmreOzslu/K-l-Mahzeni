@@ -5,8 +5,8 @@ async function run({valid=true, starts=true, lang='tr'}={}){
  const node=()=>({style:{},disabled:false,textContent:'',setAttribute(){},append(...child){this.child=child;},remove(){root=null;}});
  const doc={currentScript:{dataset:{release:'a'.repeat(40)},src:'https://example.test/km-version.js'},documentElement:{lang},hidden:false,body:{append(n){root=n;}},createElement:node,
   getElementById(id){if(id==='km-site-release')return root;if(id==='kmWellLoad297')return overlay;if(id==='startO')return {classList:{contains(){return !shown;}}};},querySelector(){return blocked?{}:null;},addEventListener(n,f){events[n]=f;}};
- const cx=vm.createContext({document:doc,URL,Date:{now:()=>time},AbortSignal,fetch:async(_url,o)=>{calls++;assert.equal(o.credentials,'same-origin');return {ok:true,headers:{get:()=> 'application/json'},json:async()=>({release:(valid?'b':'a').repeat(40)})};},
- setInterval(f,ms){const id=++gen;periods.set(id,[f,ms]);return id;},clearInterval(id){periods.delete(id);},
+ const cx=vm.createContext({document:doc,navigator:{onLine:true},URL,Date:{now:()=>time},AbortSignal,AbortController,fetch:async(_url,o)=>{calls++;assert.equal(o.credentials,'same-origin');return {ok:true,headers:{get:()=> 'application/json'},json:async()=>({release:(valid?'b':'a').repeat(40)})};},
+ setInterval(f,ms){const id=++gen;periods.set(id,[f,ms]);return id;},clearInterval(id){periods.delete(id);},setTimeout(f,ms){const id=++gen;periods.set(id,[f,ms]);return id;},clearTimeout(id){periods.delete(id);},
  window:{confirm(){confirms++;callback?.();return accepted;},location:{reload(){reloads++;}},addEventListener(n,f){events[n]=f;}}});
  if(starts)vm.runInContext("let MODE='play';const SV5={d:0};",cx);
  vm.runInContext(src,cx);await events.load();

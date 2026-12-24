@@ -18,8 +18,16 @@ const RIGT13={hum:['ni_cloth_0','nc_skin_0'],robe:['ni_cloth_1','nc_skin_1'],ske
 {const _sw=setWeapon;setWeapon=function(r,m,col){const x=_sw.apply(this,arguments);try{if(!TX12.on||!r||!r.weapon)return x;r.weapon.traverse(o=>{const mt=o.material;if(!o.isMesh||!mt||Array.isArray(mt)||mt.transparent||mt.isMeshBasicMaterial)return;
   const metal=(mt.metalness||0)>=.4||(mt.color&&Math.abs(mt.color.r-mt.color.b)<.08&&mt.color.r>.35);tx13(mt,metal?(hash2((col|0)&4095,3,1)<.3?'nh_damask_0':(hash2((col|0)&4095,5,2)<.5?'nh_steel_0':'nh_steel_1')):(mt.color&&mt.color.r>mt.color.b*1.4?'nh_wrap_0':'nh_wood_0'),true);});}catch(e){}return x;};}
 /* ---- su ---- */
-const WTR13={t:null,L:[]};
-function water13(z){if(!TX12.on||!z||!z.group||typeof TEX==='undefined'||!TEX.water)return;z.group.traverse(o=>{const m=o.material;if(!o.isMesh||!m||!m.map||m.userData.w13)return;if(m.map.image!==TEX.water.image)return;
- m.userData.w13=1;const t=GORSEL744.doku('assets/tex/fx_water_0_diff.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.copy(m.map.repeat).multiplyScalar(.5);t.encoding=THREE.sRGBEncoding;m.map=t;m.color.setHex(0x9cc4c0);m.needsUpdate=true;WTR13.L.push(t);});}
+const WTR13={L:new Set(),zones:new Map(),owned:new WeakSet()};
+function waterOwn13(z,t){let a=WTR13.zones.get(z);if(!a){a=new Set();WTR13.zones.set(z,a);}a.add(t);WTR13.L.add(t);}
+function water13(z){if(!z||!z.group||typeof TEX==='undefined'||!TEX.water||(!TX12.on&&!WTR13.L.size))return;z.group.traverse(o=>{const m=o.material;if(!o.isMesh||!m||!m.map)return;
+ if(WTR13.owned.has(m.map)){waterOwn13(z,m.map);return;}
+ if(!TX12.on||m.userData.w13||m.map.image!==TEX.water.image)return;
+ const t=GORSEL744.doku('assets/tex/fx_water_0_diff.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.copy(m.map.repeat).multiplyScalar(.5);t.encoding=THREE.sRGBEncoding;/* waterFree13 owns this texture even before the image arrives. */t.userData.cache12=1;m.map=t;m.color.setHex(0x9cc4c0);m.needsUpdate=true;m.userData.w13=1;WTR13.owned.add(t);waterOwn13(z,t);});}
 {const _sz=switchZone;switchZone=function(z,p){const r=_sz.apply(this,arguments);try{water13(z);}catch(e){}return r;};}
-XTICK.push(dt=>{for(const t of WTR13.L){t.offset.x+=dt*.012;t.offset.y+=dt*.007;}if(WTR13.L.length>40)WTR13.L.splice(0,WTR13.L.length-40);});
+// Park edilmiş kale ve zindanın suyu eski hızında kalır. Yalnız kapanmış bölgenin
+// animasyon/GPU sahibi kalkar; 40 kayıt sınırı canlı suyu donduramaz.
+function waterFree13(z){if(z===TOWN||z===Z||z===DZ)return;const a=WTR13.zones.get(z);if(!a)return;WTR13.zones.delete(z);
+ for(const t of a){let live=false;for(const other of WTR13.zones.values())if(other.has(t)){live=true;break;}if(!live){WTR13.L.delete(t);t.dispose();}}}
+{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN&&WTR13.zones.has(z))setTimeout(()=>waterFree13(z),1200);return r;};}
+XTICK.push(dt=>{for(const t of WTR13.L){t.offset.x+=dt*.012;t.offset.y+=dt*.007;}});

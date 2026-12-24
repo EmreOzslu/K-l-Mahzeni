@@ -21,8 +21,9 @@ if(autoAndroid132()){
   if(fps<(goal>65?goal*.94:56.5)){
    AND474.good=0;
    if(++AND474.bad<2||step===AND474.budget.length-1)return 0;
+   const w=innerWidth,h=innerHeight,limit=dpr474(step,w,h,d)-.01;
    let n=step+1;
-   while(n<AND474.budget.length&&dpr474(n,innerWidth,innerHeight,d)>=dpr474(step,innerWidth,innerHeight,d)-.01)n++;
+   while(n<AND474.budget.length&&dpr474(n,w,h,d)>=limit)n++;
    if(n>=AND474.budget.length)return 0;
    if(AND474.up&&now-AND474.up<20000)AND474.wait=Math.min(60000,AND474.wait*2);
    AND474.step=n;AND474.bad=0;AND474.hold=now+720;return -1;
@@ -33,7 +34,7 @@ if(autoAndroid132()){
   AND474.step--;AND474.good=0;AND474.up=now;AND474.hold=now+2400;return 1;
  }
  setInterval(()=>{
-  if(!auto474()||MODE!=='play'||document.hidden||GFX69.lost||performance.now()<FGOV.grace){
+  if(!auto474()||MODE!=='play'||document.hidden||(typeof wake10!=='undefined'&&wake10.native)||GFX69.lost||performance.now()<FGOV.grace){
    AND474.bad=AND474.good=0;return;
   }
   const now=performance.now(),hz=FGOV.hz||60,change=tick474(now,1000/FGOV.ema*(hz<59?60/hz:1),hz);

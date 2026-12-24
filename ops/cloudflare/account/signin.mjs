@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const status=s=>{$('status').textContent=s;};
 const retry=show=>{$('authRetry').hidden=!show;};
 $('authRetry').addEventListener('click',()=>location.reload());
-let busy=false, google;
+let busy=false, google, navigating=false;
 const params=new URLSearchParams(location.search);
 const applying=params.get('apply')==='google';
 const dashboard=location.pathname==='/yonetim';
@@ -149,21 +149,21 @@ try{
  const who=await json('/api/account');
  if(typeof who.email!=='string'||!who.email||typeof who.isAdmin!=='boolean')throw new Error('Oturum bilgileri doğrulanamadı. Tekrar dene.');
  if(dashboard){
-  if(!who.isAdmin)location.replace('/signin.html?mode=owner');
+  if(!who.isAdmin){location.replace('/signin.html?mode=owner');navigating=true;}
   else await show(who);
  }else if(accountMode){
   await show(who);
  }else if(noStorage){
   status('Oturumun açık, ancak tarayıcı oyun kayıtları için depolamaya izin vermiyor. Safari’de normal bir sekmede aç.');
  }else if(who.isAdmin||!ownerMode){
-  location.replace(ownerMode?'/yonetim':'/?giris=1');
+  location.replace(ownerMode?'/yonetim':'/?giris=1');navigating=true;
  }else status('Bir testçi oturumu açık. Sahip hesabıyla giriş yapabilirsin.');
 }catch(e){
- if(dashboard&&e.http===401)location.replace('/signin.html?mode=owner&session=missing');
+ if(dashboard&&e.http===401){location.replace('/signin.html?mode=owner&session=missing');navigating=true;}
  else if(e.http!==401){status(explain(e));retry(true);}
 }
 
-if(!$('signin').hidden) void initGoogle().catch(()=>{$('google-wait').hidden=true;retry(true);status('Google girişi yüklenemedi. Bağlantını kontrol edip yeniden dene.');});
+if(!navigating&&!$('signin').hidden) void initGoogle().catch(()=>{$('google-wait').hidden=true;retry(true);status('Google girişi yüklenemedi. Bağlantını kontrol edip yeniden dene.');});
 
 /* Presentation only. Auth routes, permissions and stored character data are untouched. */
 (()=>{

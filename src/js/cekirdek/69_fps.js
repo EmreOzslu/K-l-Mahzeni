@@ -33,8 +33,19 @@ function fgApply(){try{FGOV.base=renderSafe03?Math.min(dprBase10(),1):dprBase10(
  if(typeof PBUD!=='undefined'){if(FGOV.pb0==null)FGOV.pb0=PBUD;PBUD=FGOV.lv>=2?Math.min(FGOV.pb0,.6):FGOV.pb0;}}catch(e){}}
 /* Two automatic Android decisions can become ready during one display
  frame. Keep their hysteresis independent, but resize only once. */
-let qualityFrame69=0;
+let qualityFrame69=0,resizeTimer69=0,backFrame69=0;
+function cancelGfxWork69(){
+ if(qualityFrame69)cancelAnimationFrame(qualityFrame69);
+ if(backFrame69)cancelAnimationFrame(backFrame69);
+ if(resizeTimer69)clearTimeout(resizeTimer69);
+ qualityFrame69=resizeTimer69=backFrame69=0;
+}
+function gfxVisible69(){return !document.hidden&&!GFX69.lost;}
+function gfxReady69(){return gfxVisible69()&&!wake10.native;}
+
 function queueQuality69(){
+ if(!gfxReady69()||backFrame69)return;
+ if(resizeTimer69){clearTimeout(resizeTimer69);resizeTimer69=0;}
  if(typeof auto474!=='function'||!auto474())return fgApply();
  if(qualityFrame69)return;
  qualityFrame69=requestAnimationFrame(()=>{
@@ -48,11 +59,14 @@ setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||w
  if(fps<56.5){FGOV.good=0;if(++FGOV.bad>=(fps<48?1:2)&&FGOV.lv<FG_PR.length-1){if(FGOV.upT>0&&now-FGOV.upT<20000){FGOV.need=Math.min(80,FGOV.need*2);if(typeof SAGLIK1015!=='undefined')SAGLIK1015.dustu(now);}FGOV.lv++;FGOV.bad=0;FGOV.lockUp=now+3000;queueQuality69();}}
  else{FGOV.bad=0;const cabuk=typeof SAGLIK1015!=='undefined'&&SAGLIK1015.cabuk(now);/* 1015: dövüş bitti ve kartla işlemcide pay var: iki kademe 36 değil ~2 sn'de geri gelir */if(fps>=(cabuk?57.5:59)&&now>FGOV.lockUp&&FGOV.lv>0){if(++FGOV.good>=(cabuk?4:FGOV.need)){FGOV.lv-=cabuk&&FGOV.lv>1?2:1;FGOV.good=0;FGOV.upT=now;FGOV.lockUp=now+(cabuk?400:2000);queueQuality69();}}else FGOV.good=0;
   if(FGOV.lv===0&&now-FGOV.upT>120000)FGOV.need=20;}},400);
-addEventListener('resize',()=>{setTimeout(fgApply,60);});
+addEventListener('resize',()=>{if(!gfxReady69()||resizeTimer69||backFrame69)return;resizeTimer69=setTimeout(()=>{resizeTimer69=0;if(gfxReady69())fgApply();},60);});
 /* 4) sekme/arka plan dönüşü: ölçümü dondur, 3,5 sn ısınma koruması, bir kare sonra çözünürlüğü yeniden kur */
-function visBack10(){const now=performance.now();FGOV.next=0;FGOV.last=0;FGOV.ema=16.7;FGOV.bad=0;FGOV.good=0;FGOV.grace=now+3500;try{last=now;}catch(e){}
- requestAnimationFrame(()=>{try{fgApply();resize();}catch(e){}});}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){FGOV.grace=Infinity;}else visBack10();});
+function visBack10(){if(!gfxVisible69()){FGOV.grace=Infinity;return;}const now=performance.now();FGOV.next=0;FGOV.last=0;FGOV.ema=16.7;FGOV.bad=0;FGOV.good=0;FGOV.grace=now+3500;try{last=now;}catch(e){}
+ if(backFrame69)return;
+ if(resizeTimer69){clearTimeout(resizeTimer69);resizeTimer69=0;}
+ if(qualityFrame69){cancelAnimationFrame(qualityFrame69);qualityFrame69=0;}
+ backFrame69=requestAnimationFrame(()=>{backFrame69=0;if(!gfxVisible69())return;try{fgApply();resize();}catch(e){}});}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){FGOV.grace=Infinity;cancelGfxWork69();}else visBack10();});
 addEventListener('pageshow',e=>{if(e.persisted||!document.hidden)visBack10();});
 addEventListener('focus',()=>{if(FGOV.grace===Infinity||performance.now()<FGOV.grace)visBack10();});
 /* 5) Kayıp canvas altında tek oyunculu dövüş veya sinematik ilerlememeli.
@@ -63,7 +77,7 @@ function releaseGfx69(){
 function showGfx69(e){
  e.preventDefault();
  if(GFX69.lost)return;
- GFX69.lost=true;FGOV.grace=Infinity;releaseGfx69();
+ GFX69.lost=true;FGOV.grace=Infinity;cancelGfxWork69();releaseGfx69();
  const n=document.createElement('section');n.id='gfxRepair69';
  const heading=document.createElement('h2'),status=document.createElement('p'),retry=document.createElement('button');
  const tr=typeof LANG12==='undefined'?SET.lang!=='en':LANG12!=='en';
@@ -74,12 +88,13 @@ function showGfx69(e){
  retry.type='button';retry.className='btn';retry.hidden=true;
  retry.textContent=tr?'Sayfayı yenile':'Reload page';retry.onclick=()=>location.reload();
  n.append(heading,status,retry);document.body.appendChild(n);GFX69.node=n;GFX69.retry=retry;
- GFX69.timer=setTimeout(()=>{retry.hidden=false;
+ GFX69.timer=setTimeout(()=>{if(!GFX69.lost||GFX69.retry!==retry)return;GFX69.timer=0;retry.hidden=false;
   if(!document.hidden&&!document.body.classList.contains('km-landscape-blocked'))retry.focus({preventScroll:true});
  },4500);
 }
 function restoreGfx69(){
- if(GFX69.lost){GFX69.lost=false;clearTimeout(GFX69.timer);GFX69.timer=0;
+ if(!GFX69.lost)return;
+ {GFX69.lost=false;clearTimeout(GFX69.timer);GFX69.timer=0;
   GFX69.node?.remove();GFX69.node=GFX69.retry=null;releaseGfx69();}
  visBack10();
 }

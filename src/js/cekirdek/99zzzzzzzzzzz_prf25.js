@@ -6,29 +6,29 @@
    C3  Öğrenilen kalite kademesi: FPS yöneticisinin 45 sn oyundan sonraki kademesi saklanır, sonraki açılış o kademeden başlar
        (açılışta düşüş/takılma yaşanmaz; yönetici iyi giderse yine yükseltir). SET.fgl25=false kapatır.
    Ölçüm kapalıyken kare başına iş: yok (yalnız iki sarmalayıcıda performance.now, bölge değişiminde). */
-const PRF25={on:false,T:null,N:null,orig:null,fr:0,long20:0,long33:0,worst:0,last:0,mut:0,mo:null,heap0:0,t0:0,zl:[],dur:10000,mutK:null};
+const PRF25={on:false,T:null,N:null,orig:null,fr:0,long20:0,long33:0,worst:0,last:0,mut:0,mo:null,heap0:0,t0:0,zl:[],dur:10000,mutK:null,run:0,stopSoon:null};
 function prfNow25(){return performance.now();}
 /* kare = sahnenin bir çizimi (oyun duraklasa da sayılır) */
-function prfFrame25(){const now=performance.now();if(PRF25.last){const d=now-PRF25.last;PRF25.fr++;if(d>20)PRF25.long20++;if(d>33)PRF25.long33++;if(d>PRF25.worst)PRF25.worst=d;}PRF25.last=now;if(now-PRF25.t0>=PRF25.dur)setTimeout(prfStop25,0);}
+function prfFrame25(){if(!PRF25.on)return null;const now=performance.now(),d=PRF25.last?now-PRF25.last:null;if(d!==null){PRF25.fr++;if(d>20)PRF25.long20++;if(d>33)PRF25.long33++;if(d>PRF25.worst)PRF25.worst=d;}PRF25.last=now;if(now-PRF25.t0>=PRF25.dur&&PRF25.stopSoon===null){const run=PRF25.run;PRF25.stopSoon=setTimeout(()=>{if(PRF25.on&&PRF25.run===run)prfStop25();},0);}return d;}
 /* ---- bölge yükleme süresi (#13) ---- */
 for(const fnName of ['switchZone','enterFloor']){try{const f=eval(fnName);if(typeof f!=='function')continue;
  const g=function(){const t=prfNow25();const r=f.apply(this,arguments);try{const d=prfNow25()-t;PRF25.zl.push([fnName,Math.round(d)]);if(PRF25.zl.length>8)PRF25.zl.shift();}catch(e){}return r;};
  eval(fnName+'=g');}catch(e){}}
 /* ---- profil ---- */
 const PRF25_FN=['render','updateLabels','hud','updateDN','updateCamera','updatePlayerVisual','updateEnemies','updateProj','updateFx','updateRemotes','dealHit','killEnemy','spawnProj','dmgNum','xhud'];
-function prfStart25(sec){if(PRF25.on||MODE!=='play')return false;PRF25.on=true;PRF25.dur=(sec||10)*1000;PRF25.T={};PRF25.N={};PRF25.orig={fn:{},x:XTICK.slice()};
+function prfStart25(sec){if(PRF25.on||MODE!=='play')return false;PRF25.on=true;PRF25.run++;PRF25.stopSoon=null;PRF25.dur=(Number.isFinite(sec)&&sec>0&&sec<=2147482?sec:10)*1000;PRF25.T={};PRF25.N={};PRF25.orig={fn:{},x:XTICK.slice()};
  PRF25.fr=0;PRF25.long20=0;PRF25.long33=0;PRF25.worst=0;PRF25.last=0;PRF25.mut=0;PRF25.mutK={};
  const T=PRF25.T,N=PRF25.N,add=(k,d)=>{T[k]=(T[k]||0)+d;N[k]=(N[k]||0)+1;};
  for(const n of PRF25_FN){try{const f=eval(n);if(typeof f!=='function')continue;PRF25.orig.fn[n]=f;const g=function(){const t=performance.now();try{return f.apply(this,arguments);}finally{add(n,performance.now()-t);}};eval(n+'=g');}catch(e){}}
  for(let i=0;i<XTICK.length;i++){const f=XTICK[i];const k='X'+i+' '+String(f).replace(/\s+/g,' ').slice(0,46);XTICK[i]=function(dt){const t=performance.now();try{return f.apply(this,arguments);}finally{add(k,performance.now()-t);}};}
- try{PRF25.mo=new MutationObserver(l=>{PRF25.mut+=l.length;for(const r of l){let t=r.target;if(t&&t.nodeType===3)t=t.parentNode;const k=t?(t.id?'#'+t.id:(t.className&&typeof t.className==='string'?'.'+t.className.split(' ')[0]:t.tagName)):'?';PRF25.mutK[k]=(PRF25.mutK[k]||0)+1;}});PRF25.mo.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});}catch(e){}
+ const mutations=l=>{PRF25.mut+=l.length;for(const r of l){let t=r.target;if(t&&t.nodeType===3)t=t.parentNode;const k=t?(t.id?'#'+t.id:(t.className&&typeof t.className==='string'?'.'+t.className.split(' ')[0]:t.tagName)):'?';PRF25.mutK[k]=(PRF25.mutK[k]||0)+1;}};PRF25.mutations=mutations;PRF25.mo=null;try{PRF25.mo=new MutationObserver(mutations);PRF25.mo.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});}catch(e){}
  try{PRF25.heap0=performance.memory?performance.memory.usedJSHeapSize:0;}catch(e){}
  PRF25.t0=performance.now();PRF25.calls=0;PRF25.tris=0;PRF25.rr=renderer.render;const rr=PRF25.rr;renderer.render=function(){const r=rr.apply(this,arguments);if(this===renderer&&arguments[0]===scene)prfFrame25();try{PRF25.calls+=renderer.info.render.calls;PRF25.tris+=renderer.info.render.triangles;}catch(e){}return r;};
- PRF25.to=setTimeout(prfStop25,PRF25.dur+1500);try{msg('⏱ Profil: '+(PRF25.dur/1000)+' sn ölçülüyor, normal oyna');}catch(e){}return true;}
-function prfStop25(){if(!PRF25.on)return;PRF25.on=false;clearTimeout(PRF25.to);const el=performance.now()-PRF25.t0;
+ const run=PRF25.run;PRF25.to=setTimeout(()=>{if(PRF25.on&&PRF25.run===run)prfStop25();},PRF25.dur+1500);try{msg('⏱ Profil: '+(PRF25.dur/1000)+' sn ölçülüyor, normal oyna');}catch(e){}return true;}
+function prfStop25(silent=false){if(!PRF25.on)return;PRF25.on=false;clearTimeout(PRF25.to);clearTimeout(PRF25.stopSoon);PRF25.stopSoon=null;const el=Math.max(1,performance.now()-PRF25.t0);
  for(const n in PRF25.orig.fn){try{eval(n+'=PRF25.orig.fn[n]');}catch(e){}}
  for(let i=0;i<PRF25.orig.x.length;i++)XTICK[i]=PRF25.orig.x[i];
- try{PRF25.mo&&PRF25.mo.disconnect();}catch(e){}try{renderer.render=PRF25.rr;}catch(e){}
+ try{if(PRF25.mo)PRF25.mutations(PRF25.mo.takeRecords());}catch(e){}try{if(PRF25.mo)PRF25.mo.disconnect();}catch(e){}PRF25.mo=null;PRF25.mutations=null;try{renderer.render=PRF25.rr;}catch(e){}
  let heap=0;try{heap=performance.memory?(performance.memory.usedJSHeapSize-PRF25.heap0):0;}catch(e){}
  const fr=Math.max(1,PRF25.fr),sec=el/1000;
  const rows=Object.entries(PRF25.T).sort((a,b)=>b[1]-a[1]).slice(0,18).map(([k,v])=>[k,v/fr,v/Math.max(1,PRF25.N[k]),PRF25.N[k]]);
@@ -38,7 +38,7 @@ function prfStop25(){if(!PRF25.on)return;PRF25.on=false;clearTimeout(PRF25.to);c
   fps:+(PRF25.fr/sec).toFixed(1),long20:PRF25.long20,long33:PRF25.long33,worst:Math.round(PRF25.worst),xtick:+(xt/fr).toFixed(2),xn:XTICK.length,
   calls:ri.calls,tris:ri.triangles,dom:+(PRF25.mut/sec).toFixed(1),domTop:Object.entries(PRF25.mutK).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+'×'+v).join(' '),
   heap:heap?Math.round(heap/1024)+' KB':'—',zone:(Z&&Z.kind)||'?',en:Z&&Z.enemies?Z.enemies.length:0,zl:PRF25.zl.map(z=>z[0]+' '+z[1]+'ms').join(', '),rows};
- PRF25.lastR=R;prfShow25(R);return R;}
+ if(!silent){PRF25.lastR=R;prfShow25(R);}return R;}
 function prfText25(R){let s=`Ashbelow profil · ${new Date().toISOString().slice(0,16)} · KMVER ${typeof KMVER!=='undefined'?KMVER:'?'}\n${R.ua}\nkalite ${R.q} · FGOV.lv ${R.lv} · DPR ${R.dpr} · TX12.q ${R.tx} · FX13.max ${R.fx}\n`+
  `FPS ${R.fps} · >20ms ${R.long20} kare · >33ms ${R.long33} kare · en kötü ${R.worst} ms\nçizim çağrısı ${R.calls} · üçgen ${R.tris} · XTICK ${R.xn} kanca ${R.xtick} ms/kare\n`+
  `DOM değişimi ${R.dom}/sn (${R.domTop}) · yığın artışı ${R.heap} · bölge ${R.zone} · düşman ${R.en}\nbölge yükleme: ${R.zl||'—'}\n`;

@@ -5,21 +5,24 @@ INP.cx=-1;INP.cy=-1;
 const ASTAR10b_DIR=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.41],[1,-1,1.41],[-1,1,1.41],[-1,-1,1.41]];
 // A* is synchronous and returns only copied path points. Scratch never escapes.
 let astarScratch10b=null;
-function astar(sx,sz,gx,gz){const W=Z.W,H=Z.H,g=Z.grid;const s0=Math.floor(sz)*W+Math.floor(sx);let goal=Math.floor(gz)*W+Math.floor(gx);
- if(gx<0||gz<0||gx>=W||gz>=H)return null;
+function astar(sx,sz,gx,gz){if(!Z?.grid||!Number.isFinite(sx)||!Number.isFinite(sz)||!Number.isFinite(gx)||!Number.isFinite(gz))return null;const W=Z.W,H=Z.H,g=Z.grid;const s0=Math.floor(sz)*W+Math.floor(sx);let goal=Math.floor(gz)*W+Math.floor(gx);
+ if(sx<0||sz<0||sx>=W||sz>=H||gx<0||gz<0||gx>=W||gz>=H)return null;
  if(g[goal]!==0){let best=-1,bd=99;const cx=Math.floor(gx),cz=Math.floor(gz);for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=W||z>=H)continue;const k=z*W+x;if(g[k]===0){const d=Math.hypot(dx,dz);if(d<bd){bd=d;best=k;}}}if(best<0)return null;goal=best;}
  if(s0===goal)return[{x:gx,z:gz}];
- const N=W*H;if(!astarScratch10b||astarScratch10b.gs.length!==N)astarScratch10b={gs:new Float32Array(N),from:new Int32Array(N),closed:new Uint8Array(N),fs:new Float32Array(N),open:[]};
- const {gs,from,closed,fs,open}=astarScratch10b;gs.fill(1e9);from.fill(-1);closed.fill(0);open.length=1;open[0]=s0;gs[s0]=0;const gxC=goal%W,gzC=(goal/W)|0;
+ const N=W*H;if(!astarScratch10b||astarScratch10b.gs.length!==N)astarScratch10b={gs:new Float32Array(N),from:new Int32Array(N),closed:new Uint8Array(N),fs:new Float32Array(N),open:[],touched:[]};
+ const {gs,from,closed,fs,open,touched}=astarScratch10b;
+ if(!astarScratch10b.ready||touched.length*16>N){gs.fill(1e9);from.fill(-1);closed.fill(0);astarScratch10b.ready=true;}
+ else for(let j=0;j<touched.length;j++){const k=touched[j];gs[k]=1e9;from[k]=-1;closed[k]=0;}
+ touched.length=1;touched[0]=s0;open.length=1;open[0]=s0;gs[s0]=0;const gxC=goal%W,gzC=(goal/W)|0;
  const hf=k=>{const dx=Math.abs(k%W-gxC),dz=Math.abs(((k/W)|0)-gzC);return Math.max(dx,dz)+.41*Math.min(dx,dz);};fs[s0]=hf(s0);let it=0;
- while(open.length&&it++<6000){let bi=0;for(let i=1;i<open.length;i++)if(fs[open[i]]<fs[open[bi]])bi=i;const c=open[bi];open[bi]=open[open.length-1];open.pop();if(c===goal)break;if(closed[c])continue;closed[c]=1;
+ while(open.length&&it++<6000){let bi=0,bf=fs[open[0]];for(let i=1;i<open.length;i++){const f=fs[open[i]];if(f<bf){bi=i;bf=f;}}const c=open[bi];open[bi]=open[open.length-1];open.pop();if(c===goal)break;if(closed[c])continue;closed[c]=1;
   const cx=c%W,cz=(c/W)|0;for(const[dx,dz,w]of ASTAR10b_DIR){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=W||z>=H)continue;const k=z*W+x;if(g[k]!==0||closed[k])continue;if(dx&&dz&&(g[cz*W+x]!==0||g[z*W+cx]!==0))continue;
-   const ng=gs[c]+w;if(ng<gs[k]){gs[k]=ng;from[k]=c;fs[k]=ng+hf(k);open.push(k);}}}
+   const ng=gs[c]+w;if(ng<gs[k]){if(gs[k]===1e9)touched.push(k);gs[k]=ng;from[k]=c;fs[k]=ng+hf(k);open.push(k);}}}
  if(from[goal]<0)return null;const pts=[];for(let k=goal;k!==s0&&k>=0;k=from[k])pts.push({x:k%W+.5,z:((k/W)|0)+.5});pts.reverse();
  if(g[Math.floor(gz)*W+Math.floor(gx)]===0)pts[pts.length-1]={x:gx,z:gz};
  const out=[];let ax=sx,az=sz,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!walkLine(ax,az,pts[j].x,pts[j].z))j--;out.push(pts[j]);ax=pts[j].x;az=pts[j].z;i=j+1;}return out;}
-function walkLine(ax,az,bx,bz){const d=dist(ax,az,bx,bz),n=Math.ceil(d/.25);for(let i=1;i<=n;i++){const t=i/n;if(blocked(lerp(ax,bx,t),lerp(az,bz,t),.3))return false;}return true;}
-// Click-only safety; astar itself is shared with NPC/map/guide and stays unchanged.
+function walkLine(ax,az,bx,bz){if(!Number.isFinite(ax)||!Number.isFinite(az)||!Number.isFinite(bx)||!Number.isFinite(bz))return false;const d=dist(ax,az,bx,bz),n=Math.ceil(d/.25);for(let i=1;i<=n;i++){const t=i/n;if(blocked(lerp(ax,bx,t),lerp(az,bz,t),.3))return false;}return true;}
+// Click-only destination safety; shared A* also rejects invalid coordinates.
 function clickPath10b(x,z){
  if(!Z?.grid||!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(P.x)||!Number.isFinite(P.z)||x<0||z<0||x>=Z.W||z>=Z.H||P.x<0||P.z<0||P.x>=Z.W||P.z>=Z.H)return null;
  const path=astar(P.x,P.z,x,z);if(!path?.length)return null;
