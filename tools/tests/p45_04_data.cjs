@@ -30,8 +30,8 @@ A.equal(old.malformed,'throw');A.equal(now.malformed,24);A.equal(old.badReq,'thr
 A.equal(now.currentFilter,'all');A.equal(now.nativeClicks,0);A.equal(now.badClass,0);
 console.log(JSON.stringify({single:[old.single,now.single],mount:[old.mount,now.mount],filter:[old.change,now.change],quality:{prototypeSupport:[old.malformed,now.malformed],badReq:[old.badReq,now.badReq],badLoad:[old.badLoad,now.badLoad],detachedFilter:[old.currentFilter,now.currentFilter],detachedClick:[old.nativeClicks,now.nativeClicks]},exactHTML:true,exactRows:true},null,2));
 // Full actual generated game entry, isolated transport and synthetic character fixtures.
-const root=process.env.KM_DATA_BASE||'/tmp/ash-p45-04';
-const baseHtml=fs.readFileSync(root+'/index.html','utf8'),oldSource=sources[0].trim();A.equal(baseHtml.split(oldSource).length,2);
+const root=process.env.KM_DATA_BASE;/* klasör verilmezse taban sürüm git'ten */
+const baseHtml=root?fs.readFileSync(root+'/index.html','utf8'):cp.execFileSync('git',['show',base+':index.html'],{encoding:'utf8',maxBuffer:1e8}),oldSource=sources[0].trim();A.equal(baseHtml.split(oldSource).length,2);
 const results=[];
 for(const src of sources){const html=baseHtml.replace(oldSource,src.trim()),url='http://data04.test/?lang=tr';
  for(const [cls,w,h,mob] of [['sovalye',1152,700,false],['cadi',851,393,true]]){
