@@ -14,7 +14,13 @@ const admin=await jwt('admin','emrecanozuslu@gmail.com'),p=await jwt('player','p
 function req(path,t,init={}){const h=new Headers({'cf-access-jwt-assertion':t||'',origin:url,'content-type':'application/json'});for(const [k,v] of new Headers(init.headers))h.set(k,v);return worker.fetch(new Request(url+path,{...init,headers:h}),env);}
 function put(t,rev,data,headers,intent,slot=0){return req('/api/saves/'+slot,t,{method:'PUT',body:JSON.stringify({rev,data,...(intent?{intent}:{})}),headers:{'x-km-save-account':t===admin?'admin':'player',...headers}});}
 assert.equal((await req('/',null)).status,401);
-assert.equal((await req('/assets/x.glb',p)).headers.get('cache-control'),'private, no-store');
+assert.equal((await req('/assets/x.glb',null)).status,401);
+for(const [path,want] of [['/assets/x.glb','private, no-cache'],['/assets/tex/a.webp?v=1234567','private, no-cache'],
+ ['/game-0123456789abcdef.js','private, max-age=31536000, immutable'],['/game-0123456789abcdef.css','private, max-age=31536000, immutable'],
+ ['/assets/snd/0123456789abcdef.mp3','private, max-age=31536000, immutable'],['/game-latest.js','private, no-store'],['/km-version.js','private, no-store'],['/version.json','private, no-store']]){
+ assert.equal((await req(path,null)).status,401,path);assert.equal((await req(path,p)).headers.get('cache-control'),want,path);
+}
+{const {cacheControl}=await import('./cache-policy.mjs');for(const st of [301,403,404,500])assert.equal(cacheControl('/game-0123456789abcdef.js',st),'private, no-store');}
 assert.equal((await req('/api/account',await jwt('p','p@example.com',{aud:['other']}))).status,401);
 assert.equal((await req('/api/account',p.replace(/^[^.]+\.[^.]+\./,'eyJhbGciOiJSUzI1NiIsImtpZCI6ImFiYyJ9.'+b({iss:issuer,aud:['beta'],sub:'spoof',email:'emrecanozuslu@gmail.com',exp:Date.now()/1000+60})+'.'))).status,401);
 assert.equal((await (await req('/api/account',admin)).json()).isAdmin,true);
