@@ -14,4 +14,4 @@
 
 **Etkileşim düğmesi.** Belirme 220 → 154 ms, .16 sn CSS geçişi kalktı, .5→1.24→1 vuruş + 420 ms halka. `placeCtx146` görünür olunca yeniden çağrılır (önce çağrılınca düğme portalın üstüne düşüyordu).
 
-**Kapatma.** `SET.muhur780=false` ya da `?m780=0`. **Test.** `tools/tests/muhur780_web.py`, `muhur780.yml`.
+**Kapatma.** `SET.muhur780=false` ya da `?m780=0`. **Test.** `tools/tests/muhur780_web.py`, `muhur780.yml` (dal bitti, iş akışı kaldırıldı; gerekirse git geçmişinde).

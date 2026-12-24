@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """60 FPS şiarı: performans kapısı. Yazılım çizicide (fragman maliyetini iyi yansıtır) kale ve zindanı 12 sn çizer, kare sayısı ve çizim çağrısını denetler.
-Kullanım: python3 tools/perf.py [-v] [--war] [--intro]   (--war: +60 düşmanlı savaş sahnesi; --intro: giriş sinematiği; kale artık sinematik bitince ölçülür. 'oyun JS' = kare başına GL çizimi dışındaki JS; >16 ms JS = kesin kare kaybı, en çok 2; >8 ms bilgi amaçlı (yazılım çizicide gürültülü))   (-v: kare başına JS ve geometri dökümü). Çıkış kodu: eşik altındaysa 1."""
+Kullanım: python3 tools/perf.py [-v] [--war] [--intro]   (--war: +60 düşmanlı savaş sahnesi; --intro: giriş sinematiği; kale artık sinematik bitince ölçülür. 'oyun JS' = kare başına GL çizimi dışındaki JS; >16 ms JS = kesin kare kaybı, en çok 2; >8 ms bilgi amaçlı (yazılım çizicide gürültülü))   (-v: kare başına JS ve geometri dökümü; --profil: CPU profili). Çıkış kodu: eşik altındaysa 1."""
 import asyncio, functools, http.server, socketserver, threading, os, sys, glob, json
 from lib import oyun
 from playwright.async_api import async_playwright
@@ -21,6 +21,29 @@ try{const r=renderer.render.bind(renderer);renderer.render=function(a,b){const t
 try{const c=composer&&composer.render?composer.render.bind(composer):null;if(c)composer.render=function(){const t=performance.now();c.apply(this,arguments);T['composer']=(T['composer']||0)+performance.now()-t;N['composer']=(N['composer']||0)+1;};}catch(e){}
 try{const L0=eval('loop');if(!L0.__w){const g=function(now){const t=performance.now(),g0=T['GL.render']||0;try{return L0.apply(this,arguments);}finally{const d=performance.now()-t-((T['GL.render']||0)-g0);if(d>.08)(window.__J=window.__J||[]).push(d);}};g.__w=1;eval('loop=g');}}catch(e){}
 return 1})()"""
+PROF='--profil' in sys.argv
+def dokum(d,fr):
+    """CPU profili: kare başına kendi süresi ve altındakilerle toplam süresi en yüksek fonksiyonlar (ms/kare)."""
+    N={n['id']:n for n in d['nodes']}; ust={c:n['id'] for n in d['nodes'] for c in n.get('children',[])}; K={}; O={}; T={}
+    ad=lambda i:(lambda c:(c['functionName'] or '(adsız)')+':'+str(c['lineNumber']+1))(N[i]['callFrame'])
+    for i,dt in zip(d['samples'],d['timeDeltas']): K[i]=K.get(i,0)+dt/1000
+    for i,t in K.items():
+        O[ad(i)]=O.get(ad(i),0)+t; g=set(); j=i
+        while j:
+            a=ad(j)
+            if a not in g: g.add(a); T[a]=T.get(a,0)+t
+            j=ust.get(j)
+    # tarayıcı/three çağrılarını kim çağırıyor: ilk oyun fonksiyonuna kadar yukarı çık
+    C={}
+    for i,t in K.items():
+        a=N[i]['callFrame']['functionName']; j=i
+        if a.split('.')[-1] not in ('querySelector','querySelectorAll','getElementById','traverse','getBoundingClientRect','updateWorldMatrix'): continue
+        while j and (N[j]['callFrame']['lineNumber']<1 or N[j]['callFrame']['functionName'].split('.')[-1] in ('traverse','querySelector','querySelectorAll') or '(adsız)' in ad(j) and N[j]['callFrame']['columnNumber']<1 or N[j]['callFrame']['lineNumber']==N[i]['callFrame']['lineNumber']): j=ust.get(j)
+        k=a+' < '+(ad(j) if j else '?')+(' < '+ad(ust[j]) if j and j in ust else ''); C[k]=C.get(k,0)+t
+    print('  -- çağıranlar, ms/kare'); print('\n'.join(f'  {v/fr:7.2f}  {k}' for k,v in sorted(C.items(),key=lambda x:-x[1])[:18]))
+    BOS=('(idle)','(program)','(root)')
+    for b,m in (('kendi',O),('toplam',T)):
+        print(f'  -- {b} süre, ms/kare'); print('\n'.join(f'  {v/fr:7.2f}  {k}' for k,v in sorted(m.items(),key=lambda x:-x[1])[:40] if not k.startswith(BOS)))
 async def sahneler(L):
     """Kale → zindan → savaş tek sayfada, oyuncunun gerçek sırasıyla: giriş ve ısınma bir kez ödenir. Sayaçlar her sahnede sıfırlanır."""
     async with async_playwright() as p:
@@ -41,12 +64,15 @@ async def sahneler(L):
             if POSTEV: await ev('(()=>{'+POSTEV+';return 1})()')
             await ev(HOOK); await oyun.durul(pg)
             await ev("(()=>{for(const k in window.__T){window.__T[k]=0;window.__N[k]=0}window.__J=[];return 1})()")
+            if PROF: cdp=await ctx.new_cdp_session(pg); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval',{'interval':250}); await cdp.send('Profiler.start')
             t0=await pg.evaluate("()=>performance.now()"); await pg.wait_for_timeout(12000); t1=await pg.evaluate("()=>performance.now()")
+            prof=(await cdp.send('Profiler.stop'))['profile'] if PROF else None
             r=json.loads(await ev("JSON.stringify({T:window.__T,N:window.__N,q:[typeof QL!=='undefined'?QL:null,TX12&&TX12.q&&TX12.q.value],lv:FGOV.lv,ema:FGOV.ema,en:Z&&Z.enemies?Z.enemies.length:0})"))
             fr=r['N'].get('render',r['N'].get('GL.render',1)); 
             rows=sorted(r['T'].items(),key=lambda kv:-kv[1])
             for k,v in (rows[:16] if '-v' in sys.argv else []):
                 n=max(1,r['N'].get(k,1)); print(f'{v/fr:7.2f} ms/kare  ({v/n:6.2f} ms/çağrı ×{n})  {k}')
+            if prof: dokum(prof,fr)
             J=sorted(json.loads(await ev("JSON.stringify(window.__J||[])")) or [0]); r['J']=(J[len(J)//2],J[int(len(J)*.95)],J[-1],sum(1 for x in J if x>8),sum(1 for x in J if x>16))
             info=json.loads(await ev("JSON.stringify({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures,prog:renderer.info.programs?renderer.info.programs.length:0,shadow:renderer.shadowMap.enabled,pr:renderer.getPixelRatio(),objs:(()=>{let n=0,v=0,m=0,im=0;scene.traverse(o=>{n++;if(o.visible)v++;if(o.isMesh){m++;if(o.isInstancedMesh)im++}});return [n,v,m,im]})(),lights:(()=>{let n=0;scene.traverse(o=>{if(o.isLight)n++});return n})(),post:!!composer})"))
             br=json.loads(await ev("JSON.stringify((()=>{const g=new Map();let cam=null;scene.traverse(o=>{if(!o.isMesh||!o.visible)return;let v=true,p=o.parent;while(p){if(!p.visible){v=false;break}p=p.parent}if(!v)return;const geo=o.geometry;const idx=geo.index?geo.index.count/3:geo.attributes.position.count/3;const inst=o.isInstancedMesh?o.count:1;const k=(geo.type||'')+':'+geo.uuid.slice(0,4)+':'+(o.material.type||'')+(Array.isArray(o.material)?'[]':'');const e=g.get(k)||{tri:0,meshes:0,inst:0,idx};e.tri+=idx*inst;e.meshes++;e.inst+=inst;g.set(k,e)});return [...g.entries()].sort((a,b)=>b[1].tri-a[1].tri).slice(0,14).map(([k,v])=>[k,Math.round(v.tri),v.meshes,v.inst,Math.round(v.idx)])})())"))

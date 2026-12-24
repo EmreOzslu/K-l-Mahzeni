@@ -110,7 +110,7 @@ XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>
 /* ---------- kancalar ---------- */
 {const _ef3=enterFloor;enterFloor=function(f,s){const b=Z;_ef3(f,s);if(Z!==b&&inDungeon()){placeGrave();champRoll();}};}
 {const _ek=enterKuyu;enterKuyu=function(d){const b=Z;_ek(d);if(Z!==b&&inDungeon()){placeGrave();champRoll();}};}
-{const _kE2=killEnemy;killEnemy=function(e,s,info){const was=e&&e.dead;_kE2(e,s,info);if(!e||was)return;if(inDungeon()&&!e.summon&&Z.clrK!=null)Z.clrK++;champKill(e);};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _re=respawn;respawn=function(){_re();const r=$('#deadO .xrc');if(r)r.innerHTML='';};}
 /* gardırop: yoldaş anahtarı */
 {const _wh=XP.ward.html;XP.ward.html=function(){return _wh().replace('<p class="xnote">',`<div class="xw"><h4>Ruh Yoldaşı</h4><div class="xwr"><button class="xwo${P.pet!==false?' on':''}" data-pet="1"><span>${P.petUnl?(P.pet!==false?'Açık':'Kapalı'):'⚿ 1. bölüm 25. kat ödülü'}</span></button></div></div><p class="xnote">`);};

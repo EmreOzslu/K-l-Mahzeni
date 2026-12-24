@@ -7,7 +7,7 @@ XTICK.push(()=>{const now=performance.now();if(INB10.roll){if(now-INB10.roll>180
  if(INB10.sk>=0){if(now-INB10.skT>180)INB10.sk=-1;else if(P.busy<=0){const i=INB10.sk;INB10.sk=-1;useSkill(i);}}});
 /* --- akış temposu: art arda kesişte +%12 hız (3,5 sn), boş koridorda 3 sn sonra +%18 --- */
 const FLW10={kill:0,last:0,calm:0};
-{const _ke=killEnemy;killEnemy=function(e){const w=e&&!e.dead;const r=_ke.apply(this,arguments);if(w&&inDungeon()){FLW10.kill=3.5;FLW10.last=performance.now();}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 XTICK.push(dt=>{if(!Z||!P)return;FLW10.kill=Math.max(0,FLW10.kill-dt);FLW10.ct=(FLW10.ct||0)-dt;if(FLW10.ct>0)return;FLW10.ct=.5;let near=false;if(inDungeon())for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<14&&Math.abs(e.z-P.z)<14){near=true;break;}}FLW10.calm=near?0:FLW10.calm+.5;
  const b=FLW10.kill>0?12:(FLW10.calm>=3&&inDungeon()?18:0);if(b!==FLW10.b){FLW10.b=b;calcStats();}});
 XSTAT.push(add=>{if(FLW10.b)add('move',FLW10.b);});

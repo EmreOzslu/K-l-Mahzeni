@@ -19697,7 +19697,7 @@ XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>
 /* ---------- kancalar ---------- */
 {const _ef3=enterFloor;enterFloor=function(f,s){const b=Z;_ef3(f,s);if(Z!==b&&inDungeon()){placeGrave();champRoll();}};}
 {const _ek=enterKuyu;enterKuyu=function(d){const b=Z;_ek(d);if(Z!==b&&inDungeon()){placeGrave();champRoll();}};}
-{const _kE2=killEnemy;killEnemy=function(e,s,info){const was=e&&e.dead;_kE2(e,s,info);if(!e||was)return;if(inDungeon()&&!e.summon&&Z.clrK!=null)Z.clrK++;champKill(e);};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _re=respawn;respawn=function(){_re();const r=$('#deadO .xrc');if(r)r.innerHTML='';};}
 /* gardırop: yoldaş anahtarı */
 {const _wh=XP.ward.html;XP.ward.html=function(){return _wh().replace('<p class="xnote">',`<div class="xw"><h4>Ruh Yoldaşı</h4><div class="xwr"><button class="xwo${P.pet!==false?' on':''}" data-pet="1"><span>${P.petUnl?(P.pet!==false?'Açık':'Kapalı'):'⚿ 1. bölüm 25. kat ödülü'}</span></button></div></div><p class="xnote">`);};
@@ -20253,7 +20253,7 @@ XSTAT.push(add=>{if(P.hc&&!P.hcDead)add('rares',30);});
 const BREP={};
 {const _se2=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se2(z,t,x,y,rar,o);if(e&&o&&o.boss){BREP.e=e;}return e;};}
 XTICK.push(dt=>{const e=BREP.e;if(!e||e.dead||guestNet()||!inDungeon())return;e.sig=(e.sig==null?7:e.sig)-dt;if(e.sig<=0&&e.aggro){e.sig=R(8,11);banner(e.name||'Patron','İMZA SALDIRISI');sfx('bgrowl');for(let i=0;i<4;i++){const an=i*Math.PI/2+R(-.2,.2);tele({shape:'line',x:e.x,z:e.z,ang:an,len:14,w:2.2,delay:1.2,dmg:e.dmg*2.2,el:e.d.el||'fire',own:'e',src:e,col:0xff2a40});}}});
-{const _kB=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kB(e,s,i);if(e&&!w&&e.boss&&BREP.e===e)BREP.e=null;};}
+/* 1080: öldürme tepkisi ON.add ile */
 
 /* ===== 8) YENİ DESTEK TAŞLARI ===== */
 Object.assign(SUPP,{
@@ -20332,7 +20332,7 @@ const DLOG={};
 const FATEG=[['elit',300,'elit öldür'],['kat',60,'kat in'],['patron',8,'patron yen'],['kritik',2000,'kritik vuruş yap']];
 {const _mg=makeGear;makeGear=function(il,rar,slot){const it=_mg(il,rar,slot);if(it&&it.rar===3&&chance(1/60)){const g=pick(FATEG);it.fate={k:g[0],n:g[1],t:g[2],p:0};it.name='☯ '+(it.name||it.base);}return it;};}
 function fateProg(k,n){for(const s in P.eq){const it=P.eq[s];if(!it||!it.fate||it.fate.done||it.fate.k!==k)continue;it.fate.p+=n||1;if(it.fate.p>=it.fate.n){it.fate.done=1;for(let i=0;i<2;i++)addRandMod(it);it.mods.forEach(m=>{if(typeof m.v==='number')m.v=Math.round(m.v*1.6*10)/10;});it.name=it.name.replace('☯ ','☯ Uyanmış ');it.rar=4;calcStats();bigMsg('KADER UYANDI','#ffd060');banner('Kader eşyası uyandı',esc(it.name));sfx('myth');save();}}}
-{const _kF=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kF(e,s,i);if(!e||w)return;if(e.rar>=2)fateProg('elit');if(e.boss)fateProg('patron');};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _ef8=enterFloor;enterFloor=function(f,s){const b=Z;_ef8(f,s);if(Z!==b)fateProg('kat');};}
 {const _dhF=dealHit;dealHit=function(e,s,m,o){const r=_dhF(e,s,m,o);if(o&&o.cr)fateProg('kritik');return r;};}
 {const _tp2=tipHTML;tipHTML=function(it){let h=_tp2(it);if(it&&it.fate){const f=it.fate;h+=`<div class="ueff" style="color:#ffd060;background:rgba(120,90,10,.15)">☯ Kader: ${f.done?'UYANDI':`${f.n} ${f.t} (${f.p}/${f.n}) — takılıyken ilerler`}</div>`;}return h;};}
@@ -20352,7 +20352,7 @@ setTimeout(()=>{try{optApply();}catch(e){self.KH&&KH(e)}},1500);
 
 /* ===== 20) SEZON 1: KÜL AĞACI ===== */
 const FRUITS=[['ates','Ateş Meyvesi','+%20 ateş hasarı',{fireP:20}],['buz','Buz Meyvesi','+%20 soğuk hasar',{coldP:20}],['can','Can Meyvesi','+%15 can',{lifeP:15}],['hiz','Rüzgâr Meyvesi','+%10 hareket, +%8 saldırı hızı',{move:10,aspd:8}],['kri','Göz Meyvesi','+%5 kritik',{crit:5}],['alt','Altın Meyvesi','+%20 nadirlik',{rares:20}],['dir','Taş Meyvesi','+%10 tüm dirençler',{allRes:10}],['guc','Güç Meyvesi','+%10 hasar',{allMore:10}]];
-{const _kSe=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kSe(e,s,i);if(!e||w||!inDungeon()||guestNet())return;if(e.rar>=2&&chance(.35)){X3();P.seeds=(P.seeds||0)+1;if(P.seeds%5===0)msg(`❦ Kül Tohumu: ${P.seeds}`);}};}
+/* 1080: öldürme tepkisi ON.add ile */
 XSTAT.push(add=>{const t=P.ktree;if(!t||!t.fruit)return;for(const k in t.fruit){const F=FRUITS.find(f=>f[0]===k);if(F)for(const s in F[3])add(s,F[3][s]*t.fruit[k]);}});
 XP.tree={t:'Kül Ağacı · Sezon 1',html(){X3();const t=P.ktree;const need=10+t.lv*5;return `<div class="xtree"><div class="xtr" style="--g:${Math.min(1,t.lv/20)}"><i></i><b>♣</b></div><div><b style="font:900 18px Cinzel,serif;color:#9fe07a">Seviye ${t.lv}</b><p class="xnote">Elitler Kül Tohumu düşürür. Tohumları dik, ağaç büyüsün; her seviyede bir meyve seç (kalıcı, üst üste biner).</p><p>❦ Tohum: <b>${P.seeds||0}</b> / ${need}</p><button class="btn pri" data-tg="1" ${(P.seeds||0)>=need?'':'disabled'}>Tohumları dik → Seviye ${t.lv+1}</button></div></div>
  ${t.pick?`<h4 class="xh4">Bir meyve seç</h4><div class="xmc">${t.pick.map(k=>{const F=FRUITS.find(f=>f[0]===k);return `<div class="xmcc"><b>${F[1]}</b><small>${F[2]}</small><button class="btn pri" data-fr="${k}">Seç</button></div>`;}).join('')}</div>`:''}
@@ -22253,7 +22253,7 @@ function w6Sigrun(z){const x=43,y=38;const fp=freeSpot(z,x,y);const rig=buildRig
  z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
 
 /* olay kancaları */
-{const _k=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_k(e,s,i);if(!e||w||e.summon||!inDungeon())return;K3qEvent('kill',e);if(e.mid)K3qEvent('mid');else if(e.boss&&Z.boss)K3qEvent('boss');};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _sv=salvage;salvage=function(it){const n=P.inv.length;const r=_sv.apply(this,arguments);if(P.inv.length<n)K3qEvent('salvage');return r;};}
 {const _ac=applyCurrency;applyCurrency=function(){const r=_ac.apply(this,arguments);K3qEvent('cur');return r;};}
 {const _ds=descend;descend=function(){const sealed=Z&&Z.w3seal;const f0=Z&&Z.floor;_ds.apply(this,arguments);if(sealed&&Z&&Z.floor!==f0)K3qEvent('seal');};}
@@ -22675,7 +22675,7 @@ function sfHud(){let h=document.getElementById('sfhud');if(!SFR){if(h)h.remove()
 XTICK.push(()=>{if(!SFR)return;if(Z!==SFR.z){sfFinish('çıkış');return;}if(SFR.kills>=SFR.tot)sfFinish('temiz');});
 setInterval(()=>{try{sfHud();}catch(e){self.KH&&KH(e)}},500);
 {const _dh=dealHit;dealHit=function(e,s,mult,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(SFR&&e&&Z===SFR.z){const d=Math.max(0,h0-e.hp);if(d>0&&d<1e9)SFR.dmg+=d;}}catch(x){self.KH&&KH(x)}return r;};}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);if(was&&SFR&&Z===SFR.z&&!e.summon)SFR.kills++;return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _pd=playerDie;playerDie=function(){if(SFR&&Z===SFR.z&&!P.dead){SFR.deaths++;P.dead=true;P.hp=0;sfx('p_die');shake(.5);P.rig.root.visible=false;msg('<b style="color:#ff6a5a">Sefer · öldün</b> · puan ×0,82');
   after(1.6,()=>{P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.es=ST.maxEs;P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};P.x=Z.start.x;P.z=Z.start.z;P.ifr=2;updateCamera(0,true);});return;}return _pd.apply(this,arguments);};}
 {const _ds=descend;descend=function(){if(SFR&&Z===SFR.z){sfFinish('merdiven');return;}return _ds.apply(this,arguments);};}
@@ -25285,7 +25285,7 @@ XTICK.push(dt=>{if(!Z||!Z.sec9||!P||Z.kind!=='dungeon')return;Z.sec9t=(Z.sec9t||
 PERSIST.push('petUnl');
 function petUnlock9(){if(P.petUnl)return;P.petUnl=1;P.pet=true;banner('Ödül: Ruh Yoldaşı','Arkanda süzülür ve yakındaki düşmanlara şimşek atar');sfx('lvl');save();}
 XTICK.push(()=>{if(!P||P.petUnl)return;if((P.maxFloor||0)>=26||(Z&&Z.kind==='dungeon'&&Z.floor>=26))petUnlock9();});
-{const _kE=killEnemy;killEnemy=function(e){const w=e&&e.dead;const r=_kE.apply(this,arguments);try{if(e&&!w&&e.guard&&Z&&Z.kind==='dungeon'&&Z.floor===25)after(.8,petUnlock9);}catch(x){self.KH&&KH(x)}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 
 /* ================= ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi =================
    impactFeedback10(hedef, hasar, element, yön, ağırlık, kritik) · takenFx10(hasar, element, kaynak, tür)
@@ -25576,7 +25576,7 @@ XTICK.push(()=>{const now=performance.now();if(INB10.roll){if(now-INB10.roll>180
  if(INB10.sk>=0){if(now-INB10.skT>180)INB10.sk=-1;else if(P.busy<=0){const i=INB10.sk;INB10.sk=-1;useSkill(i);}}});
 /* --- akış temposu: art arda kesişte +%12 hız (3,5 sn), boş koridorda 3 sn sonra +%18 --- */
 const FLW10={kill:0,last:0,calm:0};
-{const _ke=killEnemy;killEnemy=function(e){const w=e&&!e.dead;const r=_ke.apply(this,arguments);if(w&&inDungeon()){FLW10.kill=3.5;FLW10.last=performance.now();}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 XTICK.push(dt=>{if(!Z||!P)return;FLW10.kill=Math.max(0,FLW10.kill-dt);FLW10.ct=(FLW10.ct||0)-dt;if(FLW10.ct>0)return;FLW10.ct=.5;let near=false;if(inDungeon())for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<14&&Math.abs(e.z-P.z)<14){near=true;break;}}FLW10.calm=near?0:FLW10.calm+.5;
  const b=FLW10.kill>0?12:(FLW10.calm>=3&&inDungeon()?18:0);if(b!==FLW10.b){FLW10.b=b;calcStats();}});
 XSTAT.push(add=>{if(FLW10.b)add('move',FLW10.b);});
@@ -26477,7 +26477,7 @@ XTICK.push(dt=>{if(!Z||!COOP10.list.length)return;const host=!(typeof guestNet==
   else if(o.k==='breach'){o.m.rotation.y+=dt*(o.on?6:1.2);o.m.scale.setScalar(o.on?1.4+Math.sin(T*8)*.1:1);if(!o.on||!host)continue;o.t-=dt;o.sp-=dt;
    if(o.sp<=0){o.sp=1.1;for(let i=0;i<2;i++){const e=coopMob10(Z,o.x,o.y,['shade','wraith','fiend']);if(e)e.br10=o;}}
    if(o.t<=0){o.done=true;o.on=false;o.g.visible=false;coopMsg10('◈ Yarık kapandı · '+o.kills+' gölge','#c890ff');coopReward10(o.x,o.y,1+o.kills/12);}}}});
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&e.br10)e.br10.kills++;}catch(x){self.KH&&KH(x)}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* elit pusu: iki seçkin gizlice bekler; biri 6 birim içine girince birlikte saldırır */
 EV.ambush10=function(z,x,y){const es=[];for(let i=0;i<2;i++){const fp=freeSpot(z,x+(i?1.6:-1.6),y);const e=spawnEnemy(z,pick(ACTS[z.act].mobs),fp.x,fp.z,2,{});if(e){e.aggro=false;e.amb10=1;e.spd0=e.spd;e.spd=0;es.push(e);}}COOP10.list.push({k:'ambush',z,x,y,es,done:false});};
 /* etkinlik zarı: katta %22 (partide %50) bir co-op etkinliği */
@@ -27428,7 +27428,7 @@ Object.assign(QG10,{
 try{tq10();}catch(e){self.KH&&KH(e)}
 {const _g=gather11;gather11=function(nd){const cd=nd&&nd.cd>0;const m0=(P.mats.odun||0)+(P.mats.tas||0);const r=_g.apply(this,arguments);try{if(!cd)qgEvent10('gather',(P.mats.odun||0)+(P.mats.tas||0)-m0);}catch(e){self.KH&&KH(e)}return r;};}
 {const _td=tzDone;tzDone=function(t){const r=_td.apply(this,arguments);try{qgEvent10('craft');}catch(e){self.KH&&KH(e)}return r;};}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&Z&&Z.world&&!e.pvp)qgEvent10('wkill');}catch(x){self.KH&&KH(x)}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 
 /* ================= DI · Diablo Immortal esinli özellikler (docs/arsiv/fikir/DI50.md) =================
    DI1 · hızlı yaşam kalitesi: #7 iksir uyarısı/dolum halkası · #14 tek tıkla toplu söküm · #17 akıllı otomatik toplama · #20 yerde ▲ yükseltme oku · #44 akıllı ölüm ekranı
@@ -28270,7 +28270,7 @@ function enPort12(t){const d=ENEMY[t];if(d&&d.p12!=null)return d.p12;return EP12
  return`<div class="be12">${Object.keys(BOSS).map(k=>`<div class="bec12 boss"><img src="${IC12.u+BP12[k]}.webp" alt=""><b>${esc(BOSS[k].n)}</b><small>Bölge patronu</small></div>`).join('')}
  ${L.map(k=>{const d=ENEMY[k],n=seen[k]||0;return`<div class="bec12${n?'':' un'}"><i style="${ic12Css('en',enPort12(k))}"></i><b>${n?esc(d.n):'???'}</b><small>${n?n+' öldürme · '+({melee:'yakın',flank:'kuşatan',ranged:'menzilli',slammer:'ezici',blink:'ışınlanan',leaper:'sıçrayan',exploder:'patlayan',charger:'hücumcu',summoner:'çağırıcı'}[d.ai]||d.ai):'henüz karşılaşılmadı'}</small></div>`;}).join('')}</div>`;};}
 PERSIST.push('kills12');
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&e.t&&!e.pvp){P.kills12=P.kills12||{};P.kills12[e.t]=(P.kills12[e.t]||0)+1;}}catch(x){self.KH&&KH(x)}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* --- dünya haritası (M) : 4 yön, kale, üs; kalede yöne dokun = yolculuk --- */
 const WM12={kuzey:[50,14,'Kül Dağları'],dogu:[84,46,'Yanık Topraklar'],bati:[14,46,'Kurumuş Ovalar'],bozkir:[50,84,'Kül Bozkırı']};
 function openMap12(){const here=Z&&Z.world?(Z.dir10||'bozkir'):Z===TOWN?'kale':'mahzen';const b=P.base11&&P.base11.k;
@@ -29862,7 +29862,7 @@ function WQ14(){const w=weekNo();let q=P.wq14;if(!q||q.w!==w){q=P.wq14={w,k:0,f:
 function wqDef14(){const w=weekNo();return[{k:'k',n:'Düşman öldür',t:200+(w%4)*50,r:40},{k:'f',n:'Zindan katı in',t:6+(w%3)*2,r:40},{k:'b',n:'Patron yen',t:2+(w%2),r:50}];}
 function wqChk14(){const q=WQ14(),D=wqDef14();D.forEach((d,i)=>{if(!q.got[i]&&q[d.k]>=d.t){q.got[i]=1;const S=S1();S.kr+=d.r;S.krT+=d.r;try{ntfMid10('Haftalık görev: '+d.n+' · +'+d.r+' Kül Kristali','#ff9a50');}catch(e){msg('Haftalık görev tamam: +'+d.r+' Kül Kristali');}try{sfx('crystal');}catch(e){self.KH&&KH(e)}}});
  if(!q.all&&q.got.every(Boolean)){q.all=1;const S=S1();S.kr+=30;S.krT+=30;try{banner('Haftalık görevler tamam','+30 Kül Kristali');}catch(e){self.KH&&KH(e)}}}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&e.dead;const r=_ke.apply(this,arguments);try{if(e&&!was&&e.dead&&!e.summon&&!e.ally&&P&&Z&&Z.kind!=='town'&&!Z.train){const q=WQ14();q.k++;if(e.boss)q.b++;wqChk14();}}catch(x){self.KH&&KH(x)}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _ef=enterFloor;enterFloor=function(){const z0=Z;const r=_ef.apply(this,arguments);try{if(Z&&Z!==z0&&Z.kind==='dungeon'&&!Z.train){WQ14().f++;wqChk14();}}catch(e){self.KH&&KH(e)}return r;};}
 function wqHTML14(){const q=WQ14(),D=wqDef14(),nx=Math.ceil(7-((Date.now()/864e5+3)%7));
  return`<div class="wq14"><b>Haftalık görevler</b> <small>yenilenmeye ${nx} gün · hepsi: +30 bonus</small>${D.map((d,i)=>`<div class="wq14r${q.got[i]?' ok':''}"><span>${d.n}</span><i><u style="width:${Math.min(100,Math.round(q[d.k]/d.t*100))}%"></u></i><em>${Math.min(q[d.k],d.t)}/${d.t}</em><b>${q.got[i]?'✓':'+'+d.r}</b></div>`).join('')}</div>`;}
@@ -31324,7 +31324,7 @@ function parAdd25(f){if(!P||!P.par25)return;const p=P.par25;for(const [k,,,N] of
 /* mod anahtarları gatherStats'a girer (eşyalarla aynı yol); allP yalnız calcStats'ta ST.more.all çarpanı */
 {const _g=gatherStats;gatherStats=function(){const s=_g.apply(this,arguments);try{parAdd25((k,v)=>{if(k!=='allP')s[k]=(s[k]||0)+v;});}catch(e){self.KH&&KH(e)}return s;};}
 function parStats25(){let m=1;parAdd25((k,v)=>{if(k==='allP')m*=1+v/100;});if(m!==1)ST.more.all*=m;}
-{const _kE=killEnemy;killEnemy=function(e,s,info){const was=e&&e.dead;_kE.apply(this,arguments);try{if(!e||was||!(e.rar>=1||e.elite||e.boss)||!P.par25)return;for(const k in P.par25.g)if(P.par25.g[k])P.par25.gx[k]=(P.par25.gx[k]||0)+(e.boss?5:1);}catch(x){self.KH&&KH(x)}};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* ---------- G3 Güç Kodeksi: eşsizi sökünce etkisi kopyalanır ---------- */
 {const _sv=salvage;salvage=function(it){try{const k=it&&uEffOf(it);if(k&&UEFF[k]){p25();if(!P.asp25.includes(k)){P.asp25.push(k);msg('✦ Güç Kodeksi: '+(UEFF[k].d||k).slice(0,60));}}}catch(e){self.KH&&KH(e)}return _sv.apply(this,arguments);};}
 {const _u=uEffOf;uEffOf=function(it){if(it&&it.asp25&&it.rar!==4&&UEFF[it.asp25])return it.asp25;return _u.apply(this,arguments);};}
@@ -98348,8 +98348,11 @@ const INIS997=(()=>{
 const FERAH998=(()=>{
  const off=/[?&]c998=0\b/.test(location.search),S={off,mangal:0,havuz:0};if(off)return S;
  if(typeof Document!=='undefined'&&Document.prototype){const D=Document.prototype,q=D.querySelector,L=new Map();
+  /* '#a,#b,.c' listesi: canlı kimlik ve sınıf tablosu. Çoğu kare sonuç yoktur ve tarayıcı bütün belgeyi tarıyordu. İki parça birden bulunursa sıra belgeye sorulur */
+  const parca=s=>{const P=s.split(',').map(p=>p.trim());return P.length>1&&P.every(p=>/^[.#][A-Za-z_][\w-]*$/.test(p))?P.map(p=>p[0]==='.'?document.getElementsByClassName(p.slice(1)):p.slice(1)):null;};
   D.querySelector=function(s){if(this!==document||typeof s!=='string')return q.apply(this,arguments);let f=L.get(s);
-   if(f===undefined){f=/^\.[A-Za-z_][\w-]*$/.test(s)?document.getElementsByClassName(s.slice(1)):/^#[A-Za-z_][\w-]*$/.test(s)?s.slice(1):null;if(L.size<400)L.set(s,f);}
+   if(f===undefined){f=/^\.[A-Za-z_][\w-]*$/.test(s)?document.getElementsByClassName(s.slice(1)):/^#[A-Za-z_][\w-]*$/.test(s)?s.slice(1):parca(s);if(L.size<400)L.set(s,f);}
+   if(Array.isArray(f)){let b=null;for(let i=0;i<f.length;i++){const e=typeof f[i]==='string'?this.getElementById(f[i]):f[i][0];if(e&&e!==b){if(b)return q.apply(this,arguments);b=e;}}return b;}
    return f===null?q.apply(this,arguments):typeof f==='string'?this.getElementById(f):f[0]||null;};}
  {const _b=brazier;brazier=function(z,x,y,c){if(z&&z.kind==='dungeon'&&z.grid&&cellAt(z,Math.floor(x),Math.floor(y))===2){let b=1e9,X=x,Y=y;const i=Math.floor(x),j=Math.floor(y);
    for(let a=-9;a<10;a++)for(let e=-9;e<10;e++){if(cellAt(z,i+a,j+e)!==0||cellAt(z,i+a+1,j+e)===2||cellAt(z,i+a-1,j+e)===2||cellAt(z,i+a,j+e+1)===2||cellAt(z,i+a,j+e-1)===2)continue;const d=a*a+e*e;if(d<b){b=d;X=i+a+.5;Y=j+e+.5;}}
@@ -99497,7 +99500,7 @@ const SEFER1070=(()=>{
   reset();
   if(!active())return prior.apply(this,arguments);
   if(REH96.owner!==P){rehClear96();REH96.owner=P;REH96.voiced.clear();REH96.tour=-1;}
-  if(PANEL||BOON_OPEN||document.hidden||DLG.on||MAP114.on||document.querySelector('.modal,#kmWellLoad297:not([hidden]),#w4intro.on')){
+  if(PANEL||BOON_OPEN||document.hidden||DLG.on||MAP114.on||document.querySelector('.modal')||document.getElementById('kmWellLoad297')?.hidden===false||document.getElementById('w4intro')?.classList.contains('on')){
    rehShow96(false);return;
   }
   REH96.on=true;
@@ -100017,6 +100020,22 @@ void main(){
 })();
 /* 744 bunu çizim anında çağırır */
 function kutsalSimge1074(it,sil){return KUTSAL1074?KUTSAL1074.simge(it,sil):null;}
+
+/* KANCA1080 · V8-02 · Kanca göçü, ikinci parti: 13 killEnemy sarmalayıcısı tek 'kill' olayına taşındı. Gövdeler aynıdır.
+ Tek fark (261 ile aynı kural): dinleyici yalnız düşman o çağrıda gerçekten öldüyse çalışır. Öncelik 90: 261'dekilerden sonra, yeni dinleyicilerden önce. */
+/* 18_km2.js:133 */ON.add('kill',e=>{if(e.boss&&BREP.e===e)BREP.e=null;},90,'km2-cagri');
+/* 18_km2.js:212 */ON.add('kill',e=>{if(e.rar>=2)fateProg('elit');if(e.boss)fateProg('patron');},90,'km2-kader');
+/* 18_km2.js:232 */ON.add('kill',e=>{if(!inDungeon()||guestNet())return;if(e.rar>=2&&chance(.35)){X3();P.seeds=(P.seeds||0)+1;if(P.seeds%5===0)msg(`❦ Kül Tohumu: ${P.seeds}`);}},90,'km2-tohum');
+/* 52_sefer.js:21 */ON.add('kill',e=>{if(SFR&&Z===SFR.z&&!e.summon)SFR.kills++;},90,'sefer52');
+/* 14_more.js:113 */ON.add('kill',e=>{if(inDungeon()&&!e.summon&&Z.clrK!=null)Z.clrK++;champKill(e);},90,'more14');
+/* 99r_coop10.js:28 */ON.add('kill',e=>{if(e.br10)e.br10.kills++;},90,'coop10');
+/* 90_flow10.js:10 */ON.add('kill',e=>{if(inDungeon()){FLW10.kill=3.5;FLW10.last=performance.now();}},90,'flow10');
+/* 99zzz_content12.js:42 */ON.add('kill',e=>{if(Z&&Z.world&&!e.pvp)qgEvent10('wkill');},90,'content12');
+/* 45_town3.js:110 */ON.add('kill',e=>{if(e.summon||!inDungeon())return;K3qEvent('kill',e);if(e.mid)K3qEvent('mid');else if(e.boss&&Z.boss)K3qEvent('boss');},90,'town3');
+/* 84_regions2.js:21 */ON.add('kill',e=>{if(e.guard&&Z&&Z.kind==='dungeon'&&Z.floor===25)after(.8,petUnlock9);},90,'regions2');
+/* 99zzz_ic12.js:69 */ON.add('kill',e=>{if(e.t&&!e.pvp){P.kills12=P.kills12||{};P.kills12[e.t]=(P.kills12[e.t]||0)+1;}},90,'ic12');
+/* 99zzzzzz_r5k8.js:35 */ON.add('kill',e=>{if(!e.summon&&!e.ally&&P&&Z&&Z.kind!=='town'&&!Z.train){const q=WQ14();q.k++;if(e.boss)q.b++;wqChk14();}},90,'r5k8');
+/* 99zzzzzzzzzzz_cmb25.js:71 */ON.add('kill',e=>{if(!(e.rar>=1||e.elite||e.boss)||!P.par25)return;for(const k in P.par25.g)if(P.par25.g[k])P.par25.gx[k]=(P.par25.gx[k]||0)+(e.boss?5:1);},90,'cmb25');
 
 })();
 </script>
