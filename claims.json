@@ -323,6 +323,19 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
+    },
+    "P45-07-LIFE": {
+      "agent": "dot",
+      "base": "a5c50aeddca8cf3f1e1c171bc726585519ccce93",
+      "branch": "dot/p45-07-life",
+      "id": "p45-07-life",
+      "paths": [
+        "src/js/x/95_studyo.js",
+        "src/js/x/128_ilkadim.js",
+        "src/js/x/699_panel_sira.js",
+        "tools/tests/p45_07_life.cjs",
+        "docs/qa/p45-07-life.md"
+      ]
     }
   },
   "version": 1
