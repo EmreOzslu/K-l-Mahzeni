@@ -67,6 +67,7 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
   scene.onBeforeRender=function(r,s,kam){const o=b.apply(this,arguments);if(!GIZ.length)try{topla(kam||camera);}catch(x){ac();gizle();S.on=false;if(!S.err){S.err=String(x.stack||x);console.warn('1011',x);}}return o;};
   scene.onAfterRender=function(){ac();return a.apply(this,arguments);};
   const _r=render;render=function(){try{return _r.apply(this,arguments);}finally{if(GIZ.length)ac();}};}
+ S.GR=GR;S.U=U;/* 1017 siluet gölgesi aynı kemik dokusunu okur */
  window.__km1011=v=>{if(v!=null)S.on=!!v;return{on:S.on,n:S.n,grup:S.grup,cizim:S.cizim,tek:S.tek,havuz:GR.size,mal:[...MAL.keys()],err:S.err};};
  return S;
 })();

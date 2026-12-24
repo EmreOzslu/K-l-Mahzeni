@@ -897,6 +897,10 @@
 | `x/1012_sade_sayfa.js` | 1012 · Dövüşte sayfa işi (V10-A2). Hasar sayısı WebGL'de çizilir (99zzz_perf12 drawDn12); 09_ui yine de her vuruşta sayfaya görünmez bir .dn ekleyip siliyordu. | 1 |
 | `x/1014_kare_bekcisi.js` | 1014 · Kare bekçisi: oyun hiçbir karede ekran kartını, sayfayı ya da saatini beklemez. | 3 |
 | `x/1015_saglik.js` | 1015 · Sağlık: bozulan kareyi oyuncu görmeden düzelten bekçi (V10-HATA). | 7 |
+| `x/1017_siluet.js` | 1017 · Siluet gölgesi (V10-GORSEL 1, 2, 5): kahramanın, düşmanın ve patronun kendi gövdesi, silahı ve pelerini en yakın iki ateşten yere yatar; | 15 |
+| `x/1018_temas.js` | 1018 · Eşyanın temas gölgesi (V10-GORSEL 5): yerde duran her şeyin (sandık dışında kalan fıçı, kitaplık, heykel, fener ayağı, moloz) dibine yumuşak koyuluk iner; eşya zeminde yüzmez. | 4 |
+| `x/1019_on_duvar.js` | 1019 · Ön duvar (V10-GORSEL 13): kameraya yakın duvarın üstü simsiyah bir banttı, çünkü duvarın tepesi bütün ateşlerden yukarıda kalır ve hiç ışık almaz. | 4 |
+| `x/1020_tur_malzeme.js` | 1020 · Tür malzemesi (V10-GORSEL 7): düşman gövdesi zeminle aynı kahverengiydi. 760'ın doku karosu zaten neyin ne olduğunu biliyor (kemik, et, demir, deri, kumaş, pul); | 3 |
 | `x/1030_deger.js` | 1030 · V10-B1 · Ganimetin değeri: efsanevi ve üstü eşya, düştüğü katın gelirine göre para eder ve sıradan nadirden belirgin güçlü düşer. | 2 |
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
