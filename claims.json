@@ -398,6 +398,27 @@
         "src/js/x/1050_cihaz_raporu.js",
         "tools/tests/p45_06_save_report.cjs"
       ]
+    },
+    "P45-06-ASSETS2": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-assets2-20261224",
+      "paths": [
+        "src/js/dunya/30_tex.js",
+        "tools/tests/p45_06_asset_rubble.cjs"
+      ]
+    },
+    "P45-06-GEOMETRY2": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-geometry2-20261224",
+      "paths": [
+        "src/js/x/499_kat_tasarimi.js",
+        "tools/tests/p45_06_geometry2.cjs",
+        "docs/qa/p45-06-geometry2.md"
+      ]
     }
   },
   "version": 1
