@@ -119,7 +119,7 @@ function rehTick96(){
  if((P.maxFloor||1)>1){if(REH96.on)rehEnd96();return;}
  if(P.lvl>2&&!REH96.on&&(P.kills||0)>0)return;
  if(Z!==TOWN&&!rehFirstFloor96(Z)){rehShow96(false);return;}
- if(PRO10.on||PRO10.intro||IN27.on||document.querySelector('#shipIntro176,#cin27,.modal,#gate27,#kmnew,#s1intro,#dly5,#w4intro')||PANEL||(DLG.on&&!dlgPassive146())||BOON_OPEN){
+ if(PRO10.on||PRO10.intro||IN27.on||(typeof var1081==='function'?var1081:s=>document.querySelector(s))('#shipIntro176,#cin27,.modal,#gate27,#kmnew,#s1intro,#dly5,#w4intro')||PANEL||(DLG.on&&!dlgPassive146())||BOON_OPEN){
   rehShow96(false);return;
  }
  REH96.on=true;

@@ -372,9 +372,11 @@ function well21(z,S,W,Mt,Gl){const cx=K21.cx,cz=K21.cz,M=mats21();
 
  }
 /* ---------- yerleştirme ---------- */
-function matchIt21(it,spec){const[k,re]=spec.split(':^');
- if(spec.startsWith('npc:'))return it.kind==='npc'&&it.npc===spec.slice(4);
- if(re!=null)return it.kind===k&&new RegExp('^'+re).test(it.label||'');
+/* tarif bir kez çözülür: her 2,5 sn'de ~40 tarif × ~90 etkileşim için yeniden bölünüp düzenli ifade kuruluyordu */
+const SP21=new Map();function spec21(s){let q=SP21.get(s);if(!q){const[k,re]=s.split(':^');q={k,npc:s.startsWith('npc:')?s.slice(4):null,re:re!=null?new RegExp('^'+re):null};SP21.set(s,q);}return q;}
+function matchIt21(it,spec){const q=spec21(spec);
+ if(q.npc!=null)return it.kind==='npc'&&it.npc===q.npc;
+ if(q.re)return it.kind===q.k&&q.re.test(it.label||'');
  if(spec==='portal')return it.kind==='portal'&&it.pk==='back';return it.kind===spec;}
 function findIt21(z,spec){for(const it of z.inter)if(!it.k21t&&matchIt21(it,spec))return it;return null;}
 function rigAt21(z,x,zz,r){let best=null,bd=r||.35;for(const a of z.anim){if(a.t!=='npc'||!a.r||!a.r.root)continue;const p=a.r.root.position;const d=Math.hypot(p.x-x,p.z-zz);if(d<bd){bd=d;best=a.r;}}return best;}
@@ -527,7 +529,7 @@ function cageTick21(dt){if(Z!==TOWN){if(K21.desc){K21.desc=null;}return;}const c
 /* atlatma: iniş sırasında dokun/tuş → hızlandır */
 addEventListener('pointerdown',()=>{if(K21.desc&&K21.desc.t>.15)K21.desc.t=Math.max(K21.desc.t,K21.desc.dur-.1);},{passive:true});
 addEventListener('keydown',()=>{if(K21.desc&&K21.desc.t>.15)K21.desc.t=Math.max(K21.desc.t,K21.desc.dur-.1);});
-XTICK.push(dt=>{if(!K21.on||MODE!=='play')return;if(Z===TOWN){if(!Z.k21)relocPass21(Z);K21.pt+=dt;if(K21.pt>(K21.pass>0?1:2.5)){K21.pt=0;if(K21.pass>0)K21.pass--;const full=K21.full>0;if(full)K21.full--;try{relocate21(Z,full);}catch(_){}}
+XTICK.push(dt=>{if(!K21.on||MODE!=='play')return;if(Z===TOWN){if(!Z.k21)relocPass21(Z);K21.pt+=dt;if(K21.pt>(K21.pass>0?1:2.5)&&nobet1081()){K21.pt=0;if(K21.pass>0)K21.pass--;const full=K21.full>0;if(full)K21.full--;try{relocate21(Z,full);}catch(_){}}
  fadeTick21(dt);keeperTick21(dt);cageTick21(dt);if(K21.ember)K21.ember.material.opacity=.7+Math.sin(performance.now()/300)*.15;}
  else if(K21.desc)K21.desc=null;});
 /* ---------- açılışta kurulmuş kaleyi yerinde dönüştür (kale 10_main açılışında, bu modülden önce kurulur; town3'ün w6Rebuild kalıbı) ---------- */

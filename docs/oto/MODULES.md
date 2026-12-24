@@ -315,7 +315,7 @@
 | `x/82_ortam.js` | x82 · Ortam etkileşimi + kurulum→sonuç becerileri + Hades tarzı ruh kartları | 3 |
 | `x/83_vitrin.js` | x83 · Demirci önce→sonra (tasarım: "Demirci Ocağı") | 1 |
 | `x/95_studyo.js` | DV95 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) | 55 |
-| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 10 |
+| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 11 |
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
 | `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 24 |
@@ -934,3 +934,5 @@
 | `x/1079d_verdra.js` | 1079d · Kök Ana Verdra. Geyik kafatası giymiş kök yığını: yosunlu dallanan boynuz, kök kaburgaların arasında atan tohum yürek, yere değen pençeler. | 8 |
 | `x/1079e_kethra.js` | 1079e · Demirci Ana Kethra. Kendini ocağa çeviren usta: zırhın içi kor, sırtında perçinli kazan ve iki baca, elinde yüzü erimiş örs çekiç. | 10 |
 | `x/1079f_aurel.js` | 1079f · Kül Piskoposu Aurel. Katedralin kendisini giyer: sırtında yelpaze gibi açılan org boruları, elinde fener kulesi biçimli asa, kafasında demir kaburgalı uzun başlık. | 9 |
+| `x/1080_soguk_gece.js` | 1080 · Soğuk gece: Kül Kalesi'nin ikinci renk dili (öneri 86). Süzgeç değildir, ekranın tamamını boyamaz: gölge, ıslak taş ve uzaklık lacivert-turkuaza iner, | 2 |
+| `x/1081_nobet.js` | 1081 · Tarama nöbeti: sahneyi baştan sona gezen dönemsel işler (fix16 görünürlük, kale21 yerleşim, 671 malzeme, 674 ısıtma, 678 geç sis) kendi saatleriyle | 1 |

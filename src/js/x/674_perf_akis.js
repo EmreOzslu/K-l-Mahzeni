@@ -143,7 +143,7 @@ if(!P674.off){
  XTICK.push(()=>{if(!Z||!Z.enemies)return;const t=performance.now();
   try{if(P674.z!==Z){P674.z=Z;P674.gor.clear();P674.bekle=3;P674.yeni=90;P674.t=t+500;return;}
    if(P674.bekle>0){if(--P674.bekle===0){tut674();efekt674();isit674(24);tut674();}return;}/* yükleme perdesi arkasında, girişten 3 kare sonra */
-   if(t<P674.t)return;P674.t=t+500;tut674();isit674(1);}catch(e){P674.err=String(e);}});}
+   if(t<P674.t||!nobet1081())return;P674.t=t+500;tut674();isit674(1);}catch(e){P674.err=String(e);}});}
 /* 6 · 63 tabanı (Emre: oyun 63'ün altına düşmesin). Ekran 63 Hz'den hızlıysa kare hızı asla 60'a sabitlenmez; düşen şey 3B tamponun çözünürlüğüdür (arayüz tam çözünürlükte kalır).
    Eskiden: 90/120/144 Hz ekranda ilk zorlanmada hedef 60'a iniyordu; Ultra'da çözünürlük kilidi (138) GPU yetişmese de hiç inmiyordu; yönetici ancak 56,5 altında uyanıyordu.
    60 Hz ekranda fiziksel sınır 60'tır: orada taban 58,5. Pil tasarrufu, TV ve SET.taban63=false dışarıda. */

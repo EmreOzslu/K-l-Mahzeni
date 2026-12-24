@@ -71,23 +71,23 @@ if(d678[3].x>0.){
 #endif
  for(int i=0;i<4;i++){mL+=l678(d678[16+i],d678[20+i].xyz,w6,K6);mL+=l678(d678[30+i],d678[34+i].xyz,w6,K6);}
  mL+=l678(vec4(d678[3].z-.38,d678[7].z+2.5,d678[3].w+.68,.72),vec3(1.,.56,.3),w6,K6);
- float eL=max(mL.x,max(mL.y,mL.z)),kL=1.-exp(-eL*2.1);
+ float eL=max(mL.x,max(mL.y,mL.z)),kL=1.-exp(-eL*2.1),kT=mix(kL,smoothstep(.26,.96,kL),d678[23].w);/* kT: ateş renginin erimi; 1080 soğuk gecede daralır */
  float Y=dot(c6,vec3(.2126,.7152,.0722));
  /* seçici doygunluk: sönük soğuk renk toprağa döner, parlak büyü ve sıcak renk kalır */
  float pr6=smoothstep(.22,.6,max(c6.x,max(c6.y,c6.z))),so=max(0.,c6.z-c6.x*.82)*(1.-pr6)*(1.-oz678);
  c6=vec3(c6.x+so*.16,c6.y+so*.05,c6.z-so*.6);
  float ye=max(0.,c6.y-max(c6.x,c6.z)*1.04)*(1.-smoothstep(.5,.95,max(c6.x,max(c6.y,c6.z))))*(1.-oz678);c6*=1.-min(.45,ye*3.5);c6.xy+=vec2(.18,-.62)*ye;
  c6=mix(vec3(Y),c6,mix(d678[5].w,1.,oz678));
- c6=mix(c6,Y*d678[4].xyz,(1.-smoothstep(.02,.34,Y))*d678[4].w*(1.-.55*kL)*(1.-.7*oz678));
+ c6=mix(c6,Y*d678[4].xyz,(1.-smoothstep(.02,.34,Y))*d678[4].w*(1.-mix(.55,1.,d678[23].w)*kT)*(1.-.7*oz678));
  /* alev rengi: gerçek ateş gibi sönerken kızarır. Dibinde yumuşak şeftali, kenarında kor kırmızısı; parlaklık eklemez */
  vec3 at=mix(vec3(1.3,.8,.5),d678[5].xyz*vec3(1.13,.95,.76),smoothstep(.15,.9,kL))*mix(vec3(1.),mL/max(eL,.001)+.35,.14);
  /* figür/zemin: kahraman 1, düşman b678, sandık ve sunak vb. e6 */
  float bh=(1.-smoothstep(.45,.8,hd))*smoothstep(.1,.35,hy)*(1.-smoothstep(2.1,2.6,hy)),e6=0.;
  if(hy>.12&&hy<2.4)for(int i=0;i<2;i++){vec4 E=d678[38+i];if(E.w>0.)e6=max(e6,(1.-smoothstep(E.z*.7,E.z,distance(w6.xz,E.xy)))*E.w);}
  float fg=max(max(bh,b678),e6*.7);
- c6*=mix(vec3(1.),at,smoothstep(0.,.3,kL)*(1.-.35*pr6)*(1.-.45*fg));
+ c6*=mix(vec3(1.),at,smoothstep(0.,.3,kT)*(1.-.35*pr6)*(1.-.45*fg));
  /* ateş ışığı değdiği yüzeyi kendi rengine boyar: yosun ve mavi taş fener dibinde sarı-yeşil kalmaz */
- {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(c6,q*mix(vec3(2.05,.73,.27),vec3(1.7,.85,.4),kL),smoothstep(.04,.55,kL)*.74*(1.-.6*fg)*(1.-.35*pr6)*(1.-.6*oz678));}
+ {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(c6,q*mix(vec3(2.05,.73,.27),vec3(1.7,.85,.4),kL),smoothstep(.04,.55,kT)*.74*(1.-.6*fg)*(1.-.35*pr6)*(1.-.6*oz678));}
  /* loşluk: ışıkta ölçülü kontrast, gölgede ayrıntı; bedenler karanlıkta zeminden bir basamak açık kalır */
  c6*=mix(mix(d678[21].w,.8,fg*.75),1.,kL)*pow(clamp(Y,.004,.9)*5.2,mix(.16,.3,kL));
  c6*=mix(vec3(1.),vec3(.5,.47,.44),smoothstep(5.,15.,hd)*d678[7].y*(1.-.75*kL)*(1.-.6*fg));
@@ -187,7 +187,8 @@ void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
  if(typeof arcFx==='function'){const _a=arcFx;arcFx=function(){const n=fxl.length,r=_a.apply(this,arguments),g=fxl.length>n&&fxl[fxl.length-1].mesh;if(on()&&g)g.traverse(o=>{if(o.isMesh&&o.geometry===FXG.arc&&!o.material.map){o.material.map=savTex();o.material.needsUpdate=true;}});return r;};}
  /* ortam: sis, fon, gök ve ay ışığı bölge verisinde lacivert; kaynağı değiştikçe bir kez toprak rengine çekilir, kapanınca geri verilir */
  const OR=[['s',scene.fog.color],['f',scene.background],['h',hemi.color],['d',dirL.color]].map(([k,c])=>({c,r:-1,g:-1,b:-1,o:new THREE.Color()}));
- function ton(c,e){const y=c.r*.3+c.g*.55+c.b*.15;c.r+=(y*1.07-c.r)*e;c.g+=(y*.985-c.g)*e;c.b+=(y*.9-c.b)*e;}
+ const TN=[1.07,.985,.9];/* 1080 kasabada değiştirir */
+ function ton(c,e){const y=c.r*.3+c.g*.55+c.b*.15;c.r+=(y*TN[0]-c.r)*e;c.g+=(y*TN[1]-c.g)*e;c.b+=(y*TN[2]-c.b)*e;}
  function ortam(ac){const pr=S.pr;for(const q of OR){const c=q.c;
   if(!ac){if(q.r>=0&&c.r===q.r&&c.g===q.g&&c.b===q.b)c.copy(q.o);q.r=-1;continue;}
   if(c.r===q.r&&c.g===q.g&&c.b===q.b)continue;q.o.copy(c);ton(c,pr.e);q.r=c.r;q.g=c.g;q.b=c.b;}}
@@ -235,7 +236,7 @@ S.son=2.5;buyuk();
    if(!S.pr){S.scan-=dt;if(S.scan>0)return;gir(Z);S.scan=0;}
    S.g.visible=true;S.hava.visible=!(Z.kind==='town'&&typeof INTER!=='undefined'&&INTER&&INTER.on);
    if(S.ent&&!yuk()){S.ent=0;if(!SET.nf12&&!KOR182.reduce.matches)cam.zoom=.62;dalga(P.x,P.z,S.pr.b,.6,18,1.6);}
-   if(S.son>0&&(S.son-=dt)<=0)buyuk();/* geç eklenen sis katmanları */
+   if(S.son>0&&(S.son-=dt)<=0){if(nobet1081())buyuk();else S.son=.001;}/* geç eklenen sis katmanları */
    S.t+=dt;S.scan-=dt;if(S.scan<=0){S.scan=.25;tara(Z);}
    const y=typeof gY10==='function'?gY10(P.x,P.z):0;
    v4(3,S.imp.some(dal)?2:1,S.t,P.x,P.z);D[30]=y;
@@ -251,5 +252,5 @@ S.son=2.5;buyuk();
  });
  /* kamera çizim anında kesinleşir */
  const obr=scene.onBeforeRender;scene.onBeforeRender=function(r,s,c){obr.apply(this,arguments);if(D[12]>0&&S.pr)ortam(true);const e=c.matrixWorld.elements;for(let i=0;i<3;i++)v4(i,e[i],e[4+i],e[8+i],e[12+i]);};
- return {on,S,D,PR,profil,dalga,gir};
+ return {on,S,D,PR,TN,ortam,profil,dalga,gir};
 })();

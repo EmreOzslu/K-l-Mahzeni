@@ -144,7 +144,7 @@ function alan671(z){const o=G671.ao.value;if(z.kind!=='dungeon'||!z.grid||!z.W){
  if(G671.al.value&&G671.al.value!==G671.bos)G671.al.value.dispose();G671.al.value=t;o.set(1/W,1/H,1,typeof CEHRE678!=='undefined'?Math.max(0,['mahzen','bahce','buz','kor','bosluk'].findIndex(k=>CEHRE678.PR[k]===CEHRE678.profil(z))):0);}
 XTICK.push(dt=>{if(!Z||!Z.group||!on671())return;const z=Z;if(G671.z!==z){G671.z=z;G671.scan=3;G671.t=0;G671.win=null;}
  G671.t-=dt;if(G671.t>0)return;G671.t=.4;
- try{ton671(z);if(G671.scan===3)alan671(z);if(G671.scan>0){G671.scan--;tara671(z);bosluk671(z);}
+ try{ton671(z);if(G671.scan===3)alan671(z);if(G671.scan>0&&nobet1081()){G671.scan--;tara671(z);bosluk671(z);}
   /* 71 sürü çizimi düşman parçalarını kendi malzeme kopyasıyla örnekler */for(const m of scene.children)if(m.isMesh&&m.name==='suru71'&&!G671.seen.has(m.material))yama671(m.material,'dusman');
   const L=z.enemies;if(L&&P){let n=0;for(const e of L)if(!e.g671&&!e.dead&&e.rig){dusman671(e);if(++n>9)break;}}
   if(z.kind==='town')pencere671();}catch(e){if(!G671.err){G671.err=1;console.warn('g671',e);}}});
