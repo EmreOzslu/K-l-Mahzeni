@@ -29,3 +29,13 @@ Main veya canlı web/APK değiştirilmedi. Fiziksel cihaz performansı ölçülm
 | Parti C7 durum eşitleme | 3 | 0 | [733 eşitleme](p45-05b-party-sync.md): değişmeyen gate JSON120→1, state nesnesi120→2, sandık önceliğinde guard taraması8040→0, reaksiyon imzası100→3. Paket sırası, seq, geç katılma, sahip ölümü ve bozuk şekil fallback aynı. |
 
 İlk dalga 27 + ikinci dalga 18 = **45 ölçümlü optimizasyon**. İlk dalga 4 + ikinci dalga 2 = **6 ayrı güvenilirlik düzeltmesi**. Toplam 51 aday müdahale; yavaşlayan wallDist uygulaması ve korumalı pakette zaten var olan GLB matrix geçişi yeni madde sayılmadı. Açık kalan birleşik gate varsa yayın durur.
+## Birleşik adayın gerçek doğrulaması
+
+- 882 modül / 407 dış ses, 409 bağlı ses ile `tools/build.py --verify` geçti; x72 kaynağını içeren varlık atölyesi HTML'i de üretildi. **62/62 kritik host** kaynak kapısı geçti.
+- Korumalı paket gerçek assembler ile compact 10.212.188 → 9.151.262 karakter, 1507 izinli varlık. iPhone ve masaüstü Chromium emülasyonu: 16 scoped GET, sıfır yazma, giriş kapsamı doğru, karakter oluşturma paneli açıldı.
+- C7 final: 2 ayrı yerel tarayıcı bağlamı, 2/5/12 kat, üç yeniden bağlanma, su/kapı/reaksiyon, sıfır eşleşme hatası. Gerçek netSnap→serialize→netRecv→puppetStep: 96 adım, 47 ortak gerçek düşman, wire+state checksum `17eb720cd8ef6105d00ac26831762202831eed4488168be019bdef8773a566b8` iki sürümde aynı, kalıcı veri yok.
+- Gerçek yüklenmiş orman generator: 10 seed 36.100 hücrelik grid/road/seen ve 577.600 Float64 baytı aynı; 1.880 RNG çağrısı aynı, 0 page error; birleşik ×8 sıcak medyan 28,7 → 22,9 ms.
+- iPad emülasyonu gerçek WEBGL bağlam kaybı: kayıp sırasında onarım taraması 2→0; dönüşte iki sürüm de 2 tarama, aynı hero durumu [3,3,1,0,60], GL0 ve sayfa hatası0. Gerçek web TR/EN, APK bridge/bridge olmayan emülasyonlar: erken pointer engeli doğru, Enter/Space ve odak doğru.
+- V10 sağlık botu mobil5: 138 eylem, 30/30 düşman, uzayan üçgen yok, kalite en alta→en üste 5.247 ms, panel arkası [1,block,1], pageerror yok, PASS. PC8 ilk birleşik çalıştırmada 130 eylem; kalite 5.723 ms, 30/30 düşman, uzama/oyun eylem hatası yok. Panel görüntüsü [1,block,1] oluştu, ancak kapanış sonrası 300 ms katı kontrol kırmızı. Aynı Chrome ve sahnede baseline/aday tekrar ölçümü gerekli.
+- Floor55 orta kalite gerçek seed7, baseline ve aday: 7 oda, iki model dosyası HTTP200, 7553 verteks/45000 indeks, sıfır uyarı ve pageerror.
+- Ana dal 2c879a29 için build/web/APK/sağlık CI geçti; açık demo version.json exact 2c879a29 ve request/ready 200 ready. Bu 51 değişikliğin kendisi **yayınlanmadı**.
