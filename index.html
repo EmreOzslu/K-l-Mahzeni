@@ -98947,7 +98947,7 @@ const MALISIK1022=(()=>{
  const BLOK=v=>`#ifdef B678
 if(d678[3].x>0.&&u22.x>0.){float s22=0.,e22=20.,m22=0.,y22=1.;/* vurgu gücü, keskinlik, metal, emme */
 ${v?` if(m20==7.||m20==8.){s22=8.*mix(.35,1.,y20);e22=27.;m22=1.;y22=.62;}else if(m20==10.){s22=5.;e22=26.;y22=.72;}else if(m20==3.||m20==14.){float c=smoothstep(.45,.75,n678(vUv*vec2(70.,16.)));s22=4.5*c;e22=17.;y22=.84;}
- else if(m20==9.){s22=.7;e22=7.;y22=.74;}else if(m20==2.){s22=.8;e22=9.;}else if(m20==4.||m20==13.)y22=.40;else if(m20>=0.)y22=.55;`:` float r=clamp(roughnessFactor,0.,1.);m22=smoothstep(.10,.45,metalnessFactor);s22=mix(.8*(1.-r),7.,m22);e22=mix(7.,mix(44.,22.,r),m22);y22=mix(mix(1.,.78,smoothstep(.6,.95,r)),.72,m22);`}
+ else if(m20==9.){s22=.7;e22=7.;y22=.74;}else if(m20==2.){s22=.8;e22=9.;}else if(m20==4.||m20==13.)y22=.40;else if(m20==5.||m20==6.||m20==12.){s22=.4;e22=8.;y22=.95;}/* kabuk, taş, kor kumaş değildir */else if(m20>=0.)y22=.55;`:` float r=clamp(roughnessFactor,0.,1.);m22=smoothstep(.10,.45,metalnessFactor);s22=mix(.8*(1.-r),7.,m22);e22=mix(7.,mix(44.,22.,r),m22);y22=mix(mix(1.,.78,smoothstep(.6,.95,r)),.72,m22);`}
  vec3 v22=-vViewPosition,V22=normalize(vViewPosition),w22=vec3(dot(d678[0].xyz,v22)+d678[0].w,dot(d678[1].xyz,v22)+d678[1].w,dot(d678[2].xyz,v22)+d678[2].w),k22=vec3(0.);
  if(s22>.02){for(int i=-1;i<${T};i++){vec4 l=i<0?vec4(d678[3].z+.8,d678[7].z+2.6,d678[3].w+1.4,.8):i<4?d678[16+i]:d678[26+i];if(l.w<=0.)continue;vec3 q=l.xyz-w22;q.y+=.9;float d=dot(q,q),b=1.-d/144.;if(b<=0.)continue;
    vec3 L=normalize(q.x*d678[0].xyz+q.y*d678[1].xyz+q.z*d678[2].xyz),H=normalize(L+V22);float n=max(0.,dot(normal,H));k22+=(i<0?vec3(1.,.80,.56):i<4?d678[20+i].xyz:d678[30+i].xyz)*(pow(n,e22)*l.w*b*b/(.8+d*.12));}
@@ -99036,6 +99036,44 @@ void main(){float ic=1.-smoothstep(R.z-1.4,R.z-.1,distance(w,R.xy));if(ic<.01)di
   U.A.value.set(S.fx,S.fz,S.dx,S.dz);U.B.value.set(S.len,0,S.op,S.t);U.K.value.set(S.tur,S.ph,0,y+.035);U.R.value.x=a.x;U.R.value.y=a.z;U.R.value.z=a.r;
  }catch(x){S.err=String(x&&x.stack||x);o.visible=false;console.warn('1023',x);}});
  window.__km1023=()=>({hal:S.hal,op:+S.op.toFixed(2),boy:+S.len.toFixed(1),tur:S.tur,faz:S.ph,n:S.n,err:S.err});
+ return S;
+})();
+
+/* 1024 · Mühür Sütunu gerçekten sütun: patronu koruyan "kulsutun" eski kutu golem gövdesiyle, neredeyse siyah (#2a2a34) çiziliyordu; ekranda biçimsiz kara leke gibiydi.
+   Artık 760'ın yontusu: basamaklı kaide, kırık tepeli dikilitaş, demir kuşak, yere çakılı zincirler, dört yüzünde turkuaz mühür ve rün. Tek ağ, tek çizim; yeni malzeme ve doku yok.
+   Yalnız görüntü: can, vuruş alanı ve yer aynı. Kapatma: ?c1024=0 */
+const SUTUN1024=(()=>{
+ const S={off:/[?&]c1024=0\b/.test(location.search)||typeof YONTU760==='undefined',n:0};if(S.off)return S;
+ const Y7=YONTU760,PI=Math.PI,ID='kulsutun',RUN=[0x00d8b8,0x10ffe0];
+ Y7.tarif([ID],{sk:{hy:.62,ox:.52,oy:.66,hd:.86,ua:.38,fa:.40,lx:.19,th:.30},ayak:.72,durus:{},yap(Y){
+  /* köşe alfası 1.02: yalnız bu gövdenin imi (ötekiler en çok 1; opak malzemede görünmez), aşağıda okunur */Y.sey(1.02);Y.k('body').m('tas',0x6f675b,0xb9ac93);
+  /* kaide */Y.kutu(0,.07,0,.50,.07,.50,{ry:.06});Y.kutu(0,.20,0,.40,.07,.40,{ry:-.03});Y.kutu(0,.32,0,.33,.06,.33,{ust:.9});
+  /* gövde: iki parça, üstteki hafif kaymış; arada çatlak */Y.kutu(0,.80,0,.255,.44,.255,{ust:.90,n:3});Y.kutu(.018,1.50,-.012,.222,.27,.222,{ust:.88,ry:.10,n:3});
+  /* kırık tepe */Y.kaya(.02,1.80,0,.17,.13,.17,{puruz:.35});Y.kaya(-.09,1.90,.05,.085,.14,.08,{rz:.25});Y.kaya(.11,1.86,-.05,.07,.10,.07,{rz:-.4});
+  /* dökülen taş */for(const[x,z,s]of[[.50,.34,.10],[-.52,.22,.085],[-.30,-.52,.11],[.36,-.50,.07],[.10,.58,.06]])Y.kaya(x,s*.5,z,s,s*.75,s,{az:1,ry:x*5});
+  /* demir kuşak ve halkalar */Y.m('demir',0x5d544a,0xb09a78,-.8);Y.kutu(0,1.225,0,.262,.045,.262);Y.kutu(0,.41,0,.285,.03,.285);
+  for(let i=0;i<4;i++){const a=PI/4+i*PI/2,c=Math.sin(a),s=Math.cos(a);Y.halka(c*.36,1.21,s*.36,.052,.014,{ry:a});Y.zincir([[c*.36,1.16,s*.36],[c*.47,.72,s*.47],[c*.66,.05,s*.66]],.034,{n:11});Y.boru([[c*.66,.16,s*.66],[c*.68,-.02,s*.68]],[.03,.018],{n:5,s:1});}
+  /* mühür: dört yüzde halka, içinde rün; aşağı akan çizik */
+  for(let i=0;i<4;i++){const a=i*PI/2,X=Math.cos(a),Z=-Math.sin(a),nx=Math.sin(a),nz=Math.cos(a),P=(u,y,d)=>[X*u+nx*d,y,Z*u+nz*d],R=(L,w)=>Y.boru(L,w,{n:4,s:L.length-1,tk:.6});
+   Y.m('lav',...RUN,5);Y.halka(...P(0,.90,.243),.135,.019,{ry:a,n:16,k:4});
+   R([P(0,1.00,.244),P(0,.66,.252)],.018);R([P(-.075,.95,.244),P(0,.88,.246),P(.075,.95,.244)],.016);R([P(-.06,.83,.247),P(.06,.83,.247)],.016);
+   R([P(0,.66,.252),P(-.04,.58,.255),P(.03,.51,.257),P(0,.46,.258)],.014);
+   R([P(-.05,1.60,.214),P(.05,1.50,.219),P(-.05,1.40,.222)],.017);R([P(0,1.68,.212),P(0,1.34,.224)],.013);}
+  Y.m('lav',...RUN,5);Y.top(.01,1.78,0,.10,.07,.10,{n:7,m:4,ton:1});
+ }});
+ const _ap=BESTIARY635.apply;BESTIARY635.apply=function(e,t){if((t===ID||e&&e.t===ID)&&Y7.ac()&&e&&e.rig){if(e.rig.p760===ID)return false;if(Y7.tak(e,ID)){S.n++;return true;}}return _ap.apply(this,arguments);};
+ /* 678 her gövdeyi toprak tonuna çeker, turkuaz griye dönerdi: rünün rengi (yalnız ışıma 5) o adımdan sonra geri verilir, yavaşça nefes alır */
+ const M=THREE.Material.prototype,_b=M.onBuild;
+ M.onBuild=function(o,p){_b.apply(this,arguments);if(!p||!p.skinning||!this.isMeshStandardMaterial||!this.customProgramCacheKey||String(this.customProgramCacheKey()).indexOf('yontu760')<0)return;/* vG760'ı 760'ın kendi kancası bundan sonra tanımlar */const f=p.fragmentShader;if(!f.includes('#include <encodings_fragment>'))return;
+  p.fragmentShader=f.replace('#include <encodings_fragment>',`if(vG760>4.5){float n24=.8;
+#ifdef B678
+ n24+=.2*sin(d678[3].y*1.7);
+#endif
+ gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.03,.72,.60)*n24,.88);}
+#ifdef USE_COLOR_ALPHA
+ else if(vColor.a>1.01)gl_FragColor.rgb+=(diffuseColor.rgb+.012)*vec3(.54,.66,.58)*(1.-smoothstep(.0,.10,dot(gl_FragColor.rgb,vec3(.3,.59,.11))));/* mührün ışığı taşa vurur: karanlık arenada da okunur, aydınlıkta payı yok */
+#endif
+#include <encodings_fragment>`);};
  return S;
 })();
 
