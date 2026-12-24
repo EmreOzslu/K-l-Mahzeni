@@ -18,3 +18,4 @@
 - 90_flow10: patron ölünce tehlike listesi döngünün ortasında boşaltılmaz, süresi bitirilir.
 - 688: portre ekrandaki boyuna yüksek kaliteyle indirilir (PC'de kırık parlak kenar).
 - `saglik1015.yml`: main'e her gönderimde bot telefon ve PC kipinde oynar. Android ve web yayın akışları başka oturumun kilidinde: bot kırmızı yanar, yayını kendisi durduramaz.
+- 971/860 `temizle`: uyarı listesi (`Z.tele`) kendi döngüsü içinden kısaltılmaz; uyarı susturulur, `after(0)` ile çıkar.

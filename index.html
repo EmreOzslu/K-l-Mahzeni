@@ -91536,7 +91536,7 @@ const UZUV860=(()=>{
   try{nz(.05,2300,.26,3,700);nz(.12,900,.2,1.4,240,'bandpass',.02);tone(150,.14,'triangle',.12,70);}catch(x){self.KH&&KH(x)}}
 
  /* ---------- kopuş ---------- */
- const temizle=e=>{if(!Z||!Z.tele)return;for(let i=Z.tele.length-1;i>=0;i--){const o=Z.tele[i];if(o.src!==e||o.own!=='e')continue;Z.tele.splice(i,1);if(o.g){if(o.g.parent)o.g.parent.remove(o.g);o.g.traverse(m=>{if(m.material&&m.material.dispose)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});}}};
+ const temizle=e=>{if(!Z||!Z.tele)return;/* uyarı döngüsünün içinden çağrılabilir: liste kare dışında kısalır (971 ile aynı) */const z=Z,L=z.tele.filter(o=>o.src===e&&o.own==='e'&&o.delay<1e9);if(L.length)after(0,()=>{z.tele=z.tele.filter(o=>!L.includes(o));});for(const o of L){o.delay=1e9;if(o.g){if(o.g.parent)o.g.parent.remove(o.g);o.g.traverse(m=>{if(m.material&&m.material.dispose)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});}}};
  function kopar(e,u){const U=e.uz860,r=e.rig,d=u.d;if(u.kop)return;u.kop=1;u.p=100;U.n++;U.a=null;S.n++;r.uz860=null;
   let q;try{q=silah(U.K,d);yer(e,d,0,V);
    ort(e);
