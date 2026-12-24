@@ -203,18 +203,6 @@
         "ops/cloudflare/account/warm-walk.mjs"
       ]
     },
-    "DOT-P45-05-GEOMETRY": {
-      "agent": "codex",
-      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
-      "branch": "dot/p45-05-geometry",
-      "id": "dot-p45-05-geometry-20261224",
-      "paths": [
-        "src/js/cekirdek/76_r1.js",
-        "tools/tests/p45_05_geometry.cjs",
-        "tools/tests/p45_05_geometry_web.py",
-        "docs/qa/p45-05-geometry.md"
-      ]
-    },
     "DOT-TARGET-HUD": {
       "agent": "codex",
       "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
@@ -334,66 +322,6 @@
         "tools/tests/game_esya424.py",
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
-      ]
-    },
-    "P45-05-CLOUD": {
-      "agent": "codex",
-      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
-      "branch": "dot/p45-05-cloud",
-      "id": "dot-p45-05-cloud-20261224",
-      "paths": [
-        "ops/cloudflare/account/client.mjs",
-        "ops/cloudflare/account/p45-05-client-checks.mjs",
-        "docs/qa/p45-05-cloud.md"
-      ]
-    },
-    "P45-05-COLLECTION": {
-      "agent": "codex",
-      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
-      "branch": "dot/p45-05-collection",
-      "id": "dot-p45-05-collection",
-      "paths": [
-        "src/js/x/958_ekipman_setleri.js",
-        "tools/tests/p45_05_collection.cjs",
-        "docs/qa/p45-05-collection.md"
-      ]
-    },
-    "P45-05-DIALOGUE": {
-      "agent": "codex",
-      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
-      "branch": "dot/p45-05-dialogue",
-      "id": "dot-p45-05-dialogue-20261224",
-      "paths": [
-        "src/js/arayuz/99zzz_i18n12.js",
-        "src/js/x/111_ceviri.js",
-        "src/js/x/233_npc_diyalog.js",
-        "tools/tests/p45_05_dialogue.cjs",
-        "tools/tests/p45_05_dialogue_web.py",
-        "docs/qa/p45-05-dialogue.md",
-        "src/js/x/738_ses_ve_dil.js"
-      ]
-    },
-    "P45-05-GEN": {
-      "agent": "codex",
-      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
-      "branch": "dot/p45-05-generation",
-      "id": "dot-p45-05-generation-20261224",
-      "paths": [
-        "src/js/dunya/24_layouts.js",
-        "tools/tests/p45_05_generation.cjs",
-        "docs/qa/p45-05-generation.md"
-      ]
-    },
-    "P45-05-PLATFORM": {
-      "agent": "codex",
-      "base": "29e11a0e7307778c747217311056cfbf50d454a1",
-      "branch": "dot/p45-05-platform",
-      "id": "dot-p45-05-platform-20261224",
-      "paths": [
-        "src/js/cekirdek/01_b_stil703.js",
-        "src/js/cekirdek/68_guard.js",
-        "tools/tests/p45_05_platform_web.py",
-        "docs/qa/p45-05-platform.md"
       ]
     },
     "V10-HATA": {
