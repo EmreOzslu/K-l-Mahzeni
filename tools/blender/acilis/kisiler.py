@@ -1,0 +1,38 @@
+"""Açılış sahnesinin kişileri. yas: -1 çocuk · 0 genç · 1 yaşlı; kas/kilo 0..1; yuz: MakeHuman hedefleri; ten/sac/goz: renk."""
+KISI = {
+ # --- mürettebat ---
+ 'sunniva': dict(g='female', yas=.38, kas=.60, kilo=.42, uzun=.66, boy=1.75, seed=11, ten=0xb08a72, sac=0x8a7a62, kas_renk=0x6a5a44, goz=0x5a7480, kizil=.75, kas_kal=.8, tri=10000, yara=((.030, -.018), (.046, -.055)), el=24,
+   yuz={'head/head-rectangular': .35, 'cheek/l-cheek-bones-incr': .55, 'chin/chin-prominent-incr': .3, 'nose/nose-hump-incr': .45, 'nose/nose-scale-vert-incr': .25, 'mouth/mouth-scale-horiz-incr': .3, 'mouth/mouth-upperlip-volume-decr': .4, 'cheek/l-cheek-inner-decr': .35}),
+ 'aslak': dict(yas=.42, kas=.78, kilo=.74, uzun=.78, boy=1.88, seed=12, ten=0xb0866c, sac=0x5a2c16, kas_renk=0x46200e, kas_kal=1.2, goz=0x54646a, kizil=.9, el=34, manset=1,
+   yuz={'head/head-square': .5, 'nose/nose-scale-horiz-incr': .5, 'nose/nose-volume-incr': .4, 'chin/chin-width-incr': .4, 'head/head-fat-incr': .25, 'eyes/l-eye-scale-decr': .3}),
+ 'skarde': dict(yas=.28, kas=.95, kilo=.55, uzun=.70, boy=1.81, seed=13, ten=0x9a6a4e, sac=0x241a14, goz=0x3a2c20, kizil=.5, kazik=1, kirli=.25, el=30, manset=1,
+   yuz={'head/head-square': .6, 'chin/chin-prominent-incr': .4, 'nose/nose-hump-incr': .7, 'nose/nose-point-down': .4, 'forehead/forehead-trans-forward': .4, 'cheek/l-cheek-bones-incr': .4}),
+ 'toke': dict(yas=.0, kas=.70, kilo=.40, uzun=.64, boy=1.79, seed=14, ten=0xba9076, sac=0xa08048, kas_renk=0x7a6238, goz=0x64828c, kizil=.8, kirli=.28, cil=1, el=36,
+   yuz={'head/head-oval': .4, 'nose/nose-scale-vert-incr': .3, 'ears/l-ear-scale-incr': .4, 'chin/chin-cleft-incr': .4}),
+ 'tyge': dict(yas=.18, kas=.85, kilo=.68, uzun=.45, boy=1.71, seed=15, ten=0x8a5c42, sac=0x1c1512, goz=0x2e2218, kizil=.4, kirli=.7, el=36, manset=1,
+   yuz={'head/head-round': .6, 'nose/nose-scale-horiz-incr': .6, 'mouth/mouth-lowerlip-volume-incr': .4, 'chin/chin-width-incr': .3, 'cheek/l-cheek-volume-incr': .4}),
+ 'einar': dict(yas=-.06, kas=.66, kilo=.22, uzun=.40, boy=1.67, seed=16, ten=0xa87a5c, sac=0x3a2416, goz=0x4a5a3a, kizil=.7, cil=1, el=38,
+   yuz={'head/head-triangular': .4, 'nose/nose-point-up': .4, 'ears/l-ear-scale-incr': .6, 'chin/chin-width-decr': .3}),
+ 'kandilci': dict(yas=.98, kas=.28, kilo=.32, uzun=.40, boy=1.65, seed=17, ten=0xb08c78, sac=0xb4aea2, goz=0x74868c, kizil=1., kas_kal=1.5, el=30,
+   yuz={'nose/nose-scale-vert-incr': .5, 'nose/nose-point-down': .5, 'ears/l-ear-scale-incr': .6, 'cheek/l-cheek-inner-decr': .6, 'head/head-age-incr': .5}),
+ 'mico': dict(yas=-.42, kas=.45, kilo=.36, uzun=.5, boy=1.50, seed=18, ten=0xb88c70, sac=0x6e4a2a, goz=0x4e6a70, kizil=.9, cil=1, el=24,
+   yuz={'ears/l-ear-scale-incr': .5, 'head/head-round': .3}),
+ # --- yolcular ---
+ 'jorunn': dict(g='female', yas=.10, kas=.74, kilo=.44, uzun=.66, boy=1.76, seed=21, ten=0xa87c62, sac=0x2c1a12, goz=0x4a5a42, kizil=.5, el=26, yara=((-.030, .040), (-.022, .010)),
+   yuz={'head/head-diamond': .4, 'cheek/l-cheek-bones-incr': .5, 'nose/nose-hump-incr': .3, 'chin/chin-width-incr': .2, 'mouth/mouth-lowerlip-volume-incr': .3}),
+ 'hroald': dict(yas=.35, kas=.90, kilo=.90, uzun=.85, boy=1.93, seed=22, ten=0x9c7058, sac=0x1e1613, goz=0x38302a, kizil=.7, kas_kal=1.4, el=26, manset=1,
+   yuz={'head/head-fat-incr': .4, 'nose/nose-volume-incr': .7, 'forehead/forehead-trans-forward': .4, 'chin/chin-width-incr': .5, 'eyes/l-eye-scale-decr': .35}),
+ 'vidar': dict(yas=.22, kas=.22, kilo=.20, uzun=.66, boy=1.77, seed=23, ten=0xbe9a84, sac=0x4a3220, goz=0x5c6c5a, kizil=.45, kirli=.18, el=18,
+   yuz={'head/head-oval': .6, 'nose/nose-scale-vert-incr': .5, 'nose/nose-scale-horiz-decr': .5, 'cheek/l-cheek-inner-decr': .5, 'chin/chin-width-decr': .3}),
+ 'ingrid': dict(g='female', yas=.62, kas=.62, kilo=.55, uzun=.50, boy=1.69, seed=24, ten=0xa88470, sac=0x8e8a84, goz=0x62707a, kizil=.8, el=26,
+   yuz={'head/head-square': .4, 'nose/nose-scale-horiz-incr': .3, 'chin/chin-prominent-incr': .3, 'mouth/mouth-angles-down': .4}),
+ # --- kale ---
+ 'stig': dict(yas=.06, kas=.80, kilo=.46, uzun=.80, boy=1.86, seed=31, ten=0xb0866c, sac=0x7a5a34, goz=0x5a7078, kizil=.7, kirli=.3, el=34,
+   yuz={'head/head-rectangular': .4, 'chin/chin-prominent-incr': .4, 'nose/nose-scale-vert-incr': .2}),
+ 'birger': dict(yas=.55, kas=.80, kilo=.80, uzun=.62, boy=1.80, seed=32, ten=0xa87a62, sac=0x6a625a, goz=0x4c565a, kizil=1., el=34,
+   yuz={'head/head-fat-incr': .4, 'nose/nose-volume-incr': .8, 'cheek/l-cheek-volume-incr': .4, 'eyes/l-eye-bag-incr': .5}),
+ 'oddvar': dict(yas=.70, kas=.30, kilo=.34, uzun=.55, boy=1.72, seed=33, ten=0xbc9a86, sac=0x9a948a, goz=0x5e6e74, kizil=.5, el=16, tri=10500,
+   yuz={'head/head-oval': .4, 'nose/nose-hump-incr': .6, 'nose/nose-scale-vert-incr': .4, 'nose/nose-scale-horiz-decr': .4, 'cheek/l-cheek-inner-decr': .7, 'mouth/mouth-upperlip-volume-decr': .5, 'forehead/forehead-scale-vert-incr': .3}),
+ 'thyra': dict(g='female', yas=.13, kas=.52, kilo=.40, uzun=.68, boy=1.73, seed=41, ten=0xb68c74, sac=0x5a2c18, kas_renk=0x4a2616, goz=0x4c7a78, kizil=.55, kas_kal=.72, cil=1, tri=15000, res=2048, el=18, dudak=0x96483e,
+   yuz={'head/head-oval': .45, 'cheek/l-cheek-bones-incr': .40, 'cheek/l-cheek-inner-decr': .22, 'chin/chin-width-decr': .15, 'chin/chin-prominent-incr': .15, 'nose/nose-scale-horiz-decr': .25, 'nose/nose-hump-incr': .16, 'eyes/l-eye-scale-incr': .22, 'mouth/mouth-lowerlip-volume-incr': .25, 'eyes/l-eye-corner2-up': .2}),
+}
