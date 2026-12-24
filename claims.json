@@ -369,6 +369,30 @@
         "tools/tests/p45_05b_geometry.cjs",
         "docs/qa/p45-05b-geometry.md"
       ]
+    },
+    "P45-05B-LIFE": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-life-20261224",
+      "paths": [
+        "src/js/x/153_ipad.js",
+        "tools/tests/p45_05b_life.cjs",
+        "docs/qa/p45-05b-life.md"
+      ]
+    },
+    "P45-05B-NETWORK": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-network-20261224",
+      "paths": [
+        "src/js/ag/12_net.js",
+        "src/js/ag/12c_party.js",
+        "src/js/ag/99zzzzzzzzzz_net18.js",
+        "tools/tests/p45_05b_net.cjs",
+        "docs/qa/p45-05b-net.md"
+      ]
     }
   },
   "version": 1
