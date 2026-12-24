@@ -434,6 +434,17 @@
         "src/js/dunya/99zzz_tex12.js",
         "tools/tests/p45_05b_tex.cjs"
       ]
+    },
+    "P45-05B-DATA2": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-data2-20261224",
+      "paths": [
+        "src/js/x/541_esya_ikonlari.js",
+        "tools/tests/p45_05b_icon_data.cjs",
+        "docs/qa/p45-05b-icon-data.md"
+      ]
     }
   },
   "version": 1
