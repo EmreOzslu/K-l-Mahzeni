@@ -98,13 +98,14 @@ function yerIsik1081(F){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/
 /* liman suyu: koyu, küllü; rıhtım fenerleri suda uzar */
 function su1081(F){const R=F.filter(f=>f[2]>74&&f[2]<83).slice(0,10);while(R.length<10)R.push([0,-9,0,0]);const g=new THREE.PlaneGeometry(320,260,1,1);g.rotateX(-Math.PI/2);g.translate(212,-1.15,82.6+130);
  const e=new THREE.PlaneGeometry(320,120);e.rotateX(-Math.PI/2);e.translate(264,-1.15,82.6-60);const n=x=>x.toNonIndexed(),a=n(g),b=n(e),q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([...a.attributes.position.array,...b.attributes.position.array],3));
- const m=new THREE.ShaderMaterial({uniforms:{t:{value:0},uG:KENT1081.U.uG,F:{value:R.map(f=>new THREE.Vector4(f[0],f[1]+2.3,f[2],f[3]))},sis:{value:new THREE.Color(0x0c0c10)},sa:{value:28},sb:{value:49},gem:{value:new THREE.Vector4(0,0,0,0)}},
+ const m=new THREE.ShaderMaterial({uniforms:{t:{value:0},uG:KENT1081.U.uG,F:{value:R.map(f=>new THREE.Vector4(f[0],f[1]+2.3,f[2],f[3]))},sis:{value:new THREE.Color(0x0c0c10)},sa:{value:28},sb:{value:49},gem:{value:new THREE.Vector4(0,0,0,0)},gun:{value:new THREE.Vector4(0,1,0,0)}},
   vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader:`uniform float t,uG,sa,sb;uniform vec4 F[10];uniform vec3 sis;uniform vec4 gem;varying vec3 P;float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  fragmentShader:`uniform float t,uG,sa,sb;uniform vec4 F[10];uniform vec3 sis;uniform vec4 gem,gun;varying vec3 P;float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
   float y(vec2 p){p.y*=1.7;return n(p*.8+vec2(t*.23,t*.11))*.42+n(p*2.1-vec2(t*.41,-t*.29))*.30+n(p*5.3+vec2(-t*.7,t*.6))*.18+n(p*11.+vec2(t*.9,t*.8))*.10;}
   void main(){vec2 p=P.xz;float e=.07,a=y(p),dx=y(p+vec2(e,0.))-a,dz=y(p+vec2(0.,e))-a;vec3 N=normalize(vec3(-dx*.62,e*3.4,-dz*.62)),V=normalize(cameraPosition-P);float fr=.03+.97*pow(1.-max(dot(N,V),0.),5.);vec3 Rr=reflect(-V,N);
    vec3 c=mix(vec3(.006,.020,.025),vec3(.016,.046,.052),a);c+=vec3(.10,.17,.19)*fr*(.6+.8*smoothstep(-.2,.6,Rr.x));
-   for(int i=0;i<10;i++){vec3 L=F[i].xyz-P;float d=length(L);c+=vec3(1.,.50,.18)*F[i].w*uG*(pow(max(dot(Rr,L/d),0.),60.)*.17/(d*.35+1.)+.0045/(d*d*.12+1.));}
+   if(gun.w>0.){float gk=max(dot(normalize(vec3(Rr.x,Rr.y*.45,Rr.z)),gun.xyz),0.);c+=vec3(1.,.42,.16)*gun.w*fr*(pow(gk,9.)*.30+pow(gk,60.)*1.5);c+=vec3(.05,.085,.10)*gun.w*fr;}
+   for(int i=0;i<10;i++){vec3 L=F[i].xyz-P;float d=length(L);c+=vec3(1.,.50,.18)*F[i].w*uG*(pow(max(dot(Rr,L/d),0.),60.)*.075/(d*.35+1.)+.0045/(d*d*.12+1.));}
    float ky=min(abs(p.y-82.7)+step(p.x,56.)*9.,abs(p.x-56.)+step(p.y,82.7)*9.);float kp=smoothstep(.55,.0,ky-.25*a)*smoothstep(.42,.62,n(p*2.2+t*.15));if(gem.w>0.){vec2 q=(p-gem.xy)/vec2(12.7,3.45);float g=length(q);kp=max(kp,smoothstep(.20,.0,abs(g-1.03-.10*a))*smoothstep(.40,.62,n(p*1.7-vec2(t*.4*gem.z,t*.1)))*.8);}
    c=mix(c,vec3(.16,.20,.20),kp*.55);float D=length(cameraPosition-P);c=mix(c,sis,smoothstep(sa,sb,D));gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
@@ -129,7 +130,9 @@ function su1081(F){const R=F.filter(f=>f[2]>74&&f[2]<83).slice(0,10);while(R.len
  for(const o of z.group.children.slice()){const u=o.userData||{},g=o.geometry;if(!o.isMesh||o.isInstancedMesh)continue;if(u.hr1081){z.group.remove(o);continue;}if(g&&g.type==='PlaneGeometry'&&o.position.x>=78&&o.position.z>=70&&g.parameters.width>=8){z.group.remove(o);g.dispose();}}
  for(const o of z.group.children.slice())if(o.isMesh&&!o.isInstancedMesh&&o.userData.k21&&o.geometry.attributes.position){const p=o.geometry.attributes.position;let ic=0;for(let i=0;i<p.count&&!ic;i+=3)if(p.getX(i)+o.position.x<60&&p.getZ(i)+o.position.z<52)ic=1;if(!ic){z.group.remove(o);o.geometry.dispose();}}
  const A=actMats('town'),M=new Set([].concat(A.floor||[],A.wall,A.cap).filter(Boolean));for(const o of z.group.children.slice())if((o.isInstancedMesh&&M.has(o.material))||(o.userData&&o.userData.fl148)){z.group.remove(o);}
- z.houses.push({x:56,y:83,w:48,h:9,n3:1,havuz:1});buildTiles(z);z.houses.pop();
+ /* ev ve sur diplerinde döşeme açığı kalmasın: açık hücreye değen kapalı hücreler de taşlanır */
+ {const W=z.W,g=z.grid,E=[];for(let y=1;y<83;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(g[i]&&z.bld.has(i)&&(x>=57||y>=48)){let k=0;for(let a=-1;a<2&&!k;a++)for(let b=-1;b<2;b++)if(!g[i+a+b*W]){k=1;break;}if(k)E.push(i);}}
+  for(const i of E)g[i]=0;z.houses.push({x:56,y:83,w:48,h:9,n3:1,havuz:1});buildTiles(z);z.houses.pop();for(const i of E)g[i]=1;}
  z.lights=z.lights.filter(l=>!(l.c===0x3fe0cc&&l.z>82));
  /* pencere halesi: yeni evlerin gerçek pencereleri */
  {const _l=lxHalo154;lxHalo154=function(q){if(q!==TOWN)return _l.apply(this,arguments);const h=q.houses;q.houses=[];try{return _l.apply(this,arguments);}finally{q.houses=h;}};}

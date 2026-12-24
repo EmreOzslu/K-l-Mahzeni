@@ -920,3 +920,6 @@
 | `x/1081_b_gemi.js` | 1081 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
 | `x/1081_c_gemisahne.js` | 1081 · Gemi sahnesinin kurgusu. Süreler SURE1081'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 30 |
 | `x/1081_d_sehir.js` | 1081 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 25 |
+| `x/1081_e_liman.js` | 1081 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 61 |
+| `x/1081_f_senet.js` | 1081 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
+| `x/1081_g_akis.js` | 1081 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |

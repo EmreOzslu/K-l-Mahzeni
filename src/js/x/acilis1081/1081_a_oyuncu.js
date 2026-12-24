@@ -46,11 +46,13 @@ const OY1081=(()=>{
    this.bak={w:0,h:0,yaw:0,pitch:0,p:new T.Vector3(),fn:null,hiz:3.4};this.otur=0;this.oturH=0;this.oturY=.46;this.egil=0;this.egilH=0;this.comel=0;this.comelH=0;this.don=0;this.donH=0;this.yas=o.yas||0;this.gen=o.gen??1;
    this.sal=new T.Vector2();this.salV=new T.Vector2();this.yuz={agiz:0,kas:0,gulus:0,kasH:0,gulusH:0,goz:0,kirp:1+s%3};this.konus=0;this.yaw=new T.Quaternion();this.pel=new T.Vector3();
    const md=this.mesh.morphTargetDictionary||{};this.md=md;this.kok.traverse(o=>{o.matrixAutoUpdate=true;});}
-  koy(x,z,yon=this.yon,y=0){this.x=x;this.y=y;this.z=z;this.yon=yon;this.donH=0;this.yol=null;this.vardi=true;this.hiz=this.hizH=0;this.kilit=0;this.yurW=0;this.hedefYon=yon;return this;}
+  koy(x,z,yon=this.yon,y=0){if(this.ayak&&(Math.hypot(x-this.x,z-this.z)>.12||Math.abs(aci(this.yon,yon))>.5))this.ayak.l.kur=this.ayak.r.kur=0;this.x=x;this.y=y;this.z=z;this.yon=yon;this.donH=0;this.yol=null;this.vardi=true;this.hiz=this.hizH=0;this.kilit=0;this.yurW=0;this.hedefYon=yon;return this;}
   /* pts:[[x,z]…]; o.hiz m/sn; o.son bitiş yönü */
   git(pts,o={}){const L=[[this.x,this.z],...pts];const C=o.duz||L.length<3?L.map(p=>[p[0],p[1]]):(()=>{const c=new T.CatmullRomCurve3(L.map(p=>new T.Vector3(p[0],0,p[1])),false,'centripetal'),n=Math.max(8,Math.ceil(c.getLength()/.22));return c.getSpacedPoints(n).map(p=>[p.x,p.z]);})();
    let l=0;const U=[0];for(let i=1;i<C.length;i++)U.push(l+=Math.hypot(C[i][0]-C[i-1][0],C[i][1]-C[i-1][1]));this.yol={C,U,l,s:0,hiz:o.hiz||null,son:o.son,yavas:o.yavas??.55};this.vardi=false;return this;}
   kalan(){return this.yol?this.yol.l-this.yol.s:0;}
+  /* kesmeden sonra: duruş ve eller hedefte başlasın, eski çekimden geçiş görünmesin */
+  oturt(){this.egil=this.egilH;this.comel=this.comelH;this.don=this.donHed||0;this.otur=this.oturH;for(const y of ['l','r']){const E=this.el[y];E.w=E.hw;if(!E.hw)E.fn=null;E.sik=E.sikH;}return this;}
   durdur(){this.yol=null;this.vardi=true;return this;}
   baksin(h,hiz){this.bak.fn=typeof h==='function'?h:h?(()=>h):null;if(hiz)this.bak.hiz=hiz;return this;}
   /* el hedefi: fn(oy,çıkış) dünya noktası yazar; o:{f,n} dünyada parmak/avuç yönü, o.k kutup (yerel), o.sik kavrama 0..1 */
