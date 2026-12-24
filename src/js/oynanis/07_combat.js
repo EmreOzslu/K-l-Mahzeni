@@ -328,7 +328,7 @@ function enemyHitPlayer(src,dmg,el,kind){if(NET.tg&&!(src&&src.net)){if(!NET.tg.
  else a*=1-ST.res[el]/100;
  a=Math.max(1,a);let left=a,shieldVoice=false;if(P.shield>0){const ab=Math.min(P.shield,left);P.shield-=ab;left-=ab;const cue=ab>0?surface265.absorb(src,P.shield<=0):0;shieldVoice=!!(cue&1);if(!(cue&2))sparks(P.x,1,P.z,[hexArr(P.shieldC||0xffffff)],4,2,.3,.08);}if(P.es>0){const ab=Math.min(P.es,left);P.es-=ab;left-=ab;}if(P.riding)dismount();if(ST.rage)P.mp=Math.min(ST.maxMp,P.mp+2);
  P.hp-=left;P.lastHit=0;if(src&&src.name)P.lastKiller=src.name;dmgNum(P.x,P.z,Math.round(a),'hurt');if(!shieldVoice||left>0)sfx('hurt');P.hurt=.6;shake(Math.min(.35,a/ST.maxHp*2.5));$('#lowhp').style.opacity=.9;
- if(src&&src.aff&&src.aff.includes('vamp'))src.hp=Math.min(src.max,src.hp+src.max*.08);
+ if(src&&src.aff&&src.aff.includes('vamp'))src.hp=Math.min(src.max,src.hp+src.max*.08*DAY1079.sifa(src));
  if(el==='cold'&&!P.buff.buzB){P.ail.chill=2.2;if(a>ST.maxHp*.12&&chance(.4)){P.ail.frozen=.7;}charmTrigger('chill');}
  if(el==='fire'&&!P.buff.kor&&chance(.35)){P.ail.ign=3;P.ail.ignD=a*.12;charmTrigger('ign');}
  if(el==='light'&&!P.buff.topB&&chance(.4)){P.ail.shock=3;charmTrigger('shock');}

@@ -29,6 +29,6 @@ const AKIS994=(()=>{
 /* 14_more (en içteki dealHit katmanı) çağırır; ilk çarpanı ON (99zzzzzz_on) yığına bırakır */
 function YUM994(e,s,m){if(!AKIS994.AK||!e||!s||!s.key||!(e.boss||e.lord||e.mid||e.guard||e.rar>=2)||e.pvp!=null||!e.ail||!(m>0))return m;
  let i=ON.yd-1;while(i>=0&&!(ON.yE[i]===e&&ON.yS[i]===s))i--;if(i<0)return m;const m0=ON.yM[i];ON.yE[i]=null;if(!(m0>0))return m;
- const K=AKIS994.K,k=m/m0*EGRI729.durum(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
+ const K=AKIS994.K,k=m/m0*EGRI729.durum(e),v=DAY1079.tavan(e);/* 1079: seçkin ve bekçide daha alçak tavan */if(v)return(k>v[0]?m*Math.min(v[1],v[0]+(k-v[0])*DAY1079.K.egim)/k:m)*DAY1079.yorgun(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
 /* Kritik Fırtınası (65_combat2, Sv 35) "+%60 kritik hasarı" yerine çarpana 60 ekliyordu: 4 sn boyunca kritikler ×61 vuruyor, Vorh tek darbede ölüyordu. critM birimi çarpandır (1,5 = %150) */
 if(AKIS994.AK){const _c=calcStats;calcStats=function(){const r=_c.apply(this,arguments);if(ST&&P&&P.buff&&P.buff.kfirtina>0&&ST.critM>=60)ST.critM-=59.4;return r;};}

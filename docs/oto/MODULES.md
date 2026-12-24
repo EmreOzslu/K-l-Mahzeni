@@ -911,3 +911,4 @@
 | `x/1075_alan.js` | 1075 · Sakin alan efekti (Emre, 24 Ara: "her yerde patlama çatlama çok oluyor, %30 saydamlaştır"). | 1 |
 | `x/1076_ipucu.js` | 1076 · Üstüne gelince açıklama (Emre, 24 Ara: "mouse'la skill'in üzerinde bir saniye bekleyince ne işe yaradığı gözüksün"). | 12 |
 | `x/1077_seckin_duellosu.js` | 1077 · Seçkin düellosu (Emre, 24 Ara: "savaşlar yeterince zorlayıcı ve epik değil; animasyon ve davranış olarak epikleştir"). | 9 |
+| `x/1079_seckin_dayaniklilik.js` | 1079 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap"). | 4 |

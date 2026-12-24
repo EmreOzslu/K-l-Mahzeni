@@ -16666,7 +16666,7 @@ function enemyHitPlayer(src,dmg,el,kind){if(NET.tg&&!(src&&src.net)){if(!NET.tg.
  else a*=1-ST.res[el]/100;
  a=Math.max(1,a);let left=a,shieldVoice=false;if(P.shield>0){const ab=Math.min(P.shield,left);P.shield-=ab;left-=ab;const cue=ab>0?surface265.absorb(src,P.shield<=0):0;shieldVoice=!!(cue&1);if(!(cue&2))sparks(P.x,1,P.z,[hexArr(P.shieldC||0xffffff)],4,2,.3,.08);}if(P.es>0){const ab=Math.min(P.es,left);P.es-=ab;left-=ab;}if(P.riding)dismount();if(ST.rage)P.mp=Math.min(ST.maxMp,P.mp+2);
  P.hp-=left;P.lastHit=0;if(src&&src.name)P.lastKiller=src.name;dmgNum(P.x,P.z,Math.round(a),'hurt');if(!shieldVoice||left>0)sfx('hurt');P.hurt=.6;shake(Math.min(.35,a/ST.maxHp*2.5));$('#lowhp').style.opacity=.9;
- if(src&&src.aff&&src.aff.includes('vamp'))src.hp=Math.min(src.max,src.hp+src.max*.08);
+ if(src&&src.aff&&src.aff.includes('vamp'))src.hp=Math.min(src.max,src.hp+src.max*.08*DAY1079.sifa(src));
  if(el==='cold'&&!P.buff.buzB){P.ail.chill=2.2;if(a>ST.maxHp*.12&&chance(.4)){P.ail.frozen=.7;}charmTrigger('chill');}
  if(el==='fire'&&!P.buff.kor&&chance(.35)){P.ail.ign=3;P.ail.ignD=a*.12;charmTrigger('ign');}
  if(el==='light'&&!P.buff.topB&&chance(.4)){P.ail.shock=3;charmTrigger('shock');}
@@ -21733,7 +21733,7 @@ XTICK.push(dt=>{if(!Z||!Z.w1||!P||P.dead||guestNet())return;W1T+=dt;
   /* ağır gövde: okunabilir yer sarsıntısı */
   if(!haskOwns557(Z,e)&&!e.boss&&((e.d.sc||1)>=1.25||e.d.ai==='slammer'||e.rar>=2)&&d<4.5){e.w1s=(e.w1s==null?R(2,4):e.w1s)-step;if(e.w1s<=0&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0))){e.w1s=R(6,8);const tx=e.x+(P.x-e.x)*.55,tz=e.z+(P.z-e.z)*.55;tele({shape:'circle',x:tx,z:tz,r:2.2,delay:.95,dmg:e.dmg*1.7,el:e.d.el||'phys',own:'e',src:e,col:0xff6a20,cancelOnDeath:1,onRes:()=>{shake(.25);smoke(tx,.2,tz,10,[.25,.2,.15],1,.8);sfx('slam');}});}}
   /* şaman: yakındakileri iyileştirir, önce onu öldür */
-  if(e.role==='saman'){e.w1h=(e.w1h==null?3:e.w1h)-step;if(e.w1h<=0){e.w1h=5;ringFx(e.x,e.z,0x6aff8a,.3,6,.6);let k=0;for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<6&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.1);k++;sparks(o.x,1.4,o.z,[[.4,1,.5]],5,2,.4,.1);}if(k&&chance(.4))msg('<b style="color:#6aff8a">Şaman</b> sürüyü iyileştiriyor — önce onu indir');}}}
+  if(e.role==='saman'){e.w1h=(e.w1h==null?3:e.w1h)-step;if(e.w1h<=0){e.w1h=5;ringFx(e.x,e.z,0x6aff8a,.3,6,.6);let k=0;for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<6&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.1*DAY1079.sifa(o));k++;sparks(o.x,1.4,o.z,[[.4,1,.5]],5,2,.4,.1);}if(k&&chance(.4))msg('<b style="color:#6aff8a">Şaman</b> sürüyü iyileştiriyor — önce onu indir');}}}
  /* patron sahnesi */
  for(const e of Z.enemies){if(!e.boss||e.dead||e.mid)continue;const d=dist(e.x,e.z,P.x,P.z),f=e.hp/e.max;
   if(!e.w1i&&d<15){e.w1i=1;try{cine(2);}catch(_){self.KH&&KH(_)}hitstop(.35);shake(.6);sfx('roar');w1Title(e.name||e.d.n,ACTS[Z.act].n);}
@@ -27125,7 +27125,7 @@ function migrate12(p){if(!p||typeof p!=='object')return p;let v=p.sv12|0;for(;v<
 /* ---- destekçi rol: 20. kattan itibaren menzilli/çağırıcıların bir kısmı "Kül Şifacısı": 5 sn'de bir yakındaki dostlarını %10 iyileştirir ---- */
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&!e.boss&&z&&z.kind==='dungeon'&&(z.floor||0)>=20&&e.d&&(e.d.ai==='ranged'||e.d.ai==='summoner')&&hash2(Math.floor(x*7),Math.floor(y*7),(z.floor|0)+((z.seed|0)&4095))<.25){e.sup12=1;e.name='Şifacı '+(e.name||e.d.n||'');}}catch(x){}return e;};}
 XTICK.push(dt=>{if(!Z||!Z.enemies||(NET.on&&!NET.host))return;for(const e of Z.enemies){if(!e.sup12||e.dead||!e.aggro)continue;e.sc12=(e.sc12||0)-dt;if(e.sc12>0)continue;e.sc12=5;let n=0;
- for(const a of Z.enemies){if(a===e||a.dead||a.hp>=a.max)continue;if(Math.hypot(a.x-e.x,a.z-e.z)<6){a.hp=Math.min(a.max,a.hp+a.max*.1);n++;}}if(n){try{ringFx(e.x,e.z,0x7fff9a,.3,6,.6,.06,.7);}catch(x){}}}});
+ for(const a of Z.enemies){if(a===e||a.dead||a.hp>=a.max)continue;if(Math.hypot(a.x-e.x,a.z-e.z)<6){a.hp=Math.min(a.max,a.hp+a.max*.1*DAY1079.sifa(a));n++;}}if(n){try{ringFx(e.x,e.z,0x7fff9a,.3,6,.6,.06,.7);}catch(x){}}}});
 
 /* ================= Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü)
    1) Bölge testere dişi: her bölgenin (50 kat) içinde derinlik 1,022^(kat-1) × (25. kattan sonra 1+0,1·(kat-25)) birikip 50. katta ×10'a çıkıyor,
@@ -77765,7 +77765,7 @@ function chanTick622(e,dt){const c=e.ch622;if(!c)return false;
  if(c.k==='her'){let n=0;const L=pool621().filter(o=>!o.dead&&!o.aggro&&!o.boss&&Math.hypot(o.x-e.x,o.z-e.z)<20).sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z));
   for(const o of L){if(n>=3)break;o.aggro=true;o.aw622=1;o.call622=1;n++;fx622(o.x,o.z,0xffc040);}
   if(n)try{sfx('roar');}catch(_){self.KH&&KH(_)}}
- else if(c.k==='heal'&&c.tg&&!c.tg.dead){c.tg.hp=Math.min(c.tg.max,c.tg.hp+c.tg.max*.2);fx622(c.tg.x,c.tg.z,0x60ff90);try{sparks(c.tg.x,1.2,c.tg.z,[[.5,1,.6]],12,3,.4,.1);}catch(_){self.KH&&KH(_)}}
+ else if(c.k==='heal'&&c.tg&&!c.tg.dead){c.tg.hp=Math.min(c.tg.max,c.tg.hp+c.tg.max*.2*DAY1079.sifa(c.tg));fx622(c.tg.x,c.tg.z,0x60ff90);try{sparks(c.tg.x,1.2,c.tg.z,[[.5,1,.6]],12,3,.4,.1);}catch(_){self.KH&&KH(_)}}
  else if(c.k==='shield'&&c.tg&&!c.tg.dead){c.tg.shieldT=Math.max(c.tg.shieldT||0,2.2);try{sfx('shield');}catch(_){self.KH&&KH(_)}}
  else if(c.k==='cmd'){YZ622.order=c.tg;YZ622.orderT=c.tg==='cekil'?2:4;fx622(e.x,e.z,0xffd060);
   try{bigMsg(T16(c.tg==='kusat'?'KUŞATIN!':c.tg==='hucum'?'HÜCUM!':'ÇEKİLİN!',c.tg==='kusat'?'SURROUND!':c.tg==='hucum'?'CHARGE!':'FALL BACK!'),'#ffd060');}catch(_){self.KH&&KH(_)}}
@@ -97935,7 +97935,7 @@ const AKIS994=(()=>{
 /* 14_more (en içteki dealHit katmanı) çağırır; ilk çarpanı ON (99zzzzzz_on) yığına bırakır */
 function YUM994(e,s,m){if(!AKIS994.AK||!e||!s||!s.key||!(e.boss||e.lord||e.mid||e.guard||e.rar>=2)||e.pvp!=null||!e.ail||!(m>0))return m;
  let i=ON.yd-1;while(i>=0&&!(ON.yE[i]===e&&ON.yS[i]===s))i--;if(i<0)return m;const m0=ON.yM[i];ON.yE[i]=null;if(!(m0>0))return m;
- const K=AKIS994.K,k=m/m0*EGRI729.durum(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
+ const K=AKIS994.K,k=m/m0*EGRI729.durum(e),v=DAY1079.tavan(e);/* 1079: seçkin ve bekçide daha alçak tavan */if(v)return(k>v[0]?m*Math.min(v[1],v[0]+(k-v[0])*DAY1079.K.egim)/k:m)*DAY1079.yorgun(e);return k>K.tam?m*Math.min(K.ust,K.tam+(k-K.tam)*.1)/k:m;}
 /* Kritik Fırtınası (65_combat2, Sv 35) "+%60 kritik hasarı" yerine çarpana 60 ekliyordu: 4 sn boyunca kritikler ×61 vuruyor, Vorh tek darbede ölüyordu. critM birimi çarpandır (1,5 = %150) */
 if(AKIS994.AK){const _c=calcStats;calcStats=function(){const r=_c.apply(this,arguments);if(ST&&P&&P.buff&&P.buff.kfirtina>0&&ST.critM>=60)ST.critM-=59.4;return r;};}
 
@@ -99818,7 +99818,7 @@ const DUELLO1077=(()=>{
    e=>{let n=0;const at0=(dt,at)=>{if(n<3&&at>=n*.36){const x=P.x+INP.mv.x*ST.move*.22,z=P.z+INP.mv.z*ST.move*.22;n++;isaret(e,{shape:'circle',x,z,r:1.55,delay:.82,dmg:.8,onRes:()=>{elBurst(x,.3,z,e.d.el||'phys',.7);}});}};adim(e,'cast',1.55,at0);},
    e=>{adim(e,'cast',1.2);isaret(e,{shape:'ring',x:P.x,z:P.z,r:5,r2:1.7,warnKind264:'annulus',delay:1,dmg:1,onRes:()=>{sfx('cast');shake(.14);}});},
    e=>{const an=bak(e);adim(e,'cast',1.05);isaret(e,{shape:'line',x:e.x,z:e.z,ang:an,len:11,w:1.3,delay:.78,dmg:1.25,onRes:()=>{sfx('cast');shake(.18);}});}]};
- function acik(e,sn){e.ail.vuln=Math.max(e.ail.vuln||0,sn);e.cd=e.c1077=Math.max(e.cd||0,sn);e.hurt=1;}
+ function acik(e,sn){e.a1077=performance.now()+sn*1000;/* 1079: bu sürede tavan yükselir */e.ail.vuln=Math.max(e.ail.vuln||0,sn);e.cd=e.c1077=Math.max(e.cd||0,sn);e.hurt=1;}
  function birak(e,ara){if(e){e.t1077=ara;e.i1077=0;if(e.rig&&!e.dead)e.rig.root.position.y=0;}S.e=null;S.q=null;S.i=0;}
  function basla(e){const m0=sert();
   S.e=e;S.q=HAM[tur(e)];S.i=0;S.z=Z;S.isa.length=0;S.n++;e.i1077=1;e.sd1077=0;
@@ -99854,6 +99854,53 @@ const DUELLO1077=(()=>{
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sert1077]');if(!b)return;SET.sert1077=+b.dataset.sert1077;saveSet();for(const q of b.parentNode.querySelectorAll('[data-sert1077]'))q.classList.toggle('pri',q===b);});
  }
  return{S,HAM,basla,tik,tur,uygun,sert};
+})();
+
+/* 1079 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap").
+   Ölçüm (önce): seviyesine uygun takımla seçkin 0,8 sn'de, 2–3 vuruşta ölüyordu; üç adımlı düello (1077) 4–5 sn sürdüğü için görülmüyordu.
+   Sebep 1: fırsat çarpanları (sersem, kırık duruş, zayıf nokta, arkadan…) ×4'e kadar serbestti (994).
+            Seçkinde ve kapı bekçisinde artık ×2'ye kadar aynen, üstünün yedide biri, en çok ×2,7. Düelloda AÇIK ya da KIRILDI iken ×3 / ×4,5:
+            ağır vuruşun yeri orasıdır. Kritik ayrı çarpar. Patron ve lord 994'teki gibi.
+   Sebep 2: seçkinin canı, çarpansız bile 1,2 sn'lik hasara denkti. Can, ilk karşılaşmada kendi türünün taban seçkin canının KAT katına çıkarılır.
+            Zaten dayanıklı olana (mimik, ayna, meydan okuyan…) yalnız eksik kalanı eklenir; kat üst üste binmez.
+   Sebep 3: seçkin kavganın %74–90'ını sersemlemiş geçiriyordu; can eklemek tek başına yalnız kum torbasını büyütürdü.
+            Kesintisiz sersem ya da donma en çok 1,8 sn sürer, çıkınca 4,5 sn direnir (yazı: DİRENDİ). AÇIK / KIRILDI süresinde direnç yok.
+            Direnç bitince düellonun kalanı yine sersemletip kırılabilir. "Rahat" sertlikte direnç yok.
+   9 sn'yi geçen kavgada seçkin yorulur ve giderek daha çok hasar alır.
+   Yalnız gerçek zindan katları, tek kişilik oyun (paceLife07 ile aynı sınır). Kaçan (hırsız, sandık), çağrılan, patron, lord dışarıda. Kapatma: ?c1079=0 */
+const DAY1079=(()=>{
+ const AK=acik710(1079),K={orta:34,kat:[[5,7.5],[22,14],[40,8.5],[60,8],[90,5]],bekci:1.25,ilk:[4,7],tam:2,egim:.15,ust:2.7,acTam:3,acUst:4.5,kilit:1.8,diren:4.5,yor:[9,20,2.2]};
+ const uygun=e=>!!e&&!e.dead&&(e.rar===2||e.guard)&&!e.boss&&!e.lord&&!e.mid&&!e.mapBoss&&!e.summon&&!e.ally&&!e.gob&&!e.thief&&!e.dummy10&&!e.practice10&&e.pvp==null;
+ const yer=z=>!!z&&!NET.on&&realFloor(z)&&Number.isInteger(z.floor)&&z.floor>0&&!z.prolog10&&!z.drill416&&!z.trial&&!z.wave;
+ /* taban seçkin canının katı (doğuş zinciri zaten 1,7–2,8 katını veriyor); ölçülen katlar arasında doğrusal */
+ const egri=f=>{const L=K.kat;if(f<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(f<=L[i][0])return lerp(L[i-1][1],L[i][1],(f-L[i-1][0])/(L[i][0]-L[i-1][0]));return L[L.length-1][1];};
+ const carp=(e,f)=>f<=2?K.ilk[f-1]:egri(f)*(e.guard?K.bekci:1);
+ function kur(e){
+  if(e.d1079||!uygun(e)||!yer(Z)||!e.d||!(e.d.hp>0))return;e.d1079=1;
+  /* türler arası can farkı (22–110) daralır: okçu 0,5 sn, şövalye 13 sn sürüyordu */const hedef=K.orta*Math.pow(e.d.hp/K.orta,.35)*zoneMul(Z).hp*3.5*(Z.floor<=5?1.22:1.3)*(e.ds36||1)*carp(e,Z.floor),k=hedef/e.max;
+  if(!(k>1.02))return;e.max*=k;e.hp*=k;e.d1079=k;if(e.poise!=null){e.poise*=k;e.pmax*=k;}}
+ const sil=e=>{const A=e.ail;if((A.stunned>0||A.frozen>0)&&!e.y1079){e.y1079=1;dmgNum(e.x,e.z,T16('DİRENDİ','RESISTED'),'evade',false,1.1);}
+  A.stunned=A.frozen=A.stunB=A.frz=0;e.stun=0;if(e.stag>60)e.stag=60;if(e.poise!=null)e.poise=e.pmax;};
+ function diren(e,dt){
+  if(e.a1077>performance.now()){e.r1079=0;e.k1079=0;return;}
+  if(e.r1079>0){e.r1079-=dt;sil(e);return;}
+  const A=e.ail;if(!(A.stunned>0||A.frozen>0)){if(e.k1079>0){e.k1079=0;e.r1079=K.diren;e.y1079=0;e.brkT=0;}return;}
+  e.k1079=(e.k1079||0)+dt;if(e.k1079>=K.kilit){e.k1079=0;e.r1079=K.diren;e.y1079=1;sil(e);e.y1079=0;e.brkT=0;}}
+ if(AK){
+  let t=0;
+  ON.add('enemies',dt=>{if(!Z)return;const yeni=(t-=dt)<=0;if(yeni){t=.2;if(yer(Z))for(const e of Z.enemies)if(e.aggro&&!e.d1079&&(e.rar===2||e.guard))kur(e);}
+   if(DUELLO1077.sert()>0)for(const e of Z.enemies)if(e.d1079&&!e.dead)diren(e,dt);},50,'day1079');
+  ON.add('hit',e=>{if(!e.d1079||e.dead)return;if(e.r1079>0)sil(e);const n=performance.now(),g=n-(e.v1079||n);e.v1079=n;e.s1079=(e.s1079||0)+Math.min(g,2500)/1000;
+   if(e.s1079>K.yor[0]&&!e.o1079){e.o1079=1;dmgNum(e.x,e.z,T16('YORULDU','WEARY'),'phys',false,1.1);}},-900,'day1079');
+  ON.add('preHit',e=>{if(!e.d1079&&(e.rar===2||e.guard))kur(e);},1e4,'day1079');/* fark edilmeden vurulan */
+ }
+ /* YUM994 çağırır; null: 994'ün kendi sınırı */
+ const tavan=e=>AK&&uygun(e)?(e.a1077>performance.now()?[K.acTam,K.acUst]:[K.tam,K.ust]):null;
+ /* şifacı, şaman, vampir ve kanal büyüsü canın yüzdesiyle iyileştirir; büyüyen canda pay karekökle azalır */
+ const sifa=e=>e.d1079>1?1/Math.sqrt(e.d1079):1;
+ /* uzayan kavga: vuruş altında geçen 9. saniyeden 20.'ye kadar aldığı hasar 2,2 katına çıkar; zayıf takım ya da iri tür yüzünden kavga sürünmesin */
+ const yorgun=e=>{const v=e.s1079,Y=K.yor;return v>Y[0]?1+(Y[2]-1)*Math.min(1,(v-Y[0])/(Y[1]-Y[0])):1;};
+ return{AK,K,kur,sifa,yorgun,tavan,uygun};
 })();
 
 })();

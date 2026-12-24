@@ -43,7 +43,7 @@ const DUELLO1077=(()=>{
    e=>{let n=0;const at0=(dt,at)=>{if(n<3&&at>=n*.36){const x=P.x+INP.mv.x*ST.move*.22,z=P.z+INP.mv.z*ST.move*.22;n++;isaret(e,{shape:'circle',x,z,r:1.55,delay:.82,dmg:.8,onRes:()=>{elBurst(x,.3,z,e.d.el||'phys',.7);}});}};adim(e,'cast',1.55,at0);},
    e=>{adim(e,'cast',1.2);isaret(e,{shape:'ring',x:P.x,z:P.z,r:5,r2:1.7,warnKind264:'annulus',delay:1,dmg:1,onRes:()=>{sfx('cast');shake(.14);}});},
    e=>{const an=bak(e);adim(e,'cast',1.05);isaret(e,{shape:'line',x:e.x,z:e.z,ang:an,len:11,w:1.3,delay:.78,dmg:1.25,onRes:()=>{sfx('cast');shake(.18);}});}]};
- function acik(e,sn){e.ail.vuln=Math.max(e.ail.vuln||0,sn);e.cd=e.c1077=Math.max(e.cd||0,sn);e.hurt=1;}
+ function acik(e,sn){e.a1077=performance.now()+sn*1000;/* 1079: bu sürede tavan yükselir */e.ail.vuln=Math.max(e.ail.vuln||0,sn);e.cd=e.c1077=Math.max(e.cd||0,sn);e.hurt=1;}
  function birak(e,ara){if(e){e.t1077=ara;e.i1077=0;if(e.rig&&!e.dead)e.rig.root.position.y=0;}S.e=null;S.q=null;S.i=0;}
  function basla(e){const m0=sert();
   S.e=e;S.q=HAM[tur(e)];S.i=0;S.z=Z;S.isa.length=0;S.n++;e.i1077=1;e.sd1077=0;
