@@ -323,16 +323,6 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
-    },
-    "P45-05B-C3BASE": {
-      "agent": "codex",
-      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
-      "branch": "dot/p45-package-05",
-      "id": "dot-p45-05b-c3base-20261224",
-      "paths": [
-        "tools/tests/v10_projectile1053.cjs",
-        "docs/qa/P45-PACKAGE-05.md"
-      ]
     }
   },
   "version": 1
