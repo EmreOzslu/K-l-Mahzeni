@@ -27,8 +27,11 @@ const BEDEN1079=(()=>{
  const yarik=(Y,P,r)=>{Y.boru(P,t=>[r*(.25+Math.sin(t*PI))*(1+.4*Math.sin(t*27)),r*.4],{n:4,s:P.length*3,ton:(t,a)=>Math.max(0,Math.cos(a))*(.5+.5*Math.sin(t*19)),bas:0,uc:0});return Y;};
  /* perçin sırası */
  const percin=(Y,P,r)=>{for(const p of P)Y.top(p[0],p[1],p[2],r,r,r,{n:5,m:3,ton:1,koyu:1.2});return Y;};
+ /* Öfke (32_more, can <%30): malzemeyi klonlayıp bütün bedene 0x601000 basıyordu, 671 de klona kendi kirini sarınca patron çamura dönüyordu.
+    Klon atılır, patron kendi malzemesine döner; öfke kızıl kenar ışığı olur. */
+ function ofke(r){const o=r.y760,m=o&&o.material;if(!m||!m.emissive)return;if(m.emissive.getHex()!==0x601000){r.m79=m;return;}if(!r.m79||!r.m79.k79)return;o.material=r.m79;m.dispose();r.o79=1;r.m79.k79.value.set(1,.10,.02,1.15);}
  /* evre: {iki, uc} 0..1; ilk karede gerçek değerine oturur */
- function evre(r,dt){let q=r.v79;if(!q)q=r.v79={e:null,n:0,iki:0,uc:0,ilk:1,p:1};if(!q.e&&q.n++<240&&typeof Z!=='undefined'&&Z&&Z.enemies)q.e=Z.enemies.find(e=>e.rig===r)||null;
+ function evre(r,dt){ofke(r);let q=r.v79;if(!q)q=r.v79={e:null,n:0,iki:0,uc:0,ilk:1,p:1};if(!q.e&&q.n++<240&&typeof Z!=='undefined'&&Z&&Z.enemies)q.e=Z.enemies.find(e=>e.rig===r)||null;
   const e=q.e,k=e?Math.max(0,e.hp)/(e.max||1):1,a=k<.5?1:0,b=k<.22?1:0,h=q.ilk?1:Math.min(1,(dt||0)*2.2);q.iki+=(a-q.iki)*h;q.uc+=(b-q.uc)*h;if(q.e){const p=1+a+b;if(!q.ilk&&p>q.p&&!e.dead)patla(e,r,p);if(p>q.p||q.ilk)q.p=p;q.ilk=0;}return q;}
  /* evre değişiminde kopan parçaların tozu: tek seferlik, mevcut kıvılcım havuzu */
  function patla(e,r,p){S.n++;try{const c=r.T760.toz||[[1,.7,.3]],y=(e.d&&e.d.sc||2)*(p>2?1.7:1.2);sparks(e.x,y,e.z,c,LOW?8:MOBILE?16:28,5,.8,.10);if(!LOW)smoke(e.x,y,e.z,3);}catch(x){S.err=String(x);}}

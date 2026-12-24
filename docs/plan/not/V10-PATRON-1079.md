@@ -18,3 +18,4 @@ Kaynak: `src/js/x/patron1079/` (a ortak kalemler, b Vorh, c Ilse, d Verdra, e Ke
 - **Bağlı yerler:** 704 seçicileri `secici()` ile güncellenir; 860'ta Ilse'nin `buh` kemiği kolla kopar. Evre kemiğini kola bağlama: gizli parça silaha girer.
 - **Bilinen eski sorunlar (bu işten değil):** `golge1017_web.py` arada `null.gain` ile kırmızı düşer (önceki sürümde de); `beden.py --kapi` tabanı 760'tan önce kaldığı için kırmızıdır (dış hat dahil patron ortalaması 25,1K → 25,2K).
 - **Zindan takılması (bu işten değil):** `perf.py` rastgele katta arada 10+ takılma yazar; 674 ısıtması nadir `671dusman` malzemesini oyun sırasında derler (önceki sürümde de ölçüldü). Eş tohumla eski/yeni eşit.
+- **Öfke:** 32_more'un `ofke` özelliği malzemeyi klonlayıp bedeni 0x601000 ile boyar, 671 de klona kir sarar; patron çamura dönüyordu. `ofke(r)` klonu atıp kendi malzemesine döner, kırmızıyı `uK79` kenar ışığına koyar.

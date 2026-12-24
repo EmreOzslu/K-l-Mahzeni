@@ -97,7 +97,8 @@ with sync_playwright() as p:
                 if y: ev("{const e=Z.enemies[0],v=new THREE.Vector3();e.rig.root.updateMatrixWorld(true);e.rig.head.getWorldPosition(v);window.boy7=Math.max(2.5,v.y*1.3);}boy7")
                 ev(f"yakin(['{t}'],Math.min(4,boy7),boy7*1.25)");cek(f"tek{'1' if y else '0'}_{t}")
                 if y and not t.startswith('ash_'):   # 1079: can düşünce beden değişir (üç evre)
-                    q=ev("[.45,.15].map(h=>{const e=Z.enemies[0];e.hp=e.max*h;for(let k=0;k<70;k++){e.cd=99;e.act=null;adim(1);}const v=e.rig.v79||{};return[+(v.iki||0).toFixed(2),+(v.uc||0).toFixed(2)];}).concat([[BEDEN1079.S.err]])")
+                    q=ev("[.45,.15].map(h=>{const e=Z.enemies[0];e.hp=e.max*h;for(let k=0;k<70;k++){P.hp=ST.maxHp;e.cd=99;e.act=null;adim(1);}const v=e.rig.v79||{};return[+(v.iki||0).toFixed(2),+(v.uc||0).toFixed(2)];}).concat([[BEDEN1079.S.err],(()=>{const e=Z.enemies[0],m0=e.rig.m79;(e.baff=e.baff||[]).push('ofke');e.enr=0;for(let k=0,s=0;k<60&&s<3;k++){P.hp=ST.maxHp;e.hp=e.max*.15;e.cd=99;e.act=null;adim(1);if(e.enr)s++;}const m=e.rig.y760.material;return[e.enr,e.rig.o79||0,m===m0?1:0,m.emissive.getHex()];})()])")
+                    ok(f"patron {t} öfkede kendi renginde",q[3]==[1,1,1,0],str(q[3]))
                     ok(f"patron {t} evreleri",q[0][0]>.85 and q[0][1]<.05 and q[1][1]>.85 and not q[2][0],str(q))
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
