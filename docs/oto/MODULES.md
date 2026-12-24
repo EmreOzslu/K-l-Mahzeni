@@ -710,7 +710,7 @@
 | `x/686_yeni_beden.js` | 686 · Referans bedenler (Kül Şövalyesi, Fırtına Cadısı): 170'in modeli yerinde kalır, yeni gövde ve başlangıç kıyafeti aynı kemiklere takılan | 5 |
 | `x/687_sovalye_yuruyus.js` | 687 · Kül Şövalyesi kasabada rahat yürür. 377/379'un doğal kaydı yalnız başlangıç takımıyla çalışıyordu; eşya giyilince | 24 |
 | `x/688_canta_poz.js` | 688 · Çanta portresi: kahraman oyundaki o anki hareketiyle değil, kendi vitrin duruşuyla çizilir. Şövalye kılıcı yana indirip dikilir, | 11 |
-| `x/689_zirh_ihtisam.js` | 689 · Zırh ihtişamı: şövalye ile cadının giydiği zırh, miğfer, eldiven, çizme ve kemer yeni bedene oturan plaka takımlarıyla çizilir. | 12 |
+| `x/689_zirh_ihtisam.js` | 689 · Zırh ihtişamı: şövalye ile cadının giydiği zırh, miğfer, eldiven, çizme ve kemer yeni bedene oturan plaka takımlarıyla çizilir. | 13 |
 | `x/690_netlik.js` | 690 · Karakter hiçbir durumda beyazlamaz ya da saydamlaşmaz (Emre: karanlık sahnede küçük karakter seçilmiyor). | 5 |
 | `x/691_golge.js` | 691 · Fener gölgesi: kahraman, düşman ve yoldaşlar en yakın fenerlerden uzayan yumuşak beden gölgesi düşürür. | 5 |
 | `x/692_ucurum.js` | 692 · Uçurum şehri: mahzen boşlukta asılı durur, altında yaşayan gotik bir şehir uzanır. | 13 |
@@ -907,3 +907,4 @@
 | `x/1071_dinle.js` | D2–4. 738 owns local narration, 965 owns spatial alerts. No remote speech. | 3 |
 | `x/1072_dil.js` | D5/6/9/10 · Read the already computed comparison. No preview or equip side effects. | 6 |
 | `x/1073_kontrol.js` | Keep the native control nodes, gesture IDs, and pad mappings. | 5 |
+| `x/1074_kutsal.js` | 1074 · Kutsal kuşam: Mitik ve İlahi gövde zırhı ile başlık, 36 özgün modelden biriyle görünür (şövalye ve cadı). | 21 |

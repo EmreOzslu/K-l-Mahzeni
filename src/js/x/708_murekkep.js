@@ -33,7 +33,8 @@ vec3 transformed=position;
 vec3 n=normalMatrix*objectNormal;gl_Position=projectionMatrix*modelViewMatrix*vec4(transformed,1.);
 gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004*gl_Position.w;}`,
   fragmentShader:'uniform float a;void main(){gl_FragColor=vec4(.012,.008,.006,a);}'});HM.name='hat708';S.HM=HM;
- const kabuk=m=>{const h=m.isSkinnedMesh?new THREE.SkinnedMesh(m.geometry,HM):new THREE.Mesh(m.geometry,HM);if(m.isSkinnedMesh)h.bind(m.skeleton,m.bindMatrix);h.name='hat708';h.userData.ol=1;h.userData.ol17=1;h.frustumCulled=m.frustumCulled;h.matrixAutoUpdate=false;h.raycast=()=>{};return h;};
+ /* k708: kaynağın kontura yeten hafif geometrisi (1074) */
+ const kabuk=m=>{const h=m.isSkinnedMesh?new THREE.SkinnedMesh(m.userData.k708||m.geometry,HM):new THREE.Mesh(m.geometry,HM);if(m.isSkinnedMesh)h.bind(m.skeleton,m.bindMatrix);h.name='hat708';h.userData.ol=1;h.userData.ol17=1;h.frustumCulled=m.frustumCulled;h.matrixAutoUpdate=false;h.raycast=()=>{};return h;};
  /* eski renkli kabuklar (seçkin sarı, şampiyon turuncu, patron kızıl) bu hatla değişir */
  const sar=()=>{const _o=outline;outline=function(r,c,k){if(!r||r.ol===c||!r.root)return;
    if(r.y760){r.ol=c;if(r.yo760&&r.yo760.parent)r.yo760.parent.remove(r.yo760);if(r.T760&&r.T760.tul)return;const h=kabuk(r.y760);r.y760.parent===r.root?r.root.add(h):r.y760.add(h);h.matrix.copy(r.y760.parent===r.root?r.y760.matrix:h.matrix);r.yo760=h;S.dus=(S.dus|0)+1;return;}
@@ -41,7 +42,8 @@ gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004
  /* (gövde parçaları `ol` işaretlidir: eski kabuktan muaf olduklarını söyler, buna engel değil) kahraman: parça listesi kuşanınca değişir, yarım saniyede bir yoklanır; kabuk kaynağın çocuğudur, gizlenince o da gizlenir */
  let tt=0;const V8=new THREE.Vector3();
  function kahraman(){const R=P.rig;if(!R||!R.root||!R.kg170)return;let n=0;const L=[];
-  R.root.traverseVisible(m=>{if(!m.isMesh||m.isInstancedMesh||m.name==='hat708'||m.userData.sk17||m.userData.h708&&m.userData.h708.geometry===m.geometry&&(!m.isSkinnedMesh||m.userData.h708.skeleton===m.skeleton))return;const k=Array.isArray(m.material)?m.material[0]:m.material,g=m.geometry;
+  R.root.traverseVisible(m=>{if(!m.isMesh||m.isInstancedMesh||m.name==='hat708')return;/* katmandan çıkarılan eski parçanın (686/689) konturu da çizilmez */if(m.userData.h708)m.userData.h708.layers.mask=m.layers.mask;if(!m.layers.mask)return;
+   if(m.userData.sk17||m.userData.h708&&m.userData.h708.geometry===(m.userData.k708||m.geometry)&&(!m.isSkinnedMesh||m.userData.h708.skeleton===m.skeleton))return;const k=Array.isArray(m.material)?m.material[0]:m.material,g=m.geometry;
    if(!k||k.transparent||k.isShaderMaterial||k.isMeshBasicMaterial||k.side===THREE.BackSide||!g||!g.attributes.normal||g.attributes.position.count<60)return;
    if(!m.isSkinnedMesh){if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere.radius*V8.setFromMatrixScale(m.matrixWorld).x<.13)return;}L.push(m);});
   for(const m of L){if(m.userData.h708)m.remove(m.userData.h708);const h=kabuk(m);m.userData.h708=h;m.add(h);n++;}S.kah=(S.kah|0)+n;}

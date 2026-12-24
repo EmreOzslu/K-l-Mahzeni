@@ -39,6 +39,7 @@ const CEHRE678=(()=>{
  /* ---- gölgelendirici ---- */
  const UST=`#define B678
 float b678=0.;/* 1: düşman bedeni (671 'dusman' parçası yazar) */
+float oz678=0.;/* 1: kendi rengini korur (1074 kutsal kuşam: zümrüt toprağa dönmez) */
 uniform vec4 d678[${N}];
 float h678(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n678(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h678(i),h678(i+vec2(1.,0.)),f.x),mix(h678(i+vec2(0.,1.)),h678(i+vec2(1.,1.)),f.x),f.y);}
@@ -73,11 +74,11 @@ if(d678[3].x>0.){
  float eL=max(mL.x,max(mL.y,mL.z)),kL=1.-exp(-eL*2.1);
  float Y=dot(c6,vec3(.2126,.7152,.0722));
  /* seçici doygunluk: sönük soğuk renk toprağa döner, parlak büyü ve sıcak renk kalır */
- float pr6=smoothstep(.22,.6,max(c6.x,max(c6.y,c6.z))),so=max(0.,c6.z-c6.x*.82)*(1.-pr6);
+ float pr6=smoothstep(.22,.6,max(c6.x,max(c6.y,c6.z))),so=max(0.,c6.z-c6.x*.82)*(1.-pr6)*(1.-oz678);
  c6=vec3(c6.x+so*.16,c6.y+so*.05,c6.z-so*.6);
- float ye=max(0.,c6.y-max(c6.x,c6.z)*1.04)*(1.-smoothstep(.5,.95,max(c6.x,max(c6.y,c6.z))));c6*=1.-min(.45,ye*3.5);c6.xy+=vec2(.18,-.62)*ye;
- c6=mix(vec3(Y),c6,d678[5].w);
- c6=mix(c6,Y*d678[4].xyz,(1.-smoothstep(.02,.34,Y))*d678[4].w*(1.-.55*kL));
+ float ye=max(0.,c6.y-max(c6.x,c6.z)*1.04)*(1.-smoothstep(.5,.95,max(c6.x,max(c6.y,c6.z))))*(1.-oz678);c6*=1.-min(.45,ye*3.5);c6.xy+=vec2(.18,-.62)*ye;
+ c6=mix(vec3(Y),c6,mix(d678[5].w,1.,oz678));
+ c6=mix(c6,Y*d678[4].xyz,(1.-smoothstep(.02,.34,Y))*d678[4].w*(1.-.55*kL)*(1.-.7*oz678));
  /* alev rengi: gerçek ateş gibi sönerken kızarır. Dibinde yumuşak şeftali, kenarında kor kırmızısı; parlaklık eklemez */
  vec3 at=mix(vec3(1.3,.8,.5),d678[5].xyz*vec3(1.13,.95,.76),smoothstep(.15,.9,kL))*mix(vec3(1.),mL/max(eL,.001)+.35,.14);
  /* figür/zemin: kahraman 1, düşman b678, sandık ve sunak vb. e6 */
@@ -86,7 +87,7 @@ if(d678[3].x>0.){
  float fg=max(max(bh,b678),e6*.7);
  c6*=mix(vec3(1.),at,smoothstep(0.,.3,kL)*(1.-.35*pr6)*(1.-.45*fg));
  /* ateş ışığı değdiği yüzeyi kendi rengine boyar: yosun ve mavi taş fener dibinde sarı-yeşil kalmaz */
- {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(c6,q*mix(vec3(2.05,.73,.27),vec3(1.7,.85,.4),kL),smoothstep(.04,.55,kL)*.74*(1.-.6*fg)*(1.-.35*pr6));}
+ {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(c6,q*mix(vec3(2.05,.73,.27),vec3(1.7,.85,.4),kL),smoothstep(.04,.55,kL)*.74*(1.-.6*fg)*(1.-.35*pr6)*(1.-.6*oz678));}
  /* loşluk: ışıkta ölçülü kontrast, gölgede ayrıntı; bedenler karanlıkta zeminden bir basamak açık kalır */
  c6*=mix(mix(d678[21].w,.8,fg*.75),1.,kL)*pow(clamp(Y,.004,.9)*5.2,mix(.16,.3,kL));
  c6*=mix(vec3(1.),vec3(.5,.47,.44),smoothstep(5.,15.,hd)*d678[7].y*(1.-.75*kL)*(1.-.6*fg));
