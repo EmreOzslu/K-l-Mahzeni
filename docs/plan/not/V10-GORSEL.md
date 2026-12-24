@@ -7,3 +7,4 @@
 - 1011 yalnız `GR` ve `U`'yu dışa verdi.
 - Test: `golge1017_web.py mob|pc` gerçek çizim yapar; sahnenin kendi oynaması aynı yöntemle ölçülüp düşülür.
 - Cihazda ölçülmedi.
+- Sağlık botu: ilk yayında PC 8 kırmızı yandı. (a) Test gölge kopyalarını da düşman sayıyordu (39 = 13×3), artık yalnız gövde çizimini sayar. (b) Bir düşmanın gövdesi bir an 6,9 m geride görüldü; yerelde tekrarlanmadı. Test artık en az 3 oyun karesi süren ayrılığı hata sayar ve kimin, hangi eylemde koptuğunu yazar.

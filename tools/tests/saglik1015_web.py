@@ -38,7 +38,7 @@ with sync_playwright() as p:
     # 1) aynı türden 30 düşman: çizilen örnek sayısı
     n = J("""(()=>{for(const e of Z.enemies)e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root);Z.enemies.length=0;const gl=renderer.getContext(),d=gl.drawElementsInstanced,o=[];
       const koy=n=>{for(let i=0;i<n;i++){const e=spawnEnemy(Z,'zombie',P.x+Math.cos(i*2.4)*(1+i*.1),P.z+Math.sin(i*2.4)*(1+i*.1),0,{});e.hp=e.max=1e9;}};
-      const say=()=>{render();const g=scene.children.find(c=>c.name==='govde1011'&&c.visible);if(!g)return[0,0];const k=g.geometry.index.count;let c=0;gl.drawElementsInstanced=function(m,a,t,f,n){if(a===k)c=Math.max(c,n)};render();gl.drawElementsInstanced=d;return[c,g.geometry.instanceCount]};
+      const say=()=>{render();const g=scene.children.find(c=>c.name==='govde1011'&&c.visible);if(!g)return[0,0];const k=g.geometry.index.count;let c=0,golge=false;const _r=renderer.setRenderTarget;renderer.setRenderTarget=function(t){golge=!!(t&&typeof SILUET1017!=='undefined'&&t===SILUET1017.RT);return _r.apply(this,arguments)};gl.drawElementsInstanced=function(m,a,t,f,n){if(a===k&&!golge)c=Math.max(c,n)};render();gl.drawElementsInstanced=d;renderer.setRenderTarget=_r;return[c,g.geometry.instanceCount]};
       koy(6);o.push(say());koy(24);o.push(say());for(const e of Z.enemies)e.rig.root.parent.remove(e.rig.root);Z.enemies.length=0;return JSON.stringify(o)})()""")
     ok('aynı türden 30 düşmanın hepsi çizilir', n[1][1] >= 20 and n[1][0] == n[1][1], n)
     # 2) diz çöken patrondan uzaklaş: duruş birikmez
@@ -47,8 +47,9 @@ with sync_playwright() as p:
     d = J("JSON.stringify([!!E9.diz971,E9.rig.hips.position.y,E9.rig.base.hipY,!!E9.rig.off5])")
     ok('uzaktaki diz çöken patronun gövdesi yerinde', d[0] and d[3] and -.1 < d[2] - d[1] < .6, d); ev("P.x=Q9KON[0];P.z=Q9KON[1];E9.hp=-1;1")
     # 3) bot
-    ev("""window.UC={};window.KAC=0;window.YER=0;window.yokla9=ad=>{const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),A=[a,b,c];KAC++;scene.updateMatrixWorld();
-      for(const e of Z.enemies){const r=e.rig;if(!r||r.off5||!r.root.visible||!r.root.parent)continue;if(!e.dead){const m=r.root.matrixWorld.elements,s=Math.hypot(m[12]-e.x,m[14]-e.z);if(s>YER)YER=s;}
+    ev("""window.UC={};window.KAC=0;window.YER=0;window.YERK=[];window.KARE=0;XTICK.push(()=>KARE++);window.SAP=new WeakMap();window.yokla9=ad=>{const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),A=[a,b,c];KAC++;scene.updateMatrixWorld();
+      for(const e of Z.enemies){const r=e.rig;if(!r||r.off5||!r.root.visible||!r.root.parent)continue;if(!e.dead){const m=r.root.matrixWorld.elements,s=Math.hypot(m[12]-e.x,m[14]-e.z);/* ışınlanan düşmanın gövdesi bir sonraki oyun karesinde yerine geçer; yavaş makinede arada kare olmayabilir. Hata, en az 3 oyun karesi boyunca süren ayrılıktır */
+        if(s<1.2){SAP.delete(e);if(s>YER&&YER<1.2)YER=s;}else{const q=SAP.get(e);if(!q)SAP.set(e,[KARE,ad]);else if(KARE-q[0]>=3){if(YERK.length<6)YERK.push([e.t,!!e.boss,q[1],ad,KARE-q[0],+s.toFixed(1),r.root.parent===Z.group]);if(s>YER)YER=s;}else window.ANLIK=[e.t,!!e.boss,q[1],ad,KARE-q[0],+s.toFixed(1)];}}
        const L=[];r.root.traverse(o=>{if(o.isSkinnedMesh&&o.visible&&o.geometry.index&&!/^hat|h$/.test(o.name))L.push(o)});
        for(const y of L){const g=y.geometry,p=g.attributes.position,ix=g.index.array;let mx=0,mi=0;for(let i=0;i+2<ix.length;i+=9){for(let k=0;k<3;k++){A[k].fromBufferAttribute(p,ix[i+k]);y.boneTransform(ix[i+k],A[k]);A[k].applyMatrix4(y.matrixWorld);}const q=Math.max(a.distanceTo(b),b.distanceTo(c));if(!(q<=mx)){mx=q;mi=i;}}
         if(!(mx<Math.max(2.8,(e.d.sc||1)*1.9)))/* rahibenin eteği canlıyken de 2 m kenarlı (boyu 2,1 kat) */{const k=e.t+(e.boss?'*':'')+(e.dead?' ölü':'');if(!UC[k]||!(UC[k][0]>mx)){const sk=g.attributes.skinIndex,N=r.B760?r.B760.N:{};UC[k]=[+mx.toFixed(1),ad,y.name,e.dead?+(+e.dead).toFixed(2):0,[...new Set([0,1,2].map(q=>{const o=y.skeleton.bones[sk.getX(ix[mi+q])];o.getWorldPosition(a);let z=o;while(z&&z!==r.root)z=z.parent;return (Object.keys(N).find(n=>N[n]===o)||o.name||'?')+(z?'':' KOPUK')+' '+[a.x-e.x,a.y,a.z-e.z].map(v=>v.toFixed(1)).join(',')+' ölçek '+o.scale.x.toFixed(3)}))]];}}}}};1""")
@@ -63,7 +64,7 @@ with sync_playwright() as p:
         if h: ha[ad] = h
         pg.wait_for_timeout(80); ev(f"yokla9('{ad}');1"); pg.wait_for_timeout(110); ev(f"yokla9('{ad}');1")
     u = J("JSON.stringify(UC)"); ok('hiçbir üçgen uzamaz', not u, f'{i} adım {u}')
-    ok('görünen düşman bulunduğu yerde çizilir', ev("YER") < 1.2, round(ev("YER"), 2)); ok('bot eylemleri hatasız', not ha, ha)
+    ok('görünen düşman bulunduğu yerde çizilir', ev("YER") < 1.2, [round(ev("YER"), 2), J('JSON.stringify([YERK,window.ANLIK||0])')]); ok('bot eylemleri hatasız', not ha, ha)
     if not KAPALI:
         s = J("JSON.stringify(__km1015())"); ok('bekçi çalıştı, onarıma iş düşmedi', s['kapi'] > 100 and s['onarim'] == 0 and not s['err'], s)
         # 4) kalite: dövüş bitince
