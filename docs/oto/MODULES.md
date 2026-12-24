@@ -901,6 +901,9 @@
 | `x/1018_temas.js` | 1018 · Eşyanın temas gölgesi (V10-GORSEL 5): yerde duran her şeyin (sandık dışında kalan fıçı, kitaplık, heykel, fener ayağı, moloz) dibine yumuşak koyuluk iner; eşya zeminde yüzmez. | 4 |
 | `x/1019_on_duvar.js` | 1019 · Ön duvar (V10-GORSEL 13): kameraya yakın duvarın üstü simsiyah bir banttı, çünkü duvarın tepesi bütün ateşlerden yukarıda kalır ve hiç ışık almaz. | 4 |
 | `x/1020_tur_malzeme.js` | 1020 · Tür malzemesi (V10-GORSEL 7): düşman gövdesi zeminle aynı kahverengiydi. 760'ın doku karosu zaten neyin ne olduğunu biliyor (kemik, et, demir, deri, kumaş, pul); | 3 |
+| `x/1021_bas_isik.js` | 1021 · Her odaya tek baş ışık (V10-GORSEL2 14): odalarda birbirinin aynı 2–9 ateş yanıyordu, her köşe eşit aydınlıktı. Artık odanın bir baş ışığı var, gerisi loş: | 3 |
+| `x/1022_malzeme_isik.js` | 1022 · Malzeme farkı (V10-GORSEL2 8): metal, deri, kumaş, ıslak et ateşe aynı cevabı veriyordu, hepsi tek kilden gibiydi. | 3 |
+| `x/1023_patron_golge.js` | 1023 · Patronun gölgesi önce gelir (V10-GORSEL2 4): mühürlü mahzende patron doğmadan 1,6 sn boyunca gölgesi karşı duvardan sana doğru uzanıp arenayı kaplar; patron belirince gölge ayağına çekilir. | 9 |
 | `x/1030_deger.js` | 1030 · V10-B1 · Ganimetin değeri: efsanevi ve üstü eşya, düştüğü katın gelirine göre para eder ve sıradan nadirden belirgin güçlü düşer. | 2 |
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |

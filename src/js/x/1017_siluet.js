@@ -47,8 +47,9 @@ void main(){vec4 p=vec4(position,1.);yatir((km(skinIndex.x)*p*skinWeight.x+km(sk
  const yakin=(a,b)=>a.g17-b.g17;
  function tara(){L.length=BD.length=0;const px=P.x,pz=P.z;
   for(const l of Z.lights||[]){if(!isFinite(l.x)||!isFinite(l.z)||l.kem)continue;const q=(l.x-px)**2+(l.z-pz)**2;if(q<330){l.g17=q;L.push(l);}}L.sort(yakin);if(L.length>14)L.length=14;
-  const lv=FGOV.lv,mx=lv>=5?1:lv>=3?5:MOBILE?8:14;const ek=e=>{if(!e||!e.rig||!e.rig.root||e.gone)return;const q=(e.x-px)**2+(e.z-pz)**2;if(q<196){e.g17=e===P?-1:e.boss?q*.2:q;BD.push(e);}};
+  const lv=FGOV.lv,mx=lv>=5?1:lv>=3?5:MOBILE?8:14;const ek=e=>{if(!e||!e.rig||!e.rig.root||e.gone)return;const q=(e.x-px)**2+(e.z-pz)**2;if(q<(e.boss?300:196)){e.g17=e===P?-1:e.boss?q*.2:q;BD.push(e);}};
   ek(P);for(const e of Z.enemies||[])if(!e.rise)ek(e);for(const e of Z.allies||[])ek(e);if(Z.kind==='town')for(const e of Z.npcs||[])ek(e);BD.sort(yakin);if(BD.length>mx)BD.length=mx;}
+ const uz=e=>e.boss&&typeof PATRONGOLGE1023!=='undefined'?PATRONGOLGE1023.uz(e):1;/* patronun gölgesi her fazda uzar */
  const boyu=e=>e===P?1.85:Math.max(1,Math.min(5,(e.d&&e.d.quad?1.25:1.8)*(e.rig.root.scale.x||1)));
  /* saniyede 10: hangi iki ateş, ne kadar koyu, gölge nereye kadar */
  function hedef(b){const e=b.e,x=e.x,z=e.z;let top=.2,n=L.length;for(let i=0;i<n;i++){const l=L[i],d=(l.x-x)**2+(l.z-z)**2,q=1-d/144;W[i]=q>0?Math.min(1.5,.5+(l.i||1)*.35)*q*q/(.55+d*.26):0;}
@@ -58,12 +59,12 @@ void main(){vec4 p=vec4(position,1.);yatir((km(skinIndex.x)*p*skinWeight.x+km(sk
   for(const s of b.s)for(let k=0;k<2;k++)if(T[k]>=0&&s.l===L[T[k]]){s.v=T[k];T[k]=-1;}
   for(const s of b.s)if(s.v<0&&s.a<.03)for(let k=0;k<2;k++)if(T[k]>=0){s.l=L[T[k]];s.v=T[k];T[k]=-1;s.a=0;s.yeni=1;break;}
   for(const s of b.s){if(s.v<0){s.h=0;continue;}const l=s.l,w=W[s.v];s.h=w>.03?(s.v===a?Math.min(.97,.5+(w-u*.6)/top*1.5):Math.min(.7,Math.max(0,(w-u*.8)/W[a])*.8)):0;/* baskın ateşin gölgesi net, ikincisi eşlikçi */
-   let dx=x-l.x,dz=z-l.z;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;let t=.3;const ust=Math.min(4.6,boyu(e)*1.9);while(t<ust&&!duvar(x+dx*t,z+dz*t))t+=.22;s.ch=Math.max(.3,t-(t<ust?.12:0));if(s.yeni){s.c=s.ch;s.yeni=0;}}}
+   let dx=x-l.x,dz=z-l.z;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;let t=.3;const ust=Math.min(4.6,boyu(e)*1.9)*uz(e);while(t<ust&&!duvar(x+dx*t,z+dz*t))t+=.22;s.ch=Math.max(.3,t-(t<ust?.12:0));if(s.yeni){s.c=s.ch;s.yeni=0;}}}
  function yaz(b,dt){const e=b.e,r=e===P&&e.rig.root?e.rig.root.position:e,x=e.x,z=e.z,g=yG(x,z),boy=boyu(e),A=b.iL.array,G=b.iG.array;
   const yuk=e===P?Math.max(0,r.y-g):Math.max(0,(e.rig.root.position.y||0)-g),sol=(e.dead?Math.max(0,1-(+e.dead||0)*.5):1)*(e.g17>130?Math.max(0,(196-e.g17)/66):1),k=Math.min(1,dt*7);b.var=0;
   for(let i=0;i<2;i++){const s=b.s[i],o=i*4;s.a+=(s.h-s.a)*k;s.c+=((s.ch||1)-s.c)*k;const l=s.l;if(!l){A[o+3]=0;continue;}
    let dx=x-l.x,dz=z-l.z,d=Math.hypot(dx,dz)||.01,lx=l.x,lz=l.z;if(d<1){lx=x-dx/d;lz=z-dz/d;}/* ateşin dibinde gölge dağılmasın */
-   A[o]=lx;A[o+1]=Math.max((l.y||1.6)+.5-g*0,boy*1.22,2.5);A[o+2]=lz;A[o+3]=s.a*sol*Math.min(1,d*1.4)/(1+yuk*.8);if(A[o+3]>.01)b.var=1;G[o]=g;G[o+1]=boy;G[o+2]=Math.max(.2,s.c);G[o+3]=i;}
+   A[o]=lx;A[o+1]=Math.max(boy*.8,Math.max((l.y||1.6)+.5-g*0,boy*1.22,2.5)/uz(e));A[o+2]=lz;A[o+3]=s.a*sol*Math.min(1,d*1.4)/(1+yuk*.8);if(A[o+3]>.01)b.var=1;G[o]=g;G[o+1]=boy;G[o+2]=Math.max(.2,s.c);G[o+3]=i;}
   A[8]=x;A[9]=1;A[10]=z;A[11]=.82*sol/(1+yuk*3);G[8]=g;G[9]=boy;G[10]=1;G[11]=2;b.iL.needsUpdate=b.iG.needsUpdate=true;}
  /* kahraman, patron, yoldaş, kasabalı: görünen parçaları */
  const say=g=>g.attributes.position?g.attributes.position.count:0;
