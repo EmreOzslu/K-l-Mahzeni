@@ -392,6 +392,16 @@
       "paths": [
         "tools/tests/pol45_session.cjs"
       ]
+    },
+    "P45-04-RECONCILE-PROOF": {
+      "agent": "codex",
+      "base": "068e46de7be1443548e5880cb26cc41bcd3d183e",
+      "branch": "dot/p45-package-04-reconciled",
+      "id": "dot-p45-04-reconcile-proof-20261224",
+      "paths": [
+        "tools/tests/p45_reconcile_floor55_web.py",
+        "tools/tests/p45_reconcile_paired96_web.py"
+      ]
     }
   },
   "version": 1
