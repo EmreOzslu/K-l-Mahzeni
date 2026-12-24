@@ -387,6 +387,17 @@
         "tools/tests/p45_06_life.cjs",
         "docs/qa/p45-06-life.md"
       ]
+    },
+    "P45-06-SAVE": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-save-20261224",
+      "paths": [
+        "src/js/x/735_kayit_guvenligi.js",
+        "src/js/x/1050_cihaz_raporu.js",
+        "tools/tests/p45_06_save_report.cjs"
+      ]
     }
   },
   "version": 1
