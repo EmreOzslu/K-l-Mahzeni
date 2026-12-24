@@ -97869,6 +97869,7 @@ const KARE1014=(()=>{
            metre geriliyordu. Kemik yerinde kalıp kapanır, uçan kafa aynı yontunun ayrı ağıdır. Ölünün kopan kolu da artık gövdede kalmaz.
    Dönüş   Dövüş bitip kartta ve işlemcide pay kalınca kalite (69), netlik (706), piksel bütçesi (474) ve kare hedefi (995) saniyeler içinde geri gelir.
            Hemen ardından yine düşerse 30 sn eski yavaş kural geçerlidir: görüntü gidip gelmez.
+   Kasaba  Halk giriş karesinde topluca kurulur.
    Panel   Tek oyunculuda panel açıkken dünya çizilmez (995). Son sağlam kare ayrı bir tuvalde tutulur; ekran kartının boş ya da yarım tamponu görünmez.
    Kapatma: ?c1015=0 · __km1015() */
 const SAGLIK1015=(()=>{
@@ -97907,6 +97908,8 @@ const SAGLIK1015=(()=>{
    try{return _k.apply(this,arguments);}finally{HK=null;if(h.parent!==p){p.add(h);h.position.copy(q);h.scale.copy(s).multiplyScalar(.0001);h.visible=false;S.kafa=(S.kafa|0)+1;}}};
   const _s=spawnDebris;spawnDebris=function(x,y,z,vx,vy,vz,kind,col,obj){if(HK&&obj===HK.h){let k=null;try{k=kafa();}catch(e){self.KH&&KH(e)}return _s.call(this,x,y,z,vx,vy,vz,kind,col,k||DARBE393.decoy());}return _s.apply(this,arguments);};}
  function yaz(e,ad){S.onarim++;if(S.son.length<12)S.son.push(e.t+' '+ad);}
+ /* --- kasaba halkı: 98 girişten sonra karede iki kişi kurar, ilk saniye art arda takılırdı. Hepsi giriş karesinde kurulur --- */
+ if(typeof tlFill10==='function'){const _t=tlFill10;let zid=null;tlFill10=function(z){_t.apply(this,arguments);if(zid===TL10.zid)return;zid=TL10.zid;for(let n=0;n<60&&(TL10.qgWait.length||TL10.actWait.length);n++)_t(z);};}
  /* --- panel arkası --- */
  const F={c:null,x:null,taze:false};
  function foto(){const g=renderer.domElement;if(!g.width||!g.parentNode)return;

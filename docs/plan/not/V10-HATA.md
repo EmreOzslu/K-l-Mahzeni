@@ -19,3 +19,4 @@
 - 688: portre ekrandaki boyuna yüksek kaliteyle indirilir (PC'de kırık parlak kenar).
 - `saglik1015.yml`: main'e her gönderimde bot telefon ve PC kipinde oynar. Android ve web yayın akışları başka oturumun kilidinde: bot kırmızı yanar, yayını kendisi durduramaz.
 - 971/860 `temizle`: uyarı listesi (`Z.tele`) kendi döngüsü içinden kısaltılmaz; uyarı susturulur, `after(0)` ile çıkar.
+- 98_town10 (FERAH-456 kilidinde) halkı karelere yayıyordu; 1015 dışarıdan sarıp giriş karesinde kurdurur. Kasaba perf kapısı: ısınma takılması 6-8'den kapı sınırına iner; oturmuş kasabada 0.
