@@ -356,6 +356,19 @@
         "src/js/x/72_varlik.js",
         "tools/tests/p45_05b_assets.cjs"
       ]
+    },
+    "P45-05B-GEOMETRY": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-geometry-20261224",
+      "paths": [
+        "src/js/dunya/95_col10.js",
+        "src/js/dunya/99j_terrain10.js",
+        "src/js/dunya/24_layouts.js",
+        "tools/tests/p45_05b_geometry.cjs",
+        "docs/qa/p45-05b-geometry.md"
+      ]
     }
   },
   "version": 1
