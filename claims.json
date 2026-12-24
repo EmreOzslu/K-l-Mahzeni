@@ -344,6 +344,18 @@
         "tools/tests/v10_projectile1053.cjs",
         "docs/qa/P45-PACKAGE-05.md"
       ]
+    },
+    "P45-05B-ASSETS": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-assets-20261224",
+      "paths": [
+        "src/js/cekirdek/01d_gorsel744.js",
+        "src/js/dunya/22_assets.js",
+        "src/js/x/72_varlik.js",
+        "tools/tests/p45_05b_assets.cjs"
+      ]
     }
   },
   "version": 1
