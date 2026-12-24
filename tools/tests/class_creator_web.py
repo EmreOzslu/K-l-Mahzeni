@@ -3,8 +3,8 @@ from pathlib import Path
 import os
 from playwright.sync_api import sync_playwright
 root=Path(os.getenv('KM_CREATOR_ROOT',Path(__file__).resolve().parents[2]))
-# Current explicit release roster includes x710 Shadow Hunter and x711 Blood Priest.
-PLAYABLE=('sovalye','cadi','avci','rahip')
+# x710 Shadow Hunter and x711 Blood Priest are 'coming soon' (Emre, 2026-12-24).
+PLAYABLE=('sovalye','cadi')
 html=(root/'index.html').read_text()
 d=os.getenv('KM_CREATOR_PATCH')
 if d:
@@ -70,4 +70,4 @@ with sync_playwright() as w,w.chromium.launch(executable_path=os.getenv('KM_CHRO
      assert ev("MODE==='create'") and ev("classPlayable406(P?.cls)")
    assert p.locator('#cName').input_value()=='Kül Provası'
    assert not err,err
-   print(profile,language,(width,height),'8 previews, 4 locked, all skill cards reachable, creator bounds',m,flush=True)
+   print(profile,language,(width,height),'8 previews, 6 locked, all skill cards reachable, creator bounds',m,flush=True)

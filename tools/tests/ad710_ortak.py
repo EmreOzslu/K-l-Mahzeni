@@ -38,6 +38,7 @@ async def _kos(f, cls, w, h, q, mob, raf=0):
         await pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html{q}', wait_until='domcontentloaded', timeout=120000)
         await pg.wait_for_function('()=>window.__ev', timeout=120000); await pg.wait_for_timeout(3000)
         if cls:
+            if cls not in ('sovalye', 'cadi'): await t.ev("classPlayable406=c=>!!CLASSES[c],1")  # 'çok yakında' sınıflar yalnız testte açılır
             await t.fn(f"SHIP176.pass=1;setSlot(0);SELCLS='{cls}';startGame(newPlayer('{cls}','Vael',0),true);SHIP176.pass=0;return 1")
             await pg.wait_for_timeout(3500); await t.temiz()
         if raf: await t.ev('window.__ciz=render,render=()=>{},1')  # yazılım çizimi işlemciyi yutuyor: yalnız foto alırken çizilir

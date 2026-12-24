@@ -7,7 +7,7 @@
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests'))
 from ad710_ortak import kos, ROOT
-ap = argparse.ArgumentParser(); ap.add_argument('--kat', default='1-50'); ap.add_argument('--sinif', default='sovalye,cadi,avci,rahip')
+ap = argparse.ArgumentParser(); ap.add_argument('--kat', default='1-50'); ap.add_argument('--sinif', default='sovalye,cadi')
 ap.add_argument('--sn', type=int, default=300); ap.add_argument('--temiz', action='store_true'); ap.add_argument('--dogal', action='store_true'); ap.add_argument('--rapor', default='docs/oto/OTO_OYUNCU.md'); ap.add_argument('--tekrar', type=int, default=0); ap.add_argument('--is', dest='isci', type=int, default=4)
 A = ap.parse_args(); KAT = [k for g in A.kat.split(',') for k in (lambda u: range(int(u[0]), int(u[-1]) + 1))(g.split('-'))]; SINIF = A.sinif.split(',')
 # katın beklenen karakteri: seviye, eşya ve ağaç oyunun kendi üreticilerinden
@@ -19,6 +19,7 @@ HAZIR = """(()=>{P.lvl=%d;P.xp=0;P.treePts=Math.max(0,P.lvl-1-P.tree.length);P.p
 out = []
 async def oyna(t):
     if not await t.fn("return typeof BOT739!=='undefined'&&!!BOT739"): return t.ok(False, 'bot yok')
+    if set(SINIF) - {'sovalye', 'cadi'}: await t.ev("classPlayable406=c=>!!CLASSES[c],1")  # 'çok yakında' sınıflar yalnız botta açılır
     for f, ilk in ((f, None) for f in KAT): await kat(t, f, ilk)
 async def kat(t, f, ilk):
     c = SINIF[(f - 1 + A.tekrar) % len(SINIF)]

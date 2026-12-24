@@ -1,4 +1,4 @@
-/* 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder:
+/* 711 · V9-B02 · Kan Rahibi. Büyüyü canıyla öder:
      Bedel  : beceri bedeli can'dan gider (bedel × %0,35 azami can). Can yetmezse beceri çıkmaz; kendini öldüremez.
      Kan borcu: ödediğin can 6 sn "borç" olarak bekler. Kemik Kesik vuruşu borcun %20'sini, öldürme %45'ini geri getirir.
      Ruh    : ödedikçe ve biçtikçe dolar. Dolunca sıradaki beceri bedava ve 1,7 kat vurur.
@@ -8,7 +8,7 @@ const RAHIP711=(()=>{
  const S={debt:0,t:0,ruh:0,surge:0,pools:0,paid:0,back:0};
  const me=()=>typeof P!=='undefined'&&P&&P.cls==='rahip';
  if(!acik710(711))return{S,me};
- {const _cp=classPlayable406;classPlayable406=function(c){return c==='rahip'||_cp.apply(this,arguments);};}
+ /* Emre 2026-12-24: sınıf seçimde "Çok yakında" (406); açmak onun kararı */
  const K=SKILLS;Object.assign(K.r_kanmizrak,{lvl:1,cost:14});K.r_kangolu.lvl=2;K.r_dalga.lvl=3;K.r_ceset.lvl=4;K.r_iskelet.lvl=6;K.r_mizrak.lvl=10;K.r_kemikzirh.lvl=8;K.r_curume.lvl=12;K.r_buyucu.lvl=16;
  const C=CLASSES.rahip;C.load=['r_kesik','r_kanmizrak',null,null,null];C.sk.sort((a,b)=>K[a].lvl-K[b].lvl);
  C.d=T16('Büyüyü canıyla öder, biçerek geri alır. Ne kadar kanarsa o kadar sert vurur.','Pays for spells in life and reaps it back. The more it bleeds, the harder it hits.');

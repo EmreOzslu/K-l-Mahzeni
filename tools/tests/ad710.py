@@ -3,7 +3,8 @@ Kat 1–10 oynanışı: python3 tools/oto.py --kat 1-10 --sinif avci,rahip"""
 from ad710_ortak import kos
 D = "for(const e of Z.enemies)e.dead||(e.x=2,e.z=2);const mk=(dx,dz)=>{const e=spawnEnemy(Z,'zombie',P.x+dx,P.z+dz,0);e.hp=e.max=1e6;return e;};"
 async def f(t):
-    t.ok(await t.fn("return classPlayable406('avci')&&classPlayable406('rahip')&&!classPlayable406('bekci')"), 'iki sınıf açık, ötekiler kapalı')
+    t.ok(await t.fn("return Object.keys(CLASSES).filter(c=>classPlayable406(c)).sort().join()==='cadi,sovalye'"), 'yalnız şövalye ve cadı açık; avcı ve rahip çok yakında')
+    await t.ev("classPlayable406=c=>!!CLASSES[c],1")  # kuralları denemek için yalnız testte açılır
     for c in ('avci', 'rahip'):
         await t.fn(f"SHIP176.pass=1;setSlot(1);startGame(newPlayer('{c}','Vael',0),true);return 1"); await t.bekle(1500); await t.temiz()
         lv = await t.fn(f"return CLASSES.{c}.sk.slice(0,5).map(k=>SKILLS[k].lvl)"); t.ok(max(lv) <= 4, f'{c}: ilk 5 beceri 4. seviyeye dek açılıyor {lv}')

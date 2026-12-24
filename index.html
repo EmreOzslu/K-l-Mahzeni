@@ -83353,7 +83353,7 @@ gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004
  return S;
 })();
 
-/* 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır.
+/* 710 · V9-B01 · Gölge Avcısı. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır.
    Sınıf kuralı: en çok 3 tuzak durur; patlayan tuzak yakalar (kısa sersem) ve yakındaki tuzakları zincirler.
    Yol 5. seviyede seçilir (30 yerine; 30'a dek yolun sayı bonusu yarım):
      Gölge Bıçağı: takladan sonra gölgede kalırsın, ilk vuruş kesin kritik; öldürürse takla hemen dolar.
@@ -83364,7 +83364,7 @@ const AVCI710=(()=>{
  const S={stealth:0,first:0,roll:0,chain:0};
  const me=()=>typeof P!=='undefined'&&P&&P.cls==='avci';
  if(acik710(710)){
-  {const _cp=classPlayable406;classPlayable406=function(c){return c==='avci'||_cp.apply(this,arguments);};}
+  /* Emre 2026-12-24: sınıf seçimde "Çok yakında" (406); kural ve beceriler hazır bekler, açmak onun kararı */
   SKILLS.a_tuzak.lvl=2;SKILLS.a_bicak.lvl=5;
   SKILLS.a_tuzak.d=T16('Yere tuzak kurar. Basanı yakalar ve çevresiyle patlar; yakındaki tuzakları da tetikler. En çok 3 tuzak durur.','Sets a trap that snares and bursts, setting off nearby traps. Up to 3 at once.');
   const A=PATHS.avci;
@@ -83416,7 +83416,7 @@ const YOL710=(()=>{
  return{ask,early};
 })();
 
-/* 711 · V9-B02 · Kan Rahibi oynanır. Büyüyü canıyla öder:
+/* 711 · V9-B02 · Kan Rahibi. Büyüyü canıyla öder:
      Bedel  : beceri bedeli can'dan gider (bedel × %0,35 azami can). Can yetmezse beceri çıkmaz; kendini öldüremez.
      Kan borcu: ödediğin can 6 sn "borç" olarak bekler. Kemik Kesik vuruşu borcun %20'sini, öldürme %45'ini geri getirir.
      Ruh    : ödedikçe ve biçtikçe dolar. Dolunca sıradaki beceri bedava ve 1,7 kat vurur.
@@ -83426,7 +83426,7 @@ const RAHIP711=(()=>{
  const S={debt:0,t:0,ruh:0,surge:0,pools:0,paid:0,back:0};
  const me=()=>typeof P!=='undefined'&&P&&P.cls==='rahip';
  if(!acik710(711))return{S,me};
- {const _cp=classPlayable406;classPlayable406=function(c){return c==='rahip'||_cp.apply(this,arguments);};}
+ /* Emre 2026-12-24: sınıf seçimde "Çok yakında" (406); açmak onun kararı */
  const K=SKILLS;Object.assign(K.r_kanmizrak,{lvl:1,cost:14});K.r_kangolu.lvl=2;K.r_dalga.lvl=3;K.r_ceset.lvl=4;K.r_iskelet.lvl=6;K.r_mizrak.lvl=10;K.r_kemikzirh.lvl=8;K.r_curume.lvl=12;K.r_buyucu.lvl=16;
  const C=CLASSES.rahip;C.load=['r_kesik','r_kanmizrak',null,null,null];C.sk.sort((a,b)=>K[a].lvl-K[b].lvl);
  C.d=T16('Büyüyü canıyla öder, biçerek geri alır. Ne kadar kanarsa o kadar sert vurur.','Pays for spells in life and reaps it back. The more it bleeds, the harder it hits.');

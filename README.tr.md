@@ -14,7 +14,7 @@
 
 <p align="center"><img src="docs/readme/dongu-dovus.webp" width="100%" alt="Oyun içi görüntü: Kül Şövalyesi meşale ışığında bir düşman sürüsünü yarıyor."></p>
 
-<p align="center">Hayatta kalınacak <strong>50 kat</strong> &nbsp;·&nbsp; oynanacak <strong>4 sınıf</strong> &nbsp;·&nbsp; seninle dip arasında zincire asılı <strong>1 kafes</strong></p>
+<p align="center">Hayatta kalınacak <strong>50 kat</strong> &nbsp;·&nbsp; oynanacak <strong>2 sınıf</strong>, 2’si çok yakında &nbsp;·&nbsp; seninle dip arasında zincire asılı <strong>1 kafes</strong></p>
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-dovus-tr-koyu.svg"><img src="docs/readme/baslik-dovus-tr-acik.svg" width="640" alt="AĞIRLIĞI OLAN DÖVÜŞ"></picture></h2>
 
@@ -39,8 +39,8 @@ Her savuruş ardında kor bir yay bırakır, her ağır darbe göründüğü yer
 <td width="50%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="Büyü yapan Fırtına Cadısı."><br><strong>Fırtına Cadısı</strong><br>Şimşek, buz ve ateş. Kırılgandır ama odayı ilk o temizler.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="Yay geren Gölge Avcısı."><br><strong>Gölge Avcısı</strong><br>Oklar, zincirleme tuzaklar ve gölgede biten bir takla.</td>
-<td width="50%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="Ölülerin arasında Kan Rahibi."><br><strong>Kan Rahibi</strong><br>Büyünün bedelini kanıyla öder, sonra yaşayanlardan geri biçer.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="Yay geren Gölge Avcısı."><br><strong>Gölge Avcısı</strong> · çok yakında<br>Oklar, zincirleme tuzaklar ve gölgede biten bir takla.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="Ölülerin arasında Kan Rahibi."><br><strong>Kan Rahibi</strong> · çok yakında<br>Büyünün bedelini kanıyla öder, sonra yaşayanlardan geri biçer.</td>
 </tr>
 </table>
 

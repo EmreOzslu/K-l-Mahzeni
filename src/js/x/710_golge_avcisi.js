@@ -1,4 +1,4 @@
-/* 710 · V9-B01 · Gölge Avcısı oynanır. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır.
+/* 710 · V9-B01 · Gölge Avcısı. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır.
    Sınıf kuralı: en çok 3 tuzak durur; patlayan tuzak yakalar (kısa sersem) ve yakındaki tuzakları zincirler.
    Yol 5. seviyede seçilir (30 yerine; 30'a dek yolun sayı bonusu yarım):
      Gölge Bıçağı: takladan sonra gölgede kalırsın, ilk vuruş kesin kritik; öldürürse takla hemen dolar.
@@ -9,7 +9,7 @@ const AVCI710=(()=>{
  const S={stealth:0,first:0,roll:0,chain:0};
  const me=()=>typeof P!=='undefined'&&P&&P.cls==='avci';
  if(acik710(710)){
-  {const _cp=classPlayable406;classPlayable406=function(c){return c==='avci'||_cp.apply(this,arguments);};}
+  /* Emre 2026-12-24: sınıf seçimde "Çok yakında" (406); kural ve beceriler hazır bekler, açmak onun kararı */
   SKILLS.a_tuzak.lvl=2;SKILLS.a_bicak.lvl=5;
   SKILLS.a_tuzak.d=T16('Yere tuzak kurar. Basanı yakalar ve çevresiyle patlar; yakındaki tuzakları da tetikler. En çok 3 tuzak durur.','Sets a trap that snares and bursts, setting off nearby traps. Up to 3 at once.');
   const A=PATHS.avci;

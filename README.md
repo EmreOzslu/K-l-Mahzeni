@@ -14,7 +14,7 @@
 
 <p align="center"><img src="docs/readme/dongu-dovus.webp" width="100%" alt="Gameplay: the Ash Knight cuts through a pack of enemies by torchlight."></p>
 
-<p align="center"><strong>50 floors</strong> to survive &nbsp;·&nbsp; <strong>4 classes</strong> to play &nbsp;·&nbsp; <strong>1 cage</strong> on a chain between you and the bottom</p>
+<p align="center"><strong>50 floors</strong> to survive &nbsp;·&nbsp; <strong>2 classes</strong> to play, 2 coming soon &nbsp;·&nbsp; <strong>1 cage</strong> on a chain between you and the bottom</p>
 
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/baslik-dovus-en-koyu.svg"><img src="docs/readme/baslik-dovus-en-acik.svg" width="640" alt="COMBAT WITH WEIGHT"></picture></h2>
 
@@ -39,8 +39,8 @@ Every swing leaves a burning arc, and every heavy blow lands where it looks like
 <td width="50%" valign="top"><img src="docs/readme/sinif-cadi.jpg" width="100%" alt="The Storm Witch casting."><br><strong>Storm Witch</strong><br>Lightning, ice and fire. Breaks before anyone does, and clears the room first.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="The Shadow Hunter drawing a bow."><br><strong>Shadow Hunter</strong><br>Arrows, chained traps, and a roll that ends in the shadows.</td>
-<td width="50%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="The Blood Priest among the dead."><br><strong>Blood Priest</strong><br>Pays for spells with blood, then reaps it back from the living.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-avci.jpg" width="100%" alt="The Shadow Hunter drawing a bow."><br><strong>Shadow Hunter</strong> · coming soon<br>Arrows, chained traps, and a roll that ends in the shadows.</td>
+<td width="50%" valign="top"><img src="docs/readme/sinif-rahip.jpg" width="100%" alt="The Blood Priest among the dead."><br><strong>Blood Priest</strong> · coming soon<br>Pays for spells with blood, then reaps it back from the living.</td>
 </tr>
 </table>
 
