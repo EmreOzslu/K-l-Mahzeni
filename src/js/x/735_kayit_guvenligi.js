@@ -10,14 +10,25 @@
    Çıkış      Bulut kapalıyken hesaptan çıkmak ya da hesap değiştirmek bu cihazdaki kayıtları silerdi; artık silmez. Kapatma: ?c735=0 */
 PERSIST.push('mz735','kirli735','karantina735');
 const DOGRU735=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(735);
- const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return(h>>>0).toString(36);};
+ const fnvAdd=(h,s)=>{for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return h;};
+ const fnv=s=>(fnvAdd(0x811c9dc5,s)>>>0).toString(36);
  const say=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
  /* eşya olabilir mi: '' ya da neden */
  function esya(it){if(!it||typeof it!=='object')return'yok';if(it.kind!=='gear')return'';if(!say(it.rar,0,6)/* 6 = İlahi */)return'nadirlik';if(it.il!==undefined&&!say(it.il,0,600))return'seviye';if(typeof it.slot!=='string'||it.slot.length>12)return'yuva';if(it.q!==undefined&&!say(it.q,0,100))return'kalite';
   if(!Array.isArray(it.mods)||it.mods.length>14)return'özellik sayısı';for(const m of it.mods){if(!m||typeof m!=='object')return'özellik';for(const k in m)if(typeof m[k]==='number'&&!(Math.abs(m[k])<1e6))return'özellik değeri';}
   if(it.imp)for(const k in it.imp)if(typeof it.imp[k]==='number'&&!(Math.abs(it.imp[k])<1e6))return'temel değer';if(typeof it.name==='string'&&(it.name.length>90||/[<>]/.test(it.name)))return'ad';return'';}
  const im=it=>it?`${it.rar}.${it.il}.${it.uid||it.base||''}.${(it.mods||[]).length}`:'-';
- function ozet(d){const e=d.eq||{};return fnv('k735|'+[d.cls,d.lvl,Math.round(d.xp||0),Math.round(d.gold||0),d.maxFloor,d.acts,d.tier,(d.inv||[]).map(im).join(),Object.keys(e).sort().map(k=>k+im(e[k])).join(),(d.stash||[]).length,(d.son730&&d.son730.b&&d.son730.b.y+'/'+d.son730.b.d)||0].join('|'));}
+ function ozet(d){const e=d.eq||{},inv=d.inv||[];
+  // Non-array legacy values retain the previous exception/coercion path.
+  if(!Array.isArray(inv)||Object.getPrototypeOf(inv)!==Array.prototype||Object.hasOwn(inv,'map'))return fnv('k735|'+[d.cls,d.lvl,Math.round(d.xp||0),Math.round(d.gold||0),d.maxFloor,d.acts,d.tier,inv.map(im).join(),Object.keys(e).sort().map(k=>k+im(e[k])).join(),(d.stash||[]).length,(d.son730&&d.son730.b&&d.son730.b.y+'/'+d.son730.b.d)||0].join('|'));
+  // FNV over the same UTF-16 units and delimiters: save bytes and old seals
+  // stay identical without building the full inventory signature string.
+  let h=fnvAdd(0x811c9dc5,'k735|'+[d.cls,d.lvl,Math.round(d.xp||0),Math.round(d.gold||0),d.maxFloor,d.acts,d.tier].join('|')+'|');
+  for(let i=0;i<inv.length;i++){if(i)h=Math.imul(h^44,0x01000193);if(i in inv)h=fnvAdd(h,im(inv[i]));}
+  h=Math.imul(h^124,0x01000193);const keys=Object.keys(e).sort();
+  for(let i=0;i<keys.length;i++){if(i)h=Math.imul(h^44,0x01000193);h=fnvAdd(h,keys[i]+im(e[keys[i]]));}
+  return(fnvAdd(h,'|'+[(d.stash||[]).length,(d.son730&&d.son730.b&&d.son730.b.y+'/'+d.son730.b.d)||0].join('|'))>>>0).toString(36);
+ }
  /* yüklenen oyuncu: düzeltilenlerin listesi */
  function onar(p){const L=[],k=(a,v,n)=>{if(p[a]!==v){L.push(n);p[a]=v;}};
   if(!say(p.lvl,1,100)||p.lvl%1)k('lvl',clamp(Math.round(+p.lvl)||1,1,100),'seviye');if(!say(p.xp,0,1e15))k('xp',0,'tecrübe');if(!say(p.gold,0,1e12))k('gold',say(p.gold,1e12,Infinity)?1e12:0,'altın');
@@ -36,7 +47,12 @@ const DOGRU735=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(735);
     if(d&&d.mz735&&d.mz735!==ozet(d)){p.kirli735=1;}
     const L=onar(p);if(L.length){p.kirli735=1;try{localStorage.setItem(SAVEK+'_ham735',localStorage.getItem(SAVEK)||'');}catch(e){}setTimeout(()=>{try{msg(`<b style="color:#ffb060">${T('Kayıt onarıldı','Save repaired')}</b> · ${[...new Set(L)].slice(0,4).join(', ')}`);}catch(e){}},2500);}}catch(e){console.warn('735',e);}return p;};}
  /* ---------- tablo satırı ---------- */
- const gun=()=>Math.floor(Date.now()/864e5),imz=(k,r)=>{const o=Object.assign({},r);delete o.h;return fnv('t735|'+k+'|'+Object.keys(o).sort().map(x=>x+'='+o[x]).join('|'));};
+ const gun=()=>Math.floor(Date.now()/864e5),imz=(k,r)=>{
+  // Preserve old own-key clone semantics (including a legacy '__proto__').
+  const o=Object.assign({},r);delete o.h;const keys=Object.keys(o).sort();let h=fnvAdd(0x811c9dc5,'t735|'+k+'|');
+  for(let i=0;i<keys.length;i++){if(i)h=Math.imul(h^124,0x01000193);const x=keys[i];h=fnvAdd(h,x+'='+o[x]);}
+  return(h>>>0).toString(36);
+ };
  const imzala=(k,r)=>{r.h=imz(k,r);return r;};
  function satir(k,r){if(!AK)return true;if(!r||typeof r!=='object'||typeof r.n!=='string'||!r.n||r.n.length>20||/[<>]/.test(r.n)||!CLASSES[r.c]||!say(r.l,1,100)||r.w!==weekNo()||r.h!==imz(k,r))return false;
   if(k==='sonsuz'){const l=typeof r.k==='string'&&r.k?r.k.split(','):[];return say(r.d,1,500)&&r.d%1===0&&l.every(x=>LANET730.L[x])&&l.length<=Math.floor(r.d/5)&&LANET730.yuk(l)===r.y;}

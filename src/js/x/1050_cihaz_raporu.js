@@ -44,12 +44,17 @@ const CIHAZ1050=(()=>{
   if(!report.intervalSamples)p.append(el('small',tr('Kullanılabilir kare aralığı yok; FPS hesaplanmadı.','No usable frame interval; FPS was not calculated.')));
   if(report.sampleStatus!=='normal')p.append(el('small',tr('Tanısal rapor: kare örneği az veya zamanlayıcı gecikti. Bu ölçüm normal 15 saniyelik sonuçla karşılaştırılamaz.','Diagnostic report: few frame samples or delayed timer. Not comparable with a normal 15-second result.')));
   p.append(el('small',tr('Yalnız tarayıcıdaki çizim aralıkları; ekran sunumu ve fiziksel cihaz doğrulaması değildir. Rapor kimliksizdir ve gönderilmedi.','Browser render intervals only; not display presentation or physical-device attestation. Anonymous, not sent.')));
-  const data=JSON.stringify(report,null,2),name='ashbelow-device-report.json',file=()=>new File([data],name,{type:'application/json'});
+  const data=JSON.stringify(report,null,2),name='ashbelow-device-report.json';let reportFile;
+  // One immutable file per result; do not include a device clock timestamp
+  // in the transferable File metadata either (JSON already omits it).
+  const file=()=>reportFile??=new File([data],name,{type:'application/json',lastModified:0});
   function manual(){let area=p.querySelector('textarea');if(!area){area=el('textarea');area.readOnly=true;area.value=data;area.setAttribute('aria-label',tr('Rapor JSON metni','Report JSON text'));p.append(area);}area.focus();area.select();}
   const actions=el('div');actions.className='cihazActions1050';
   actions.append(button(tr('JSON indir','Download JSON'),()=>{
-   try{const a=el('a'),url=URL.createObjectURL(file());a.href=url;a.download=name;D.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+   let a=null,url=null,scheduled=false;
+   try{a=el('a');url=URL.createObjectURL(file());a.href=url;a.download=name;D.body.append(a);a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);scheduled=true;}
    catch(e){manual();}
+   finally{try{a?.remove();}catch{}if(url!==null&&!scheduled)try{URL.revokeObjectURL(url);}catch{}}
   }),button(tr('JSON kopyala','Copy JSON'),async()=>{try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(data);p.querySelector('[role=status]').textContent=tr('Rapor kopyalandı.','Report copied.');}catch(e){if(p.isConnected)manual();}}));
   try{if(navigator.share&&navigator.canShare?.({files:[file()]}))actions.append(button(tr('Paylaş…','Share…'),async()=>{try{await navigator.share({files:[file()]});}catch(e){if(e?.name!=='AbortError'&&p.isConnected)manual();}}));}catch(e){}
   actions.append(button(tr('Kapat','Close'),remove));p.append(actions);

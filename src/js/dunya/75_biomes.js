@@ -20,15 +20,15 @@ function terrain5(z,B){const W=z.W,H=z.H,g=z.grid,id=z.id||1;z.void5=new Set();z
  const allOpen=(x,y,r)=>{for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(at(x+a,y+b)!==0)return false;return true;};
  const safeRoom=r=>r!==z.rooms[0]&&r!==z.exitRoom;
  for(const t of B.ter){
-  if(t==='erode'){const add=[];for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){if(g[y*W+x]!==1||z.pil.has(y*W+x))continue;let o=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(at(x+a,y+b)===0)o++;if(o>=3&&vnoise(x*.35,y*.35,id)>.56)add.push([x,y]);}add.forEach(([x,y])=>set(x,y,0));}
+  if(t==='erode'){const add=[];for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){if(g[y*W+x]!==1||z.pil.has(y*W+x))continue;let need=3;scan:for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(at(x+a,y+b)===0&&--need===0)break scan;if(!need&&vnoise(x*.35,y*.35,id)>.56)add.push(y*W+x);}for(let i=0;i<add.length;i++)g[add[i]]=0;}
   if(t==='alcove'){z.rooms.forEach(r=>{for(let k=0;k<2;k++){const side=RI(0,3);const x=side<2?RI(r.x+1,r.x+r.w-2):(side===2?r.x-1:r.x+r.w),y=side>=2?RI(r.y+1,r.y+r.h-2):(side===0?r.y-1:r.y+r.h);const dx=side===2?-1:side===3?1:0,dy=side===0?-1:side===1?1:0;
     if(at(x,y)===1&&at(x+dx,y+dy)===1&&at(x+dx*2,y+dy*2)===1&&at(x+dy,y+dx)===1&&at(x-dy,y-dx)===1){set(x,y,0);(z.alc5=z.alc5||[]).push([x+.5,y+.5]);}}});}
   if(t==='island'){z.rooms.forEach(r=>{if(!safeRoom(r)||r.w<9||r.h<9)return;for(let k=0;k<RI(2,4);k++){const x=RI(r.x+2,r.x+r.w-3),y=RI(r.y+2,r.y+r.h-3);if(dist(x,y,r.cx,r.cy)<2.5)continue;if(allOpen(x,y,1))set(x,y,1);}});}
   if(t==='pit'){z.rooms.forEach(r=>{if(!safeRoom(r)||r.w<9||r.h<9||chance(.45))return;const x=RI(r.x+2,r.x+r.w-4),y=RI(r.y+2,r.y+r.h-4);if(dist(x,y,r.cx,r.cy)<3)return;for(let a=-1;a<=2;a++)for(let b=-1;b<=2;b++)if(at(x+a,y+b)!==0)return;
     for(let a=0;a<2;a++)for(let b=0;b<2;b++){set(x+a,y+b,2);z.void5.add((y+b)*W+x+a);}});}
   if(t==='chasm'){z.rooms.forEach(r=>{if(!safeRoom(r)||r.w<11||r.h<11||r.pool||chance(.35))return;const cx=r.x+r.w/2,cy=r.y+r.h/2,rx=r.w/2-3,ry=r.h/2-3;const cells=[];
-    for(let x=r.x+3;x<r.x+r.w-3;x++)for(let y=r.y+3;y<r.y+r.h-3;y++){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;if(dx*dx+dy*dy<1+vnoise(x*.6,y*.6,id+5)*.35-.2&&at(x,y)===0)cells.push([x,y]);}
-    if(cells.length<6)return;cells.forEach(([x,y])=>{set(x,y,2);z.void5.add(y*W+x);});
+    for(let x=r.x+3;x<r.x+r.w-3;x++)for(let y=r.y+3;y<r.y+r.h-3;y++){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;if(dx*dx+dy*dy<1+vnoise(x*.6,y*.6,id+5)*.35-.2&&at(x,y)===0)cells.push(x,y);}
+    if(cells.length<12)return;for(let i=0;i<cells.length;i+=2){const x=cells[i],y=cells[i+1];set(x,y,2);z.void5.add(y*W+x);}
     /* köprü: odanın ortasından boydan boya 2 hücre */const hz=r.w>=r.h;for(let i=(hz?r.x:r.y);i<(hz?r.x+r.w:r.y+r.h);i++)for(let k=0;k<2;k++){const x=hz?i:Math.floor(cx)-1+k,y=hz?Math.floor(cy)-1+k:i;if(z.void5.has(y*W+x)){set(x,y,0);z.void5.delete(y*W+x);z.bridge5.push([x,y,hz]);}}});}
   if(t==='dais'){z.rooms.forEach(r=>{if(!safeRoom(r)||r.w<9||r.h<9||chance(.5))return;if(allOpen(r.cx,r.cy,2))z.dais5.push([r.cx+.5,r.cy+.5,Math.min(r.w,r.h)/2-2.2]);});}}
 }

@@ -48,14 +48,22 @@ const KAT499=(()=>{
  {const _sz=spawnZone;spawnZone=function(z){if(!ok(z))return _sz.apply(this,arguments);const A=ACTS[z.act],m0=A&&A.mobs,f=fam(z);if(!m0||f===m0||!f.length)return _sz.apply(this,arguments);A.mobs=f;try{return _sz.apply(this,arguments);}finally{A.mobs=m0;}};}
 
  /* ---------- oda çözümlemesi ---------- */
- function openings(z,r){const W=z.W,H=z.H,g=z.grid,ring=[];for(let x=r.x-1;x<=r.x+r.w;x++)ring.push([x,r.y-1]);for(let y=r.y;y<r.y+r.h;y++)ring.push([r.x+r.w,y]);for(let x=r.x+r.w;x>=r.x-1;x--)ring.push([x,r.y+r.h]);for(let y=r.y+r.h-1;y>=r.y;y--)ring.push([r.x-1,y]);
-  const segs=[];let cur=null;for(const[x,y]of ring){const f=x>0&&y>0&&x<W-1&&y<H-1&&g[y*W+x]===0;if(f){if(!cur){cur={n:0,sx:0,sy:0};segs.push(cur);}cur.n++;cur.sx+=x;cur.sy+=y;}else cur=null;}
-  if(segs.length>1){const a=ring[0],b=ring[ring.length-1],fa=g[a[1]*W+a[0]]===0,fb=g[b[1]*W+b[0]]===0;if(fa&&fb){const s=segs.shift(),l=segs[segs.length-1];l.n+=s.n;l.sx+=s.sx;l.sy+=s.sy;}}
+ function openings(z,r){const W=z.W,H=z.H,g=z.grid,segs=[];let cur=null,first=true,fx,fy,lx,ly;
+  const visit=(x,y)=>{if(first){fx=x;fy=y;first=false;}lx=x;ly=y;const f=x>0&&y>0&&x<W-1&&y<H-1&&g[y*W+x]===0;if(f){if(!cur){cur={n:0,sx:0,sy:0};segs.push(cur);}cur.n++;cur.sx+=x;cur.sy+=y;}else cur=null;};
+  for(let x=r.x-1;x<=r.x+r.w;x++)visit(x,r.y-1);for(let y=r.y;y<r.y+r.h;y++)visit(r.x+r.w,y);for(let x=r.x+r.w;x>=r.x-1;x--)visit(x,r.y+r.h);for(let y=r.y+r.h-1;y>=r.y;y--)visit(r.x-1,y);
+  if(segs.length>1){const fa=g[fy*W+fx]===0,fb=g[ly*W+lx]===0;if(fa&&fb){const s=segs.shift(),l=segs[segs.length-1];l.n+=s.n;l.sx+=s.sx;l.sy+=s.sy;}}
   return segs.map(s=>{const x=s.sx/s.n+.5,y=s.sy/s.n+.5,cx=r.x+r.w/2,cy=r.y+r.h/2,nx=Math.sign(Math.round(x-cx)),ny=Math.sign(Math.round(y-cy));const hz=Math.abs(x-cx)/r.w>Math.abs(y-cy)/r.h;return{x,y,n:s.n,ox:hz?nx:0,oy:hz?0:ny};});}
  function distField(z,sx,sy){const W=z.W,H=z.H,g=z.grid,d=new Int32Array(W*H).fill(-1),ix=Math.floor(sx),iy=Math.floor(sy);
   if(!(ix>=0&&ix<W&&iy>=0&&iy<H))return d;
   const s=iy*W+ix;if(g[s]!==0)return d;
   const q=[s];d[s]=0;let h=0;
+  /* Dikdörtgen tamsayı grid: yön sırası aynı, satır taşmasını kontrol et ve indeks farkıyla yürü. */
+  if(Number.isSafeInteger(W)&&Number.isSafeInteger(H)){while(h<q.length){const c=q[h++],x=c%W,v=d[c]+1;
+   let n;if(x<W-1){n=c+1;if(d[n]<0&&g[n]===0){d[n]=v;q.push(n);}}
+   if(x>0){n=c-1;if(d[n]<0&&g[n]===0){d[n]=v;q.push(n);}}
+   if(c+W<d.length){n=c+W;if(d[n]<0&&g[n]===0){d[n]=v;q.push(n);}}
+   if(c>=W){n=c-W;if(d[n]<0&&g[n]===0){d[n]=v;q.push(n);}}
+  }return d;}
   while(h<q.length){const c=q[h++],x=c%W,y=(c/W)|0;
    for(const[a,b]of D4){const nx=x+a,ny=y+b;if(nx<0||nx>=W||ny<0||ny>=H)continue;
     const n=ny*W+nx;if(d[n]<0&&g[n]===0){d[n]=d[c]+1;q.push(n);}
@@ -66,7 +74,7 @@ const KAT499=(()=>{
 
  /* ---------- seeded plan (her istemcide aynı) ---------- */
  function plan(z){const gd=gdep(z),c=kc(z),ex=new Set([z.rooms[0],z.exitRoom,z.safe268&&z.safe268.r,z.donum268&&z.donum268.r].filter(Boolean));
-  const L=z.rooms.map((r,i)=>({r,i,op:openings(z,r),a:r.w*r.h})).filter(o=>o.i>0&&!ex.has(o.r)&&o.op.length);
+  const L=[];for(let i=0;i<z.rooms.length;i++){if(!(i in z.rooms))continue;const r=z.rooms[i];if(r==null){openings(z,r);continue;}if(i===0||ex.has(r))continue;const op=openings(z,r);if(op.length)L.push({r,i,op,a:r.w*r.h});}
   const p={L,cages:[],traps:[],pools:[],pil:[],arch:[],chain:[],amb:[],sleep:[],patrol:[],wave:null,risk:null,dark:null,col:null,lore:null,ev:null,kis:null,gd};const used=new Set();const take=o=>{used.add(o.i);return o;};
   const free=f=>L.filter(o=>!used.has(o.i)&&(!f||f(o)));
   /* 8+18+24: çıkmaz oda → kafesli hazine */

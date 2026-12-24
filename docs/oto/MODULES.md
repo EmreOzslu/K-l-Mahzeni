@@ -160,7 +160,7 @@
 | `99n_drawer10.js` | 1.0.7+ · Mobil menü çekmecesi: tek ☰ düğmesi → Çanta, Beceriler, Pasif, Parti, Ayarlar, Kale Portalı | 2 |
 | `99o_gfx10.js` | 1.0.7+ · Grafik: zemin/duvar/PBR dokularında 8× anizotropik filtre; Yüksek profilde bloom yoluna FXAA kenar yumuşatma | 3 |
 | `99p_sfx10.js` | 1.0.7+ · Yeni sesler (WebAudio sentezi, dosya gerektirmez): yay çekişi/bırakışı, arbalet kurma, görev al/teslim, kapı, köpek, kuzgun, at, toplanma, çekmece | 2 |
-| `99q_netfx10.js` | 1.0.7+ · Online görünürlük: şarj pozu ('ch' alanı) ve nihai beceri efekti ('sa10' paketi) uzak oyunculara gider (yalnız görsel) | 2 |
+| `99q_netfx10.js` | 1.0.7+ · Online görünürlük: şarj pozu ('ch' alanı) ve nihai beceri efekti ('sa10' paketi) uzak oyunculara gider (yalnız görsel) | 3 |
 | `99r_coop10.js` | 1.0.7+ · Co-op etkinlikleri: Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); | 6 |
 | `99s_mig10.js` | 1.0.7+ · Oda sahibi göçü: oda sahibi ayrılıp geri gelmezse en küçük oyuncu numaralı konuk aynı oda koduyla odayı devralır, diğerleri ona bağlanır. | 1 |
 | `99t_world10.js` | 1.0.7+ · Açık dünya: Kül Kalesi'nden 4 yöne çıkış (her yön ayrı seed + bölge paleti) ve her açık dünyada Büyük Mahzen girişi | 2 |
@@ -352,7 +352,7 @@
 | `x/128_ilkadim.js` | V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar | 1 |
 | `x/129_kisa.js` | V7-19 · panel düğmeleri: kısa etiket (≤2 kelime) + tek renk simge + ipucu (title, mobilde uzun basış). Yalnız panel çizilince çalışır, kare başına iş yok. | 6 |
 | `x/130_klipayar.js` | V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. | 1 |
-| `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 10 |
+| `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 11 |
 | `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 3 |
 | `x/134_kk.js` | V1-08 · KayKit Dungeon Remastered (CC0) modüler duvar kiti. Zindan/harita duvarı: kutu duvar önce kurulur (çarpışma/görüş/LOW yedeği), parçalar yüklüyse kutular gizlenip | 5 |
 | `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 10 |
@@ -552,7 +552,7 @@
 | `x/426_omuz_kusagi.js` | 426 · Omuz kuşağı: GLB kahramanda köprücük kemikleri kolu izler (kürek-kol ritmi). | 3 |
 | `x/427_cadi_durus.js` | 427 · Fırtına Cadısı tam duruşu: atölyedeki gerçek mocap (şövalyenin 375 duruşunun cadı karşılığı). | 27 |
 | `x/428_vurus_agirligi.js` | 428 · Vuruş ağırlığı: Kül Şövalyesi ve Fırtına Cadısı (web sürümündeki iki sınıf). | 5 |
-| `x/429_mobil_online.js` | 429 · Online: diğer oyuncu yerel oyuncuyla aynı güncel kahraman modelini kullanır (Emre, 2026-12-13: "karşı karakter eski tasarımla duruyor"). | 3 |
+| `x/429_mobil_online.js` | 429 · Online: diğer oyuncu yerel oyuncuyla aynı güncel kahraman modelini kullanır (Emre, 2026-12-13: "karşı karakter eski tasarımla duruyor"). | 4 |
 | `x/430_masaustu_hud.js` | 430 · Emre 2026-12-13: masaüstü/iPad HUD'u eğri büğrü. | 1 |
 | `x/431_kadin_sesi.js` | 431 · Kadın sınıfların sesi. Cadı, Rahibe ve Dansçı hasar alınca, ölünce ve savaş naralarında | 4 |
 | `x/432_cadi_yuruyus.js` | 432 · Fırtına Cadısı yürüyüş ve koşusu: atölyedeki gerçek mocap (şövalyenin 377/379 karşılığı). | 24 |
@@ -595,7 +595,7 @@
 | `x/496_temasin_iki_izi.js` | İki küçük temas imzası. Yalnız gerçek isabette, eldeki parçacık havuzunda. | 1 |
 | `x/497_isci_rotasi.js` | 497 · Eşyayı inceleyene işçilik eşikleri ve kuşanılan parçayla görünüş kademesi. | 2 |
 | `x/498_silah_tarzi.js` | 498 · Silah türü dövüş tarzını belirler: Kül Şövalyesi ve Fırtına Cadısı için 8'er silah sınıfı. | 20 |
-| `x/499_kat_tasarimi.js` | KAT499 · Kat tasarımı: 30 önerinin eksik kalanları | 43 |
+| `x/499_kat_tasarimi.js` | KAT499 · Kat tasarımı: 30 önerinin eksik kalanları | 44 |
 | `x/502_kilic_ejder_temasi.js` | Kılıcın çapraz sıçraması, Ejder Nefesi'nin yükselen közü. | 1 |
 | `x/508_hamle_yorunge_temasi.js` | Kül Hamlesi ile Yörünge Küreleri'nin birbirinden farklı ilk isabetleri. | 1 |
 | `x/510_yarik_firtina_temasi.js` | İlk hedefe bağlı kısa isabet imzaları; yeni geometri, ses veya RNG yok. | 1 |
@@ -616,7 +616,7 @@
 | `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 13 |
 | `x/531_koleksiyon_kusan.js` | 531 · Koleksiyon görünümleri: yerel oturum, gerçek donanım üstünde, güç ve tutuş değişmez. | 6 |
 | `x/537_ayarlar_paneli.js` | 537: improve the existing settings UI without replacing setting controls or saving code. | 1 |
-| `x/538_alt_takim_dokular.js` | 538 · Anatomical full-set silhouettes and original reusable procedural surfaces. | 7 |
+| `x/538_alt_takim_dokular.js` | 538 · Anatomical full-set silhouettes and original reusable procedural surfaces. | 8 |
 | `x/539_zirh_oturusu.js` | 539 · Catalogue cuirass families re-cut on authentic GLB topology. | 9 |
 | `x/540_migfer_uyumu.js` | 540 · Koleksiyon başlıkları gerçek baş kemiğine oturur; kuşanılan yuvanın gücüne dokunmaz. | 6 |
 | `x/541_esya_ikonlari.js` | 541: shared equipment iconography, no gameplay state. | 7 |
@@ -752,7 +752,7 @@
 | `x/732_haftalik_yasa.js` | 732 · V9-B22 · Haftalık yasa: hafta boyunca herkes için aynı üç kat, aynı iki lanet, tek deneme, tek ödül. | 9 |
 | `x/733_saglam_parti.js` | 733 · V9-B23 · Sağlam parti. | 17 |
 | `x/734_pazar.js` | 734 · V9-B24 · Pazar: oyuncular arası ilan. Hesap gerekir; işlem Firestore'da bölünmez (tek commit, koşullu yazma). | 10 |
-| `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 12 |
+| `x/735_kayit_guvenligi.js` | 735 · V9-B25 · Kayıt güvenliği ve bulut çakışması. | 13 |
 | `x/736_diyar_muzigi.js` | 736 · V9-B26 · Diyar müziği: beş diyarın kendi tonu ve temposu, her birinde üç katman (sakin, gerilim, dövüş); Vorh, bölüm muhafızı ve lordlar için ayrı tema. | 5 |
 | `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 8 |
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 464 |
@@ -848,8 +848,8 @@
 | `x/955_eski_kat.js` | 955 · Külden önceki kat (Emre'nin 14. seçimi). Taşın içinde tertemiz bir kapı: mahzenin yandığı günden önceki, ışıklı hâline açılır. | 20 |
 | `x/956_gizemli_isaret.js` | 956 · Gizemli İşaretler. 916'nın zaten oluşturduğu tek çatlak üzerindeki | 4 |
 | `x/957_yasayan_kalintilar.js` | 957 · Yaşayan Kalıntılar: keşfedilmiş, halen var olan dünya nesnelerinin | 10 |
-| `x/958_ekipman_setleri.js` | 958 · Ekipman setleri. İki yerel şablon; yalnız eldeki tanımlı native eşya, | 14 |
-| `x/959_gelisim_gunlugu.js` | 959 · Gerçek karakter gelişim günlüğü: yalnız ölçülmüş native stat ve kuşanılan | 7 |
+| `x/958_ekipman_setleri.js` | 958 · Ekipman setleri. İki yerel şablon; yalnız eldeki tanımlı native eşya, | 15 |
+| `x/959_gelisim_gunlugu.js` | 959 · Gerçek karakter gelişim günlüğü: yalnız ölçülmüş native stat ve kuşanılan | 8 |
 | `x/960_demirci_onizleme.js` | 960 · Gerçek güçlendirme önizlemesi. Native 160 bedeli/şansı ve gerçek | 7 |
 | `x/961_kuyu_basi.js` | 961 · Kuyu başı: kuyunun ağzındaki ip çıkrığı ve ondan açılan tek panel. Kuyuyla ilgili bütün işler (olta, dilek, duyu takası) buraya bölüm olarak takılır; ayrı ayrı istem çıkmaz. | 7 |
 | `x/962_kuyu_oltasi.js` | 962 · Kuyu oltası: çıkrıktan kuyuya ip salınır. Basılı tut iner, bırak bekle; ip kıpırdadığında asıl. Kıpırtının ritmi ne geldiğini söyler: ağır ağır (eser), iki kısa tık (mektup), delice (yaratık). | 23 |

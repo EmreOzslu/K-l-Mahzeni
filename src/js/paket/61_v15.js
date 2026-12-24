@@ -86,12 +86,26 @@ const ACH5=[['ilk','İlk Kan','100 düşman öldür',()=>P.kills>=100,'Çaylak']
  ['sandik','Lanet Kırıcı','3 Lanetli Sandık',()=>ac('chest')>=3,'Lanet Kırıcı'],['lanet','Kumarbaz','5 lanet kabul et',()=>ac('curse')>=5,'Kumarbaz'],['odul','Ödül Avcısı','10 Kan Avı',()=>ac('bounty')>=10,'Ödül Avcısı'],['srank','Stil Ustası','S rütbesine çık',()=>STY5.best>=4||ac('srank')>=1,'Gösterişçi'],
  ['sezon','Kül Taşıyıcı','Sezon yolculuğunda 5 adım',()=>P.s1&&P.s1.cl&&P.s1.cl.length>=5,'Kül Taşıyıcı'],['sefer','Seferi','Bir Haftalık Sefer bitir',()=>P.sf&&P.sf.runs>=1,'Seferi'],['zengin','Hazine','50.000 altın biriktir',()=>P.gold>=50000,'Hazinedar'],['mitik','Mitik Dokunuş','Mitik eşya kuşan',()=>Object.values(P.eq||{}).some(i=>i&&i.rar>=5),'Mitik']];
 function ac(k){return(P.ach5&&P.ach5.c&&P.ach5.c[k])||0;}
-setInterval(()=>{try{if(true)return;P.ach5=P.ach5||{d:{},c:{}};if(STY5.best>=4)P.ach5.c.srank=1;for(const A of ACH5){if(P.ach5.d[A[0]])continue;if(A[3]()){P.ach5.d[A[0]]=Date.now();P.gold+=500+P.lvl*20;try{S1().kr+=10;}catch(_){}achToast(A);save();}}}catch(e){}},2000);
+/* Otomatik başarım ödülü kapalıdır (eski her 2 sn callback koşulsuz dönüyordu); boş saat kurma. */
 function achToast(A){const d=document.createElement('div');d.className='ach5';d.innerHTML=`<i>♛</i><div><small>BAŞARIM</small><b>${esc(A[1])}</b><span>${esc(A[2])} · unvan: ${esc(A[4])}</span></div>`;document.body.appendChild(d);sfx('myth');setTimeout(()=>d.classList.add('out'),2700);setTimeout(()=>d.remove(),3100);}
 XP.ach5={t:'Başarımlar ve Unvanlar',html(){const D=(P.ach5&&P.ach5.d)||{};const n=Object.keys(D).length;return`<div class="oth"><small>${n}/${ACH5.length} başarım · seçili unvan: <b style="color:#ffd070">${esc(P.title5||'yok')}</b></small><div class="achg">${ACH5.map(A=>{const ok=!!D[A[0]];return`<button class="ach${ok?' ok':''}${P.title5===A[4]?' on':''}" ${ok?`data-ttl="${esc(A[4])}"`:'disabled'}><b>${ok?'♛':'⚿'} ${esc(A[1])}</b><small>${esc(A[2])}</small><i>${esc(A[4])}</i></button>`;}).join('')}</div></div>`;},
  bind(B){B.querySelectorAll('[data-ttl]').forEach(b=>b.onclick=()=>{P.title5=P.title5===b.dataset.ttl?null:b.dataset.ttl;save();renderPanel();});}};
-setInterval(()=>{const c=document.getElementById('lvC');if(!c||!P)return;let t=c.querySelector('.ttl5');if(P.title5){if(!t){t=document.createElement('em');t.className='ttl5';c.parentNode.insertBefore(t,c.nextSibling);}t.textContent='« '+P.title5+' »';}else if(t)t.remove();},1000);
-setTimeout(()=>{try{}catch(e){}},1000);
+/* Unvan #lvC'nin kardeşidir; bir saniyede bir yeni kardeş üretme. */
+let titleHost5=null;
+function titleOwned5(el,host){return el.parentNode===host||el.parentNode?.id==='lvC';}
+function titleClear5(host){for(const e of host.querySelectorAll('.ttl5'))if(titleOwned5(e,host))e.remove();}
+function titleTick5(){
+ const c=document.getElementById('lvC'),host=c&&c.parentNode;
+ if(titleHost5&&titleHost5!==host)titleClear5(titleHost5);titleHost5=host;
+ if(!host)return;const v=P&&P.title5;let t=null;
+ // Eski mükerrer kardeşleri ve artık seçilmeyen/önceki kahramanın unvanını da temizle.
+ for(const e of host.querySelectorAll('.ttl5'))if(titleOwned5(e,host)){if(!v||t)e.remove();else t=e;}
+ if(!v)return;
+ if(!t){t=document.createElement('em');t.className='ttl5';}
+ if(t!==c.nextSibling)host.insertBefore(t,c.nextSibling);
+ const label='« '+v+' »';if(t.textContent!==label)t.textContent=label;
+}
+setInterval(titleTick5,1000);
 /* ---------- 13) Günlük Mühür ---------- */
 function dayKey(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function dailyReward230(){

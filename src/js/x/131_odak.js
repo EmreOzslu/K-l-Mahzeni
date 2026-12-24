@@ -82,10 +82,23 @@ const PG131=padGet;
   if(a)dlgNext();else if(b)skip131();};}
 /* ---- rehber kartları (İlk adımlar #tut25, Hızlı rehber #reh96): zindanda da klavye Esc, kumanda ▲ (yakında etkileşim yoksa), dokunma Geç ---- */
 function kart131(){const t=document.getElementById('tut25');if(t&&t.getClientRects().length)return t;const r=document.getElementById('reh96');if(r&&!r.hidden&&!r.classList.contains('q60')&&r.getClientRects().length&&typeof REH96!=='undefined'&&REH96.on)return r;return null;}
-function kartGec131(){const k=kart131();if(!k)return false;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return false;b.click();try{sfx('ui_close');}catch(e){}return true;}
+// Cheap conservative presence check; no getClientRects in the ordinary frame.
+function kartVar131(){if(document.getElementById('tut25'))return true;if(typeof REH96==='undefined'||!REH96.on)return false;
+ const r=document.getElementById('reh96');return !!(r&&!r.hidden&&!r.classList.contains('q60'));}
+function kartGec131(k=kart131()){if(!k||k.isConnected===false)return false;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return false;b.click();try{sfx('ui_close');}catch(e){}return true;}
 function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return;const d=dev131();const t=d==='pad'?'▲':d==='kb'?'Esc':'';let q=k.querySelector('.og131k');if(!t){if(q)q.remove();return;}if(!q){q=document.createElement('kbd');q.className='og131k';b.appendChild(q);}if(q.textContent!==t)q.textContent=t;}
 /* kart kendi bloğunda çizilir (sarmalanamaz): 0,4 sn'de bir denetle, yalnız eksikse yaz */
 /* KM-PC-AKICI: getClientRects kare içinde zorunlu yerleşim yaptırıyordu (~4 ms, 0,4 sn'de bir takılma); boş zamanda (çizimden sonra, yerleşim temizken) bakılır */
-{let t=0,q=0;const run=()=>{q=0;kartIp131();};XTICK.push(()=>{const n=performance.now();if(q||n-t<400)return;t=n;q=1;if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:250});else setTimeout(run,0);});}
+{let t=0,q=null,bg=!!document.hidden;
+ const cancel=()=>{const j=q;q=null;if(!j)return;if(j.idle){if(typeof cancelIdleCallback==='function')cancelIdleCallback(j.id);}else clearTimeout(j.id);};
+ const park=()=>{bg=true;cancel();},resume=()=>{bg=!!document.hidden;if(bg)cancel();};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)park();else resume();});
+ addEventListener('pagehide',park);addEventListener('pageshow',resume);
+ XTICK.push(()=>{if(q||bg)return;const n=performance.now();if(n-t<400)return;t=n;if(!kartVar131())return;
+  const j={idle:typeof requestIdleCallback==='function',id:0};q=j;
+  const run=()=>{if(q!==j)return;q=null;if(!bg&&!document.hidden)kartIp131();};
+  if(j.idle){try{j.id=requestIdleCallback(run,{timeout:250});return;}catch(e){j.idle=false;}}
+  j.id=setTimeout(run,0);});}
 {const _ds=dev131set;dev131set=function(d){const was=OG131.dev;const r=_ds.apply(this,arguments);if(was!==OG131.dev)kartIp131();return r;};}
-{const _up=updatePad;updatePad=function(dt){if(!dlgCtx131()&&MODE==='play'&&!PANEL){const g=PG131();const k=g&&g.buttons[12];const dn=!!k&&(k.pressed||k.value>.5)&&!PAD.prev[12];if(dn&&kart131()&&!(typeof nearestInter==='function'&&nearestInter())){kartGec131();PAD.prev[12]=true;}}return _up.apply(this,arguments);};}
+{const _up=updatePad;updatePad=function(dt){if(MODE==='play'&&!PANEL&&kartVar131()&&!dlgCtx131()){const g=PG131();const k=g&&g.buttons[12];const dn=!!k&&(k.pressed||k.value>.5)&&!PAD.prev[12];
+ if(dn){const card=kart131();if(card&&!(typeof nearestInter==='function'&&nearestInter())){kartGec131(card);PAD.prev[12]=true;}}}return _up.apply(this,arguments);};}

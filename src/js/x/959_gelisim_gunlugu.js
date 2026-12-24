@@ -5,29 +5,57 @@ const GUN959=(()=>{
  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
  const labels={maxHp:['Can','Life'],maxEs:['Enerji kalkanı','Energy shield'],maxMp:['Kaynak','Resource'],armor:['Zırh','Armor'],eva:['Kaçınma','Evasion'],atk:['Saldırı gücü','Attack power'],spell:['Büyü gücü','Spell power'],fire:['Ateş dir.','Fire res.'],cold:['Soğuk dir.','Cold res.'],light:['Yıldırım dir.','Lightning res.'],move:['Hareket','Move']};
  const num=v=>Number.isFinite(v)?Math.round(v*10)/10:null;
- function make(p=SET958.owner(),now=Date.now()){
-  if(!p||!p.eq||!Number.isFinite(p.lvl)||!Number.isFinite(p.maxFloor)||!ST?.res)return null;
-  const gear={},stats={},s=statSnap();for(const k of Object.keys(labels)){const v=num(s[k]);if(v!==null)stats[k]=v;}
+ function mods959(list){
+  const out=[];if(!Array.isArray(list))return out;
+  for(let i=0;i<list.length&&out.length<20;i++){if(!(i in list))continue;
+   const m=list[i];if(m&&typeof m.k==='string'&&Number.isFinite(m.v))out.push([m.k.slice(0,32),m.v]);}
+  return out;
+ }
+ function ready959(p){return !!(p&&p.eq&&Number.isFinite(p.lvl)&&Number.isFinite(p.maxFloor)&&ST?.res);}
+ function identity959(p,now){
+  const gear={};
   for(const sl of EQS){const it=p.eq[sl];if(!SET958.allowed(it,sl,p.cls))continue;
    gear[sl]={id:it.id,n:String(it.name||it.base||sl).slice(0,100),up:Number.isFinite(it.up)?Math.max(0,Math.min(10,Math.floor(it.up))):0,q:Number.isFinite(it.q)?it.q:0,
-    mods:Array.isArray(it.mods)?it.mods.filter(m=>m&&typeof m.k==='string'&&Number.isFinite(m.v)).map(m=>[m.k.slice(0,32),m.v]).slice(0,20):[],tmp:it.tmp&&typeof it.tmp.k==='string'&&Number.isFinite(it.tmp.v)?[it.tmp.k.slice(0,32),it.tmp.v]:null};
+    mods:mods959(it.mods),tmp:it.tmp&&typeof it.tmp.k==='string'&&Number.isFinite(it.tmp.v)?[it.tmp.k.slice(0,32),it.tmp.v]:null};
   }
-  return {t:now,lvl:p.lvl,floor:p.maxFloor,tree:p.tree?.length||0,gear,stats};
+  return {t:now,lvl:p.lvl,floor:p.maxFloor,tree:p.tree?.length||0,gear};
+ }
+ function stats959(){
+  const stats={},s=statSnap();for(const k of Object.keys(labels)){const v=num(s[k]);if(v!==null)stats[k]=v;}
+  return stats;
+ }
+ function make(p=SET958.owner(),now=Date.now()){
+  if(!ready959(p))return null;
+  const stats=stats959(),entry=identity959(p,now);entry.stats=stats;return entry;
  }
  function valid(r){
   return r&&Number.isFinite(r.t)&&Number.isFinite(r.lvl)&&Number.isFinite(r.floor)&&r.gear&&typeof r.gear==='object'&&r.stats&&typeof r.stats==='object';
  }
- function list(p=SET958.owner()){const raw=SET958.secureRead('diary',p);return Array.isArray(raw)?raw.filter(valid).slice(-MAX):[];}
+ function tail959(raw,n){
+  const out=[];if(!Array.isArray(raw))return out;
+  for(let i=raw.length-1;i>=0&&out.length<n;i--){if(!(i in raw))continue;const r=raw[i];if(valid(r))out.push(r);}
+  return out.reverse();
+ }
+ function last959(raw){
+  if(Array.isArray(raw))for(let i=raw.length-1;i>=0;i--){if(!(i in raw))continue;const r=raw[i];if(valid(r))return r;}
+ }
+ function list(p=SET958.owner()){return tail959(SET958.secureRead('diary',p),MAX);}
  function changed(a,b){
   return !a||a.lvl!==b.lvl||a.floor!==b.floor||a.tree!==b.tree||JSON.stringify(a.gear)!==JSON.stringify(b.gear);
  }
  function record(p=SET958.owner()){
-  if(!p||p!==SET958.owner())return null;const next=make(p);if(!next)return null;
-  const a=list(p),last=a[a.length-1];if(!changed(last,next))return last;
-  a.push(next);SET958.secureWrite('diary',a.slice(-MAX),p);return next;
+  if(!p||p!==SET958.owner())return null;
+  const now=Date.now();if(!ready959(p))return null;
+  const next=identity959(p,now),raw=SET958.secureRead('diary',p),last=last959(raw);
+  // Stat-only changes have never opened a diary entry. Preserve this
+  // rule; capture actual current stats when gear/level/floor/tree changes.
+  if(!changed(last,next))return last;
+  next.stats=stats959();
+  const a=tail959(raw,MAX-1);a.push(next);SET958.secureWrite('diary',a,p);return next;
  }
- let pending=false;
- function soon(){if(pending||!SET958.owner())return;pending=true;const p=SET958.owner();queueMicrotask(()=>{pending=false;if(p===SET958.owner())try{record(p);}catch(_){}});}
+ const pending959=new Set();
+ function soon(){const p=SET958.owner();if(!p||pending959.has(p))return;
+  pending959.add(p);queueMicrotask(()=>{pending959.delete(p);if(p===SET958.owner())try{record(p);}catch(_){}});}
  // Native kill callbacks are coalesced; no snapshots per frame, no RNG. Floor event
  // may precede async arrival, so both menu entry and later kills refresh observed state.
  if(typeof ON!=='undefined'){ON.add('kill',soon,-1000,'gun959kill');ON.add('floor',soon,-1000,'gun959floor');}

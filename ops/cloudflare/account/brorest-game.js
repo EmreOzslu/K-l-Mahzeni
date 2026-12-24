@@ -23,7 +23,14 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  const round=n=>Math.round((Number.isFinite(n)?n:0)*100)/100;
  const cinematic=()=>document.body.classList.contains('cin27')||document.body.classList.contains('shipTake176');
  const town=()=>MODE==='play'&&P&&Z?.kind==='town'&&!cinematic();
- const partyHas=i=>{for(const k in NET.remote)if(Object.hasOwn(NET.remote,k)){const r=NET.remote[k];if(r?.brorestId===i&&r.zk==='town'&&r.rig?.root?.parent&&performance.now()-r.t<2000)return true;}return false;};
+ const partyLive=(r,i)=>!!r&&r.brorestId===i&&r.zk==='town'&&!!r.rig?.root?.parent&&performance.now()-r.t<2000;
+ const partyHas=i=>{for(const k in NET.remote)if(Object.hasOwn(NET.remote,k)&&partyLive(NET.remote[k],i))return true;return false;};
+ /* One synchronous paint owns this index; duplicate identities use the
+    original ordered test, and time/rig validity is checked at lookup. */
+ const paintPartyIds=new Map();
+ const partyAtPaint=i=>{const r=paintPartyIds.get(i);return r===null?partyHas(i):partyLive(r,i);};
+ const hasAvatars=()=>{for(const i in avatars)return true;return false;};
+ const avatarLimit=()=>{let n=0;for(const i in avatars)if(++n>=18)return true;return false;};
  const ident=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
  const ui=document.createElement('section');ui.id='kmBrorestRoster';
  ui.style.cssText='position:fixed;top:max(0px,calc(env(safe-area-inset-top) - 16.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 38.7px);z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
@@ -129,10 +136,11 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   if(!q||!ident(q.i)||q.i===myId||!Object.hasOwn(CLASSES,q.c)||q.zone!=='town'||q.release!==release||!town())return;
   if(!Number.isFinite(q.x)||!Number.isFinite(q.z)||!Number.isSafeInteger(q.s))return;
   if(partyHas(q.i)){remove(q.i);return;}
-  if(!AshSync.within(Math.hypot(q.x-P.x,q.z-P.z),!!avatars[q.i])){remove(q.i);return;}
-  if(!avatars[q.i]&&Object.keys(avatars).length>=18){
+  const distance=Math.hypot(q.x-P.x,q.z-P.z);
+  if(!AshSync.within(distance,!!avatars[q.i])){remove(q.i);return;}
+  if(!avatars[q.i]&&avatarLimit()){
    let far=null,dist=-Infinity;for(const i in avatars){const a=avatars[i],d=Math.hypot(a.x-P.x,a.z-P.z);if(!far||d>dist){far=a;dist=d;}}
-   if(Math.hypot(q.x-P.x,q.z-P.z)+2>=dist)return;
+   if(distance+2>=dist)return;
    remove(far.i);
   }
   const current=avatars[q.i];if(current&&(q.s<=current.s))return;
@@ -212,24 +220,40 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
    if(now-last<(others?420:zone==='town'?850:2600))return;}
   if(socket.bufferedAmount>(zoneChanged?48000:18000)){if(zoneChanged&&now-last>1600)try{socket.close(1000,'stale');}catch{}return;}
   if(state.zone==='town'){Object.assign(state,AshSync.source(P,'town'));state.ts=Math.round(now*10)/10;}
-  try{socket.send(JSON.stringify(state));}catch{try{socket.close(1000,'stale');}catch{}return;}
+  /* The motion source/timestamp mutates town packets after the signature.
+     Menu/instance state with ordinary primitive fields is already the wire. */
+  const plainWire=zone==='menu'||(zone==='instance'&&typeof state.n==='string'&&typeof state.c==='string'&&Number.isFinite(state.l));
+  try{socket.send(plainWire?sig:JSON.stringify(state));}catch{try{socket.close(1000,'stale');}catch{}return;}
   prev=sig;last=now;sentZone=state.zone;if(zoneChanged)queueDraw();
  }
  function paint(dt){
   if(updateSocialShape())queueDraw();
   if(!town()){for(const i in avatars)remove(i);return;}
   const now=performance.now();expireRemote(now);
-  for(const a of Object.values(avatars)){
-   if(now-a.t>8000||!AshSync.within(Math.hypot(a.tx-P.x,a.tz-P.z),true)||partyHas(a.i))remove(a.i);
-  }
+  let avatarCount=0;for(const i in avatars)if(++avatarCount>=2)break;
+  if(avatarCount)try{
+   /* A lone avatar is cheaper with the direct check; with no party IDs
+      an indexed paint avoids even the per-avatar lookup. */
+   if(avatarCount>1)for(const k in NET.remote)if(Object.hasOwn(NET.remote,k)){const r=NET.remote[k],id=r?.brorestId;if(typeof id==='string')paintPartyIds.set(id,paintPartyIds.has(id)?null:r);}
+   const indexed=paintPartyIds.size>0;
+   for(const i in avatars){const a=avatars[i];
+    if(now-a.t>8000||!AshSync.within(Math.hypot(a.tx-P.x,a.tz-P.z),true)||(avatarCount===1?partyHas(a.i):indexed&&partyAtPaint(a.i)))remove(a.i);}
+  }finally{if(avatarCount>1)paintPartyIds.clear();}
   if(connected)brorestRender(dt,avatars);
-  for(const p of Object.values(NET.remote))if(p.brorestId&&avatars[p.brorestId]?.rig?.root.visible&&p.rig){p.rig.root.visible=false;if(p.el)p.el.style.display='none';}
+  for(const k in NET.remote)if(Object.hasOwn(NET.remote,k)){const p=NET.remote[k];
+   if(p?.brorestId&&avatars[p.brorestId]?.rig?.root?.visible&&p.rig?.root){
+    if(p.rig.root.visible!==false)p.rig.root.visible=false;if(p.el&&p.el.style.display!=='none')p.el.style.display='none';}}
  }
  // Private party members keep their normal co-op avatar; suppress duplicate town avatar by the same connection ID, never by nickname.
  const oldCast=bcast,oldPS=netPS;
  bcast=function(m,...args){return oldCast(m?.k==='ps'&&myId?{...m,bri:myId}:m,...args);};
- netPS=function(p,m){const result=oldPS(p,m);if(ident(m?.bri)&&NET.remote[m.i])NET.remote[m.i].brorestId=m.bri;return result;};
- XTICK.push(dt=>{if(P&&(NET.peers.some(p=>p.open)||town()&&connected&&Object.keys(avatars).length))AshSync.localFx(P,zoneKey());});
+ netPS=function(p,m){
+  const prior=m&&NET.remote[m.i],stamp=m?.s,oldStamp=prior?.s;
+  /* Same stale window as the underlying netPS. It may reject a pose while
+     returning normally; a rejected pose must not replace the identity. */
+  const stale=stamp!=null&&oldStamp!=null&&stamp<=oldStamp&&oldStamp-stamp<5000;
+  const result=oldPS(p,m);if(!stale&&m?.i!==NET.pid&&ident(m?.bri)&&NET.remote[m.i])NET.remote[m.i].brorestId=m.bri;return result;};
+ XTICK.push(dt=>{if(P&&(NET.peers.some(p=>p.open)||town()&&connected&&hasAvatars()))AshSync.localFx(P,zoneKey());});
  XTICK.push(paint);timer=setInterval(send,120);send();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){next=0;send();queueDraw();}});
  window.addEventListener('offline',()=>{holdRemote();detach('stale');queueDraw();});

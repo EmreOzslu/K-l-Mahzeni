@@ -21,7 +21,7 @@ function masks9(z,W){z.tr9=new Uint8Array(W*W);z.gr9=new Uint8Array(W*W);z.hs9=n
 function boxFill9(L,b,v){for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)L.set(x,y,v);}
 function grass9(z,L,b){for(let y=b.y-1;y<=b.y+b.h;y++)for(let x=b.x-1;x<=b.x+b.w;x++)if(x>=0&&y>=0&&x<L.W&&y<L.W)z.gr9[y*L.W+x]=1;}
 function tree9(z,L,x,y){if(x<1||y<1||x>=L.W-1||y>=L.W-1)return;L.set(x,y,1);z.tr9[y*L.W+x]=1;}
-function pocket9(L,b,n,sp){const pts=[];for(let t=0;t<n*120&&pts.length<n;t++){const x=RI(b.x+4,b.x+b.w-5),y=RI(b.y+4,b.y+b.h-5);if(L.get(x,y))continue;let o=0;for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)o+=L.get(x+a,y+c)?0:1;if(o<18||pts.some(p=>dist(p[0],p[1],x,y)<sp))continue;pts.push([x,y]);}
+function pocket9(L,b,n,sp){const pts=[];for(let t=0;t<n*120&&pts.length<n;t++){const x=RI(b.x+4,b.x+b.w-5),y=RI(b.y+4,b.y+b.h-5);if(L.get(x,y))continue;let need=18,closed=8;scan:for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++){if(L.get(x+a,y+c)){if(--closed===0)break scan;}else if(--need===0)break scan;}if(need||pts.some(p=>dist(p[0],p[1],x,y)<sp))continue;pts.push([x,y]);}
  return pts.map(([x,y])=>L.mk(x-4,y-4,8,8));}
 const ord9=rs=>rs.sort((a,b)=>b.cy-a.cy);/* aşağıdan (giriş) yukarıya (çıkış) */
 /* ---------- kutu üreticileri: {rooms,a(giriş),e(çıkış)} ---------- */
@@ -69,7 +69,7 @@ const GEN9={
   rooms.push(...pocket9(L,b,Math.max(4,Math.round(b.w*b.h/300)),9));ord9(rooms);
   const a=L.mk(mx-4,b.y+b.h-9,8,7),e=L.mk(mx-4,b.y+2,8,7);L.rect(a);L.rect(e);return{rooms:[a].concat(rooms,[e]),a,e};},
  forest(L,z,b){const W=L.W,sd=(z.seed||1)+7;grass9(z,L,b);
-  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const e=Math.min(x-b.x,y-b.y,b.x+b.w-1-x,b.y+b.h-1-y);const n=vnoise(x*.11,y*.11,sd)*.7+vnoise(x*.35,y*.35,sd+3)*.3;if(e<2||n>.5||hash2(x,y,sd)<.07)tree9(z,L,x,y);else L.set(x,y,0);}
+  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const e=Math.min(x-b.x,y-b.y,b.x+b.w-1-x,b.y+b.h-1-y);if(e<2){tree9(z,L,x,y);continue;}const n=vnoise(x*.11,y*.11,sd)*.7+vnoise(x*.35,y*.35,sd+3)*.3;if(n>.5||hash2(x,y,sd)<.07)tree9(z,L,x,y);else L.set(x,y,0);}
   /* kıvrımlı patika */let px=Math.floor(b.x+b.w/2),py=b.y+b.h-3;const path=[];while(py>b.y+2){const nx=clamp(px+RI(-5,5),b.x+5,b.x+b.w-6),ny=Math.max(b.y+2,py-RI(5,9));L.line(px,py,nx,ny,3);path.push([nx,ny]);px=nx;py=ny;}
   const rooms=[];for(let k=0;k<Math.max(4,Math.round(b.w*b.h/260));k++){const rad=R(3.5,6),x=RI(b.x+7,b.x+b.w-8),y=RI(b.y+7,b.y+b.h-8);if(rooms.some(r=>dist(r.cx,r.cy,x,y)<rad+7))continue;L.disk(x+.5,y+.5,rad,0);
    for(let a=-Math.ceil(rad);a<=rad;a++)for(let c=-Math.ceil(rad);c<=rad;c++)if(a*a+c*c<=rad*rad)z.tr9[(y+c)*W+x+a]=0;

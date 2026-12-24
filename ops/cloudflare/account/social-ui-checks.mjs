@@ -5,6 +5,7 @@ function verify(source,partySource){
  class Node{
   constructor(tag){this.tag=tag;this.children=[];this.style={};this.dataset={};this.hidden=false;this.handlers={};this.attrs={};this.value='';this.textContent='';}
   setAttribute(k,v){this.attrs[k]=String(v);}
+  getAttribute(k){return Object.hasOwn(this.attrs,k)?this.attrs[k]:null;}
   append(...c){for(const x of c)this.children.push(x);}
   prepend(...c){this.children.unshift(...c);}
   addEventListener(k,f){(this.handlers[k]??=[]).push(f);}

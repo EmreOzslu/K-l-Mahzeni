@@ -2,8 +2,8 @@ import {createAccountSaves} from './client.mjs';
 const el=(t,txt)=>{const a=document.createElement(t);a.textContent=txt;return a;};
 // Module-local, raw-string keyed cache. Never shares across page/account lifetimes.
 const rawCache=new Map();
-// The catalog keeps at most 16 record objects. Cache only the validity of each
-// exact byte string, not its large parsed inventory; weak keys expire with records.
+// The catalog keeps at most 16 record objects. Cache validity and tiny delete
+// prompt fields of each exact string, never the inventory; weak keys expire with records.
 const safeCache=new WeakMap();
 function inspect(raw){
  if(typeof raw!=='string'||raw.length>256*1024)return {parsed:JSON.parse(raw)};
@@ -17,14 +17,15 @@ const safe=r=>{
  if(r.data===null)return true;
  if(r.rev===0||typeof r.data!=='string')return false;
  const raw=r.data,known=safeCache.get(r);if(known?.raw===raw)return known.ok;
- let ok=false;
+ let ok=false,name,lvl;
  try{
   const d=inspect(raw).parsed;
   ok=!!(d&&typeof d.cls==='string'&&d.cls&&Number.isSafeInteger(d.lvl)&&d.lvl>0&&
     ['inv','stash'].every(k=>d[k]===undefined||Array.isArray(d[k]))&&
     (d.eq===undefined||(d.eq&&typeof d.eq==='object'&&!Array.isArray(d.eq))));
+  if(ok){lvl=d.lvl;name=typeof d.name!=='string'?null:d.name.length<=512?d.name:undefined;}
  }catch{}
- safeCache.set(r,{raw,ok});return ok;
+ safeCache.set(r,{raw,ok,name,lvl});return ok;
 };
 const rawComparable=raw=>{
  try{
@@ -165,7 +166,10 @@ document.addEventListener('ash-cloud-working145',()=>{
 async function removeCharacter(i){
  if(!occupied(i)||game.inPlay())return;
  const before=entries.get(i);
- const d=JSON.parse(before.data),name=typeof d.name==='string'&&d.name.trim()?d.name.trim():tr('Adsız','Unnamed');
+ const memo=safeCache.get(before);
+ // occupied() just validated this record. Only an exact byte match can reuse
+ // its prompt fields; unusually long legacy names retain the old parse path.
+ const d=memo?.raw===before.data&&memo.ok&&memo.name!==undefined?memo:JSON.parse(before.data),name=typeof d.name==='string'&&d.name.trim()?d.name.trim():tr('Adsız','Unnamed');
  // Confirm the exact card on screen before the asynchronous fetch.
  if(typeof window.confirm!=='function'||!window.confirm(tr(
   `"${name}" (seviye ${d.lvl}, yuva ${i+1}) Brorest sunucusundan kalıcı olarak silinsin mi? Diğer karakterler kalır. Bu işlem geri alınamaz.`,
@@ -202,10 +206,18 @@ async function removeCharacter(i){
 async function heroes({list,mark,done}){
  if(!own()||busy||checking||pending||playing||game.inPlay()){done(0,'mesgul');return;}
  busy=true;let n=0,err;
+ // The marked-class lookup belongs only to this operation. Advance lazily
+ // so a first early match costs no more than before, and never rescan the
+ // earlier records for another class. A new confirmed row is remembered
+ // from its actual persisted bytes, not the requested class label.
+ const marked=new Set(),createdRows=[];let cursor,createdAt=0;
+ const remember=r=>{try{const d=JSON.parse(r.data);if(d?.[mark])marked.add(d.cls);}catch{}};
+ const hasMarked=cls=>{if(marked.has(cls))return true;if(!cursor)cursor=entries.values();for(;;){const step=cursor.next();if(step.done)break;remember(step.value);if(marked.has(cls))return true;}
+  while(createdAt<createdRows.length){remember(createdRows[createdAt++]);if(marked.has(cls))return true;}return false;};
  try{
   for(const h of list){
    if(unsure.size){err='mesgul';break;}
-   if([...entries.values()].some(r=>{try{const d=JSON.parse(r.data);return d?.[mark]&&d.cls===h.cls;}catch{return false;}}))continue;
+   if(typeof mark==='string'?hasMarked(h.cls):[...entries.values()].some(r=>{try{const d=JSON.parse(r.data);return d?.[mark]&&d.cls===h.cls;}catch{return false;}}))continue;
    const i=Array.from({length:16},(_,k)=>15-k).find(empty);
    if(i===undefined){err='dolu';break;}
    const r=await cloud.load(i);
@@ -216,7 +228,7 @@ async function heroes({list,mark,done}){
     if(!safe(seen)||seen.rev!==r.rev+1||seen.data!==h.data)throw e;
    }
    if(!own())return;
-   entries.set(i,{rev:r.rev+1,data:h.data});n++;
+   const created={rev:r.rev+1,data:h.data};entries.set(i,created);if(typeof mark==='string')createdRows.push(created);n++;
   }
  }catch{err='hata';}
  finally{busy=false;}

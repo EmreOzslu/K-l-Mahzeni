@@ -29,26 +29,45 @@ const SET958=(()=>{
   for(const sl of slots()){const it=p.eq?.[sl];if(allowed(it,sl,p.cls))items[sl]=it.id;}
   return items;
  }
+ // Undefined means no match, null means more than one occurrence
+ // (even the same object in two locations is ambiguous, as before).
+ function lookup958(p,keys,id){
+  let found;
+  for(const it of p.inv){if(it&&it.id===id){if(found)return null;found=it;}}
+  for(const k of keys){const it=p.eq[k];if(it&&it.id===id){if(found)return null;found=it;}}
+  return found;
+ }
+ function index958(p,keys,wants){
+  const sought=new Set();for(const [,id] of wants)sought.add(id);
+  const index=new Map(),add=it=>{if(it){const id=it.id;if(sought.has(id))index.set(id,index.has(id)?null:it);}};
+  for(const it of p.inv)add(it);for(const k of keys)add(p.eq[k]);return index;
+ }
  function plan(p,preset,max=INV_MAX){
   if(!p||!preset?.items||!Array.isArray(p.inv)||!p.eq)return {ok:false,why:'empty'};
-  const desired={},ids=new Set(),all=[...p.inv,...slots().map(k=>p.eq[k]).filter(Boolean)];
-  for(const sl of slots()){
-   const id=preset.items[sl];if(!goodId(id))continue;
+  const keys=slots(),wants=[],desired={},ids=new Set(),wantedRefs=new Set();
+  for(const sl of keys){const id=preset.items[sl];if(goodId(id))wants.push([sl,id]);}
+  if(!wants.length)return {ok:false,why:'empty'};
+  // Small presets keep direct lookup; broad presets avoid repeated full
+  // inventory scans. No index is kept after this synchronous dry run.
+  const index=wants.length>=7&&p.inv.length+keys.length>=24?index958(p,keys,wants):null;
+  for(const [sl,id] of wants){
    if(ids.has(id))return {ok:false,why:'ambiguous'};ids.add(id);
-   const matches=all.filter(it=>it&&it.id===id);
-   if(matches.length!==1)return {ok:false,why:matches.length?'ambiguous':'missing'};
-   const it=matches[0];if(!allowed(it,sl,p.cls))return {ok:false,why:'invalid'};
-   desired[sl]=it;
+   const it=index?index.get(id):lookup958(p,keys,id);
+   if(it===null)return {ok:false,why:'ambiguous'};
+   if(it===undefined)return {ok:false,why:'missing'};
+   if(!allowed(it,sl,p.cls))return {ok:false,why:'invalid'};
+   desired[sl]=it;wantedRefs.add(it);
   }
-  if(!ids.size)return {ok:false,why:'empty'};
   const inv=p.inv.slice(),eq={...p.eq},steps=[];
+  let occupied=null;
   // Cross-ring swaps need temporary empty space. Validate EVERY step first.
-  for(const sl of slots()){
-   const it=eq[sl];if(!it||desired[sl]===it||!Object.values(desired).includes(it))continue;
-   if(inv.filter(x=>x&&x.kind!=='charm').length>=max)return {ok:false,why:'full'};
-   steps.push({op:'uneq',sl,it});inv.push(it);delete eq[sl];
+  for(const sl of keys){
+   const it=eq[sl];if(!it||desired[sl]===it||!wantedRefs.has(it))continue;
+   if(occupied===null){occupied=0;for(const x of inv)if(x&&x.kind!=='charm')occupied++;}
+   if(occupied>=max)return {ok:false,why:'full'};
+   steps.push({op:'uneq',sl,it});inv.push(it);if(it.kind!=='charm')occupied++;delete eq[sl];
   }
-  for(const sl of slots()){
+  for(const sl of keys){
    const it=desired[sl];if(!it||eq[sl]===it)continue;
    const i=inv.indexOf(it);if(i<0)return {ok:false,why:'missing'};
    steps.push({op:'eq',sl,it});const old=eq[sl];inv.splice(i,1);if(old)inv.push(old);eq[sl]=it;
