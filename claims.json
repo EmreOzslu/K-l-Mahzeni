@@ -393,6 +393,17 @@
         "tools/tests/p45_05b_net.cjs",
         "docs/qa/p45-05b-net.md"
       ]
+    },
+    "P45-05B-DATA": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-data-20261224",
+      "paths": [
+        "src/js/x/530_demirci_katalog.js",
+        "tools/tests/p45_05b_data.cjs",
+        "docs/qa/p45-05b-data.md"
+      ]
     }
   },
   "version": 1
