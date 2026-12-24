@@ -415,6 +415,15 @@
         "ops/cloudflare/account/client.mjs",
         "ops/cloudflare/account/p45-05-save-title-runtime.test.mjs"
       ]
+    },
+    "P45-05B-NETWORK-WEB": {
+      "agent": "codex",
+      "base": "0ede517a443accd5f76739258ee82e80fb9ff080",
+      "branch": "dot/p45-package-05",
+      "id": "dot-p45-05b-network-web-20261224",
+      "paths": [
+        "tools/tests/p45_05b_net_web.py"
+      ]
     }
   },
   "version": 1
