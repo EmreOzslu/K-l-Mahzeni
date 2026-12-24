@@ -453,7 +453,6 @@
       "paths": [
         "src/js/x/755_yukleme_metni.js",
         "src/js/x/72_varlik.js",
-        "src/js/x/149_npccol.js",
         "tools/tests/p45_07_life2.cjs",
         "docs/qa/p45-07-life2.md"
       ]
