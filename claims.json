@@ -344,6 +344,27 @@
       "paths": [
         "docs/qa/P45-PACKAGE-06.md"
       ]
+    },
+    "P45-06-ASSETS": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-assets-20261224",
+      "paths": [
+        "src/js/x/538_alt_takim_dokular.js",
+        "tools/tests/p45_06_asset_surfaces.cjs"
+      ]
+    },
+    "P45-06-DATA": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-data-20261224",
+      "paths": [
+        "src/js/x/959_gelisim_gunlugu.js",
+        "tools/tests/p45_06_data.cjs",
+        "docs/qa/p45-06-data.md"
+      ]
     }
   },
   "version": 1
