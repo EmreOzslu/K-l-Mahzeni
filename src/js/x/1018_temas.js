@@ -15,7 +15,7 @@ const TEMAS1018=(()=>{
   for(const c of z.group.children)if(!c.isInstancedMesh&&!c.isPoints&&!c.isLight&&!has.has(c)&&!bed.has(c)&&(c.isGroup||c.isMesh)&&!c.userData.keep12)S.Q.push(c);}
  function olc(c){if(!c.parent)return;let mat=0;c.traverse(x=>{if(x.isMesh&&!x.isSkinnedMesh){const m=Array.isArray(x.material)?x.material[0]:x.material;if(m&&!m.transparent&&!m.isShaderMaterial&&!m.isMeshBasicMaterial)mat++;}else if(x.isSkinnedMesh)mat=-1e3;});if(mat<1)return;
   c.updateWorldMatrix(true,true);K.makeEmpty().expandByObject(c);if(K.isEmpty())return;K.getSize(V);K.getCenter(W);const y=typeof gY10==='function'?gY10(W.x,W.z):0;
-  if(V.x>4||V.z>4||V.x<.16||V.z<.16||K.max.y<y+.16||K.min.y>y+.22)return;const n=Math.min(1,V.y/.5);S.L.push({c,x:W.x,z:W.z,a:V.x*.44,b:V.z*.44,y,k:.55+.3*n});}
+  if(V.x>4||V.z>4||V.x<.16||V.z<.16||K.max.y<y+.16||K.min.y>y+.22)return;const n=Math.min(1,V.y/.5);if(V.y<Math.min(V.x,V.z)*.42)return;/* yassı ve çukur şeyin (ateş çukuru, halı) altı görünmez, içi kararır */S.L.push({c,x:W.x,z:W.z,a:V.x*.44,b:V.z*.44,y,k:.55+.3*n});}
  XTICK.push(dt=>{if(S.err)return;try{
   if(!Z||!Z.group||!P||MODE!=='play'&&S.z!==Z&&!Z.group.children.length){o.visible=false;return;}
   if(S.z!==Z)basla(Z);if(S.i<S.Q.length){const t=performance.now();do olc(S.Q[S.i++]);while(S.i<S.Q.length&&performance.now()-t<.8);}

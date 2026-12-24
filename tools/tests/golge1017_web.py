@@ -49,7 +49,7 @@ with sync_playwright() as p:
     ok('gölge zemini karartır, hiçbir yeri parlatmaz', f[0] > .012 + g0[0] and f[1] < g0[1] + .004, [[round(v, 4) for v in q] for q in (f, g0)])
     t = J("(()=>{const u=__km1020().guc;return JSON.stringify(G17.fark(()=>__km1020(u),()=>__km1020(0),15))})()")
     ok('tür malzemesi gövdede görünür', sum(t) > .006, [round(v, 4) for v in t])
-    r = J("""(()=>{let n=0,k=0;for(const e of Z.enemies)for(const o of e.rig.root.children)if(o.isMesh&&/^(Circle|Ring)/.test(o.geometry.type)&&o.material.transparent){n++;if(o.renderOrder<=2.5)k++}return JSON.stringify([n,k])})()""")
+    r = J("""(()=>{let n=0,k=0;for(const e of Z.enemies)for(const o of e.rig.root.children)if(o.isMesh&&/^(Circle|Ring)/.test(o.geometry.type)&&o.material.transparent){n++;if(o.renderOrder<=2.5)k++}const iz=scene.children.find(o=>o.name==='iz772');if(iz){n++;if(iz.renderOrder<=2.5)k++}return JSON.stringify([n,k])})()""")
     ok('ayak halkası ve uyarı gölgenin üstünde', r[1] == 0, r)
     ev("(()=>{const g=(x,z)=>Z.grid[Math.floor(z)*Z.W+Math.floor(x)];let z=P.z;while([0,2].includes(g(P.x,z+1.1))&&z<P.z+30)z+=.1;window.Z17=z;setInterval(()=>{P.z=z},30)})();1"); pg.wait_for_timeout(2600)
     k = J("JSON.stringify(__km1019().kesit)"); w = J("(()=>{const u=DUVAR1019.U.u19p.value;return JSON.stringify(G17.fark(()=>{u.z=1},()=>{u.z=0},24))})()")

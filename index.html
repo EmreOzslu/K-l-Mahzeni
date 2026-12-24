@@ -98776,7 +98776,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=textureLod(t,u,3.);if(max(max(a.r,a.g),a.a)<.0
  float s=.85/float(textureSize(t,0).x),l=.1+min(1.,textureLod(t,u,2.).b)*1.7;vec2 e=vec2(s,s*.5)*exp2(l);
  vec4 b=(textureLod(t,u+e,l)+textureLod(t,u-e,l)+textureLod(t,u+vec2(-e.y,e.x),l)+textureLod(t,u+vec2(e.y,-e.x),l))*.25;
  float c=.78*max(b.a,a.a*.9),q=(1.-min(1.,b.r))*(1.-min(1.,b.g))*(1.-c),r=max(abs(v.x),abs(v.y));q=mix(1.,q*(.25+.75*q),k*(1.-smoothstep(.86,1.,r)));
- gl_FragColor=vec4(pow(mix(vec3(.03,.024,.027),vec3(1.),q),vec3(g)),1.);}`});ym.name='zemin1017';
+ gl_FragColor=vec4(pow(mix(vec3(.085,.068,.066),vec3(1.),q),vec3(g)),1.);}`});ym.name='zemin1017';
  const YER=new THREE.Mesh(yg,ym);YER.name='siluet1017';YER.frustumCulled=false;YER.matrixAutoUpdate=false;YER.renderOrder=2.5;YER.visible=false;YER.userData.keep12=1;YER.raycast=()=>{};yg.setDrawRange(0,0);scene.add(YER);
  YER.onBeforeRender=()=>{UY.g.value=renderer.getRenderTarget()?1:.4545;};
  function ser(){S.z=Z;S.h=Z.h10;S.cx=Math.round(P.x);S.cz=Math.round(P.z);U.C.value.x=S.cx;U.C.value.y=S.cz;let n=0;const h=EN/2,g=Z.grid;
@@ -98784,7 +98784,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=textureLod(t,u,3.);if(max(max(a.r,a.g),a.a)<.0
   yg.attributes.position.needsUpdate=true;yg.setDrawRange(0,n*6);}
  /* saldırı uyarısı, tehlike alanı ve ayak halkası gölgenin üstünde kalır: okunurluk önce gelir */
  const UST=2.6,yuk=o=>{const m=o.material&&(Array.isArray(o.material)?o.material[0]:o.material);if(m&&m.transparent&&o.renderOrder<UST)o.renderOrder+=UST;},yukselt=L=>{if(L)for(const t of L)if(t&&t.g&&t.g.traverse&&!t.g.userData.u17){t.g.userData.u17=1;t.g.traverse(yuk);}};
- function halkalar(){for(const o of scene.children)if(o.isInstancedMesh&&o.renderOrder<UST&&o.geometry&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);for(const e of Z.enemies||[])if(e.rig&&e.rig.root)for(const o of e.rig.root.children)if(o.isMesh&&o.renderOrder<UST&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);}
+ function halkalar(){for(const o of scene.children)if(o.name==='iz772'){if(o.renderOrder<UST)o.renderOrder+=UST;}else if(o.isInstancedMesh&&o.renderOrder<UST&&o.geometry&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);for(const e of Z.enemies||[])if(e.rig&&e.rig.root)for(const o of e.rig.root.children)if(o.isMesh&&o.renderOrder<UST&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);}
  const CR=new THREE.Color();let ic=0;
  function ciz(){kare++;const t0=performance.now(),dt=Math.min(.1,(t0-(S.son||t0))/1000);S.son=t0;S.n=S.grup=S.tek=0;
   if(S.z!==Z||S.h!==Z.h10||Math.abs(P.x-S.cx)>4||Math.abs(P.z-S.cz)>4)ser();
@@ -98823,7 +98823,7 @@ const TEMAS1018=(()=>{
   for(const c of z.group.children)if(!c.isInstancedMesh&&!c.isPoints&&!c.isLight&&!has.has(c)&&!bed.has(c)&&(c.isGroup||c.isMesh)&&!c.userData.keep12)S.Q.push(c);}
  function olc(c){if(!c.parent)return;let mat=0;c.traverse(x=>{if(x.isMesh&&!x.isSkinnedMesh){const m=Array.isArray(x.material)?x.material[0]:x.material;if(m&&!m.transparent&&!m.isShaderMaterial&&!m.isMeshBasicMaterial)mat++;}else if(x.isSkinnedMesh)mat=-1e3;});if(mat<1)return;
   c.updateWorldMatrix(true,true);K.makeEmpty().expandByObject(c);if(K.isEmpty())return;K.getSize(V);K.getCenter(W);const y=typeof gY10==='function'?gY10(W.x,W.z):0;
-  if(V.x>4||V.z>4||V.x<.16||V.z<.16||K.max.y<y+.16||K.min.y>y+.22)return;const n=Math.min(1,V.y/.5);S.L.push({c,x:W.x,z:W.z,a:V.x*.44,b:V.z*.44,y,k:.55+.3*n});}
+  if(V.x>4||V.z>4||V.x<.16||V.z<.16||K.max.y<y+.16||K.min.y>y+.22)return;const n=Math.min(1,V.y/.5);if(V.y<Math.min(V.x,V.z)*.42)return;/* yassı ve çukur şeyin (ateş çukuru, halı) altı görünmez, içi kararır */S.L.push({c,x:W.x,z:W.z,a:V.x*.44,b:V.z*.44,y,k:.55+.3*n});}
  XTICK.push(dt=>{if(S.err)return;try{
   if(!Z||!Z.group||!P||MODE!=='play'&&S.z!==Z&&!Z.group.children.length){o.visible=false;return;}
   if(S.z!==Z)basla(Z);if(S.i<S.Q.length){const t=performance.now();do olc(S.Q[S.i++]);while(S.i<S.Q.length&&performance.now()-t<.8);}

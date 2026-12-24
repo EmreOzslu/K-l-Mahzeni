@@ -91,7 +91,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=textureLod(t,u,3.);if(max(max(a.r,a.g),a.a)<.0
  float s=.85/float(textureSize(t,0).x),l=.1+min(1.,textureLod(t,u,2.).b)*1.7;vec2 e=vec2(s,s*.5)*exp2(l);
  vec4 b=(textureLod(t,u+e,l)+textureLod(t,u-e,l)+textureLod(t,u+vec2(-e.y,e.x),l)+textureLod(t,u+vec2(e.y,-e.x),l))*.25;
  float c=.78*max(b.a,a.a*.9),q=(1.-min(1.,b.r))*(1.-min(1.,b.g))*(1.-c),r=max(abs(v.x),abs(v.y));q=mix(1.,q*(.25+.75*q),k*(1.-smoothstep(.86,1.,r)));
- gl_FragColor=vec4(pow(mix(vec3(.03,.024,.027),vec3(1.),q),vec3(g)),1.);}`});ym.name='zemin1017';
+ gl_FragColor=vec4(pow(mix(vec3(.085,.068,.066),vec3(1.),q),vec3(g)),1.);}`});ym.name='zemin1017';
  const YER=new THREE.Mesh(yg,ym);YER.name='siluet1017';YER.frustumCulled=false;YER.matrixAutoUpdate=false;YER.renderOrder=2.5;YER.visible=false;YER.userData.keep12=1;YER.raycast=()=>{};yg.setDrawRange(0,0);scene.add(YER);
  YER.onBeforeRender=()=>{UY.g.value=renderer.getRenderTarget()?1:.4545;};
  function ser(){S.z=Z;S.h=Z.h10;S.cx=Math.round(P.x);S.cz=Math.round(P.z);U.C.value.x=S.cx;U.C.value.y=S.cz;let n=0;const h=EN/2,g=Z.grid;
@@ -99,7 +99,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=textureLod(t,u,3.);if(max(max(a.r,a.g),a.a)<.0
   yg.attributes.position.needsUpdate=true;yg.setDrawRange(0,n*6);}
  /* saldırı uyarısı, tehlike alanı ve ayak halkası gölgenin üstünde kalır: okunurluk önce gelir */
  const UST=2.6,yuk=o=>{const m=o.material&&(Array.isArray(o.material)?o.material[0]:o.material);if(m&&m.transparent&&o.renderOrder<UST)o.renderOrder+=UST;},yukselt=L=>{if(L)for(const t of L)if(t&&t.g&&t.g.traverse&&!t.g.userData.u17){t.g.userData.u17=1;t.g.traverse(yuk);}};
- function halkalar(){for(const o of scene.children)if(o.isInstancedMesh&&o.renderOrder<UST&&o.geometry&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);for(const e of Z.enemies||[])if(e.rig&&e.rig.root)for(const o of e.rig.root.children)if(o.isMesh&&o.renderOrder<UST&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);}
+ function halkalar(){for(const o of scene.children)if(o.name==='iz772'){if(o.renderOrder<UST)o.renderOrder+=UST;}else if(o.isInstancedMesh&&o.renderOrder<UST&&o.geometry&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);for(const e of Z.enemies||[])if(e.rig&&e.rig.root)for(const o of e.rig.root.children)if(o.isMesh&&o.renderOrder<UST&&/^(Circle|Ring)/.test(o.geometry.type))yuk(o);}
  const CR=new THREE.Color();let ic=0;
  function ciz(){kare++;const t0=performance.now(),dt=Math.min(.1,(t0-(S.son||t0))/1000);S.son=t0;S.n=S.grup=S.tek=0;
   if(S.z!==Z||S.h!==Z.h10||Math.abs(P.x-S.cx)>4||Math.abs(P.z-S.cz)>4)ser();
