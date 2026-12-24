@@ -461,6 +461,15 @@
         "ops/cloudflare/account/gameplay-save-canonical.mjs",
         "ops/cloudflare/account/p45-06-canonical-read.test.mjs"
       ]
+    },
+    "P45-06-NETWORK-FIXTURE": {
+      "agent": "codex",
+      "base": "68351ef218465d3f5251c1ee5ff489553d7b07dc",
+      "branch": "dot/p45-package-06",
+      "id": "dot-p45-06-network-fixture-20261224",
+      "paths": [
+        "ops/cloudflare/account/social-ui-checks.mjs"
+      ]
     }
   },
   "version": 1
