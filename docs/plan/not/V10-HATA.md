@@ -20,3 +20,6 @@
 - `saglik1015.yml`: main'e her gönderimde bot telefon ve PC kipinde oynar. Android ve web yayın akışları başka oturumun kilidinde: bot kırmızı yanar, yayını kendisi durduramaz.
 - 971/860 `temizle`: uyarı listesi (`Z.tele`) kendi döngüsü içinden kısaltılmaz; uyarı susturulur, `after(0)` ile çıkar.
 - 98_town10 (FERAH-456 kilidinde) halkı karelere yayıyordu; 1015 dışarıdan sarıp giriş karesinde kurdurur. Kasaba perf kapısı: ısınma takılması 6-8'den kapı sınırına iner; oturmuş kasabada 0.
+- İç içe ölümde (ölüm efekti içinden ikinci ölüm) kafa koruması atlanıyordu; kapandı. Kemik başka yoldan sahneye kaçarsa bekçi o karede geri takar.
+- Açık: botta bir kez ölü kralda 8,5 m üçgen görüldü, sonra 8 turda çıkmadı; bot artık ağ ve kemik adını yazar.
+- Yayından önce yerelde: `km-beta-stage.yml` ilk iki adımı (critical_regression dahil).

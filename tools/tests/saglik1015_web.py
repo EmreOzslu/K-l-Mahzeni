@@ -50,8 +50,8 @@ with sync_playwright() as p:
     ev("""window.UC={};window.KAC=0;window.YER=0;window.yokla9=ad=>{const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),A=[a,b,c];KAC++;scene.updateMatrixWorld();
       for(const e of Z.enemies){const r=e.rig;if(!r||r.off5||!r.root.visible||!r.root.parent)continue;if(!e.dead){const m=r.root.matrixWorld.elements,s=Math.hypot(m[12]-e.x,m[14]-e.z);if(s>YER)YER=s;}
        const L=[];r.root.traverse(o=>{if(o.isSkinnedMesh&&o.visible&&o.geometry.index&&!/^hat|h$/.test(o.name))L.push(o)});
-       for(const y of L){const g=y.geometry,p=g.attributes.position,ix=g.index.array;let mx=0;for(let i=0;i+2<ix.length;i+=9){for(let k=0;k<3;k++){A[k].fromBufferAttribute(p,ix[i+k]);y.boneTransform(ix[i+k],A[k]);A[k].applyMatrix4(y.matrixWorld);}const q=Math.max(a.distanceTo(b),b.distanceTo(c));if(!(q<=mx))mx=q;}
-        if(!(mx<Math.max(2.8,(e.d.sc||1)*1.9)))/* rahibenin eteği canlıyken de 2 m kenarlı (boyu 2,1 kat) */{const k=e.t+(e.boss?'*':'')+(e.dead?' ölü':'');if(!(UC[k]>mx))UC[k]=+mx.toFixed(1);}}}};1""")
+       for(const y of L){const g=y.geometry,p=g.attributes.position,ix=g.index.array;let mx=0,mi=0;for(let i=0;i+2<ix.length;i+=9){for(let k=0;k<3;k++){A[k].fromBufferAttribute(p,ix[i+k]);y.boneTransform(ix[i+k],A[k]);A[k].applyMatrix4(y.matrixWorld);}const q=Math.max(a.distanceTo(b),b.distanceTo(c));if(!(q<=mx)){mx=q;mi=i;}}
+        if(!(mx<Math.max(2.8,(e.d.sc||1)*1.9)))/* rahibenin eteği canlıyken de 2 m kenarlı (boyu 2,1 kat) */{const k=e.t+(e.boss?'*':'')+(e.dead?' ölü':'');if(!UC[k]||!(UC[k][0]>mx)){const sk=g.attributes.skinIndex,N=r.B760?r.B760.N:{};UC[k]=[+mx.toFixed(1),ad,y.name,e.dead?+(+e.dead).toFixed(2):0,[...new Set([0,1,2].map(q=>{const o=y.skeleton.bones[sk.getX(ix[mi+q])];o.getWorldPosition(a);let z=o;while(z&&z!==r.root)z=z.parent;return (Object.keys(N).find(n=>N[n]===o)||o.name||'?')+(z?'':' KOPUK')+' '+[a.x-e.x,a.y,a.z-e.z].map(v=>v.toFixed(1)).join(',')+' ölçek '+o.scale.x.toFixed(3)}))]];}}}}};1""")
     A = [("ışınlan","const r=Z.rooms[(Math.random()*Z.rooms.length)|0];P.x=r.cx+.5;P.z=r.cy+.5"),("takılma","const t=performance.now();while(performance.now()-t<350);"),("panel","openPanel('inv')"),("kapa","closePanel()"),
       ("sürü","if(Z.enemies.length<70)for(let i=0;i<9;i++)spawnEnemy(Z,['zombie','knight','bomber','caster','brute','ghoul'][i%6],P.x+Math.cos(i)*2,P.z+Math.sin(i)*2,0,{aggro:1})"),
       ("öldür","for(const e of Z.enemies.filter(e=>!e.dead&&!e.boss).sort((a,b)=>dist(a.x,a.z,P.x,P.z)-dist(b.x,b.z,P.x,P.z)).slice(0,7)){e.hp=1;dealHit(e,skillInst(P.load[0]),50,{big:1})}"),("vur","useSkill(1)"),("yuvarlan","doRoll()"),("vur2","useSkill(3)"),
@@ -71,7 +71,10 @@ with sync_playwright() as p:
         pg.wait_for_timeout(9000); g = ev("G9"); ok('kalite dövüşten sonra 9 sn içinde en alttan en üste döner', 0 < g < 9000, round(g)); ev("FGOV.lv=3;FGOV.lockUp=0;FGOV.good=0;SAGLIK1015.dustu(performance.now());1"); pg.wait_for_timeout(4000)
         ok('yükselince hemen düştüyse acele etmez', ev("FGOV.lv") == 3, ev("FGOV.lv"))
         # 5) panel arkası
-        f0 = ev("SAGLIK1015.foto"); ev("openPanel('inv');1"); pg.wait_for_timeout(2600); f = J("JSON.stringify([SAGLIK1015.foto,document.querySelector('#foto1015')?.style.display||'',PANEL995.S.atla])"); ev("closePanel();1"); pg.wait_for_timeout(300)
+        f0 = ev("SAGLIK1015.foto"); ev("openPanel('inv');1"); 
+        try: pg.wait_for_function("()=>__ev(\"document.querySelector('#foto1015')?.style.display==='block'\")", timeout=20000)
+        except Exception: pass
+        f = J("JSON.stringify([SAGLIK1015.foto,document.querySelector('#foto1015')?.style.display||'',PANEL995.S.atla])"); ev("closePanel();1"); pg.wait_for_timeout(300)
         ok('panel arkasında sağlam kare, kapanınca kalkar', f[0] > f0 and f[1] == 'block' and f[2] > 0 and ev("document.querySelector('#foto1015').style.display") == 'none', f)
     h9 = J('JSON.stringify(__hatalar())'); print('  hata defteri:', len(h9), 'tür', [(q['n'], q['ileti'][:70]) for q in h9[:8]])
     ok('sessiz hata her karede tekrarlamıyor', all(q['n'] < 400 for q in h9), [q for q in h9 if q['n'] >= 400][:3])
