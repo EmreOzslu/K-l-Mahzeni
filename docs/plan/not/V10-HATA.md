@@ -11,3 +11,10 @@
 - Bekçi: ana kemik 3 birimden çok kaçar ya da NaN olursa o karede yerine konur, `__km1015()` sayar. Bot testinde 0 onarım beklenir.
 - Kapatma: `?c1015=0`. Test: `tools/tests/saglik1015_web.py mob|pc [kat] [kapali]`; `kapali` kırmızı yanmalı.
 - Cihazda ölçülmedi. Panel çatlağı bizde üretilemedi; yalnız olası neden kapatıldı.
+
+## 2. aşama
+- 1016 hata defteri: `build.py` boş `catch` bloklarına `KH(hata)` ekler; `__hatalar()` ileti, kaç kez ve ilk yeri verir. Dışarı veri gitmez.
+- Defterin ilk bulgusu: 590'ın telefondaki ağır vuruş uyarısı düşman listesi yerine örs eşyasını (`ENS`) geziyordu, her karede sessizce hata veriyordu ve hiç çalışmamıştı. `Z.enemies` oldu.
+- 90_flow10: patron ölünce tehlike listesi döngünün ortasında boşaltılmaz, süresi bitirilir.
+- 688: portre ekrandaki boyuna yüksek kaliteyle indirilir (PC'de kırık parlak kenar).
+- `saglik1015.yml`: main'e her gönderimde bot telefon ve PC kipinde oynar. Android ve web yayın akışları başka oturumun kilidinde: bot kırmızı yanar, yayını kendisi durduramaz.

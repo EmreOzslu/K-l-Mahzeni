@@ -1,0 +1,33 @@
+name: Sağlık botu
+# Bot oyunu telefon ve PC kipinde oynar: üçgen uzarsa, düşman görünmez kalırsa ya da kalite geri gelmezse kırmızı yanar (V10-HATA).
+on:
+  push:
+    branches: [main]
+    paths: ['index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: saglik-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        kip: ['mob 5', 'pc 8']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tarayıcı
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Bot
+        run: timeout 400 python3 -u tools/tests/saglik1015_web.py ${{ matrix.kip }}

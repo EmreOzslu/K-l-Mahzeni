@@ -73,5 +73,7 @@ with sync_playwright() as p:
         # 5) panel arkası
         f0 = ev("SAGLIK1015.foto"); ev("openPanel('inv');1"); pg.wait_for_timeout(2600); f = J("JSON.stringify([SAGLIK1015.foto,document.querySelector('#foto1015')?.style.display||'',PANEL995.S.atla])"); ev("closePanel();1"); pg.wait_for_timeout(300)
         ok('panel arkasında sağlam kare, kapanınca kalkar', f[0] > f0 and f[1] == 'block' and f[2] > 0 and ev("document.querySelector('#foto1015').style.display") == 'none', f)
+    h9 = J('JSON.stringify(__hatalar())'); print('  hata defteri:', len(h9), 'tür', [(q['n'], q['ileti'][:70]) for q in h9[:8]])
+    ok('sessiz hata her karede tekrarlamıyor', all(q['n'] < 400 for q in h9), [q for q in h9 if q['n'] >= 400][:3])
     ok('sayfa hatası yok', not js, js[:3]); b.close()
 print('PASS' if not bad else f'{bad} HATA'); sys.exit(bad > 0)

@@ -64,6 +64,6 @@ const SAGLIK1015=(()=>{
  /* --- 474 piksel bütçesi: pay varsa adım 12 sn değil ~2 sn'de --- */
  if(typeof AND474!=='undefined'){let w0=AND474.wait;setInterval(()=>{const n=performance.now();if(AND474.wait>w0)S.dustu(n);w0=AND474.wait;
    if(AND474.good>0&&MODE==='play'&&S.cabuk(n))AND474.good=Math.max(AND474.good,AND474.wait/400-2);else if(n-AND474.up>120000&&AND474.wait>12000)w0=AND474.wait=12000;},400);}
- window.__km1015=()=>({kapi:S.kapi,kafa:S.kafa|0,onarim:S.onarim,son:S.son,foto:S.foto,cabuk:S.cabuk(performance.now()),ceza:Math.max(0,S.ceza-performance.now())|0,err:S.err});
+ window.__km1015=()=>({kapi:S.kapi,kafa:S.kafa|0,onarim:S.onarim,son:S.son,foto:S.foto,cabuk:S.cabuk(performance.now()),ceza:Math.max(0,S.ceza-performance.now())|0,err:S.err,hata:typeof __hatalar==='function'?__hatalar.top():0});
  return S;
 })();
