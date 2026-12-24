@@ -1,7 +1,7 @@
 /* 1081 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi */
 const UI1081=(()=>{
  let d=null,sil=0;const q=s=>d.querySelector(s);
- function kur(){if(d&&d.isConnected)return d;d=document.createElement('section');d.id='ac1081';d.setAttribute('aria-label',T16('Açılış','Opening'));
+ function kur(){if(d&&d.isConnected)return d;d=document.createElement('section');d.id='ac1081';/* sinema kipi (cin27, shipTake176) gövdenin çocuklarını gizler; bu katman kalır */d.style.setProperty('visibility','visible','important');d.setAttribute('aria-label',T16('Açılış','Opening'));
   d.innerHTML='<div class="kenar"></div><div class="baslik" aria-hidden="true"><h1></h1><p></p></div><div class="soz" role="status"><b></b><p></p></div><button type="button" class="gec"></button><div class="kara on"></div><div class="kart"><div><h2></h2><p class="t1"></p><p class="t2"></p><span class="cizgi"><i></i></span><small></small></div></div>';
   q('.gec').textContent=T16('Geç','Skip');q('.gec').onclick=e=>{e.stopPropagation();AKIS1081.gec();};document.body.appendChild(d);return d;}
  function kara(a,sn=.6){if(!d)return;const k=q('.kara');k.style.transitionDuration=sn+'s';k.classList.toggle('on',!!a);}
@@ -29,7 +29,7 @@ const SENET1081=(()=>{
  const D=(tr,en)=>T16(tr,en);
  function defter(){const S=[['Torgils','indi',D('9. gün','day 9')],['Jorunn','',0],['Asmund','',0],['Yrsa','',D('3. gün','day 3')],['Halfdan','',0],['Bergthora','',0],['Ingrid','',''],['Hroald','x',''],['Vidar','',''],['Jorunn','','']];
   return`<table><thead><tr><th>${D('İsim','Name')}</th><th>${D('İniş','Down')}</th><th>${D('Dönüş','Back')}</th></tr></thead><tbody>${S.map(([n,p,r])=>`<tr class="${r===0?'yok':r?'var':''}"><td><span>${n}</span>${p==='x'?'<em class="parmak"></em>':''}</td><td>+</td><td>${r||''}</td></tr>`).join('')}<tr class="ben"><td><span></span></td><td></td><td></td></tr></tbody></table>`;}
- function ac(geri){cb=geri;bit=false;if(k)k.remove();k=document.createElement('div');k.id='senet1081';k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');k.setAttribute('aria-labelledby','senetB1081');
+ function ac(geri){cb=geri;bit=false;if(k)k.remove();k=document.createElement('div');k.id='senet1081';k.style.setProperty('visibility','visible','important');k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');k.setAttribute('aria-labelledby','senetB1081');
   k.innerHTML=`<div class="masa"><aside class="defter" aria-hidden="true">${defter()}</aside><form class="kagit" autocomplete="off" novalidate><header><small>${D('Kül Kalesi Konseyi','Council of Ash Keep')}</small><h2 id="senetB1081">${D('İniş Senedi','Deed of Descent')}</h2></header>
    <p class="giris">${D('Bu kuyu, dışarıdan gelen maceracılara gebedir. Kimin ineceğini Konsey seçmez, yalnız yazar.','This well is with child by those who come from outside. The Council does not choose who goes down. It only writes the names.')}</p>
    <ol><li>${D('Bu senedi imzalayana beş altın ve bir temel silah tahsis edilir.','Whoever signs this deed is granted five gold and one basic weapon.')}</li><li>${D('Mahzenden çıkan her eser Konsey’in malıdır. Bulan onu taşıyabilir ve kullanabilir.','Every artifact brought out of the crypt belongs to the Council. The finder may carry it and use it.')}</li><li>${D('Teslim edilen eserin karşılığı, değerine ve sayısına göre altınla ödenir.','For artifacts handed over, gold is paid by their worth and their number.')}</li><li>${D('Dönmeyenin üzerindeki eserler Konsey’e kalır.','Artifacts on those who do not return remain with the Council.')}</li></ol>
@@ -38,6 +38,7 @@ const SENET1081=(()=>{
   const f=k.querySelector('form');f.style.setProperty('--kagit',`url(${parsomen()})`);f.style.clipPath=kenar(11);k.querySelector('.defter').style.setProperty('--kagit',`url(${parsomen()})`);k.querySelector('.defter').style.clipPath=kenar(29);
   document.body.appendChild(k);requestAnimationFrame(()=>k&&k.classList.add('on'));const i=k.querySelector('input');
   i.addEventListener('input',()=>{hata('');yaz(i.value);});f.addEventListener('submit',e=>{e.preventDefault();imzala();});k.querySelector('.oneri').onclick=()=>{on_=(on_+1)%ONERI.length;i.value=ONERI[on_];hata('');yaz(i.value);k.querySelector('.imzala').focus({preventScroll:true});};
+  /* Enter: oyunun genel tuş kapanı formun kendi gönderimini kesebiliyor */k.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target===i){e.preventDefault();imzala();}},true);
   for(const t of ['keydown','keyup','keypress'])k.addEventListener(t,e=>{e.stopPropagation();if(t==='keydown'&&e.key==='Tab')halka(e);});
   /* tuş kısayolları oyuna geçmesin: yakalama aşamasındaki dinleyiciler için pencere düzeyi */
   if(!MOBILE)setTimeout(()=>i.focus({preventScroll:true}),650);

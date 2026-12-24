@@ -5,7 +5,6 @@
 #createO.adsiz1081 #cName,#createO.adsiz1081 label[for=cName]{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0!important;overflow:hidden;pointer-events:none}
 #createO.adsiz1081 #kmNameLen210{display:none!important}
 #ac1081{position:fixed;inset:0;z-index:9100;pointer-events:none;color:#E4DCC8;font-family:Inter,system-ui,sans-serif}
-html body.cin27>#ac1081,html body.cin27>#senet1081{visibility:visible!important}
 #ac1081 .kenar{position:absolute;inset:0;background:linear-gradient(#0a0c0daa,transparent 16%,transparent 70%,#0a0c0dcc);box-shadow:inset 0 0 min(16vw,140px) #0a0c0d99;transition:opacity .8s}
 #ac1081 .kara{position:absolute;inset:0;background:#07090a;opacity:0;transition:opacity .6s ease}
 #ac1081 .kara.on{opacity:1}
@@ -31,6 +30,8 @@ html body.cin27>#ac1081,html body.cin27>#senet1081{visibility:visible!important}
 #ac1081 .kart i{display:block;height:100%;background:#6B9494;transform:scaleX(.02);transform-origin:0 50%;transition:transform .4s linear}
 #ac1081.son{opacity:0;transition:opacity .8s}
 @media (max-height:460px){#ac1081 .soz{bottom:14px}#ac1081 .soz b{margin-bottom:1px;font-size:13px}#ac1081 .baslik{top:26%}}
+/* 218: yazı tipi tek. Tek istisna elle yazılan iki yer: imza ve defter satırları */
+@layer km218{html body #senet1081 :is(.ad input,td,td span,td em){font-family:'KM El',cursive!important}}
 /* senet */
 #senet1081{position:fixed;inset:0;z-index:9110;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#0b090633,#070605d0 75%);opacity:0;transition:opacity .6s;color:#2a1c10;overflow:auto;overscroll-behavior:contain;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box}
 #senet1081.on{opacity:1}
