@@ -110,7 +110,7 @@ function cat17(L){let n=0;for(const g of L)n+=g.attributes.position.count;const 
 {const _dr=disposeRig;disposeRig=function(r){try{unsk17(r);}catch(e){}return _dr.apply(this,arguments);};}
 /* ---- warm17: program + doku ön yükleme ---- */
 function lights17(){const L=[];scene.traverseVisible(o=>{if(o.isLight)L.push(o);});return FPS17.lights=L;}
-function tex17(o,set){o.traverse(x=>{const ms=x.material?(Array.isArray(x.material)?x.material:[x.material]):null;if(!ms)return;for(const m of ms)for(const k in m){const v=m[k];if(v&&v.isTexture&&v.image)set.add(v);}});}
+function tex17(o,set,seen=new Set()){if(!o||!o.traverse)return;o.traverse(x=>{const ms=x.material;if(!ms)return;for(const m of Array.isArray(ms)?ms:[ms]){if(!m||seen.has(m))continue;seen.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture&&v.image)set.add(v);}}});}
 function upTex17(set){for(const t of set){let same=false;
  // initTexture in r147 binds and unbinds even an unchanged uploaded 2D texture.
  // Consult this renderer's own resource record; new versions/contexts/disposed
@@ -121,12 +121,10 @@ function upTex17(set){for(const t of set){let same=false;
 function warmRig17(r){/* yalnız bu iskelet: sahnenin ışıklarıyla geçici sahne (ebeveyn değişmez) */
  try{if(!renderer||!scene||!camera||!r||!r.root)return;const ts=FPS17.ts||(FPS17.ts=new THREE.Scene());ts.fog=scene.fog;ts.environment=scene.environment;ts.background=null;
   ts.children=(FPS17.lights||lights17()).concat([r.root]);renderer.compile(ts,camera);ts.children=[];const s=new Set();tex17(r.root,s);upTex17(s);}catch(e){if(FPS17.ts)FPS17.ts.children=[];}}
-function warm17(){try{if(!renderer||!scene||!camera)return;lights17();const hid=[],fc=[];scene.traverse(o=>{
-   if(o.visible===false&&o!==scene){hid.push(o);o.visible=true;}
-   if(o.frustumCulled&&(o.isMesh||o.isPoints||o.isLine||o.isSprite)){fc.push(o);o.frustumCulled=false;}
-  });
-  const s=new Set();try{renderer.compile(scene,camera);tex17(scene,s);upTex17(s);renderer.setScissorTest(true);renderer.setScissor(0,0,1,1);renderer.render(scene,camera);}
-  finally{renderer.setScissorTest(false);for(const o of hid)o.visible=false;for(const o of fc)o.frustumCulled=true;}if(typeof warm5==='function')warm5();}catch(e){console.warn('warm17',e);}}
+function warm17(){try{if(!renderer||!scene||!camera)return;lights17();const hid=[],fc=[],kes=renderer.getScissor(new THREE.Vector4()),kesAc=renderer.getScissorTest();
+  try{scene.traverse(o=>{if(o.visible===false&&o!==scene){hid.push(o);o.visible=true;}if(o.frustumCulled&&(o.isMesh||o.isPoints||o.isLine||o.isSprite)){fc.push(o);o.frustumCulled=false;}});
+   const s=new Set();renderer.compile(scene,camera);tex17(scene,s);upTex17(s);renderer.setScissorTest(true);renderer.setScissor(0,0,1,1);renderer.render(scene,camera);}
+  finally{for(const o of hid)o.visible=false;for(const o of fc)o.frustumCulled=true;renderer.setScissor(kes);renderer.setScissorTest(kesAc);}if(typeof warm5==='function')warm5();}catch(e){console.warn('warm17',e);}}
 {const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);if(r&&!r.gm){sk17(r);if(MODE==='play')warmRig17(r);}return r;};}
 {const _sz=switchZone;switchZone=function(){const r=_sz.apply(this,arguments);try{requestAnimationFrame(()=>requestAnimationFrame(warm17));}catch(e){}return r;};}
 /* ---- bar17: düşman can çubukları tek çizimde. Asıl çubuklar (07_combat) aynen güncellenir ama layer 31'de;

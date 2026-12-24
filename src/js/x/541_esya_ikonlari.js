@@ -33,24 +33,38 @@ const KMI541=(()=>{
  const cache=new Map();
  const render=(slot,m=0,f=0)=>{const a=Object.hasOwn(art,slot)?art[slot]:null;if(!a)return '';m=(m%pal.length+pal.length)%pal.length;f=(f%6+6)%6;const key=slot+m+f;if(cache.has(key))return cache.get(key);const [edge,fill]=pal[m];const o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" aria-hidden="true" focusable="false" class="gear541"><path d="'+a[0]+'" fill="#121619" stroke="#0a0c0e" stroke-width="5" stroke-linejoin="round"/><path d="'+a[0]+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="2.15" stroke-linejoin="round"/><path d="'+a[1]+'" fill="none" stroke="'+edge+'" opacity=".86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'+(['knight','witch'].includes(slot)?'<path d="'+pattern[f]+'" fill="none" stroke="'+edge+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';cache.set(key,o);return o};
  const norm=x=>String(x??'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
- const hash=s=>[...String(s)].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,0);
+ // Canonical ASCII slots/classes are already exactly normalized. This
+ // table owns no per-item/user text and never retains a mutable item.
+ const aliases541={'silah':'weapon','zira':'armor','zirh':'armor','govde':'armor','body':'armor','bas':'helm','baslik':'helm','kafa':'helm','mifer':'helm','migfer':'helm','kalkan':'shield','gloves':'glove','eldiven':'glove','el':'glove','cizme':'boot','bot':'boot','ayak':'boot','kemer':'belt','pantolon':'pants','bacak':'pants','yuzuk':'ring','kolye':'amulet','muska':'amulet','pelerin':'cape'};
+ const mage541=new Set(['cadi','witch','rahibe','rahip']);
+ const canonical541=new Set([...Object.keys(art),...Object.keys(aliases541),...mage541,'weapon','armor','helm','legs','sovalye','avci','knight','']);
+ const stableNorm541=x=>typeof x==='string'&&canonical541.has(x)?x:norm(x);
+ const knightShape541=['sword','axe','hammer','hammer','scythe','spear','dagger','hammer','great','axe'],witchShape541=['staff','staff','wand','staff','wand','wand','orb','staff','orb','orb'];
+ const magePal541=[3,2,4,1,0,5],knightPal541=[0,1,2,5,3,4];
+ // for..of is the same Unicode code-point iteration as the original
+ // spread; charCodeAt(0) intentionally retains the original hash.
+ function hash(s){let h=0;for(const c of s)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return h;}
  function pick(item,cls,fallback='',knownSlot,bicim=false){
-  const row=item||{}, raw=norm(knownSlot||row.slot||row.kind||row.type||row.tip),name=norm(row.ad||(row.unid?row.base:row.name)||row.base||row.isim||'');
+  const row=item||{},raw=stableNorm541(knownSlot||row.slot||row.kind||row.type||row.tip);
   const model=/^(knight|witch)-(weapon|armor|helm)-(\d+)-\d+$/.exec(String(row.id||''));
   const series=model?Number(model[3])-(model[1]==='witch'?1:0):-1;
-  const family=Number.isInteger(row.f)&&row.f>=0?row.f%6:series>=0?series%6:hash(name)%6;
-  const mage=['cadi','witch','rahibe','rahip'].includes(norm(cls));
-  let shape=({'silah':'weapon','zira':'armor','zirh':'armor','govde':'armor','body':'armor','bas':'helm','baslik':'helm','kafa':'helm','mifer':'helm','migfer':'helm','kalkan':'shield','gloves':'glove','eldiven':'glove','el':'glove','cizme':'boot','bot':'boot','ayak':'boot','kemer':'belt','pantolon':'pants','bacak':'pants','yuzuk':'ring','kolye':'amulet','muska':'amulet','pelerin':'cape'})[raw]||raw;
-  if(shape==='weapon'){
+  const mage=mage541.has(stableNorm541(cls));
+  let shape=aliases541[raw]||raw;
+  const modelWeapon=model&&model[2]==='weapon'&&series>=0&&series<10;
+  // An exact model's weapon family overrides the heuristic. Shape-only
+  // queries never need color/family, or a name except for heuristic weapons.
+  let name;
+  if(!bicim||(!modelWeapon&&shape==='weapon'))name=norm(row.ad||(row.unid?row.base:row.name)||row.base||row.isim||'');
+  if(modelWeapon)shape=(model[1]==='knight'?knightShape541:witchShape541)[series];
+  else if(shape==='weapon'){
     const context=norm([row.m,row.wtype,row.form,row.weaponType,row.silahTip,name].filter(Boolean).join(' '));
     shape=/arbalet|crossbow|xbow/.test(context)?'crossbow':/yay|bow/.test(context)?'bow':/teber|balta|axe/.test(context)?'axe':/topuz|cekic|gurz|hammer|mace/.test(context)?'hammer':/mizrak|spear/.test(context)?'spear':/hancer|bicak|dagger/.test(context)?'dagger':/kure|orb/.test(context)?'orb':/staff|asa/.test(context)?'staff':/wand|degnek/.test(context)?'wand':/scythe|tirpan/.test(context)?'scythe':/great|agir kilic/.test(context)?'great':mage?'staff':'sword';
   }
-  if(model&&model[2]==='weapon'&&series>=0&&series<10)
-   shape=(model[1]==='knight'?['sword','axe','hammer','hammer','scythe','spear','dagger','hammer','great','axe']:['staff','staff','wand','staff','wand','wand','orb','staff','orb','orb'])[series];
   if(shape==='armor')shape=mage?'witch':'knight';
   if(shape==='helm'&&mage)shape='hood';
-  const material=/bakir|copper|deri|leather|pasli/.test(name)?1:/yosun|moss|orman/.test(name)?2:/firti|storm|buz|ice|kobalt|cobalt/.test(name)?3:/muska|gece|night|menekse/.test(name)?4:/bronz|altin|gold|bronze|kehribar/.test(name)?5:mage?[3,2,4,1,0,5][family]:[0,1,2,5,3,4][family];
   if(bicim)return shape;
+  const family=Number.isInteger(row.f)&&row.f>=0?row.f%6:series>=0?series%6:hash(name)%6;
+  const material=/bakir|copper|deri|leather|pasli/.test(name)?1:/yosun|moss|orman/.test(name)?2:/firti|storm|buz|ice|kobalt|cobalt/.test(name)?3:/muska|gece|night|menekse/.test(name)?4:/bronz|altin|gold|bronze|kehribar/.test(name)?5:mage?magePal541[family]:knightPal541[family];
   return render(shape,material,family)||fallback;
  }
  /* 744: resim gelene kadar tek renk biçim. Parça, sınıf ve silah tipi okunur; eski renkli çizim görünmez. */

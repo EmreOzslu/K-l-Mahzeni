@@ -37,9 +37,12 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
    // Honor the same rule on pagehide; legacy downloadable saves have no gate.
    if(typeof window.__kmCloudCheckpoint145==='function'&&!window.__kmCloudCheckpoint145())return;
    const slot=game.playingId(),base=snapshots.get(slot),data=game.working();
-   if(!base?.data||!data||data===base.data||!Number.isSafeInteger(base.rev)||!sameHero(base.data,data))return;
-   const body=JSON.stringify({rev:base.rev,data}),bytes=new TextEncoder().encode(body).length;
-   if(bytes>256*1024)return;
+   if(!base?.data||!data||data===base.data||!Number.isSafeInteger(base.rev))return;
+   // UTF-8 bytes cannot be fewer than UTF-16 units, and the JSON envelope
+   // cannot shrink its data string. Reject impossible drafts before copying.
+   if(typeof data==='string'&&data.length>256*1024||!sameHero(base.data,data))return;
+   const body=JSON.stringify({rev:base.rev,data});if(body.length>256*1024)return;
+   const bytes=new TextEncoder().encode(body).length;if(bytes>256*1024)return;
    try{storage.setItem(outbox(slot),body);}catch{}
    if(bytes<=64000)void send(slot,body,true).then(r=>{
     if(r.rev===base.rev+1)clearPending(slot,body);

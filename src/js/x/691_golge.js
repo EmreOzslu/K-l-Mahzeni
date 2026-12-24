@@ -8,7 +8,7 @@ const GOLGE691=(()=>{
  function kur(){
   const g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1,1,1);g.index=q.index;g.attributes.position=q.attributes.position;
   S.a=new Float32Array(MAX*4);S.b=new Float32Array(MAX*4);S.ia=new THREE.InstancedBufferAttribute(S.a,4);S.ib=new THREE.InstancedBufferAttribute(S.b,4);S.c=new Float32Array(MAX*2);S.ic=new THREE.InstancedBufferAttribute(S.c,2);
-  for(const a of [S.ia,S.ib,S.ic])a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('ga',S.ia);g.setAttribute('gb',S.ib);g.setAttribute('gc',S.ic);
+  for(const a of [S.ia,S.ib,S.ic])a.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);g.setAttribute('ga',S.ia);g.setAttribute('gb',S.ib);g.setAttribute('gc',S.ic);
   const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
    /* ga: x, z, açı, boy (metre) · gb: yarıçap, koyuluk, adım evresi, tür (0 insan, 1 hayvan/kütle) · gc: dip ve uç zemin yüksekliği */
    vertexShader:`attribute vec4 ga,gb;attribute vec2 gc;varying vec2 v;varying vec4 k;void main(){float u=position.y+.5,w=gb.x*(2.3+u*1.5);vec2 d=vec2(sin(ga.z),cos(ga.z)),s=vec2(d.y,-d.x);
@@ -48,9 +48,9 @@ const GOLGE691=(()=>{
    if(!S.m)kur();S.m.visible=true;S.t-=dt;if(S.t<=0||S.z!==Z){S.t=.2;S.z=Z;tara();}
    S.n=0;const y=typeof gY10==='function'?gY10(P.x,P.z):0,now=performance.now()*.001;
    if(!P.dead){const p=P.rig.root.position,h=Math.max(0,p.y-y),yu=INP&&(P.moving||P.vx||P.vz)?1:.15;beden(p.x,p.z,.33,1.78,Math.sin(now*9)*yu,0,1/(1+h*1.5));}
-   for(let i=0;i<S.A.length;i++){const e=S.A[i];if(e.dead||!e.rig.root.visible)continue;const sc=e.rig.root.scale.x||1,r=Math.max(.24,Math.min(1.5,(e.r||.4)*.8)),kut=e.d&&(e.d.quad||e.rig.q12)?1:0;
+   for(let i=0;i<S.A.length;i++){const e=S.A[i];if(e.dead||!e.rig?.root?.visible)continue;const sc=e.rig.root.scale.x||1,r=Math.max(.24,Math.min(1.5,(e.r||.4)*.8)),kut=e.d&&(e.d.quad||e.rig.q12)?1:0;
     beden(e.x,e.z,r,Math.min(4.6,kut?r*2.4:Math.max(1.2,1.72*sc)),Math.sin(now*7+i*1.7)*(e.moving||e.aggro?.8:.12),kut,1);}
-   S.m.geometry.instanceCount=S.n;S.ia.needsUpdate=S.ib.needsUpdate=S.ic.needsUpdate=true;
+   S.m.geometry.instanceCount=S.n;if(S.n){PSys.dirty(S.ia,0,S.n*4);PSys.dirty(S.ib,0,S.n*4);PSys.dirty(S.ic,0,S.n*2);}
   }catch(e){if(!S.err++)console.warn('c691',e);S.m&&(S.m.visible=false);}
  });
  return {S,on};

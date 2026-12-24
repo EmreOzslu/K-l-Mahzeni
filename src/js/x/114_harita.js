@@ -4,7 +4,7 @@
    harita kapanır, hedefte küçük işaret kalır. Joystick/klavye girdisi yürümeyi keser (10_main mevcut davranış).
    Kapatma: ✕, haritanın dışına dokun, Esc (M dünya haritasıdır, 99zzz_ic12). Kumanda: hedef imleci sol çubuk/yön tuşları, ✕ git, ○ kapat (31_padnav ile uyumlu: düğmeler odaklanabilir).
    60 FPS: büyük harita yalnız açıkken ve saniyede 4 kez çizilir; kapalıyken hiç iş yok. */
-const MAP114={el:null,cv:null,cx:null,on:false,acc:0,s:1,ox:0,oy:0,cur:null,pad:null,zone:null,owner:null}
+const MAP114={el:null,cv:null,cx:null,on:false,acc:0,s:1,ox:0,oy:0,cur:null,pad:null,zone:null,owner:null,padId:null,padIndex:null,pb0:true,pb1:true}
 function mapBuild114(){if(MAP114.el)return
  const w=document.createElement('div')
 w.id='map114'
@@ -18,8 +18,9 @@ e.preventDefault()}})
 MAP114.cv.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button!==0)return
 e.preventDefault()
 e.stopPropagation()
- const r=MAP114.cv.getBoundingClientRect(),k=MAP114.cv.width/r.width
- const wx=((e.clientX-r.left)*k-MAP114.ox)/MAP114.s,wz=((e.clientY-r.top)*k-MAP114.oy)/MAP114.s
+ const r=MAP114.cv.getBoundingClientRect()
+ if(!MAP114.on||MAP114.owner!==P||MAP114.zone!==Z||!(r.width>0&&r.height>0&&MAP114.s>0))return
+ const wx=((e.clientX-r.left)*MAP114.cv.width/r.width-MAP114.ox)/MAP114.s,wz=((e.clientY-r.top)*MAP114.cv.height/r.height-MAP114.oy)/MAP114.s
 mapGo114(wx,wz)})
 w.addEventListener('click',e=>{const tk=e.target.closest('[data-tk115]')
 if(tk&&typeof tkGo115==='function'){mapClose114()
@@ -50,7 +51,9 @@ try{sfx('ui_open')}catch(e){}
 }
 function mapSize114(){
  const cv=MAP114.cv
- const px=Math.max(1,Math.round(cv.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)))
+ const width=cv.getBoundingClientRect().width
+ if(!(width>0&&Number.isFinite(width)))return false
+ const px=Math.max(1,Math.round(width*Math.min(2,devicePixelRatio||1)))
  if(cv.width===px&&cv.height===px)return false
  cv.width=cv.height=px
  return true
@@ -58,25 +61,32 @@ function mapSize114(){
 addEventListener('resize',()=>{if(MAP114.on&&mapSize114())mapDraw114()})
 function mapClose114(){if(!MAP114.on)return
 MAP114.on=false
+MAP114.padId=null;MAP114.padIndex=null;MAP114.pb0=MAP114.pb1=true
 MAP114.el.classList.remove('on')
 document.body.classList.remove('map114')
 try{sfx('ui_close')}catch(e){}
 }
 function mapGo114(x,z){if(MODE!=='play'||!P||P.dead||!Z||!Z.grid||!Z.seen||!Number.isFinite(x)||!Number.isFinite(z))return
+if(MAP114.on&&(MAP114.owner!==P||MAP114.zone!==Z)){mapClose114();return}
 x=Math.max(.5,Math.min(Z.W-.5,x))
 z=Math.max(.5,Math.min(Z.H-.5,z))
 /* görülmemiş ya da duvar: en yakın görülmüş zemin karesine çek */
  const ok=(tx,tz)=>{const k=tz*Z.W+tx
 return tx>=0&&tz>=0&&tx<Z.W&&tz<Z.H&&Z.grid[k]===0&&Z.seen[k]}
  let gx=Math.floor(x),gz=Math.floor(z)
-if(!ok(gx,gz)){let best=null,bd=1e9
-for(let r=1;r<=6&&!best;r++)for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){if(!ok(gx+dx,gz+dz))continue
- const d=dx*dx+dz*dz
-if(d<bd){bd=d
-best=[gx+dx,gz+dz]}}
-if(!best){try{msg(t18('Oraya yol bilinmiyor','No known way there'))}catch(e){}return}
-gx=best[0]
-gz=best[1]}
+if(!ok(gx,gz)){let bx=0,bz=0,bd=Infinity
+// A failed smaller radius proves the interior has no candidate. The outer
+// perimeter preserves original dz/dx tie order without re-reading cells.
+for(let r=1;r<=6&&bd===Infinity;r++)for(let dz=-r;dz<=r;dz++){
+ const step=Math.abs(dz)===r?1:r*2
+ for(let dx=-r;dx<=r;dx+=step){if(!ok(gx+dx,gz+dz))continue
+  const d=dx*dx+dz*dz
+  if(d<bd){bd=d;bx=gx+dx;bz=gz+dz}
+ }
+}
+if(bd===Infinity){try{msg(t18('Oraya yol bilinmiyor','No known way there'))}catch(e){}return}
+gx=bx
+gz=bz}
  const tx=gx+.5,tz=gz+.5
 // Avoid replacing an active itinerary (or walking straight into a wall) when
  // the native pathfinder cannot reach a surveyed cell. Leave the map open.
@@ -92,8 +102,10 @@ gz=best[1]}
  mapClose114()
 }
 function mapDraw114(){const c=MAP114.cx,cv=MAP114.cv
-if(!c||!Z||!Z.grid)return
- const W=Z.W,H=Z.H,cw=cv.width,s=Math.min(cw/W,cw/H)*.96
+if(!c||!Z||!Z.grid||!Z.seen||!P||P.dead||MAP114.owner!==P||MAP114.zone!==Z)return
+ const W=Z.W,H=Z.H,cw=cv.width
+ if(!(W>0&&H>0&&cw>0))return
+ const s=Math.min(cw/W,cw/H)*.96
 MAP114.s=s
 MAP114.ox=(cw-W*s)/2
 MAP114.oy=(cw-H*s)/2
@@ -106,7 +118,7 @@ for(let x=0;x<=W;x++){const k=y*W+x,f=x<W&&Z.seen[k]&&Z.grid[k]===0
 if(f&&run<0)run=x
 else if(!f&&run>=0){c.fillRect(ox+run*s,oy+y*s,(x-run)*s+.6,s+.6)
 run=-1}}}
-for(const it of Z.inter){if(it.used||it.hidden)continue
+for(const it of Z.inter){if(it.used||it.hidden||!Number.isFinite(it.x)||!Number.isFinite(it.z)||it.x<0||it.z<0||it.x>=W||it.z>=H)continue
  const k=Math.floor(it.z)*W+Math.floor(it.x)
 if(!Z.seen[k])continue
 c.fillStyle=it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='wp'?'#7fe0ff':'#f1c15a'
@@ -155,7 +167,8 @@ XTICK.push(dt=>{if(!MAP114.on)return
 if(MODE!=='play'||!P||P.dead||PANEL||MAP114.owner!==P||MAP114.zone!==Z){mapClose114()
 return}
 /* kumanda: sol çubuk/yön tuşları hedef imlecini gezdirir */
-try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(g=>g&&g.connected)
+let gp
+try{const pads=navigator.getGamepads&&navigator.getGamepads();if(pads)for(let i=0;i<pads.length;i++){const g=pads[i];if(g&&g.connected){gp=g;break}}
 if(gp){const ax=Math.abs(gp.axes[0])>.2?gp.axes[0]:0,az=Math.abs(gp.axes[1])>.2?gp.axes[1]:0
  const bx=(gp.buttons[15]&&gp.buttons[15].pressed?1:0)-(gp.buttons[14]&&gp.buttons[14].pressed?1:0),bz=(gp.buttons[13]&&gp.buttons[13].pressed?1:0)-(gp.buttons[12]&&gp.buttons[12].pressed?1:0)
  const vx=ax+bx,vz=az+bz
@@ -165,9 +178,18 @@ MAP114.pad=1
 MAP114.cur.x=Math.max(0,Math.min(Z.W,MAP114.cur.x+vx*sp))
 MAP114.cur.z=Math.max(0,Math.min(Z.H,MAP114.cur.z+vz*sp))
 MAP114.acc=1}}}catch(e){}
-if((MAP114.acc+=dt)<.25)return
-MAP114.acc=0
-mapDraw114()
+if((MAP114.acc+=dt)>=.25){MAP114.acc=0;mapDraw114()}
+ // Use the same snapshot for axes and edges. A newly attached/changed pad's
+ // held button is not a new click; wait for its release before accepting it.
+ if(!gp){MAP114.padId=null;MAP114.padIndex=null;MAP114.pb0=MAP114.pb1=true;return}
+ try{
+  const a=!!(gp.buttons[0]&&gp.buttons[0].pressed),b=!!(gp.buttons[1]&&gp.buttons[1].pressed),id=gp.id
+  if(MAP114.padId===id&&MAP114.padIndex===gp.index){
+   if(a&&!MAP114.pb0&&MAP114.pad&&MAP114.cur)mapGo114(MAP114.cur.x,MAP114.cur.z)
+   if(b&&!MAP114.pb1)mapClose114()
+  }
+  if(MAP114.on){MAP114.padId=id;MAP114.padIndex=gp.index;MAP114.pb0=a;MAP114.pb1=b}
+ }catch(e){}
 })
 /* mini haritaya dokun/tıkla → aç (mini harita kabındaki başka düğmeler etkilenmez) */
 document.addEventListener('pointerup',e=>{const t=e.target
@@ -180,14 +202,3 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagN
 if(MAP114.on&&e.code==='Escape'){mapClose114()
 e.preventDefault()
 e.stopImmediatePropagation()}},true)
-/* kumanda: büyük harita açıkken ✕ = imlece git, ○ = kapat */
-{let pb0=0,pb1=0
-XTICK.push(()=>{if(!MAP114.on){pb0=pb1=1
-return}
-try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(g=>g&&g.connected)
-if(!gp)return
- const a=gp.buttons[0]&&gp.buttons[0].pressed,b=gp.buttons[1]&&gp.buttons[1].pressed
-if(a&&!pb0&&MAP114.pad)mapGo114(MAP114.cur.x,MAP114.cur.z)
-if(b&&!pb1)mapClose114()
-pb0=a
-pb1=b}catch(e){}})}

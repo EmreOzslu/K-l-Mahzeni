@@ -3,17 +3,26 @@
 const GUARD_MS=550;const GSEL='#boonO,#rcO,#panel,#deadO,#sfres,#s1intro,#dly5,#kmnew,#w4intro,.modal,#createO';
 const GSHOW=new WeakMap();
 function gVisible(el){if(!el||!el.isConnected)return false;if(el.classList.contains('hide'))return false;const cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden';}
-const GST=new WeakMap();
+const GST=new WeakMap(),GWAIT68=new WeakMap();
 /* GSEL'in aynısı; bütün belge gezilmez */const GIDS=GSEL.split(',').filter(s=>s[0]==='#').map(s=>s.slice(1)),GMOD=document.getElementsByClassName('modal');
 function gList(){const L=[];for(const id of GIDS){const e=document.getElementById(id);if(e)L.push(e);}for(const e of GMOD)if(!L.includes(e))L.push(e);return L;}
-function gScan(){for(const el of gList()){const v=gVisible(el);const was=GST.get(el);if(v&&!was){GSHOW.set(el,performance.now());el.classList.add('gwait');setTimeout(()=>el.classList.remove('gwait'),GUARD_MS);}GST.set(el,v);}}
+function gScan(){for(const el of gList()){const v=gVisible(el),was=GST.get(el);if(v===was)continue;
+ if(v){GSHOW.set(el,performance.now());el.classList.add('gwait');const old=GWAIT68.get(el);if(old)clearTimeout(old);
+  const id=setTimeout(()=>{if(GWAIT68.get(el)!==id)return;GWAIT68.delete(el);el.classList.remove('gwait');},GUARD_MS);GWAIT68.set(el,id);}
+ GST.set(el,v);}}
 /* gövde her değiştiğinde bütün pencerelerin stili okunuyordu (telefonda karenin üçte biri): artık işaret konur, tarama 100 ms'lik turda ya da dokunuştan hemen önce */
 let gKir=true;const gIste=()=>{gKir=true;};
 new MutationObserver(gIste).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style'],});
 for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gIste).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
-{let n=0;setInterval(()=>{if(gKir||++n>=5){n=0;gKir=false;gScan();}},100);}
+{let n=0,iv=0;const tick=()=>{if(document.hidden)return;if(gKir||++n>=5){n=0;gKir=false;gScan();}};
+ const stop=()=>{if(iv){clearInterval(iv);iv=0;}gKir=true;};
+ const start=scan=>{if(iv||document.hidden)return;if(scan){n=0;gKir=false;gScan();}iv=setInterval(tick,100);};
+ start(false);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start(true);});
+ addEventListener('pagehide',stop);addEventListener('pageshow',e=>{if(e.persisted)start(true);});}
 for(const ev of['pointerdown','touchstart','mousedown','keydown'])addEventListener(ev,()=>{if(gKir){gKir=false;gScan();}},true);
-function gBlocked(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;const s=GSHOW.get(el);if(s==null){gScan();return false;}return performance.now()-s<GUARD_MS;}
+function gBlocked(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;let s=GSHOW.get(el);
+ // An opening can precede the observer microtask; decide from the fresh marker, not the stale one.
+ if(s==null||GST.get(el)===false){gScan();s=GSHOW.get(el);}return s!=null&&performance.now()-s<GUARD_MS;}
 for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mousedown'])addEventListener(ev,e=>{
  // Trusted keyboard/AT activation of a focused inventory filter is explicit, never a stray tap.
  const t=e.target;

@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),account='ops/cloudflare/account/';
 class Node{
  constructor(tag){this.tag=tag;this.children=[];this.style={};this.dataset={};this.hidden=false;this.handlers={};this.attrs={};this.value='';this.textContent='';}
- setAttribute(k,v){this.attrs[k]=String(v);} append(...c){this.children.push(...c);}
+ setAttribute(k,v){this.attrs[k]=String(v);} getAttribute(k){return Object.hasOwn(this.attrs,k)?this.attrs[k]:null;} append(...c){this.children.push(...c);}
  addEventListener(k,f){(this.handlers[k]??=[]).push(f);} fire(k,obj={}){for(const f of this.handlers[k]||[])f(obj);}
  replaceChildren(...c){this.children=c.flatMap(x=>x.tag==='fragment'?x.children:[x]);} get options(){return this.children;}
  contains(e){return this===e||this.children.some(c=>c.contains(e));} focus(){this.focused=true;}

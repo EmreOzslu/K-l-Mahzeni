@@ -1,24 +1,46 @@
 import {createAccountSaves} from './client.mjs';
 const el=(t,txt)=>{const a=document.createElement(t);a.textContent=txt;return a;};
+// Module-local, raw-string keyed cache. Never shares across page/account lifetimes.
+const rawCache=new Map();
+// The catalog keeps at most 16 record objects. Cache only the validity of each
+// exact byte string, not its large parsed inventory; weak keys expire with records.
+const safeCache=new WeakMap();
+function inspect(raw){
+ if(typeof raw!=='string'||raw.length>256*1024)return {parsed:JSON.parse(raw)};
+ if(rawCache.has(raw))return rawCache.get(raw);
+ const item={parsed:JSON.parse(raw)};
+ if(rawCache.size>=4)rawCache.delete(rawCache.keys().next().value);
+ rawCache.set(raw,item);return item;
+}
 const safe=r=>{
  if(!r||!Number.isSafeInteger(r.rev)||r.rev<0)return false;
  if(r.data===null)return true;
  if(r.rev===0||typeof r.data!=='string')return false;
+ const raw=r.data,known=safeCache.get(r);if(known?.raw===raw)return known.ok;
+ let ok=false;
  try{
-  const d=JSON.parse(r.data);
-  return !!(d&&typeof d.cls==='string'&&d.cls&&Number.isSafeInteger(d.lvl)&&d.lvl>0&&
+  const d=inspect(raw).parsed;
+  ok=!!(d&&typeof d.cls==='string'&&d.cls&&Number.isSafeInteger(d.lvl)&&d.lvl>0&&
     ['inv','stash'].every(k=>d[k]===undefined||Array.isArray(d[k]))&&
     (d.eq===undefined||(d.eq&&typeof d.eq==='object'&&!Array.isArray(d.eq))));
- }
- catch{return false;}
+ }catch{}
+ safeCache.set(r,{raw,ok});return ok;
 };
 const rawComparable=raw=>{
- try{const d=JSON.parse(raw);delete d._t;return JSON.stringify(d);}catch{return null;}
+ try{
+  const item=inspect(raw);
+  if(!Object.hasOwn(item,'normalized')){
+   const d=item.parsed;
+   // _t is irrelevant to all readers of the parsed snapshot.
+   delete d._t;item.normalized=JSON.stringify(d);
+  }
+  return item.normalized;
+ }catch{return null;}
 };
 // Genuine earned progression is accepted even if the browser does not surface its input device.
 const advanced=(a,b)=>{
  try{
-  const now=JSON.parse(a),then=JSON.parse(b),plus=k=>(Number(now[k])||0)>(Number(then[k])||0);
+  const now=inspect(a).parsed,then=inspect(b).parsed,plus=k=>(Number(now[k])||0)>(Number(then[k])||0);
   return ['lvl','xp','kills','maxFloor','acts','mapsDone'].some(plus);
  }catch{return false;}
 };
@@ -33,6 +55,14 @@ const progressNotice=()=>notice(playing?.conflict?'Bulut kaydı başka bir yerde
 const own=()=>alive&&!!cloud&&!!game;
 const scratchId=crypto.randomUUID();
 const scratch=(i)=>'km-cloud145-recovery:'+i+':'+scratchId;
+const keepDraft=(p,raw)=>{
+ if(p.savedDraft===raw)return;
+ try{if(recovery?.put){recovery.put(scratch(p.i),raw);p.savedDraft=raw;}}catch{}
+};
+const dropDraft=p=>{
+ p.savedDraft=undefined;
+ try{recovery?.remove(scratch(p.i));}catch{}
+};
 const tr=(a,b)=>document.documentElement?.lang==='en'?b:a;
 const occupied=i=>safe(entries.get(i))&&entries.get(i)?.data!==null&&!unsure.has(i);
 const hideStateless=()=>{
@@ -42,24 +72,31 @@ const hideStateless=()=>{
   if(/^d(?:[0-9]|1[0-5])$/.test(value||'')){
    const can=occupied(+value.slice(1));b.hidden=!can;b.disabled=!can;
   }
-  if(/^n\d+$/.test(value||'')&&!empty(+value.slice(1)))b.disabled=true;
+  if(/^n\d+$/.test(value||''))b.disabled=!empty(+value.slice(1));
  }
 };
 const empty=i=>safe(entries.get(i))&&entries.get(i)?.data===null&&!unsure.has(i);
+const refreshCards=()=>{
+ game.catalog([...entries].filter(([i])=>!unsure.has(i)));hideStateless();
+ const slotButton=document.querySelector('#bSlots'),newButton=document.querySelector('#bNew');
+ if(slotButton)slotButton.disabled=false;
+ if(newButton)newButton.disabled=![...entries.keys()].some(empty);
+};
+const observe=(i,r)=>{
+ if(!safe(r)){unsure.add(i);refreshCards();return false;}
+ entries.set(i,r);unsure.delete(i);refreshCards();return true;
+};
 async function catalog(){
  if(!own()||checking||busy||game.inPlay())return;
  if(playing&&!playing.ready&&!activatePlaying()&&playing)return;
- checking=true;unsure.clear();
+ checking=true;
  try{
   const finite=Array.from({length:16},(_,i)=>i);
   for(let i=0;i<16&&own()&&!game.inPlay();i+=4) await Promise.all(finite.slice(i,i+4).map(async n=>{
-   try{const r=await cloud.load(n);if(!own())return;if(!safe(r))throw Error();entries.set(n,r);}catch{unsure.add(n);}
+   try{const r=await cloud.load(n);if(!own())return;if(!safe(r))throw Error();entries.set(n,r);unsure.delete(n);}catch{if(own())unsure.add(n);}
   }));
   if(!own()||game.inPlay())return;
-  game.catalog([...entries].filter(([i])=>!unsure.has(i)));hideStateless();
-  const slotButton=document.querySelector('#bSlots'),newButton=document.querySelector('#bNew');
-  if(slotButton)slotButton.disabled=false;
-  if(newButton)newButton.disabled=![...entries.keys()].some(empty);
+  refreshCards();
   notice(unsure.size?'Bulutun tamamı okunamadı. Bilinmeyen yuvalar açılmaz.':recovery?.pending()>0?
    'Karakterler Brorest bulutundan gelir. Eşitlenmemiş bir cihaz taslağı ayrı korunuyor.':'Karakterler Brorest bulutundan gelir.');
  }finally{checking=false;}
@@ -81,9 +118,10 @@ function activatePlaying(){
 async function flush(){
  if(!own()||!activatePlaying()||!playing.touched||busy||pending||playing.conflict)return;
  const p=playing,working=game.working();
- if(!working||game.playingId()!==p.i||(!p.awaiting&&(rawComparable(working)===p.base||rawComparable(working)===p.rejected)))return;
+ if(!working||game.playingId()!==p.i)return;
+ if(!p.awaiting){const comparable=rawComparable(working);if(comparable===p.base||comparable===p.rejected)return;}
  // Keep the latest draft while resolving the exact previous write.
- try{recovery?.put(scratch(p.i),working);}catch{}
+ keepDraft(p,working);
  if(navigator.onLine===false){progressNotice();return;}
  pending=true;
  const prior=p.awaiting,rev=prior?.rev??p.rev,data=prior?.data??working;
@@ -103,7 +141,7 @@ async function flush(){
   if(r.rev!==rev+1)throw Error('bad revision');
   p.awaiting=null;p.rejected=undefined;p.rev=r.rev;p.base=rawComparable(data);entries.set(p.i,{rev:r.rev,data});
   if(rawComparable(game.working())===p.base){
-   try{recovery?.remove(scratch(p.i));}catch{}
+   dropDraft(p);
    notice('İlerleme Brorest’e kaydedildi.');
   }else progressNotice();
  }catch(e){
@@ -114,11 +152,13 @@ async function flush(){
 }
 document.addEventListener('ash-cloud-working145',()=>{
  const local=game?.working?.();if(!own()||!activatePlaying()||!local)return;
- if(!playing.touched&&!advanced(local,playing.base)){playing.base=rawComparable(local);return;}
- if(advanced(local,playing.base))playing.touched=true;
- if(rawComparable(local)===playing.base||rawComparable(local)===playing.rejected)return;
+ if(!playing.touched){
+  if(!advanced(local,playing.base)){playing.base=rawComparable(local);return;}
+  playing.touched=true;
+ }
+ const comparable=rawComparable(local);if(comparable===playing.base||comparable===playing.rejected)return;
  // Synchronous checkpoint for fast navigation. It is not auto-imported into another browser or into another server revision.
- try{recovery?.put(scratch(playing.i),local);}catch{}
+ keepDraft(playing,local);
  progressNotice();
  if(!game.inPlay())void flush();
 });
@@ -136,7 +176,7 @@ async function removeCharacter(i){
   const current=await cloud.load(i);
   if(!own()||game.inPlay())return;
   if(!safe(current)||current.rev!==before.rev||current.data!==before.data){
-   if(safe(current)){entries.set(i,current);game.catalog([...entries].filter(([j])=>!unsure.has(j)));hideStateless();}
+   observe(i,current);
    notice(tr('Karakter başka cihazda değişti; silinmedi. Listeyi yeniden aç.','Character changed on another device; not deleted. Reopen the list.'));
    return;
   }
@@ -148,14 +188,13 @@ async function removeCharacter(i){
   }
   if(!own()||game.inPlay())return;
   entries.set(i,{rev:before.rev+1,data:null});
-  if(playing?.i===i){playing=null;try{recovery?.remove(scratch(i));}catch{}}
+  if(playing?.i===i){dropDraft(playing);playing=null;}
   if(creating?.i===i)creating=null;
-  game.catalog([...entries].filter(([j])=>!unsure.has(j)));hideStateless();
-  const newButton=document.querySelector('#bNew');if(newButton)newButton.disabled=![...entries.keys()].some(empty);
+  refreshCards();
   notice(tr(`Yuva ${i+1} Brorest’ten silindi. Yeniden kullanabilirsin.`,`Slot ${i+1} deleted from Brorest; it can be reused.`));
  }catch{
   notice(tr('Silme doğrulanamadı. Yuva kontrol edilmeden tekrar işlem yapılmayacak.','Deletion could not be verified. Check the slot again before retrying.'));
-  unsure.add(i);hideStateless();
+  if(own()&&!game.inPlay()){unsure.add(i);refreshCards();}
  }finally{busy=false;}
 }
 // Owner test heroes (1034). Same create intent and server checks as any new character;
@@ -187,10 +226,11 @@ async function heroes({list,mark,done}){
 }
 async function act({id,kind}={}){
  if(!own()||busy)return;
+ if(kind!=null&&(typeof kind!=='string'||!/^([dnp])(?:[0-9]|1[0-5])$/.test(kind)))return;
  if(playing&&!playing.ready&&!activatePlaying()&&playing){notice(tr('Karakter açılıyor…','Opening character…'));return;}
- if(id==='bAcc'||id==='fr5acc'){if(!game.inPlay()){game.archive();hideStateless();}return;}
  if(game.inPlay())return;
  if(checking||pending){notice(tr('Bulut işlemi sürüyor. Biraz sonra tekrar dene.','Cloud operation is finishing. Try again shortly.'));return;}
+ if(id==='bAcc'||id==='fr5acc'){game.archive();hideStateless();return;}
  if(/^d(?:[0-9]|1[0-5])$/.test(kind||'')){await removeCharacter(+kind.slice(1));return;}
  if(id==='bNew'||kind?.[0]==='n'){
   const i=kind&&/^n\d+$/.test(kind)?+kind.slice(1):Array.from({length:16},(_,i)=>i).find(empty);
@@ -205,12 +245,13 @@ async function act({id,kind}={}){
  busy=true;
  try{
   let r=await cloud.load(i),p=null;
-  if(!own()||!safe(r))return;
+  if(!own())return;
+  if(!safe(r)){observe(i,r);notice(tr('Yuva doğrulanamadı. Listeyi yeniden aç.','Slot could not be verified. Reopen the list.'));return;}
   if(create){
    if(creating?.i===i&&r.rev===creating.rev+1&&r.data===creating.data){
     p=creating.p;creating=null;entries.set(i,r);
    }else{
-    if(r.data!==null){notice('Yuva bulutta doldu. Başka yuva seç.');return;}
+    if(r.data!==null){observe(i,r);notice('Yuva bulutta doldu. Başka yuva seç.');return;}
     const d=creating?.i===i&&creating.rev===r.rev?creating:game.draft(i);if(!d)return;
     creating={i,rev:r.rev,data:d.data,p:d.p};
     let saved;
@@ -223,10 +264,11 @@ async function act({id,kind}={}){
     if(!own()||saved.rev!==r.rev+1)return;
     r={rev:saved.rev,data:d.data};p=d.p;creating=null;entries.set(i,r);
    }
-  }else if(r.data===null){notice('Bu yuva artık boş.');return;}
+  }else if(r.data===null){observe(i,r);notice('Bu yuva artık boş.');return;}
   // From this point the actual normal native game may prepare a working copy only.
   if(game.enter(i,r,p)){
    // r.data is the immutable server snapshot, not the creator preview.
+   rawCache.clear();
    const serverBase=rawComparable(r.data);
    playing={i,rev:r.rev,serverBase,base:serverBase,ready:false,conflict:false,touched:false};
    activatePlaying();
@@ -255,20 +297,24 @@ try{
  let was=game.inPlay();
  setInterval(()=>{if(!own())return;activatePlaying();const now=game.inPlay();if(was&&!now){void flush().then(catalog);}was=now;},900);
  setInterval(()=>{if(!document.hidden)void flush();},15000);
+ let verifying=false;
  async function verifyResume(){
-  if(!own()||document.hidden)return;
+  if(!own()||document.hidden||verifying)return;
+  verifying=true;
   try{
    const r=await fetch('/api/account',{credentials:'same-origin',cache:'no-store',redirect:'error'});
    if(r.status!==401&&!r.ok)return;
    const id=r.ok?(await r.json()).accountId:null;
+   if(!own())return;
    if(id!==cloud.accountId){
     const local=game.working();
-    if(playing&&local&&rawComparable(local)!==playing.base)try{recovery?.put(scratch(playing.i),local);}catch{}
-    alive=false;entries.clear();unsure.clear();game.catalog([]);
+    if(playing&&local&&rawComparable(local)!==playing.base)keepDraft(playing,local);
+    alive=false;rawCache.clear();entries.clear();unsure.clear();game.catalog([]);
     location.replace('/signin.html');return;
    }
-   if(game.inPlay())void flush();else void catalog();
-  }catch{notice('Oturum doğrulanamadı. Bulut bağlantısı bekleniyor.');}
+   if(!document.hidden){if(game.inPlay())void flush();else void catalog();}
+  }catch{if(own())notice('Oturum doğrulanamadı. Bulut bağlantısı bekleniyor.');}
+  finally{verifying=false;}
  }
  addEventListener('offline',()=>{if(canPlay()&&playing.touched&&(playing.awaiting||rawComparable(game.working())!==playing.base))progressNotice();});
  addEventListener('online',verifyResume);

@@ -31,9 +31,10 @@ export async function identity(req,env) {
 }
 async function boundedJson(request){
  if(!request.body||Number(request.headers.get('Content-Length')||0)>limit)return;
- const rdr=request.body.getReader();let total=0, data=new Uint8Array(limit);
- try{for(;;){const {done,value}=await rdr.read();if(done)break;total+=value.length;if(total>limit){await rdr.cancel();return;}data.set(value,total-value.length);}
- return JSON.parse(td.decode(data.subarray(0,total)));}catch{return;}
+ // Each stream needs its own decoder: another request may interleave at read().
+ const rdr=request.body.getReader(),decoder=new TextDecoder();let total=0,text='';
+ try{for(;;){const {done,value}=await rdr.read();if(done)break;total+=value.length;if(total>limit){await rdr.cancel();return;}if(value.length)text+=decoder.decode(value,{stream:true});}
+ return JSON.parse(text+decoder.decode());}catch{return;}
 }
 // Same authenticated slot, same immediate successor, byte-identical snapshot.
 // A delete receipt must be the immediate same explicit tombstone action.
@@ -67,20 +68,22 @@ function freshCharacter(next){
 }
 export function validSeals(old,next){
  const keys=next.nineSeals??[];
- if(!Array.isArray(keys)||keys.length>250||keys.length&&(!Number.isSafeInteger(next.maxFloor)||next.maxFloor<2)||new Set(keys).size!==keys.length||
-    keys.some(k=>typeof k!=='string'||!/^[1-9]\d{0,2}$/.test(k)||+k<2||+k>250||+k>Number(next.maxFloor||0)))return false;
+ if(!Array.isArray(keys)||keys.length>250||keys.length&&(!Number.isSafeInteger(next.maxFloor)||next.maxFloor<2))return false;
+ const membership=new Set(keys);
+ if(membership.size!==keys.length||keys.some(k=>typeof k!=='string'||!/^[1-9]\d{0,2}$/.test(k)||+k<2||+k>250||+k>Number(next.maxFloor||0)))return false;
  const prior=old?.nineSeals||[];
- if(!Array.isArray(prior)||prior.some(k=>!keys.includes(k)))return false;
+ if(!Array.isArray(prior)||prior.some(k=>!membership.has(k)))return false;
  // One inventory object can only represent one reward in a snapshot.
  if(!keys.length)return true;
  if(!Array.isArray(next.inv)||!Array.isArray(next.stash))return false;
- const seen=new Set();
- for(const item of [...next.inv,...next.stash,...Object.values(next.eq||{})]){
+ const seen=new Set();let prefix;
+ // Keep the same ordered validation, without copying every inventory object.
+ for(const items of [next.inv,next.stash,Object.values(next.eq||{})])for(const item of items){
   if(!item?.nineGrant)continue;
   const id=item.nineGrant;
   if(typeof id!=='string'||id.length>64||seen.has(id))return false;
-  const prefix=String(next.createdAt||0)+'/';
-  if(id.startsWith(prefix)&&!keys.includes(id.slice(prefix.length)))return false;
+  prefix??=String(next.createdAt||0)+'/';
+  if(id.startsWith(prefix)&&!membership.has(id.slice(prefix.length)))return false;
   seen.add(id);
  }
  return true;

@@ -35,9 +35,9 @@ const CIHAZ1050=(()=>{
   const status=el('p',text);status.setAttribute('role','status');status.setAttribute('aria-live','polite');card.append(status);D.body.append(card);return card;
  }
  function valid(){return MODE==='play'&&!!P&&!P.dead&&!!Z&&!D.hidden&&!PANEL&&!BOON_OPEN&&!D.getElementById('kmWellLoad297')?.getClientRects().length;}
- function finish(ok,reason){
-  const s=active;if(!s)return;active=null;clearTimeout(s.end);clearInterval(s.check);D.removeEventListener('visibilitychange',s.visibility);window.removeEventListener('pagehide',s.hide);
-  let raw=null;try{if(window.KO632.on)raw=window.KO632.stop();}catch(e){}
+ function finish(s,ok,reason){
+  if(active!==s)return;active=null;clearTimeout(s.end);clearInterval(s.check);D.removeEventListener('visibilitychange',s.visibility);window.removeEventListener('pagehide',s.hide);
+  let raw=null;try{if(window.KO632.on&&window.KO632.run===s.run)raw=window.KO632.stop({run:s.run,discard:!ok});}catch(e){}
   if(!ok||!raw){notice(reason||tr('Ölçüm tamamlanamadı. Tekrar deneyebilirsin.','Measurement did not complete. Try again.')).append(button(tr('Kapat','Close'),remove));return;}
   const env={...s.env,elapsedMs:performance.now()-s.started};report=clean(raw,env);
   const p=notice(tr('Ölçüm hazır · ','Measurement ready · ')+report.renderedFrames+tr(' çizilen kare · ',' rendered frames · ')+(report.averageFps==null?'—':report.averageFps.toFixed(1)+' FPS')+(report.elapsedMs==null?'':' · '+(report.elapsedMs/1000).toFixed(1)+tr(' sn',' s')));
@@ -62,12 +62,12 @@ const CIHAZ1050=(()=>{
   const scene=Z.kind==='dungeon'?'dungeon':Z.kind==='town'?'town':'other',quality=['low','mid','high','ultra','auto'].includes(SET.q)?SET.q:'other';
   const env={...category(navigator),scene,quality,release:D.querySelector('meta[name="km-release"]')?.content},zone=Z,player=P;
   try{if(!window.KO632?.start({stage:'device',tag:'c1'}))throw Error();}catch(x){notice(tr('Ölçüm başlatılamadı.','Could not start measurement.')).append(button(tr('Kapat','Close'),remove));return;}
-  const s={env,zone,player,started:performance.now(),end:0,check:0};active=s;
-  const interrupted=()=>finish(false,tr('Ölçüm iptal edildi: oyuna dönüp tekrar başlat.','Measurement interrupted: return to play and retry.'));
+  const s={env,zone,player,run:window.KO632.run,started:performance.now(),end:0,check:0};active=s;
+  const interrupted=()=>finish(s,false,tr('Ölçüm iptal edildi: oyuna dönüp tekrar başlat.','Measurement interrupted: return to play and retry.'));
   s.interrupted=interrupted;s.visibility=()=>{if(D.hidden)interrupted();};s.hide=interrupted;D.addEventListener('visibilitychange',s.visibility);window.addEventListener('pagehide',s.hide);
-  notice(tr('15 saniye normal oyna · Ölçüm sürüyor','Play normally for 15 seconds · Measuring')).append(button(tr('İptal','Cancel'),()=>finish(false,tr('Ölçüm iptal edildi.','Measurement cancelled.'))));
-  s.check=setInterval(()=>{if(!valid()||Z!==zone||P!==player||!window.KO632.on)interrupted();},250);
-  s.end=setTimeout(()=>{if(!valid()||Z!==zone||P!==player)interrupted();else finish(true);},duration);
+  notice(tr('15 saniye normal oyna · Ölçüm sürüyor','Play normally for 15 seconds · Measuring')).append(button(tr('İptal','Cancel'),()=>finish(s,false,tr('Ölçüm iptal edildi.','Measurement cancelled.'))));
+  s.check=setInterval(()=>{if(!valid()||Z!==zone||P!==player||!window.KO632.on||window.KO632.run!==s.run)interrupted();},250);
+  s.end=setTimeout(()=>{if(!valid()||Z!==zone||P!==player||!window.KO632.on||window.KO632.run!==s.run)interrupted();else finish(s,true);},duration);
  }
  const old=setHTML;
  setHTML=function(){return old.apply(this,arguments)+`<div class="li cihazRow1050" data-t14="gorsel"><span>${tr('Cihaz performans raporu · FPS','Device performance report · FPS')}<small>${tr('15 sn oyna; kimliksiz JSON yalnız sende kalır.','Play for 15 s; anonymous JSON stays with you.')}</small></span><button type="button" class="btn" id="cihazStart1050">${tr('Ölçümü başlat','Start measurement')}</button></div>`;};

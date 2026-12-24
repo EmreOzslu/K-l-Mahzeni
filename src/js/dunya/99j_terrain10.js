@@ -9,13 +9,15 @@ function terGen10(z){z.h10=null;if(!terOk10(z))return;const W=z.W,H=z.H,L=new Fl
    let v=lv;if(plat&&x>=r.x+2&&x<r.x+r.w-2&&y>=r.y+2&&y<r.y+r.h-2)v+=.42;L[k]=v;}});
  /* başlangıç çevresi düz */if(z.start){const sx=Math.floor(z.start.x),sy=Math.floor(z.start.z);for(let y=sy-3;y<=sy+3;y++)for(let x=sx-3;x<=sx+3;x++)if(x>=0&&y>=0&&x<W&&y<H)L[y*W+x]=0;}
  /* basamaklar: yüksekten alçağa her hücrede en fazla bir basamak (0,21) iner */
- for(let it=0;it<6;it++)for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const k=y*W+x;if(z.grid[k]!==0)continue;let m=L[k];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const n=(y+j)*W+x+i;if(z.grid[n]===0&&L[n]-TER10.step>m)m=L[n]-TER10.step;}L[k]=m;}
+ for(let it=0;it<6;it++){let changed=false;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const k=y*W+x;if(z.grid[k]!==0)continue;const old=L[k];let m=old;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const n=(y+j)*W+x+i;if(z.grid[n]===0&&L[n]-TER10.step>m)m=L[n]-TER10.step;}L[k]=m;if(L[k]!==old)changed=true;}/* Float32'de sabitse kalan geçişlerin sonucu da aynıdır. */if(!changed)break;}
  for(let k=0;k<L.length;k++)L[k]=Math.round(L[k]/TER10.q)*TER10.q;z.h10=L;}
 function terCell10(z,x,y){if(x<0||y<0||x>=z.W||y>=z.H)return-1;const k=y*z.W+x;return z.grid[k]===0?z.h10[k]:-1;}
 /* zemin yüksekliği: hücre merkezleri arasında çift doğrusal; duvar hücreleri bulunduğun hücrenin değerini alır */
 function gY10(x,z,zone){const Zn=zone||Z;if(!Zn||!Zn.h10)return 0;const fx=x-.5,fz=z-.5,x0=Math.floor(fx),y0=Math.floor(fz),tx=fx-x0,ty=fz-y0;
- const own=terCell10(Zn,Math.floor(x),Math.floor(z));const c=own<0?0:own;const v=(i,j)=>{const h=terCell10(Zn,i,j);return h<0?c:h;};
- return lerp(lerp(v(x0,y0),v(x0+1,y0),tx),lerp(v(x0,y0+1),v(x0+1,y0+1),tx),ty);}
+ const a=terCell10(Zn,x0,y0),b=terCell10(Zn,x0+1,y0),d=terCell10(Zn,x0,y0+1),e=terCell10(Zn,x0+1,y0+1);let c=0;
+ /* Sahip hücre zaten bu dört örnekten biridir. Komşu duvarı varsa aynı değeri yeniden kullan; sayısal sınırda eski örneklemeye dön. */
+ if(a<0||b<0||d<0||e<0){const xx=Math.floor(x),yy=Math.floor(z);let own;if(xx===x0&&yy===y0)own=a;else if(xx===x0+1&&yy===y0)own=b;else if(xx===x0&&yy===y0+1)own=d;else if(xx===x0+1&&yy===y0+1)own=e;else own=terCell10(Zn,xx,yy);c=own<0?0:own;}
+ return lerp(lerp(a<0?c:a,b<0?c:b,tx),lerp(d<0?c:d,e<0?c:e,tx),ty);}
 /* karoları yükselt, duvar/sütun/kapakları komşu zemin kadar uzat, örneklenmiş süsleri (çimen, taş) zemine oturt */
 {const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{terGen10(z);if(!z.h10)return;const W=z.W,H=z.H;const M=actMats(z.act);
   const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();

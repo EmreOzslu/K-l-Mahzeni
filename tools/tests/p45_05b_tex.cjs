@@ -1,0 +1,56 @@
+/* P45-05B AO texture generation and material-tone A/B. Same Float32 blur
+   rounding, byte-identical texture + downstream 524 bake, real game fixture.
+   BASE_ROOT comparison checkout or pinned exact commit via git show.
+   KM_CHROMIUM enables the protected offline browser fixture. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{performance}=require('node:perf_hooks');
+const root=path.resolve(__dirname,'../..'),base=process.env.BASE_ROOT||null,baseSHA='0ede517a443accd5f76739258ee82e80fb9ff080',file='src/js/dunya/99zzz_tex12.js';
+const read=(r,p)=>r?fs.readFileSync(path.join(r,p),'utf8'):require('node:child_process').execFileSync('git',['show',baseSHA+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}),T=require(path.join(root,'vendor/three-r147/build/three.min.js'));
+const sect=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1));
+const raw=dir=>sect(read(dir,file),'function gao13(','(function(){const d=new Uint8Array([0,0,0,255]');
+function makeGrid(W,H,seed,mode){let n=seed;const grid=new Uint8Array(W*H);for(let i=0;i<grid.length;i++){n=(Math.imul(n,1664525)+1013904223)>>>0;grid[i]=mode<3?mode:(n%100<71?0:n%100<95?1:2);}return grid;}
+function measured(dir){let alloc=0,bytes=0,checks=0,last=null;class CountF extends Float32Array{constructor(...a){super(...a);alloc++;bytes+=this.byteLength;}}
+ const src=raw(dir).replace('if(X<0||Y<0||X>=W||Y>=H)','if((__check(),X<0||Y<0||X>=W||Y>=H))').replace('// Keep wall-side','__take(a);\n // Keep wall-side');
+ const c=vm.createContext({THREE:T,Float32Array:CountF,Uint8Array,__check:()=>checks++,__take:a=>{last=Buffer.from(a.buffer).toString('base64')}});
+ vm.runInContext(src+'\nthis.f=gao13',c);
+ return {run(z){alloc=bytes=checks=0;last=null;const t=c.f(z);return{alloc,bytes,checks,smooth:last,t};},f:c.f};
+}
+function shape(t){return {w:t.image.width,h:t.image.height,format:t.format,type:t.type,mag:t.magFilter,min:t.minFilter,gen:t.generateMipmaps,flip:t.flipY,version:t.version,ud:[t.userData.W,t.userData.H],data:Buffer.from(t.image.data)}}
+function measureHost(){const m=[measured(base),measured(root)];let n=0,total=0,samples=0;for(const [W,H] of [[1,1],[1,17],[17,1],[2,2],[2,18],[18,2],[3,3],[3,80],[6,6],[13,17],[33,64],[70,88],[88,70],[128,128],[140,91]])for(const mode of [0,1,2,3,4,5])for(const kind of ['dungeon','town','world']){const grid=makeGrid(W,H,n+17,mode);const z={grid,W,H,kind},a=m[0].run({...z}),b=m[1].run({...z});assert.deepEqual(shape(a.t),shape(b.t));assert.equal(a.smooth,b.smooth,'Float32 intermediate bits');assert.equal(a.alloc,4);assert.equal(b.alloc,2);assert.equal(a.checks,W*H*27);const border=W*H-Math.max(0,W-2)*Math.max(0,H-2);assert.equal(b.checks,border*27);assert.equal(a.bytes,16*W*H);assert.equal(b.bytes,8*W*H);n++;total+=4*W*H;samples+=W*H;a.t.dispose();b.t.dispose();}for(const k of m){const z={W:3,H:3,kind:'dungeon',grid:makeGrid(3,3,4,5)},a=k.run(z);const b=k.run(z);assert.equal(a.t,b.t);assert.equal(b.alloc,0);assert.equal(b.checks,0);assert.equal(k.f(null),null);}
+ console.log(JSON.stringify({hostMaps:n,rawRGBABytes:total,blurFloat32ExactCells:samples,profile70x88:{boundaryChecks:[70*88*27,(2*70+2*88-4)*27],scratchBytes:[70*88*16,70*88*8],scratchArrays:[4,2]}}));}
+function bake(dir){const a=read(dir,file),api=vm.runInNewContext(raw(dir)+'\n'+read(base,'src/js/oynanis/20_mid.js').match(/function realFloor\(z\)\{[^\n]+/)[0]+'\n'+read(base,'src/js/x/524_ocak_isigi.js')+'\n({bake:gao13})',{THREE:T,Uint8Array,Float32Array,ACTMAT:[M],FLOORS_PER_ACT:50});return api.bake;}
+const M={wall:new T.MeshStandardMaterial(),cap:new T.MeshStandardMaterial()};
+function downstream(){const values=[];for(const dir of [base,root]){const f=bake(dir),out=[];for(const [W,H] of [[15,11],[70,88],[2,5],[3,3]])for(const mode of [0,1,2,5]){const grid=makeGrid(W,H,20,mode),g=new T.Group(),lights=[{x:2.5,z:2.5,i:2.2,y:1.3,c:0xff8a2a,r:8.5,fl:1}];for(const mat of [M.wall,M.cap]){const o=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat,2);o.setMatrixAt(0,new T.Matrix4().makeTranslation(.5,0,.5));o.setMatrixAt(1,new T.Matrix4().makeTranslation(1.5,0,1.5));o.setColorAt(0,new T.Color(0xffffff));o.setColorAt(1,new T.Color(0xffffff));g.add(o);}const z={W,H,grid,kind:'dungeon',act:0,floor:1,group:g,lights};const t=f(z),snapshot={t:shape(t),colors:g.children.map(o=>Array.from(o.instanceColor.array))};assert.equal(t,f(z));assert.deepEqual(snapshot.colors,g.children.map(o=>Array.from(o.instanceColor.array)));out.push(snapshot);}values.push(out);}
+ assert.deepEqual(...values);console.log('524 downstream AO light/wall/cap RGBA+instance colors exact in 16 real-r147 fixtures; revisits identical texture and colors');}
+function tone(dir){const s=read(dir,file),world=new Map(),maps=new Map(),out=[];let count=0;
+ function pbr(n,k){const name=n+'_'+k;if(!maps.has(name)){const t=new T.Texture();t.name=name;maps.set(name,t);}return maps.get(name);}
+ function actMats(k){if(!world.has(k)){const m=()=>new T.MeshStandardMaterial({map:pbr('base','diff'),normalMap:pbr('base','nor')});world.set(k,{floor:[m(),m()],wall:m(),cap:m()});}return world.get(k);}
+ const c=vm.createContext({THREE:T,SET:{},LOW:false,HIGH:true,console,clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),pbr,actMats,txZone12:()=>42});
+ const wrap=s.slice(s.lastIndexOf('{const _tz=txZone12;'),s.lastIndexOf('setTimeout'));
+ vm.runInContext(sect(s,'const TX12=','/* harita ortam gölgesi:')+sect(s,'TX12.gao=','function gao13(')+raw(dir)+sect(s,'function tone13(','function txFull12(')+sect(s,'const WUV12=','{const _tz=txZone12;')+wrap+'\nthis.zone=txZone12;',c);
+ vm.runInContext('const originalTone=tone13;tone13=function(){globalThis.calls=(globalThis.calls||0)+1;return originalTone.apply(this,arguments)}',c);
+ for(const z of [{kind:'town',W:4,H:4,grid:makeGrid(4,4,1,4)},{kind:'dungeon',act:0,W:4,H:4,grid:makeGrid(4,4,1,4)},{kind:'dungeon',act:3,world:true,dir10:'kuzey',W:3,H:3,grid:makeGrid(3,3,1,3)},{kind:'dungeon',act:3,world:true,dir10:'bozkir',W:3,H:3,grid:makeGrid(3,3,1,3)}]){assert.equal(c.zone(z),42);const M=actMats(z.kind==='town'?'town':z.act);const snap=[];for(const m of [...M.floor,M.wall,M.cap]){const sh={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};m.onBeforeCompile(sh,{});const vals={};for(const [k,v] of Object.entries(sh.uniforms)){const x=v.value;vals[k]=x?.isTexture?x.name:x?.toArray?x.toArray():x;}snap.push({key:m.customProgramCacheKey(),shader:[sh.vertexShader,sh.fragmentShader],vals,color:m.color.toArray(),normal:m.normalScale.toArray()});}out.push(snap);}
+ return {count:c.calls,out};}
+function tones(){const a=tone(base),b=tone(root);assert.deepEqual(a.out,b.out);assert.equal(a.count,16);assert.equal(b.count,8);console.log('zone tone resolutions 16 -> 8; real r147 material uniforms, program strings, texture identities by name, and colors/normal scales exact (town+dungeon+world change)');}
+async function native(){const chrome=process.env.KM_CHROMIUM;if(!chrome){console.log('Browser not requested; host only');return;}const {chromium}=require('playwright'),b=await chromium.launch({executablePath:chrome,args:['--no-sandbox','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const p=await b.newPage({viewport:{width:851,height:393},hasTouch:true,isMobile:true,serviceWorkers:'block'});const errors=[];
+ try{
+  p.on('pageerror',e=>errors.push(String(e)));await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!=='tex.test')return r.abort();if(u.pathname==='/')return r.fulfill({contentType:'text/html; charset=utf-8',body:read(base,'index.html')});const f=path.join(root,u.pathname);if(!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:'not found'});return r.fulfill({path:f});});await p.routeWebSocket('**/*',()=>{});
+  await p.addInitScript(()=>{const raf=requestAnimationFrame.bind(window);requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);localStorage.setItem('km2set',JSON.stringify({q:'mid',sound:false,tex12:true}));localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');Element.prototype.requestFullscreen=()=>Promise.reject('fixture');});
+  await p.goto('http://tex.test/',{waitUntil:'domcontentloaded',timeout:70000});await p.waitForFunction(()=>typeof window.__ev==='function');
+  await p.evaluate(()=>__ev("SET.startLoad473=false;SET.tut25=false;SET.k21cin=false;SHIP176.pass=1;intro27Start=d=>{d?.();return true};renderer.compile=()=>{};render=()=>{};startGame(newPlayer('sovalye','AO Local QA',0),true);1"));
+  await p.waitForFunction(()=>__ev("MODE==='play'&&Z===TOWN&&!!P?.rig?.kg170"),null,{timeout:60000});
+  await p.evaluate(()=>__ev("document.querySelectorAll('.modal,#dly5,#s1intro,#kmnew,#w4intro').forEach(x=>x.remove());P.reh96=1;P.ifr=999;SET.k21cin=false;K21.go=1;HAZIR297.kur(null);enterFloor(1,85401);1"));
+  await p.waitForFunction(()=>__ev("Z?.kind==='dungeon'&&Z.floor===1&&!!Z.gao13?.image?.data"),null,{timeout:60000});
+  const proof=await p.evaluate(([oldText,newText])=>{
+   const A=__ev('({floor:Z.floor,seed:Z.seed,W:Z.W,H:Z.H,grid:Array.from(Z.grid),kind:Z.kind,actual:Array.from(Z.gao13.image.data)})');
+   const G=__ev('THREE');const old=Function('THREE',oldText+'\nreturn gao13')(G),now=Function('THREE',newText+'\nreturn gao13')(G);
+   const fixture=()=>({W:A.W,H:A.H,grid:A.grid,kind:A.kind});const ta=old(fixture()),tb=now(fixture());let diff=0,red=0;for(let i=0;i<ta.image.data.length;i++){if(ta.image.data[i]!==tb.image.data[i])diff++;if(i%4===0&&ta.image.data[i]!==A.actual[i])red++;}
+   if(diff||red)throw Error('native AO byte/red divergence '+diff+' '+red);
+   const R=new G.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setSize(A.W,A.H);const S=new G.Scene(),cam=new G.OrthographicCamera(-1,1,1,-1,.1,10);cam.position.z=1;const mat=new G.MeshBasicMaterial({map:ta}),mesh=new G.Mesh(new G.PlaneGeometry(2,2),mat);S.add(mesh);const ctx=R.getContext(),rgba=[];
+   for(const t of [ta,tb]){mat.map=t;mat.needsUpdate=true;R.render(S,cam);const px=new Uint8Array(A.W*A.H*4);ctx.readPixels(0,0,A.W,A.H,ctx.RGBA,ctx.UNSIGNED_BYTE,px);rgba.push(px);}let glDiff=0;for(let i=0;i<rgba[0].length;i++)if(rgba[0][i]!==rgba[1][i])glDiff++;const err=ctx.getError();R.dispose();ta.dispose();tb.dispose();
+   const test=(fn,n)=>{const t=performance.now();for(let i=0;i<n;i++){const f=fn(fixture());f.dispose();}return performance.now()-t;};for(const fn of [old,now])test(fn,4);const a=[],c=[];for(let i=0;i<9;i++){if(i%2){c.push(test(now,20));a.push(test(old,20));}else{a.push(test(old,20));c.push(test(now,20));}}
+   const median=x=>[...x].sort((a,b)=>a-b)[4];return {floor:A.floor,seed:A.seed,W:A.W,H:A.H,rawRGBA:A.W*A.H*4,diff,red,renderRGBA:rgba[0].length,glDiff,err,ms20:[a,c],median:[median(a),median(c)]};
+  },[raw(base),raw(root)]);
+  assert.equal(proof.diff,0);assert.equal(proof.red,0);assert.equal(proof.glDiff,0);assert.equal(proof.err,0);assert(proof.median[1]<proof.median[0]);assert.deepEqual(errors,[]);console.log(JSON.stringify({nativeActualGameAO:proof}));
+ }finally{await p.close();await b.close();}}
+(async()=>{measureHost();downstream();tones();await native()})().catch(e=>{console.error(e);process.exitCode=1});

@@ -21,17 +21,11 @@ export function patchLoadingArt1452(s){
  `setCaption297(q,0);q.tip=0;`);
  s=swap(s,`n.style.removeProperty('--load-art297');
   if(!m.art)return;
-  // Only one destination image, and never leave the player waiting for it.
-  const image=new Image();image.decoding='async';image.fetchPriority='low';
-  image.onload=()=>{if(job===q)n.style.setProperty('--load-art297','url("'+m.art+'")');};
-  image.src=m.art;`,
+  // Preserve the gradient and reuse the two most recent ready pictures.
+  requestArt297(m.art,q,()=>n.style.setProperty('--load-art297','url("'+m.art+'")'),()=>{credit.hidden=true;});`,
  `if(!m.art)return;
-  // Exactly one request; the CSS gradient is the offline/404 fallback.
-  const image=new Image();image.alt='';image.decoding='async';image.fetchPriority='low';image.hidden=true;
-  image.onload=()=>{if(job===q){image.hidden=false;n.dataset.artReady='1';}};
-  image.onerror=()=>{if(job===q){delete n.dataset.artReady;credit.hidden=true;}};
-  bg.append(image);
-  image.src=m.art;`);
+  // Exactly one live request; cached images retain their pixels and the same CSS framing.
+  requestArt297(m.art,q,image=>{image.alt='';image.hidden=false;bg.append(image);n.dataset.artReady='1';},()=>{delete n.dataset.artReady;credit.hidden=true;});`);
  const oldTips=s.match(/ const startTips=\[\n(?:[^\n]*\n){3} \];\n/);
  if(!oldTips)throw Error('Loading art: three legacy setup tips expected');
  s=swap(s,oldTips[0],'');
@@ -39,7 +33,7 @@ export function patchLoadingArt1452(s){
  s=swap(s,`if(card)card.hidden=true;`,`if(card){
    card.hidden=true;
    const pic=card.firstElementChild.firstElementChild;
-   if(pic){pic.onload=pic.onerror=null;pic.removeAttribute('src');pic.remove();}
+   if(pic)pic.remove();
   }`);
  s=swap(s,`if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}`,
  `if(q.tip!==tip){q.tip=tip;setCaption297(q,tip);}`);

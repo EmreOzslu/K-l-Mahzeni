@@ -20,7 +20,8 @@ if(typeof p2Put==='function'){const _pp=p2Put;p2Put=function(z,item,x,y,face){co
 function colPush10(o,r){const z=Z;if(!z||z.kind==='town')return;const ox=o.x,oz=o.z;
  if(z.colG10){const gx=Math.floor(ox),gy=Math.floor(oz);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const L=z.colG10.get((gy+j)*4096+gx+i);if(!L)continue;for(const c of L)if(!c.off)pushOut10(o,r,c.x,c.z,c.r,c);}}
  if(z.brk)for(const b of z.brk){if(b.dead||Math.abs(b.x-o.x)>1.2||Math.abs(b.z-o.z)>1.2)continue;pushOut10(o,r,b.x,b.z,(b.r||.35)*.85,b);}}
-function pushOut10(o,r,cx,cz,cr,c){const dx=o.x-cx,dz=o.z-cz,d=Math.hypot(dx,dz),mn=cr+r*.85;if(d>=mn)return;
+function pushOut10(o,r,cx,cz,cr,c){const dx=o.x-cx,dz=o.z-cz,mn=cr+r*.85;/* Daireye eksende bile erişemeyen aday için kök yok; sınır ve NaN eski yoldan geçer. */
+ if((Math.abs(dx)>mn&&!Number.isNaN(dz))||(Math.abs(dz)>mn&&!Number.isNaN(dx)))return;const d=Math.hypot(dx,dz);if(d>=mn)return;
  /* içinde doğduysa/sıkıştıysa hapsetme: tamamen içerideyse bu daireyi bu nesne için yok say */
  if(d<cr*.45){return;}const nx=dx/d,nz=dz/d,px=cx+nx*mn,pz=cz+nz*mn;if(!blocked(px,pz,r)){o.x=px;o.z=pz;}else if(!blocked(px,o.z,r))o.x=px;else if(!blocked(o.x,pz,r))o.z=pz;}
 {const _me=moveEnt;moveEnt=function(o,dx,dz,r){const hit=_me.apply(this,arguments);try{if(o&&!o.fly&&!o.dead&&(dx||dz))colPush10(o,r||.3);}catch(e){}return hit;};}

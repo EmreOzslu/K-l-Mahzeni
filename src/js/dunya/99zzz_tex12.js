@@ -13,8 +13,17 @@ const TX12={on:SET.tex12!==false,
  cur:{}};
 /* harita ortam gölgesi: duvar ızgarası bulanıklaştırılıp dokuya yazılır → zemin duvar diplerinde ve köşelerde koyulaşır */
 TX12.gao={value:null};TX12.shade613={value:0};TX12.q={value:(LOW||SET.q==='low')?0:(HIGH?1:.5)};TX12.qb=TX12.q.value;/* 60 FPS şiarı: 0 tek örnek · .5 yalnız renk stokastik · 1 tam (leke+detay+stokastik normal); FPS yöneticisi (69_fps) kademeyi düşürür */TX12.gsz={value:new THREE.Vector2(1,1)};
-function gao13(z){if(!z||!z.grid||!z.W)return null;if(z.gao13)return z.gao13;const W=z.W,H=z.H;let a=new Float32Array(W*H);for(let k=0;k<W*H;k++)a[k]=z.grid[k]!==0?1:0;
- for(let it=0;it<3;it++){const b=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H){s+=1;n++;continue;}s+=a[Y*W+X];n++;}b[y*W+x]=s/n;}a=b;}
+function gao13(z){if(!z||!z.grid||!z.W)return null;if(z.gao13)return z.gao13;const W=z.W,H=z.H;let a=new Float32Array(W*H),b=new Float32Array(W*H);for(let k=0;k<W*H;k++)a[k]=z.grid[k]!==0?1:0;
+ // Same nine terms, row-major addition order and Float32 rounding after each pass.
+ // Only border pixels need out-of-range checks; reuse the two scratch buffers.
+ const inner=Number.isInteger(W)&&Number.isInteger(H)&&W>=3;
+ const edge=(x,y)=>{let s=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H){s+=1;continue;}s+=a[Y*W+X];}return s/9;};
+ for(let it=0;it<3;it++){for(let y=0;y<H;y++){const row=y*W;
+  if(!inner||y===0||y===H-1){for(let x=0;x<W;x++)b[row+x]=edge(x,y);continue;}
+  b[row]=edge(0,y);for(let x=1;x<W-1;x++){const k=row+x,u=k-W,l=k+W;
+   b[k]=(a[u-1]+a[u]+a[u+1]+a[k-1]+a[k]+a[k+1]+a[l-1]+a[l]+a[l+1])/9;}
+  b[row+W-1]=edge(W-1,y);
+ }const tmp=a;a=b;b=tmp;}
  // Keep wall-side occlusion during bilinear filtering, without shading open pits.
  const d=new Uint8Array(W*H*4),dungeon=z.kind==='dungeon';
  for(let k=0;k<W*H;k++){
@@ -136,6 +145,6 @@ if(uQ12>.75){float lm0=dot(sampledDiffuseColor.rgb,vec3(.3,.59,.11));float dl=do
  m.customProgramCacheKey=function(){return'wuv18_'+sc+(UA.value>0?'w':'f')+(TX12.qb<.75?'L':'');};if(m.normalScale)m.normalScale.set(m.userData.ns13?2:1.3,m.userData.ns13?2:1.3);m.needsUpdate=true;}
 {const _tz=txZone12;txZone12=function(z){const r=_tz.apply(this,arguments);try{if(!TX12.on||!z)return r;const M=actMats(z.kind==='town'?'town':z.act);
   const key=z.kind==='town'?'town':z.act;let L=TX12.dun[key];if(z.world)L=TX12.world[z.dir10||'bozkir']||L;try{const g=gao13(z);if(g){TX12.gao.value=g;TX12.gsz.value.set(g.userData.W,g.userData.H);}}catch(e){}if(!L)return r;const f2=pbr(L[1],'diff'),w2=L[3]?pbr(L[3],'diff'):null;
-  wuv12(M.floor[0],.42,f2,tone13(L[0],L[1]),0);wuv12(M.floor[1],.42,f2,tone13(L[0],L[1]),0);
-  for(const fm of[M.floor[0],M.floor[1]]){const ud=fm.userData;if(z.kind==='town'){ud.r12.value=1;ud.m3.value=pbr('tw_brick','diff');ud.n2.value=pbr('tw_flag_0','nor');ud.n3.value=pbr('tw_brick','nor');ud.c12.value.set(30,26);fm.color.setRGB(.92,.9,.87);if(fm.normalScale)fm.normalScale.set(1.6,1.6);}else ud.r12.value=0;}wuv12(M.wall,.5,w2,tone13(L[2],L[3]),1);wuv12(M.cap,.5,w2,tone13(L[2],L[3]),.001);}catch(e){console.warn('wuv12',e);}return r;};}
+  const ft=tone13(L[0],L[1]);wuv12(M.floor[0],.42,f2,ft,0);wuv12(M.floor[1],.42,f2,ft,0);
+  for(const fm of[M.floor[0],M.floor[1]]){const ud=fm.userData;if(z.kind==='town'){ud.r12.value=1;ud.m3.value=pbr('tw_brick','diff');ud.n2.value=pbr('tw_flag_0','nor');ud.n3.value=pbr('tw_brick','nor');ud.c12.value.set(30,26);fm.color.setRGB(.92,.9,.87);if(fm.normalScale)fm.normalScale.set(1.6,1.6);}else ud.r12.value=0;}const wt=tone13(L[2],L[3]);wuv12(M.wall,.5,w2,wt,1);wuv12(M.cap,.5,w2,wt,.001);}catch(e){console.warn('wuv12',e);}return r;};}
 setTimeout(()=>{try{if(Z)txZone12(Z);if(TOWN)txZone12(TOWN);}catch(e){}},50);

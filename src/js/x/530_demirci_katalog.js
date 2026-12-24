@@ -10,18 +10,76 @@ const SMITH530=(()=>{
  const tr=(a,b)=>T16(a,b),heading=()=>tr('Ekipman Kataloğu','Equipment Catalogue');
  const slotName=s=>({weapon:tr('Silah','Weapons'),armor:tr('Zırh','Armor'),helm:tr('Miğfer ve başlık','Helms and headwear'),legs:tr('Dizlik ve tozluk','Greaves and leggings'),boots:tr('Çizme','Boots')})[s];
  const name=c=>CLASSES[c].n;
- function models(c){
+ // The real model catalogues own frozen, primitive metadata. Keep only
+ // these immutable selectors; a replacement or mutable source uses the old
+ // per-call path. Geometry and previews never enter this cache.
+ const groups530=new WeakMap();
+ function source530(c){
   if(typeof KMEQUIP200==='undefined'||typeof KMEQUIP200.list!=='function')return [];
-  const all=KMEQUIP200.list(c);
-  return Array.isArray(all)?all.filter(x=>x&&typeof x.id==='string'&&slot.includes(x.kind)&&Number.isInteger(x.tier)): [];
+  const all=KMEQUIP200.list(c);return Array.isArray(all)?all:[];
  }
+ const usable530=x=>x&&typeof x.id==='string'&&slot.includes(x.kind)&&Number.isInteger(x.tier);
  function live(c){return c==='sovalye'?OCAK451.designs:CADI452.registry;}
- function items(c,s,tab,descending){
-  const rows=tab==='live'?live(c).filter(q=>q.slot===s).map(q=>({id:q.id,name:q.name,rank:q.level||q.il,f:q.f,view:`old-${c}-${q.slot}-${q.level||q.il}-${q.f}`,master:ready.has(q.id)})):
-   models(c).filter(q=>q.kind===s).map(q=>({id:q.id,name:q.name,rank:q.tier}));
-  const locale=tr('tr','en'),mix=descending?-1:1;
-  return rows.sort((a,b)=>mix*(a.rank-b.rank)||a.name.localeCompare(b.name,locale)||a.id.localeCompare(b.id));
+ const liveRow530=(q,c)=>({id:q.id,name:q.name,rank:q.level||q.il,f:q.f,view:`old-${c}-${q.slot}-${q.level||q.il}-${q.f}`,master:ready.has(q.id)});
+ const modelRow530=q=>({id:q.id,name:q.name,rank:q.tier});
+ function sort530(rows,locale,mix){return rows.sort((a,b)=>mix*(a.rank-b.rank)||a.name.localeCompare(b.name,locale)||a.id.localeCompare(b.id));}
+ function immutable530(row,keys){
+  if(!row||typeof row!=='object'||!Object.isFrozen(row))return false;
+  for(const k of keys){
+   const d=Object.getOwnPropertyDescriptor(row,k);
+   // Absent optional values are fine, but not inherited/accessor or nested
+   // mutable metadata masquerading as an immutable descriptor.
+   if(!d){if(k in row)return false;continue;}
+   if(!('value' in d)||(d.value!==null&&typeof d.value==='object')||typeof d.value==='function')return false;
+  }
+  return true;
  }
+ function index530(all,c,isLive){
+  if(!cls.includes(c)||!Array.isArray(all))return null;
+  const key=(isLive?'live':'prototype')+c;
+  let byMode=groups530.get(all);
+  if(byMode&&byMode.has(key))return byMode.get(key);
+  if(!Object.isFrozen(all))return null;
+  if(!byMode){byMode=new Map();groups530.set(all,byMode);}
+  const keys=isLive?['id','name','slot','level','il','f']:['id','name','kind','tier'];
+  // Inspect only own occupied entries; inherited/accessor values and
+  // writable metadata use the old path. Build the selector once, but
+  // defer projections for unvisited slots until the panel needs them.
+  const bySlot=new Map();let count=0;
+  for(let i=0;i<all.length;i++){
+   const d=Object.getOwnPropertyDescriptor(all,i);
+   if(!d){if(i in all){byMode.set(key,null);return null;}continue;}
+   if(!('value' in d)||!immutable530(d.value,keys)){byMode.set(key,null);return null;}
+   const q=d.value;if(!isLive&&!usable530(q))continue;
+   const sl=isLive?q.slot:q.kind;
+   if(typeof sl!=='string'||typeof q.id!=='string'||typeof q.name!=='string'){byMode.set(key,null);return null;}
+   let group=bySlot.get(sl);if(!group){group={source:[],rows:null,orders:new Map()};bySlot.set(sl,group);}
+   group.source.push(q);
+   count++;
+  }
+  const index={bySlot,count};byMode.set(key,index);return index;
+ }
+ function modelCount530(c){
+  const all=source530(c),index=index530(all,c,false);
+  return index?index.count:all.filter(usable530).length;
+ }
+ function selectRows530(c,s,tab,descending){
+  const isLive=tab==='live',all=isLive?live(c):source530(c),locale=tr('tr','en'),mix=descending?-1:1;
+  const index=index530(all,c,isLive);
+  if(!index){
+   const rows=isLive?all.filter(q=>q.slot===s).map(q=>liveRow530(q,c)):
+    all.filter(usable530).filter(q=>q.kind===s).map(modelRow530);
+   return sort530(rows,locale,mix);
+  }
+  const group=index.bySlot.get(s);if(!group)return [];
+  if(!group.rows)group.rows=Object.freeze(group.source.map(q=>Object.freeze(isLive?liveRow530(q,c):modelRow530(q))));
+  const key=locale+':'+mix;
+  if(!group.orders.has(key))group.orders.set(key,Object.freeze(sort530(group.rows.slice(),locale,mix)));
+  return group.orders.get(key);
+ }
+ // Keep the public selector's fresh mutable objects. The panel only reads
+ // the private rows, so page changes need neither clones nor projections.
+ function items(c,s,tab,descending){const rows=selectRows530(c,s,tab,descending);return Object.isFrozen(rows)?rows.map(r=>({...r})):rows;}
  const choose=(keys,current,label)=>keys.map(k=>`<option value="${esc(k)}"${k===current?' selected':''}>${esc(label(k))}</option>`).join('');
  const css=`
  #rcO .smith530{width:min(690px,94vw);box-sizing:border-box;max-height:min(86vh,760px);min-width:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:left}
@@ -50,7 +108,7 @@ const SMITH530=(()=>{
  function open(trigger){
   clean();
   if(!document.getElementById('smithStyle530')){const s=document.createElement('style');s.id='smithStyle530';s.textContent=css;document.head.append(s);}
-  let c=cls.includes(P?.cls)?P.cls:cls[0],s='weapon',tab=models(c).length?'prototype':'live',desc=false,page=0,draw=0;
+  let c=cls.includes(P?.cls)?P.cls:cls[0],s='weapon',tab=modelCount530(c)?'prototype':'live',desc=false,page=0,draw=0;
   const labels={prototype:tr('Yeni 3B modeller','New 3D models'),live:tr('Oyundaki görsel işçilikler','In-game equipment finishes')};
   const modes=['prototype','live'];
   const o=modal(`<section class="rcw smith530" role="dialog" aria-modal="true" aria-labelledby="smithTitle530">
@@ -74,7 +132,7 @@ const SMITH530=(()=>{
    if(tab==='live'&&(s==='legs'||s==='boots'))s='armor';
    const slots=ctl('slot');slots.value=s;
    for(const op of slots.options)op.disabled=tab==='live'&&(op.value==='legs'||op.value==='boots');
-   const rows=items(c,s,tab,desc),pages=Math.max(1,Math.ceil(rows.length/pageSize));
+   const rows=selectRows530(c,s,tab,desc),pages=Math.max(1,Math.ceil(rows.length/pageSize));
    page=Math.min(page,pages-1);
    box.querySelector('.summary530').textContent=tab==='live'?
     tr('İşçilik ayrı bir ganimet değildir: uygun eşya kuşanıldığında görünür. Gerçek nadirliği, Beş Emanet’i ve uyumlu silah görünümlerini Çanta’daki ilgili eşyanın kartından incele.','A finish is not extra loot: it appears on compatible equipped gear. Check the item card in Inventory for actual rarity, the Five Relics, and compatible weapon appearances.'):

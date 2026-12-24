@@ -225,9 +225,13 @@ window.__ev=function(s){return eval(s);};
     eklem başına sert bağlı TEK SkinnedMesh olur (malzeme grubu başına bir çizim) → animasyon, ölçek, vuruş parlaması aynen çalışır. Kahraman (oyuncu) rigleri hariç.
   • kalkan / miğfer / zırh parçası / ganimet: kimlik kartı saklanır; oyun bağlantısı dosya geldiğinde eklenir.
  Kare başına iş yok (yalnız kuşanma ve kat üretiminde). Kapatma: SET.varlik72=false. ================= */
-const VK72={list:[],by:{},byBase:{},over:{},noOver:false,noPlace:false,rigCtx:null,rigSeen:{},cur:null,preview:null,on:()=>!(typeof SET!=='undefined'&&SET.varlik72===false),
+const VK72={list:[],by:{},byBase:{},over:{},noOver:false,noPlace:false,rigCtx:null,rigSeen:{},rigSeenN:0,cur:null,preview:null,on:()=>!(typeof SET!=='undefined'&&SET.varlik72===false),
  MAT:{metal:{m:.8,r:.35},ahsap:{m:0,r:.85},tas:{m:0,r:.95},kemik:{m:0,r:.7},kumas:{m:0,r:1},deri:{m:.05,r:.75},altin:{m:.9,r:.3},isik:{glow:1}}};
-function b64buf72(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;}
+function b64buf72(s){
+ // Modern engines decode directly into bytes. Older WebKit and malformed
+ // inputs keep the original atob conversion (including error semantics).
+ if(typeof s==='string'&&typeof Uint8Array.fromBase64==='function')try{return Uint8Array.fromBase64(s).buffer;}catch(_){}
+ const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;}
 /* oyun hali: malzeme grubu başına ayrı geometri (tek malzemeli ağlar: setWeapon dispose zinciri dizi malzeme kaldırmaz) */
 function vkParts72(a){if(a._p)return a._p;const M=a.mesh,P=new Float32Array(b64buf72(M.p)),C=new Uint8Array(b64buf72(M.c)),I=M.i32?new Uint32Array(b64buf72(M.i)):new Uint16Array(b64buf72(M.i));
  a._p=(M.g&&M.g.length?M.g:[{s:0,n:I.length,mat:'tas',flat:0}]).map(gr=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',new THREE.BufferAttribute(C,3,true));
@@ -284,7 +288,7 @@ function rigKey72(o){if(VK72.rigCtx)return VK72.rigCtx;if(!o||o.hero||o.cls||!o.
 function rigAd72(key,o){const[k,t]=key.split(':');if(k==='dusman'||k==='boss'){const d=(k==='boss'?BOSS:ENEMY)[t];return (d&&d.n||t)+(k==='boss'?' (boss)':'');}
  for(const nm of ['NPCS','NPC2','NPC3','QG10']){let T=null;try{T=eval(nm);}catch(e){}if(!T)continue;for(const q in T){const N=T[q];if(N&&N.col===o.col&&N.skin===o.skin)return N.n||N.name||N.ad||q;}}
  const ad={hum:'Kasabalı',skel:'İskelet',beast:'Hayvan',golem:'Golem',robe:'Cüppeli',wraith:'Hayalet'}[o.rig]||o.rig;return ad+' #'+('00000'+(o.col>>>0).toString(16)).slice(-6);}
-function vkSeen72(key,o){if(VK72.rigSeen[key]||Object.keys(VK72.rigSeen).length>300)return;const c={};for(const f of RIGF72)if(o[f]!=null)c[f]=o[f];VK72.rigSeen[key]={o:c,ad:rigAd72(key,o)};}
+function vkSeen72(key,o){if(VK72.rigSeen[key]||VK72.rigSeenN>300)return;const c={};for(const f of RIGF72)if(o[f]!=null)c[f]=o[f];VK72.rigSeen[key]={o:c,ad:rigAd72(key,o)};VK72.rigSeenN++;}
 /* rig eklemleri: r'deki adlı Object3D'ler (dizi ise ad.i) → {ad: nesne} */
 function rigJoints72(r){const J={};for(const k in r){const v=r[k];if(!v||k==='root'||k==='yaw')continue;if(v.isObject3D&&!v.isMesh&&!v.isBone)J[k]=v;else if(Array.isArray(v))v.forEach((x,i)=>{if(x&&x.isObject3D&&!x.isMesh)J[k+'.'+i]=x;});}return J;}
 function rigSilahMi72(o,stop){while(o&&o!==stop){if(o.userData&&o.userData.silah72)return true;o=o.parent;}return false;}

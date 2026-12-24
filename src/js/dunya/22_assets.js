@@ -2,9 +2,9 @@
    silahlar, eşyalar, dekor, kalıntılar + PBR zemin/duvar/karakter dokuları. model inerken eşya kül silueti olarak durur (744), inmezse yeniden istenir.
    LOW kalitede GLB yoktur; orada prosedürel eşya güncel tasarımdır. */
 const ASSET_BASE='assets/';
-const GLBC={},GLBW={};let GLTFL=null;
+const GLBC=Object.create(null),GLBW=Object.create(null);let GLTFL=null;
 function glbLoader(){if(GLTFL||!THREE.GLTFLoader)return GLTFL;GLTFL=new THREE.GLTFLoader();if(window.MeshoptDecoder)GLTFL.setMeshoptDecoder(MeshoptDecoder);return GLTFL;}
-const PHMAT=new Map();
+const PHMAT=new WeakMap();
 function fixMat(m){if(!m)return m;if(PHMAT.has(m))return PHMAT.get(m);let n=m;
  if(!HIGH){n=new THREE.MeshPhongMaterial({color:m.color,map:m.map,normalMap:LOW?null:m.normalMap,shininess:m.metalness>.5?40:8,specular:m.metalness>.5?0x4a4a4a:0x101010,transparent:m.transparent,alphaTest:m.alphaTest,side:m.side});if(m.metalness>.5)n.color.multiplyScalar(1.15);}
  else{n.envMapIntensity=1.2;if(m.metalness>.6&&!scene.environment)n.metalness=.55;}
@@ -16,8 +16,9 @@ function loadGLB(name){if(GLBC[name]){if(!GLBW[name]){const q=GORSEL744.isler.ge
    s.updateMatrixWorld(true);tm({scene:s,box:new THREE.Box3().setFromObject(s)});}catch(e){no(e);}
  },undefined,no),a=>{GLBW[name]=a;ok(a);}));return GLBC[name];}
 /* bir GLB'yi g grubuna yerleştir: tabanı y=0'a, ortası 0,0'a; ölçek: 'h' hedef yükseklik ya da 'k' çarpan */
-function placeGLB(g,name,o,cb){o=o||{};let geri=null;const put=A=>{if(geri)geri();if(!g.parent&&!o.force&&g.userData.dropped)return;const c=A.scene.clone(true);const b=A.box,sz=new THREE.Vector3();b.getSize(sz);
-  const k=o.h?o.h/Math.max(.001,sz.y):o.len?o.len/Math.max(sz.x,sz.y,sz.z):(o.k||1);c.scale.setScalar(k);
+function placeGLB(g,name,o,cb){o=o||{};let geri=null;const put=A=>{if(geri)geri();if(!g.parent&&!o.force&&g.userData.dropped)return;const c=A.scene.clone(true);const b=A.box;
+  // Box3.getSize's empty-box semantics without creating a vector per placement.
+  const k=o.h?o.h/Math.max(.001,b.isEmpty()?0:b.max.y-b.min.y):o.len?o.len/(b.isEmpty()?0:Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)):(o.k||1);c.scale.setScalar(k);
   c.position.set(-(b.min.x+b.max.x)/2*k,-b.min.y*k+(o.y||0),-(b.min.z+b.max.z)/2*k);const w=new THREE.Group();w.add(c);if(o.ry!=null)w.rotation.y=o.ry;w.userData.glb=1;
   if(o.hide!==false)for(const ch of g.children)if(!ch.userData.glb&&!ch.userData.keep)ch.visible=false;g.add(w);if(cb)cb(w,c,k);};
  if(GLBW[name])put(GLBW[name]);else{if(o.hide!==false&&glbLoader()){const L=g.children.filter(ch=>!ch.userData.glb&&!ch.userData.keep);if(L.length)geri=GORSEL744.siluet3(L);}loadGLB(name).then(put).catch(()=>{});}}
@@ -26,11 +27,25 @@ const PBRT={};
 /* V9-A27 + PERF45: açılışta istenen dokular menü ve resmi gelene kadar bekler; başlıkta, oyunda ve ağ tekrarında eşzamanlı altı indirme sınırı korunur. */
 // Her gerçek indirme denemesi tek FIFO'dan geçer: başlık, oyun ve ağ tekrarları.
 const DOKUQ={L:[],ac:false,n:0,pumping:false};
-function dokuAl(q){DOKUQ.n++;let bitti=false;const bitir=(f,v)=>{if(bitti)return;bitti=true;DOKUQ.n--;try{f(v);}finally{dokuSira();}};
- try{new THREE.ImageLoader().load(GORSEL744.yol(q.u),im=>bitir(q.tm,im),undefined,e=>bitir(q.no,e));}catch(e){bitir(q.no,e);}}
+function dokuAl(q){DOKUQ.n++;let bitti=false,timer=0,im=null,started=false,ended=false,failed=false,url;
+ // Keep the real loading-card counters balanced even if a stalled ImageLoader never emits an event.
+ const lm=THREE.DefaultLoadingManager,manager=lm?{
+  resolveURL:u=>lm.resolveURL(u),
+  itemStart:u=>{url=u;started=true;lm.itemStart(u);},
+  itemEnd:u=>{if(started&&!ended){ended=true;lm.itemEnd(u);}},
+  itemError:u=>{if(started&&!failed&&!ended){failed=true;lm.itemError(u);}}
+ }:undefined;
+ const bitir=(f,v)=>{if(bitti)return;bitti=true;if(timer)clearTimeout(timer);DOKUQ.n--;try{f(v);}finally{dokuSira();}};
+ const vazgec=(e,abort=false)=>{if(bitti)return;bitir(v=>{try{if(abort&&im&&!im.complete)im.removeAttribute('src');}catch(_){}try{manager?.itemError(url);manager?.itemEnd(url);}finally{q.no(v);}},e);};
+ try{im=new THREE.ImageLoader(manager).load(GORSEL744.yol(q.u),i=>bitir(q.tm,i),undefined,e=>bitir(q.no,e));
+  if(!bitti&&im&&typeof im.removeAttribute==='function')timer=setTimeout(()=>{
+   // Settle first: removing src may synchronously or asynchronously trigger the old error handler.
+   vazgec(new Error('PBR zaman aşımı'),true);
+  },20000);
+ }catch(e){vazgec(e);}}
 function dokuSira(){if(!DOKUQ.ac||DOKUQ.pumping)return;DOKUQ.pumping=true;try{while(DOKUQ.L.length&&DOKUQ.n<6)dokuAl(DOKUQ.L.shift());}finally{DOKUQ.pumping=false;}}
 function dokuYukle(t,u){GORSEL744.iste('doku:'+u,(tm,no)=>{DOKUQ.L.push({u,tm,no});dokuSira();},im=>{t.image=im;t.needsUpdate=true;});}
-{const ac=()=>{if(!DOKUQ.ac){DOKUQ.ac=true;dokuSira();}};const im=new Image();im.onload=im.onerror=()=>setTimeout(ac,60);im.src='assets/ui/esik.webp';setTimeout(ac,4000);addEventListener('pointerdown',ac,{once:true,capture:true});}
+{let gec=0,kisa=0;const im=new Image();const ac=()=>{if(DOKUQ.ac)return;DOKUQ.ac=true;clearTimeout(gec);clearTimeout(kisa);im.onload=im.onerror=null;if(typeof removeEventListener==='function')removeEventListener('pointerdown',ac,true);dokuSira();};im.onload=im.onerror=()=>{if(!DOKUQ.ac&&!kisa)kisa=setTimeout(ac,60);};gec=setTimeout(ac,4000);addEventListener('pointerdown',ac,{once:true,capture:true});try{im.src='assets/ui/esik.webp';}catch(e){ac();}}
 function pbr(name,kind){const k=name+'_'+kind;if(PBRT[k])return PBRT[k];const t=new THREE.Texture();dokuYukle(t,ASSET_BASE+'tex/'+name+'_'+kind+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;if(kind==='diff')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PBRT[k]=t;}
 /* ---------- ortam: zemin + duvar PBR ---------- */
 const ENVPBR={0:['monastery_stone_floor','cobblestone_floor_04','medieval_blocks_05'],1:['mossy_cobblestone','old_stone_wall','castle_wall_varriation'],3:['dark_rock','cobblestone_floor_04','old_stone_wall'],4:['monastery_stone_floor','medieval_blocks_05','medieval_wall_02'],5:['cobblestone_floor_04','mossy_cobblestone','castle_wall_varriation']};
@@ -46,9 +61,9 @@ const WGLB={sword:[['wooden_handle_saber',1.0,.08],['antique_estoc',1.08,.1],['m
 let WSEED='';
 function hstr(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 {const _wm=weaponMesh;weaponMesh=function(m,col){const g=_wm(m,col);const L=WGLB[m||'sword']||(m==null||m==='sword'?WGLB.sword:null);if(!L||LOW)return g;const [n,len,gt]=L[hstr(WSEED+'|'+m)%L.length];
-  placeGLB(g,n,{},(w,c,k)=>{/* model +Y boyunca, kabza minY'de → el ekseni +Z */const A=GLBW[n],b=A.box,sz=new THREE.Vector3();b.getSize(sz);const kk=len/sz.y;c.scale.setScalar(kk);
-   c.position.set(-(b.min.x+b.max.x)/2*kk,-(b.min.y+sz.y*gt)*kk,-(b.min.z+b.max.z)/2*kk);w.rotation.set(Math.PI/2,0,0);
-   if(col!=null&&col!==0xa8a8b0){const gc=new THREE.Color(col);c.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.emissive=gc.clone().multiplyScalar(.28);o.userData.wtint=1;}});}});
+  placeGLB(g,n,{},(w,c,k)=>{/* model +Y boyunca, kabza minY'de → el ekseni +Z */const A=GLBW[n],b=A.box,sy=b.isEmpty()?0:b.max.y-b.min.y;const kk=len/sy;c.scale.setScalar(kk);
+   c.position.set(-(b.min.x+b.max.x)/2*kk,-(b.min.y+sy*gt)*kk,-(b.min.z+b.max.z)/2*kk);w.rotation.set(Math.PI/2,0,0);
+   if(col!=null&&col!==0xa8a8b0){const gc=new THREE.Color(col).multiplyScalar(.28);c.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.emissive=gc.clone();o.userData.wtint=1;}});}});
   return g;};}
 {const _sw=setWeapon;setWeapon=function(r,m,col){WSEED=r===P.rig&&P.eq&&P.eq.weapon?(P.eq.weapon.base||P.eq.weapon.name||''):String(r.kind||'');_sw(r,m,col);WSEED='';};}
 let LASTWB=null;XTICK.push(()=>{const w=P.eq&&P.eq.weapon,b=w?(w.base||w.name):null;if(b!==LASTWB){LASTWB=b;if(P.rig)P.rig.wkey=null;}});

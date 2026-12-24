@@ -19,6 +19,9 @@ const GORSEL744=(()=>{
  function iste(k,bas,cb,hata){
   let q=isler.get(k);
   if(!q){isler.set(k,q={k,bas,st:0,n:0,cb:[],hata});if(cb)q.cb.push(cb);dene(q);return q;}
+  return mevcut(q,cb);
+ }
+ function mevcut(q,cb){
   if(q.st===2){if(cb)try{cb(q.v);}catch(e){console.warn('gorsel744',q.k,e);}return q;}
   if(cb)q.cb.push(cb);
   if(q.st===4&&performance.now()-q.at>=60000){q.n=0;dene(q);}
@@ -26,8 +29,11 @@ const GORSEL744=(()=>{
  }
  if(typeof addEventListener==='function')addEventListener('online',()=>{for(const q of isler.values())if(q.st===3||q.st===4){clearTimeout(q.t);q.n=0;dene(q);}});
  function resim(u,cb,w,h){
+  // Only the first consumer defines a request. Repeated redraws retain its
+  // dimensions, retry state and URL without allocating another loader closure.
+  const k='resim:'+u,q=isler.get(k);if(q)return mevcut(q,cb);
   const s=yol(u);
-  return iste('resim:'+u,(tm,no)=>{const i=new Image();let done=false,timer=0;i.decoding='async';
+  return iste(k,(tm,no)=>{const i=new Image();let done=false,timer=0;i.decoding='async';
    const finish=(f,v,abort=false)=>{if(done)return;done=true;if(timer)clearTimeout(timer);i.onload=i.onerror=null;if(abort)try{i.removeAttribute('src');}catch(_){}f(v);};
    i.onload=()=>!(i.naturalWidth>0)||w&&(i.naturalWidth!==w||i.naturalHeight!==h)?finish(no,new Error('boyut')):finish(tm,i);i.onerror=e=>finish(no,e);
    // An image may remain pending indefinitely on a dead connection. Cancel the real DOM request before retrying.
@@ -66,7 +72,15 @@ const GORSEL744=(()=>{
    const ilk=!p.svgWait;if(ilk)p.svgWait=true;resim(p.u,ilk?()=>{p.svgWait=false;ac(p);for(const x of document.querySelectorAll('[data-g744s="'+p.i+'"]')){const h=x.getAttribute('href');x.removeAttribute('href');x.setAttribute('href',h);}}:undefined);},true);
  }
  /* 3B doku: gelene kadar görünmez, düşerse aynı yoldan yeniden istenir */
- function doku(u,kur){const t=new THREE.Texture();if(kur)kur(t);resim(u,i=>{t.image=i;t.needsUpdate=true;});return t;}
+ // Immutable decoded image source is shared; UV transforms and sampler options remain per texture.
+ // r147 pools GPU storage by Source + sampler key, so an atlas tile needs no duplicate upload.
+ const dokuKaynak=new Map();
+ function doku(u,kur){const t=new THREE.Texture();if(kur)kur(t);
+  if(String(THREE.REVISION)==='147'&&t.source&&t.source.isSource){let src=dokuKaynak.get(u);if(!src){src=t.source;dokuKaynak.set(u,src);}else t.source=src;}
+  resim(u,i=>{if(String(THREE.REVISION)==='147'&&t.source?.data===i&&t.source.version>0){
+    // A later atlas tile still needs a texture version, not another upload of unchanged source pixels.
+    t.version++;
+   }else{t.image=i;t.needsUpdate=true;}});return t;}
  /* 3B siluet malzemesi: güncel model inerken biçim durur, eski renk ve doku görünmez */
  const kulMat=()=>new THREE.MeshLambertMaterial({color:0x3b342d,emissive:0x14100c});
  /* g'nin sonradan gizlenecek parçalarını siluete çevirir, geri alma işlevi döner. Işıksız malzeme: doku katmanları (99zzz_tex13) buna dokunmaz */

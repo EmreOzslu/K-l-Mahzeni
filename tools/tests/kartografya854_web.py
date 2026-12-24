@@ -161,12 +161,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as serve
             if w==1000:
                 # Browser-level simulated standard gamepad (not physical hardware):
                 # native overlay A invokes mapGo, optional atlas X enters, shoulder picks.
-                pad=ev("""(()=>{const orig=navigator.getGamepads.bind(navigator),prior=OG131.dev,buttons=Array.from({length:18},()=>({pressed:false,value:0})),g={connected:true,mapping:'standard',buttons,axes:[0,0,0,0]};
+                pad=ev("""(()=>{const orig=navigator.getGamepads.bind(navigator),prior=OG131.dev,buttons=Array.from({length:18},()=>({pressed:false,value:0})),g={index:0,id:'qa854',connected:true,mapping:'standard',buttons,axes:[0,0,0,0]};
                  Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[g]});try{
-                  dev131set('pad');mapOpen114();const tick=XTICK.find(f=>f.toString().includes('last[0]=last[1]=last[2]=true')&&f.toString().includes('cartToggle854')),aTick=XTICK.find(f=>f.toString().includes('pb0=pb1=1')&&f.toString().includes('mapGo114'));if(!tick||!aTick)return null;
+                  dev131set('pad');mapOpen114();const tick=XTICK.find(f=>f.toString().includes('last[0]=last[1]=last[2]=true')&&f.toString().includes('cartToggle854')),aTick=XTICK.find(f=>f.toString().includes('MAP114.pb0')&&f.toString().includes('mapGo114'));if(!tick||!aTick)return null;
                   const press=i=>{buttons[i].pressed=true;buttons[i].value=1;tick();buttons[i].pressed=false;buttons[i].value=0;tick();};
                   tick();press(2);const opened=CART854.on;let i=0;do{press(5);}while((!CART854.path||CART854.path.distance<.2)&&i++<CART854.rows.length);const selected=!!CART854.path&&CART854.path.distance>.2;
-                  aTick();buttons[0].pressed=true;aTick();buttons[0].pressed=false;aTick();const confirmed=!MAP114.on&&CLK.kind==='move'&&CART854.travel?.goal===CLK.goal;
+                  aTick(.016);buttons[0].pressed=true;aTick(.016);buttons[0].pressed=false;aTick(.016);const confirmed=!MAP114.on&&CLK.kind==='move'&&CART854.travel?.goal===CLK.goal;
                   CLK.kind=null;drawMap();return {opened,selected,confirmed};
                  }finally{Object.defineProperty(navigator,'getGamepads',{configurable:true,value:orig});OG131.dev=prior;if(MAP114.on)mapClose114();}})()""")
                 assert pad and all(pad.values()),('simulated gamepad atlas',pad)

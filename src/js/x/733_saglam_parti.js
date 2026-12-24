@@ -28,17 +28,26 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
   {let sig='',seq=0,lastGate=0,packet=null,pending=null,preview=null,poolZone=null,poolSeq=0,poolPending=null,routeMemo=null,reactionPending=null,reactionZone=null,reactionSeq=0,reactionSig='',reactionPacket=null,waterOffer=null;
    let waterOffers=new WeakMap(),waterSent=new WeakMap();
    const validPoint=(z,a)=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<z.W&&a[1]>=0&&a[1]<z.H;
-   function gateState(){const z=Z,l=z?.lord;if(!z||z.kind!=='dungeon')return null;
-    if(!l||l.dead||z.lordArena)return {zone:zoneKey(z),phase:'none'};
-    const door=l.doorIt,hasDoor=!!(door&&!door.hidden&&!door.used);
-    let phase='gate',target=[l.x,l.z];
-    if(z.exitIt?.hidden){const chest=z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden),guard=z.enemies.find(e=>e.guard&&!e.dead&&!e.hidden&&!e.gone);
-     const t=chest||guard;phase=chest?'chest':guard?'sword':'waiting';target=t?[t.x,t.z]:null;}
-    else if(hasDoor)target=[door.x,door.z];
-    return {zone:zoneKey(z),phase,gate:[l.x,l.z],target,door:hasDoor,hostCanEnter:hasDoor&&!z.lordEnter57&&!P.dead,color:l.L.c};
+   function gateState(){const z=Z,l=z?.lord;if(!z||z.kind!=='dungeon')return null;const zone=zoneKey(z);
+    if(!l||l.dead||z.lordArena)return packet?.zone===zone&&packet.phase==='none'?packet:{zone,phase:'none'};
+    const door=l.doorIt,hasDoor=!!(door&&!door.hidden&&!door.used),gx=l.x,gy=l.z;
+    let phase='gate',t=l;
+    /* The unopened chest has priority; do not scan guard enemies unless no chest exists. */
+    if(z.exitIt?.hidden){const chest=z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden),guard=chest?null:z.enemies.find(e=>e.guard&&!e.dead&&!e.hidden&&!e.gone);
+     t=chest||guard;phase=chest?'chest':guard?'sword':'waiting';}
+    else if(hasDoor)t=door;
+    const hostCanEnter=hasDoor&&!z.lordEnter57&&!P.dead,color=l.L.c,tx=t?.x,ty=t?.z;
+    /* Packet fields are immutable on this path after publishing. Reuse the
+       saved state for identical polls; fallback JSON comparison handles odd
+       values exactly as before. */
+    if(Number.isFinite(gx)&&Number.isFinite(gy)&&Number.isFinite(color)&&(!t||Number.isFinite(tx)&&Number.isFinite(ty))&&
+       packet?.zone===zone&&packet.phase===phase&&packet.gate?.[0]===gx&&packet.gate?.[1]===gy&&
+       (t?packet.target?.[0]===tx&&packet.target?.[1]===ty:packet.target===null)&&packet.door===hasDoor&&packet.hostCanEnter===hostCanEnter&&packet.color===color)return packet;
+    return {zone,phase,gate:[gx,gy],target:t?[tx,ty]:null,door:hasDoor,hostCanEnter,color};
    }
-   function syncGate(peer){if(!NET.on||!NET.host)return;const state=gateState();if(!state)return;const key=JSON.stringify(state);
-    if(key!==sig){sig=key;packet={k:'gate733',seq:++seq,...state};bcast(packet);}
+   function syncGate(peer){if(!NET.on||!NET.host)return;const state=gateState();if(!state)return;
+    if(state===packet){if(peer)sendP(peer,packet);return;}
+    const key=JSON.stringify(state);if(key!==sig){sig=key;packet={k:'gate733',seq:++seq,...state};bcast(packet);}
     else if(peer&&packet)sendP(peer,packet);
    }
    function syncPool(peer){if(!NET.on||!NET.host||!Z||Z.kind!=='dungeon'||(!peer&&poolZone===Z))return;
@@ -82,8 +91,22 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
     if(!b||!waterNear(r.tx,r.tz,b))return;
     TEP764.partyWater(Z,b);
    }
+   /* 764 produces bounded ordered primitive tuples. Compare the existing
+      packet directly for unchanged polls, keeping the original serialized
+      fallback for every changed/malformed/non-primitive shape. */
+   function reactionRowsEqual(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;
+    for(let i=0;i<a.length;i++){const x=a[i],y=b[i];if(!Array.isArray(x)||!Array.isArray(y)||x.length!==y.length)return false;
+     for(let j=0;j<x.length;j++){const v=x[j];if(v!==y[j]||(v!==null&&(typeof v==='object'||typeof v==='function')))return false;}}
+    return true;
+   }
+   function reactionSame(a,b){if(!b||typeof a.version!=='number'||a.version!==b.version)return false;let n=0;
+    for(const k in a){if(!Object.hasOwn(a,k))continue;if(k!=='version'&&k!=='pools'&&k!=='dead'&&k!=='steam')return false;n++;}
+    if(n!==4)return false;for(const k in b)if(Object.hasOwn(b,k)&&k!=='k'&&k!=='zone'&&k!=='seq'&&k!=='version'&&k!=='pools'&&k!=='dead'&&k!=='steam')return false;
+    return reactionRowsEqual(a.pools,b.pools)&&reactionRowsEqual(a.dead,b.dead)&&reactionRowsEqual(a.steam,b.steam);
+   }
    function syncReaction(peer){if(!NET.on||!NET.host||!NET.peers.some(p=>p.open)||!Z||Z.kind!=='dungeon')return;
     const data=TEP764.partyReaction(Z);if(!data)return;
+    if(reactionZone===Z&&reactionSame(data,reactionPacket)){if(peer)sendP(peer,reactionPacket);return;}
     const key=JSON.stringify(data);
     if(reactionZone!==Z||key!==reactionSig){reactionZone=Z;reactionSig=key;reactionPacket={k:'react733',zone:zoneKey(),seq:++reactionSeq,...data};bcast(reactionPacket);}
     else if(peer&&reactionPacket)sendP(peer,reactionPacket);

@@ -18,15 +18,23 @@ const WREG=[{x:30,y:95,mobs:['zombie','ghoul','gravedog','bomber']},{x:96,y:30,m
  {x:150,y:50,mobs:['drowned','leech','siren','eel']},{x:165,y:110,mobs:['imp','hound','golem','smelter']},{x:140,y:160,mobs:['archer','dryad','spore','treant']},{x:100,y:150,mobs:['zombie','ghoul','necro']}];
 function wRegion(x,y){let b=WREG[0],bd=1e9;for(const r of WREG){const d=(r.x-x)**2+(r.y-y)**2;if(d<bd){bd=d;b=r;}}return b.mobs.filter(m=>ENEMY[m]);}
 function riverX(y){return 92+Math.sin(y/15)*9+Math.sin(y/37)*4;}
+/* Sabit kare orman örnekleminde her oktavın aynı hash köşelerini bir kez üret.
+   Float64 ve vnoise/fbm işlem sırası korunur (aynı grid ve seed). */
+function worldFbm25(W,scale,o,s){const P=[];let amp=.5,f=1;
+ for(let i=0;i<o;i++){const n=Math.floor((W-1)/scale*f)+2,ix=new Int32Array(W),u=new Float64Array(W),h=new Float64Array(n*n);
+  for(let x=0;x<W;x++){const v=x/scale*f,k=Math.floor(v),d=v-k;ix[x]=k;u[x]=d*d*(3-2*d);}
+  const seed=s+i*17;for(let y=0;y<n;y++)for(let x=0;x<n;x++)h[y*n+x]=hash2(x,y,seed);
+  P.push({n,ix,u,h,amp});f*=2;amp*=.5;}
+ return(x,y)=>{let t=0;for(let i=0;i<P.length;i++){const p=P[i],n=p.n,h=p.h,k=p.ix[y]*n+p.ix[x],u=p.u[x],v=p.u[y],a=h[k],b=h[k+1],c=h[k+n],d=h[k+n+1];t+=(a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)*p.amp;}return t;};}
 function genWorld(z){const W=WW;z.W=W;z.H=W;const g=new Uint8Array(W*W);z.grid=g;const set=(x,y,v)=>{if(x>=0&&y>=0&&x<W&&y<W)g[y*W+x]=v;};
  const road=new Uint8Array(W*W),near=(x,y,r)=>WPOI.some(p=>(p.x-x)**2+(p.y-y)**2<(p.r+r)**2);
  /* orman gürültüsü */
- for(let y=0;y<W;y++)for(let x=0;x<W;x++){const f=fbm(x/24,y/24,3,77)+fbm(x/7,y/7,2,13)*.18;if(f>.6)g[y*W+x]=1;if(x<3||y<3||x>W-4||y>W-4)g[y*W+x]=1;}
+ const forest=worldFbm25(W,24,3,77),detail=worldFbm25(W,7,2,13);for(let y=0;y<W;y++)for(let x=0;x<W;x++){const f=forest(x,y)+detail(x,y)*.18;if(f>.6)g[y*W+x]=1;if(x<3||y<3||x>W-4||y>W-4)g[y*W+x]=1;}
  /* nehir + göl */
  for(let y=3;y<W-3;y++){const rx=riverX(y),w=3.4+Math.sin(y/9)*.8;for(let x=Math.floor(rx-w);x<=rx+w;x++)set(x,y,2);}
  const L=WPOI.find(p=>p.k==='lake');for(let y=L.y-16;y<=L.y+16;y++)for(let x=L.x-18;x<=L.x+18;x++){const d=((x-L.x)/17)**2+((y-L.y)/13)**2;if(d<1+fbm(x/5,y/5,2,4)*.25)set(x,y,2);}
  /* yollar */
- const paint=(x1,y1,x2,y2)=>{const n=Math.ceil(Math.hypot(x2-x1,y2-y1));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t+Math.sin(t*9+x1)*1.5,y=y1+(y2-y1)*t+Math.cos(t*7+y1)*1.5;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const cx=Math.round(x+a),cy=Math.round(y+b);if(cx<3||cy<3||cx>W-4||cy>W-4)continue;road[cy*W+cx]=1;set(cx,cy,0);}}};
+ const paint=(x1,y1,x2,y2)=>{const n=Math.ceil(Math.hypot(x2-x1,y2-y1));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t+Math.sin(t*9+x1)*1.5,y=y1+(y2-y1)*t+Math.cos(t*7+y1)*1.5;const ry0=Math.round(y-1),ry1=Math.round(y+0),ry2=Math.round(y+1);for(let a=-1;a<=1;a++){const cx=Math.round(x+a);for(let b=-1;b<=1;b++){const cy=b===-1?ry0:b===0?ry1:ry2;if(cx<3||cy<3||cx>W-4||cy>W-4)continue;road[cy*W+cx]=1;set(cx,cy,0);}}}};
  const P_=k=>WPOI.find(p=>p.k===k);const J1={x:58,y:95},HB=P_('hub'),J2={x:128,y:100};
  paint(P_('gate').x,P_('gate').y,J1.x,J1.y);paint(J1.x,J1.y,HB.x,HB.y);paint(HB.x,HB.y,J2.x,J2.y);paint(J2.x,J2.y,P_('crater').x,P_('crater').y);
  paint(J1.x,J1.y,P_('bandit').x,P_('bandit').y);paint(J1.x,J1.y,P_('tree').x,P_('tree').y);paint(P_('tree').x,P_('tree').y,P_('wolf').x,P_('wolf').y);
