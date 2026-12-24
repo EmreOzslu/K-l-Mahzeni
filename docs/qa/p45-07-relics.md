@@ -1,0 +1,9 @@
+# P45-07 · Dünya işaretleri ve kalıntılar
+
+Taban a5c50aeddca8cf3f1e1c171bc726585519ccce93. Yeni sanat, ganimet, hikâye veya mekanik yok.
+
+Üç ölçümlü optimizasyon: 956 ilk eklemede fog nedeniyle zemin doğrulaması başarısız olduğunda aynı kontrol ikinci kez yapılmaz (4000 karanlık ekleme medyanı 12,12→9,94 ms). 957 kalıntı adayında dairesel eşik korunarak eksen dışı nesnelerin pahalı hypot ve callback işi atlanır (5000 anchor 294,35→47,28 ms); sakinlik kontrolünde aynı yöntem saldırı/aggro eşiklerini korur (10000 uzak 67 düşman taraması 128,48→17,25 ms). 900 eşlenmiş durum geometrisi, poz, yazı, RNG ve save/grid/seen birebir; dünya matris kontrolü 227→218, terrain okuma 7400→7400, callback 1770→0, toplam hypot83556→12868; 210 sakinlik sınır/kalabalık vakası 1017→195 hypot. Bir kalite: canlı kalıntı mesh'i kaldırıldıysa önceki S.it.g.visible patlaması yerine sağlıklı yeniden seçim/temizlik. İşlem süreleri VM mikro ölçümleri, donanım FPS değil.
+
+Reddedilen hipotezler: r147 localToWorld zaten aynı dünya matrisiyle çalışır; yöntem atlama kaldırıldı. Stabil pick nesnesini kaldırmanın izole kazancı belirsizdi; o değişiklik geri alındı.
+
+Native: KM_CHROME=… P45_BASE=… python tools/tests/p45_07_relics_web.py /tmp/proof. Gerçek derlenmiş dungeon ve mevcut olay/ocak; eski/yeni durum, mesh attribute, metin canvas, RNG ve kaynak anchor/calm sonuçları exact. Full scene A/A kontrolünde oyuncu render hook'ları 3022 değişen piksel üretti; oyuncu görünürlüğünü QA'da kapatınca 26 piksel A/A değişimi kaldı. Bu nedenle full-scene piksel eşitliği iddia edilmez. Ayrı gerçek native marker katmanı (gerçek dünya matrisi, mevcut materyal/kamera, blank kontrolü ve aynı object old/new/old) tam RGBA/PNG eşitliğini ispatlar; normal oynanış sahnesi ayrıca mevcut strict 956/957 testinin draw/GL, fog, used, LOW, hareket, saldırı, cleanup ve gerçek +32 altın eylemi kapılarından geçer. PC ve mobil emülasyon; fiziksel cihaz değil.

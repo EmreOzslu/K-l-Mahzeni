@@ -19,15 +19,18 @@ const MAT08={
  /* doku adı → sınıf (ilk eşleşen) */
  re:[[/metal|chain|steel|hammer|damask|iron/,'metal'],[/leather|wrap|hide/,'deri'],[/linen|wool|velvet|velour|hessian|cloth|carpet|silk/,'kumas'],
      [/bone/,'kemik'],[/volc|crack|rock|stone|slate|clay|brick|cobble|flag|marble/,'tas'],[/wood|plank|bark/,'ahsap']],
- done:new WeakSet(),n:0,err:0,name:null};
+ done:new WeakSet(),n:0,err:0,name:null,color:null};
 function on08(){return !(typeof LOW!=='undefined'&&LOW)&&!(typeof SET!=='undefined'&&(SET.wear08===false||SET.q==='low'));}
 /* doku → pbr adı (PBRT ters arama; az sayıda doku, önbellekli) */
 function tname08(t){if(!t||typeof PBRT==='undefined')return null;if(!MAT08.name)MAT08.name=new WeakMap();let n=MAT08.name.get(t);if(n!==undefined)return n;n=null;
  for(const k in PBRT)if(PBRT[k]===t){n=k.replace(/_(diff|nor|rough)$/,'');break;}
  if(!n&&typeof CHTEX!=='undefined')for(const k in CHTEX)if(CHTEX[k]===t){n='ch_'+k;break;}/* 17_gfx kanvas dokuları: metal, chain, leather, cloth, bone… */
  MAT08.name.set(t,n);return n;}
-function cls08(m){if(!m)return null;if(m.userData&&m.userData.cls08)return m.userData.cls08;const n=tname08(m.map);if(!n)return null;
- for(const[r,c]of MAT08.re)if(r.test(n))return c;return null;}
+function cls08(m,cache){if(!m)return null;if(m.userData&&m.userData.cls08)return m.userData.cls08;const n=tname08(m.map);if(!n)return null;
+ // Name classification is shared by textures within this pass only.
+ // A later pass still observes any changed material/name/class rule.
+ const prior=cache?.get(n);if(prior!==undefined)return prior;
+ let hit=null;for(const[r,c]of MAT08.re)if(r.test(n)){hit=c;break;}if(cache)cache.set(n,hit);return hit;}
 /* aşınma enjeksiyonu: Lambert/Phong/Standard parça gölgelendiricisinde normal hesaplandıktan sonra */
 const WEAR08_PARS=`uniform vec4 uW08;uniform vec2 uK08;`;
 const WEAR08_FRAG=`
@@ -45,11 +48,11 @@ const WEAR08_FRAG=`
 `;
 function wear08(m,c){if(!m||MAT08.done.has(m)||!(m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshStandardMaterial))return;
  /* fps17 vekili kaynaktan kopyalanırken bizim onBeforeCompile'ımızı zaten taşır: yeniden kurma (needsUpdate = yeniden derleme = takılma) */
- if(Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')&&m.onBeforeCompile&&m.onBeforeCompile.w08){MAT08.done.add(m);return;}
+ const ownCompile=Object.prototype.hasOwnProperty.call(m,'onBeforeCompile');if(ownCompile&&m.onBeforeCompile&&m.onBeforeCompile.w08){MAT08.done.add(m);return;}
  const C=MAT08.cls[c];if(!C)return;MAT08.done.add(m);
- const col=new THREE.Color(C.w);col.convertSRGBToLinear&&col.convertSRGBToLinear();
+ const col=(MAT08.color||(MAT08.color=new THREE.Color())).set(C.w);col.convertSRGBToLinear&&col.convertSRGBToLinear();
  const U={uW08:{value:new THREE.Vector4(col.r,col.g,col.b,C.a)},uK08:{value:new THREE.Vector2(C.k0,C.k1)}};
- const prev=Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')?m.onBeforeCompile:null,pk=Object.prototype.hasOwnProperty.call(m,'customProgramCacheKey')?m.customProgramCacheKey:null;
+ const prev=ownCompile?m.onBeforeCompile:null,pk=Object.prototype.hasOwnProperty.call(m,'customProgramCacheKey')?m.customProgramCacheKey:null;
  m.onBeforeCompile=function(sh,r){if(prev)try{prev.call(this,sh,r);}catch(e){}
   if(sh.fragmentShader.indexOf('uW08')>=0)return;
   Object.assign(sh.uniforms,U);
@@ -66,9 +69,10 @@ function metal08(){try{const m=typeof DN99!=='undefined'&&DN99.met;if(!m||m.map|
 /* sıradan düşman (V6-10 foe10; patron değil) aşınmasız: 60 düşmanlık savaşta GL süresi 14,7 → 19,4 ms/kare (perf --war); 6–10 m kalabalıkta kenar aşınması
    seçilmiyor. Kahraman, kasaba halkı, NPC ve patronlar (bossAcc99) aşınır. foe10 kurulurken (AR10.hold) eski beden de atlanır. */
 function rig08(r){if(!r||!r.root||!on08())return;if(r.foe10||typeof AR10!=='undefined'&&AR10.hold){r.w08=1;return;}metal08();
- const f=m=>{if(!m||Array.isArray(m))return;const c=cls08(m);if(c)wear08(m,c);};
+ const seen=new Set(),classes=new Map();
+ const f=m=>{if(!m||Array.isArray(m)||MAT08.done.has(m)||seen.has(m))return;seen.add(m);const c=cls08(m,classes);if(c)wear08(m,c);};
  if(r.mats)for(const m of r.mats)f(m);if(r.pm99)for(const m of r.pm99)f(m);
- r.root.traverse(o=>{if(!o.isMesh||o.userData.noOl&&o.material&&o.material.isMeshBasicMaterial)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)f(m);});
+ r.root.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(o.userData.noOl&&m&&m.isMeshBasicMaterial)return;if(Array.isArray(m)){for(const v of m)f(v);}else f(m);});
  r.w08=1;}
 {const _b=buildRig;buildRig=function(){const r=_b.apply(this,arguments);try{rig08(r);}catch(e){if(!MAT08.err){MAT08.err=1;console.warn('wear08',e);}}return r;};}
 /* sonradan eklenen parçalar (patron aksesuarı, donatı, silah değişimi) için seyrek tarama: 2 sn'de bir, yalnız yeni bedenler + bir dönüşte bir eski */

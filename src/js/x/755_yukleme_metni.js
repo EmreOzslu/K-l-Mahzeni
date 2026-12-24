@@ -66,17 +66,18 @@ const METIN755=(()=>{
  ['lkeman','l',c=>c.max>=25,'Kör Kemancı','The Blind Fiddler','Kemancının teli mührün titreşimini tutar. Tel koparsa duvarlar aynı notayı söyler.','The fiddler’s string holds the seal’s vibration. If it breaks, the walls sing the same note.'],
  ['lsig','l',c=>c.max>=35,'Sigvald','Sigvald','Sigvald otuz yedinci katta, Antlaşma’nın son mühürcüsünün diyarında kırk gün kaldı.','Sigvald spent forty days on the thirty-seventh floor, in the realm of the Covenant’s last sealkeeper.']
  ];
- const S={ix:-1,L:[],t:0,dt:0,zaman:0,yer:null,c:null,gordu:null,el:null,q:null};
+ const S={ix:-1,L:[],t:0,dt:0,zaman:0,yer:null,c:null,gordu:null,el:null,q:null,raf:0,anim:0};
  const oku=()=>{if(S.gordu)return S.gordu;try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');S.gordu=Array.isArray(a)?a.filter(x=>typeof x==='string').slice(-90):[];}catch(e){S.gordu=[];}return S.gordu;};
  const isaretle=()=>{const x=S.L[S.ix];if(!x||performance.now()-S.t<2200)return;/* okunacak kadar durmadıysa yine gelsin */const g=oku(),i=g.indexOf(x[0]);if(i>=0)g.splice(i,1);g.push(x[0]);try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}};
  const dol=s=>s.replace('{takla}',tus('ShiftLeft','takla düğmesi','the roll button')).replace('{can}',tus('KeyQ','can iksiri düğmesi','the health flask button')).replace('{topla}',tus('KeyZ','topla düğmesi','the pick-up button')).replace('{kusan}',tus('KeyG','akıllı kuşan düğmesi','the smart equip button')).replace('{portal}',tus('KeyT','portal düğmesi','the portal button'));
  const uygun=()=>{const g=oku(),sira=x=>{const i=g.indexOf(x[0]);return i<0?-1:i;};return L.filter(x=>{try{return x[2](S.c);}catch(e){return 0;}}).sort((a,b)=>sira(a)-sira(b));};
  function diz(bas){/* bilgi, söz, bilgi, söz… */const A=uygun(),b=A.filter(x=>x[1]!=='l'),l=A.filter(x=>x[1]==='l'),r=bas.slice();while(b.length||l.length){for(let i=0;i<2&&b.length;i++){const x=b.shift();if(!r.includes(x))r.push(x);}if(l.length){const x=l.shift();if(!r.includes(x))r.push(x);}}return r;}
+ function animIptal(){S.anim++;if(S.raf){cancelAnimationFrame(S.raf);S.raf=0;}}
  function goster(){const x=S.L[S.ix],e=S.el;if(!x||!e)return;const m=dol(T(x[5],x[6]));e.dataset.tur=x[1];e.children[0].textContent=T(...AD[x[1]]);e.children[1].textContent=T(x[3],x[4]);e.children[2].textContent=m;
-  S.t=performance.now();S.sure=Math.max(4200,1500+m.length*52);e.classList.remove('gel');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('gel')));}
+  S.t=performance.now();S.sure=Math.max(4200,1500+m.length*52);e.classList.remove('gel');animIptal();const token=S.anim;S.raf=requestAnimationFrame(()=>{if(token!==S.anim)return;S.raf=requestAnimationFrame(()=>{if(token!==S.anim)return;S.raf=0;if(S.q&&S.el===e&&e.isConnected)e.classList.add('gel');});});}
  function sonraki(){if(!S.q||performance.now()-S.t<180)return;isaretle();S.ix=(S.ix+1)%S.L.length;goster();}
- function kur(n){if(S.el)return;const d=document.createElement('section');d.className='ipucu755';d.innerHTML='<b></b><h3></h3><p></p>';S.el=d;
-  const y=document.createElement('div');y.className='yol755';y.innerHTML='<i></i><u></u>';y.setAttribute('aria-hidden','true');S.yol=y;const c=n.querySelector('.loadCopy297');c.insertBefore(d,c.lastElementChild);c.append(y);const h=document.createElement('small');h.className='dokun755';c.append(h);S.dk=h;n.classList.add('akici755');}
+ function kur(n){const c=n.querySelector('.loadCopy297');if(S.el&&S.el.parentElement===c&&S.yol?.parentElement===c&&S.dk?.parentElement===c)return;animIptal();for(const e of [S.el,S.yol,S.dk])e?.remove();const d=document.createElement('section');d.className='ipucu755';d.innerHTML='<b></b><h3></h3><p></p>';S.el=d;
+  const y=document.createElement('div');y.className='yol755';y.innerHTML='<i></i><u></u>';y.setAttribute('aria-hidden','true');S.yol=y;c.insertBefore(d,c.lastElementChild);c.append(y);const h=document.createElement('small');h.className='dokun755';c.append(h);S.dk=h;n.classList.add('akici755');}
  function ac(q,d,n){kur(n);S.q=q;const f=+(/^floor-(\d+)/.exec(d.id)||[])[1]||0,p=q.p||P;
   S.c={start:q.start,town:d.id==='town',ff:f?floorFF(f):0,act:d.act||0,boss:!!d.boss,cls:q.start?(typeof SELCLS!=='undefined'&&(!P||!P.cls)?SELCLS:P&&P.cls):P.cls,lvl:p&&p.lvl||1,max:p&&p.maxFloor||1,t:new Set(),yasa:null};
   S.dk.textContent=dok()?T('Sıradaki için dokun','Tap for the next one'):T('Sıradaki için tıkla ya da bir tuşa bas','Click or press a key for the next one');
@@ -86,6 +87,6 @@ const METIN755=(()=>{
  function kat(z){if(!S.q||!z||z.kind!=='dungeon')return;for(const e of z.enemies)S.c.t.add(e.t);try{S.c.yasa=LAW712.realm(z);}catch(e){}
   const su=S.L[S.ix],A=uygun(),one=[...A.filter(x=>x[1]==='k'),...A.filter(x=>x[1]==='m'&&S.c.t.has(x[0])).slice(0,2)];S.L=diz([su,...one.filter(x=>x!==su)]);S.ix=0;}
  function ilerle(p,m){if(p!==S.yuzde){S.yuzde=p;S.yol.firstElementChild.style.transform='scaleX('+p/100+')';S.yol.lastElementChild.textContent=LANG12==='en'?p+'%':'%'+p;}if(m&&m!==S.yaz){S.yaz=m;const e=S.q&&document.querySelector('#kmWellLoad297 [role="status"] em');if(e)e.textContent=m;}}
- function kapa(){if(!S.q)return;isaretle();clearInterval(S.zaman);S.q=null;}
+ function kapa(){animIptal();if(!S.q)return;isaretle();clearInterval(S.zaman);S.zaman=0;S.q=null;}
  return {L,S,ac,kat,sonraki,kapa};
 })();

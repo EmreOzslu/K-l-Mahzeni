@@ -39,7 +39,7 @@
   }
   return true;
  };
- const keys=()=>{const a=[];for(let i=0,n=native.len();i<n;i++){const k=native.key(i);if(k&&k.startsWith(prefix)&&!k.slice(prefix.length).startsWith('@'))a.push(k.slice(prefix.length));}return a;};
+ const keys=()=>{const a=[];for(let i=0,n=native.len();i<n;i++){const k=native.key(i);if(k&&k.startsWith(prefix)&&!k.startsWith('@',prefix.length))a.push(k.slice(prefix.length));}return a;};
  const keepLegacy=k=>canonical&&!!/^(?:kulmahzeni_e[0-9]{8}_s(?:0|[1-9]|1[0-5])(?:_|$)|km-cf-v1:|km-cloud145-recovery:)/.test(k);
  const methods={
   getItem:k=>native.get(prefix+String(k)),
@@ -62,6 +62,10 @@
   Object.defineProperty(window,'localStorage',{configurable:false,enumerable:true,get:()=>store});
   if(window.localStorage!==store)return fail();
   Object.defineProperty(window,'__kmVerifiedSaveScope',{value:scope});
+  // A fresh, ordered snapshot of the exact same visible keys as key()/length.
+  // The native periodic backup can avoid rescanning physical storage per key.
+  // No cache, no raw values, and never any other scope or internal @ marker.
+  Object.defineProperty(window,'__kmScopedStorageKeys145',{value:keys});
   if(canonical)Object.defineProperty(window,'__kmCloudRecovery145',{value:Object.freeze({
   put(k,raw){if(/^km-cloud145-recovery:(?:0|[1-9]|1[0-5]):[a-f0-9-]{36}$/.test(k)&&typeof raw==='string')native.set(prefix+k,raw);},
   remove(k){if(/^km-cloud145-recovery:(?:0|[1-9]|1[0-5]):[a-f0-9-]{36}$/.test(k))native.del(prefix+k);},

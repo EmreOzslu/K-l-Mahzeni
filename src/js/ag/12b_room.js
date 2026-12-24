@@ -4,9 +4,9 @@ const MQ={ws:null,room:'',cid:'',bi:0,subs:new Set(),onmsg:null,pid:1,ping:0,ok:
 const _te=new TextEncoder(),_td=new TextDecoder();
 function mqStr(s){const b=_te.encode(s);return[b.length>>8,b.length&255,...b];}
 function mqLen(n){const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;}
-function mqPkt(h,body){const len=body.length;const out=new Uint8Array(1+mqLen(len).length+len);out[0]=h;const L=mqLen(len);out.set(L,1);out.set(body,1+L.length);return out;}
+function mqPkt(h,body){const len=body.length;const L=mqLen(len),out=new Uint8Array(1+L.length+len);out[0]=h;out.set(L,1);out.set(body,1+L.length);return out;}
 function mqSend(u8){if(MQ.ws&&MQ.ws.readyState===1)try{MQ.ws.send(u8);}catch(e){}}
-function mqPub(topic,str){const t=mqStr(topic),p=_te.encode(str);const body=new Uint8Array(t.length+p.length);body.set(t,0);body.set(p,t.length);mqSend(mqPkt(0x30,body));}
+function mqPub(topic,str){const t=_te.encode(topic),p=_te.encode(str),L=mqLen(2+t.length+p.length),out=new Uint8Array(1+L.length+2+t.length+p.length),i=1+L.length;out[0]=0x30;out.set(L,1);out[i]=t.length>>8;out[i+1]=t.length&255;out.set(t,i+2);out.set(p,i+2+t.length);mqSend(out);}
 function mqSub(topic){MQ.subs.add(topic);const id=MQ.pid++&0xffff||1;mqSend(mqPkt(0x82,new Uint8Array([id>>8,id&255,...mqStr(topic),0])));}
 /* MQTT 3.1.1: at most four length bytes; a game relay packet may not exceed 2 MiB.
    An invalid frame boundary cannot be resynchronized safely: abort that socket. */
@@ -61,16 +61,22 @@ async function roomJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g
  NET.on=true;NET.host=false;NET.room=code.slice(0,4);NET.code=code;MQ.cid=(typeof cid733==='function'&&cid733(code))||Math.random().toString(36).slice(2,9);const hp={mq:1,toHost:1,open:false,last:performance.now(),pid:0};NET.peers=[hp];
  MQ.onmsg=(t,pl)=>{let m;try{m=JSON.parse(pl);}catch(e){return;}hp.last=performance.now();if(m.k==='full'){NETUI.err='Oda dolu (4 kişi).';netLeave();renderPanelIf('net');return;}if(!hp.open){hp.open=true;onPeerOpen(hp);}netRecv(hp,m);};
  mqSub(roomTopic('g/'+MQ.cid));
- const hello=()=>mqPub(roomTopic('h'),JSON.stringify({c:MQ.cid,j:1,n:P.name}));hello();let n=0;const iv=setInterval(()=>{if(!NET.on||hp.open||n++>6){clearInterval(iv);if(NET.on&&!hp.open&&n>6){NETUI.err='Oda bulunamadı. Kodu kontrol et; oda sahibi oyunda ve parti panelinde odayı açık tutmalı.';netLeave();renderPanelIf('net');}return;}hello();},1200);
+ const hello=()=>mqPub(roomTopic('h'),JSON.stringify({c:MQ.cid,j:1,n:P.name}));hello();let n=0;const iv=setInterval(()=>{if(!NET.on||NET.peers[0]!==hp||hp.open||n++>6){clearInterval(iv);if(NET.on&&NET.peers[0]===hp&&!hp.open&&n>6){NETUI.err='Oda bulunamadı. Kodu kontrol et; oda sahibi oyunda ve parti panelinde odayı açık tutmalı.';netLeave();renderPanelIf('net');}return;}hello();},1200);
  return code;}
 function roomLost(){if(!NET.on)return;msg('<span style="color:#ff8a6a">Oda bağlantısı koptu</span>');netLeave();}
 function mqPeerSend(p,s){if(!MQ.ok)return;if(p.toHost)mqPub(roomTopic('h'),'{"c":"'+MQ.cid+'","m":'+s+'}');else mqPub(roomTopic('g/'+p.cid),s);}
 /* ---- P2P yükseltme: oda kodu ile bağlanınca röle üzerinden WebRTC kurulur; açılırsa doğrudan bağlantıya geçilir (düşük ping), olmazsa röle devam ---- */
 function hasRTC(){return!!(window.RTCPeerConnection||window.webkitRTCPeerConnection);}
-function p2pWire(p,pc){p.pc=pc;pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==='connected'){p.p2p=true;renderPanelIf('net');}if(s==='failed'||s==='closed'||s==='disconnected'){p.p2p=false;p.rel=null;p.st=null;try{pc.close();}catch(e){}p.pc=null;}};}
-function p2pDC(p,dc){if(dc.label==='rel')p.rel=dc;else p.st=dc;dc.onmessage=ev=>{try{p.last=performance.now();netRecv(p,JSON.parse(ev.data));}catch(e){console.error(e);}};dc.onopen=()=>{if(dc.label==='rel'){p.p2p=true;msg('<span style="color:#7fe0ff">Doğrudan bağlantı kuruldu · düşük gecikme</span>');renderPanelIf('net');}};}
-async function p2pOffer(p){if(!hasRTC()||p.pc)return;try{const pc=new(window.RTCPeerConnection||window.webkitRTCPeerConnection)({iceServers:ICE});p2pWire(p,pc);p2pDC(p,pc.createDataChannel('rel',{ordered:true}));p2pDC(p,pc.createDataChannel('st',{ordered:false,maxRetransmits:0}));
- await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);mqPeerSend(p,JSON.stringify({k:'sdp',t:'o',s:pc.localDescription.sdp}));}catch(e){p.pc=null;}}
-async function p2pRecv(p,m){try{if(m.t==='o'){if(!hasRTC())return;if(p.pc){try{p.pc.close();}catch(e){}}const pc=new(window.RTCPeerConnection||window.webkitRTCPeerConnection)({iceServers:ICE});p2pWire(p,pc);pc.ondatachannel=ev=>p2pDC(p,ev.channel);
-  await pc.setRemoteDescription({type:'offer',sdp:m.s});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);mqPeerSend(p,JSON.stringify({k:'sdp',t:'a',s:pc.localDescription.sdp}));}
- else if(m.t==='a'&&p.pc)await p.pc.setRemoteDescription({type:'answer',sdp:m.s});}catch(e){}}
+function p2pWire(p,pc){p.pc=pc;pc.onconnectionstatechange=()=>{if(p.pc!==pc||!NET.on||!NET.peers.includes(p))return;const s=pc.connectionState;if(s==='connected'){p.p2p=true;renderPanelIf('net');}if(s==='failed'||s==='closed'||s==='disconnected'){p.p2p=false;p.rel=null;p.st=null;p.pc=null;try{pc.close();}catch(e){}}};}
+function p2pDC(p,dc){const pc=p.pc,field=dc.label==='rel'?'rel':'st';p[field]=dc;
+ const current=()=>p.pc===pc&&p[field]===dc&&NET.on&&NET.peers.includes(p);
+ dc.onmessage=ev=>{if(!current())return;try{p.last=performance.now();netRecv(p,JSON.parse(ev.data));}catch(e){console.error(e);}};
+ dc.onopen=()=>{if(current()&&field==='rel'){p.p2p=true;msg('<span style="color:#7fe0ff">Doğrudan bağlantı kuruldu · düşük gecikme</span>');renderPanelIf('net');}};}
+/* The relay can replace a peer while ICE promises are pending. Never publish SDP
+   or overwrite the active direct channel on behalf of the retired owner. */
+async function p2pOffer(p){if(!hasRTC()||p.pc||!NET.on||!NET.peers.includes(p))return;let pc;try{pc=new(window.RTCPeerConnection||window.webkitRTCPeerConnection)({iceServers:ICE});p2pWire(p,pc);p2pDC(p,pc.createDataChannel('rel',{ordered:true}));p2pDC(p,pc.createDataChannel('st',{ordered:false,maxRetransmits:0}));
+ await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(p.pc===pc&&NET.on&&NET.peers.includes(p))mqPeerSend(p,JSON.stringify({k:'sdp',t:'o',s:pc.localDescription.sdp}));}catch(e){if(p.pc===pc)p.pc=null;}}
+async function p2pRecv(p,m){try{if(m.t==='o'){if(!hasRTC()||!NET.on||!NET.peers.includes(p))return;if(p.pc){try{p.pc.close();}catch(e){}}
+ const pc=new(window.RTCPeerConnection||window.webkitRTCPeerConnection)({iceServers:ICE});p2pWire(p,pc);pc.ondatachannel=ev=>{if(p.pc===pc&&NET.on&&NET.peers.includes(p))p2pDC(p,ev.channel);};
+ await pc.setRemoteDescription({type:'offer',sdp:m.s});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);if(p.pc===pc&&NET.on&&NET.peers.includes(p))mqPeerSend(p,JSON.stringify({k:'sdp',t:'a',s:pc.localDescription.sdp}));}
+ else if(m.t==='a'&&p.pc&&NET.on&&NET.peers.includes(p))await p.pc.setRemoteDescription({type:'answer',sdp:m.s});}catch(e){}}

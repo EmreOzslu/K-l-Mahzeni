@@ -28,6 +28,9 @@ const safe=r=>{
  safeCache.set(r,{raw,ok,name,lvl});return ok;
 };
 const rawComparable=raw=>{
+ // Native current working bytes already came from JSON.stringify. Never
+ // use this fast path for a different/legacy snapshot or an invalid bridge.
+ try{if(typeof raw==='string'&&raw===game?.working?.()){const direct=game.workingComparable?.(raw);if(typeof direct==='string')return direct;}}catch{}
  try{
   const item=inspect(raw);
   if(!Object.hasOwn(item,'normalized')){

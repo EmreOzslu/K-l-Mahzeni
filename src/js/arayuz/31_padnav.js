@@ -54,14 +54,36 @@ setInterval(()=>{if(!PAD.active){padHintDisplay31('none');return;}if(!PH){PH=doc
  }
  padHintDisplay31(state?'flex':'none');},150);
 /* yedekleme ve istatistik pencereleri (kolla da kullanılır) */
-function openBackup(){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(slotDump()))));}catch(e){code='';}
+// The old backup code format remains standard Base64 of UTF-8 JSON.
+function backupEncode31(s){
+ if(typeof TextEncoder==='function'&&typeof Uint8Array!=='undefined'&&typeof Uint8Array.prototype.toBase64==='function'&&typeof s.isWellFormed==='function'&&s.isWellFormed())return new TextEncoder().encode(s).toBase64();
+ return btoa(unescape(encodeURIComponent(s)));
+}
+function backupDecode31(s){
+ // Fatal UTF-8 and preserved BOM match decodeURIComponent's old rejection
+ // semantics, including JSON.parse rejecting a leading BOM on import.
+ if(typeof TextDecoder==='function'&&typeof Uint8Array!=='undefined'&&typeof Uint8Array.fromBase64==='function')return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Uint8Array.fromBase64(s));
+ return decodeURIComponent(escape(atob(s)));
+}
+function backupDownload31(value){
+ let url=null,scheduled=false;
+ try{const a=document.createElement('a');url=URL.createObjectURL(new Blob([value],{type:'text/plain'}));a.href=url;a.download='kul-mahzeni-yedek-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);scheduled=true;}
+ catch(e){msg(T16('Dosya indirilemedi · kodu kopyalayabilirsin','Download failed · you can copy the code'));}
+ finally{if(url!==null&&!scheduled)try{URL.revokeObjectURL(url);}catch{}}
+}
+function openBackup(){let code='';try{code=backupEncode31(JSON.stringify(slotDump()));}catch(e){code='';}
  modal(`<div class="rcw xbk"><small>KAYIT GÜVENLİĞİ</small><h3>Yedekle / Aktar</h3><span>Kodu kopyala, notlarına yapıştır. Başka cihazda ya da tarayıcı temizlenince geri yükle.</span><textarea id="bkT" rows="5">${code}</textarea><div class="xbkb"><button class="btn" data-bk="c">Kopyala</button><button class="btn" data-bk="f">Dosya indir</button><button class="btn pri" data-bk="i">Koddan yükle</button><button class="btn" data-bk="x">Kapat</button></div><em>Otomatik yedek: ${autoBkInfo()}</em></div>`,o=>{
   o.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk,T=o.querySelector('#bkT');
    if(k==='c'){T.select();try{const p=navigator.clipboard.writeText(T.value);if(p&&p.catch)p.catch(()=>{try{document.execCommand('copy');}catch(x){}});}catch(e){document.execCommand('copy');}msg('Kopyalandı');}
-   if(k==='f'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([T.value],{type:'text/plain'}));a.download='kul-mahzeni-yedek-'+new Date().toISOString().slice(0,10)+'.txt';a.click();}
-   if(k==='i'){try{const d=JSON.parse(decodeURIComponent(escape(atob(T.value.trim()))));if(!d||typeof d!=='object'||!d.v)throw 0;slotRestore(d);msg('Yedek yüklendi · yeniden başlatılıyor');setTimeout(()=>location.reload(),900);}catch(e){msg('Kod geçersiz');sfx('ui_err');}}
+   if(k==='f')backupDownload31(T.value);
+   if(k==='i'){try{const d=JSON.parse(backupDecode31(T.value.trim()));if(!d||typeof d!=='object'||!d.v)throw 0;slotRestore(d);msg('Yedek yüklendi · yeniden başlatılıyor');setTimeout(()=>location.reload(),900);}catch(e){msg('Kod geçersiz');sfx('ui_err');}}
    if(k==='x')modalClose();});});}
-function slotDump(){const o={v:1,t:Date.now(),k:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^km|kul|mahzen/i.test(k)&&!/^km_bk/.test(k))o.k[k]=localStorage.getItem(k);}return o;}
+function slotDump(){const o={v:1,t:Date.now(),k:{}},add=k=>{if(/^km|kul|mahzen/i.test(k)&&!/^km_bk/.test(k))o.k[k]=localStorage.getItem(k);};
+ // The protected Storage facade resolves a physical scope on each key/length
+ // read. One fresh ordered key snapshot removes the quadratic backup scan.
+ if(typeof window.__kmScopedStorageKeys145==='function'){for(const k of window.__kmScopedStorageKeys145())add(k);}
+ else for(let i=0;i<localStorage.length;i++)add(localStorage.key(i));return o;
+}
 function slotRestore(d){for(const k in d.k)try{localStorage.setItem(k,d.k[k]);}catch(e){}}
 function autoBkInfo(){try{const t=+localStorage.getItem('km_bk_t');return t?new Date(t).toLocaleString('tr-TR'):'henüz yok';}catch(e){return'—';}}
 /* her 5 dk otomatik yedek (son 3) */

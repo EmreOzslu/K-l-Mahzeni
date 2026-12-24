@@ -6,20 +6,69 @@ const cartDirs854=[[1,0],[-1,0],[0,1],[0,-1]];
 const cartT854=(tr,en)=>typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;
 function cartCell854(z,x,y){return x>=0&&x<z.W&&y>=0&&y<z.H&&!!z.seen[y*z.W+x]&&z.grid[y*z.W+x]===0;}
 function cartPoint854(z,k){return{x:k%z.W+.5,z:Math.floor(k/z.W)+.5};}
+/* Town's native 149 prop pass pushes the player out of live circles,
+   independent of the wall grid. Route against the same circles, plus the
+   native click mover's waypoint acceptance margin (.32 m; .04 spare).
+   This is a fresh read-only graph snapshot; hidden/off props are excluded,
+   actors retain their moving native collision and no grid/fog is written. */
+function cartTownProps854(z){
+ if(z?.kind!=='town'||!z.col10?.length||typeof liveCol149!=='function'||typeof NC149==='undefined')return null;
+ const props=[],W=z.W,H=z.H,mask=new Uint8Array(W*H),pad=NC149.pr*.85+.36;
+ for(const c of z.col10){
+  if(!c||!liveCol149(z,c)||!Number.isFinite(c.x)||!Number.isFinite(c.z)||!Number.isFinite(c.r)||c.r<=0)continue;
+  const r=c.r+pad,r2=r*r;props.push({x:c.x,z:c.z,r,r2});
+  // Centre bit 16; four outgoing edge bits follow cartDirs854.
+  // Mark only this circle's small footprint, not every cell x every prop.
+  const lx=Math.max(0,Math.floor(c.x-r-1)),hx=Math.min(W-1,Math.ceil(c.x+r+1)),ly=Math.max(0,Math.floor(c.z-r-1)),hy=Math.min(H-1,Math.ceil(c.z+r+1));
+  for(let y=ly;y<=hy;y++)for(let x=lx;x<=hx;x++){
+   const k=y*W+x,dx=x+.5-c.x,dz=y+.5-c.z,dx2=dx*dx,dz2=dz*dz;
+   if(dx2+dz2<r2)mask[k]|=16;
+   if(x+1<W){const d=Math.max(0,Math.abs(x+1-c.x)-.5);if(d*d+dz2<r2){mask[k]|=1;mask[k+1]|=2;}}
+   if(y+1<H){const d=Math.max(0,Math.abs(y+1-c.z)-.5);if(dx2+d*d<r2){mask[k]|=4;mask[k+W]|=8;}}
+  }
+ }
+ return props.length?{props,mask}:null;
+}
+function cartPropLine854(town,ax,az,bx,bz,escape){
+ if(!town)return true;
+ const dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz,x0=Math.min(ax,bx),x1=Math.max(ax,bx),z0=Math.min(az,bz),z1=Math.max(az,bz);
+ for(const c of town.props){
+  if(c.x+c.r<x0||c.x-c.r>x1||c.z+c.r<z0||c.z-c.r>z1)continue;
+  const sx=ax-c.x,sz=az-c.z,inside=sx*sx+sz*sz<c.r2;
+  // Standing close to a prop is legal. Allow the first step out of its
+  // clearance band only when moving monotonically away to a safe endpoint.
+  if(inside&&escape){
+   const ex=bx-c.x,ez=bz-c.z;
+   if(sx*dx+sz*dz<0||ex*ex+ez*ez<c.r2)return false;
+   continue;
+  }
+  const t=l2?Math.max(0,Math.min(1,-(sx*dx+sz*dz)/l2)):0,x=sx+t*dx,y=sz+t*dz;
+  if(x*x+y*y<c.r2)return false;
+ }
+ return true;
+}
 /* Four-connected surveyed cells only; never query unknown tiles for a route. */
 function cartGraph854(z,x,y){
  if(!z?.grid||!z.seen||!Number.isFinite(x+y)||!cartCell854(z,Math.floor(x),Math.floor(y)))return null;
- const n=z.W*z.H,st=Math.floor(y)*z.W+Math.floor(x),prev=new Int32Array(n),d=new Int32Array(n),q=new Int32Array(n);
+ const n=z.W*z.H,st=Math.floor(y)*z.W+Math.floor(x),prev=new Int32Array(n),d=new Int32Array(n),q=new Int32Array(n),town=cartTownProps854(z);
  prev.fill(-1);d.fill(-1);d[st]=0;let h=0,t=1;q[0]=st;
  while(h<t){const k=q[h++],cx=k%z.W,cy=Math.floor(k/z.W);
-  for(const [dx,dy] of cartDirs854){const tx=cx+dx,ty=cy+dy;if(!cartCell854(z,tx,ty))continue;const j=ty*z.W+tx;
-   if(d[j]!==-1)continue;d[j]=d[k]+1;prev[j]=k;q[t++]=j;}
+  for(let dir=0;dir<cartDirs854.length;dir++){const [dx,dy]=cartDirs854[dir],tx=cx+dx,ty=cy+dy;if(!cartCell854(z,tx,ty))continue;const j=ty*z.W+tx;
+   if(d[j]!==-1)continue;
+   if(town){
+    if(town.mask[j]&16)continue;
+    if(k===st){if(!cartLine854(z,x,y,tx+.5,ty+.5,town,true))continue;}
+    else if(town.mask[k]&(1<<dir))continue;
+   }
+   d[j]=d[k]+1;prev[j]=k;q[t++]=j;}
  }
- return{zone:z,st,d,prev,x,y};
+ return{zone:z,st,d,prev,x,y,town};
 }
 /* Same quarter-unit spacing and clearance as native walkLine; each corner must
-   also be surveyed. Collinear simplification never shortcuts through fog. */
-function cartLine854(z,ax,az,bx,bz){
+   also be surveyed. Collinear simplification never shortcuts through fog.
+   Props use continuous closest-point checks, not sample gaps. */
+function cartLine854(z,ax,az,bx,bz,town=null,escape=false){
+ if(!cartPropLine854(town,ax,az,bx,bz,escape))return false;
  const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,bz-az)/.25));
  for(let i=0;i<=n;i++){const x=ax+(bx-ax)*i/n,y=az+(bz-az)*i/n;
   for(const dx of [-.3,.3])for(const dy of [-.3,.3])if(!cartCell854(z,Math.floor(x+dx),Math.floor(y+dy)))return false;}
@@ -27,14 +76,16 @@ function cartLine854(z,ax,az,bx,bz){
 }
 function cartRoute854(g,k,x=g?.x,y=g?.y){
  if(!g||!Number.isInteger(k)||g.d[k]==null||g.d[k]<0)return null;
- const z=g.zone,chain=[k];while(chain[chain.length-1]!==g.st){const j=g.prev[chain[chain.length-1]];if(j<0)return null;chain.push(j);}
- chain.reverse();const out=[],pts=chain.map(c=>cartPoint854(z,c));let ax=x,az=y,i=0,distance=0;
+ const z=g.zone,chain=[k],town=g.town;while(chain[chain.length-1]!==g.st){const j=g.prev[chain[chain.length-1]];if(j<0)return null;chain.push(j);}
+ chain.reverse();const out=[],pts=chain.map(c=>cartPoint854(z,c));let ax=x,az=y,i=town&&pts.length>1?1:0,distance=0,first=true;
+ if(town&&k===g.st&&(town.mask[k]&16))return {points:[],distance:0,end:{x,z:y},key:k};
  // Start within the actual player tile, not at a fictitious tile centre.
+ // The first town edge was already validated from the real position.
  while(i<pts.length){let j=i;
-  if(!cartLine854(z,ax,az,pts[i].x,pts[i].z))return null;
+  if(!cartLine854(z,ax,az,pts[i].x,pts[i].z,town,first))return null;
   // Check bounded longer segments to keep a large surveyed floor responsive.
-  for(let e=i+1;e<Math.min(pts.length,i+24);e++){if(!cartLine854(z,ax,az,pts[e].x,pts[e].z))break;j=e;}
-  const p=pts[j],d=Math.hypot(p.x-ax,p.z-az);if(d>.02){out.push(p);distance+=d;}ax=p.x;az=p.z;i=j+1;
+  for(let e=i+1;e<Math.min(pts.length,i+24);e++){if(!cartLine854(z,ax,az,pts[e].x,pts[e].z,town,first))break;j=e;}
+  const p=pts[j],d=Math.hypot(p.x-ax,p.z-az);if(d>.02){out.push(p);distance+=d;}ax=p.x;az=p.z;i=j+1;first=false;
  }
  return{points:out,distance,end:cartPoint854(z,k),key:k};
 }

@@ -60,8 +60,10 @@ function validSnapshot(old,next){
  }
  return true;
 }
+// The PUT path already validated the envelope with validSnapshot; creation
+// can only reach this check when the prior slot is absent or a tombstone.
 function freshCharacter(next){
- return validSnapshot(null,next)&&['sovalye','cadi','avci','rahip'].includes(next.cls)&&
+ return ['sovalye','cadi','avci','rahip'].includes(next.cls)&&
   typeof next.name==='string'&&next.name.trim().length>=2&&next.name.length<=16&&
   Number.isSafeInteger(next.createdAt)&&next.createdAt>0&&next.lvl===1&&
   next.xp===0&&next.maxFloor===1&&Array.isArray(next.inv)&&Array.isArray(next.stash)&&record(next.eq);
@@ -69,12 +71,14 @@ function freshCharacter(next){
 export function validSeals(old,next){
  const keys=next.nineSeals??[];
  if(!Array.isArray(keys)||keys.length>250||keys.length&&(!Number.isSafeInteger(next.maxFloor)||next.maxFloor<2))return false;
+ const prior=old?.nineSeals||[];
+ // Early characters hold no seals. Do not construct an empty hash set, but
+ // keep the old prior-seal removal and malformed-array rejection.
+ if(!keys.length)return Array.isArray(prior)&&!prior.some(()=>true);
  const membership=new Set(keys);
  if(membership.size!==keys.length||keys.some(k=>typeof k!=='string'||!/^[1-9]\d{0,2}$/.test(k)||+k<2||+k>250||+k>Number(next.maxFloor||0)))return false;
- const prior=old?.nineSeals||[];
  if(!Array.isArray(prior)||prior.some(k=>!membership.has(k)))return false;
  // One inventory object can only represent one reward in a snapshot.
- if(!keys.length)return true;
  if(!Array.isArray(next.inv)||!Array.isArray(next.stash))return false;
  const seen=new Set();let prefix;
  // Keep the same ordered validation, without copying every inventory object.

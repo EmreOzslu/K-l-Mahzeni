@@ -67,8 +67,8 @@ const ISARET956=(()=>{
   if(S.c!==c||S.mesh.parent!==c){
    /* Damga duvarın doğal düzleminde, çatlağın ön yüzüne 3 cm çıkık. */
    c.add(S.mesh);S.mesh.position.set(0,0,-.035);S.mesh.rotation.set(0,0,0);S.mesh.scale.set(1,1,1);S.c=c;S.it=o.it;S.ground=groundOn(Z,c);
-  }
-  if(!S.ground)S.ground=groundOn(Z,c);S.mesh.visible=true;S.shown=true;
+  }else if(!S.ground)S.ground=groundOn(Z,c);
+  S.mesh.visible=true;S.shown=true;
  }
  if(!off){XTICK.push(tick);ON.add('preFloor',clear,0,'gizem956-temiz');ON.add('die',clear,0,'gizem956-olum');}
  return {S,seen,eligible,geometry,tick,clear};

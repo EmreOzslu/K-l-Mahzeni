@@ -278,10 +278,15 @@ if(typeof placeGLB==='function'){const _pg=placeGLB;placeGLB=function(g,name){if
  const _lg=loadGLB;loadGLB=function(name){const a=VK72.over['glb:'+name];if(a&&a.mesh){const e=vkGlbEnt72(a);GLBW[name]=e;return Promise.resolve(e);}return _lg.apply(this,arguments);};}
 /* ayrı sayfadaki atölyeden "Oyunda dene": ?vkdene=<kimlik> → karaktere girilince eline verilir (silah) ya da bildirilir */
 (function(){const m=/[?&]vkdene=([a-z0-9_]+)/.exec(location.search);if(!m||typeof KM_EDITOR!=='undefined')return;const id=m[1];
- const iv=setInterval(()=>{try{if(MODE!=='play'||!P||!P.rig||!VK72.by[id])return;clearInterval(iv);const a=VK72.by[id];
+ let iv=null,limit=null,away=false,ended=false;const deadline=performance.now()+900000;
+ function stopPoll(){if(iv!==null){clearInterval(iv);iv=null;}}
+ function finish(){ended=true;stopPoll();if(limit!==null){clearTimeout(limit);limit=null;}document.removeEventListener('visibilitychange',sync);removeEventListener('pagehide',leave);removeEventListener('pageshow',show);}
+ function tick(){try{if(MODE!=='play'||!P||!P.rig||!VK72.by[id])return;finish();const a=VK72.by[id];
   if(a.meta&&a.meta.yerine)msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' oyunda <b>'+a.meta.yerine+'</b> yerine geçti (yeni oluşan nesnelerde; kat değiştir)');
-  else if(a.tur==='silah'){vkTry72(a);msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' elinde (deneme)');}else msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' denemede'+(a.tur==='dekor'?': zindan odalarında çıkar':''));}catch(e){}},1000);
- setTimeout(()=>clearInterval(iv),900000);})();
+  else if(a.tur==='silah'){vkTry72(a);msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' elinde (deneme)');}else msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' denemede'+(a.tur==='dekor'?': zindan odalarında çıkar':''));}catch(e){}}
+ function sync(){if(ended)return;if(performance.now()>deadline){finish();return;}if(away||document.hidden)stopPoll();else if(iv===null)iv=setInterval(tick,1000);}
+ function leave(){away=true;sync();}function show(){away=false;sync();}
+ document.addEventListener('visibilitychange',sync);addEventListener('pagehide',leave);addEventListener('pageshow',show);sync();limit=setTimeout(finish,900000);})();
 /* ================= karakterler: düşman, boss, NPC, kasabalı (prosedürel rig) ================= */
 const RIGF72=['rig','col','skin','eye','hood','cloak','helm','helmS','helmE','pads','padsBig','gloves','boots','beltC','amulet','horns','crown','bloat','tusks','antlers','mane','long','pose','bow','wpn'];
 function rigKey72(o){if(VK72.rigCtx)return VK72.rigCtx;if(!o||o.hero||o.cls||!o.rig)return null;let k='';for(const f of RIGF72)if(o[f]!=null&&o[f]!==false)k+=f+'='+o[f]+';';let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return 'rig:'+(h>>>0).toString(36);}

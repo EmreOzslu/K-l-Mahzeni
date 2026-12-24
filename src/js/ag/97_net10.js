@@ -13,8 +13,8 @@ snapAt=function(r){const b=r.buf;if(!b||!b.length)return null;const T=performanc
  /* paket gecikti: en fazla 90 ms hız tabanlı öngörü */
  const L=b[b.length-1],P2=b[b.length-2];if(!P2)return L;const ex=Math.min(.09,(T-L.t)/1000),dt=Math.max(.001,(L.t-P2.t)/1000);return{x:L.x+(L.x-P2.x)/dt*ex,z:L.z+(L.z-P2.z)/dt*ex,f:L.f};};
 /* --- P2P: 'disconnected' çoğu zaman geçicidir → 4 sn sabret (bu sürede röleden gönder); kopunca oda sahibi arka planda yeniden dener --- */
-p2pWire=function(p,pc){clearTimeout(p.dcT10);p.dcT10=null;p.pc=pc;const drop=()=>{if(p.pc!==pc)return;clearTimeout(p.dcT10);p.dcT10=null;p.p2p=false;p.rel=null;p.st=null;p.pc=null;try{pc.close();}catch(e){}p.p2pF10=(p.p2pF10||0)+1;try{renderPanelIf('net');}catch(e){}};
- pc.onconnectionstatechange=()=>{if(p.pc!==pc)return;const s=pc.connectionState;clearTimeout(p.dcT10);p.dcT10=null;
+p2pWire=function(p,pc){clearTimeout(p.dcT10);p.dcT10=null;p.pc=pc;const current=()=>p.pc===pc&&NET.on&&NET.peers.includes(p);const drop=()=>{if(!current())return;clearTimeout(p.dcT10);p.dcT10=null;p.p2p=false;p.rel=null;p.st=null;p.pc=null;try{pc.close();}catch(e){}p.p2pF10=(p.p2pF10||0)+1;try{renderPanelIf('net');}catch(e){}};
+ pc.onconnectionstatechange=()=>{if(!current())return;const s=pc.connectionState;clearTimeout(p.dcT10);p.dcT10=null;
   if(s==='connected'){p.p2p=true;p.p2pF10=0;renderPanelIf('net');}
   else if(s==='disconnected'){p.dcT10=setTimeout(()=>{if(pc.connectionState!=='connected')drop();},4000);}
   else if(s==='failed'||s==='closed')drop();};};

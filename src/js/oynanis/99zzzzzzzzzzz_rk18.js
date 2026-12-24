@@ -118,10 +118,11 @@ function remRing18(r){const d=remDp18(r);if(!d||!r.ring18||r.ring18.userData.c==
 /* ---- (10) duyuru alımı: oda sahibi diğerlerine aktarır ---- */
 {const _nr=netRecv;netRecv=function(p,m){if(m&&m.k==='dp18'){try{if(NET.host)bcast(m,false,p);if(m.i!==NET.pid){msg(`<b style="color:${/^#[0-9a-f]{6}$/i.test(m.c||'')?m.c:'#ffd070'}">${esc(String(m.em||'◆').slice(0,2))} ${esc(m.n||'Oyuncu')}</b> yeni derinlik rekoru: <b>${(+m.s)|0} DP</b> · ${(+m.f)|0}. kat`);try{sfx('ui_tab');}catch(e){}}}catch(e){}return;}return _nr.apply(this,arguments);};}
 /* ---- (8)(9) parti çerçeveleri: yeniden kurulduğu anda süsle ---- */
-{const _pf=partyFrames;partyFrames=function(dt){const out=_pf.apply(this,arguments);try{if(PF_T!==.25)return out;const el=document.getElementById('pfrm');if(!el||el.classList.contains('hide'))return out;
-  const rs=Object.values(NET.remote).slice(0,3),kids=el.children;let mx=all18(),who=-1;rs.forEach((r,i)=>{const d=remDp18(r);if(d&&d.a>mx){mx=d.a;who=i;}});
-  rs.forEach((r,i)=>{const d=remDp18(r),k=kids[i];if(!d||!k)return;const b=k.querySelector('.pfi');if(!b)return;
-   b.insertAdjacentHTML('beforeend',`<small class="d18" style="color:${d.col}"><i>${d.em}</i> ${esc(d.ti)}<span class="dp18">${d.b} DP</span>${i===who?' · <b style="color:#ffd070">⬇ En Derin</b>':''}</small>`);});}catch(e){}return out;};}
+{const _pf=partyFrames,rankHtml=new WeakMap();partyFrames=function(dt){const out=_pf.apply(this,arguments);try{if(PF_T!==.25)return out;const el=document.getElementById('pfrm');if(!el||el.classList.contains('hide'))return out;
+  const ds=[],kids=el.children;let mx=all18(),who=-1;for(const k in NET.remote){if(!Object.prototype.hasOwnProperty.call(NET.remote,k))continue;if(ds.length===3)break;const d=remDp18(NET.remote[k]),i=ds.length;ds.push(d);if(d&&d.a>mx){mx=d.a;who=i;}}
+  ds.forEach((d,i)=>{const k=kids[i];if(!k)return;const b=k.querySelector('.pfi');if(!b)return;
+   const h=d?`<small class="d18" style="color:${d.col}"><i>${d.em}</i> ${esc(d.ti)}<span class="dp18">${d.b} DP</span>${i===who?' · <b style="color:#ffd070">⬇ En Derin</b>':''}</small>`:'';
+   if(rankHtml.get(b)===h)return;const old=b.querySelector('.d18');if(old)old.remove();if(h)b.insertAdjacentHTML('beforeend',h);rankHtml.set(b,h);});}catch(e){}return out;};}
 /* ---- (18) paylaşım ---- */
 function share18(){const D=dpX17();const t=`Ashbelow · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
  const ok=()=>msg('Derinlik kartı panoya kopyalandı');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>msg(esc(t).replace(/\n/g,'<br>')));return;}}catch(e){}msg(esc(t).replace(/\n/g,'<br>'));}

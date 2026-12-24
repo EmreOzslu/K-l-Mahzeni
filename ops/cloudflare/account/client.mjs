@@ -8,22 +8,25 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  };
  const user=await request('/api/account'), snapshots=new Map();
  if(typeof user.accountId!=='string')throw new Error('Account unavailable');
- const pocket=(slot)=>'km-cf-v1:'+encodeURIComponent(user.accountId)+':'+slot;
+ // Lazy so a malformed account string still fails at the original guarded
+ // storage operation, not while constructing the authenticated transport.
+ let encodedAccount;const scopedAccount=()=>encodedAccount??=encodeURIComponent(user.accountId);
+ const pocket=(slot)=>'km-cf-v1:'+scopedAccount()+':'+slot;
  async function checkUser(){const now=await request('/api/account');if(now.accountId!==user.accountId)throw Object.assign(new Error('Account changed; switch from the title screen'),{status:409});}
  // Use the same compare-and-swap endpoint on final unload. Never replay a
  // local draft into a newly loaded revision, account or restored bfcache tab.
  const game=globalThis.window?.__kmCloudSaveGame;
  // Only retry a final authenticated PUT against its original server revision.
  // No legacy imports, no inventory merging and no replay over a newer slot.
- const outbox=slot=>'ash-final-put:'+encodeURIComponent(user.accountId)+':'+slot;
+ const outbox=slot=>'ash-final-put:'+scopedAccount()+':'+slot;
  const readPending=slot=>{try{return storage.getItem(outbox(slot));}catch{return null;}};
  function clearPending(slot,raw){
   try{if(raw&&readPending(slot)===raw)storage.removeItem(outbox(slot));}catch{}
  }
  function sameHero(a,b){
   try{
-   const x=JSON.parse(a),y=JSON.parse(b);
-   return !!x.createdAt&&x.createdAt===y.createdAt&&x.cls===y.cls&&x.name===y.name;
+   const x=JSON.parse(a);if(!x?.createdAt)return false;
+   const y=JSON.parse(b);return x.createdAt===y.createdAt&&x.cls===y.cls&&x.name===y.name;
   }catch{return false;}
  }
  const send=(slot,body,keepalive=false)=>request('/api/saves/'+slot,{

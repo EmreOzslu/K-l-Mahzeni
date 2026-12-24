@@ -64,7 +64,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  const statusLine=make('div','min-height:16px;color:#d6c6a9'),results=make('div');
  statusLine.setAttribute('role','status');statusLine.setAttribute('aria-live','polite');
  list.append(header,desc,controls,statusLine,results);ui.append(list);document.body.append(ui);
- let drawn='',uiFrame=0,compactSocial=null,paintedState=null;
+ let drawn='',uiFrame=0,compactSocial=null,paintedState=null,rosterRev=0,view=null;
  const setText=(e,v)=>{if(e.textContent!==v)e.textContent=v;};
  const setAria=(e,v)=>{if(e.getAttribute('aria-label')!==v)e.setAttribute('aria-label',v);};
  const shouldCompact=()=>MODE==='play'&&!!P&&Z?.kind==='dungeon'&&(typeof SET==='undefined'||SET.detailedHUDAsh!==true)&&!cinematic();
@@ -84,8 +84,16 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   const online=live?'1':'0';
   if(paintedState!==state){dot.style.backgroundColor=live?'#6ed58b':state==='offline'?'#cb8870':'#a69c88';dot.style.boxShadow=live?'0 0 6px #6ed58b66':'none';dot.dataset.online=online;paintedState=state;}
   if(list.hidden)return;
-  const counts={town:0,instance:0,menu:0},self=MODE==='play'&&P?(town()?'town':'instance'):'menu';
-  counts[self]++;for(const r of roster.values())counts[r.zone]++;
+  const self=MODE==='play'&&P?(town()?'town':'instance'):'menu',myName=self==='menu'?'':P?.name||'',myCls=P?.cls,myLvl=P?.lvl,lang=tr('tr','en');
+  /* Cache only the derived open-list view. Membership, poses and transport
+     remain authoritative in roster; locale and own row invalidate eagerly. */
+  if(!view||view.rev!==rosterRev||view.size!==roster.size||view.self!==self||view.n!==myName||view.c!==myCls||view.l!==myLvl||view.lang!==lang||view.state!==state||view.mode!==MODE){
+   const counts={town:0,instance:0,menu:0};counts[self]++;
+   for(const r of roster.values())counts[r.zone]++;
+   view={rev:rosterRev,size:roster.size,self,n:myName,c:myCls,l:myLvl,lang,state,mode:MODE,counts,q:null,choice:null};
+  }
+  if(view.q===''&&!query.value.trim()&&view.choice===scope.value)return;
+  const counts=view.counts;
   setText(header,'Brorest · '+status);
   setText(desc,tr('Kasaba ortak. Mahzenler parti kurana kadar özeldir.','Town is shared. Dungeons stay private until you join a party.'));
   const place=tr('Oyuncu veya sınıf ara','Find a player or class');if(query.placeholder!==place)query.placeholder=place;setAria(query,place);
@@ -93,8 +101,8 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   for(const o of scope.options)if(o!==any)setText(o,tr(...zones[o.value])+(live?' · '+counts[o.value]:''));
   setText(party,tr('Parti','Party'));if(party.disabled!==(MODE!=='play'))party.disabled=MODE!=='play';
   const q=fold(query.value.trim()), choice=scope.value;
-  const myName=self==='menu'?'':P?.name||'';
-  const rows=live?[{n:myName,c:P?.cls,l:P?.lvl,zone:self,me:true},...roster.values()]
+  view.q=q;view.choice=choice;
+  const rows=live?[{n:myName,c:myCls,l:myLvl,zone:self,me:true},...roster.values()]
    .filter(r=>(choice==='all'||choice===r.zone)&&(!q||fold((r.n||'')+' '+classLabel(r.c)+' '+(r.me?tr('Sen','You'):'')).includes(q)))
    .sort((a,b)=>rank[a.zone]-rank[b.zone]||Number(!!b.me)-Number(!!a.me)||(a.n||'').localeCompare(b.n||'','tr')):[];
   const note=!live?tr('Durum doğrulanana kadar oyuncu listesi gösterilmez.','Roster appears after the connection is verified.'):
@@ -129,7 +137,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   if(!q||!ident(q.i)||q.i===myId||!validZone(q.zone))return false;
   const n=typeof q.n==='string'?q.n.slice(0,64):'',c=typeof q.c==='string'&&Object.hasOwn(CLASSES,q.c)?q.c:'',l=Number.isInteger(q.l)&&q.l>=1&&q.l<=999?q.l:null;
   const prior=roster.get(q.i);if(prior&&prior.n===n&&prior.c===c&&prior.l===l&&prior.zone===q.zone)return false;
-  roster.set(q.i,{i:q.i,n,c,l,zone:q.zone});
+  roster.set(q.i,{i:q.i,n,c,l,zone:q.zone});rosterRev++;
   if(q.zone!=='town')remove(q.i);return true;
  }
  function usePose(q){
@@ -158,14 +166,14 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
    }
    heard=performance.now();myId=m.i;connected=true;ghostUntil=0;delay=800;next=0;
    const keep=new Set();for(const q of m.rows)if(q&&ident(q.i)&&q.i!==myId&&validZone(q.zone))keep.add(q.i);
-   for(const k of roster.keys())if(!keep.has(k)){roster.delete(k);remove(k);}
+   for(const k of roster.keys())if(!keep.has(k)){roster.delete(k);rosterRev++;remove(k);}
    for(const q of m.rows)setRow(q);
    for(const q of m.poses)if(q&&roster.get(q.i)?.zone==='town')usePose(q);
    queueDraw();
   }else if(source===socket&&(m.k==='pose'||m.k==='person')&&m.q&&ident(m.q.i)&&validZone(m.q.zone)){
    heard=performance.now();if(setRow(m.q))queueDraw();if(m.k==='pose')usePose(m.q);
   }else if(source===socket&&m.k==='gone'&&ident(m.i)){
-   heard=performance.now();if(roster.delete(m.i)){remove(m.i);queueDraw();}
+   heard=performance.now();if(roster.delete(m.i)){rosterRev++;remove(m.i);queueDraw();}
   }
  }
  function clear(){
@@ -212,7 +220,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
    Object.assign(state,{release,x:round(P.x),z:round(P.z),f:round(face(P.rig?.yaw?.rotation.y??P.face)),y:round(Math.max(0,P.rig?.root.position.y||0)),
     a:P.act,as:P.actStamp||0,t:P.act?Math.min(1,Math.max(0,(P.actT||0)/(P.actDur||1))):0,d:P.actDur||.45,h:Math.min(1,Math.max(0,P.hp/(ST.maxHp||1))),
     ro:P.roll>0?Math.max(0,Math.min(1,1-P.roll/.34)):0,w:P.whirl?1:0,dead:P.dead?1:0,va:v?v.n+'|'+round(v.d)+'|'+(P.rig.vAs||0):'',
-    lk:netLook(),gear:['armor','helm','gloves','boots','weapon','belt','amulet'].reduce((n,k,i)=>n+(P.eq?.[k]?1<<i:0),0)+(P.eq?.armor?.il===1&&P.eq.armor.rar===0?128:0)});
+    lk:netLook(),gear:(P.eq?.armor?1:0)+(P.eq?.helm?2:0)+(P.eq?.gloves?4:0)+(P.eq?.boots?8:0)+(P.eq?.weapon?16:0)+(P.eq?.belt?32:0)+(P.eq?.amulet?64:0)+(P.eq?.armor?.il===1&&P.eq.armor.rar===0?128:0)});
   }
   if(state.zone==='town'){state.mt=AshSync.source(P,'town',false).mt;}
   const sig=JSON.stringify(state);

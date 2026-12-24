@@ -48,15 +48,20 @@ const KALINTI957=(()=>{
  const offsets=[[.96,0],[-.96,0],[0,.96],[0,-.96],[.73,.73],[-.73,.73],[.73,-.73],[-.73,-.73]];
  const ok=()=>!off&&SET.kalinti957!==false&&MODE==='play'&&P&&!P.dead&&Z?.kind==='dungeon'&&!LOW&&FGOV.lv<3&&!PANEL&&!BOON_OPEN;
  function anchor(z,p,it,los,block){
-  let best=null,score=-Infinity;
+  let bx=0,bz=0,score=-Infinity;
   for(const d of offsets){const x=it.x+d[0],y=it.z+d[1];
    if(!ISARET956.seen(z,x,y)||block(x,y,.24)||!los(p.x,p.z,x,y)||!los(x,y,it.x,it.z))continue;
-   if(z.inter.some(o=>o!==it&&!o.hidden&&!o.used&&Math.hypot(o.x-x,o.z-y)<.7))continue;
+   let occupied=false;for(const o of z.inter){
+    if(o===it||o.hidden||o.used)continue;
+    const dx=o.x-x,dz=o.z-y;
+    if(dx>-.7&&dx<.7&&dz>-.7&&dz<.7&&Math.hypot(dx,dz)<.7){occupied=true;break;}
+   }
+   if(occupied)continue;
    /* Yer, nesnenin yanında ve oyuncunun ayakları altında olmasın. */
    const dist=Math.hypot(p.x-x,p.z-y),s=Math.min(3,dist);
-   if(s>score){score=s;best={x,z:y};}
+   if(s>score){score=s;bx=x;bz=y;}
   }
-  return best;
+  return score>-Infinity?{x:bx,z:bz}:null;
  }
  function choose(z,p,los,block){
   let it=null,k=null,a=null,best=4.8;
@@ -101,14 +106,21 @@ const KALINTI957=(()=>{
  }
  function clear(){if(S.mark)S.mark.visible=false;if(S.card)S.card.visible=false;S.it=S.key=S.a=null;S.near=0;}
  function leave(){clear();if(S.mark?.parent)S.mark.parent.remove(S.mark);if(S.card?.parent)S.card.parent.remove(S.card);S.z=null;S.t=1;}
- function calm(z,p){return !p.act&&!p.roll&&!p.dead&&!(typeof HATIRA811!=='undefined'&&HATIRA811.S.t>=0)&&!z.enemies.some(e=>!e.dead&&!e.hidden&&!e.ally&&Math.hypot(e.x-p.x,e.z-p.z)<(e.aggro?9:5));}
+ function calm(z,p){
+  if(p.act||p.roll||p.dead||(typeof HATIRA811!=='undefined'&&HATIRA811.S.t>=0))return false;
+  for(const e of z.enemies){if(e.dead||e.hidden||e.ally)continue;
+   const r=e.aggro?9:5,dx=e.x-p.x,dz=e.z-p.z;
+   if(dx>-r&&dx<r&&dz>-r&&dz<r&&Math.hypot(dx,dz)<r)return false;
+  }
+  return true;
+ }
  function tick(dt){
   if(!ok()){if(S.it)clear();return;}
   if(S.z!==Z){leave();S.z=Z;}
   if(S.it?.used||S.it?.hidden||S.it?.g?.visible===false)clear();
   S.t+=dt;if(S.t<.15)return;const elapsed=Math.min(.2,S.t);S.t=0;
   let pick=null;
-  if(S.it&&Z.inter.includes(S.it)&&!S.it.used&&!S.it.hidden&&S.it.g.visible!==false&&Math.hypot(P.x-S.it.x,P.z-S.it.z)<5.1&&
+  if(S.it&&Z.inter.includes(S.it)&&!S.it.used&&!S.it.hidden&&S.it.g&&S.it.g.visible!==false&&Math.hypot(P.x-S.it.x,P.z-S.it.z)<5.1&&
    ISARET956.seen(Z,S.it.x,S.it.z)&&S.a&&ISARET956.seen(Z,S.a.x,S.a.z)&&losClear(P.x,P.z,S.it.x,S.it.z)&&losClear(P.x,P.z,S.a.x,S.a.z))
     pick={it:S.it,key:S.key,a:S.a};
   else pick=choose(Z,P,losClear,blocked);
