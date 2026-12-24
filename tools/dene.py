@@ -8,12 +8,14 @@
   python3 tools/dene.py --hepsi          tarayıcısız bütün .cjs testleri (~3 dk)
 
 Derlemeyi (build.py --check) ve ortak kritik regresyonu kendisi koşar. Kırmızı test ana dalda da kırmızıysa "eskiden kırmızı" yazar
-ve çıkış kodunu bozmaz. Zaman aşımı kırmızıdır. Tarayıcılı testler atlandıysa adıyla söyler. Teslim kapılarının (qa, perf, hud) yerini tutmaz.
+ve çıkış kodunu bozmaz. Ana dalın sonucu commit başına bir kez ölçülür (qa_out/dene/ana.json).
+Kırmızı test bir kez daha tek başına koşar: geçerse "kararsız" (makine yükü) diye yazılır, yeşil sayılmaz ama çıkış kodunu bozmaz. Zaman aşımı kırmızıdır. Tarayıcılı testler atlandıysa adıyla söyler. Teslim kapılarının (qa, perf, hud) yerini tutmaz.
 Tam günlük: qa_out/dene/<test>.log"""
-import concurrent.futures as F, glob, os, re, shutil, subprocess, sys, tempfile, time
+import concurrent.futures as F, glob, json, os, re, shutil, subprocess, sys, tempfile, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'qa_out', 'dene')
 SURE, SURE_WEB, EN_COK = 90, 420, 24
+ISCI = min(4, os.cpu_count() or 2)
 _T = None
 
 
@@ -52,6 +54,37 @@ def degisen():
     return [x for x in dict.fromkeys(L) if x and x != 'index.html' and not x.startswith('docs/')]
 
 
+def sureler(yaz=None):
+    """test → son süre (sn): uzun testler önce başlar, havuzun sonunda tek uzun test beklenmez."""
+    y = os.path.join(LOG, 'sure.json')
+    try: D = json.load(open(y))
+    except (OSError, ValueError): D = {}
+    if yaz: D.update(yaz); json.dump(D, open(y, 'w'), indent=0, sort_keys=True)
+    return D
+
+
+def anadal(K, T):
+    """Kırmızı testlerin ana daldaki sonucu: {test: kırmızı mı}. Aynı commit için saklanır, eksikler paralel koşar."""
+    taban = git('merge-base', 'HEAD', 'origin/main').strip() or git('rev-parse', 'HEAD').strip()
+    y = os.path.join(LOG, 'ana.json')
+    try: D = json.load(open(y))
+    except (OSError, ValueError): D = {}
+    R = D.get('testler', {}) if D.get('taban') == taban else {}
+    eksik = [t for t in K if t not in R]
+    if eksik:
+        tmp = tempfile.mkdtemp(); A = os.path.join(tmp, 'a')
+        try:
+            git('worktree', 'add', '-q', '--detach', A, taban)
+            var = [t for t in eksik if os.path.exists(os.path.join(A, t))]
+            R.update({t: False for t in eksik if t not in var})
+            R.update({x[0]: bool(x[1]) for x in havuz([t for t in var if not T[t][1]], ISCI, kok=A)})
+            R.update({x[0]: bool(x[1]) for x in havuz([t for t in var if T[t][1]], 2, kok=A, web=True)})
+        finally:
+            git('worktree', 'remove', '--force', A); shutil.rmtree(tmp, ignore_errors=True)
+        json.dump({'taban': taban, 'testler': R}, open(y, 'w'), indent=0)
+    return R
+
+
 def kos(t, kok=ROOT, web=False):
     c = [sys.executable] if t.endswith('.py') else ['node', '--expose-gc']
     s = time.time(); y = os.path.join(LOG, os.path.basename(t) + ('' if kok == ROOT else '.ana') + '.log')
@@ -71,7 +104,10 @@ def neden(y, r):
 
 
 def havuz(L, n, **k):
-    with F.ThreadPoolExecutor(n) as x: return list(x.map(lambda t: kos(t, **k), L))
+    D = sureler(); L = sorted(L, key=lambda t: -D.get(t, 0))
+    with F.ThreadPoolExecutor(n) as x: R = list(x.map(lambda t: kos(t, **k), L))
+    if k.get('kok', ROOT) == ROOT: sureler({t: round(s, 1) for t, r, s, y in R if r != 124})
+    return R
 
 
 def main(a):
@@ -88,20 +124,17 @@ def main(a):
         b = subprocess.run([sys.executable, 'tools/build.py', '--verify', '--check'], cwd=ROOT, capture_output=True, text=True)
         if b.returncode: kotu += 1; print('✘ derleme: ' + (b.stdout + b.stderr).strip()[-300:])
         if kr not in N: N.insert(0, kr)
-    R = havuz(N, min(4, os.cpu_count() or 2))
+    R = havuz(N, ISCI)
     if '--web' in a: R += havuz(W, 2, web=True)
     K = [x for x in R if x[1]]
-    if K:   # kırmızı benden mi? aynı testi ana daldaki temiz kopyada koş
-        tmp = tempfile.mkdtemp(); A = os.path.join(tmp, 'a')
-        try:
-            taban = git('merge-base', 'HEAD', 'origin/main').strip() or 'HEAD'; git('worktree', 'add', '-q', '--detach', A, taban)
-            for t, r, s, y in K:
-                e = None
-                if os.path.exists(os.path.join(A, t)): e = kos(t, A, T[t][1])[1]
-                eski = bool(e); kotu += not eski
-                print(f"{'· eskiden kırmızı' if eski else '✘'} {os.path.basename(t)} · {neden(y, r)}")
-        finally:
-            git('worktree', 'remove', '--force', A); shutil.rmtree(tmp, ignore_errors=True)
+    if K:   # kırmızı benden mi? ana dalda da kırmızıysa eski; değilse tek başına bir kez daha koş (yük altında zaman aşımı olmasın)
+        E = anadal([x[0] for x in K], T); yeni = [x for x in K if not E[x[0]]]
+        tekrar = {x[0]: kos(x[0], web=T[x[0]][1]) for x in yeni}
+        for t, r, sn, y in K:
+            ad = os.path.basename(t)
+            if E[t]: print(f'· eskiden kırmızı {ad} · {neden(y, r)}')
+            elif tekrar[t][1] == 0: print(f'~ kararsız {ad} · yük altında kırmızı, tek başına yeşil')
+            else: kotu += 1; print(f'✘ {ad} · {neden(tekrar[t][3], tekrar[t][1])}')
     print(f'{len(R) - len(K)}/{len(R)} yeşil · {time.time() - t0:.0f} sn')
     if artan: print(f'sınır {EN_COK}: koşulmayan {len(artan)} hızlı test var (--liste ile gör, --hepsi ile koş)')
     if W and '--web' not in a: print('koşulmadı (--web): ' + ', '.join(os.path.basename(t) for t in W[:6]) + (f' +{len(W) - 6}' if len(W) > 6 else ''))

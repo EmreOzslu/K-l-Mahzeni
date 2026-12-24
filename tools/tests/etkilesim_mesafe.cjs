@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'),vm=require('node:vm');
-function nearest(file){const src=fs.readFileSync(file,'utf8'),start=src.indexOf('function nearestInter(){'),end=src.indexOf('\n',start);
+function nearest(file){const src=fs.readFileSync(file,'utf8'),start=src.indexOf('function nearestInter(){'),end=src.indexOf('\n}',start)+2;
  let calls=0;const env={Z:null,P:null,dist:(a,b,c,d)=>{calls++;return Math.hypot(a-c,b-d);}};
  return {get calls(){return calls;},run(P,L){env.P=P;env.Z={inter:L};return vm.runInNewContext(src.slice(start,end)+';nearestInter()',env);}};
 }

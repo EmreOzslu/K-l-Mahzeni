@@ -20,6 +20,7 @@ Bütçe (docs/fikir/BEDEN_ANAYASA.md) aşılırsa satır kırmızıdır.
 Gerekenler: playwright, /opt/pw-browsers/chromium-*. Yazılım çizicide yavaştır (~3-5 dk).
 """
 import asyncio, functools, glob, http.server, json, os, socketserver, sys, threading
+from lib import oyun
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(ROOT, 'tools', 'beden_taban.json')
@@ -63,21 +64,7 @@ async def olc():
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-        await pg.goto(f'http://127.0.0.1:{port}/index.html')
-        await pg.wait_for_timeout(4000)
-        ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
-        clean = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-        await ev(clean)
-        await pg.evaluate("()=>document.querySelector('#bNew').click()")
-        await pg.wait_for_timeout(1500)
-        await pg.wait_for_selector('#cName', state='visible', timeout=120000)
-        await pg.fill('#cName', 'Beden')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()")
-        await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
-        await pg.wait_for_timeout(6000)
-        await ev(clean)
-        await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()")  # açılış sineması kahramanı ata/tekneye bindirir
-        await pg.wait_for_timeout(1500)
+        ev = await oyun.gir(pg, f'http://127.0.0.1:{port}/index.html', ad='Beden', ciz=False); clean = oyun.TEMIZ
         await ev(MEAS)
         rows = []
         town = await ev("""(()=>{const R=[];R.push(['kahraman','kahraman ('+P.cls+')',BD6(P.rig.root)]);
@@ -93,9 +80,7 @@ async def olc():
             await pg.wait_for_timeout(300)
             rows.append(await ev(f"(()=>['kahraman','kahraman ({c})',BD6(P.rig.root)])()"))
         await ev(f"(()=>{{P.cls='{c0}';buildPlayerRig();return 1}})()")
-        await ev("(()=>{enterFloor(2,55);return 1})()")
-        await pg.wait_for_timeout(5000)
-        await ev(clean)
+        await oyun.kat(pg, 2, 55)
         await ev(MEAS)
         types = await ev("(()=>[Object.keys(ENEMY).filter(k=>!/^(dummy|pvpd)/.test(k)),Object.keys(BOSS)])()")
         batches = [('dusman', t, False) for t in types[0]] + [('patron', t, True) for t in types[1]]

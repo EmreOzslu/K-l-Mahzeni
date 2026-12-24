@@ -5,14 +5,16 @@ Durumlar: kasaba HUD'u, zindan HUD'u, açık paneller (inv, set, skills, pas). P
 Görünümler: android-yatay, dikey-mobil, ipad-yatay, masaustu.  Kullanım: python3 tools/tik.py [görünüm]
 Çıktı: engellenen tuş · üstüne binen eleman. Çıkış kodu: engellenen tuş varsa 1."""
 import asyncio, functools, http.server, os, socketserver, sys, threading, glob, json
+from lib import oyun
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
+s=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
 UA='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
 UAI='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-VIEWS=[('android-yatay',851,393,True,UA),('dikey-mobil',393,851,True,UA),('ipad-yatay',1180,820,True,UAI),('masaustu',1366,768,False,None)]
+# telefon dikeyi yok: 87_portrait.js oyunu orada kapatır, hud.py çevirme kartını denetler
+VIEWS=[('android-yatay',851,393,True,UA),('ipad-yatay',1180,820,True,UAI),('masaustu',1366,768,False,None)]
 ONLY=sys.argv[1] if len(sys.argv)>1 else ''
 PROBE=r"""(scope)=>{
 const W=innerWidth,H=innerHeight;
@@ -41,20 +43,14 @@ async def main():
             ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob,user_agent=ua)
             pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:160]))
             await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-            await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(3500)
-            ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
-            clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#soft64,#hi64').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-            await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1200)
-            await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-            await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(4500); await ev(clean)
-            await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1800); await ev(clean)
+            ev=await oyun.gir(pg,f'http://127.0.0.1:{s.server_address[1]}/index.html',ciz=False)
             res={};cnt={};small={}
             async def probe(tag,scope=None):
                 await pg.wait_for_timeout(700); r=await pg.evaluate(PROBE,scope); res[tag]=r['bad']; cnt[tag]=r['n']; small[tag]=r['small']
             await probe('kasaba')
             for k in ('inv','set','skills','pas'):
                 await ev(f"(()=>{{try{{openPanel('{k}')}}catch(e){{}}return 1}})()"); await probe('panel:'+k,'#panel'); await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
-            await ev("(()=>{enterFloor(1,11);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean)
+            await oyun.kat(pg,1,11)
             await probe('zindan')
             n=sum(len(v) for v in res.values()); bad+=n
             print(f"{'✔' if not n else '✘'} {nm:14s} engellenen tuş {n}" + (f" · sayfa hatası {len(errs)}" if errs else ''))

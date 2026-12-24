@@ -14,6 +14,7 @@ Kullanım:
   python3 tools/senaryo.py --ornek    şimdiki sürümden örnek kayıt üret → tools/tests/kayit/ornek_<KMVER>.json
 Süre ≈ 1–2 dk (yazılım çizici)."""
 import asyncio, functools, glob, http.server, json, os, socketserver, sys, threading
+from lib import oyun
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(ROOT, 'tools', 'senaryo_taban.json')
@@ -34,7 +35,8 @@ try{
  Z.enemies.length=0;
 }catch(x){out.hata=String(x&&x.message||x).slice(0,200);}finally{Math.random=R0;performance.now=PN;Date.now=DN;UID=Math.max(U0,UID)+1;for(const e of keep)Z.enemies.push(e);for(const k in SV)P[k]=SV[k];calcStats();}
 return JSON.stringify(out);})()"""
-KAT = "(()=>{let a=77;const R0=Math.random;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};try{enterFloor(3,77);}finally{Math.random=R0;}return JSON.stringify({tur:Z.kind,kat:Z.floor,alvl:Z.alvl,dusman:Z.enemies.length,oda:(Z.rooms||[]).length})})()"
+TOHUM = "(()=>{let a=77;self.__R0=Math.random;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};return 1})()"
+KAT = "(()=>{Math.random=self.__R0;return JSON.stringify({tur:Z.kind,kat:Z.floor,alvl:Z.alvl,dusman:Z.enemies.length,oda:(Z.rooms||[]).length})})()"
 
 
 # Zamana bağlı küçük oynama (zaman pencereli buff/seri, kattaki gecikmeli doğumlar): bu alanlar oranla, gerisi birebir.
@@ -59,7 +61,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
+srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
 
@@ -70,22 +72,20 @@ async def sayfa(b, init=''):
     pg.on('pageerror', lambda e: errs.append('PAGE ' + str(e)[:200]))
     pg.on('console', lambda m: errs.append('CON ' + m.text[:200]) if m.type == 'error' and not any(k in m.text for k in NETERR) else None)
     await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');" + init)
-    await pg.goto(URL); await pg.wait_for_timeout(4000)
-    return pg, errs, (lambda c: pg.evaluate('c=>window.__ev(c)', c))
+    return pg, errs
 
 
 async def imza(b):
-    pg, errs, ev = await sayfa(b)
-    await ev(CLEAN); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
-    await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'Senaryo')
-    await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(CLEAN)
-    await ev(SKIP); await pg.wait_for_timeout(2500); await ev(CLEAN); await ev(SKIP); await ev(CLEAN)
-    await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(5000); await ev(CLEAN)
+    pg, errs = await sayfa(b)
+    ev = await oyun.gir(pg, URL, ad='Senaryo', ciz=False)
+    await oyun.kat(pg, 2, 55)
     out = json.loads(await ev(BLOK))
+    await ev(TOHUM); await ev('(()=>{enterFloor(3,77);return 1})()')
+    await oyun.hazir(pg, 'kat 3', "Z&&Z.kind!=='town'&&Z.floor===3")   # iniş yükleme kartının altında sürer: hemen okunan sayı eski kattır
     out['kat'] = json.loads(await ev(KAT))
     ornek = None
     if '--ornek' in sys.argv:
-        await ev("(()=>{goTown();return 1})()"); await pg.wait_for_timeout(3000)
+        await ev("(()=>{goTown();return 1})()"); await oyun.hazir(pg, 'kale', "Z&&Z.kind==='town'")
         ornek = json.loads(await ev("(()=>{save();return JSON.stringify({ver:KMVER,raw:localStorage.getItem(SAVEK)})})()"))
     return out, errs, ornek
 
@@ -93,10 +93,14 @@ async def imza(b):
 async def eski_kayit(b, f):
     d = json.load(open(f, encoding='utf-8'))
     raw = d['raw']; meta = json.loads(raw)
-    init = f"localStorage.setItem('km_slot','0');localStorage.setItem('kulmahzeni_v3',{json.dumps(raw)});"
-    pg, errs, ev = await sayfa(b, init)
+    pg, errs = await sayfa(b)
+    ev = await oyun.menu(pg, URL)
+    # kayıt anahtarı döneme göre değişir (slotKey): eski gövde bugünkü yuvaya konur, menü yeniden okur
+    await ev(f"(()=>{{localStorage.setItem(slotKey(0),{json.dumps(raw)});localStorage.setItem(SAVE_SLOT_PICK,'0');return 1}})()")
+    ev = await oyun.menu(pg, URL)
     await ev(CLEAN)
-    await pg.evaluate("()=>{const b=document.querySelector('#bCont');if(b)b.click();}"); await pg.wait_for_timeout(6000); await ev(CLEAN); await ev(SKIP)
+    await pg.evaluate("()=>{const b=document.querySelector('#bCont');if(b)b.click();}")
+    await oyun.hazir(pg, 'kayıttan devam', "MODE==='play'&&P&&P.rig"); await ev(CLEAN); await ev(SKIP)
     st = json.loads(await ev("JSON.stringify({mode:MODE,name:P&&P.name,lvl:P&&P.lvl})"))
     ok = st['mode'] == 'play' and st['name'] == meta.get('name') and st['lvl'] == meta.get('lvl') and not errs
     return ok, st, errs
