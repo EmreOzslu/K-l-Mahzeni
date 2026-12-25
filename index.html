@@ -17599,7 +17599,7 @@ function ailTick(e,dt){const A=e.ail;
 }
 const LEECH07={t:0,u:0};
 function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||{};if(e.shieldT>0){if(!surface265.blocked(e,s,o,FOLEY281.block(s,o)))sparks(e.x,1,e.z,[[1,.9,.5]],4,2,.3,.08);return 0;}
- mult=mult||1;const p={};let crit=chance(s.crit/100)||!!P.buff.olum;let more=1;const A=e.ail;
+ mult=mult||1;const p={};let crit=typeof ON==='undefined'?(chance(s.crit/100)||!!P.buff.olum):ON.critRoll(s);let more=1;const A=e.ail;
  if(A.shock>0)more*=1.2;if(A.curse>0)more*=1.25;if(A.vuln>0)more*=1.2*(1+ST.vsVuln/100);if(A.stunned>0)more*=1.3*(1+ST.vsStun/100);if(A.frozen>0)more*=1+ST.vsFrozen/100;if(A.ign>0)more*=1+ST.vsIgnited/100;
  let tot=0,top='phys',tv=0;for(const el of ELS){const v0=s.pk[el]*mult;if(!v0){p[el]=0;continue;}let v=v0*(1-clamp(e.res[el],-100,90)/100)*more;if(crit)v*=ST.critM;p[el]=v;tot+=v;if(v>tv){tv=v;top=el;}}
  tot=Math.max(1,Math.round(tot*R(.93,1.07)));e.hp-=tot;if(NET.on&&!NET.host&&e.nid!=null)sendP(NET.peers[0],{k:'dm',z:zoneKey(),n:e.nid,v:tot});e.flash=.11;e.hurt=Math.min(1,e.hurt+.5);aggro(e);if(e.bar)e.bar.visible=true;
@@ -30578,17 +30578,20 @@ const ON={_:{},err:{},cf:0,
  reduce(ev,v,a,b,c){const L=this._[ev];if(!L)return v;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(v,a,b,c);if(r!==undefined)v=r;}catch(x){this._e(ev,h,x);}if(!(v>0))return v;}return v;},
  first(ev,a,b){/* undefined dönmeyen ilk sonuç */const L=this._[ev];if(!L)return undefined;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(a,b);if(r!==undefined)return r;}catch(x){this._e(ev,h,x);}}return undefined;},
  list(){const o={};for(const k in this._)o[k]=this._[k].map(h=>(h.id||'?')+':'+h.p);return o;}};
-ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];
+ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];ON.critFlag=0;
+/* Roll once per original hit; overrides never mutate the shared skill or player buff. */
+ON.critRoll=function(s){const f=ON.critFlag;return chance(f===-1?0:s.crit/100)||!!P.buff.olum||f===1;};
 /* ---------- tek sarmalayıcılı tetikleyiciler ---------- */
-{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))||!e||e.dead||!s)return _dh.apply(this,arguments);
+{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!e||e.dead||!s)return _dh.apply(this,arguments);
+  if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))&&!ON.critFlag)return _dh.apply(this,arguments);
   /* Nested chain/kill-nova hits and their listeners must not overwrite the parent critical flag. */
-  const parentCrit=ON.cf;try{
+  const parentCrit=ON.cf,parentFlag=ON.critFlag;ON.critFlag=0;try{
   const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
-  let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
+  let res;ON.critFlag=C.crit?1:C.nocrit?-1:0;
   let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
-  if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;
-  }finally{ON.cf=parentCrit;}};}
+  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;ON.critFlag=0;}
+  if(res>0)ON.emit('hit',e,s,res,!!(ON.cf||(C.crit&&!(o&&o.ashStaffEcho6))),o);return res;
+  }finally{ON.cf=parentCrit;ON.critFlag=parentFlag;}};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}const olc=P&&ON.has('hurtSon'),h=olc?P.hp+(P.es||0):0,r=_eh.call(this,src,dmg,el,kind);if(olc&&P)ON.emit('hurtSon',src,h-P.hp-(P.es||0));return r;};}
