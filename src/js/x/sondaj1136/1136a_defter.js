@@ -1,11 +1,16 @@
-/* 1135a · Yıl 0: Sondaj. Hollis Dede'nin on beş yaşı: su arayan ekibin ip çocuğu. Beş bölüm, dövüş ve ölüm yok.
+/* 1136a · Yıl 0: Sondaj. Hollis Dede'nin on beş yaşı: su arayan ekibin ip çocuğu. Beş bölüm, dövüş ve ölüm yok.
    Oyunun tek sorusu "kaç kişiyiz?"; ekrandaki sayaç doğruyu yazar, kimse açıklamaz. Rivayetlerdeki (74) çelişkiler korunur:
    ipi elden verirsen Tor iki yıl tek kelime etmez (so2), kendin tutarsan yalnız Unn'a konuşur (so6).
-   Söz 1135a, sahne 1135b, bölümler 1135c, kaledeki tas 1135d. Kayıt P.k1135 = {b: sıradaki bölüm, n: bitiş, s: seçimler, t: tas}. */
-const SONDAJ1135=(()=>{
- const AK=!/[?&]c1135=0/.test(location.search)&&typeof GECE1103!=='undefined'&&typeof ARA940!=='undefined',T2=(a,b)=>T16(a,b),S={err:null};
+   Söz 1136a, sahne 1136b, bölümler 1136c, kaledeki tas 1136d. Kayıt P.k1136 = {b: sıradaki bölüm, n: bitiş, s: seçimler, t: tas}. */
+/* Both fields are read for backward compatibility; new progress is written only to k1136.
+   A legacy object must have the actual Sondaj shape before it is moved. */
+for(const k of ['k1136','k1135'])if(!PERSIST.includes(k))PERSIST.push(k);
+const SONDAJ1136=(()=>{
+ const AK=!/[?&]c1136=0/.test(location.search)&&typeof GECE1103!=='undefined'&&typeof ARA940!=='undefined',T2=(a,b)=>T16(a,b),S={err:null};
  const on=()=>AK&&!NET.on&&!!P;
- const rec=()=>{let r=P.k1135;if(!r||typeof r!=='object')r=P.k1135={};r.b=clamp(r.b|0,0,4);r.n|=0;if(!r.s||typeof r.s!=='object')r.s={};if(!r.t||typeof r.t!=='object')r.t={d:0,n:0};return r;};
+ const rec=()=>{let r=P.k1136;if(!r||typeof r!=='object'){
+  const old=P.k1135,legacy=old&&typeof old==='object'&&!Array.isArray(old)&&Number.isInteger(old.b)&&old.b>=0&&old.b<=4&&Number.isInteger(old.n)&&old.n>=0&&old.s&&typeof old.s==='object'&&!Array.isArray(old.s)&&old.t&&typeof old.t==='object'&&!Array.isArray(old.t)&&Number.isInteger(old.t.d)&&old.t.d>=0&&old.t.d<=2&&Number.isInteger(old.t.n)&&old.t.n>=0;
+  r=P.k1136=legacy?old:{};if(legacy)delete P.k1135;}r.b=clamp(r.b|0,0,4);r.n|=0;if(!r.s||typeof r.s!=='object')r.s={};if(!r.t||typeof r.t!=='object')r.t={d:0,n:0};return r;};
  /* ekip: 1090 terzisinin giysileri. Altıncı, Odd'un kılığındadır; adı yoktur */
  const KISI={Eyvind:['1135 Eyvind','odun','m',{yas:.55,kilo:.2,sakal:'tam',s:'kisa',sac:3,en:1.12}],Bersi:['1135 Bersi','cirakd','m',{yas:.4,kilo:.7,sakal:'biyik',en:1.12}],Hild:['1135 Hild','camasir','f',{yas:.3,kilo:.1,s:'orgu'}],
   Odd:['1135 Odd','derin','m',{yas:.25,kilo:-.2,sakal:'yok',s:'kisa'}],yad:['1135 yad','derin','m',{yas:.3,kilo:-.2,sakal:'yok',s:'kisa'}],Tor:['1135 Tor','hamal','m',{yas:.15,sakal:'yok',s:'kisa',en:1.08}],Ak:['1135 Tor ak','hamal','m',{yas:.15,sakal:'yok',s:'daginik',kir:1,kilo:-.4,en:1.05}],

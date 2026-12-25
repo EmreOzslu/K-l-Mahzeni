@@ -55,6 +55,7 @@ Co-Authored-By: ${KM_COAUTHOR:-Claude <noreply@anthropic.com>}${KM_SESSION:+
 Claude-Session: $KM_SESSION}"
 # Çoklu ajan: main başka oturumca ilerlediyse onu al ve yeniden derle (üretilen dosyalar çakışmaz; ayrıntı tools/sync.sh)
 [ $MAIN = 1 ] && bash tools/sync.sh
+python3 tools/suffix_guard.py || { echo "✘ Merkezi sonek çakışması: yayın durdu"; exit 1; }
 for i in 1 2 3 4; do git push -q -u origin "$BR" && break || sleep $((2**i)); done
 [ $MAIN = 1 ] && for i in 1 2 3 4; do git push -q origin "$BR:main" && break || sleep $((2**i)); done
 git log --oneline -1

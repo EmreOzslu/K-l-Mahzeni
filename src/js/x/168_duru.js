@@ -90,7 +90,11 @@ setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(t
  Giysi imzası (çocuk sayısı) değişince yeniden hesaplanır; 1.2 sn'de bir, yalnız yakındaki rigler. SET.kap168===false eski hâline döndürür. */
 function capFit168(cap,par,ch,jy){let best=null,bw=0,bx=0,bz=0;const cz=cap.position.z;
  const t=(m,oy)=>{if(!m.isMesh||!m.visible||m===cap||!m.userData.ol||!m.geometry||!m.material)return;const A=m.geometry.attributes&&m.geometry.attributes.position;if(!A)return;
-  const px=m.position.x,py=m.position.y+oy,pz=m.position.z-cz;let rx=0,rz=0,n=0;for(let i=0,c=A.count;i<c;i++){const y=A.getY(i)+py;if(y>.06||y<-.06)continue;n++;
+  const px=m.position.x,py=m.position.y+oy,pz=m.position.z-cz;let rx=0,rz=0,n=0;
+  const B=THREE.BufferAttribute.prototype,raw=A.array,sz=A.itemSize;
+  if(raw instanceof Float32Array&&!A.normalized&&!A.isInterleavedBufferAttribute&&sz>=3&&A.getX===B.getX&&A.getY===B.getY&&A.getZ===B.getZ){
+   for(let i=0,c=A.count,j=0;i<c;i++,j+=sz){const y=raw[j+1]+py;if(y>.06||y<-.06)continue;n++;const x=Math.abs(raw[j]+px),z=Math.abs(raw[j+2]+pz);if(x>rx)rx=x;if(z>rz)rz=z;}
+  }else for(let i=0,c=A.count;i<c;i++){const y=A.getY(i)+py;if(y>.06||y<-.06)continue;n++;
    const x=Math.abs(A.getX(i)+px),z=Math.abs(A.getZ(i)+pz);if(x>rx)rx=x;if(z>rz)rz=z;}if(n<6)return;if(rx*rz>bw){bw=rx*rz;best=m;bx=rx;bz=rz;}};
  for(const m of par.children)t(m,-jy);for(const m of ch.children)t(m,0);
  const u=cap.userData;if(!u.o168)u.o168=[cap.material,cap.scale.clone()];if(!best){cap.material=u.o168[0];cap.scale.copy(u.o168[1]);return;}
