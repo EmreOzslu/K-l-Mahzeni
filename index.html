@@ -101706,7 +101706,7 @@ async function gemiKur1092(renderer,o={}){
   uyan(){ambar();},
   ingrid(){B.ingrid.baksin(()=>cam.position);B.ingrid.konusH=1;},
   hroald(){B.hroald.uyku=0;B.hroald.baksin(()=>gemi.localToWorld(tm3.set(-7.2,2.7,1.4)));B.ingrid.baksin(()=>B.hroald.basYeri(tm3));},
-  kapi(){B.thyra.git([[-5.12,-.70]],{hiz:1.0,son:-PI/2});},
+  kapi(){B.thyra.git([[-5.34,-.64]],{hiz:1.0,son:-PI/2});},
   kalkin(){for(const a of [B.ingrid,B.vidar,B.jorunn])a.baksin(B.thyra);B.hroald.baksin(B.thyra);},
   cikin(){B.thyra.baksin(()=>B.jorunn.basYeri(tm3));B.vidar.egilH=.1;B.thyra.elle('r',oyr(-.30,1.22,.34),{f:[-.3,.55,.8],n:[.2,.8,-.2],sik:.12});},
   cikis(){for(const m of ortuler)m.visible=false;B.thyra.birak();B.thyra.baksin(null);B.thyra.git([[-5.4,-.72],[-3.6,-.55],[-.6,.9],[2.2,1.7]],{hiz:1.25});B.ingrid.oturH=0;B.ingrid.birak();B.vidar.oturH=0;B.vidar.egilH=0;B.vidar.birak();tayfa();},
@@ -101768,10 +101768,10 @@ async function gemiKur1092(renderer,o={}){
   const hizG=3.1*(1-.35*sahil*ss(0,20,t-REP1092[17].t));yol+=hizG*dt;const Yb=dalgaY1092(yol+9,0,t),Ys=dalgaY1092(yol-9,0,t),Yl=dalgaY1092(yol,3,t),Yr=dalgaY1092(yol,-3,t);gemi.position.y=yak(gemi.position.y,(Yb+Ys+Yl+Yr)*.18-.02,2.2,dt);gemi.rotation.z=yak(gemi.rotation.z,Math.atan2(Yb-Ys,18)*.95+.006*Math.sin(t*.5),1.7,dt);gemi.rotation.x=yak(gemi.rotation.x,-Math.atan2(Yl-Yr,6)*.62+.022*Math.sin(t*.63)+.012,1.7,dt);gemi.updateMatrixWorld(true);
   deniz.material.uniforms.t.value=t;deniz.material.uniforms.yol.value=yol;deniz.material.uniforms.inv.value.copy(gemi.matrixWorld).invert();const yu=yag.material.uniforms;yu.t.value=t;yu.k.value.copy(cam.position);yu.inv.value.copy(deniz.material.uniforms.inv.value);
   /* kapı: Thyra omzuyla iter, rüzgâr çarpar, yalpayla oynar */
-  if(r.id==='kapi'){if(u>4.6)manH=1;if(u>5.4&&u<5.9){kapH=1.62;B.thyra.elle('r',(oy,v)=>kapi.localToWorld(v.set(.07,1.16,-.80+.58*ss(.2,1.2,kapA))),{f:(q,v)=>v.set(-.25,.75,-.2).transformDirection(kapi.matrixWorld),n:(q,v)=>v.set(-1,0,0).transformDirection(kapi.matrixWorld),yerel:false,sik:.15,hizi:12});}if(u>5.7&&!ev.gir){ev.gir=1;B.thyra.git([[-5.78,-.70]],{hiz:.75,son:-PI/2});B.thyra.egilH=.35;ev.kapi&&ev.kapi();}}
-  if(r.id==='kapi'&&u<5.4&&u>4){B.thyra.elle('r',(oy,v)=>kapi.localToWorld(v.set(.07,1.16,-.80+.58*ss(.2,1.2,kapA))),{f:(q,v)=>v.set(-.25,.75,-.2).transformDirection(kapi.matrixWorld),n:(q,v)=>v.set(-1,0,0).transformDirection(kapi.matrixWorld),yerel:false,sik:.15,hizi:7});}
+  /* kapıyı Thyra'nın adımı açar: açı, bedenin eşiğe ne kadar girdiğinden gelir; el itme yüzeyinde menteşeye doğru kayar */
+  if(r.id==='kapi'){if(u>4.6)manH=1;if(u>4&&!ev.kel){ev.kel=1;B.thyra.elle('r',(oy,v)=>kapi.localToWorld(v.set(.07,1.28,-.80+.58*sik(kapA/1.05,0,1))),{f:(q,v)=>v.set(-.25,.75,-.2).transformDirection(kapi.matrixWorld),n:(q,v)=>v.set(-1,0,0).transformDirection(kapi.matrixWorld),yerel:false,sik:.15,hizi:9});}if(u>5.4&&!ev.gir){ev.gir=1;B.thyra.git([[-5.82,-.62]],{hiz:.42,son:-PI/2});B.thyra.egilH=.30;}if(ev.gir){const k=sik((-5.33-B.thyra.x)/.44,0,1);kapH=Math.max(kapH,.05+1.57*Math.pow(k,1.7));}}
   if(r.id==='kalkin'&&u>.4&&!ev.dik){ev.dik=1;B.thyra.egilH=0;B.thyra.elle('r',null);B.thyra.elle('l',yr(-5.86,2.72,-.13),{f:gd(-.1,1,.2),n:gd(0,0,1),sik:.3});B.thyra.baksin(()=>cam.position);}
-  kapV+=((kapH-kapA)*(kapH?7:0)-kapV*2.6+(kapA>.5?-gemi.rotation.x*4-gemi.rotation.z*6:0))*dt;kapA=sik(kapA+kapV*dt,0,1.95);if(kapA>=1.95&&kapV>0)kapV*=-.32;kapi.rotation.y=kapA;man=yak(man,manH,14,dt);mandal.rotation.x=-man*.55;
+  kapV+=((kapH-kapA)*(kapH?r.id==='kapi'?60:7:0)-kapV*(r.id==='kapi'?14:2.6)+(kapA>.5?-gemi.rotation.x*4-gemi.rotation.z*6:0))*dt;kapA=sik(kapA+kapV*dt,0,1.95);if(kapA>=1.95&&kapV>0)kapV*=-.32;kapi.rotation.y=kapA;man=yak(man,manH,14,dt);mandal.rotation.x=-man*.55;
   /* fener sarkacı */
   const g0=9.8/.34;fV[0]+=(-(fr[0]+gemi.rotation.z)*g0-fV[0]*.35+(kapV>1?6*Math.random():0))*dt;fV[1]+=(-(fr[1]+gemi.rotation.x)*g0-fV[1]*.35+(kapV>1?-5:0)*dt)*dt;fr[0]=sik(fr[0]+fV[0]*dt,-.6,.6);fr[1]=sik(fr[1]+fV[1]*dt,-.6,.6);fener.rotation.set(fr[1],0,fr[0]);fener.updateMatrixWorld(true);
   const ti=1+Math.sin(t*11.3)*.05+Math.sin(t*7.1)*.06+Math.sin(t*23)*.03;kfn.position.set(0,-.25,0).applyMatrix4(fener.matrixWorld);{const ic=t<REP1092[6].t+4;kfn.intensity=yak(kfn.intensity,ic?3.4*ti:dis===1?0:2.6,ic?20:2,dt);if(!ic){kfn.position.copy(cam.position);kfn.position.y+=.7;kfn.color.lerp(FL,.05);}}for(const [s,op] of isikM)s.material.opacity=op*ti;
