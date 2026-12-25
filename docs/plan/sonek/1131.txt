@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/hacim1131/ (1131_kul_ortusu)

@@ -1013,3 +1013,4 @@
 | `x/1130a_soy.js` | 1130 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı). | 14 |
 | `x/1130b_kale.js` | 1130b · Üç kuşak: kaledeki kapı pervazı, çırak, eski kahramanlar, yanında inen çırak ve atalarının katlarda bıraktığı işaret. | 12 |
 | `x/1130c_pencere.js` | 1130c · Üç kuşak penceresi: solda çentikli pervaz (soyun gerçek kaydı), sağda sen, çırağın, dersler ve devir. | 10 |
+| `x/1131_kul_ortusu.js` | 1131 · Hacimli kül: zindanda yere çöken kül bir madde gibi davranır. Yürüyen, yuvarlanan, vurulan ve düşen her beden onu iter; yarılır, döner, yavaşça geri kapanır. | 10 |
