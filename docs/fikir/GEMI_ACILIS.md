@@ -1,23 +1,28 @@
-# Kül Denizi · Gemi açılışı
-Yeni karakterlerde açılır. Eski kayıtların oynanışa girişi değişmez, sahne atlanabilir. Öneri kartı dâhil hedef süre **2:00**.
+# Açılış: gemi, liman, senet, yürüyüş (1081)
 
-| Zaman | Plan | Ses |
-|---|---|---|
-| 00:00–00:08 | Karanlıkta kulaklık, kontrol ve yatay ekran önerisi. | Yağmur ve deniz |
-| 00:08–00:13 | Ambar. Seçilen karakter yüklerin arasında uyanır; ilk önce ellerini ve feneri görürüz. | Ambiyans, konuşma yok |
-| 00:13–00:20 | Thyra aşağı eğilir, işaret verir: “Uyandın mı? Haydi, güverteye gel. Limanın feneri görünmek üzere.” | Altyazı, varsa yerel Türkçe cihaz sesi |
-| 00:20–00:26 | Yukarı çıkış; ışıktan ve ufuktan mekânı aç. | Ambiyans, konuşma yok |
-| 00:26–00:35 | Güvertede ilk geniş çekim: kulaktan kulağa yayılan söylenti. | Mevcut Thyra kaydı |
-| 00:35–00:45 | Suda kül. Thyra yağmurdaki değişimi gösterir. | Altyazı |
-| 00:45–00:55 | Kuyu ve geri dönenlerin öyküsü. | Mevcut Thyra kaydı |
-| 00:55–01:05 | Kahramanın tepkisi. Thyra ağabeyinden kalan kalkanı anlatır. | Altyazı |
-| 01:05–01:15 | Deniz planı. Neden limanda kalmayı seçtiğini anlatır. | Altyazı |
-| 01:15–01:25 | Thyra adıyla tanışma; kararı kahramana bırakır. | Altyazı |
-| 01:25–01:34 | Liman feneri. Gemi yanaşmak için döner. | Altyazı |
-| 01:34–01:44 | Rıhtım. Demirci Ozan ilk uğrak olur, talimat tabelası olarak değil diyalogda duyulur. | Altyazı |
-| 01:44–01:53 | Kuyu sesini duymaya dair uyarı; tekrar kahramana dön. | Altyazı |
-| 01:53–02:00 | Son replik, iskele ve mevcut kale oynanışına geçiş. | Mevcut Thyra kaydı ve ambiyans |
+Yeni karakterin ilk dakikaları. Ad seçim ekranında sorulmaz; limandaki **İniş Senedi**'ne yazılır.
 
-Türkçe/İngilizce repliklerin kaynağı `src/js/x/176_gemi_acilis.js`. Sesli satırlarda ağız genliğini ses örneği; geri kalanında sahneye göre zamanlanmış ifade ve nefes kontrol eder. Ses olmayan sahneler dış hizmet gerektirmez.
+| Bölüm | Nerede | Atlanır mı | Kayıt durumu (`P.s1081.st`) |
+|---|---|---|---|
+| Gemi | kendi sahnesi (`REP1081`) | Evet; doğrudan masaya | `gemi` |
+| Liman: yanaşma, iniş, nöbet, izin, defter | kasaba sahnesi (`REP2_1081`, `yanas`…`jorunn3`) | Evet; doğrudan masaya | `gemi` |
+| Senet, 5 altın, silah, defter | `siradaki`…`kapi` | Hayır | imzada `yol` |
+| Limandan kaleye yürüyüş, Thyra'nın tanıtımı | `yuru`…`hazir` | Cihazda ilk karakterde hayır, sonrakilerde evet (`km_1081_gor`) | `yol` → `bitti` |
 
-Kamera oyun içi izometrik kadraja yakındır; oyuncu ve Thyra mümkün olduğunda aynı plan içinde kalır. Yakın yüz planları yerine duruş, bakış ve el hareketi öne çıkar. Ses kaydı olmayan satırlarda ağız hareketi kelime uzunluğu ve noktalama durakları ile zamanlanır; ses kaydı olanlarda ses genliği kullanılır.
+Yarıda kapanırsa kaldığı bölümün başından sürer. `s1081` taşımayan eski kayıtlar bu akışı görmez.
+
+## Dosyalar
+- `src/js/x/acilis1081/1081_a_oyuncu.js` `OY1081`: oyuncu motoru. Klip temeldir; ayak kilidi, denge, nefes, bakış, el hedefi ve kavrama her kare üstüne kurulur.
+- `1081_b_gemi.js`, `1081_c_gemisahne.js`: geminin içi, mürettebat ve plan listesi.
+- `1081_d_sehir.js` `KENT1081`: kalenin evleri, rıhtım, kuzey tepesi ve Konsey sarayı.
+- `1081_e_liman.js` `LIMAN1081`: rıhtım, senet masası, kafile, kameralar. Sinema ışığı yalnız çizim süresince ayarlanır, geri konur; yeni ışık yok.
+- `1081_f_senet.js` `UI1081`, `SENET1081`: altyazı, perde, senet ekranı (klavye, dokunma, oyun kolu).
+- `1081_g_akis.js` `AKIS1081`: hangi bölümün ne zaman oynayacağı, `kurtar()` (hata olursa imza varsayılır, oyun açılır).
+- Kaynak modeller `tools/blender/acilis/*.py`; küçültme `sikistir.mjs`.
+
+## Ses
+Seslendirme sonraya kaldı. Her satırda `ses` kimliği var; `SES1081` tablosuna kimlik → dosya yazmak yeter. Ses yokken ağız altyazı uzunluğuna göre oynar.
+
+## Dene
+`python3 tools/tests/acilis1081_web.py` gerçek akışı atlayarak koşar: adsız başla → gemi → masa → imza → yürüyüşten sürdürme.
+Kapatma: `?c1081a=0`. `#cName`'e önceden ad yazan testler eski kısa yolla açılır (senet imzalanmış sayılır, 5 altın verilir).

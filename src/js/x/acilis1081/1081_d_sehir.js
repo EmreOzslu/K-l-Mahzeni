@@ -33,7 +33,7 @@ const ESYA1081=[['vinc',97,80.2,0,1,1,1],['depo',56.1,72,0,1],['sandik3',60.8,76
 const DIREK1081=[[31.4,54.4,90],[38,58.6,-90],[31.3,61.6,90],[40.2,67.2,180],[47.8,60.8,0],[53,67.2,180],[60.2,60.8,0],[62.2,67,180],[70,67.2,180],[74.2,60.8,0],[81.4,60.8,0],[89.2,60.8,0],[95.6,67.2,180],[62.2,76.2,90],[70.2,76,0],[79,75.9,0],[86.2,75.9,0],[93.2,75.9,0],[100.4,79,-90],[54.4,78,90],[74.6,48.4,90],[81.6,39,-90],[63.4,23.4,90],[63.4,34.8,90],[74.6,36.2,0],[82.6,20.9,0],[99.6,24,-90],[99.6,33,-90],[69.4,11,0],[84,11,0],[12.2,66.4,0],[11.4,80.2,90],[34.6,75.6,-90],[26,39.4,90],[35.6,38.4,-90],[28.8,46.4,90],[38.6,45.6,-90]];
 /* ---------- tek malzeme ---------- */
 const TAS1081=[/* ad: doku, renk, uv, kabartma, puruz, metal */['tas','nw_stone_1',0xb4b8b8,.34,1.1,.92,0],['siva','nf_sand_0',0xc3bba6,.30,.5,.95,0],['ahsap','em_wood',0x6b5a4c,.55,1,.86,0],['arduvaz','nr_slate_0',0x8b9aa6,.46,1.35,.62,0],['demir','rusty_metal_02',0x5c6266,.7,.7,.55,.55],['cam',null,0xffa23e,1,0,.4,0],['boya','old_planks_02',0x4f7f80,.8,.8,.7,0],
- ['tente','rough_linen',0xa2443a,1.1,.7,.95,0],['bez','rough_linen',0xbcae92,1.1,.7,.95,0],['ip','hessian_230',0xa08c68,2,.8,1,0],['pirinc','rusty_metal_02',0xc79a4e,1,.3,.4,.8],['sancak','rough_linen',0x2f8086,1.2,.7,.95,0],['kiremit','nw_brick_0',0xb0664a,1.2,.6,.9,0],['kaya','em_cliff',0x6d7274,.12,1.2,.95,0]];
+ ['tente','rough_linen',0xa2443a,1.1,.7,.95,0],['bez','rough_linen',0x85775c,1.1,.7,.95,0],['ip','hessian_230',0xa08c68,2,.8,1,0],['pirinc','rusty_metal_02',0xc79a4e,1,.3,.4,.8],['sancak','rough_linen',0x2f8086,1.2,.7,.95,0],['kiremit','nw_brick_0',0xb0664a,1.2,.6,.9,0],['kaya','em_cliff',0x6d7274,.12,1.2,.95,0]];
 function kentMat1081(){if(KENT1081.mat)return KENT1081.mat;const N=TAS1081.length,ad=[...new Set(TAS1081.map(t=>t[1]).filter(Boolean))],B=LOW?256:512,lin=h=>{const c=new THREE.Color().setHex(h).convertSRGBToLinear();return c;};
  const dizi=(bos)=>{const d=new Uint8Array(B*B*4*ad.length);for(let i=0;i<d.length;i+=4){d[i]=bos[0];d[i+1]=bos[1];d[i+2]=bos[2];d[i+3]=255;}const t=new THREE.DataArrayTexture(d,B,B,ad.length);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=LOW?1:4;t.needsUpdate=true;return t;};
  const U=KENT1081.U={uD:{value:dizi([128,124,118])},uN:{value:LOW?null:dizi([128,128,255])},uR:{value:TAS1081.map(t=>{const c=lin(t[2]);return new THREE.Vector4(c.r,c.g,c.b,t[5]);})},uS:{value:TAS1081.map(t=>new THREE.Vector4(t[1]?ad.indexOf(t[1]):-1,t[3],LOW?0:t[4],t[6]))},uK:{value:new THREE.Vector4(0,0,0,0)},uG:{value:1},uSn:{value:0}};
@@ -73,8 +73,8 @@ function obek1081(L,fen,ad){let nv=0,ni=0;for(const e of L)for(const q of e.s){n
 function fener1081(){const F=[];for(const [x,z,a] of DIREK1081){const r=a*Math.PI/180;F.push([x+.55*Math.sin(r),2.62,z+.55*Math.cos(r),5.2]);}
  for(const [t,x,z,y] of EV1081){const o=OLCU1081[t],r=y*Math.PI/2,fx=({ev_a:-.27,ev_b:1.13,ev_c:2.33,ev_d:3.03,ev_e:1.13,ev_f:-.07})[t],fz=o[1]/2+.3;F.push([x+fx*Math.cos(r)+fz*Math.sin(r),2.1,z-fx*Math.sin(r)+fz*Math.cos(r),2.1]);}
  for(const s of[-1,1]){F.push([34+s*4.35,3,52.9,6.5],[60.9,3,26+s*4.35,6.5],[56.1+s*2.1,2.4,75.3,3]);}F.push([78.2,2.05,79.6,3.4],[33,3,49,4],[35,3,49,4]);return F;}
-async function kentKur1081(z){if(KENT1081.hazir||!z)return;KENT1081.hazir=1;const L=glbLoader(),al=u=>new Promise((r,x)=>L.load(u,r,null,x));
- const [ka,sa]=await Promise.all([al('assets/kisi/kasaba.glb'),al('assets/kisi/saray.glb')]);const S=parcalar1081(ka);KENT1081.S=S;const T=parcalar1081(sa).tepe;kentMat1081();
+async function kentKur1081(z){if(KENT1081.hazir||!z)return;KENT1081.hazir=1;
+ const [ka,sa]=await Promise.all([OY1081.yukle('kasaba'),OY1081.yukle('saray')]);const S=parcalar1081(ka);KENT1081.S=S;const T=parcalar1081(sa).tepe;kentMat1081();
  const fen=KENT1081.L=fener1081(),D=[],h=(a,b)=>hash2(a|0,b|0,1081);
  const koy=(s,x,zz,yon,o)=>S[s]&&D.push(Object.assign({s:S[s],ad:s,x,z:zz,yon:yon||0},o));
  EV1081.forEach(([t,x,zz,y],i)=>koy(t,x,zz,y*90,{ton:.86+.26*h(i,3),isik:.75+.5*h(i,9)}));
@@ -142,6 +142,8 @@ function su1081(F){const R=F.filter(f=>f[2]>74&&f[2]<83).slice(0,10);while(R.len
  KENT1081.feda=1;
  const basla=()=>kentKur1081(TOWN).catch(e=>{console.warn('1081 kent',e);KENT1081.hazir=0;KENT1081.hata=(KENT1081.hata||0)+1;if(KENT1081.hata<4)setTimeout(basla,4000*KENT1081.hata);});KENT1081.basla=basla;setTimeout(basla,1200);
  {const _s=switchZone;switchZone=function(q){const r=_s.apply(this,arguments);if(q===TOWN&&!KENT1081.hazir)basla();return r;};}
- XTICK.push(dt=>{if(Z!==TOWN||!KENT1081.U)return;const U=KENT1081.U,k=U.uK.value,i=typeof IN27!=='undefined'&&IN27.on;if(!i&&P)k.set(P.x,1.1,P.z,5.6);if(KENT1081.su){const u=KENT1081.su.material.uniforms;u.t.value+=dt;u.sis.value.copy(scene.fog.color);u.sa.value=scene.fog.near;u.sb.value=scene.fog.far;}
+ /* boş yapı yerleri (720) taş döşemede düz gri levha gibi duruyordu: toprağa çekilir */
+ let ars=0;const arsa=()=>{for(const m of(TOWN.group||scene).children)if(m.userData&&m.userData.insa720&&!m.userData.k1081){m.userData.k1081=1;const g=m.geometry,p=g.attributes.position,c=g.attributes.color;if(!c)continue;let en=0;for(let i=0;i<p.count;i++)en=Math.max(en,p.getY(i));if(en>1.5)continue;for(let i=0;i<p.count;i++){const k=p.getY(i)<.2?.34:.7;c.setXYZ(i,c.getX(i)*k,c.getY(i)*k*.92,c.getZ(i)*k*.8);}c.needsUpdate=true;}};
+ XTICK.push(dt=>{if(Z!==TOWN||!KENT1081.U)return;if((ars-=dt)<0){ars=2;arsa();}const U=KENT1081.U,k=U.uK.value,i=typeof IN27!=='undefined'&&IN27.on;if(!i&&P)k.set(P.x,1.1,P.z,5.6);if(KENT1081.su){const u=KENT1081.su.material.uniforms;u.t.value+=dt;u.sis.value.copy(scene.fog.color);u.sa.value=scene.fog.near;u.sb.value=scene.fog.far;}
   const n=typeof GUN918!=='undefined'?GUN918.S.nt:1;U.uG.value=.72+.28*n;});
 }catch(e){console.warn('1081 sehir',e);}}

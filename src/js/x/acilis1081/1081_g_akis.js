@@ -8,7 +8,7 @@ const AKIS1081=(()=>{
  {const _n=newPlayer;newPlayer=function(){const p=_n.apply(this,arguments);if(!ACIK)return p;p.gold=5;if(A.bos){p.gold=0;p.s1081={st:'gemi'};p.intro27=1;p.prolog10=1;}return p;};}
  /* Oyna düğmesi: ad boşsa yer tutucuyla geçer, limanda sorulur */
  if(ACIK){const go=$('#cGo'),ad=$('#cName'),kap=document.getElementById('createO');if(kap)kap.classList.add('adsiz1081');if(ad){ad.tabIndex=-1;ad.setAttribute('aria-hidden','true');}
-  document.addEventListener('click',e=>{if(!ad||!go||!(e.target===go||go.contains(e.target)))return;const v=ad.value.trim(),kum=typeof PAD!=='undefined'&&PAD.active&&(v==='Ayla'||v==='Arden');if(v&&!kum)return;ad.value=T16('Yolcu','Traveller');A.bos=true;setTimeout(()=>{A.bos=false;ad.value='';},0);},true);}
+  document.addEventListener('click',e=>{if(!ad||!go||!(e.target===go||go.contains(e.target)))return;const v=ad.value.trim(),kum=typeof PAD!=='undefined'&&PAD.active;/* kumandada ad alanına hazır ad yazılır (1073), oyuncunun seçimi değildir */if(v&&!kum)return;ad.value=T16('Yolcu','Traveller');A.bos=true;setTimeout(()=>{A.bos=false;ad.value='';},0);},true);}
  /* oyuncular seçim ekranında arkada inmeye başlar */
  let ön=0;function onYukle(){if(ön)return;ön=1;(async()=>{try{await OY1081.hareket();for(const a of['gemi','thyra','ingrid','hroald','vidar','jorunn','sunniva','skarde','aslak','toke','tyge','einar','kandilci','mico','stig','birger','oddvar']){await OY1081.yukle(a);await uykusu(30);}}catch(e){ön=0;}})();}
  if(ACIK){const _s=showCreate;showCreate=function(){const r=_s.apply(this,arguments);setTimeout(onYukle,900);return r;};}
@@ -40,3 +40,5 @@ const AKIS1081=(()=>{
  {const _s=step27;step27=function(){if(A.on)return;return _s.apply(this,arguments);};}
  return{A,gec,kurtar,onYukle};
 })();
+/* 175 artık yalnız güverte vitrininin (1089, oyuncusuz) sahnesi. 176'nın kısa yolu ad önceden verilince çalışır (testler): sahne beklemez, çizmez. */
+if(typeof shipScene175==='function'){const _g=shipScene175;shipScene175=function(o){if(o&&o.oyuncusuz)return _g.apply(this,arguments);return{ready:Promise.resolve({hero:1,thyra:1}),render(){},dispose(){}};};}

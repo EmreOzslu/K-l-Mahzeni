@@ -7,8 +7,8 @@ const GEMI1081={
  yer(x,z){if(x<-4.02&&x>-5.84&&z>1.9&&z<2.95)return 1.5+Math.min(9,Math.max(0,Math.floor((-4.02-x)/.191)+1))*.2355;return 1.5;},
  yerUst:()=>3.62};
 /* gemi ağacı ve kasaba yapıları için ortak malzeme: tek dokuda ton (rgb), ortam gölgesi (a); ıslaklık yatay yüzeyde birikir */
-const YAPIMAT1081=(()=>{const TL=new THREE.TextureLoader(),TX=new Map();
- function doku(ad,ek,o={}){const k=ad+ek+(o.k||1)+(o.don||'');if(TX.has(k))return TX.get(k);const t=TL.load('assets/tex/'+ad+'_'+ek+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.repeat.setScalar(o.k||1);if(o.don)t.rotation=o.don;if(ek==='diff')t.encoding=THREE.sRGBEncoding;TX.set(k,t);return t;}
+const YAPIMAT1081=(()=>{const TX=new Map();
+ function doku(ad,ek,o={}){const k=ad+ek+(o.k||1)+(o.don||'');if(TX.has(k))return TX.get(k);const t=GORSEL744.doku('assets/tex/'+ad+'_'+ek+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.repeat.setScalar(o.k||1);if(o.don)t.rotation=o.don;if(ek==='diff')t.encoding=THREE.sRGBEncoding;TX.set(k,t);return t;}
  const lin=h=>new THREE.Color().setHex(h).convertSRGBToLinear();
  function mat(o){const m=new THREE.MeshStandardMaterial({color:lin(o.renk??0xffffff),roughness:o.puruz??1,metalness:o.metal||0,vertexColors:true,side:o.cift?THREE.DoubleSide:THREE.FrontSide});
   if(o.tex){m.map=doku(o.tex,'diff',o);if(o.nor!==0){m.normalMap=doku(o.tex,'nor',o);m.normalScale.setScalar(o.nor||1);}m.roughnessMap=doku(o.tex,'rough',o);}
