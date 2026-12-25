@@ -94969,11 +94969,11 @@ const KSF950=(()=>{
  const sade=z=>{if(!uygun(z))return false;const p=plan268(z.floor);return !p.donum&&!p.safe;};
  /* Kat sırası: her sistem kendi başına zar atınca tek kata yedi karşılaşma düşüyordu (ölçüldü: 7. kat). Karşılaşmalar tek yerden yer ister:
     eski dolgular (kayıkçı, lejyon, lanet sunağı, zar, 77'nin odası) kat başına en çok 2; canlı dünyanınkiler (inişçi, yalancı dirilen, korkuluk, eser) usta ve kuşatılmış ekiple birlikte en çok 2.
-    Yer bulamayan kaybolmaz: kendi kaydı durur, iki kez geri çevrilen üçüncüde yerini alır. */
+    Yer bulamayan kaybolmaz: kendi kaydı durur, bir kez geri çevrilen ikincide yerini alır. */
  const DOLGU={charon:1,legion:1,curse5:1,bet5:1,ev7:1},BEK={};
  function yer(z,k){if(!z||!z.floor)return true;const q=z.sira950||(z.sira950={d:0,y:0,v:{}});if(DOLGU[k]&&q.v[k])return false;/* aynı dolgu iki kez düşmez */if(q.v[k]!==undefined)return q.v[k];if(DOLGU[k])return q.v[k]=q.d<2&&!!++q.d;
   let s=q.y;try{if(typeof USTA1134!=='undefined'&&USTA1134.on()){const r=USTA1134.rec(),u=r&&USTA1134.burada(r,z.floor);if(u&&(!r.l[u]||r.o[u]))s++;}}catch(e){self.KH&&KH(e)}const ek=P&&P.k1078&&P.k1078.ekp;if(ek&&ek.some&&ek.some(e=>e.d==='kayip'&&e.f===z.floor))s++;
-  if(s<2||(BEK[k]|0)>=2){BEK[k]=0;q.y++;return q.v[k]=true;}BEK[k]=(BEK[k]|0)+1;return q.v[k]=false;}
+  if(s<2||(BEK[k]|0)>=1){BEK[k]=0;q.y++;return q.v[k]=true;}BEK[k]=(BEK[k]|0)+1;return q.v[k]=false;}
  const tohum=(a,b)=>{let h=Math.imul((a|0)^Math.imul((b|0)+1,0x9e3779b1),0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^(h>>>16))>>>0;};
  const RNG=a=>{a=a>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
  /* hedefe yürüme uzaklığı: her açık hücrede adım sayısı (dört yön) */
@@ -102355,7 +102355,18 @@ const HALK1090=(()=>{
  const ol=(o,v)=>{const q=v<.02?.0001:v;if(o.scale.x!==q)o.scale.setScalar(q);};
  function giy(o){const r=o.rig;if(!AK||!YONTU760.ac()||!r||r.p760)return;const id='halk1090:'+o.n;
   if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,1e-4)};/* aura yok; 0 olursa gölge kaldırma da kapanır */T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
-  if(!YONTU760.tak({rig:r,d:{},h29:1},id)){S.hata++;S.err=YONTU760.S.err;return;}
+  /* 76 may have cached the old mesh outline before the streamed body arrived.
+     Remove only its generated children (their geometry/material are shared),
+     so 760 can retire the old mesh and 1090d can bind the new material. */
+  const vurgular=[],z0=typeof TOWN!=='undefined'&&TOWN,z1=typeof Z!=='undefined'&&Z;
+  for(const z of z0===z1?[z0]:[z0,z1])if(z&&z.inter)for(const it of z.inter){
+   if(!it||it.g!==r.root||it._g76===undefined)continue;const H=it._g76,on=!!(H&&H.some(h=>h.visible));
+   if(H)for(const h of H){h.visible=false;if(h.userData?.h76&&h.parent)h.parent.remove(h);}
+   delete it._g76;vurgular.push([it,z,on]);
+  }
+  const giydi=YONTU760.tak({rig:r,d:{},h29:1},id);
+  for(const[it,z,on]of vurgular){const H=glObj76(it,z);if(H)glSet76(H,on);}
+  if(!giydi){S.hata++;S.err=YONTU760.S.err;return;}
   const N=r.B760.N;r.h1090={o,N,T:TAR.get(id),q:null,kp:1+Math.random()*4,k:-1,cn:0,ara:0,sol:0,bar:0};
   /* 29 kucaktakini o.box ile açar ve boyunu verir: o.box artık bedenin kendi kemiği. Eski kutu ve silindir gövdeyle birlikte kalktı */if(o.box){o.box=N.kutu;N.kutu.visible=false;}N.kutu.scale.setScalar(.0001);o.tool=null;for(const n of['dik','ara','sol','bar','kapak'])N[n].scale.setScalar(.0001);
   r.eyes99=null;r.fp99=0;S.n++;}
