@@ -20,8 +20,8 @@ def kur():
         P=Q[:,:3];T=birim(np.gradient(P,axis=0));m=P[len(P)*2//3:].mean(0);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];s=.35
         while s<d[-1]*.985:
             j=np.searchsorted(d,s).clip(1,len(P)-1);r=Q[j,3];t=T[j];e=birim(m+V(0,0,.12)-P[j]) if j>len(P)*.42 else birim(V(-P[j][0]*.4,-1.,.1));e=birim(e*.55+V(-.35,-1.,.05));e=birim(e-t*(e@t)+1e-6);w=np.cross(t,e)
-            for q in(-1,1):k=birim(e+w*q*.52);o_=max(r*.40,.004);w_=mD[0][kD.query_ball_point(P[j],r*2.2+.06)]-P[j];n_=np.linalg.norm(w_,axis=1);u_=n_[(w_@k)>n_*.965];pp.append(P[j]+k*((np.median(u_) if len(u_) else r)+o_*.16));nn.append(k);oo.append(max(r*.40,.004))
-            s+=max(r*.62,.012)
+            for q in(-1,1):k=birim(e+w*q*.52);o_=max(r*.33,.004);w_=mD[0][kD.query_ball_point(P[j],r*2.2+.06)]-P[j];n_=np.linalg.norm(w_,axis=1);u_=n_[(w_@k)>n_*.965];pp.append(P[j]+k*((np.median(u_) if len(u_) else r)+o_*.16));nn.append(k);oo.append(max(r*.33,.004))
+            s+=max(r*.56,.012)
     Y.ekle(cogalt(vz,np.array(pp),np.array(nn),np.array(oo)),VT,'Vantuz')
     # ---- üst gövde: zayıf, solungaçlı; öne eğik
     U=Alan((-1.15,-1.15,1.15),(1.15,.75,3.05),.0062);om=V(.40,.05,2.34);govde(U,(0,.05,1.52),(0,.0,2.04),(0,-.10,2.46),om,1.46,.72,10,.07)
@@ -98,4 +98,4 @@ def kur():
     for i,Q in enumerate(TT):k=np.linspace(0,len(Q)-1,6).astype(int);Y.kem.append(('dokunaç',[tuple(Q[j,:3]) for j in k]))
     Y.kem+=[('asa',[tuple(sb+ek*1.2),tuple(sb+ek*2.1),tuple(sb+ek*3.2)]),('manto',[(0,.10,3.02),(0,.42,3.12),(0,.70,3.0)]),('tekne',[(0,.26,2.10),(0,.60,3.1)])]
     Y.baba={'asa':'kol'};Y.kes={'dokunaç':[(1,.4),(3,.2)],'asa':[(0,.0)],'manto':[],'tekne':[(0,.10)]};Y.eklem={'dokunac':('koni',38,12)};Y.ic='et';Y.oz=950;Y.yogun={'tekne':.20,'asa':.25,'dokunaç':.26,'manto':.35,'omurga':1.5};Y.sonum=[.3,3.]
-    Y.zayif=['Karnındaki ışıklı kese: patlayınca dokunaçları bir süre felç olur'];Y.kam=dict(aci=-22,lens=56,alcak=.30,isik=1.25);Y.ayr=[((0,-.25,2.78),3.0,-20,2),((0,-.2,1.75),3.2,-16,0),((-.72,-.45,3.25),3.0,-20,2),((-.2,-1.3,.35),4.2,-24,16)];return Y
+    Y.zayif=['Karnındaki ışıklı kese: patlayınca dokunaçları bir süre felç olur'];Y.kam=dict(aci=-22,lens=56,alcak=.30,isik=1.25);Y.ayr=[((0,-.25,2.78),3.0,-20,2),((0,-.2,1.75),3.2,-16,0),((-.72,-.45,3.25),3.0,-20,2),((-.1,-1.0,.72),4.4,-24,12)];return Y
