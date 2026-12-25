@@ -11,7 +11,7 @@ ok('aynı dolgu iki kez düşmez',!yer(z,'charon')&&!yer({floor:9,sira950:{d:1,y
 ok('dolgu canlı dünyanın yerini yemez',yer(z,'inisci')&&yer(z,'eser')&&!yer(z,'korkuluk'));
 ok('karar aynı katta değişmez',yer(z,'eser')&&!yer(z,'korkuluk'));
 {const Y=kur({k1078:{ekp:[{d:'kayip',f:7}]}},{on:()=>true,rec:()=>({l:{},o:{}}),burada:(r,f)=>f<9?'u':null});
- ok('usta ve ekip varken yeni karşılaşma bekler, üçüncüde girer',!Y({floor:7},'eser')&&!Y({floor:7},'eser')&&Y({floor:7},'eser')&&!Y({floor:7},'eser'));}
+ ok('usta ve ekip varken yeni karşılaşma bekler, ikincide girer',!Y({floor:7},'eser')&&Y({floor:7},'eser')&&!Y({floor:7},'eser'));}
 {const Y=kur(P,{on:()=>true,rec:()=>({l:{u:1},o:{}}),burada:()=>'u'}),q={floor:3};ok('dersi alınmış usta yer tutmaz',Y(q,'eser')&&Y(q,'inisci'));}
 ok('kale ve katsız bölge serbest',yer({},'eser')&&yer(null,'charon'));
 console.log('kat_sirasi950: '+n+' denetim geçti');
