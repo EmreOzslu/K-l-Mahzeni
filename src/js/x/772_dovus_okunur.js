@@ -28,16 +28,16 @@ const OKU772=(()=>{
    /* vR: renk, güç · vP: saldırı dolumu, desen (0 yok 1 buz 2 ateş 3 şimşek 4 sersem), kalınlık, tohum */
    fragmentShader:`uniform float t;varying vec4 vR,vP;varying vec2 q;
    void main(){float r=length(q),a=atan(q.y,q.x);if(r>1.)discard;float w=vP.z;
-    float golge=.62*(1.-smoothstep(.30,.98,r));
-    float cizgi=smoothstep(.90-w,.93-w,r)*(1.-smoothstep(.93,.97,r));
-    float dis=smoothstep(.86-w,.90-w,r)*(1.-smoothstep(.97,1.,r));
+    float golge=.25*(1.-smoothstep(.30,.88,r));
+    float cizgi=smoothstep(.87-w,.90-w,r)*(1.-smoothstep(.88,.91,r));
+    float dis=smoothstep(.88,.91,r)*(1.-smoothstep(.98,1.,r));/* dış çeper: yarıçapın son %10'u siyah; renkli iz %60 kısık (Emre 25 Ara). Vuruş dolumu tam kalır */
     float d=0.,s=vP.w;
     if(vP.y>.5){if(vP.y<1.5)d=1.-smoothstep(.0,.10,abs(sin(a*3.))*r-.03);
      else if(vP.y<2.5)d=smoothstep(.45,.75,.5+.5*sin(a*7.+s+3.*sin(r*9.-t*7.)))*(1.-smoothstep(.55,.84,r));
      else if(vP.y<3.5)d=1.-smoothstep(.02,.09,abs(sin(a*2.5+s+floor(t*9.)*1.7+.7*sin(r*17.)))*r);
      else d=smoothstep(.52,.56,r)*(1.-smoothstep(.66,.70,r))*step(.38,fract((a/6.2832+t*.6)*3.));d*=1.-smoothstep(.80,.88,r);}
     float dol=vP.x>0.?1.-smoothstep(vP.x*.9-.03,vP.x*.9,r):0.;
-    vec3 c=mix(vec3(.02,.012,.01),vR.rgb,clamp(cizgi+d*.9,0.,1.));float al=max(golge*vR.a,max(dis*.75,max(cizgi*.95,d*.8))*vR.a);
+    vec3 c=mix(vec3(.02,.012,.01),vR.rgb,clamp(cizgi+d*.9,0.,1.));float al=max(golge*vR.a,max(dis*.6,max(cizgi*.14,d*.16))*vR.a);
     if(dol>0.){c=mix(c,vec3(1.,.16+.5*vP.x*vP.x,.06),dol*.8);al=max(al,dol*(.28+.5*vP.x));}
     gl_FragColor=vec4(c,al);}`});
   im=new THREE.InstancedMesh(g,m,N);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);im.name='iz772';im.frustumCulled=false;im.renderOrder=1;im.count=0;scene.add(im);}

@@ -44,7 +44,7 @@ const BEDEN1079=(()=>{
     Hepsinden sonra kendi rengini geri alır (uO79: kendi rengi, ışık çarpanı, köz çarpanı) ve kenar ışığını (uK79) ekler. Program ortak, sıradan düşmanda uniform sıfırdır. */
  if(AK){const M=THREE.Material.prototype,_b=M.onBuild,E='#include <encodings_fragment>',C='#include <color_fragment>';M.onBuild=function(o,p){_b.apply(this,arguments);if(!p||!p.skinning||!this.isMeshStandardMaterial||String(this.customProgramCacheKey()).indexOf('yontu760')<0)return;const f=p.fragmentShader;if(!f.includes(E)||!f.includes(C))return;
   p.fragmentShader=f.replace(C,'vec3 o79=diffuseColor.rgb*vColor.rgb;\n'+C).replace(E,`if(uK79.w>0.&&dot(emissive,vec3(1.))<.05){const vec3 L79=vec3(.2126,.7152,.0722);if(vG760>.05)gl_FragColor.rgb=max(gl_FragColor.rgb,o79*uO79.z*min(1.3,.5+.3*vG760));
-else{float l=dot(gl_FragColor.rgb,L79),k=max(dot(o79,L79),.004);gl_FragColor.rgb=mix(gl_FragColor.rgb,min(o79/k,vec3(4.))*l,.62)*uO79.y+o79*uO79.x;float r=1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);gl_FragColor.rgb+=uK79.rgb*uK79.w*r*r*r*r;}}
+else{float l=dot(gl_FragColor.rgb,L79),k=max(dot(o79,L79),.004);gl_FragColor.rgb=mix(gl_FragColor.rgb,min(o79/k,vec3(4.))*l,.62)*uO79.y+o79*uO79.x;float r=1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);gl_FragColor.rgb+=uK79.rgb*uK79.w*.15*r*r*r*r;}}
 `+E);S.sh=(S.sh||0)+1;};}
  /* öz: uO79 değeri */
  const oz=(f,k,g)=>({value:new THREE.Vector3(f,k,g)});

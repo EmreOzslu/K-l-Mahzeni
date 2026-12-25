@@ -19919,7 +19919,7 @@ function hoverUpdate(){HOV=null;HOVI=null;if(!hoverSurface10b||!INP.mouse||INP.c
   }else{const d=Math.hypot(dx,dy);if(d<44&&d<bd){bd=d;HOVI=it;}}}}
  setCur(HOV?'atk':HOVI?'use':'');
  const t=HOV||(CLK.kind==='enemy'&&CLK.tgt&&!CLK.tgt.dead&&!CLK.tgt.gone&&!CLK.tgt.hidden&&!CLK.tgt.ally&&Z.enemies.includes(CLK.tgt)?CLK.tgt:null);if(!t&&!HOVRING)return;
- if(!HOVRING){HOVRING=new THREE.Mesh(new THREE.RingGeometry(.78,1,40),new THREE.MeshBasicMaterial({color:0xff3a20,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));HOVRING.rotation.x=-Math.PI/2;HOVRING.renderOrder=5;scene.add(HOVRING);}
+ if(!HOVRING){HOVRING=new THREE.Mesh(new THREE.RingGeometry(.78,1,40),new THREE.MeshBasicMaterial({color:0xff3a20,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending}));HOVRING.rotation.x=-Math.PI/2;HOVRING.renderOrder=5;scene.add(HOVRING);}
  HOVRING.visible=!!t;if(t){HOVRING.position.set(t.x,.05,t.z);const r=(t.r||.45)*1.5+.15+Math.sin(T*8)*.04;HOVRING.scale.setScalar(r);HOVRING.material.color.setHex(t.rar===3?0xff7a20:t.rar===2?0xffd040:0xff3a20);}}
 let CURK=null;function setCur(k){if(CURK===k)return;CURK=k;document.body.classList.toggle('cur-atk',k==='atk');document.body.classList.toggle('cur-use',k==='use');}
 
@@ -83900,7 +83900,7 @@ gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004
   if(Z&&Z.enemies&&!(typeof FPS486!=='undefined'&&FPS486.weak))for(const e of Z.enemies)if(!e.olDone&&!e.dead&&e.rig&&e.rig.y760&&e.rig.ol==null){outline(e.rig,0x0a0604,.07);}});
  rim10=function(){};
  /* 76'nın yaklaşınca yanan altın kabuğu kişiden kalktı (kişi başına 48 çizime kadar); adı ve konuş düğmesi zaten çıkıyor. Sandık, sunak gibi eşyada sürer */
- if(typeof glObj76==='function'){const g=glObj76;glObj76=function(it){if(it&&it.kind==='npc')return it._g76||(it._g76=[]);return g.apply(this,arguments);};}
+ if(typeof glObj76==='function'){const g=glObj76;glObj76=function(it){if(it&&/^npc/.test(it.kind||'')&&!/gir$|provası/.test(it.label||''))return it._g76||(it._g76=[]);return g.apply(this,arguments);};}
  const pr=()=>{S.u.value.z=1.7+.6*Math.min(3,renderer.getPixelRatio());};pr();setInterval(pr,1500);
  window.__km708=(a,b)=>{if(a!=null)S.u.value.x=a;if(b!=null)S.u.value.y=b;return{n:S.n,kah:S.kah,dus:S.dus,lib:S.lib,u:S.u.value.toArray()};};
  return S;
@@ -89184,16 +89184,16 @@ const OKU772=(()=>{
    /* vR: renk, güç · vP: saldırı dolumu, desen (0 yok 1 buz 2 ateş 3 şimşek 4 sersem), kalınlık, tohum */
    fragmentShader:`uniform float t;varying vec4 vR,vP;varying vec2 q;
    void main(){float r=length(q),a=atan(q.y,q.x);if(r>1.)discard;float w=vP.z;
-    float golge=.62*(1.-smoothstep(.30,.98,r));
-    float cizgi=smoothstep(.90-w,.93-w,r)*(1.-smoothstep(.93,.97,r));
-    float dis=smoothstep(.86-w,.90-w,r)*(1.-smoothstep(.97,1.,r));
+    float golge=.25*(1.-smoothstep(.30,.88,r));
+    float cizgi=smoothstep(.87-w,.90-w,r)*(1.-smoothstep(.88,.91,r));
+    float dis=smoothstep(.88,.91,r)*(1.-smoothstep(.98,1.,r));/* dış çeper: yarıçapın son %10'u siyah; renkli iz %60 kısık (Emre 25 Ara). Vuruş dolumu tam kalır */
     float d=0.,s=vP.w;
     if(vP.y>.5){if(vP.y<1.5)d=1.-smoothstep(.0,.10,abs(sin(a*3.))*r-.03);
      else if(vP.y<2.5)d=smoothstep(.45,.75,.5+.5*sin(a*7.+s+3.*sin(r*9.-t*7.)))*(1.-smoothstep(.55,.84,r));
      else if(vP.y<3.5)d=1.-smoothstep(.02,.09,abs(sin(a*2.5+s+floor(t*9.)*1.7+.7*sin(r*17.)))*r);
      else d=smoothstep(.52,.56,r)*(1.-smoothstep(.66,.70,r))*step(.38,fract((a/6.2832+t*.6)*3.));d*=1.-smoothstep(.80,.88,r);}
     float dol=vP.x>0.?1.-smoothstep(vP.x*.9-.03,vP.x*.9,r):0.;
-    vec3 c=mix(vec3(.02,.012,.01),vR.rgb,clamp(cizgi+d*.9,0.,1.));float al=max(golge*vR.a,max(dis*.75,max(cizgi*.95,d*.8))*vR.a);
+    vec3 c=mix(vec3(.02,.012,.01),vR.rgb,clamp(cizgi+d*.9,0.,1.));float al=max(golge*vR.a,max(dis*.6,max(cizgi*.14,d*.16))*vR.a);
     if(dol>0.){c=mix(c,vec3(1.,.16+.5*vP.x*vP.x,.06),dol*.8);al=max(al,dol*(.28+.5*vP.x));}
     gl_FragColor=vec4(c,al);}`});
   im=new THREE.InstancedMesh(g,m,N);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);im.name='iz772';im.frustumCulled=false;im.renderOrder=1;im.count=0;scene.add(im);}
@@ -101623,7 +101623,7 @@ const BEDEN1079=(()=>{
     Hepsinden sonra kendi rengini geri alır (uO79: kendi rengi, ışık çarpanı, köz çarpanı) ve kenar ışığını (uK79) ekler. Program ortak, sıradan düşmanda uniform sıfırdır. */
  if(AK){const M=THREE.Material.prototype,_b=M.onBuild,E='#include <encodings_fragment>',C='#include <color_fragment>';M.onBuild=function(o,p){_b.apply(this,arguments);if(!p||!p.skinning||!this.isMeshStandardMaterial||String(this.customProgramCacheKey()).indexOf('yontu760')<0)return;const f=p.fragmentShader;if(!f.includes(E)||!f.includes(C))return;
   p.fragmentShader=f.replace(C,'vec3 o79=diffuseColor.rgb*vColor.rgb;\n'+C).replace(E,`if(uK79.w>0.&&dot(emissive,vec3(1.))<.05){const vec3 L79=vec3(.2126,.7152,.0722);if(vG760>.05)gl_FragColor.rgb=max(gl_FragColor.rgb,o79*uO79.z*min(1.3,.5+.3*vG760));
-else{float l=dot(gl_FragColor.rgb,L79),k=max(dot(o79,L79),.004);gl_FragColor.rgb=mix(gl_FragColor.rgb,min(o79/k,vec3(4.))*l,.62)*uO79.y+o79*uO79.x;float r=1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);gl_FragColor.rgb+=uK79.rgb*uK79.w*r*r*r*r;}}
+else{float l=dot(gl_FragColor.rgb,L79),k=max(dot(o79,L79),.004);gl_FragColor.rgb=mix(gl_FragColor.rgb,min(o79/k,vec3(4.))*l,.62)*uO79.y+o79*uO79.x;float r=1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);gl_FragColor.rgb+=uK79.rgb*uK79.w*.15*r*r*r*r;}}
 `+E);S.sh=(S.sh||0)+1;};}
  /* öz: uO79 değeri */
  const oz=(f,k,g)=>({value:new THREE.Vector3(f,k,g)});
@@ -102331,7 +102331,7 @@ const HALK1090=(()=>{
  const AK=acik710(1090),{cl,mix,sm}=TERZI1090,S={n:0,hata:0,err:null},PI=Math.PI,TAR=YONTU760.TAR;
  const ol=(o,v)=>{const q=v<.02?.0001:v;if(o.scale.x!==q)o.scale.setScalar(q);};
  function giy(o){const r=o.rig;if(!AK||!YONTU760.ac()||!r||r.p760)return;const id='halk1090:'+o.n;
-  if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,.10)};T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
+  if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,1e-4)};/* aura yok; 0 olursa gölge kaldırma da kapanır */T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
   if(!YONTU760.tak({rig:r,d:{},h29:1},id)){S.hata++;S.err=YONTU760.S.err;return;}
   const N=r.B760.N;r.h1090={o,N,T:TAR.get(id),q:null,kp:1+Math.random()*4,k:-1,cn:0,ara:0,sol:0,bar:0};
   /* 29 kucaktakini o.box ile açar ve boyunu verir: o.box artık bedenin kendi kemiği. Eski kutu ve silindir gövdeyle birlikte kalktı */if(o.box){o.box=N.kutu;N.kutu.visible=false;}N.kutu.scale.setScalar(.0001);o.tool=null;for(const n of['dik','ara','sol','bar','kapak'])N[n].scale.setScalar(.0001);
@@ -102460,7 +102460,7 @@ const ESNAF1090=(()=>{
  if(HALK1090.AK){const kur=()=>{const L=liste();if(!L.length)return;let q=L[0],m=1e9;for(const x of L){const d=Math.hypot(x.x-P.x,x.z-P.z);if(d>14&&d<m||m>1e8){if(d<=14&&m<1e9)continue;m=d;q=x;}}try{giy(q);}catch(e){S.err=String(e.stack||e);console.warn('1090 esnaf',e);}};
   let t=0;XTICK.push(dt=>{if((t-=dt)>0)return;t=.7;if(kasaba1090()&&!(typeof AKICI754!=='undefined'&&AKICI754.S.on))kur();});}
  /* yakındaki sakinin vurgusu (76): eski dış hat ince kumaşın içini dolduruyordu; artık kendi kenar ışığı parlar, ek çizim yok */
- if(HALK1090.AK&&typeof glObj76==='function'){const g0=glObj76;glObj76=function(it){if(it&&it._g76===undefined&&it.g){let m=null;it.g.traverse(o=>{if(!m&&o.name==='yontu760'&&o.material.k79)m=o;});if(m){let a=false;const K9=()=>m.material.k79&&m.material.k79.value;return it._g76=[{get visible(){return a;},set visible(v){a=v;const k=K9();if(k)k.w=v?.95:.10;}}];}}return g0.apply(this,arguments);};}
+ if(HALK1090.AK&&typeof glObj76==='function'){const g0=glObj76;glObj76=function(it){if(it&&it._g76===undefined&&it.g){let m=null;it.g.traverse(o=>{if(!m&&o.name==='yontu760'&&o.material.k79)m=o;});if(m){let a=false;const K9=()=>m.material.k79&&m.material.k79.value;return it._g76=[{get visible(){return a;},set visible(v){a=v;const k=K9();if(k)k.w=it.kind==='selvi'?(v?6:2):1e-4;/* aura yalnız ana görev verende (Sigrun) */}}];}}return g0.apply(this,arguments);};}
  return{E,S,liste,giy,adim};
 })();
 /* yukarıda Z terzinin kısa adı: bölge dışarıdan sorulur */
