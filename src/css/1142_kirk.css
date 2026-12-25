@@ -1,0 +1,19 @@
+/* 1142 · Sigvald'ın kırk günü: söz, üç tuş, yaralar */
+body.kirk1142 :is(#slots,#hL,#hR,#plate,#buffs,#mmw,#streakB,#xpb,#hz965,#gl14,#lootlog,#drwb10,#upq,#ml17,#sv16,#xact,#hm980,#fk952,#social609,#hgm,#clk584,#ash522){visibility:hidden!important;pointer-events:none!important}
+body.kirk1142 :is(#slots,#hL,#hR,#plate,#buffs,#mmw,#hgm) *{visibility:hidden!important;pointer-events:none!important}
+#kg1142{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,6px);width:min(580px,84vw);text-align:center;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:46;text-shadow:0 1px 3px #000,0 0 14px #000c}
+#kg1142.on{opacity:1;transform:translate(-50%,0)}
+#kg1142 b{display:block;min-height:16px;font:600 13px/1.2 var(--f-baslik,inherit);color:#c9a877;margin-bottom:3px}
+#kg1142 p{margin:0;font-size:19px;line-height:1.35;color:#efe4cf}#kg1142.ic p{font-style:italic;color:#d9d2c2}
+#kgor1142{position:fixed;inset:0;background:#040303;opacity:0;pointer-events:none;z-index:9}
+.kgb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:44;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}
+.kgb i{display:flex;gap:5px}.kgb u{width:20px;height:7px;background:#b0382a;box-shadow:0 0 0 1px #0009}.kgb u.b{background:#2c2522}
+.kgt{display:flex;gap:10px}
+.kgb button{--k:0;position:relative;pointer-events:auto;width:86px;height:70px;margin:0;padding:0;border:1px solid #6b5434;border-radius:4px;background:linear-gradient(#2a221aee,#15100cee);color:#e0cfa8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;font-size:14px;cursor:pointer;touch-action:none;overflow:hidden}
+.kgb button[hidden]{display:none}.kgb button svg{width:26px;height:26px}
+.kgb button::after{content:"";position:absolute;inset:0;background:#080504b8;transform:scaleY(var(--k));transform-origin:bottom}
+.kgb button:active{border-color:#e8d2a0}.kgb button:focus-visible,#kgx1142:focus-visible{outline:2px solid #ffe2a8;outline-offset:2px}
+#kgx1142{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:44;min-height:44px;padding:0 14px;border:1px solid #6b5434;border-radius:4px;background:#17110ce0;color:#d6c39a;font:inherit;font-size:14px;cursor:pointer}
+@media (max-height:480px){.kgb{left:auto;right:calc(16px + env(safe-area-inset-right));transform:none;align-items:flex-end}#kg1142{bottom:calc(20px + env(safe-area-inset-bottom));left:42%;width:min(380px,46vw)}#kg1142 p{font-size:16px}}
+@media (max-width:760px) and (orientation:portrait){.kgb{left:auto;right:14px;transform:none;align-items:flex-end;bottom:calc(28px + env(safe-area-inset-bottom))}.kgt{flex-direction:column}#kg1142{bottom:calc(300px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){#kg1142{transition:none}}

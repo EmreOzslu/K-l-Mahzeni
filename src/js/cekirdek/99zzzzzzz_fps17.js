@@ -10,7 +10,7 @@
     Her yeni iskelet (doğan düşman, kahraman yeniden kurulumu) kendi programını ve dokusunu yükleme anında hazırlar.
  Kapatma: SET.sk17=false (yeni kurulan modellerde). Kare başına new yok; tarama yalnız sayı karşılaştırması. */
 const FPS17={L:31,EXC:/^(weap|wpn|shield|shld|cape|cloak|hair|bow|quiv|sheath|blade|flail|spear|book|tome|lamp|lant|orb|wing|tail|whip|staff|stave|off)/i,
- rigs:[],ri:0,G:new Map(),OG:new Map(),Gn:0,lights:null,ts:null,olm:{},st:{rigs:0,parts:0,meshes:0,heal:0},M:null,N:null};
+ rigs:[],ri:0,bos:0,G:new Map(),OG:new Map(),Gn:0,lights:null,ts:null,olm:{},st:{rigs:0,parts:0,meshes:0,heal:0},M:null,N:null};
 function okPart17(m){const t=m.material;if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||!t||Array.isArray(t))return false;
  const u=m.userData;if(u.sk17||u.dyn17||u.base||u.own||m.morphTargetInfluences)return false;
  if(t.transparent||t.side===THREE.BackSide||t.aoMap||t.lightMap||t===blobMat)return false;
@@ -69,14 +69,16 @@ function sk17(r){
   const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();const R=(FPS17.N||(FPS17.N=new THREE.Matrix4()));
   const jobs=[];for(const L of by.values()){if(L.length<2)continue;const bi=L.map(m=>bone(m.parent));
    const sig=L.map((m,k)=>{R.multiplyMatrices(inv,m.matrixWorld);return m.geometry.uuid+'@'+bi[k]+':'+R.elements.map(v=>Math.round(v*400)).join(',');}).join('|');jobs.push({L,bi,sig});}
-  const skel=new THREE.Skeleton(B.slice());const sms=[],src=[];
-  for(const j of jobs){let G=FPS17.G.get(j.sig);if(G){FPS17.G.delete(j.sig);FPS17.G.set(j.sig,G);}/* LRU: isabet sona taşınır */
+  /* bos17: hazır beden (170/686) takılan kahramanın kodla kurulan gövdesi hiç çizilmez. Parçalar yine katman 31'e iner (hayalet izi onları kopyalar),
+     ama görünmeyecek birleşik geometri üretilmez: tam mitik takımda her kuşanmada iki kez, ~370 ms sürüyordu */
+  if(FPS17.bos)r.bos17=1;const bos=!!r.bos17,skel=bos?null:new THREE.Skeleton(B.slice());const sms=[],src=[];
+  for(const j of jobs){if(!bos){let G=FPS17.G.get(j.sig);if(G){FPS17.G.delete(j.sig);FPS17.G.set(j.sig,G);}/* LRU: isabet sona taşınır */
    else{G=geo17(j.L,j.bi,inv);/* önbellek doluysa en eski çıkar (kasaba 400'ü dolduruyordu, zindanda hiç isabet yoktu); çıkan geometri sahibine döner:
      onu kullanan son iskelet söküldüğünde bırakılır (paylaşan başka iskelet varsa three yeniden yükler) */
     if(FPS17.G.size>=400){const k0=FPS17.G.keys().next().value,G0=FPS17.G.get(k0);FPS17.G.delete(k0);delete G0.dispose;G0.userData.own17=1;}
     FPS17.G.set(j.sig,G);FPS17.Gn++;G.dispose=function(){};}
    const m0=j.L[0];const sm=new THREE.SkinnedMesh(G,bad.has(m0.material)?px17(m0.material):m0.material);sm.userData.sk17=1;sm.userData.ol=1;sm.castShadow=m0.castShadow;sm.receiveShadow=m0.receiveShadow;sm.renderOrder=m0.renderOrder;sm.name='sk17';
-   root.add(sm);sm.updateMatrixWorld(true);sm.bind(skel,sm.matrixWorld);sms.push(sm);
+   root.add(sm);sm.updateMatrixWorld(true);sm.bind(skel,sm.matrixWorld);sms.push(sm);}
    j.L.forEach((m,q)=>{m.layers.set(FPS17.L);R.multiplyMatrices(inv,m.matrixWorld);src.push({m,p:m.parent,g:m.geometry,v:m.geometry.attributes.position.version,e:Float32Array.from(m.matrix.elements),ol0:!!m.userData.ol,bi:j.bi[q],rel:R.clone()});});}
   r.sk17=sms;r.s17=src;r.skel17=skel;FPS17.rigs.push(r);FPS17.st.rigs++;FPS17.st.parts+=src.length;FPS17.st.meshes+=sms.length;
  }catch(e){console.warn('sk17',e);}
@@ -103,7 +105,7 @@ function olSk17(c,th){const k=c+'|'+th;let m=FPS17.olm[k];if(m)return m;m=new TH
  const sms=rig.sk17;for(const sm of sms)sm.parent.remove(sm);/* birleşmeyen parçalar eski yolla; gizli asıllar bayraklı */
  const hid=[];for(const s of rig.s17)if(!s.m.userData.ol){hid.push(s.m);s.m.userData.ol=1;}
  try{_ol.apply(this,arguments);}finally{for(const m of hid)m.userData.ol=0;for(const sm of sms)rig.root.add(sm);}
- if(rig.ol17)for(const h of rig.ol17)if(h.parent)h.parent.remove(h);rig.ol17=[];rig.ol17c=[col,th];
+ if(rig.ol17)for(const h of rig.ol17)if(h.parent)h.parent.remove(h);rig.ol17=[];rig.ol17c=[col,th];if(!sms.length)return;
  const t=Math.min(.03,Math.max(.012,(th||.07)*.25));
  const P0=rig.s17.filter(s=>!s.ol0&&!s.m.userData.noOl&&!s.m.material.transparent&&!s.m.material.isMeshBasicMaterial);/* noOl: ince aksesuar (zincir, şerit) kabuğa girmez (V6-11) */if(!P0.length)return;
  const k=P0.map(s=>s.g.uuid+'@'+s.bi+':'+s.rel.elements.map(v=>Math.round(v*400)).join(',')).join('|');let G=FPS17.OG.get(k);if(!G){G=rel17(P0);if(FPS17.OG.size<200){FPS17.OG.set(k,G);G.dispose=function(){};}}
