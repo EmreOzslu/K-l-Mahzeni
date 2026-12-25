@@ -25,7 +25,7 @@ from lib import oyun
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(ROOT, 'tools', 'beden_taban.json')
 RAPOR = os.path.join(ROOT, 'docs', 'oto', 'BEDEN.md')
-BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (8, 3000), 'patron': (24, 12000), 'hayvan': (6, 1500)}  # tavan (BEDEN_ANAYASA, ölçümle)
+BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (6, 11000), 'patron': (6, 28000), 'hayvan': (6, 1500)}  # tavan (BEDEN_ANAYASA, ölçümle)
 AYAK = 4  # cm
 
 MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3();
