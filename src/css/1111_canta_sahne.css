@@ -1,0 +1,16 @@
+/* 1111 · Çanta sahnesi (Emre, 25 Ara: "envanter bozulmuş"): geniş ekranda kahraman kendi alanını alır, yuvalar üstüne binmez,
+   nitelikler kesilmez, ayrıntı sütunu boyunca iner. Telefon düzeni 673'te, dokunulmaz. */
+@media (min-width:1000px) and (min-height:541px){
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody{--c1:clamp(300px,29%,430px)!important;--c3:clamp(250px,25%,360px)!important;
+ grid-template-columns:var(--c1) minmax(0,1fr) var(--c3)!important;column-gap:calc(16*var(--q))!important;align-items:stretch!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw{display:flex!important;flex-direction:column;gap:calc(6*var(--q));height:100%;overflow:hidden!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw>*{flex:none;margin:0!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw>.doll5{flex:1 1 0!important;width:100%!important;max-width:none!important;height:auto!important;min-height:calc(300*var(--q))!important;aspect-ratio:auto!important;max-height:calc(640*var(--q))!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .doll5>.hero673{height:100%;-webkit-mask-image:none;mask-image:none}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .dollw>.st5{display:grid!important;grid-template-columns:1fr 1fr;gap:calc(2*var(--q)) calc(16*var(--q));padding:calc(4*var(--q)) 0!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .dollw>.st5>:not(.sb5){grid-column:1/-1}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .bag5{grid-template-columns:repeat(auto-fill,minmax(calc(52*var(--q)),1fr))!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.tipw{height:100%;box-sizing:border-box}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.bagw{position:relative!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .bagw .bt5>.cap5{position:absolute!important;right:0;top:calc(3*var(--q));margin:0!important}
+}

@@ -198,7 +198,7 @@ function qReward(q){const g=Math.round(150*(1+P.lvl*.6));P.gold+=g;gainXp(Math.r
 {const _og=openGuardChest;openGuardChest=function(it){_og(it);qProg('chest',1);stat('chests');};}
 {const _ef2=enterFloor;enterFloor=function(f,s){const b=Z;_ef2(f,s);if(Z!==b&&inDungeon())qProg('floor',1);};}
 const ACHS=[
- ['k100','İlk Kan','100 düşman öldür',()=>P.stt.kills>=100,{title:'Kasap'}],['k1k','Kül Hasadı','1.000 düşman öldür',()=>P.stt.kills>=1000,{trail:1}],['k10k','Katliam','10.000 düşman öldür',()=>P.stt.kills>=1e4,{title:'Katliamcı'}],
+ ['k100','İlk Kan','100 düşman öldür',()=>P.stt.kills>=100,{title:'Kasap'}],['k1k','Kuyu Hasadı','1.000 düşman öldür',()=>P.stt.kills>=1000,{trail:1}],['k10k','Katliam','10.000 düşman öldür',()=>P.stt.kills>=1e4,{title:'Katliamcı'}],
  ['e50','Avcı','50 elit öldür',()=>P.stt.elites>=50,{glow:1}],['e500','Elit Avcısı','500 elit öldür',()=>P.stt.elites>=500,{title:'Elit Avcısı'}],
  ['b1','Taç Düştü','Bir bölge patronunu yen',()=>P.stt.bosses>=1,{title:'Kral Katili'}],['b5','Beş Taç','5 patron yen',()=>P.stt.bosses>=5,{cloak:5}],
  ['f50','Elli Basamak','50. kata ulaş',()=>P.maxFloor>=50,{tint:1}],['f150','Derinlerde','150. kata ulaş',()=>P.maxFloor>=150,{cloak:6}],['f250','Dibin Dibi','250. kata ulaş',()=>P.maxFloor>=250,{title:'Dipteki',glow:4}],

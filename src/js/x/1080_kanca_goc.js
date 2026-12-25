@@ -2,7 +2,7 @@
  Tek fark (261 ile aynı kural): dinleyici yalnız düşman o çağrıda gerçekten öldüyse çalışır. Öncelik 90: 261'dekilerden sonra, yeni dinleyicilerden önce. */
 /* 18_km2.js:133 */ON.add('kill',e=>{if(e.boss&&BREP.e===e)BREP.e=null;},90,'km2-cagri');
 /* 18_km2.js:212 */ON.add('kill',e=>{if(e.rar>=2)fateProg('elit');if(e.boss)fateProg('patron');},90,'km2-kader');
-/* 18_km2.js:232 */ON.add('kill',e=>{if(!inDungeon()||guestNet())return;if(e.rar>=2&&chance(.35)){X3();P.seeds=(P.seeds||0)+1;if(P.seeds%5===0)msg(`❦ Kül Tohumu: ${P.seeds}`);}},90,'km2-tohum');
+/* 18_km2.js:232 */ON.add('kill',e=>{if(!inDungeon()||guestNet())return;if(e.rar>=2&&chance(.35)){X3();P.seeds=(P.seeds||0)+1;if(P.seeds%5===0)msg(`❦ Avlu Tohumu: ${P.seeds}`);}},90,'km2-tohum');
 /* 52_sefer.js:21 */ON.add('kill',e=>{if(SFR&&Z===SFR.z&&!e.summon)SFR.kills++;},90,'sefer52');
 /* 14_more.js:113 */ON.add('kill',e=>{if(inDungeon()&&!e.summon&&Z.clrK!=null)Z.clrK++;champKill(e);},90,'more14');
 /* 99r_coop10.js:28 */ON.add('kill',e=>{if(e.br10)e.br10.kills++;},90,'coop10');

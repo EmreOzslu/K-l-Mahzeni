@@ -5,7 +5,11 @@
 const GORSEL744=(()=>{
  const SURUM={}/*GORSEL_SURUM*/,ARA=[1500,4000,9000,20000,45000];
  const isler=new Map(),sayfalar=[],adres=new Map();
- const yol=u=>u.includes('?')||!Object.hasOwn(SURUM,u)?u:u+'?v='+SURUM[u];
+ /* 1090 · ağaç baskı: boyalı ikon sayfası yerine aynı ölçülerdeki baskısı açılır (tools/agac_baski.py). Tek geçiş yeri burası. Kapatma: ?c1090=0 */
+ const BASKI=typeof location==='undefined'||!/[?&]c1090=0/.test(location.search);
+ const baski=u=>{if(!BASKI)return u;const m=/^assets\/(ic12|equip547|ui12|artbook)\/([\w-]+)\.(?:webp|png)$/.exec(u);if(!m)return u;
+  const v='assets/baski1090/'+(m[1]==='ic12'?'ic12-':m[1]==='equip547'?'eq-':m[1]==='artbook'?'kart-':'')+m[2]+'.webp';return Object.hasOwn(SURUM,v)?v:u;};
+ const yol=u=>{u=baski(u);return u.includes('?')||!Object.hasOwn(SURUM,u)?u:u+'?v='+SURUM[u];};
  /* st: 1 iniyor · 2 hazır · 3 yeniden denenecek · 4 dinlenmede (bağlantı ya da yeni istek uyandırır) */
  function dene(q){
   q.st=1;q.n++;let bitti=false;

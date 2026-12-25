@@ -31,7 +31,7 @@ with sync_playwright() as p:
         if OUT:os.makedirs(OUT,exist_ok=True);im.save(f'{OUT}/{ad}.png')
         def fark(q):r,_,b=ImageStat.Stat(im.crop(q)).mean;return round(r-b,1)
         return fark((250,400,420,440)),fark((400,255,500,300))
-    D="JSON.stringify([CEHRE678.PR.kasaba,CEHRE678.TN,CEHRE678.D[95]])"
+    D="JSON.stringify([CEHRE678.PR.kasaba,CEHRE678.PR.kasaba.T,CEHRE678.D[95]])"
     d0,r0=ev(D),renk('sicak');ok('varsayılan kapalı',d0.endswith(',0]') and ev('GECE1083.ac')is False,r0)
     say=ev("(()=>{const d=document.createElement('div');d.id='t1083';d.innerHTML=setHTML();document.body.appendChild(d);const n=d.querySelectorAll('[data-gece1083]').length;if(n)d.querySelector('[data-gece1083]').click();const a=d.querySelector('[data-gece1083]');const y=a&&a.textContent;d.remove();return JSON.stringify([n,SET.gece1083,y])})()")
     ok('ayar düğmesi açar',say=='[1,1,"Soğuk gece"]',say)

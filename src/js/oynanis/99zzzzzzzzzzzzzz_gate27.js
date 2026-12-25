@@ -24,7 +24,7 @@ const GATE27=[
  ['s:rune',8,t27('Kale · Mühürhane','Keep · Seal-house'),t27('Rünleri işle, birleştir, becerilerine güç kat.','Craft and fuse runes to empower skills.')],
  ['x:oath',10,t27('Menü','Menu'),t27('Kilit taşları: büyük bir bedel karşılığında büyük bir güç.','Keystones: great power at a great price.')],
  ['s:atlas',10,t27('Kale · Mühürhane','Keep · Seal-house'),t27('Kül haritası: zindan haritalarını aç ve ilerle.','Ash atlas: unlock and progress map dungeons.')],
- ['s:clan',10,t27('Kale · Talimhane','Keep · Barracks'),t27('Kül Kardeşliği: klan kur, sancak taşı.','Ash Brotherhood: found a clan, carry a banner.')],
+ ['s:clan',10,t27('Kale · Talimhane','Keep · Barracks'),t27('Kafes Kardeşliği: klan kur, sancak taşı.','Cage Brotherhood: found a clan, carry a banner.')],
  ['x:sefer',12,t27('Menü','Menu'),t27('Haftanın özel koşusu; herkes aynı tohumla yarışır.','Weekly special run; everyone races the same seed.')],
  ['s:mirror',14,t27('Kale · Mühürhane','Keep · Seal-house'),t27('Gece aynası: kendi gölgenle dövüştüğün zindan.','Night mirror: a dungeon where you fight your shadow.')],
  ['s:sea',16,t27('Kale','Keep'),t27('Kül Denizi seferleri.','Ash Sea voyages.')],

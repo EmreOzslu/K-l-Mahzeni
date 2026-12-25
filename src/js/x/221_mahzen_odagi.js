@@ -1,7 +1,7 @@
 /* x221 · Mahzen odağı: yan bölgelerin yeni seferlerini kapat, kayıtlarına/aktif seferlerine dokunma. */
 const SIDE221=new Set(['device','xs_world','xs_w10kuzey','xs_w10dogu','xs_w10bati','xs_w10bozkir','xs_sea','xs_atlas','xs_train','xs_train10','xs_uber12']);
 const SOON221=[
- ['Açık Dünya','Open World','Kül Bozkırı, sınır bölgeleri ve Ocak','Ashen Steppe, borderlands and the Hearth'],
+ ['Açık Dünya','Open World','Yel Bozkırı, sınır bölgeleri ve Ocak','Ashen Steppe, borderlands and the Hearth'],
  ['Atlas','Atlas','Harita Cihazı ve yan seferler','Map Device and side expeditions'],
  ['Kül Denizi','Ashen Sea','Liman ve batık takımadalar','Harbor and sunken archipelago'],
  ['Talim ve Arena','Training and Arena','Talim alanları, arena ve haftalık patron','Training grounds, arena and the weekly boss']

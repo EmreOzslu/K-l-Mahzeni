@@ -32,7 +32,7 @@
    // Clear the old portrait immediately; pending or failed loads use the same matte.
    visible174(true);
    folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
-   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':(id==='sovalye'||id==='cadi')?'guverte1':'folio1'),first=!pending.has(id);
+   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':'folio1'),first=!pending.has(id);
    if(first)pending.add(id);
    GORSEL744.resim(u,first?im=>{pending.delete(id);if(!im.naturalWidth)return;im.alt='';im.decoding='async';store.set(id,im);show174(id,im);}:undefined);
   }

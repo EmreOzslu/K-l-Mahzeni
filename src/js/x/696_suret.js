@@ -8,7 +8,7 @@ const SURET696=(()=>{
  const off=/[?&]c696=0\b/.test(location.search),S={t:0,st:0,haz:0,cls:'',o:1,b:1,n:0,err:0,ad:0,zn:0,vu:0,L:[],k:0,btn:null,yk:0},SURE=12,T3=THREE;
  const on=()=>!off&&SET.suret696!==false&&P&&(P.cls==='sovalye'||P.cls==='cadi')&&P.lvl>=10&&P.rig&&P.rig.kg170;
  const tt=(a,b)=>typeof LANG12!=='undefined'&&LANG12==='en'?b:a,az=()=>{try{return KOR182.reduce.matches;}catch(_){return false;}};
- const AD={sovalye:()=>[tt('KÜL DEVİ','THE ASH COLOSSUS'),tt('Ocak seni hatırladı.','The hearth remembers you.')],cadi:()=>[tt('FIRTINA ECESİ','QUEEN OF THE STORM'),tt('Gökyüzü diz çöker.','The sky kneels.')]};
+ const AD={sovalye:()=>[tt('KAZAN DEVİ','THE ASH COLOSSUS'),tt('Ocak seni hatırladı.','The hearth remembers you.')],cadi:()=>[tt('FIRTINA ECESİ','QUEEN OF THE STORM'),tt('Gökyüzü diz çöker.','The sky kneels.')]};
  const R={sovalye:[1.7,.5,.09],cadi:[.45,.95,1.7]},HX={sovalye:0xff7a1e,cadi:0x9fd6ff};
  const U={t:{value:0},g:{value:0},c:{value:new T3.Color()},m:{value:0}};
  const GU=`uniform float t,g,m;uniform vec3 c;float h1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}`;

@@ -1,5 +1,5 @@
 /* 434 · Atölyedeki "Akrobatik Dövüş" provaları oyunda (editor/akrobatik361.js, elle işlenmiş özgün vurgular).
-   Kül Şövalyesi: takla → "Yuvarlanış · geniş gardla çıkış", hamle sıçrayışı → "Ağır iniş · omuzlar yere oturur".
+   Pas Şövalyesi: takla → "Yuvarlanış · geniş gardla çıkış", hamle sıçrayışı → "Ağır iniş · omuzlar yere oturur".
    Fırtına Cadısı: takla → "Işınlanma çıkışı · alçak kayış", hamle → "Fırtına adımı · havayı söndür".
    Alt gövde ve kök oyunun kendi takla/hamle hareketinden gelir; burada yalnız omurga, köprücük, kol, boyun ve baş
    atölyedeki actStudy ölçekleriyle bükülür. Hasar, yön, dokunulmazlık ve hız değişmez. Yeni ışık yok, kare başına ayırma yok.

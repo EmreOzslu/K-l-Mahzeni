@@ -4,8 +4,8 @@ PERSIST.push('prolog10');
 const PRO10={on:false,st:0,t:0,z:null,e:null,btn:null};
 function proHint10(t){try{msg('<span style="color:#c8b090;opacity:.85">'+t+'</span>');}catch(e){}}
 function proStart10(){if(PRO10.on)return;PRO10.on=true;PRO10.st=0;PRO10.t=0;
- const z=newZone('dungeon',{act:0,alvl:1,floor:1});z.seed=4242;z.ff=1;z.prolog10=1;seeded(4242,()=>genDungeon(z));seeded(4243,()=>decorate(z));buildTiles(z);z.name='Kül Yolu';
- if(DZ)disposeZone(DZ);DZ=z;switchZone(z,z.start);PRO10.z=z;banner('KÜL YOLU','Kül Kalesi surlarına az kaldı');
+ const z=newZone('dungeon',{act:0,alvl:1,floor:1});z.seed=4242;z.ff=1;z.prolog10=1;seeded(4242,()=>genDungeon(z));seeded(4243,()=>decorate(z));buildTiles(z);z.name='İskele Yolu';
+ if(DZ)disposeZone(DZ);DZ=z;switchZone(z,z.start);PRO10.z=z;banner('İSKELE YOLU','Kül Kalesi surlarına az kaldı');
  say('Anlatıcı',['Kül yağmuru başlayalı üç gün oldu. Yol yıkık, kılıcın çentikli.','Kale düşmek üzere; mahzenler uyanıyor. Kapıya ulaşman gerek.'],'#e8c890');
  if(!PRO10.btn){const b=document.createElement('button');b.id='pro10';b.className='btn sm';b.textContent='Prologu atla';b.onclick=()=>proEnd10(true);document.body.appendChild(b);PRO10.btn=b;}PRO10.btn.style.display='';}
 function proSpawn10(t,d,rar){const a=P.face||0,fp=freeSpot(PRO10.z,P.x+Math.sin(a)*d,P.z+Math.cos(a)*d);const e=spawnEnemy(PRO10.z,t,fp.x,fp.z,rar||0,{aggro:1});if(e){e.spd=(e.spd||1.5)*.7;e.xp=(e.xp||5);}return e;}

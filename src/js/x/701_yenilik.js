@@ -9,7 +9,7 @@
  ['Nişan','Trophies','kırdığın patron parçasını yerden al, çantadaki Nişan yuvasından zırhına tak; görünür ve huyunu taşır','pick up broken boss parts and wear them from the Trophy slot; they show on your armor and carry a trait'],
  ['Akıcı çözünürlük','Fluid resolution','ekran kartı yetişemeyince yalnız 3B sahne bir an küçülür, arayüz hep keskin kalır','when the GPU falls behind only the 3D scene scales down for a moment; the interface stays sharp'],
  ['Canlı giriş ekranı','Living title screen','kahramanın, kendi zırhı ve silahıyla Kül Kalesi’nin karşısında bekler','your hero waits before Ash Keep in their own armor and weapon'],
- ['Suret','Avatar','Tanrı Çağrısı dolunca 12 saniyeliğine Kül Devi ya da Fırtına Ecesi ol (Y ya da ekrandaki mühür)','when Divine Call fills, become the Ash Colossus or Storm Queen for 12 seconds (Y or the on-screen seal)'],
+ ['Suret','Avatar','Tanrı Çağrısı dolunca 12 saniyeliğine Kazan Devi ya da Fırtına Ecesi ol (Y ya da ekrandaki mühür)','when Divine Call fills, become the Boiler Colossus or Storm Queen for 12 seconds (Y or the on-screen seal)'],
  ['Uçurum şehri','City below','çift katlarda mahzenin altında ışıkları yanan gotik bir şehir uzanır','on even floors a lit gothic city stretches beneath the dungeon'],
  ['Derindeki','The Deep One','kulelerin arasından süzülen dev; geçerken zemin inler, pencereler söner, gözü seni izler','a giant sliding between the towers; the floor groans, windows go dark, its eye follows you'],
  ['Pelerin','Capes','gerçek kumaş gibi savrulur; işlemesi ve yanan armaları nadirlikle zenginleşir','moves like real cloth; trim and burning crests grow with rarity'],

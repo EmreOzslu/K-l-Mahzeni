@@ -17,7 +17,7 @@ setInterval(()=>{try{dvHud8();}catch(e){}},1000);
 {const _se=spawnEnemy;spawnEnemy=function(z){const e=_se.apply(this,arguments);try{if(e&&!e.ally&&P&&P.dv8&&P.dv8.n&&z&&z.kind==='dungeon')e.xpm=(e.xpm||1)*(1+.06*P.dv8.n);}catch(x){}return e;};}
 /* ---- 2) ELİT HİKÂYELERİ: elitlere isim + unvan + şampiyonların kısa sözü (intikam sistemiyle uyumlu) ---- */
 const EN8a=['Vor','Kar','Zul','Mor','Gra','Sev','Tok','Dra','Ul','Haz','Bel','Kır','Yag','Os','Ruk'],EN8b=['gar','zak','dun','mir','tek','vol','ran','gul','den','bar','soy','tar','kun','mel'];
-const ET8=['Kemik Kıran','Kül Yiyen','Son Nöbetçi','Kör Avcı','Mezar Açan','Sessiz Cellat','Yarım Ruh','Paslı Diş','Gölge Dilencisi','Kan Saymanı','Eski Bekçi','Lanetli Kâtip'];
+const ET8=['Kemik Kıran','Cüruf Yiyen','Son Nöbetçi','Kör Avcı','Mezar Açan','Sessiz Cellat','Yarım Ruh','Paslı Diş','Gölge Dilencisi','Kan Saymanı','Eski Bekçi','Lanetli Kâtip'];
 const EL8=['Burası benim mezarım; seninki değil.','Kaçanları sayarım. Sen dokuzuncusun.','Sesini duydum, iki kat yukarıdan.','Kül soğumadan bitireceğim bunu.','Ustam bana senin adını söyledi.','Her adımın taşta iz bırakıyor.','Benden önce gelenleri sor istersen.'];
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&rar>=1&&!e.boss&&!e.nem&&!e.ally&&!e.duel7){const nm=pick(EN8a)+pick(EN8b);e.title8=pick(ET8);e.name=nm+', '+e.title8;if(rar>=2)e.line8=pick(EL8);}}catch(x){}return e;};}
 {const _ag=aggro;aggro=function(e){const was=e&&e.aggro;const r=_ag.apply(this,arguments);try{if(e&&!was&&e.line8&&!e.said8){e.said8=1;llPush(`☠ <b>${esc(e.name)}</b>: “${esc(e.line8)}”`);}}catch(x){}return r;};}

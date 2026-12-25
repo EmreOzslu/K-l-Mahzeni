@@ -2,9 +2,10 @@
    Karakter yaratmada oynanabilir iki sınıf boyalı portreyle değil, oyuna gireceğin modelle görünür: açılıştaki geminin güvertesinde,
    başlangıç zırhı ve silahıyla. Sınıf değişince yolcu değişir; ışık, kamera ve deniz aynı kalır. Sürükleyince yolcu döner.
    Yalnız yaratma ekranı açıkken çizer, ekran kapanınca sahneyi ve iskeletleri siler. Oyundaki P'ye dokunmaz: vitrin kendi kişisini
-   yalnız kendi işi süresince P yerine koyar. Sahne kurulamazsa 174 eski portreyi gösterir. Kapatma: ?c1089=0 */
+   yalnız kendi işi süresince P yerine koyar. Sahne kurulamazsa 174 eski portreyi gösterir. 
+   25 Ara (Emre): seçim ekranı eski boyalı portrelere döndü; vitrin kapalı gelir, yalnız ?c1089=1 ile açılır. */
 const VIT1089=(()=>{
- const off=/[?&]c1089=0\b/.test(location.search),L=new Set(['sovalye','cadi']);
+ const off=!/[?&]c1089=1\b/.test(location.search),L=new Set(['sovalye','cadi']);
  const S={sahne:null,kisi:new Map(),sec:null,t:0,son:0,don:0,tut:null,hata:off,ac:0,ilk:0,kare:0,durus:0,y:0,l:1.9,foto:0,az:.85,bak:-.36};
  const kok=()=>document.getElementById('createO');
  const sinif=id=>!S.hata&&L.has(id)&&typeof shipScene175==='function'&&typeof KG170!=='undefined'&&!GFX69.lost;

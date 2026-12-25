@@ -52,7 +52,7 @@ async def sahneler(L):
         ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,device_scale_factor=float(os.environ.get('KM_DPR','1')),has_touch=mob,user_agent='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36' if mob else None)
         pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');"+PRE)
-        U=f'http://127.0.0.1:{s.server_address[1]}/index.html'; clean=oyun.TEMIZ
+        U=f'http://127.0.0.1:{s.server_address[1]}/index.html'+(os.environ.get('KM_Q') and '?'+os.environ['KM_Q'] or ''); clean=oyun.TEMIZ
         if L==['intro']: ev=await oyun.menu(pg,U); await ev("(()=>{SHIP176.pass=true;startGame(newPlayer('sovalye','QA',0),true);return 1})()"); await oyun.hazir(pg,'giriş',"MODE==='play'&&IN27.on"); await ev('(()=>{SHIP176.pass=false;return 1})()')
         else: ev=await oyun.gir(pg,U,isinma=True)   # kale = yükleme kartı kalkmış gerçek oynanış (kart açıkken ölçüm yükleme ekranını ölçer)
         zindan=False

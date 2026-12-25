@@ -14,7 +14,7 @@ body.atlas1072{--ink1072:#f6edda;--brass1072:#e6c382;--rim1072:#887456}
 #comfort932 .astra1073[aria-pressed=true]::before{content:'✓ '}
 #dlg .hear1071{background:#100f10eb;color:#ffdfa7;border:1px solid #8c7650;border-radius:6px;padding:6px 12px;pointer-events:auto;cursor:pointer}
 #tip .verdict1072{padding:.35em .55em;margin:.32em 0;background:#0c1119de;border-inline-start:2px solid #d7ad69;font:600 calc(13px * var(--fs12,1))/1.35 system-ui;color:#ffe1aa;overflow-wrap:anywhere}
-.verdict1072 [data-sign=up]{color:#98edd6}
+.verdict1072 [data-sign=up]{color:#cfd8a0}
 .verdict1072 [data-sign=up]::before{content:'↑ '}
 .verdict1072 [data-sign=down]::before{content:'↓ '}
 .verdict1072 [data-sign=mixed]::before{content:'⇄ '}

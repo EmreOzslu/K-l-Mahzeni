@@ -1,0 +1,13 @@
+/* 1084 · Ana menü: hazır işaret kutusu, yaldızlı köşe ve sezon arması yok; yalnız yazı ve ince çizgi. */
+html body #startO#startO#startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c){grid-template-columns:minmax(0,1fr)}
+html body #startO#startO#startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c)::before{content:none;display:none}
+html body #startO#startO#startO.fr5 .fr5m .fr5i[data-sub]::after{grid-column:1}
+html body #startO#startO#startO.fr5 .fr5w{background-image:none!important;border:0!important;box-shadow:none!important}
+html body #startO#startO#startO.fr5 .fr5logo #s1title{
+ display:flex;align-items:baseline;gap:.75em;width:auto;max-width:none;margin:10px 0 2px;filter:none;opacity:1;
+ color:#c9bda7;text-align:left;text-shadow:0 1px 6px #000;font:500 clamp(13px,1.35vw,17px)/1.3 var(--ft76),Georgia,serif}
+#startO#startO#startO.fr5 #s1title b{font-weight:600;color:#e6d8bd}
+#startO#startO#startO.fr5 #s1title span{padding-left:.75em;border-left:1px solid #8c7a5e;color:#b3a68e}
+@media(max-height:365px) and (orientation:landscape){
+ html body #startO#startO#startO.fr5:has(#bCont:not(.hide)) .fr5logo #s1title{display:none}
+}

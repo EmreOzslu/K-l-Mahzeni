@@ -188,8 +188,8 @@ function decorateTown(z){const fc=TOWNPAL.flame,M=propMats();
  Object.keys(MOUNTS).forEach((k,i)=>{const r=buildMount(k);r.root.position.set(47.5+i*2.6,0,34.5);r.yaw.rotation.y=Math.PI;z.group.add(r.root);z.anim.push({t:'npc',r});});
  // stash, waypoint, tier, device
  const st=chestMesh(false);st.position.set(26,0,17);st.scale.setScalar(1.3);z.group.add(st);z.inter.push({kind:'stash',x:26,z:17,r:1.8,label:'Sandık',act:()=>openNpc('stash')});z.labels.push({x:26,y:1.2,z:17,t:'Sandık'});
- const wp=new THREE.Group();wp.position.set(34,0,17);mesh(new THREE.CylinderGeometry(.25,.4,2.4,5),M.stone,wp,0,1.2,0);const cr=mesh(RG.oct,mkMat(0x40e0d0,{e:0x30c0b0,ei:1.5}),wp,0,2.65,0,.22,.35,.22);z.anim.push({t:'spin',o:cr});z.group.add(wp);
- z.lights.push({x:34,y:2.6,z:17,c:0x40e0d0,i:1.4,r:6});z.inter.push({kind:'wp',x:34,z:17,r:1.8,label:'Geçit Taşı',act:()=>openNpc('wp')});z.labels.push({x:34,y:3.2,z:17,t:'Geçit Taşı',sub:'Bölgelere yolculuk'});
+ const wp=new THREE.Group();wp.position.set(34,0,17);mesh(new THREE.CylinderGeometry(.25,.4,2.4,5),M.stone,wp,0,1.2,0);const cr=mesh(RG.oct,mkMat(0xf0c890,{e:0xd08a40,ei:1.5}),wp,0,2.65,0,.22,.35,.22);z.anim.push({t:'spin',o:cr});z.group.add(wp);
+ z.lights.push({x:34,y:2.6,z:17,c:0xffb060,i:1.4,r:6});z.inter.push({kind:'wp',x:34,z:17,r:1.8,label:'Geçit Taşı',act:()=>openNpc('wp')});z.labels.push({x:34,y:3.2,z:17,t:'Geçit Taşı',sub:'Bölgelere yolculuk'});
  const al=new THREE.Group();al.position.set(24,0,35.5);mesh(RG.box,M.stoneD,al,0,.45,0,1.1,.9,.7);mesh(RG.sph,M.bone,al,0,1.05,0,.16,.18,.17);const af=mesh(RG.cone,new THREE.MeshBasicMaterial({color:0xff3020}),al,.35,1.1,0,.08,.25,.08);z.anim.push({t:'flame',o:af,p:1});z.group.add(al);
  z.lights.push({x:24,y:1.3,z:35.5,c:0xff3020,i:1.3,r:5});z.inter.push({kind:'tier',x:24,z:35.5,r:1.8,label:'Kademe Sunağı',act:()=>openNpc('tier')});z.labels.push({x:24,y:1.9,z:35.5,t:'Dünya Kademesi'});
  const md=new THREE.Group();md.position.set(36,0,35.5);mesh(RG.cyl,M.stoneD,md,0,.08,0,1.6,.16,1.6);for(let i=0;i<4;i++){const a=i/4*6.28+.78;mesh(new THREE.CylinderGeometry(.1,.16,1,4),M.stone,md,Math.cos(a)*1.4,.5,Math.sin(a)*1.4);}
@@ -199,7 +199,7 @@ function decorateTown(z){const fc=TOWNPAL.flame,M=propMats();
  // preview pedestal
  const pd=new THREE.Group();pd.position.set(30,0,20.5);mesh(RG.cyl,M.stoneD,pd,0,.12,0,1.1,.24,1.1);mesh(RG.cyl,M.stone,pd,0,.28,0,.9,.1,.9);z.group.add(pd);
 }
-function addExit(z,x,y,kind){const col=kind==='town'||kind==='back'?0xffa040:0x3fe0cc;const g=makePortal(col,kind==='exit'||kind==='bossexit');g.position.set(x,0,y);z.group.add(g);z.anim.push({t:'portal',g});
+function addExit(z,x,y,kind){const col=kind==='town'||kind==='back'?0xffa040:0xd8cdb4;const g=makePortal(col,kind==='exit'||kind==='bossexit');g.position.set(x,0,y);z.group.add(g);z.anim.push({t:'portal',g});
  z.lights.push({x,y:1.2,z:y,c:col,i:1.8,r:7});z.emit.push({x,y:1.05,z:y,k:'portal',c:hexArr(col),a:0});
  const lab={exit:'Alt kata in',mapboss:'',town:'Kasabaya dön',back:'Mahzene dön',bossexit:'Devam et'}[kind];
  const it={kind:'portal',pk:kind,x,z:y,r:1.7,label:lab,g,act:()=>portalAct(kind)};if(kind==='mapboss'){it.hidden=true;g.visible=false;}z.inter.push(it);return it;}

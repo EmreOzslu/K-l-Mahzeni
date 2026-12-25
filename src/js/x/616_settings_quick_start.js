@@ -80,13 +80,13 @@ const SETTINGS616=(()=>{
  @ .ashSettingsCards button.tab b,@ .ashSettingsQuick b{font:700 calc(18 * var(--u616))/1.2 KMCinzel,serif!important;color:#f8e8ca!important}
  @ .ashSettingsCards button.tab small,@ .ashSettingsQuick small{font:500 calc(14 * var(--u616))/1.3 KMCinzel,serif!important;color:#d2c2a7!important;display:block!important}
  @ .ashSettingsCards button.tab i{grid-area:1/2/3/3;color:#d2ae71;font:400 calc(25 * var(--u616))/1 serif}
- @ .ashSettingsQuick :is(button,label){background:linear-gradient(128deg,#172929,#17191a)!important;border-color:#527c73!important}
+ @ .ashSettingsQuick :is(button,label){background:linear-gradient(128deg,#172929,#17191a)!important;border-color:#8a7552!important}
  @ .ashSettingsQuick b{grid-column:1/-1}
  @ .ashSettingsQuick output{font:600 calc(15 * var(--u616))/1.25 KMCinzel,serif!important;color:#aceddc}
  @ .ashSettingsQuick button[aria-pressed="false"] output{color:#d8c5a3}
  @ .ashSettingsQuick i{width:calc(31 * var(--u616));height:calc(16 * var(--u616));border:1px solid #90785a;border-radius:18px;display:flex;align-items:center;background:#140f0d;padding:calc(2 * var(--u616));box-sizing:border-box}
  @ .ashSettingsQuick i::before{content:'';width:calc(10 * var(--u616));aspect-ratio:1;background:#bcab91;border-radius:50%}
- @ .ashSettingsQuick button[aria-pressed=true] i{justify-content:end;background:#29594f;border-color:#7abbaf}
+ @ .ashSettingsQuick button[aria-pressed=true] i{justify-content:end;background:#29594f;border-color:#d9b27a}
  @ .ashSettingsQuick button[aria-pressed=true] i::before{background:#caf8ea}
  @ .ashSettingsQuick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
  @ .ashSettingsQuick .qNote616{display:block!important;grid-column:1/-1;font:500 calc(12 * var(--u616))/1.22 KMCinzel,serif!important;color:#d2c2a7!important}

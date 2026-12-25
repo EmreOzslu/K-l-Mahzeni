@@ -2,8 +2,8 @@
    1) 35. kattan sonra kuyu "Eski Kuyu" değil "Kefaret Kuyusu" diye anılır (kale etiketi + iniş afişi)
    2) 37. kat: 37. Singvar karşılaşması. %66 ve %33 canda kırılma/çöküş pencereleri (4 sn sersem, +%35 alınan hasar).
       Ölünce iki gri seçim: Yükü üstlen (+%12 verilen hasar, +%8 alınan hasar) · Zinciri kır (+%15 deneyim, kuyu mühürlenir). Kalıcı, unvan verir.
-   3) Kül İvmesi: bir katı 150 sn içinde geçip inmek yığın verir (en çok 5; yığın başı +%4 hasar), kaleye dönünce söner
-   4) Kül Kasası: her 5. katta seçim: altını kilitle (güvende) ya da %20'sini riske at (sonraki 5. kata ölmeden ulaşırsan 2 katı, ölürsen gider)
+   3) İniş İvmesi: bir katı 150 sn içinde geçip inmek yığın verir (en çok 5; yığın başı +%4 hasar), kaleye dönünce söner
+   4) Kuyu Kasası: her 5. katta seçim: altını kilitle (güvende) ya da %20'sini riske at (sonraki 5. kata ölmeden ulaşırsan 2 katı, ölürsen gider)
    5) Dinlenme ocağı: her katta bir kez, canın %30'unu doldurur
    6) Rekabet sekmesine paylaşım kartı (görsel: ad, sınıf, rütbe, DP, en derin kat)
    60 FPS: hepsi olay tabanlı; kare başına iş yok (patron pencereleri 4 Hz). */
@@ -15,8 +15,8 @@ Object.assign(T76D,{
  choice:['Singvar düştü. Zincir hâlâ kuyuya bağlı.','Singvar has fallen. The chain is still bound to the well.'],
  c1:['Yükü üstlen','Take on the burden'],c1d:['Zinciri sen taşırsın: +%12 verilen hasar, +%8 alınan hasar. Kuyu açık kalır.','You carry the chain: +12% damage dealt, +8% damage taken. The well stays open.'],
  c2:['Zinciri kır','Break the chain'],c2d:['Kuyu mühürlenir: +%15 deneyim. Aşağıdakiler bir daha kimseyi beklemez.','The well is sealed: +15% experience. Nothing below waits for anyone again.'],
- iv:['Kül İvmesi','Ash Momentum'],ivd:['hızlı iniş · yığın','fast descent · stack'],
- vault:['Kül Kasası','Ash Vault'],vq:['Altının ne olacak?','What of your gold?'],lock:['Kilitle','Lock it'],lockd:['Güvende kalır.','It stays safe.'],
+ iv:['İniş İvmesi','Descent Momentum'],ivd:['hızlı iniş · yığın','fast descent · stack'],
+ vault:['Kuyu Kasası','Well Vault'],vq:['Altının ne olacak?','What of your gold?'],lock:['Kilitle','Lock it'],lockd:['Güvende kalır.','It stays safe.'],
  risk:['Riske at','Risk it'],riskd:['%20 kasaya; sonraki kontrol noktasına ölmeden inersen 2 katı.','20% into the vault; reach the next checkpoint alive for double.'],
  won:['Kasa açıldı','Vault opened'],lost:['Kasa kayboldu','Vault lost'],
  hearth:['Dinlenme Ocağı','Resting Hearth'],hearthd:['bir kez · can %30','once · 30% life'],
@@ -54,7 +54,7 @@ const IV80={n:0,t0:0,f:0};
 function vlt80(){P.vlt80=P.vlt80||{s:0,f:0};return P.vlt80;}
 {const _sz=switchZone;switchZone=function(z){const e9=Z,r=_sz.apply(this,arguments);try{kasa996(e9,z);if(z&&z.kind==='dungeon'&&z.floor&&z.floor%5===0&&!(NET&&NET.on)){const V=vlt80();
  if(V.s&&z.floor>=V.f&&!(V.y<3)){const w=V.s*2;P.gold+=w;V.s=0;V.f=0;setTimeout(()=>{banner(T76('won'),`+${w}`);try{sfx('coins');}catch(x){}},1500);}
- else if(!V.s&&P.gold>=200&&!z.vq80){z.vq80=1;setTimeout(()=>{if(Z!==z)return;const st=bahis996(.2,1,z.floor);modal(`<div class="sv80"><h3>${T76('vault')}</h3><p>${T76('vq')}</p>
+ else if(!V.s&&P.gold>=200&&!z.vq80&&!ilkGece1093()){z.vq80=1;setTimeout(()=>{if(Z!==z)return;const st=bahis996(.2,1,z.floor);modal(`<div class="sv80"><h3>${T76('vault')}</h3><p>${T76('vq')}</p>
    <button type="button" data-v80="l"><b>${T76('lock')}</b><small>${T76('lockd')}</small></button><button type="button" data-v80="r"><b>${T76('risk')} · ${st}</b><small>${T76('riskd')}</small></button></div>`,
    o=>{o.querySelectorAll('[data-v80]').forEach(b=>b.onclick=()=>{if(b.dataset.v80==='r'&&P.gold>=st){P.gold-=st;V.s=st;V.f=z.floor+5;V.y=0;V.l=z.floor;}try{sfx('ui_ok');save();}catch(x){}modalClose();});});},2400);}}}catch(e){}return r;};}
 ON.add('die',()=>{try{const V=vlt80();if(V.s){msg(`<b style="color:#A8382F">${T76('lost')}</b> · −${V.s}`);V.s=0;V.f=0;}}catch(e){}},0,'faz5die');

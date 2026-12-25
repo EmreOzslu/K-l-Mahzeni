@@ -1,6 +1,6 @@
 /* ================= 1.0.7+ · Açık dünya: Kül Kalesi'nden 4 yöne çıkış (her yön ayrı seed + bölge paleti) ve her açık dünyada Büyük Mahzen girişi ================= */
 const WDIR10={p:null,list:{
- kuzey:{n:'Kül Dağları',act:4,seed:7100,col:0xc0a0ff,x:40,y:5,t:'Kuzey Kapısı'},
+ kuzey:{n:'Kurşun Dağları',act:4,seed:7100,col:0xc0a0ff,x:40,y:5,t:'Kuzey Kapısı'},
  dogu:{n:'Yanık Topraklar',act:3,seed:7200,col:0xff8a40,x:74,y:34,t:'Doğu Kapısı'},
  bati:{n:'Kurumuş Ovalar',act:0,seed:7300,col:0xd0b080,x:5,y:34,t:'Batı Kapısı'}}};
 {const _nz=newZone;newZone=function(kind,o){if(WDIR10.p&&kind==='dungeon'&&o&&o.floor===0)o=Object.assign({},o,{act:WDIR10.p.act});return _nz.call(this,kind,o);};}

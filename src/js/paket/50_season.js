@@ -3,9 +3,9 @@ const S1IMG=n=>{const url=typeof S1DATA!=='undefined'&&S1DATA[n];return typeof u
 PERSIST.push('s1');
 function S1(){P.s1=P.s1||{kr:0,krT:0,rk:0,re:0,cl:[],shop:0};return P.s1;}
 /* 1) Başlık ekranı: sezon logosu */
-(function(){const st=document.querySelector('#startO>div');if(!st)return;const tag=st.querySelector('.tag');const im=document.createElement('img');im.id='s1title';im.src=S1IMG('s1_logo');im.alt='Kül Yağmurları · Sezon 1';
+(function(){const st=document.querySelector('#startO>div');if(!st)return;const tag=st.querySelector('.tag');const im=document.createElement('div');im.id='s1title';im.innerHTML='<b>'+dil1084('Kül Yağmurları','Ash Rains')+'</b><span>'+dil1084('Sezon 1','Season 1')+'</span>';
  if(tag)tag.replaceWith(im);else st.prepend(im);const h=st.querySelector('h1');if(h)h.classList.add('s1h');
- const p=st.querySelector('p');if(p)p.innerHTML='<b style="color:#ff9a50">Sezon 1 · Kül Yağmurları</b> başladı. Zindanlarda kül fırtınaları kopuyor; fırtınada öldürdüğün her şey <b>Kül Kristali</b> bırakır. Sezon Yolculuğu’nu bitir, kalıcı ödülleri topla.';})();
+ const p=st.querySelector('p');if(p)p.innerHTML='<b>Sezon 1 · Kül Yağmurları</b> başladı. Zindanlarda kül fırtınaları kopuyor; fırtınada öldürdüğün her şey <b>Kül Kristali</b> bırakır. Sezon Yolculuğu’nu bitir, kalıcı ödülleri topla.';})();
 /* 2) Kül Fırtınası: her zindan katında aralıklarla kopar */
 const S1F={t:40,on:0,e:0,acc:0};
 function s1fx(){let d=document.getElementById('s1fx');if(!d){d=document.createElement('div');d.id='s1fx';d.innerHTML='<i></i><i></i>';document.body.appendChild(d);}return d;}
@@ -29,7 +29,7 @@ const S1J=[
  {n:'Üç Taç',d:'3 Kat Lordunu devir',v:()=>[Object.keys(P.lords||{}).length,3],r:{g:1400,gear:3}},
  {n:'Fırtınanın Gözü',d:'Fırtınada 12 seçkin ya da patron öldür',v:S=>[S.re,12],r:{g:1800,mat:{sir:2},my:.5}},
  {n:'Katedralin Eşiği',d:'25. kata ulaş',v:()=>[P.maxFloor||1,25],r:{g:2500,gear:4}},
- {n:'Kül Taşıyıcı',d:'8 Kat Lordunu devir',v:()=>[Object.keys(P.lords||{}).length,8],r:{g:5000,myth:1,my:1,dv:.1}}];
+ {n:'Fener Taşıyıcı',d:'8 Kat Lordunu devir',v:()=>[Object.keys(P.lords||{}).length,8],r:{g:5000,myth:1,my:1,dv:.1}}];
 function s1Claim(i){const S=S1(),q=S1J[i];if(S.cl.includes(i))return;const[a,b]=q.v(S);if(a<b)return;S.cl.push(i);const r=q.r;
  if(r.g)P.gold+=Math.round(r.g*(1+P.lvl*.05));if(r.wis)P.cur.wis=(P.cur.wis||0)+r.wis;if(r.mat)for(const k in r.mat)P.mats[k]=(P.mats[k]||0)+r.mat[k];
  if(r.gear)P.inv.push(makeGear(Math.max(2,P.lvl+1),r.gear));if(r.myth)P.inv.push(makeMythic(Math.max(3,P.lvl+2)));

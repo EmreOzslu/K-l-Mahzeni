@@ -128,7 +128,7 @@ def inline_season(text):
     return pattern.sub(rep, text)
 
 
-GORSEL_KLASOR = ('', 'hero', 'equip547', 'ic12', 'ui12', 'fx13', 'tex')   # '' = assets/*.glb
+GORSEL_KLASOR = ('', 'hero', 'equip547', 'ic12', 'ui12', 'fx13', 'tex', 'baski1090')   # '' = assets/*.glb
 GORSEL_IM = '{}/*GORSEL_SURUM*/'
 
 

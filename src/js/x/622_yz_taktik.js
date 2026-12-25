@@ -9,7 +9,7 @@
        %20 iyileştirir ya da oyuncuyla boğuşana 2,2 sn kalkan örer. Büyü sırasında vurulursa kesilir. 6. kattan önce yok.
   4  · Komutan (100'lük belge 39): dört ve üstü düşmanlı mangada bir seçkin (yoksa en iri ön saf) Çavuş olur; 6,5 sn'de bir
        boru çalar (sarı halka): kuşat, hücum (jeton +1, %15 hız) ya da geri çekil. Öldürülünce manga morali çöker. 8. kattan önce yok.
-  5  · Moral (belge 20): manga morali 0–100. Ölüm (çavuş 40, seçkin 14, sıradan 7) ve Kül İnfazı (22) düşürür; sessizlikte geri
+  5  · Moral (belge 20): manga morali 0–100. Ölüm (çavuş 40, seçkin 14, sıradan 7) ve Zincir İnfazı (22) düşürür; sessizlikte geri
        dolar. Cesaret eşiğinin altına düşen düşman kaçar (2,5 sn, sonsuz kovalatmaz), siner (1,8 sn, %20 fazla hasar alır) ya da
        çılgına döner (%25 hız, %20 hasar). Patron, bekçi, lord ve çavuş korkmaz.
   6  · Haberci: uyanan düşman bazen 0,95 sn bağırır (sarı halka, hırıltı); vurulup sersemlerse ya da ölürse bağıramaz. Bağırırsa

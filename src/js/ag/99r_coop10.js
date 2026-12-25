@@ -11,8 +11,8 @@ EV.altar10=function(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);const
  const fill=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0xff3a5a,transparent:true,opacity:.18,depthWrite:false}));fill.rotation.x=-Math.PI/2;fill.position.set(x,.05,y);fill.scale.setScalar(.01);z.group.add(fill);
  COOP10.list.push({k:'altar',z,x,y,g,gl,ring,fill,p:0,on:false,wave:0,done:false,last:0});z.labels.push({x,y:1.8,z:y,t:'Lanetli Sunak',sub:'çemberde kal, savun'});coopMsg10('⛧ Lanetli Sunak uyandı · partiyle çemberi savun','#ff6a8a');};
 EV.breach10=function(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);const m=new THREE.Mesh(new THREE.TorusGeometry(.9,.12,8,32),new THREE.MeshBasicMaterial({color:0xb070ff,transparent:true,opacity:.9}));m.position.y=1.3;g.add(m);z.group.add(g);
- COOP10.list.push({k:'breach',z,x,y,g,m,on:false,t:0,kills:0,done:false,sp:0});z.labels.push({x,y:2.5,z:y,t:'Kül Yarığı',sub:'dokun, aç'});
- z.inter.push({kind:'npc3',x,z:y,r:1.8,label:'Kül Yarığı · aç',g,act(){const b=COOP10.list.find(o=>o.g===g);if(b&&!b.on&&!b.done){b.on=true;b.t=30;coopMsg10('◈ Kül Yarığı açıldı · 30 sn','#c890ff');try{sfx('portal');}catch(e){}}}});coopMsg10('◈ Bu katta bir Kül Yarığı var','#c890ff');};
+ COOP10.list.push({k:'breach',z,x,y,g,m,on:false,t:0,kills:0,done:false,sp:0});z.labels.push({x,y:2.5,z:y,t:'Kuyu Yarığı',sub:'dokun, aç'});
+ z.inter.push({kind:'npc3',x,z:y,r:1.8,label:'Kuyu Yarığı · aç',g,act(){const b=COOP10.list.find(o=>o.g===g);if(b&&!b.on&&!b.done){b.on=true;b.t=30;coopMsg10('◈ Kuyu Yarığı açıldı · 30 sn','#c890ff');try{sfx('portal');}catch(e){}}}});coopMsg10('◈ Bu katta bir Kuyu Yarığı var','#c890ff');};
 function coopMob10(z,x,y,list){const a=R(0,6.28),d=R(2.5,5),fp=freeSpot(z,x+Math.cos(a)*d,y+Math.sin(a)*d);if(!fp)return null;const e=spawnEnemy(z,pick(list),fp.x,fp.z,chance(.12)?1:0,{aggro:1});return e;}
 XTICK.push(dt=>{if(!Z||!COOP10.list.length)return;const host=!(typeof guestNet==='function'&&guestNet());
  for(const o of COOP10.list){if(o.z!==Z||o.done)continue;

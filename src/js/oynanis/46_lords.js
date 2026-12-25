@@ -5,7 +5,7 @@ const LD_LNAMES=[
  ['Tırnakçı Vesta','Zincirli Abbot Kerrick','Mum Yiyen Saro','Yağmursuz Reis','Kör Kemancı Ilvar','Islak Taşın Annesi','Son Mühürcü Dagan','Kemik Katip Orrin'],
  ['Boğulmuş Çan Tora','Su Gelini Maelis','Sessiz Kayıkçı','Taşkın Rahibe Hild','Midye Kral Ottar','Dipteki Koro','Yosun Taçlı Senna','Batık Piskopos Edvar'],
  ['Kızıl Örsçü Borr','Cüruf Ana Hekla','Pas Şövalyesi Tolvar','Erimiş Gelin Asta','Körük Devi Ymar','Çekiç Kardeşler','Dökme Melek Lilja','Ocak Bekçisi Eskil'],
- ['Kemik Korist Ruven','Çan Kulesi Hayaleti','Mezmurcu Selwyn','Haç Taşıyan Sitra','Kül Ayini Ustası','Kemik Org Çalan','Son Vaiz Hilmar','Piskoposun Gölgesi']];
+ ['Kemik Korist Ruven','Çan Kulesi Hayaleti','Mezmurcu Selwyn','Haç Taşıyan Sitra','Mum Ayini Ustası','Kemik Org Çalan','Son Vaiz Hilmar','Piskoposun Gölgesi']];
 const LD_ARCH={
  halka:{n:'Ateş Halkası',ic:'ring',d:'Etrafına aralıklı ateş halkaları çizer; açık bıraktığı tek boşluğu bul.'},
  cagri:{n:'Mühür Totemleri',ic:'totem',d:'Totemleri yaşadıkça dokunulmazdır; önce totemleri yık.'},

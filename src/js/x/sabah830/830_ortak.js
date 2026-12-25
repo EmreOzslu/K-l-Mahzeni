@@ -24,7 +24,7 @@ const SB830=(()=>{
   nz=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);nz.wrapS=nz.wrapT=THREE.RepeatWrapping;nz.magFilter=THREE.LinearFilter;nz.minFilter=THREE.LinearMipmapLinearFilter;nz.generateMipmaps=true;nz.needsUpdate=true;nz.userData={cache12:1};return nz;}
  /* bölge paleti: uçurumun dibi, sisi, kıvılcımı */
  const PAL=[{dip:0xff5a14,koyu:0x1a0a06,sis:0x2a1a14,kiv:0xff8a3a},{dip:0x18b8a4,koyu:0x04110f,sis:0x0c2624,kiv:0x7cf2e6},{dip:0x86c050,koyu:0x0a1008,sis:0x1a2414,kiv:0xc8ff7a},{dip:0xff3c08,koyu:0x1c0603,sis:0x341008,kiv:0xffa040},{dip:0xa050ff,koyu:0x0c0614,sis:0x1e122c,kiv:0xd8a0ff},{dip:0x2a94e0,koyu:0x04101c,sis:0x0e2030,kiv:0xbfeaff}],DK={mahzen:0,bahce:2,buz:5,kor:3,bosluk:4};/* 767 diyarları: her beş katta uçurumun rengi değişir */
- const pal=z=>{const k=z&&z.ds767&&z.ds767.D&&DK[z.ds767.D.k];return PAL[k!=null?k:z&&z.act||0]||PAL[0];};
+ const pal=z=>pal1086(z,pal0(z)),pal0=z=>{const k=z&&z.ds767&&z.ds767.D&&DK[z.ds767.D.k];return PAL[k!=null?k:z&&z.act||0]||PAL[0];};
  const zindan=z=>!!z&&z.kind==='dungeon'&&!z.world&&!z.pvp&&!!z.grid&&!(ACTS[z.act]&&ACTS[z.act].outdoor);
  /* paylaşılan zaman: Float32Array her programda aynı bellek */
  const zaman={value:0};
