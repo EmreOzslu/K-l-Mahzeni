@@ -387,7 +387,6 @@
 | `x/174_secim_resim.js` | 174 · 2D creator folios. The form is the source of truth, including keyboard and translated class cards. | 2 |
 | `x/175_gemi_sahne.js` | 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler. | 39 |
 | `x/176_gemi_acilis.js` | GEMI-ACILIS: yeni karakterde 8 sn öneri → ambar → güverte → Kül Limanı. | 12 |
-| `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 36 |
 | `x/178_yolcu_kaydi.js` | 178 · Yolcu kaydı: kural ve kayıt koduna dokunmadan portreyi ve seçim akışını öne çıkarır. | 4 |
 | `x/180_oyun_hareket.js` | 180 · Oyun hareketi: temas fazı ve ayak tutuşu sadece yerel oyuncunun görsel modelinde. | 11 |
 | `x/181_web_yenile.js` | 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. | 1 |
@@ -545,7 +544,6 @@
 | `x/417_sovalye_kosu_donus.js` | 417 · Kül Şövalyesi · Atölyedeki dört ayrı koşu dönüşü. | 14 |
 | `x/418_ganimet_temposu.js` | 418 · Karakter başına etkin oyun süresi. Birikmiş zar yok: süre dolunca | 2 |
 | `x/420_sovalye_nara.js` | 420 · Savaş Narası, Atölye 358 özgün duruş eğrisi. | 5 |
-| `x/421_sovalye_gemi_bakis.js` | 421 · Ship opening, cut 6 / Knight only. ACCAD Open Motion Project | 3 |
 | `x/422_sovalye_kalkan.js` | 422 · Kalkan Hücumu — örtülü çıkış (Atölye 358, özgün elle yazılmış prova). | 6 |
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
 | `x/424_esya_kademesi.js` | İşçilik, mevcut eşya modeli üzerinde ayrı katmandır. Kalıp, iskelet, | 6 |
@@ -610,7 +608,6 @@
 | `x/522_slop_gelistirme.js` | 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği): | 20 |
 | `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 12 |
 | `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
-| `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |
 | `x/527_bugfix_opt.js` | 527 · Görev 2 (5 Detaylı Bugfix + 5 Büyük Optimizasyon): | 8 |
 | `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 260 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 37 |
 | `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 13 |
@@ -989,3 +986,10 @@
 | `x/1104a_akil.js` | 1104a · Han'da bir gece: akıl. Yolu kar kapatmış, içeride on iki kişi var, biri yoldan değil kuyudan gelmiş. | 21 |
 | `x/1104b_salon.js` | 1104b · Yol Hanı. Tek salon, ahır ve karlı avlu; on iki kişi kasabanın bedenleriyle ayakta durur, saat ilerledikçe yer değiştirir. | 18 |
 | `x/1104c_konus.js` | 1104c · Konuşma, not defteri ve karar. Defter söyleneni yazar, neyin çeliştiğini göstermez; iki notu yan yana koymak oyuncunun işidir. | 10 |
+| `x/1110_a_oyuncu.js` | 1110 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
+| `x/1110_b_gemi.js` | 1110 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
+| `x/1110_c_gemisahne.js` | 1110 · Gemi sahnesinin kurgusu. Süreler SURE1110'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |
+| `x/1110_d_sehir.js` | 1110 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 27 |
+| `x/1110_e_liman.js` | 1110 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
+| `x/1110_f_senet.js` | 1110 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
+| `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
