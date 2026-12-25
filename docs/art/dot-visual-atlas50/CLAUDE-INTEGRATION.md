@@ -363,4 +363,3 @@
 - Kaynak girişleri: `src/js/x/529_ekipman_koleksiyonu.js`, `src/js/x/1090_evrak.js`, `src/js/arayuz/09_ui.js`.
 - Hazırlık: 5 çerçeveyi temiz alpha ile ayır; nine-slice kenarlar, 128–256px; siyah içi şeffaflaştır.
 - Kabul: Nadirlik sırası, kontrast ve dokunma erişilebilirliği aynı; görüntü UI üstüne taşmaz.
-
