@@ -71,7 +71,7 @@
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 9 |
 | `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 40 |
 | `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
-| `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
+| `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 8 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |
 | `31_padnav.js` | KOLLA HER ŞEY | 13 |
 | `32_more.js` | PAKET: kol odağı düzeltme · performans · patron huyları · bozkır görevleri · otomatik eritme | 7 |

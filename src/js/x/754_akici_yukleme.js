@@ -209,7 +209,7 @@ const AKICI754=(()=>{
    const L=[];scene.traverse(o=>{if(o.material&&cizilmez(o))L.push(o,o.material);});for(let i=0;i<L.length;i+=2)L[i].material=undefined;try{return _rc.apply(this,arguments);}finally{for(let i=0;i<L.length;i+=2)L[i].material=L[i+1];}}return _rc.apply(this,arguments);};
   let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum||kah&&!S.sicak.get(Z))return;return _wr.apply(this,arguments);};
   /* kodla kurulan kahraman gövdesi, hazır beden (170/686) inecekse görünmeden değişir: kart açılmadan ısıtılmaz; inmezse kartın kendi derlemesi zaten görür */
-  let kah=0;const _bp=buildPlayerRig;buildPlayerRig=function(){const c=P&&P.cls,E=typeof KG170!=='undefined'&&KG170.URL[c]&&KG170.C[c],n=E&&(E.st===1||E.st===2)?1:0;kah+=n;try{return _bp.apply(this,arguments);}finally{kah-=n;}};
+  let kah=0;const _bp=buildPlayerRig;buildPlayerRig=function(){const c=P&&P.cls,E=typeof KG170!=='undefined'&&KG170.URL[c]&&KG170.C[c],n=E&&(E.st===1||E.st===2)?1:0,b=n&&on170()?1:0;kah+=n;FPS17.bos+=b;/* görünmeyecek gövde birleştirilmez */try{return _bp.apply(this,arguments);}finally{kah-=n;FPS17.bos-=b;}};
   const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
   /* gemi girişiyle başlayan yeni oyunda kart yoktur: kalan kasabalılar panel açıkken, ekran dururken birer birer kurulur */
   setInterval(()=>{if(!PANEL||S.on||document.hidden||MODE!=='play'||Z!==TOWN||!P||LOW||HK29.list.filter(o=>o.rig).length>=(HIGH?48:32))return;let k=null,m=1e9;for(const o of HK29.list)if(o.root&&!o.rig&&!o.hid){const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<m){m=d;k=o;}}

@@ -17,14 +17,20 @@ function godVisuals(){const r=P.rig;if(!r)return;const d=GOD.dv;
  const wantW=d>=2;if(wantW&&!GOD.wings){const W=new THREE.Group();W.position.set(0,.5,-.24);const m=new THREE.MeshBasicMaterial({map:wingTex(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
   W.userData.sides=[-1,1].map(sd=>{const s=new THREE.Group();W.add(s);for(let i=0;i<6;i++){const f=new THREE.Mesh(new THREE.PlaneGeometry(.22,1.1+i*.12),m);f.geometry.translate(0,(1.1+i*.12)/2,0);f.rotation.z=sd*(-.35-i*.26);f.position.x=sd*.05;s.add(f);}return s;});r.chest.add(W);GOD.wings=W;}
  if(!wantW&&GOD.wings){GOD.wings.parent&&GOD.wings.parent.remove(GOD.wings);GOD.wings=null;}
- if(d>=1&&!GOD.light){GOD.light=new THREE.PointLight(0xffc890,0,7,1.5);scene.add(GOD.light);}
+ if(d>=1)godIsik();
  /* mitik ruh küreleri */const want=Math.min(4,GOD.my+GOD.dv);while(GOD.orbs.length<want){const o=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:GOD.dv?0xfff0d0:MYCOL}));scene.add(o);GOD.orbs.push({m:o,a:GOD.orbs.length/4*6.283,cd:R(0,1)});}
  while(GOD.orbs.length>want){const o=GOD.orbs.pop();scene.remove(o.m);}
  GOD.orbs.forEach(o=>o.m.material.color.setHex(GOD.dv?0xfff0d0:MYCOL));}
+/* Işık sayısı değişince three.js sahnedeki bütün ışıklı malzemeleri yeniden derletir: ilahi parça oyunun ortasında giyilince oyun donuyordu.
+   Işık yükleme kartının altında eklenir (kuşanılı, çantada ya da sandıkta ilahi eşya varsa) ve sönük bekler; oyun sırasında düşen ilk ilahi eşyada
+   bir sonraki kartı bekler. Kart yoksa (?c754=0) eskisi gibi hemen eklenir. */
+function godIsik(){if(GOD.light)return;const kartli=typeof AKICI754!=='undefined'&&AKICI754.AK;if(kartli&&!AKICI754.S.on&&MODE==='play'&&Z&&AKICI754.S.sicak.get(Z))return;
+ GOD.light=new THREE.PointLight(0xffc890,0,7,1.5);scene.add(GOD.light);}
+function godVar(){const q=it=>!!it&&it.rar===6;return !!P&&(gCount(6)>0||(P.inv||[]).some(q)||(P.stash||[]).some(q));}
 function godAscend(){hitstop(.8);shake(1.3);sfx('myth');sfx('vo_boss');const f=document.createElement('div');f.className='godflash';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);
  bigMsg(GOD.dv>=3?'TANRI FORMU':GOD.dv>=2?'YARI TANRI':'TANRISAL KIVILCIM','#fff4d0');for(let i=0;i<10;i++)after(i*.08,()=>{ringFx(P.x,P.z,i%2?0xffffff:0xff3a1a,.3,2+i*1.2,.6);sparks(P.x,1.2,P.z,[[1,.95,.8],[1,.4,.1]],18,8,.7,.2,0);});
  after(.3,()=>{const s=uS();if(s&&Z&&Z.kind!=='town')hitArea(P.x,P.z,9,s,8,{kb:12});});}
-XTICK.push(dt=>{if(!P||!P.rig)return;/* fps25: imza denetimi 4/sn (her karede dize üretmez) */GOD._t=(GOD._t||0)-dt;if(GOD._t<=0||GOD._rig!==P.rig){GOD._t=.25;GOD._rig=P.rig;const m=gCount(5),d=gCount(6);const sig=m+'|'+d+'|'+(P.rig&&P.rig.root.uuid);if(sig!==GOD.sig){const up=d>GOD.dv;GOD.my=m;GOD.dv=d;GOD.sig=sig;godVisuals();if(up&&GOD.inited)godAscend();GOD.inited=1;}}
+XTICK.push(dt=>{if(!P||!P.rig)return;if(!GOD.light&&typeof AKICI754!=='undefined'&&AKICI754.S.on&&godVar())godIsik();/* fps25: imza denetimi 4/sn (her karede dize üretmez) */GOD._t=(GOD._t||0)-dt;if(GOD._t<=0||GOD._rig!==P.rig){GOD._t=.25;GOD._rig=P.rig;const m=gCount(5),d=gCount(6);const sig=m+'|'+d+'|'+(P.rig&&P.rig.root.uuid);if(sig!==GOD.sig){const up=d>GOD.dv;GOD.my=m;GOD.dv=d;GOD.sig=sig;godVisuals();if(up&&GOD.inited)godAscend();GOD.inited=1;}}
  const T=performance.now()/1000,d2=GOD.dv;
  /* yükselme + kanat çırpışı + hale dönüşü */
  if(d2>=3&&!P.riding&&P.rig){P.rig.root.position.y=.28+Math.sin(T*2)*.08;}
