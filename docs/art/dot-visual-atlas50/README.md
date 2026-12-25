@@ -65,4 +65,6 @@ Paftaları [galeri](gallery.html) veya aşağıdaki ayrı dosyalardan açabilirs
 49. [Yükleme hikâye illüstrasyonları](images/49-yukleme-hikaye-illust.webp)
 50. [Koleksiyon nadirlik çerçeveleri](images/50-koleksiyon-nadirlik-cerceveleri.webp)
 
+Claude için [50 paftalık etiketli entegrasyon rehberi](CLAUDE-INTEGRATION.md), [makinece okunabilir eşleştirme](integration.json) ve [doğrulanmış manifest](manifest.json).
+
 Üretim istemleri: [prompts.json](prompts.json). Özgün çizimler, ImageGen ile üretildi.
