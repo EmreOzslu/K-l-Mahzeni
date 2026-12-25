@@ -1,0 +1,31 @@
+/* 1103 · Kapağın çatladığı gece: anlatanın sözü, ölü defteri sayfası */
+#gc1103{position:fixed;left:50%;bottom:calc(max(22vh,120px) + env(safe-area-inset-bottom));transform:translate(-50%,6px);width:min(560px,86vw);text-align:center;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;z-index:46;text-shadow:0 1px 3px #000,0 0 14px #000c}
+#gc1103.on{opacity:1;transform:translate(-50%,0)}
+#gc1103 b{display:block;font:600 13px/1.2 var(--f-baslik,inherit);color:#c9a877;margin-bottom:3px}
+#gc1103 p{margin:0;font-size:19px;line-height:1.35;color:#efe4cf}
+#gc1103.ic b{color:#8fc9c4}#gc1103.ic p{font-style:italic;color:#cfe6e2}
+#or1103{position:fixed;inset:0;background:radial-gradient(ellipse at center,#0a0705b0 0,#050302 62%);opacity:0;pointer-events:none;z-index:9;transition:opacity .3s}
+#panel .kp11 p{margin:0}
+#panel .kp11 .kp-u{margin:0 0 12px;opacity:.86}
+#panel .kp-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#panel .kp-s{padding:0 12px;border-left:1px solid #6b54344d;display:flex;flex-direction:column;min-width:0}
+#panel .kp-s:first-child{border-left:0;padding-left:0}#panel .kp-s:last-child{padding-right:0}
+#panel .kp-s header{min-height:52px}
+#panel .kp-s header b{display:block;font-size:18px;color:#ead9b8}
+#panel .kp-s header small{display:block;font-size:13px;line-height:1.25;color:#b39a6e}
+#panel .kp-s dl{margin:8px 0 10px;flex:1}
+#panel .kp-s dt{font-size:12px;color:#94805d;margin-top:8px}
+#panel .kp-s dd{margin:0;font-size:14.5px;line-height:1.3;color:#e4d8bf;min-height:38px}
+#panel .kp-s dd i{color:#7d6d52}
+#panel .kp-s.yok>p{flex:1;font-size:14px;line-height:1.35;color:#a08f70;margin:8px 0 10px}
+#panel .kp-s footer .btn{width:100%;min-height:44px;margin:0}
+#panel .kp-o{display:flex;gap:18px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #6b543480}
+#panel .kp-o>div{flex:1;min-width:0}#panel .kp-o b{color:#ead9b8}
+#panel .kp-o .btn{min-height:48px;margin:0}
+#panel .kp-y{font-size:21px;line-height:1.35;color:#efe0c0;margin:4px 0 12px!important}
+#panel .kp-g.bir{display:block;max-width:520px}#panel .kp-s.tek{border:0;padding:0}
+#panel .kp-s.tek dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px}#panel .kp-s.tek dt{margin:2px 0 0}#panel .kp-s.tek dd{min-height:0}
+#panel .kp-n{margin-top:10px!important;color:#b7a581}
+.kp-d{color:#c9a877}
+@media (max-width:1000px) and (orientation:landscape){#panel .kp-s{padding:0 8px}#panel .kp-s dd{font-size:13px;min-height:34px}#panel .kp-s header b{font-size:16px}#gc1103{bottom:calc(84px + env(safe-area-inset-bottom));left:46%;width:min(346px,41vw)}#gc1103 p{font-size:16px}}
+@media (max-width:640px) and (orientation:portrait){#panel .kp-g{display:block}#panel .kp-s,#panel .kp-s:first-child,#panel .kp-s:last-child{border-left:0;border-top:1px solid #6b54344d;padding:12px 0}#panel .kp-s header{min-height:0}#panel .kp-s dl{display:grid;grid-template-columns:104px 1fr;gap:4px 10px}#panel .kp-s dt{margin:1px 0 0}#panel .kp-s dd{min-height:0}#panel .kp-o{display:block}#panel .kp-o .btn{width:100%;margin-top:10px}#gc1103 p{font-size:17px}}

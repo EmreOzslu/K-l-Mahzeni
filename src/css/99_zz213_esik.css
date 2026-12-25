@@ -64,7 +64,7 @@ html body.hud-mob #hud #slots .hs.empty{border:1px solid #998369a6!important;opa
 html body.hud-mob #hud #slots .hs.empty .lkv{font:650 11px/1.1 system-ui,sans-serif!important;letter-spacing:0;color:#ede0c7}
 html body.hud-mob #hud #slots #sR{border-radius:50%!important;border:1px solid #87acae!important;
  background:radial-gradient(ellipse at 45% 25%,#335557,#131a1d 72%)!important;
- box-shadow:0 0 0 2px #121213,inset 0 0 0 2px #0c1013,inset 0 0 0 3px #609296!important}
+ box-shadow:0 0 0 2px #121213,inset 0 0 0 2px #0c1013,inset 0 0 0 3px #8f7b58!important}
 html body.hud-mob #hud #slots #sR .hg-lab{display:none}
 html body.hud-mob #hud #slots #sR .hg-run{color:#dbffff;inset:18%;
  --hg-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='23' cy='6' r='3.1'/%3E%3Cpath d='M2 8h10l-3 2H2zm-1 6h7l-1 2H1zm10 1 5-6 6 1 2 5 6-2-1 3-7 3-3-4-3 4 6 3-3 8-3-1 2-5-7-3 3-7-4 3-5-1zM1 26l7-2 3-4 4 2-5 5-8 2z'/%3E%3C/svg%3E")}

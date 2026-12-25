@@ -18,7 +18,7 @@
 | `01d_gorsel744.js` | 744 · Görsel standardı, tek yükleme yolu. | 7 |
 | `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
 | `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
-| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 25 |
+| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 28 |
 | `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
 | `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 13 |
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
@@ -59,7 +59,7 @@
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 28 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
-| `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
+| `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 46 |
 | `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
 | `20_mid.js` | BÖLÜM ORTASI MUHAFIZI (25. kat) + 25 sonrası zorluk rampası | 5 |
 | `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 21 |
@@ -80,7 +80,7 @@
 | `35_sfxhooks.js` | ElevenLabs: süper hareketlere ve olaylara özel tok sesler | 0 |
 | `36_auto.js` | Y (Tanrı Çağrısı), V (Kül Mızrağı) ve 5-9 süper hareketler ekrandan kalktı: artık otomatik ve kombo ile tetiklenir | 2 |
 | `37_wave1.js` | DALGA 1: kilit odalar · ritim (gerilim→doruk→nefes) · çevre etkileşimi · taktik düşman rolleri · sahnelenmiş patronlar | 11 |
-| `38_wave2.js` | DALGA 2: yol gösterme · ödül ritmi · sinematik atmosfer/ses · arayüz cilası + dinamik çözünürlük | 7 |
+| `38_wave2.js` | DALGA 2: yol gösterme · ödül ritmi · sinematik atmosfer/ses · arayüz cilası + dinamik çözünürlük | 6 |
 | `39_wave3.js` | DALGA 3: dikeylik (okçu balkonları, çatlak zemin) · sırlar · build kimliği/sinerji · oyun sonu (mühürler, sezon kuralı, rekorlar) | 10 |
 | `40_wave4.js` | DALGA 4: hikâye omurgası (4 perde) · sinematik açılış · ilk 10 dakika | 8 |
 | `41_props.js` | ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim | 7 |
@@ -105,7 +105,7 @@
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
 | `60_final.js` | v1.4 · ON YÖNERGE | 19 |
-| `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
+| `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 24 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 9 |
 | `64_anim.js` | v1.6 · 15 OYUNCU + 15 DÜŞMAN ANİMASYONU (anahtar kareli, ANIMS biçiminde) | 7 |
@@ -118,14 +118,14 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 9 |
+| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 12 |
 | `70_perf.js` | v1.8.4 Performans çekirdeği: shader ısınması, efekt havuzu, düşman LOD, ekran dışı dondurma | 7 |
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
 | `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 29 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
-| `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 26 |
+| `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 27 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 17 |
 | `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 8 |
 | `80_mobile.js` | MOBİL RAHATLIK: sade HUD + bağımsız otomatik kuşanma | 7 |
@@ -161,7 +161,7 @@
 | `99o_gfx10.js` | 1.0.7+ · Grafik: zemin/duvar/PBR dokularında 8× anizotropik filtre; Yüksek profilde bloom yoluna FXAA kenar yumuşatma | 3 |
 | `99p_sfx10.js` | 1.0.7+ · Yeni sesler (WebAudio sentezi, dosya gerektirmez): yay çekişi/bırakışı, arbalet kurma, görev al/teslim, kapı, köpek, kuzgun, at, toplanma, çekmece | 2 |
 | `99q_netfx10.js` | 1.0.7+ · Online görünürlük: şarj pozu ('ch' alanı) ve nihai beceri efekti ('sa10' paketi) uzak oyunculara gider (yalnız görsel) | 3 |
-| `99r_coop10.js` | 1.0.7+ · Co-op etkinlikleri: Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); | 6 |
+| `99r_coop10.js` | 1.0.7+ · Co-op etkinlikleri: Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); | 5 |
 | `99s_mig10.js` | 1.0.7+ · Oda sahibi göçü: oda sahibi ayrılıp geri gelmezse en küçük oyuncu numaralı konuk aynı oda koduyla odayı devralır, diğerleri ona bağlanır. | 1 |
 | `99t_world10.js` | 1.0.7+ · Açık dünya: Kül Kalesi'nden 4 yöne çıkış (her yön ayrı seed + bölge paleti) ve her açık dünyada Büyük Mahzen girişi | 2 |
 | `99u_train10.js` | 1.0.7+ · Antrenman alanı: 3 kukla (tek hedef, 4'lü grup, zırhlı patron) + canlı 5 sn DPS sayacı. Kaledeki "Talim Alanı" taşından girilir, kale portalıyla çıkılır | 4 |
@@ -194,11 +194,11 @@
 | `99zzz_perf12.js` | Alfa 1.2 · Performans | 19 |
 | `99zzz_rk17.js` | RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi | 9 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
-| `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 22 |
+| `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 23 |
 | `99zzz_tex13.js` | Alfa 1.2+ · Doku yayılımı (Emre'nin son 10 sayfası: assets/tex/n*_*, fx_*) | 4 |
 | `99zzz_v12.js` | Alfa 1.2 · His ve arayüz düzeltmeleri | 11 |
 | `99zzzz_set14.js` | K2 · Ayarlar düzeni: "Görsel" alt başlığı (A7), tek ekran sarsıntısı kontrolü (E5), Kasaba turu + Profiller Ayarlar'da (P5), yeni satırların İngilizcesi (A8). | 5 |
-| `99zzzzz_en15.js` | K6 · B29: banner/bigMsg başlıkları İngilizce (EN12D.ui, anahtar = kırpılmış metin) | 2 |
+| `99zzzzz_en15.js` | K6 · B29: banner/bigMsg başlıkları İngilizce (EN12D.ui, anahtar = kırpılmış metin) | 3 |
 | `99zzzzz_grip15.js` | K7 · E3: Silah tutuşu ve duruş 3. tur | 8 |
 | `99zzzzz_inv14.js` | K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) | 5 |
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
@@ -218,7 +218,7 @@
 | `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
 | `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 19 |
 | `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
-| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 29 |
+| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 33 |
 | `99zzzzzzz_hud16.js` | V7-35: HUD16 yerleşim iticisi (hudLay16, inline translate) kaldırıldı; HUD tek sabit düzen. Aşağıda yalnız Hata 9 (odak işareti). | 1 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Tek atlas: Hud, kasaba etiketleri ve mini haritada yazı tipinden bağımsız çizgi simgeleri. | 4 |
 | `99zzzzzzzz_en21.js` | EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) | 4 |
@@ -237,7 +237,7 @@
 | `99zzzzzzzzzzz_ui25.js` | UI25 · Part 2 (R3/R4 kalanı) | 6 |
 | `99zzzzzzzzzzzz_fix26.js` | FIX26 · Emre'nin bildirdikleri (oynanış hissi) | 11 |
 | `99zzzzzzzzzzzz_ux26.js` | UX26 · Kullanım kolaylığı (8 büyük iyileştirme) | 17 |
-| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (taş ağız = mahzene iniş), çevresinde | 77 |
+| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (taş ağız = mahzene iniş), çevresinde | 79 |
 | `99zzzzzzzzzzzzzz_gate27.js` | GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır | 8 |
 | `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 → yönetmen kurgusu · oyun içi giriş sinematiği | 47 |
 | `99zzzzzzzzzzzzzz_olcum27.js` | OLCUM27 · Alfa 1.4 · Gerçek cihaz ölçüm rutini | 1 |
@@ -251,7 +251,7 @@
 | `x/28_sakin.js` | x28 · Sakin savaş (mobil): yer halkaları ince ve yarı saydam, ekranı kapatmasın | 0 |
 | `x/28_soz.js` | x28 · Kasabanın sesi (motor): halk birbiriyle konuşur, yan hikâyeler ziyaret ziyaret ilerler; okuma süresi metin uzunluğuna göre | 7 |
 | `x/28_soz_veri.js` | x28 · Kasabanın sesi: yan hikâyeler, sohbetler, replikler (yalnız veri; motor 28_soz.js) | 28 |
-| `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 38 |
+| `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 39 |
 | `x/29_halk_veri.js` | x29 · Kale halkı: veri (motor 29_halk.js). Arka plan: docs/fikir/HIKAYE_KUYU.md | 46 |
 | `x/30_son.js` | SON30 · açık kalan küçük işler | 2 |
 | `x/31_net.js` | NET31 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
@@ -273,7 +273,7 @@
 | `x/44_akis.js` | AKIŞ44 · Gelişim akışı: dünya kademesi süresi, ganimet ekonomisi, mitik/ilahi, rütbe + itibar | 8 |
 | `x/45_duzelt.js` | DUZ45 · Hata düzeltmeleri (Aralık 2026 turu) | 2 |
 | `x/46_genis.js` | GENIS46 · Geniş mahzenler: dar koridor ve labirent hissi azaltılır | 4 |
-| `x/47_cimri.js` | CIMRI47 · Daha cimri ekonomi (altın ve para birimi akışı) | 1 |
+| `x/47_cimri.js` | CIMRI47 · Daha cimri ekonomi (altın ve para birimi akışı) | 2 |
 | `x/60_ilk.js` | ILK60 · Kapalı Beta 1 · İlk 15 dakika: tek seferde tek pencere, sinematik ve dövüşte sessizlik | 4 |
 | `x/61_defter.js` | DEFTER61 · Kapalı Beta 1 · Kale Defteri: menü kompakt ve hızlı | 2 |
 | `x/62_dovus.js` | DOVUS62 · Kapalı Beta 1 · Dövüşte beceri ifadesi | 3 |
@@ -315,11 +315,11 @@
 | `x/82_ortam.js` | x82 · Ortam etkileşimi + kurulum→sonuç becerileri + Hades tarzı ruh kartları | 3 |
 | `x/83_vitrin.js` | x83 · Demirci önce→sonra (tasarım: "Demirci Ocağı") | 1 |
 | `x/95_studyo.js` | DV95 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) | 55 |
-| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 10 |
+| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 11 |
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
 | `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 24 |
-| `x/99_canli.js` | V6-04/05 · Canlı duruş ve yüz: kontrapost, nefes, bakış, göz kırpma | 11 |
+| `x/99_canli.js` | V6-04/05 · Canlı duruş ve yüz: kontrapost, nefes, bakış, göz kırpma | 13 |
 | `x/99_donat.js` | V6-07 · Aksesuar bağlantı noktaları (soket) ve donatı | 7 |
 | `x/99_patron.js` | V6-11 · Patron aksesuar sistemi | 16 |
 | `x/100_deri.js` | DR100 · Emre'nin deri atlaslarından türetilen döşenebilir deri (tools/deri.py, assets/tex/nc_skin_e0..e3) | 3 |
@@ -359,7 +359,7 @@
 | `x/141_hudtek.js` | V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc / body.hud-mob). Burada: eski yerlesim yazicilari etkisiz, | 2 |
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
-| `x/145_sehir.js` | x145 · Şehir Dengesi, Asker Kafesçi Devriyesi, NPC Çakışma Engeli & FPS Optimizasyonu | 13 |
+| `x/145_sehir.js` | x145 · Şehir Dengesi, Asker Kafesçi Devriyesi, NPC Çakışma Engeli & FPS Optimizasyonu | 14 |
 | `x/146_kuyu.js` | x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen Savaş-Kesmez İnce Paneller | 12 |
 | `x/149_npccol.js` | x149 · Kasabada içinden geçme yok (Emre 2026-12-10): (1) oyuncu kasaba NPC'lerinin içinden geçmez (yumuşak itme); | 15 |
 | `x/150_karakter.js` | x150 · V7-12 karakter yaratma: tek sabit kamera (tam boy, hafif 3/4), serbest alana göre ortalanır; ekran kapanınca önizleme rig'i serbest | 2 |
@@ -378,16 +378,15 @@
 | `x/163_secerek.js` | V2-09 Seçerek yeniden at: tek özelliği yeniler, sıra ve kilitliler korunur | 1 |
 | `x/164_set6.js` | V2-13 Set bonusları 2/4/6: yeni 6 parçalı setler, sayım önbelleği (SC164), ipucu ve ekipman silueti | 3 |
 | `x/165_glif.js` | V2-15 · Glif yuvaları: 6 glif türü, seviye glife ait (P.par25.gl165={tür:{gx}}), panoya takılır, tek panoda. | 2 |
-| `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 13 |
+| `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 15 |
 | `x/169_ceviri3.js` | 169 · İngilizce modda kalan metinler: NPC panelleri ve sekmeleri (demirci, simyacı, okültist, geçit, harita cihazı), Yükseliş özeti, savunma dökümü. Kaynak: tools/i18n_audit.py (NPC + sekme taraması) | 13 |
 | `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 24 |
 | `x/171_yuruyus.js` | 171 · Sınıfa özel yürüyüş: aynı adım fazı (r.ph) üstüne sınıfın beden diliyle omuz-kalça burulması, kol açıklığı, salınım ölçeği, öne eğilme, baş sallanması, ağır basış. | 5 |
 | `x/172_boy.js` | 172 · Okunur boy: oyuncu %17, kasaba/şehir NPC'leri %10 büyük (Emre, 2026-12-11: "karakter net belli olmuyor"). | 5 |
 | `x/173_hareket.js` | 173 · Kafes Yemini: 8 sınıf × 30 yerinde klip. Oynanışta yalnız görsel omurga/baş katkısı, | 13 |
 | `x/174_secim_resim.js` | 174 · 2D creator folios. The form is the source of truth, including keyboard and translated class cards. | 2 |
-| `x/175_gemi_sahne.js` | 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler. | 39 |
+| `x/175_gemi_sahne.js` | 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler. | 40 |
 | `x/176_gemi_acilis.js` | GEMI-ACILIS: yeni karakterde 8 sn öneri → ambar → güverte → Kül Limanı. | 12 |
-| `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 36 |
 | `x/178_yolcu_kaydi.js` | 178 · Yolcu kaydı: kural ve kayıt koduna dokunmadan portreyi ve seçim akışını öne çıkarır. | 4 |
 | `x/180_oyun_hareket.js` | 180 · Oyun hareketi: temas fazı ve ayak tutuşu sadece yerel oyuncunun görsel modelinde. | 11 |
 | `x/181_web_yenile.js` | 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. | 1 |
@@ -470,7 +469,7 @@
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
-| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 14 |
+| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 15 |
 | `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
 | `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
 | `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
@@ -545,7 +544,6 @@
 | `x/417_sovalye_kosu_donus.js` | 417 · Kül Şövalyesi · Atölyedeki dört ayrı koşu dönüşü. | 14 |
 | `x/418_ganimet_temposu.js` | 418 · Karakter başına etkin oyun süresi. Birikmiş zar yok: süre dolunca | 2 |
 | `x/420_sovalye_nara.js` | 420 · Savaş Narası, Atölye 358 özgün duruş eğrisi. | 5 |
-| `x/421_sovalye_gemi_bakis.js` | 421 · Ship opening, cut 6 / Knight only. ACCAD Open Motion Project | 3 |
 | `x/422_sovalye_kalkan.js` | 422 · Kalkan Hücumu — örtülü çıkış (Atölye 358, özgün elle yazılmış prova). | 6 |
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
 | `x/424_esya_kademesi.js` | İşçilik, mevcut eşya modeli üzerinde ayrı katmandır. Kalıp, iskelet, | 6 |
@@ -575,7 +573,7 @@
 | `x/458_buz_halkasi.js` | 458 · Buz Halkası'nın alçak kırağı dalgası ve doğrulanmış donma işareti. | 3 |
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
-| `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 3 |
+| `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 4 |
 | `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 9 |
 | `x/466_cadi_agirlik.js` | 466 · Fırtına Cadısı: büyüyü taşıyan bacaklar. | 5 |
 | `x/467_sovalye_garda_gecis.js` | 467 · Ezici Darbe ve Deprem: alt gövdeyi tek karede bekleme pozuna kapatma. | 1 |
@@ -610,7 +608,6 @@
 | `x/522_slop_gelistirme.js` | 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği): | 20 |
 | `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 12 |
 | `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
-| `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |
 | `x/527_bugfix_opt.js` | 527 · Görev 2 (5 Detaylı Bugfix + 5 Büyük Optimizasyon): | 8 |
 | `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 260 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 37 |
 | `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 13 |
@@ -696,11 +693,11 @@
 | `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 18 |
 | `x/672_gorsel_beden.js` | 672 · Kahraman bedeni (20 maddelik görsel paket: 1, 2, 3, 5, 6, 7, 8) · yalnız yerel oyuncunun GLB iskeleti, görsel | 10 |
 | `x/673_yatay_ui.js` | 673 · Panel dili ve yatay telefon düzeni. Heybe (çanta), yanık kitap (beceriler), demir pano (ayarlar): malzeme 673_yatay_ui.css'te. | 6 |
-| `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 16 |
+| `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 17 |
 | `x/675_motionstudy.js` | AshEngine · contact-relative visual motion, evaluated after the body layers. | 5 |
 | `x/676_kul_yuku.js` | 676 · Kül Yükü görünür (522 sayacı üstüne) | 4 |
 | `x/677_hasim.js` | 677 · Hasım (61'deki intikamcı P.nem üstüne) | 4 |
-| `x/678_cehre.js` | 678 · Çehre: oyunun görüntüsü tek elden, on büyük parça | 24 |
+| `x/678_cehre.js` | 678 · Çehre: oyunun görüntüsü tek elden, on büyük parça | 25 |
 | `x/679_ikon.js` | x679 · Çıkışı tek ok gösterir | 0 |
 | `x/680_diyar.js` | 680 · Dünya dokunuşları (V9-A04, A05, A08) · tek sahip: Z.group içindeki var olan örnekli çizimler | 5 |
 | `x/681_his.js` | 681 · Dövüş hissi (V9-A09, A10, A14, A15, A16) · sarmalama yok: yalnız XTICK ve ON | 3 |
@@ -709,7 +706,7 @@
 | `x/685_akis.js` | V9-A30 · KENDİNİ ONARAN DÖNGÜ: bir adım hata verirse kare devam eder, bozuk düşman ayıklanır | 2 |
 | `x/686_yeni_beden.js` | 686 · Referans bedenler (Kül Şövalyesi, Fırtına Cadısı): 170'in modeli yerinde kalır, yeni gövde ve başlangıç kıyafeti aynı kemiklere takılan | 5 |
 | `x/687_sovalye_yuruyus.js` | 687 · Kül Şövalyesi kasabada rahat yürür. 377/379'un doğal kaydı yalnız başlangıç takımıyla çalışıyordu; eşya giyilince | 24 |
-| `x/688_canta_poz.js` | 688 · Çanta portresi: kahraman oyundaki o anki hareketiyle değil, kendi vitrin duruşuyla çizilir. Şövalye kılıcı yana indirip dikilir, | 11 |
+| `x/688_canta_poz.js` | 688 · Çanta portresi: kahraman oyundaki o anki hareketiyle değil, kendi vitrin duruşuyla çizilir. Şövalye kılıcı yana indirip dikilir, | 13 |
 | `x/689_zirh_ihtisam.js` | 689 · Zırh ihtişamı: şövalye ile cadının giydiği zırh, miğfer, eldiven, çizme ve kemer yeni bedene oturan plaka takımlarıyla çizilir. | 13 |
 | `x/690_netlik.js` | 690 · Karakter hiçbir durumda beyazlamaz ya da saydamlaşmaz (Emre: karanlık sahnede küçük karakter seçilmiyor). | 5 |
 | `x/691_golge.js` | 691 · Fener gölgesi: kahraman, düşman ve yoldaşlar en yakın fenerlerden uzayan yumuşak beden gölgesi düşürür. | 5 |
@@ -725,7 +722,7 @@
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 4 |
 | `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
 | `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
-| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 11 |
+| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 16 |
 | `x/708_murekkep.js` | 708 · Mürekkep çizgisi ve karakter önceliği. Karakterin dışındaki renkli kenar parıltısının yerini, çizgi film dış hattının hafif hali aldı: | 6 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi. Büyüyü canıyla öder: | 4 |
@@ -735,7 +732,7 @@
 | `x/715_ikinci_perde.js` | 715 · V9-B06 · Bölge patronlarında ikinci perde: can yarıya inince meydan değişir. | 6 |
 | `x/716_uc_soy.js` | 716 · V9-B07 · Üç yeni düşman soyu, her biri üç üye. | 8 |
 | `x/717_dusman_kavgasi.js` | 717 · V9-B08 · Birbirine düşman iki grup. 11–50 arası her üç katta en az bir oda. | 5 |
-| `x/718_kirilan_mahzen.js` | 718 · V9-B09 · Kırılan mahzen: her odada silaha dönen en az bir parça. | 9 |
+| `x/718_kirilan_mahzen.js` | 718 · V9-B09 · Kırılan mahzen: her odada silaha dönen en az bir parça. | 10 |
 | `x/719_iki_kotu.js` | 719 · V9-B10 · İki kötü seçenek: 15 karşılaşma, sonucu üç kat sonra döner. | 20 |
 | `x/720_kale_insa.js` | 720 · V9-B11 · Kaleyi büyütme: mahzenden kurtardığın işçiler altı yapıyı üç katta yükseltir, kale gözle değişir. | 13 |
 | `x/721_yasayan_halk.js` | 721 · V9-B12 · Yaşayan halk: 29'un kadrosu (71 sakin, günlük program) hatırlamaya başlar. | 7 |
@@ -745,7 +742,7 @@
 | `x/725_guc_muhru.js` | 725 · V9-B16 · Güç mührü: Efsun Masası'nın "Öz Aktarma" sekmesi bedelli ve geri dönüşsüz oldu. | 5 |
 | `x/726_oynayis_esyasi.js` | 726 · V9-B17 · Oynayışı değiştiren eşyalar. Yüzde değil davranış; her birinin bedeli var. | 12 |
 | `x/727_fotograf.js` | 727 · V9-B29 · Fotoğraf modu ve koşu kartı. | 14 |
-| `x/728_okunur_para.js` | 728 · V9-B18 · Okunur para, gerçek gider, enflasyon raporu. | 5 |
+| `x/728_okunur_para.js` | 728 · V9-B18 · Okunur para, gerçek gider, enflasyon raporu. | 6 |
 | `x/729_zorluk_egrisi.js` | 729 · V9-B19 · Birinci bölümün zorluk eğrisi. tools/tests/ad729.py ile ölçüldü (beklenen seviye, 4 sınıf × 3 takım). | 2 |
 | `x/730_sonsuz_inis.js` | 730 · V9-B20 · Sonsuz iniş: 50. kat bitince mahzen dibe doğru sürer. Her 5 katta üç lanetten biri seçilir, koşu bitene kadar kalır. | 13 |
 | `x/731_hiz_kosusu.js` | 731 · V9-B21 · Hız koşusu: beş katlık parkur, günün tohumu herkeste aynı. Yanında kendi en iyi koşunun hayaleti koşar. | 6 |
@@ -763,9 +760,9 @@
 | `x/751_cumbus_olum.js` | 751 · Cümbüş 21 · ölüm ve kalabalık | 12 |
 | `x/752_cumbus_patron.js` | 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre | 22 |
 | `x/753_cumbus_ses.js` | 753 · Cümbüş 21 · ses ve müzik | 11 |
-| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 28 |
+| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 30 |
 | `x/755_yukleme_metni.js` | 755 · Yükleme ekranının sözleri: nasıl oynanır, dövüş, düşman, eşya, Ostrel. 754'ın hazırlığı sürerken döner; dokununca sıradaki gelir. | 19 |
-| `x/760_yontu.js` | 760 · Yontu: düşman ve patron gövdeleri bestiyar portresinden yontulur. | 40 |
+| `x/760_yontu.js` | 760 · Yontu: düşman ve patron gövdeleri bestiyar portresinden yontulur. | 42 |
 | `x/761_portre_yaratik.js` | 761 · Bestiyar portrelerinden insansı düşman tarifleri (760 yontusu). Ölçüler dinlenme pozunda: kollar sarkık, metre; −x bakana göre sol. | 110 |
 | `x/762_portre_hayvan.js` | 762 · Bestiyar portrelerinden dört ayaklı ve sürüngen tarifleri (760). Ölçüler gövde uzayında; bacak eklemleri 103_dort iskeletinden okunur. | 38 |
 | `x/763_portre_patron.js` | 763 · Yedi patronun bestiyar portresinden yontulan gövdesi (760). Ölçü ve yön kuralları 761 ile aynı; patronlar daha sık örgülü. | 24 |
@@ -775,14 +772,14 @@
 | `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 73 |
 | `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 6 |
 | `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 4 |
-| `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 7 |
+| `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 8 |
 | `x/773_beceri_dili.js` | 773 · Beceri dili (Emre, 23 Ara 2026: "skillerin anlamı ve etkisi tarzı daha büyük olmalı buna iyi çalış") | 23 |
 | `x/774_dovus_ses.js` | 774 · Cadının temel saldırısı için ağır ses (Emre, 23 Ara 2026: "büyücünün temel saldırsının sesi oyuncak gibi geliyor daha güçlü bir ses seçer misin?") | 3 |
 | `x/780_muhur.js` | 780 · Mühür dili: paneller ve HUD tek dil konuşur (damga seti: 781_damga.js, görünüş: src/css/780_muhur.css). | 27 |
 | `x/781_damga.js` | 781 · Damga seti: oyunun tek ikon dili. Kural: eldeki şey boyalıdır (assets/ic12), eylem ve sayı damgadır. | 16 |
-| `x/782_kasif.js` | Kâşif defteri · keşif yalnız o oturum ve bölge içindir. | 24 |
+| `x/782_kasif.js` | Kâşif defteri · keşif yalnız o oturum ve bölge içindir. | 25 |
 | `x/786_forge_appraisal.js` | 786 · Demirci gözü: yalnız tanımlanan eşyanın ÖZELLİKLERİNİ taban işçilik aralığına karşı gösterir. | 8 |
-| `x/787_combat_atlas.js` | 787 · Savaş Atlası: sınıfa özgü beceri keşfi ve hazırlık. Mevcut native yuvaya bağlanır. | 15 |
+| `x/787_combat_atlas.js` | 787 · Savaş Atlası: sınıfa özgü beceri keşfi ve hazırlık. Mevcut native yuvaya bağlanır. | 16 |
 | `x/800_goz.js` | 800 · Göz: gece turunun ortak gölgelendirici eki. 678'in tek bloğuna (GOV) ve renk aşamasına parça takar; yeni geçiş, yeni gerçek ışık yok. | 4 |
 | `x/804_kuyunun_nefesi.js` | 804 · Kuyunun Nefesi: kasabada "aşağıdaki nefes" diye anlatılan şey artık mahzende duyulur ve görülür. | 11 |
 | `x/806_kesik.js` | 806 · Kesik: ağır, kritik ya da zincir bitirişiyle ölen düşman kılıcın geçtiği düzlemden gerçekten ikiye ayrılır. | 15 |
@@ -797,7 +794,7 @@
 | `x/817_saglam_konum.js` | 817 · Sağlam konum: tek bir geçersiz sayı (0/0) oyuncunun ya da bir düşmanın konumuna girerse kamera ona kilitlenip bütün sahneyi boş bırakıyordu | 1 |
 | `x/830_ortak.js` | 830 · Sabah paketi ortak çekirdeği (23 Ara 2026): Mahzen artık bir uçurumun üstünde asılı. | 5 |
 | `x/831_golge.js` | 831 · Gerçek gölge: elindeki meşale ve yanındaki ateşler duvarları, sütunları, düşmanları ve seni aydınlatır; arkaları karanlık kalır, gölgeler sen yürüdükçe döner. | 10 |
-| `x/832_ucurum.js` | 832 · Uçurum: mahzen boşlukta asılı durur. Duvarların dışı aşağı iner, kırık kayaya dönüşür; dipte bölgenin rengiyle akan kor/su/kül denizi, | 12 |
+| `x/832_ucurum.js` | 832 · Uçurum: mahzen boşlukta asılı durur. Duvarların dışı aşağı iner, kırık kayaya dönüşür; dipte bölgenin rengiyle akan kor/su/kül denizi, | 13 |
 | `x/833_ates.js` | 833 · Canlı ateş: koni ve top alevlerin yerine kıvrılan, dili kopan alev; çevresinde ısı halesi, yerde titreyen ışık gölü. | 5 |
 | `x/834_mimari.js` | 834 · Mahzen mimarisi: boşluğa bakan kuzey ve yan duvarlar 5 metrelik gotik cepheye döner. Payanda, sivri kemerli kurşunlu cam, kör nişte kukuletalı nöbetçi, uzun duvarda gül pencere, kırık tepe. | 11 |
 | `x/835_iz.js` | 835 · Zemin hatırlar: yerdeki kül örtüsü ayağının altında ezilir, takla ve devrilen beden kürer, patlama yerinde kızgın çatlaklı krater bırakıp soğur. | 8 |
@@ -868,7 +865,7 @@
 | `x/972_dev_sirti.js` | 972 · Derindekinin Sırtı: uçurumda dolaşan devin (693) sırtına atlar, o yüzerken üstünde dövüşürsün. | 26 |
 | `x/977_esya_islem_guvenligi.js` | 977 · Existing inventory transaction guards. | 8 |
 | `x/979_ozgun25_haber.js` | 979 · Yirmi beşlik paketin yenilikler notu: sürüm rozetinden açılan listeye en üste "Kuyunun Dibinden" bölümü eklenir. | 5 |
-| `x/980_hamle.js` | 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 20 |
+| `x/980_hamle.js` | 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 21 |
 | `x/981_silah_cagir.js` | 981 · Silahını çağır: silahını yere saplar, yumrukla dövüşürsün. Çağırınca silah sana döner ve yolundaki herkesi keser. | 10 |
 | `x/982_canli_siper.js` | 982 · Canlı siper: zayıf bir düşmanı ensesinden yakalar, önünde tutarsın. Önden gelen ok ve vuruş ona saplanır; sonra sürünün üstüne fırlatırsın. | 7 |
 | `x/983_kul_savur.js` | 983 · Külü savur: öldürdüklerinin külü avcunda toplanır; savurunca önünde yuvarlanan bir kül dalgası olur, düşmanı kör eder. | 7 |
@@ -897,10 +894,20 @@
 | `x/1012_sade_sayfa.js` | 1012 · Dövüşte sayfa işi (V10-A2). Hasar sayısı WebGL'de çizilir (99zzz_perf12 drawDn12); 09_ui yine de her vuruşta sayfaya görünmez bir .dn ekleyip siliyordu. | 1 |
 | `x/1014_kare_bekcisi.js` | 1014 · Kare bekçisi: oyun hiçbir karede ekran kartını, sayfayı ya da saatini beklemez. | 3 |
 | `x/1015_saglik.js` | 1015 · Sağlık: bozulan kareyi oyuncu görmeden düzelten bekçi (V10-HATA). | 7 |
+| `x/1017_siluet.js` | 1017 · Siluet gölgesi (V10-GORSEL 1, 2, 5): kahramanın, düşmanın ve patronun kendi gövdesi, silahı ve pelerini en yakın iki ateşten yere yatar; | 15 |
+| `x/1018_temas.js` | 1018 · Eşyanın temas gölgesi (V10-GORSEL 5): yerde duran her şeyin (sandık dışında kalan fıçı, kitaplık, heykel, fener ayağı, moloz) dibine yumuşak koyuluk iner; eşya zeminde yüzmez. | 4 |
+| `x/1019_on_duvar.js` | 1019 · Ön duvar (V10-GORSEL 13): kameraya yakın duvarın üstü simsiyah bir banttı, çünkü duvarın tepesi bütün ateşlerden yukarıda kalır ve hiç ışık almaz. | 4 |
+| `x/1020_tur_malzeme.js` | 1020 · Tür malzemesi (V10-GORSEL 7): düşman gövdesi zeminle aynı kahverengiydi. 760'ın doku karosu zaten neyin ne olduğunu biliyor (kemik, et, demir, deri, kumaş, pul); | 3 |
+| `x/1021_bas_isik.js` | 1021 · Her odaya tek baş ışık (V10-GORSEL2 14): odalarda birbirinin aynı 2–9 ateş yanıyordu, her köşe eşit aydınlıktı. Artık odanın bir baş ışığı var, gerisi loş: | 3 |
+| `x/1022_malzeme_isik.js` | 1022 · Malzeme farkı (V10-GORSEL2 8): metal, deri, kumaş, ıslak et ateşe aynı cevabı veriyordu, hepsi tek kilden gibiydi. | 3 |
+| `x/1023_patron_golge.js` | 1023 · Patronun gölgesi önce gelir (V10-GORSEL2 4): mühürlü mahzende patron doğmadan 1,6 sn boyunca gölgesi karşı duvardan sana doğru uzanıp arenayı kaplar; patron belirince gölge ayağına çekilir. | 9 |
+| `x/1024_muhur_sutunu.js` | 1024 · Mühür Sütunu gerçekten sütun: patronu koruyan "kulsutun" eski kutu golem gövdesiyle, neredeyse siyah (#2a2a34) çiziliyordu; ekranda biçimsiz kara leke gibiydi. | 3 |
+| `x/1025_patron_sahnesi.js` | 1025 · Patron sahnesi: dövüşte aynı anda tek söz. Öncelik: içinde durduğun tehlike alanı (850) > görev ve faz (142 kuyruğu) > kritik haber (ntc10) > patronun lafı (602). | 5 |
+| `x/1026_ses_bekcisi.js` | 1026 · Ses bekçisi: ses motoru oyuncunun ilk dokunuşuyla açılır. Ondan önce istenen ton ve gürültü 'currentTime' hatası yazıyor, hata defterini | 0 |
 | `x/1030_deger.js` | 1030 · V10-B1 · Ganimetin değeri: efsanevi ve üstü eşya, düştüğü katın gelirine göre para eder ve sıradan nadirden belirgin güçlü düşer. | 2 |
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
-| `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 32 |
+| `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 33 |
 | `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 7 |
 | `x/1050_cihaz_raporu.js` | V10 C1 — opt-in 15 s device report. X632 is the sole sampler; no frame hook, | 9 |
 | `x/1070_sefer.js` | D1 · One tutor, real contacts, optional practice. No simulated input or progress. | 3 |
@@ -908,3 +915,115 @@
 | `x/1072_dil.js` | D5/6/9/10 · Read the already computed comparison. No preview or equip side effects. | 6 |
 | `x/1073_kontrol.js` | Keep the native control nodes, gesture IDs, and pad mappings. | 5 |
 | `x/1074_kutsal.js` | 1074 · Kutsal kuşam: Mitik ve İlahi gövde zırhı ile başlık, 36 özgün modelden biriyle görünür (şövalye ve cadı). | 21 |
+| `x/1075_alan.js` | 1075 · Sakin alan efekti (Emre, 24 Ara: "her yerde patlama çatlama çok oluyor, %30 saydamlaştır"). | 1 |
+| `x/1076_ipucu.js` | 1076 · Üstüne gelince açıklama (Emre, 24 Ara: "mouse'la skill'in üzerinde bir saniye bekleyince ne işe yaradığı gözüksün"). | 12 |
+| `x/1077_seckin_duellosu.js` | 1077 · Seçkin düellosu (Emre, 24 Ara: "savaşlar yeterince zorlayıcı ve epik değil; animasyon ve davranış olarak epikleştir"). | 9 |
+| `x/1078a_cekirdek.js` | 1078 · Canlı Kuyu, çekirdek. Kuyu ve kale tek bir küçük dünya olarak yaşar; ekoloji, kül, mevsim, ambar, Konsey, kazı ekipleri, grev, inişçiler, dirilenin müritleri, | 3 |
+| `x/1078b_ekoloji.js` | 1078b · Ekoloji: düşmanlar tükenen, göçen, birbirini yiyen üç takımdır. Kuyu 25 katmandır (10'ar kat); her katmanda sürü, avcı ve leşçil ayrı sayılır (1 = olağan). | 10 |
+| `x/1078c_kale.js` | 1078c · Kalenin nabzı: mevsim, kül, ambar, kül öksürüğü ve kafesçilerin öfkesi. Hepsi birbirini besler. | 11 |
+| `x/1078d_konsey.js` | 1078d · Konsey: yedi sandalye, sekiz günde bir oylama, on altı gün süren gerçek kararlar. | 9 |
+| `x/1078e_ekip.js` | 1078e · Kazı ekipleri: kendi ekibini kurar, ustasını seçer, indiği en derin yere kadar herhangi bir katmana yollarsın. | 8 |
+| `x/1078f_inisci.js` | 1078f · Rakip inişçiler: kuyuya yalnız sen inmiyorsun. Kırk adlı inişçiden on ikisi her an yaşıyor; kendi hızlarıyla iner, yorulunca çıkar, rekor kırar, ölür. Ölenin yerini yenisi alır, adı defterde kalır. | 15 |
+| `x/1078g_murit.js` | 1078g · Dirilenin müritleri: ölüp geri dönen tek kişi sensin ve bunu gören insanlar var. Her ölümün kuyunun başına birkaç kişi daha diz çöktürür; onları kalede mumlarıyla görürsün. | 8 |
+| `x/1078h_tore.js` | 1078h · Düşman töresi: beş bölümün halkı seni tanır. Nasıl öldürdüğün sayılır; bir alışkanlık baskınlaşınca o bölümün düşmanı buna karşı töre edinir ve on iki gün taşır. | 6 |
+| `x/1078i_kesit.js` | 1078i · Kuyunun kesiti: 250 katın tamamı tek canlı maket. Üstte kale (mevsim, kül yığını, mumlar, grev), altta her kat bir oda; her bölümün mimarisi ayrı. | 18 |
+| `x/1078j_panel.js` | 1078j · Kuyu Defteri: Canlı Kuyu'nun tek penceresi. Yedi bölüm: Kesit (canlı maket + katman kartı), Konsey, Ekipler, İnişçiler, Kale, Yüzey (1091b), Olaylar. | 20 |
+| `x/1078k_icses.js` | 1078k · İç sesler: karakterin içinde altı ses var. Sınıftan değil, oynayışından büyürler: öldürdükçe El, kazandıkça Tartı, birini geride bıraktıkça Utanç, | 11 |
+| `x/1078l_esya.js` | 1078l · Eşya biyografisi: silah nerede ilk kan akıttığını, kaç can aldığını, en çok neyi öldürdüğünü ve hangi lordları bitirdiğini taşır; başka bir inişçiden kaldıysa onun adını da. | 2 |
+| `x/1079a_ortak.js` | 1079 · Patron bedenleri baştan (öneri 84). 763'ün beş patronu kartındaki kişiye benzemiyordu: hepsi aynı kahverengi kumaş şeritleriydi. | 8 |
+| `x/1079b_vorh.js` | 1079b · Mezar Kralı Vorh. Omuzlarının arkasında zincirli mezar taşları taşır: gömdüklerinin ağırlığı. Turkuaz gözlü kurukafa, dişli demir taç, cellat kılıcı. | 7 |
+| `x/1079c_ilse.js` | 1079c · Boğulmuş Rahibe Ilse. Yere basmaz; hâlâ suyun içindeymiş gibi süzülür, eteği akıntıya kapılmış, ayağının altında kendi suyu döner. Elinde zincirli buhurdan. | 8 |
+| `x/1079d_verdra.js` | 1079d · Kök Ana Verdra. Geyik kafatası giymiş kök yığını: yosunlu dallanan boynuz, kök kaburgaların arasında atan tohum yürek, yere değen pençeler. | 8 |
+| `x/1079e_kethra.js` | 1079e · Demirci Ana Kethra. Kendini ocağa çeviren usta: zırhın içi kor, sırtında perçinli kazan ve iki baca, elinde yüzü erimiş örs çekiç. | 10 |
+| `x/1079f_aurel.js` | 1079f · Kül Piskoposu Aurel. Katedralin kendisini giyer: sırtında yelpaze gibi açılan org boruları, elinde fener kulesi biçimli asa, kafasında demir kaburgalı uzun başlık. | 9 |
+| `x/1080_kanca_goc.js` | KANCA1080 · V8-02 · Kanca göçü, ikinci parti: 13 killEnemy sarmalayıcısı tek 'kill' olayına taşındı. Gövdeler aynıdır. | 1 |
+| `x/1081_seckin_dayaniklilik.js` | 1081 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap"). | 4 |
+| `x/1083_soguk_gece.js` | 1083 · Soğuk gece: Kül Kalesi'nin ikinci renk dili (öneri 86). Süzgeç değildir, ekranın tamamını boyamaz: gölge, ıslak taş ve uzaklık lacivert-turkuaza iner, | 2 |
+| `x/1084_nobet.js` | 1084 · Tarama nöbeti: sahneyi baştan sona gezen dönemsel işler (fix16 görünürlük, kale21 yerleşim, 671 malzeme, 674 ısıtma, 678 geç sis) kendi saatleriyle | 0 |
+| `x/1086_renk_anayasasi.js` | 1086 · Renk anayasası (docs/plan/sunum_1089.md, karar 2) | 2 |
+| `x/1087_kamera_yonetmen.js` | 1087 · Kamera yönetmen (sunum_1089, 7. madde · Emre 24 Ara: "lan hepsini yap bitir"). Kural: kamera nedensiz kıpırdamaz, her çekim tek bilgi verir. | 7 |
+| `x/1089_guverte_vitrini.js` | 1089 · Güverte vitrini (Emre, 24 Ara: "şövalye ve cadı dediğin gibi olsun, yakında olacak olanların portresi kalsın"). | 8 |
+| `x/1090_evrak.js` | 1090 · Lonca evrakı ve baskı defteri (sunum_1083, 3. ve 5. madde · Emre 24 Ara: "lan hepsini yap bitir"). | 4 |
+| `x/1090a_terzi.js` | 1090a · Terzi: kale halkının bedeni baştan (öneri 83). Eski sakin: yüzü iki nokta, eli tahta, giysisi düz kapsül; eşyası kutu ve silindir. | 19 |
+| `x/1090b_kadro.js` | 1090b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. | 31 |
+| `x/1090c_giydir.js` | 1090c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1090a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır. | 8 |
+| `x/1090d_esnaf.js` | 1090d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu. | 12 |
+| `x/1091_anit.js` | 1091 · Kuyu anıt (sunum_1083, 6. madde). Dünyayı temsil eden tek nesne elle kurulur: well21 (kale21) taşlarını buradan alır. | 14 |
+| `x/1091a_ortu.js` | 1091a · Kül örtüsü: kalenin külü (1078c, 0–100) ve gömülen köyler (1091b) kasabanın yüzeyinde görünür. Yukarı bakan her yüz (çatı, tente, varil, duvar başı) lekeler hâlinde kül tutar, | 5 |
+| `x/1091b_koyler.js` | 1091b · Yüzeyin bedeli (öneri 10): kuyuyu derinleştirdikçe çevredeki köyler sırayla küle gömülür. Varnholm yandı, Kazan boşaldı; kalan altısı burada. | 15 |
+| `x/1092a_et.js` | 1092a · Dikiş (öneri 50): patrondan kopardığın uzuv (860) artık yalnız sekiz vuruşluk silah değildir. Patron ölürse uzvu sarıp yukarı çıkarırsın; Mühürhane'deki masada Morwen onu sana diker. | 13 |
+| `x/1092b_govde.js` | 1092b · Dikilen uzvun bedeni. Patronun 760 derisinden kopan kol (860'ın seçtiği üçgenler) kahramanın iskeletine yeniden bağlanır: üst kol, dirsek ve bilek ayrı ayrı kahramanın ölçüsüne oturur, | 13 |
+| `x/1092c_masa.js` | 1092c · Morwen'in masası: Mühürhane'nin güney duvarında kayışlı bir masa. Sarılı uzuvların, dikilenlerin ve bedelin göründüğü pencere; iki adımlı onay ve ameliyat perdesi. | 10 |
+| `x/1093_ilk_yarim.js` | 1093 · İlk yarım saat: "Önündeki" (sunum evresi). Ana hikâye 12. katta açılır (722); bu ip 1–5. katları ve ilk kale dönüşünü tek çizgide taşır. | 21 |
+| `x/1093a_dil.js` | 1093 · Kuyunun dili (öneri 18): Fırtına Cadısı büyüsünü seçmez, cümlesini kurar. "Vurulursam, vuran donar." | 16 |
+| `x/1093b_halka.js` | 1093b · Sözün halkası: söylenen cümle, söyleyenin ayağının dibinde kendi harfleriyle bir halka olur, döner ve söner. Bozuk cümlenin harfleri sıradan çıkmıştır. | 3 |
+| `x/1093c_panel.js` | 1093c · Dil penceresi: Beceriler'in yanındaki sekme. Cümle büyük yazılır, her kelimesi düğmedir; dokununca altında o yere gelebilecek kelimeler açılır. | 6 |
+| `x/1094a_vaka.js` | 1094 · Kaledeki katil (öneri 39): her kayıtta başka kurulan bir soruşturma. Yanlış kişiyi astırabilirsin; oyun bunu söylemez. | 13 |
+| `x/1094b_yer.js` | 1094b · Olay yeri ve darağacı. Vaka açılınca kasabanın bir köşesinde üstü örtülü ceset, dört kazık ve ip durur; başında incelenir. | 6 |
+| `x/1094c_defter.js` | 1094c · Soruşturma defteri: solda kurban, süre ve bulgular; sağda altı kişi ve söyledikleri. Oyun çelişkiyi işaretlemez, işareti oyuncu koyar. | 6 |
+| `x/1095a_iz.js` | 1095 · Zırhın hafızası (öneri 95): her göçük, kesik, delik, is, pas ve kan eşyanın kendisinde kalır; kimin açtığı ve hangi katta açıldığı yazar. | 5 |
+| `x/1095b_yuzey.js` | 1095b · İzlerin yüzeyi. Kahramanın deri ağlarının (kg_, yg_) malzemesine tek eklenti: iz listesi gövdenin dinlenme duruşundaki yere göre okunur, bu yüzden her pozda aynı yerde kalır ve doku dikişinde bölünmez. | 6 |
+| `x/1095c_pencere.js` | 1095c · Zırhın hafızası penceresi: solda kahramanın kendi bedeni (688 portresi, çevrilebilir), sağda kuşanılan her parçanın izleri ve kimden kaldığı. | 5 |
+| `x/1096a_motor.js` | 1096a · Kuyu Başı: Han'ın kart oyunu (öneri 73). Burada yalnız kural var; ekran 1096c, portreler 1096b. | 11 |
+| `x/1096b_portre.js` | 1096b · Kart yüzleri. Yaratık oyundaki gerçek modeliyle kurulur, küçük bir hedefe bir kez çizilir ve bellekte tuval olarak kalır; model hemen sökülür. | 6 |
+| `x/1096c_masa.js` | 1096c · Kuyu Başı masası: Taverna'daki "Kuyu Başı" sekmesi ve oynayan sakinlerin konuşma kartındaki "Bir el oynayalım" düğmesi buraya açılır. | 19 |
+| `x/1097a_ag.js` | 1097a · İlişki ağı (öneri 38): kalenin yetişkinleri arasında dostluk, aşk, borç ve kin. Burada yalnız hesap var; kalede görünen yüzü 1097b, penceresi 1097c. | 10 |
+| `x/1097b_yer.js` | 1097b · İlişkiler kalede: evliler aynı eve taşınır ve akşamı birlikte geçirir, iflas eden çadırlara iner, dul kalan akşam anma yerinde durur. | 9 |
+| `x/1097c_pencere.js` | 1097c · "Kim kiminle" penceresi: ortada bir sakin, çevresinde oyuncunun bildiği bağları. Bilinmeyen bağ yazılmaz, yalnız sayısı sezdirilir. | 9 |
+| `x/1098a_dil.js` | 1098a · Taş Dili (öneri 45): çözülebilir ölü dil. Sözlük yoktur; oyun hiçbir kelimenin anlamını yazmaz, hiçbir tahmini de onaylamaz. | 7 |
+| `x/1098b_tas.js` | 1098b · Taş Dili zindanda. Anlam yalnız kullanımdan öğrenilir: | 27 |
+| `x/1098c_defter.js` | 1098c · Taş Defteri: görülen her söz, nerede görüldüğüyle durur. Kelimeye dokununca geçtiği bütün yerler yan yana gelir; anlamı oyuncu yazar. | 6 |
+| `x/1099a_dava.js` | 1099a · Divan (öneri 35): suç, dava ve hüküm. Yargıçlar uzman değildir: kaledeki yetişkinlerden kurayla çekilen üç kişi. Oyları kanıttan, huylarından ve 1097'deki dostluklarından çıkar. | 3 |
+| `x/1099b_divan.js` | 1099b · Divan'ın işleyişi ve kaledeki yüzü. | 14 |
+| `x/1099c_pencere.js` | 1099c · Divan'ın penceresi: kanıt, üç yargıç, iki hamle, oy taşları. Yargıcın sanıkla arası yalnız oyuncu biliyorsa yazılır (1097); bilmiyorsa yüzünden okuduğu kadarı. | 12 |
+| `x/1100a_yasa.js` | 1100a · Eser bilimi (öneri 31), yasalar. Kuyunun eserleri rastgele değildir ama kuralı yazılı da değildir; her kayıtta kural başkadır ve hepsi aynı kurala uyar. | 2 |
+| `x/1100b_eser.js` | 1100b · Eserler: zindanda bulunur, kaledeki deney taşında sınanır, kemere takılıp kuyuda çalışır. | 18 |
+| `x/1100c_pencere.js` | 1100c · Deney taşının penceresi. Taş: eser, gerilim, sekiz uyaran. Defter: bütün denemeler tek çizelgede; sütunları oyuncu dizer. Doğru dizilişte lekeler her satırda bir tepe çizer, yanlışta dağılır; oyun söylemez. | 6 |
+| `x/1101a_ortak.js` | 1101a · Kaçakçılık (öneri 30), ortağın hesabı. Kimin satacağı zar değildir: kişinin huyundan, geçmişinden, verdiğin paydan, yükün büyüklüğünden ve aranızda geçenden çıkar. | 1 |
+| `x/1101b_yol.js` | 1101b · Kaçak yük. Dürüst satışta Konsey beşte birini alır; liman almaz ve o hafta aradığına fazla verir. Yük oraya iki yoldan gider: | 11 |
+| `x/1101c_pencere.js` | 1101c · Liman yolu penceresi: solda yük ve limanın aradığı, sağda yol. Ortağın yüzü yazıyla verilir, sayı verilmez. | 8 |
+| `x/1102a_celik.js` | 1102a · Gerçek dövme (öneri 51), çelik ve biçim hesabı. Zar yoktur: aynı maden, aynı ısı, aynı çizim hep aynı namluyu verir; oyuncu öğrenir. | 4 |
+| `x/1102b_namlu.js` | 1102b · Dövülen namlu: taslak, eşya, desen dokusu, eldeki model, çanta resmi. | 12 |
+| `x/1102c_tezgah.js` | 1102c · Dövme tezgâhı. Dört durak: biçim (namlu elle çizilir), ocak (ısı renginden okunur), meneviş (renk koşar, sen çekersin), iş. | 14 |
+| `x/1103a_anlati.js` | 1103a · Kapağın çatladığı gece: beş ağız, beş ayrı gece. Yıl 7'de Büyük Kapak çatladı; kalede beş kişi o geceyi anlatır, beşi de ötekini yalanlar. | 10 |
+| `x/1103b_gece.js` | 1103b · O gece. Kuyu başı, Yıl 7: kapak, dört mangal, iskele, tahta perde. Aynı yer beş kez kurulur, her seferinde başkasının hatırladığı gibi. | 32 |
+| `x/1103c_defter.js` | 1103c · Ölü Defteri, Yıl 7 sayfası. Kuyu başında boş bir levha durur; defter oradan açılır. Beş sütun beş ağızdır, satırlar aynı sorulardır; hiçbir satırda iki cevap aynı çıkmaz. | 6 |
+| `x/1104a_akil.js` | 1104a · Han'da bir gece: akıl. Yolu kar kapatmış, içeride on iki kişi var, biri yoldan değil kuyudan gelmiş. | 21 |
+| `x/1104b_salon.js` | 1104b · Yol Hanı. Tek salon, ahır ve karlı avlu; on iki kişi kasabanın bedenleriyle ayakta durur, saat ilerledikçe yer değiştirir. | 18 |
+| `x/1104c_konus.js` | 1104c · Konuşma, not defteri ve karar. Defter söyleneni yazar, neyin çeliştiğini göstermez; iki notu yan yana koymak oyuncunun işidir. | 10 |
+| `x/1105a_iz.js` | 1105a · Kalıcı mahzen. Her kat bir kez kazılır ve öyle kalır: aynı plan, aynı salonlar, gezdiğin yer haritada açık durur. | 6 |
+| `x/1105b_kiraci.js` | 1105b · Dönünce bulduğun: iz dekoru tek birleşik ağ (kemik, kırık, devrik sütun, boş sandık), boşalan salonların yeni kiracıları ve yuvaları. | 14 |
+| `x/1105c_katlar.js` | 1105c · Kuyu Defteri'nde "Katların": indiğin katların, gezdiğin yer kadar bilinen gerçek planı; kiracılar, kemiklerin, bıraktığın eşya. | 6 |
+| `x/1106a_akil.js` | 1106a · Öbür taraf: akıl. On bölüm boyunca kuyunun halkısın; yukarıdan inen zırhlı şey senin kendi kahramanındır, ona Demir derler. | 10 |
+| `x/1106b_sahne.js` | 1106b · Öbür taraf: sahne. Oyuncu bir yaratığın bedeninde yürür; inen Demir, oyuncunun kendi kahramanının birebir kopyasıdır (sınıf, zırh, silah). | 34 |
+| `x/1106c_son.js` | 1106c · Öbür taraf: sekizinci bölümün konuşması, onuncu bölümün dövüşü, sonuç penceresi, kaledeki maske ve asıl oyunda kalan izi. | 16 |
+| `x/1110_a_oyuncu.js` | 1110 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
+| `x/1110_b_gemi.js` | 1110 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
+| `x/1110_c_gemisahne.js` | 1110 · Gemi sahnesinin kurgusu. Süreler SURE1110'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |
+| `x/1110_d_sehir.js` | 1110 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 27 |
+| `x/1110_e_liman.js` | 1110 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
+| `x/1110_f_senet.js` | 1110 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
+| `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
+| `x/1112_kalite.js` | 1112 · Görüntü tek elden: oyuncu 30 ya da 60 FPS seçer, görüntüyü oyun ayarlar. | 17 |
+| `x/1113_silah_ocagi2.js` | 1113 · Silah ocağı, ikinci tezgâh: 498'in getirdiği dokuz tür (savaş çekici, mızrak, çifte kılıç, zincirli topuz, uzun asa, çift değnek, | 13 |
+| `x/1114_tus_ac_kapa.js` | 1114 · Pencere tuşları. (1) Açan tuş kapatır: M L N'de eksikti; I K C P O U B zaten böyleydi, Esc değişmez. | 1 |
+| `x/1115_kale_etiket.js` | 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir. | 1 |
+| `x/1116_dil_kalinti.js` | 1116 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar). | 11 |
+| `x/1117_doku_butce.js` | 1117 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini | 1 |
+| `x/1118_saglam.js` | 1118 · Sağlam kayıt: save() yazamazsa (tarayıcı deposu dolu ya da kapalı, bozuk alan) hata yutuluyor, oyuncu ilerlemesinin gittiğini bilmiyordu. | 2 |
+| `x/1119_panel_olayi.js` | 1119 · 'panel' olayı: pencere çizildikten sonra tepki verenler için tek sarmalayıcı. 626 ve 1093–1102'nin on bir ayrı renderPanel halkası buraya bağlandı; | 0 |
+| `x/1130a_soy.js` | 1130 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı). | 14 |
+| `x/1130b_kale.js` | 1130b · Üç kuşak: kaledeki kapı pervazı, çırak, eski kahramanlar, yanında inen çırak ve atalarının katlarda bıraktığı işaret. | 12 |
+| `x/1130c_pencere.js` | 1130c · Üç kuşak penceresi: solda çentikli pervaz (soyun gerçek kaydı), sağda sen, çırağın, dersler ve devir. | 10 |
+| `x/1131_kul_ortusu.js` | 1131 · Hacimli kül: zindanda yere çöken kül bir madde gibi davranır. Yürüyen, yuvarlanan, vurulan ve düşen her beden onu iter; yarılır, döner, yavaşça geri kapanır. | 10 |
+| `x/1132a_gen.js` | 1132 · Ağıl: kuyudan yumurta, soy ve melezleme. Her hayvan iki takım gen taşır; bedeni bu genlerden örülür, gücü bedeninden gelir. | 10 |
+| `x/1132b_beden.js` | 1132b · Ağıl: genden beden. Gövde, boyun, baş, bacak, kuyruk ve boynuz kesitlerden örülür, yirmi bir kemiğe yumuşak bağlanır; hayvan başına tek çizim. | 16 |
+| `x/1132c_yer.js` | 1132c · Ağıl: kaledeki açık ağıl, katlardaki yuva ve anne, sırttaki yumurta, yanında inen hayvan, heybe ve kaçaklar. | 17 |
+| `x/1132d_pencere.js` | 1132d · Ağıl penceresi: solda hayvanlar ve yumurtalar, sağda seçili hayvan. Yalnız gerçekten görülen ya da soy ağacından bilinen yazılır. | 8 |
+| `x/1133a_ahit.js` | 1133 · Kansız iniş (öneri 23): kuyunun ağzında kılıcını bağlarsın, elli katı kimseyi öldürmeden inersin. | 4 |
+| `x/1133b_eller.js` | 1133b · Eller: kılıç bağlıyken beş tuş başka iş görür. Taş at, uzat, sin, kül serp, söz ver. Patron öldürülmez, dinlenir: her hamlesinden sonra soluklanır, yanında durursan konuşur. | 20 |
+| `x/1133c_yer.js` | 1133c · Kuyunun ağzındaki düğüm direği, torba ve ahit penceresi, patronun bedeli, ellinci kattan sonraki son. | 11 |
+| `x/1134a_defter.js` | 1134 · Ustalar (öneri 53): kuyuya dağılmış yirmi dört usta. Her biri bir işin adamı, her biri tek bir usul bilir. Usul menüden açılmaz: | 17 |
+| `x/1134b_usul.js` | 1134b · Usullerin dövüşteki karşılığı ve ders. Takılı usul ya da o an öğretilen usul çalışır; koşul her gerçekleştiğinde olur(u) sayar. | 9 |
+| `x/1134c_beden.js` | 1134c · Ustaların bedeni: 1090 terzisi diker (yüz, el, meslek giysisi). Her ustanın kendi aleti vardır; vuruşu 1090'ın talim pozudur ama dövüşün saatine bağlıdır. | 2 |
+| `x/1134d_yer.js` | 1134d · Kattaki usta, geç kalınan ustanın işareti, kaledeki talim yeri ve pencere. | 9 |

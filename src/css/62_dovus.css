@@ -4,4 +4,4 @@
 @keyframes pd62{0%{opacity:0;transform:translate(-50%,-80%) scale(.8)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
 #bbP62{height:3px;margin-top:2px;background:#0b1a1e;border-radius:2px;overflow:hidden}
 #bbP62 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fb8d0,#9ff0ff);transition:width .25s}
-#bbP62.full i{background:#e8fbff;box-shadow:0 0 6px #7fe0ff}
+#bbP62.full i{background:#e8fbff;box-shadow:0 0 6px #c8bfae}

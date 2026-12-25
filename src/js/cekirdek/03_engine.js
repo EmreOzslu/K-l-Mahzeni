@@ -17,8 +17,35 @@ function gameLanguage489(){
  }
  return 'en';
 }
-function qualityBoot489(q,android,tv,mem){
+/* 1112 · Oyuncu yalnız hedef kare hızını seçer (SET.fps: 30 ya da 60); görüntüyü oyun cihazı ölçüp seçer (x/zkalite1112).
+   Doku ve ışık kademesi açılışta kurulur, oyun sürerken değişmez: ölçülmüş karar km_kare1112'de cihaz adıyla durur ve burada okunur.
+   İlk açılışta ölçüm yoktur; ekran kartının adından tahmin edilir. */
+const KARE03=(()=>{
+ const oto=!!navigator.webdriver&&!/[?&]kare=1\b/.test(location.search),tel=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+ let d={};try{d=JSON.parse(localStorage.getItem('km_kare1112')||'{}')||{};}catch(e){}
+ /* eski ayar yığını bir kez temizlenir: elle kısılmış görüntü yeni düzene taşınmasın */
+ if(SET.kare!==1&&!oto){SET.fps=SET.bat===true||SET.bat14===true?30:60;SET.q='auto';SET.kare=1;
+  for(const k of ['bat','bat14','netlik','net31','net706','akici706','hz64','fps486','aa10','pre6','taban63','tex12','fx13','body12','dnGL12','vfx10','lan25','fgl25','sin900','gok902','sabah830'])delete SET[k];
+  try{for(const k of ['km_net31','km_t63','km_fg25','km_kal995'])localStorage.removeItem(k);}catch(e){}saveSet();}
+ if(SET.fps!==30)SET.fps=60;
+ const tahmin=g=>{
+  if(tel)return /Adreno[^0-9]*(7[3-9]\d|8\d\d)|Immortalis|Mali-G(71[05]|72\d|9\d\d)|Xclipse 9[2-9]\d/i.test(g)?{60:'mid',30:'high'}:{60:'mid',30:'mid'};
+  return /RTX|GTX (9[678]|1[0-9])|Radeon RX|Radeon Pro|Radeon.*(5[67]|6[6-9]|7[6-9]|90)\d\d|Apple M\d|Intel.*Arc.*[AB]\d\d\d/i.test(g)?{60:'high',30:'high'}:{60:'mid',30:'mid'};};
+ const kartAdi=()=>{try{const c=document.createElement('canvas').getContext('webgl'),x=c.getExtension('WEBGL_debug_renderer_info'),n=String(c.getParameter(x?x.UNMASKED_RENDERER_WEBGL:c.RENDERER)||'');const l=c.getExtension('WEBGL_lose_context');if(l)l.loseContext();return n;}catch(e){return '';}};
+ let karar=null;
+ if(!oto){
+  if(!d.t){d={kart:kartAdi(),t:null,b:{},tavan:null};d.t=tahmin(d.kart);}
+  /* en üst kademede telefon belleği yetmeyip sayfa çökerse izi kalır: o cihazda bir daha denenmez */
+  try{if(localStorage.getItem('km_kare_dene')){d.tavan='mid';localStorage.removeItem('km_kare_dene');}}catch(e){}
+  if(d.tavan==='mid')for(const k of [30,60])if(d.t[k]==='high')d.t[k]='mid';
+  karar=d.t[SET.fps];if(!['low','mid','high'].includes(karar))karar=null;
+  try{localStorage.setItem('km_kare1112',JSON.stringify(d));if(tel&&karar==='high')localStorage.setItem('km_kare_dene','1');}catch(e){}
+ }
+ return{oto,tel,d,karar,tahmin};
+})();
+function qualityBoot489(q,android,tv,mem,karar){
  if(q!=='auto')return q;
+ if(!tv&&karar)return android&&karar==='high'&&mem>0&&mem<=4?'mid':karar;
  return android&&!tv&&Number.isFinite(mem)&&mem>0&&mem<=2?'low':'mid';
 }
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -28,9 +55,12 @@ const APK10=/KulMahzeniAndroid/.test(navigator.userAgent);
 /* Mobilde elle seçilen Dengeli profil kenarları 138 geçişinde yumuşatır.
    Son ekran üçgeni için ayrı MSAA arabelleği ayırma. Açık tercih korunur. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
-const QREQUEST03=qualityBoot489(SET.q,ANDROID296,TV10,navigator.deviceMemory);
+const QREQUEST03=qualityBoot489(SET.q,ANDROID296,TV10,navigator.deviceMemory,KARE03.karar);
 const autoMobile03=MOBILE&&!TV10&&QREQUEST03!=='high'&&SET.aa10==null&&
- SET.netlik==='dengeli';/* V8-15: varsayılan Ultra (kalite önce); Dengeli yalnız elle seçilince */
+ (SET.netlik==='dengeli'||(SET.q==='auto'&&SET.netlik!=='ultra'&&SET.netlik!=='pil'&&SET.net31!==false&&SET.akici706!==false&&SET.net706!==false&&!SET.bat&&!SET.bat14&&!/[?&](?:fpsdeep=0(?:&|$)|c706=)/.test(location.search)));
+ // The real automatic mobile path uses one modest-density canvas. Avoid
+ // keeping 4x native multisampling allocations alive by default; explicit
+ // AA, Ultra, battery/TV and manual quality choices retain their old path.
 const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10&&!autoMobile03);
 let renderSafe03=false,renderBoot03=null;
 try{
@@ -64,6 +94,7 @@ if(renderSafe03){
  const assignRatio=renderer.setPixelRatio;
  renderer.setPixelRatio=function(value){return assignRatio.call(this,value===undefined?value:Math.min(1,value));};
 }
+const oranHam03=renderer.setPixelRatio;/* çözünürlüğün tek sahibi (1112) buradan yazar */
 const QL=renderSafe03?'low':QREQUEST03,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,renderSafe03?1:HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
@@ -71,9 +102,11 @@ $('#wrap').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,15,31);
 const camera=new THREE.PerspectiveCamera(40,1,.1,120);scene.add(camera);
 const hemi=new THREE.HemisphereLight(0x4a546e,0x180c06,.6);scene.add(hemi);
-const dirL=new THREE.DirectionalLight(0x6fd0c8,.3);dirL.position.set(-6,12,3);scene.add(dirL);scene.add(dirL.target);
+const dirL=new THREE.DirectionalLight(0x98a2aa,.3);dirL.position.set(-6,12,3);scene.add(dirL);scene.add(dirL.target);
 const torch=new THREE.PointLight(0xffb070,1.3,11,1.6);scene.add(torch);
 const LP=[];for(let i=0;i<(LOW?2:MID?3:5);i++){const l=new THREE.PointLight(0xff9050,0,8.5,2);scene.add(l);LP.push(l);}
+/* 1075 · alan efektinin opaklığı: göze %30 daha saydam. Bloom'lu masaüstünde karışım doğrusal ışıkta olduğundan aynı sonuç ×0,5 ister (ölçüm: masaüstü 0,71, telefon 0,70). */
+const ALAN03=(LOW||MOBILE)?.7:.5;
 let composer=null,NEEDG=false;
 function setupComposer(){composer=null;if(LOW||MOBILE||!THREE.EffectComposer||!THREE.UnrealBloomPass)return;/* mobilde tam ekran bloom pus yapıyordu: doğrudan keskin render */
  try{composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));

@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/kapak1103/ (1103a_anlati, 1103b_gece, 1103c_defter)

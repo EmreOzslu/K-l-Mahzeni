@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build
+from test_hybrid_guard import HybridGuardTest  # run the read-only Git fixtures in existing CI
 
 
 class VerifyBuildTest(unittest.TestCase):
@@ -60,6 +61,15 @@ class VerifyBuildTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             build.verify_outputs(self.html)
         self.assertEqual(self.audio.stat().st_size, 0)
+
+    def test_partial_merge_marker_is_rejected_with_file_and_line(self):
+        f = self.root / "style.css"
+        for mark in ("=======", "<<<<<<< ours", ">>>>>>> theirs", "||||||| base", "========"):
+            f.write_text(".ok{color:red}\n" + mark + "\n.prs20{filter:brightness(1.35)}", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "style.css:2"):
+                build.merge_markers_check([str(f)])
+        f.write_text("/* ======= */\n.normal{color:red}", encoding="utf-8")
+        build.merge_markers_check([str(f)])
 
     def test_verify_and_check_together_validate_editor(self):
         with patch.object(sys, "argv", ["build.py", "--verify", "--check"]), \

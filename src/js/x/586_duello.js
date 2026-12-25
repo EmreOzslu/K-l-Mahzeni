@@ -181,7 +181,7 @@ if(typeof skillsHTML==='function'){
    'Land two Cleaves on one foe. With both notches lit, finish with the third combo swing or Crushing Blow for 32% extra damage and Vulnerability.'):
    T16('Üç saniye içinde aynı hedefte iki farklı element birleştir. Buz ve ateş yavaşlatır, buz ve yıldırım şok verir, ateş ve yıldırım %28 ek hasar verir.',
    'Combine two elements on one foe within three seconds. Ice and fire slow, ice and lightning shock, fire and lightning deal 28% extra damage.');
-  const stop=knight?T16('Ezici Darbe, Kalkan Hücumu veya Kül Hamlesi','Crushing Blow, Shield Charge or Ash Leap'):T16('Ateş Topu veya Buz Mızrağı','Fireball or Ice Spear');
+  const stop=knight?T16('Ezici Darbe, Kalkan Hücumu veya Çöküş Hamlesi','Crushing Blow, Shield Charge or Collapse'):T16('Ateş Topu veya Buz Mızrağı','Fireball or Ice Spear');
   return html+'<details class="duel586" style="margin:10px 0;padding:9px 12px;border:1px solid #a28a6055;border-radius:6px;line-height:1.45">'+
    '<summary style="color:#f1cc87;cursor:pointer">'+T16('Tek oyunculu · Kombo ve saldırı kesme','Solo · Combos and interrupts')+'</summary><p>'+tip+'</p>'+
    T16('Halka altın rengine döndüğünde sıradan saldırıları kesmek için şu becerilerden biriyle isabet ettir. ','When the ring turns gold, interrupt ordinary attacks by landing one of these skills. ')+

@@ -1,0 +1,18 @@
+/* 1097 · Kim kiminle: ortada bir sakin, çevresinde bilinen bağları */
+#panel .bg97{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;font:400 var(--fb76,15px)/1.45 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}
+#panel .bg97 p{margin:0}
+#panel .bg97h{position:relative;height:min(560px,62vh);min-height:270px}
+#panel .bg97h svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#panel .bg97h line{vector-effect:non-scaling-stroke;stroke:#4a4238}#panel .bg97h line.ask{stroke:#c98a4a}#panel .bg97h line.dos{stroke:#5f9a94}#panel .bg97h line.kin{stroke:#b0452e;stroke-dasharray:7 5}#panel .bg97h line.giz{stroke:#c98a4a;stroke-dasharray:2 6}#panel .bg97h line.bor{stroke:#8f7a3e;stroke-dasharray:12 4}
+#panel .bg97h .m,#panel .bg97h .d{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#171310;color:#d8ccb8;font:inherit;line-height:1.15}
+#panel .bg97h .m{left:50%;top:50%;min-width:112px;padding:12px 16px;border:2px solid #c9b07c}#panel .bg97h .m b{font-size:19px;color:#fff0cf}
+#panel .bg97h .d{min-width:88px;min-height:46px;padding:5px 11px;border:1px solid #4d443a;cursor:pointer}#panel .bg97h .d b{color:#f0dfbd;font-weight:500}#panel .bg97h small{font-size:13px;color:#a99b84}
+#panel .bg97h button.d:hover,#panel .bg97h button.d:focus-visible{border-color:#c9b07c;outline:none;background:#231c15}#panel .bg97h span.d{cursor:default}
+#panel .bg97 .s{display:grid;gap:12px}
+#panel .bg97 label{display:flex;align-items:center;gap:10px;color:#a99b84}#panel .bg97 select{min-height:42px;flex:1;min-width:0;background:#171310;color:#f0dfbd;border:1px solid #4d443a;padding:0 10px;font:inherit}
+#panel .bg97 .l{font-size:17px;line-height:1.4;color:#f0dfbd}#panel .bg97 .o{color:#e0b47c}#panel .bg97 .x{color:#a0927c}
+#panel .bg97 ul{list-style:none;margin:0;padding:0}#panel .bg97 li{padding:10px 0;border-top:1px solid #2f2923}#panel .bg97 li b{color:#f0dfbd;font-size:17px;font-weight:500}#panel .bg97 li span{color:#a99b84}
+#panel .bg97 li.ask span,#panel .bg97 li.giz span{color:#d8a066}#panel .bg97 li.dos span{color:#86bdb6}#panel .bg97 li.kin span{color:#d9785f}#panel .bg97 li .b{color:#c9b27c}
+#panel .bg97 li>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#panel .bg97 li .btn{min-height:40px;margin:0}
+@media (max-width:1000px) and (orientation:landscape),(max-height:560px){#panel .bg97{gap:16px}#panel .bg97h{position:sticky;top:0;height:calc(100vh - 118px)}#panel .bg97h .d{min-width:74px;min-height:40px;padding:3px 7px}#panel .bg97h small{font-size:11.5px}#panel .bg97h .m{min-width:92px;padding:7px 10px}}
+@media (max-width:640px) and (orientation:portrait){#panel .bg97{grid-template-columns:1fr}#panel .bg97h{height:330px}#panel .bg97h .d{min-width:72px;padding:3px 6px}#panel .bg97h small{font-size:12px}}

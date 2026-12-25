@@ -39,4 +39,4 @@ Object.assign(QG10,{
 try{tq10();}catch(e){}
 {const _g=gather11;gather11=function(nd){const cd=nd&&nd.cd>0;const m0=(P.mats.odun||0)+(P.mats.tas||0);const r=_g.apply(this,arguments);try{if(!cd)qgEvent10('gather',(P.mats.odun||0)+(P.mats.tas||0)-m0);}catch(e){}return r;};}
 {const _td=tzDone;tzDone=function(t){const r=_td.apply(this,arguments);try{qgEvent10('craft');}catch(e){}return r;};}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&Z&&Z.world&&!e.pvp)qgEvent10('wkill');}catch(x){}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */

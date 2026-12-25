@@ -43,7 +43,7 @@ function navGoal11(z){
  return z.inter.find(i=>i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit')&&!i.hidden)||null;
 }
 XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.material.opacity=.14+.08*Math.sin(b.ph*2);b.ring.scale.setScalar(1+.15*Math.sin(b.ph*3));b.m.rotation.y+=dt*.4;}
- /* çıkış portalı bölgeye geçişten sonra eklenir (ya da patron ölünce görünür): bulunca sütun */if(Z&&Z.kind==='dungeon'){const g=navGoal11(Z);if(g&&!g.guide96&&Z.nav11g!==g){Z.nav11g=g;beamAt11(Z,g.x,g.z,0x3fe0cc);}}});
+ /* çıkış portalı bölgeye geçişten sonra eklenir (ya da patron ölünce görünür): bulunca sütun */if(Z&&Z.kind==='dungeon'){const g=navGoal11(Z);if(g&&!g.guide96&&Z.nav11g!==g){Z.nav11g=g;beamAt11(Z,g.x,g.z,0xd8cdb4);}}});
 /* Tanınır taş ağız + iniş çentiği; portal rengi ve darbeli halka yok. */
 function wellMark11(x,y){
  mmc.fillStyle='#211812';mmc.strokeStyle='#e6c58e';mmc.lineWidth=1.8;
@@ -60,7 +60,7 @@ function etiket11(t,col){const f='700 13px KMCinzel, Cinzel, serif',h=ETK11.h||(
 {const _dm=drawMap;drawMap=function(){const out=_dm.apply(this,arguments);try{
  const town=Z?.kind==='town',g=town?Z.wellEntry21:navGoal11(Z);if(!g||!P)return out;
  const s=4.2*(cam.zoom>1.1?.8:1),X=100+((town?K21.cx:g.x)-P.x)*s,Y=100+((town?K21.cz:g.z)-P.z)*s,d=Math.hypot(X-100,Y-100);
- const col=town?'#e6c58e':'#3fe0cc';
+ const col=town?'#e6c58e':'#e6d8bd';
  mmc.save();try{
  if(town){
   const edge=d>71,dx=X-100,dy=Y-100,x=edge?100+dx/d*71:X,y=edge?100+dy/d*71:Y;

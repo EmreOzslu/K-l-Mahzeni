@@ -8,7 +8,7 @@
    Tek gölgelendirici, ortak geometri, en çok 26 canlı işaret; ışık ve doku yok. Hasar, menzil, süre, bekleme değişmez. Kapatma: SET.beceri773=false ya da ?d770=0 */
 const DIL773=(()=>{
  const on=()=>DVS770.on('beceri773'),S={n:0,canli:0,zirve:0,tur:{}},EN=26;
- const EL={phys:0,fire:1,cold:2,light:3},PAL=[[[.12,.085,.065],[.70,.50,.32],[1,.91,.74]]/*fiziksel*/,[[.24,.025,.0],[.98,.30,.02],[1,.86,.38]],[[.02,.10,.30],[.12,.58,1],[.86,.98,1]],[[.12,.03,.32],[.55,.24,1],[.95,.89,1]],/* 4: Kül Şövalyesi'nin çeliği: taş kırığı, içinde kor */[[.13,.06,.035],[.80,.33,.09],[1,.90,.66]]].map(a=>a.map(c=>new THREE.Vector3(...c)));
+ const EL={phys:0,fire:1,cold:2,light:3},PAL=[[[.12,.085,.065],[.70,.50,.32],[1,.91,.74]]/*fiziksel*/,[[.24,.025,.0],[.98,.30,.02],[1,.86,.38]],[[.02,.10,.30],[.12,.58,1],[.86,.98,1]],[[.12,.03,.32],[.55,.24,1],[.95,.89,1]],/* 4: Pas Şövalyesi'nin çeliği: taş kırığı, içinde kor */[[.13,.06,.035],[.80,.33,.09],[1,.90,.66]]].map(a=>a.map(c=>new THREE.Vector3(...c)));
  const TIP={halka:0,yay:1,koni:2,hat:3,hedef:4,patla:5,perde:6,serit:7,mermi:8,girdap:9,cember:10};
  const VS='varying vec2 u;varying float yk;void main(){u=uv;yk=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
  const FS=`uniform int tip,el;uniform float k,t,s,h,g,en;uniform vec3 c0,c1,c2;varying vec2 u;varying float yk;
@@ -78,7 +78,7 @@ const DIL773=(()=>{
  const yer=(x,z)=>(typeof gY10==='function'?gY10(x,z)||0:0);
  /* işaret koy: {tip,el,x,z,y,r,sx,sz,yon,omur,h,g,guc,izle} */
  function koy(o){if(CANLI.length>=EN){const e=CANLI.find(q=>!q.o.kal)||CANLI[0];birak(e);}
-  const m=HAVUZ.pop()||yeni(),U=m.material.uniforms,e=EL[o.el]??0,pl=PAL[!e&&P?.cls==='sovalye'?4:e],q={m,o,t:0};U.tip.value=TIP[o.tip];U.el.value=e;U.c0.value=pl[0];U.c1.value=pl[1];U.c2.value=pl[2];U.k.value=0;U.t.value=T;U.s.value=(S.n*1.37)%9;U.h.value=o.h??1;U.g.value=o.g??0;U.en.value=o.en??1;U.h2.value=(o.guc??1)*(DVS770.sakin()?.7:1);
+  const m=HAVUZ.pop()||yeni(),U=m.material.uniforms,e=EL[o.el]??0,pl=PAL[!e&&P?.cls==='sovalye'?4:e],q={m,o,t:0};U.tip.value=TIP[o.tip];U.el.value=e;U.c0.value=pl[0];U.c1.value=pl[1];U.c2.value=pl[2];U.k.value=0;U.t.value=T;U.s.value=(S.n*1.37)%9;U.h.value=o.h??1;U.g.value=o.g??0;U.en.value=o.en??1;U.h2.value=(o.guc??1)*(DVS770.sakin()?.7:1)*(o.tip==='mermi'||o.tip==='serit'?1:ALAN03);/* 1075: alan biçimleri %30 saydam; mermi ve şimşek aynı */
   const d=o.tip==='perde';m.geometry=o.geo||(d?geo().perde:o.tip==='hat'?geo().hat:geo().yer);m.rotation.set(0,o.yon||0,0);const sx=o.sx??o.r,sz=o.sz??o.r;m.scale.set(sx,d?o.boy||1:1,sz);if(o.geo){m.scale.set(1,1,1);m.rotation.set(0,0,0);}if(o.geo2)m.geometry=geo().hat;
   m.position.set(o.x||0,o.geo?0:(o.y??(yer(o.x,o.z)+.062+.003*(S.n%6))),o.z||0);m.renderOrder=d||o.tip==='mermi'||o.tip==='serit'?6:2;m.visible=true;(o.ana||scene).add(m);if(o.guncel)o.guncel(q);S.n++;S.tur[o.tip]=(S.tur[o.tip]||0)+1;CANLI.push(q);S.zirve=Math.max(S.zirve,CANLI.length);return q;}
  function birak(q){const i=CANLI.indexOf(q);if(i>=0)CANLI.splice(i,1);q.bitti=1;q.m.removeFromParent();if(q.o.geo)q.o.geo.dispose();if(HAVUZ.length<EN)HAVUZ.push(q.m);}

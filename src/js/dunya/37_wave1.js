@@ -65,7 +65,7 @@ XTICK.push(dt=>{if(!Z||!Z.w1||!P||P.dead||guestNet())return;W1T+=dt;
   /* ağır gövde: okunabilir yer sarsıntısı */
   if(!haskOwns557(Z,e)&&!e.boss&&((e.d.sc||1)>=1.25||e.d.ai==='slammer'||e.rar>=2)&&d<4.5){e.w1s=(e.w1s==null?R(2,4):e.w1s)-step;if(e.w1s<=0&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0))){e.w1s=R(6,8);const tx=e.x+(P.x-e.x)*.55,tz=e.z+(P.z-e.z)*.55;tele({shape:'circle',x:tx,z:tz,r:2.2,delay:.95,dmg:e.dmg*1.7,el:e.d.el||'phys',own:'e',src:e,col:0xff6a20,cancelOnDeath:1,onRes:()=>{shake(.25);smoke(tx,.2,tz,10,[.25,.2,.15],1,.8);sfx('slam');}});}}
   /* şaman: yakındakileri iyileştirir, önce onu öldür */
-  if(e.role==='saman'){e.w1h=(e.w1h==null?3:e.w1h)-step;if(e.w1h<=0){e.w1h=5;ringFx(e.x,e.z,0x6aff8a,.3,6,.6);let k=0;for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<6&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.1);k++;sparks(o.x,1.4,o.z,[[.4,1,.5]],5,2,.4,.1);}if(k&&chance(.4))msg('<b style="color:#6aff8a">Şaman</b> sürüyü iyileştiriyor — önce onu indir');}}}
+  if(e.role==='saman'){e.w1h=(e.w1h==null?3:e.w1h)-step;if(e.w1h<=0){e.w1h=5;ringFx(e.x,e.z,0x6aff8a,.3,6,.6);let k=0;for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<6&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.1*DAY1081.sifa(o));k++;sparks(o.x,1.4,o.z,[[.4,1,.5]],5,2,.4,.1);}if(k&&chance(.4))msg('<b style="color:#6aff8a">Şaman</b> sürüyü iyileştiriyor — önce onu indir');}}}
  /* patron sahnesi */
  for(const e of Z.enemies){if(!e.boss||e.dead||e.mid)continue;const d=dist(e.x,e.z,P.x,P.z),f=e.hp/e.max;
   if(!e.w1i&&d<15){e.w1i=1;try{cine(2);}catch(_){}hitstop(.35);shake(.6);sfx('roar');w1Title(e.name||e.d.n,ACTS[Z.act].n);}

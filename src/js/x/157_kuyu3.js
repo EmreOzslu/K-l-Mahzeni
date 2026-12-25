@@ -30,7 +30,7 @@ const DR157=[
 function dress157(z){if(typeof placeGLB!=='function'||!z.group)return;const cx=K21.cx,cz=K21.cz;
  for(const[n,x,y,o]of DR157){const g=new THREE.Group();g.position.set(cx+x,0,cz+y);g.userData.k21=1;z.group.add(g);placeGLB(g,n,Object.assign({hide:false},o));}}
 function apply157(z){if(LOW||!z||z.k157||!z.k21||typeof pbr!=='function'||!K21.st)return;z.k157=1;const M=mats157();
- try{K157.st=split157(K21.st,M.stone);K157.mt=split157(K21.mt,M.metal);remat157(K21.cage);remat157(K21.wheel);remat157(K21.chain);dress157(z);rune157(z);}catch(e){console.warn('k157',e);}}
+ try{K157.st=split157(K21.st,M.stone);K157.mt=split157(K21.mt,M.metal);remat157(K21.cage);remat157(K21.wheel);remat157(K21.chain);if(!acik1091())dress157(z);/* 1091: anıtın çevresinde rastgele eşya yok */rune157(z);}catch(e){console.warn('k157',e);}}
 {const _b=build21;build21=function(z){const r=_b.apply(this,arguments);try{apply157(z);}catch(e){}return r;};}
 try{if(typeof TOWN!=='undefined'&&TOWN)apply157(TOWN);}catch(e){console.warn('k157',e);}
 /* kuyu ağzı parlaması (78_faz3): düz, keskin kenarlı katmanlar bej tabak gibi okunuyordu → ortası parlak, kenara sönen radyal geçiş (tek 64 px doku, ek maliyet yok) */

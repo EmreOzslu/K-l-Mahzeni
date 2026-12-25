@@ -4,7 +4,7 @@
 const SETTINGS616=(()=>{
  const names={
   oyun:['Oynanış','Gameplay','Ganimet, iksir ve rehber','Loot, potions and guide'],
-  gorsel:['Görüntü','Display','Kalite, FPS ve efektler','Quality, FPS and effects'],
+  gorsel:['Görüntü','Display','Kare hızı ve renk','Frame rate and colour'],
   ses:['Ses ayarları','Audio settings','Müzik ve efektler','Music and effects'],
   kontrol:['Kontroller','Controls','Tuşlar ve titreşim','Keys and vibration'],
   erisim:['Dil ve erişim','Accessibility','Yazı, dil ve renkler','Text, language and colour'],
@@ -15,8 +15,6 @@ const SETTINGS616=(()=>{
   feel:['oyun','Dövüş ve hareket','Combat and motion'],
   alerts:['oyun','Bildirimler ve hedefler','Alerts and objectives'],
   extras:['oyun','Diğer oyun ayarları','Other gameplay settings'],
-  video:['gorsel','Efektler ve ayrıntılar','Effects and detail'],
-  perf:['gorsel','Performans ve pil','Performance and battery'],
   touch:['kontrol','Dokunmatik ve yönlendirme','Touch and movement'],
   rumble:['kontrol','Titreşim ve tuş hissi','Vibration and feedback'],
   keys:['kontrol','Kısayollar ve kumanda','Shortcuts and controller'],
@@ -29,11 +27,10 @@ const SETTINGS616=(()=>{
  const classify=[
   ['oyun','[data-v5],[data-r591],[data-set^="pick:"]'],
   ['loot','.gn66,.gf25,[data-set^="filt:"],[data-s6^="lp:"],[data-s9],[data-yem493]'],
-  ['feel','[data-imp],[data-flw],.pdw2,[data-shk110],[data-gore437],[data-klip130],[data-hsr262]'],
-  ['alerts','.mu14,.gl14s,.ok67,[data-s6^="ntf:"],[data-unut601],[data-eo113]'],
-  ['gorsel','[data-set^="q:"],.grup138'],
-  ['perf','[data-hz],[data-s6^="pre:"],[data-s6^="bat:"],[data-opt^="save:"],[data-prf25s],[data-fgl25],.kb70r,[data-rota260]'],
-  ['video','[data-start613],[data-lan25],[data-opt^="grain:"],[data-hb12],[data-fxl110]'],
+  ['feel','[data-sert1077],[data-imp],[data-flw],.pdw2,[data-shk110],[data-gore437],[data-klip130],[data-hsr262]'],
+  ['alerts','[data-ip1076s],.mu14,.gl14s,.ok67,[data-s6^="ntf:"],[data-unut601],[data-eo113]'],
+  ['gorsel','.kare1112,.grup138,[data-read620]'],
+  ['extras','[data-hb12]'],
   ['ses','[data-set="sound"],[data-vol10],[data-mus603],[data-bark602]'],
   ['kontrol','[data-bt77],[data-a1="kb"],[data-set="rumble"]'],
   ['touch','[data-m584]'],['rumble','[data-m590]'],
@@ -41,12 +38,13 @@ const SETTINGS616=(()=>{
   ['erisim','[data-lang12],[data-a1],[data-duz593]'],
   ['text','[data-font76],[data-opt^="cb:"],.ok109row'],
   ['data','[data-set="reset"],[data-set="exp"],[data-set="imp"],#saveTx'],
-  ['tools','[data-kafes173-entry],[data-at73],[data-dv95],[data-turn25],[data-err10],[data-para269]'],
+  ['tools','[data-kafes173-entry],[data-at73],[data-dv95],[data-turn25],[data-err10],[data-para269],[data-prf25s],.kb70r,[data-rota260],.cihazRow1050'],
   ['hesap','[data-set="slots"],.bk16,[data-kyt263],[data-ana33]']
  ];
+ /* 1112: görüntü ölçümle seçilir. Oyuncuya elle kalite, çözünürlük, yenileme, pil ve tek tek efekt anahtarı sorulmaz; satırları sayfaya hiç girmez. */
+ const emekli='[data-set^="q:"],[data-net31],[data-net132],[data-net132x],[data-hz],[data-s6^="pre:"],[data-s6^="bat:"],.bat14,[data-opt^="save:"],[data-opt^="grain:"],[data-aa10],[data-pf10],[data-fps486],[data-sin900],[data-gok902],[data-sb830],[data-vfx10],[data-bd12],[data-fx13],[data-dn12],[data-tx12],[data-lan25],[data-fgl25],[data-start613]';
  const aliases=[
-  ['[data-set^="q:"]','grafik kalite goruntu graphics quality resolution display'],
-  ['[data-hz]','fps hz kare hizi frame rate'],
+  ['.kare1112','fps hz kare hizi frame rate grafik kalite goruntu cozunurluk graphics quality resolution display pil battery'],
   ['[data-set="sound"]','ses sound audio mute sessiz'],
   ['[data-vol10]','music muzik ses volume sound effects efekt'],
   ['[data-ok109],[data-a1="fs"]','font yazi buyut text size'],
@@ -82,13 +80,13 @@ const SETTINGS616=(()=>{
  @ .ashSettingsCards button.tab b,@ .ashSettingsQuick b{font:700 calc(18 * var(--u616))/1.2 KMCinzel,serif!important;color:#f8e8ca!important}
  @ .ashSettingsCards button.tab small,@ .ashSettingsQuick small{font:500 calc(14 * var(--u616))/1.3 KMCinzel,serif!important;color:#d2c2a7!important;display:block!important}
  @ .ashSettingsCards button.tab i{grid-area:1/2/3/3;color:#d2ae71;font:400 calc(25 * var(--u616))/1 serif}
- @ .ashSettingsQuick :is(button,label){background:linear-gradient(128deg,#172929,#17191a)!important;border-color:#527c73!important}
+ @ .ashSettingsQuick :is(button,label){background:linear-gradient(128deg,#172929,#17191a)!important;border-color:#8a7552!important}
  @ .ashSettingsQuick b{grid-column:1/-1}
  @ .ashSettingsQuick output{font:600 calc(15 * var(--u616))/1.25 KMCinzel,serif!important;color:#aceddc}
  @ .ashSettingsQuick button[aria-pressed="false"] output{color:#d8c5a3}
  @ .ashSettingsQuick i{width:calc(31 * var(--u616));height:calc(16 * var(--u616));border:1px solid #90785a;border-radius:18px;display:flex;align-items:center;background:#140f0d;padding:calc(2 * var(--u616));box-sizing:border-box}
  @ .ashSettingsQuick i::before{content:'';width:calc(10 * var(--u616));aspect-ratio:1;background:#bcab91;border-radius:50%}
- @ .ashSettingsQuick button[aria-pressed=true] i{justify-content:end;background:#29594f;border-color:#7abbaf}
+ @ .ashSettingsQuick button[aria-pressed=true] i{justify-content:end;background:#29594f;border-color:#d9b27a}
  @ .ashSettingsQuick button[aria-pressed=true] i::before{background:#caf8ea}
  @ .ashSettingsQuick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
  @ .ashSettingsQuick .qNote616{display:block!important;grid-column:1/-1;font:500 calc(12 * var(--u616))/1.22 KMCinzel,serif!important;color:#d2c2a7!important}
@@ -158,7 +156,6 @@ const SETTINGS616=(()=>{
  const has=(row,s)=>row.matches(s)||!!row.querySelector(s);
  const state=new WeakMap(),opened=new Set();
  let page='',inside=false;
- const qNames={auto:['Otomatik','Auto'],low:['Düşük','Low'],mid:['Orta','Medium'],high:['Yüksek','High']};
  function quickControls(body){
   const box=el('div');box.className='ashSettingsQuick';box.setAttribute('role','group');box.setAttribute('aria-label',tr('Hızlı ayarlar','Quick settings'));
   const current=k=>body.querySelector('[data-quick616="'+k+'"]');
@@ -172,17 +169,16 @@ const SETTINGS616=(()=>{
   }
   toggle('sound',tr('Ana ses','Master sound'),()=>!!SET.sound,'[data-set="sound"]');
   toggle('type',tr('Küçük yazıyı büyüt','Enlarge small text'),()=>SET.ok109===true,'[data-ok109]');
-  const label=el('label'),choice=el('select'),name=tr('Grafik kalitesi','Graphics quality');
-  choice.dataset.quick616='quality';choice.setAttribute('aria-label',name);
-  for(const key of Object.keys(qNames)){
-   if(!body.querySelector('[data-set="q:'+key+'"]'))continue;
-   const opt=el('option',tr(...qNames[key]));opt.value=key;choice.append(opt);
+  const label=el('label'),choice=el('select'),name=tr('Kare hızı','Frame rate');
+  choice.dataset.quick616='fps';choice.setAttribute('aria-label',name);
+  for(const v of [30,60]){
+   if(!body.querySelector('[data-fps1112="'+v+'"]'))continue;
+   const opt=el('option',v+' FPS');opt.value=v;choice.append(opt);
   }
   if(choice.options.length){
-   choice.value=SET.q;
-   choice.onchange=()=>{body.querySelector('[data-set="q:'+choice.value+'"]')?.click();current('quality')?.focus({preventScroll:true});};
-   const note=tr('Yeniden açınca','On restart');
-   const timing=el('small',note);timing.className='qNote616';timing.id='graphicsNote616';
+   choice.value=SET.fps===30?30:60;
+   choice.onchange=()=>{body.querySelector('[data-fps1112="'+choice.value+'"]')?.click();current('fps')?.focus({preventScroll:true});};
+   const timing=el('small',tr('Görüntü: ','Graphics: ')+KALITE1112.kalite());timing.className='qNote616';timing.id='graphicsNote616';
    choice.setAttribute('aria-describedby',timing.id);
    label.append(el('b',name),el('output',choice.selectedOptions[0]?.textContent),timing,choice);box.append(label);
   }
@@ -191,6 +187,13 @@ const SETTINGS616=(()=>{
  function indexRows(body){
   const pane=el('div'),rows=[],groups=new Map();pane.className='pane616';
   const source=[];
+  for(const b of body.querySelectorAll(emekli)){
+   const row=b.closest('.li,.clw')||b,exp=row.nextElementSibling;
+   if(!body.contains(row)||row===body)continue;
+   if(exp?.matches('.aciklama132'))exp.remove();
+   const kap=row.parentElement;row.remove();
+   if(kap?.matches('.grup138')&&!kap.querySelector('button,input,select'))kap.remove();
+  }
   // Some language/class combinations put .list inside an advanced
   // disclosure. Walk through both wrappers before classifying each entry.
   function collect(row){
@@ -211,7 +214,6 @@ const SETTINGS616=(()=>{
    let bucket=classify.find(([,s])=>has(row,s))?.[0];
    if(!bucket){
     if(row.matches('details[data-mechanics18]'))bucket='oyun';
-    else if(row.querySelector('[data-aa10],[data-vfx10],[data-bd12],[data-fx13],[data-tx12],[data-dn12]'))bucket='video';
     else if(/DualShock|Gamepad/i.test(row.textContent))bucket='keys';
     else if(/Bulut|cloud/i.test(row.textContent))bucket='hesap';
     else bucket=names[row.dataset.t14]&&row.dataset.t14!=='oyun'?row.dataset.t14:'extras';
@@ -231,12 +233,12 @@ const SETTINGS616=(()=>{
    }else pane.append(row);
    rows.push({row,cat,bucket});
   }
-  pane.append(...groups.values());body.append(pane);
+  pane.append(...groups.values());const fps=pane.querySelector(':scope>.kare1112');if(fps)pane.prepend(fps);body.append(pane);
   return {pane,rows,groups};
  }
  // The live settings pane owns this cache. Only textual/alias-bearing changes
  // invalidate it; hiding result rows and opening details never changes corpus.
- const aliasAttrs=['class','data-set','data-hz','data-vol10','data-ok109','data-a1','data-lang12','data-bt77','data-kyt263','data-gn','data-m590'];
+ const aliasAttrs=['class','data-set','data-fps1112','data-vol10','data-ok109','data-a1','data-lang12','data-bt77','data-kyt263','data-gn','data-m590'];
  function matches(st,row,words){
   let data=st.searchText.get(row);
   if(data===undefined){data=fold(row.textContent+' '+aliases.filter(([sel])=>has(row,sel)).map(([,str])=>str).join(' '));st.searchText.set(row,data);}

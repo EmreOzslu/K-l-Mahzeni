@@ -3,23 +3,24 @@
    Eski düz boşluk örtüsü (vmask14) gizlenir. Çizim: etek 1–4 parça, dip 1, sis 1, sütun 1, zincir 1, kıvılcım 1. Yeni ışık yok; LOW'da kurulmaz. Kapatma: ?d832=0 */
 const UCR832=(()=>{
  const AK=SB830.acik(832),{mat}=SB830,DIP=-15,VS='varying vec3 w;varying vec2 g;uniform vec2 boy;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}';
- const U={t:SB830.zaman,n:{value:null},dip:{value:new THREE.Color()},koyu:{value:new THREE.Color()},sis:{value:new THREE.Color()},kiv:{value:new THREE.Color()},pl:{value:new THREE.Vector2()},gz:{value:new THREE.Vector4(0,0,0,0)},boy:{value:new THREE.Vector2(1,1)}};
+ const U={t:SB830.zaman,n:{value:null},dip:{value:new THREE.Color()},koyu:{value:new THREE.Color()},sis:{value:new THREE.Color()},kiv:{value:new THREE.Color()},pl:{value:new THREE.Vector2()},gz:{value:new THREE.Vector4(0,0,0,0)},boy:{value:new THREE.Vector2(1,1)},tq:{value:0}};/* tq: 1086 turkuaz anı */
  let mDip=null,mSis=null,mKiv=null,mKaya=null,mKayaV=null,etekG=null,sutunG=null,kopruG=null,halkaG=null,tasM=null,demirM=null;
  function malzeme(){if(mDip)return;U.n.value=SB830.gurultu();
   /* dip: üç hızda akan sırt gürültüsü; koyu kabuk arasında kor damarları. gz: dipteki devin gözü (839) */
-  mDip=new THREE.ShaderMaterial({uniforms:U,depthWrite:true,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,koyu,sis;uniform vec2 pl;varying vec3 w;
+  mDip=new THREE.ShaderMaterial({uniforms:U,depthWrite:true,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,koyu,sis;uniform float tq;uniform vec2 pl;varying vec3 w;
+#define DIP mix(dip,vec3(.03,.62,.50),tq)
    void main(){vec2 q=w.xz;float a=texture2D(n,q*.011+vec2(t*.0016,-t*.0011)).r;vec2 k=q+vec2(a,texture2D(n,q*.013-t*.001).g)*7.;
     float r=texture2D(n,k*.021+vec2(-t*.0032,t*.0021)).b,r2=texture2D(n,k*.058+vec2(t*.005,t*.003)).b;
     float d=pow(clamp(r*1.06,0.,1.),7.)*1.25+pow(clamp(r2,0.,1.),9.)*.55*smoothstep(.25,.75,a);
     float nab=.8+.2*sin(t*.5+a*9.);float alan=smoothstep(.22,.72,a);
-    vec3 c=koyu*(.8+1.1*a)+dip*d*nab*(.22+1.15*alan)+dip*alan*alan*.030;c+=vec3(1.,.72,.36)*pow(d*alan,2.)*.45;
+    vec3 c=koyu*(.8+1.1*a)+DIP*d*nab*(.22+1.15*alan)+DIP*alan*alan*(.030+.05*tq);c+=mix(vec3(1.,.72,.36),vec3(.3,1.,.85),tq)*pow(d*alan,2.)*.45;
     float u=length(q-pl);c*=mix(1.,.4,smoothstep(20.,50.,u));gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
-  SB830.boya(mDip);mSis=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,sis;uniform vec2 pl;varying vec3 w;
+  SB830.boya(mDip);mSis=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,fog:false,vertexShader:VS,fragmentShader:`uniform sampler2D n;uniform float t;uniform vec3 dip,sis;uniform float tq;uniform vec2 pl;varying vec3 w;
    void main(){vec2 q=w.xz;float a=texture2D(n,q*.017+vec2(t*.0045,t*.002)).r,b=texture2D(n,q*.041+vec2(-t*.006,t*.0035)).g;float d=smoothstep(.42,.95,a*.7+b*.45);
-    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,dip*.12,smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.6);
+    float u=length(q-pl);d*=1.-smoothstep(20.,44.,u);vec3 c=mix(sis*1.5,mix(dip*.12,vec3(.01,.16,.13),tq),smoothstep(.45,1.,a)*.6);gl_FragColor=vec4(c,d*.6);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});

@@ -3,7 +3,7 @@
  vuruştan hemen önce pirinç bir parıltıyla haber verir. O anda (vuruşa ~0,22 sn kala; dokunmatikte 0,28)
  saldırı ya da beceri tuşuna YENİ basarsan darbe savuşur: hasar yok, kısa durma, karşı vuruş (sonraki
  darbe ×2 ve kritik, 17_gfx P.pdBuff), mana iadesi ve düşmana denge hasarı. Basılı tutmak ve tuşa
- ezmek sayılmaz (iki basış arası en az 0,35 sn). Patron/seçkin dengesi kırılınca "Kül İnfazı" açılır:
+ ezmek sayılmaz (iki basış arası en az 0,35 sn). Patron/seçkin dengesi kırılınca "Zincir İnfazı" açılır:
  süre bitmeden yakına gelip vurduğun ilk darbe patrona ×4, seçkine ×6 ve kritik.
  Kancalar: ON 'hurt' (prio 120, yalnız kind==='attack'), ON 'preHit' (infaz), XTICK (parıltı + kırılma izleme).
  Çok oyunculuda misafir (guestNet) düşman durumuna dokunmaz: orada kapalı.
@@ -60,7 +60,7 @@ const KD599=(()=>{
  let chip=null,chipOn=false;
  function chipShow(v){
   if(v===chipOn||typeof document==='undefined'||!document.body)return;chipOn=v;
-  if(!chip&&v){chip=document.createElement('div');chip.id='inf599';chip.setAttribute('aria-hidden','true');chip.innerHTML=`<b>${T16('KÜL İNFAZI','ASH EXECUTION')}</b><span>${T16('yaklaş ve vur','close in and strike')}</span>`;document.body.appendChild(chip);}
+  if(!chip&&v){chip=document.createElement('div');chip.id='inf599';chip.setAttribute('aria-hidden','true');chip.innerHTML=`<b>${T16('ZİNCİR İNFAZI','CHAIN EXECUTION')}</b><span>${T16('yaklaş ve vur','close in and strike')}</span>`;document.body.appendChild(chip);}
   if(chip)chip.classList.toggle('on',v);
  }
  function openInfaz(e,why){
@@ -82,7 +82,7 @@ const KD599=(()=>{
    if(fn(typeof camPunch!=='undefined'?camPunch:null))camPunch(Math.sin(P.face||0),Math.cos(P.face||0),.22);
    flashFx(e.x,1.2,e.z,0xffb040,2.6,.3);ringFx(e.x,e.z,0xff8a20,.4,3.4,.55);
    sparks(e.x,1.2,e.z,[[1,.75,.3],[1,.45,.12],[.4,.35,.3]],26,5,.7,.14,-3);
-   bigMsg(T16('KÜL İNFAZI','ASH EXECUTION'),'#ffb040');sfx('crit');sfx('slam');
+   bigMsg(T16('ZİNCİR İNFAZI','CHAIN EXECUTION'),'#ffb040');sfx('crit');sfx('slam');
    if(fn(typeof styAdd!=='undefined'?styAdd:null))styAdd(80);
   }catch(x){}
   emit('infaz',e);

@@ -18,7 +18,7 @@ function sfHud(){let h=document.getElementById('sfhud');if(!SFR){if(h)h.remove()
 XTICK.push(()=>{if(!SFR)return;if(Z!==SFR.z){sfFinish('çıkış');return;}if(SFR.kills>=SFR.tot)sfFinish('temiz');});
 setInterval(()=>{try{sfHud();}catch(e){}},500);
 {const _dh=dealHit;dealHit=function(e,s,mult,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(SFR&&e&&Z===SFR.z){const d=Math.max(0,h0-e.hp);if(d>0&&d<1e9)SFR.dmg+=d;}}catch(x){}return r;};}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);if(was&&SFR&&Z===SFR.z&&!e.summon)SFR.kills++;return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _pd=playerDie;playerDie=function(){if(SFR&&Z===SFR.z&&!P.dead){SFR.deaths++;P.dead=true;P.hp=0;sfx('p_die');shake(.5);P.rig.root.visible=false;msg('<b style="color:#ff6a5a">Sefer · öldün</b> · puan ×0,82');
   after(1.6,()=>{P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.es=ST.maxEs;P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};P.x=Z.start.x;P.z=Z.start.z;P.ifr=2;updateCamera(0,true);});return;}return _pd.apply(this,arguments);};}
 {const _ds=descend;descend=function(){if(SFR&&Z===SFR.z){sfFinish('merdiven');return;}return _ds.apply(this,arguments);};}

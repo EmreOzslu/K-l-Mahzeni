@@ -128,7 +128,7 @@ def inline_season(text):
     return pattern.sub(rep, text)
 
 
-GORSEL_KLASOR = ('', 'hero', 'equip547', 'ic12', 'ui12', 'fx13', 'tex')   # '' = assets/*.glb
+GORSEL_KLASOR = ('', 'hero', 'equip547', 'ic12', 'ui12', 'fx13', 'tex', 'baski1090')   # '' = assets/*.glb
 GORSEL_IM = '{}/*GORSEL_SURUM*/'
 
 
@@ -226,6 +226,19 @@ def changelog():
         f.write('\n'.join(out))
 
 
+# Merge delimiters are not CSS syntax: a lone ======= silently swallows the next rule.
+MERGE_MARKER = re.compile(r'^(?:<{7,}(?:[ \t].*)?|={7,}[ \t]*|>{7,}(?:[ \t].*)?|\|{7,}(?:[ \t].*)?)$', re.M)
+
+
+def merge_markers_check(files):
+    for f in files:
+        content = read(f)
+        match = MERGE_MARKER.search(content)
+        if match:
+            line = content.count('\n', 0, match.start()) + 1
+            sys.exit(f'hata: çözülmemiş birleştirme işareti {os.path.relpath(f, ROOT)}:{line}')
+
+
 def css_check():
     css = css_text()
     body = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
@@ -294,6 +307,7 @@ def modules_doc():
 
 
 def check(js):
+    merge_markers_check([*srcmap.css_files(ROOT), *modules(), os.path.join(SRC, 'template.html')])
     css_check()
     dup_check(js)
     node_check('(function(){' + js + '})();')

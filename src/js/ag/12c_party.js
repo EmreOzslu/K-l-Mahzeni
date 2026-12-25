@@ -9,7 +9,7 @@ function rcGo(R){const{f,seed,kind}=R;NET.rcGo=1;try{if(kind==='ar'){arenaStart(
 function rcCheck(){const R=NET.rc;if(!R||!NET.host)return;const ids=rcAll();for(const pid of ids)if(R.no[pid]){const w=rcName(pid)+' kabul etmedi';bcast({k:'rcx',id:R.id,why:w});rcEnd(w);return;}
  if(ids.every(pid=>R.ok[pid])){bcast({k:'rcg',id:R.id,kind:R.kind});const RR=Object.assign({},R);rcEnd();rcGo(RR);}else{bcast({k:'rcs',id:R.id,ok:Object.keys(R.ok).map(Number)});rcShow();}}
 function rcEnd(why){const R=NET.rc;NET.rc=null;const o=$('#rcV');if(o)o.classList.add('hide');if(why){msg('<span style="color:#ff8a6a">'+(R&&R.kind==='ar'?'Arena':R&&R.kind==='tw'?'Kaleye dönüş':'İniş')+' iptal: '+esc(why)+'</span>');sfx('ui_err');}}
-function rcTitle(R){const n=esc(R.lead||'Lider');return R.kind==='ar'?n+' herkesi Kül Arenası\'na çağırıyor':R.kind==='tw'?n+' herkesi Kül Kalesi\'ne döndürmek istiyor':n+' '+floorFF(R.f)+'. kata inmek istiyor';}
+function rcTitle(R){const n=esc(R.lead||'Lider');return R.kind==='ar'?n+' herkesi Zincir Arenası\'na çağırıyor':R.kind==='tw'?n+' herkesi Kül Kalesi\'ne döndürmek istiyor':n+' '+floorFF(R.f)+'. kata inmek istiyor';}
 function rcSub(R){return (R.kind==='ar'?'PvP · 3 raunt':R.kind==='tw'?'Kasaba · güvenli bölge':ACTS[floorAct(R.f)].n)+' · '+Math.ceil(R.t)+' sn';}
 function rcAlert(){try{sfx('bell');}catch(e){}try{rumble(.45,.45,220);}catch(e){}try{navigator.vibrate&&navigator.vibrate([90,60,90]);}catch(e){}}
 function rcPing(){}

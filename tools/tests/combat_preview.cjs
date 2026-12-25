@@ -8,9 +8,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {previewDamage,previewEhp}=require('../lib/combat_preview.cjs');
 const {parse}=require('../combat_wrap_audit.cjs');
 const src=fs.readFileSync(path.join(__dirname,'../../src/js/oynanis/07_combat.js'),'utf8');
-const wanted=new Set(['dealHit','enemyHitPlayer','evadeChance']);
+const wanted=new Set(['controlLife07','dealHit','enemyHitPlayer','evadeChance']);
 const underTest=parse(src).body.filter(n=>n.type==='FunctionDeclaration'&&wanted.has(n.id.name));
-assert.equal(underTest.length,3);
+assert.equal(underTest.length,4);
 const el=['phys','fire','cold','light'],noop=()=>{},ST={asp:{}},P={buff:{},ail:{}},NET={};
 const env=vm.createContext({
   ST,P,NET,Z:{alvl:1},ELS:el,Math:Object.freeze({...Math,abs:Math.abs,min:Math.min,max:Math.max,round:Math.round,hypot:Math.hypot,atan2:Math.atan2}),
@@ -51,12 +51,12 @@ for(let i=0;i<1600;i++){
   out++;
 }
 for(let i=0;i<1100;i++){
-  const stats={hp:30000,es:i%3===0?100:between(0,120),maxEs:100,kemik:30,shield:between(0,350),
+  const stats={lvl:Math.floor(between(1,60)),hp:30000,es:i%3===0?100:between(0,120),maxEs:100,kemik:30,shield:between(0,350),
     armor:between(0,8000),physRed:between(0,.4),eva:between(0,2000),shocked:i%5===0,res:Object.fromEntries(el.map(k=>[k,between(-50,90)]))};
   const threat={rawDamage:between(.05,1000),fireAdd:between(0,.25),element:el[i%4],kind:['attack','aoe','proj'][i%3],level:Math.floor(between(1,50))};
   const rolls={evade:rand(),jitter:rand()};
   Object.assign(ST,stats,{asp:{kemik:stats.kemik},rage:false,maxHp:stats.hp});
-  Object.assign(P,{hp:stats.hp,es:stats.es,shield:stats.shield,dead:false,ifr:0,buff:{},ail:{shock:stats.shocked?1:0},charms:[],x:0,z:0});
+  Object.assign(P,{lvl:stats.lvl,hp:stats.hp,es:stats.es,shield:stats.shield,dead:false,ifr:0,buff:{},ail:{shock:stats.shocked?1:0},charms:[],x:0,z:0});
   env.Z.alvl=threat.level;env.coin=rolls.evade;env.jitter=rolls.jitter;
   env.enemyHitPlayer({fireAdd:threat.fireAdd},threat.rawDamage,threat.element,threat.kind);
   const got=previewEhp(frozen(stats),frozen(threat),frozen(rolls));

@@ -34,6 +34,8 @@ const BOT739=acik710(739)?(()=>{
    if(best&&bs<dg*10+1){mv(best[0]-P.x,best[1]-P.z);if(S.roll<=0&&dist(best[0],best[1],P.x,P.z)>1.8){doRoll();S.roll=1.2;}return;}}
   spread(Math.floor(P.x),Math.floor(P.z));
   let e=null,bd=1e9;for(const o of L){if(S.skip&&S.skip.has(o))continue;const d=near(o.x,o.z);if(d<0)continue;const w=d-(o===S.tgt?1.5:0)+(o.aggro?-3:0);if(w<bd){bd=w;e=o;}}
+  /* uzaktaki düşmanın gövdesi kare için gizlenir: görünürde kimse yoksa en yakın gizliye yürü (yoksa bot 'hedefsiz' takılır) */
+  if(!e)for(const o of Z.enemies){if(o.dead||o.ally||o.dummy||!(o.hp>0)||S.skip&&S.skip.has(o))continue;const d=near(o.x,o.z);if(d>=0&&d<bd){bd=d;e=o;}}
   const ex=Z.inter.find(i=>i.kind==='portal'&&/exit/.test(i.pk||'')&&!i.hidden&&near(i.x,i.z)>=0);
   const pressing=e&&(e.aggro||dist(e.x,e.z,P.x,P.z)<9);
   if(!pressing&&ex&&(Z.kills739>=S.need||!e)){S.goal=ex;}

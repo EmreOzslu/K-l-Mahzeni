@@ -1,0 +1,14 @@
+/* 1093 · ilk gecenin kararı ve kapanış kaydı; 719 düzeni, 1090 kâğıdı */
+.ip1093>small{display:block;color:#a79e8b;font-size:12.5px;letter-spacing:.02em}
+.ip1093 .iki719o{background:#1c1a17;border-color:#6a6558;border-radius:2px}.ip1093 .iki719o:is(:hover,:focus-visible){background:#25221d;border-color:#c96a45}
+.ip1093 .iki719s .iki719o small{letter-spacing:.01em;font-size:14px;line-height:1.4}
+.gece93{max-width:min(420px,90vw)}.gece93 ul{list-style:none;margin:10px 0;padding:0}.gece93 li{display:flex;justify-content:space-between;gap:16px;padding:7px 2px;border-bottom:1px dashed #6a655877;color:#bdb4a2}.gece93 li b{color:#ebe3d2;font-weight:600;text-align:right}
+.gece93 p{color:#c8745a;margin:12px 0}
+#ip93c{position:fixed;z-index:36;left:50%;bottom:calc(132px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);width:max-content;max-width:min(620px,58vw);padding:9px 18px 11px;box-sizing:border-box;text-align:center;background:linear-gradient(90deg,#14121000,#141210e6 12%,#141210e6 88%,#14121000);opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility 0s .22s;pointer-events:none}
+#ip93c.on:not(.kap){opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s;pointer-events:auto;cursor:pointer}
+#ip93c b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}#ip93c p{margin:0;font-size:18px;line-height:1.38;color:#efe7d6;text-shadow:0 1px 2px #000;text-wrap:balance}
+body:is(.mob,.tch68) #ip93c{bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:min(420px,48vw);padding:6px 14px 8px}body:is(.mob,.tch68) #ip93c p{font-size:15px}body:is(.mob,.tch68) #ip93c b{font-size:12px}
+@media(orientation:portrait){body:is(.mob,.tch68) #ip93c{bottom:auto;top:calc(150px + env(safe-area-inset-top,0px));max-width:88vw}}
+@media(prefers-reduced-motion:reduce){#ip93c{transition:none}}
+@media(max-width:600px){#ip93c{max-width:88vw}}
+@media(max-height:430px){.gece93{padding-top:10px!important;padding-bottom:10px!important}.gece93 ul{margin:4px 0!important}.gece93 li{padding-top:3px!important;padding-bottom:3px!important}.gece93 p{margin:6px 0!important}}

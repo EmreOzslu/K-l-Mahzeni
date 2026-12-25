@@ -62,7 +62,7 @@ const MOB613=(()=>{
   const h=prior.apply(this,arguments);
   if(HMODE!=='mob')return h;
   const disabled=!isCrypt();
-  return h+`<div class="li shade613-row"><span>${T16('Görsel · Taş gölgesi','Visual · Stone shadows')}${disabled?` <small>${T16('Kül Mahzeni’nde kullanılabilir','Available in the Ash Vaults')}</small>`:''}</span>
+  return h+`<div class="li shade613-row"><span>${T16('Görsel · Taş gölgesi','Visual · Stone shadows')}${disabled?` <small>${T16('Kül Mahzeni’nde kullanılabilir','Available in the Well Vaults')}</small>`:''}</span>
   <button type="button" class="btn sm" data-start613 ${disabled?'disabled':''}>${T16('Karşılaştır','Compare')}</button></div>`;
  };
  const bind=bindSet;

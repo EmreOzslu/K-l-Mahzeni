@@ -79,7 +79,7 @@ const ARCH={
    for(let k=0;k<5;k++)spawnDebris(c.x,.5,c.z,R(-6,6),R(4,9),R(-6,6),'gore',c.col);
    let n=0;for(const e of Z.enemies.slice())if(!e.dead&&inRadius07b(e.x,e.z,c.x,c.z,r+e.r)){const sc=Object.assign({},s,{pk:{phys:s.pk.phys+c.max*.12,fire:s.pk.fire,cold:s.pk.cold,light:s.pk.light}});dealHit(e,sc,1,{fx:c.x,fz:c.z,kb:5,noLuck:n++>2});}}));},
  buff(s){const k=s.p.key;sfx(k==='nara'?'roar':'buff');
-  if(k==='nara'){buff('nara',s.p.dur*s.dur,T16('Köz Öfkesi','Ember Rage'),'#ff7935');ringFx(P.x,P.z,0xff5020,.4,s.p.r,.5);shake(.3);for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,P.x,P.z,s.p.r)){e.ail.stunB+=.7;aggro(e);}}
+  if(k==='nara'){buff('nara',s.p.dur*s.dur,T16('Köz Öfkesi','Ember Rage'),'#ff7935');if(P.cls==='sovalye'&&s.p.isik)buff('mesale',s.p.isik,T16('Meşale','Torchlight'),'#ffb050');ringFx(P.x,P.z,0xff5020,.4,s.p.r,.5);shake(.3);for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,P.x,P.z,s.p.r)){e.ail.stunB+=.7;aggro(e);}}
   else if(k==='demir'){buff('demir',6*s.dur,'Demir Deri','#c0c0c8');P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.15);ringFx(P.x,P.z,0xc0c0d0,.3,2,.5);}
   else if(k==='buzk'){P.shield=ST.maxHp*.3;P.shieldT=8*s.dur;P.shieldC=0x8fe0ff;frostBurst(P.x,1,P.z,1.5);for(const e of Z.enemies)if(!e.dead&&inRadius07b(e.x,e.z,P.x,P.z,s.p.r))e.ail.frz+=1;}
   else if(k==='barut'){sfx('reload');buff('barut',7*s.dur,'Barut Ateşi','#ffb040');fireBurst(P.x,1,P.z,1.2);ringFx(P.x,P.z,0xffa030,.3,s.p.r,.45);shake(.2);}
@@ -127,7 +127,7 @@ function addAlly(o){o.cd=0;o.hp=o.max=o.kind==='minion'?(o.mk==='golem'?ST.maxHp
  Z.allies.push(o);return o;}
 function killAlly(a){const i=Z.allies.indexOf(a);if(i<0)return;Z.allies.splice(i,1);if(a.rig){smoke(a.x,.5,a.z,6,[.3,.28,.25]);for(let k=0;k<4;k++)spawnDebris(a.x,.6,a.z,R(-3,3),R(2,5),R(-3,3),'bone');Z.group.remove(a.rig.root);disposeRig(a.rig);}if(a.g)Z.group.remove(a.g);}
 function nearestEnemy(x,z,r){let b=null,bd=r;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,x,z);if(d<bd){bd=d;b=e;}}return b;}
-function updateAllies(dt){for(let i=Z.allies.length-1;i>=0;i--){const a=Z.allies[i];a.t-=dt;a.cd-=dt;if(a.t<=0||a.hp<=0){killAlly(a);continue;}
+function updateAllies(dt){for(let i=Z.allies.length-1;i>=0;i--){const a=Z.allies[i];a.t-=dt;a.cd-=dt;if(a.t<=0||a.hp<=0){killAlly(a);continue;}if(a.tik){a.tik(dt);continue;}
   if(a.kind==='totem'){a.g.scale.setScalar(Math.min(1,a.g.scale.x+dt*4));a.g.children[1].rotation.y+=dt*3;if(a.cd>0)continue;const e=nearestEnemy(a.x,a.z,a.tk==='slam'?2.8:9);if(!e)continue;a.cd=a.rate;
    if(a.tk==='slam'){circleAt(a.x,a.z,a.s,a.s.p.r||2.6,1);a.g.position.y=.3;after(.1,()=>{if(a.g)a.g.position.y=0;});}
    else if(a.tk==='chain'){chainFrom(a.x,a.z,1.8,a.s,new Set(),true,e);}

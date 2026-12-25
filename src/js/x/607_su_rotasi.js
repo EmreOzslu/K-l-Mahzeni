@@ -1,7 +1,7 @@
 /* 607 · Su rotası: noktalı mini harita ve tek uçlu şeffaf yön halkası. */
 const WATER607=(()=>{
  let zone=null,goal=null,owner=null,last=0,px=0,pz=0,points=[],halo=null;
- const gold=0xffdc91,teal=0x87e9dc;
+ const gold=0xffdc91,teal=0xd8cdb4;
  /* aynı soru, bütün belgeyi seçiciyle gezmeden: canlı listeler ve kimlikler */
  const MD=document.getElementsByClassName('modal'),DG=document.getElementsByTagName('dialog'),el=id=>document.getElementById(id);
  function acikVar(){let e;if(MD.length||el('cin27')||el('shipIntro176')||(e=el('rcO'))&&!e.classList.contains('hide')||(e=el('rcV'))&&!e.classList.contains('hide')||(e=el('map114'))&&e.classList.contains('on')||(e=el('rest457'))&&e.classList.contains('on'))return true;for(const d of DG)if(d.open)return true;return false;}
@@ -36,7 +36,7 @@ const WATER607=(()=>{
  }
  function dotMap(ox,oy,s){
   const list=route(performance.now());if(!list.length)return;
-  mmc.save();mmc.fillStyle=Z===TOWN?'#ffdc91':'#87e9dc';
+  mmc.save();mmc.fillStyle=Z===TOWN?'#ffdc91':'#e6d8bd';
   let x=100,y=100,next=9,n=0;
   for(const q of list){
    const u=ox+q.x*s,v=oy+q.z*s,dx=u-x,dy=v-y,len=Math.hypot(dx,dy);

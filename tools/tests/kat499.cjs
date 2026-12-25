@@ -39,7 +39,7 @@ function genDungeon(z){/* sahte kat: üç oda yan yana, üçüncüsü kopuk */co
  for(let x=10;x<14;x++)for(let y=7;y<9;y++)z.grid[y*W+x]=0;z.exitRoom=z.rooms[1];}
 function biomeOf(z){return 'eski'}
 function spawnZone(z){for(let i=0;i<20;i++)spawnEnemy(z,pick(ACTS[z.act].mobs),5,5,0)}
-function breakProp(b){b.dead=1}function aggro(e){e.aggro=true}function render(){return scene.fog.far;}function netRecv(p,m){sent.push(['eski',m])}
+function breakProp(b){b.dead=1}function aggro(e){e.aggro=true}function render(){return scene.fog.far;}var MES999={yanan:()=>false};function netRecv(p,m){sent.push(['eski',m])}
 function npcHTML(){return 'wp'}function setHTML(){return ''}
 function dealHit(){return 0}function dmgNum(){}function enemyHitPlayer(){}function doRoll(){}function killEnemy(){}function payCost(){return true}function playerDie(){}function updateEnemies(){}function useSkill(){}function enterFloor(){}function spawnProj(){}function switchZone(z){timers499.length=0;Z=z;}function renderPanel2(){}
 function newZone(ff,floor,seed){const g=new THREE.Group();return{kind:'dungeon',act:0,ff,floor,seed,group:g,enemies:[],inter:[],brk:[],lights:[],anim:[]}}

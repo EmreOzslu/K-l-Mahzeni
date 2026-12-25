@@ -28,3 +28,37 @@
 - Android’in sabit `apk-latest` etiketi hâlâ mevcut yayın akışını kullanır. Tamamen kesintisiz yayın değiştirme ve gerçek Android yükseltme ayrı doğrulama işidir.
 
 Tetik ve yetki davranışı: [GitHub Actions iş akışı sözdizimi](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+
+## İki ajan dalını güvenle bir araya getirme
+
+1. Önce güncel main'i, incelenecek dalı ve `ops/ajan-kilitleri` dalını fetch et.
+   Kilit dalı yalnız koordinasyon metadatasıdır, oyuna merge edilmez.
+2. Kaynağa yazmadan önce `python3 tools/hybrid_guard.py origin/claude/DAL`
+   çalıştır. Birden çok dal aynı komuta verilebilir; `--json` bütün yolları
+   gösterir. Ortak ata bulunmazsa daha fazla geçmiş al, zorla birleştirme.
+3. `already_in_main` veya `no_distinct_source` yeniden uygulama gerektirmez.
+   `review_required`: canlı kilit, aynı dosyanın iki farklı düzenlemesi,
+   sonek rezervasyonu, yeni modülün eski soneki kullanması veya büyük/küçük
+   harf eşleşmesi. Sonek incelemesi tek başına hata değildir; genişletilen
+   çok parçalı modülleri kontrol et. Yalnız rezervasyon henüz teslim değildir.
+   Üretilen HTML ve modül haritasını kaynak değişiklikleriyle karıştırma:
+   birleşmiş kaynaklardan yeniden üret.
+4. `candidate_requires_tests` sadece ön incelemedir, merge izni değildir.
+   Semantik kanca/özellik etiketlerinin çakışmadığını, kaynak/ağaç ve
+   oynanış testlerinin eşleştiğini doğrula. Tam yayın öncesi main'i tekrar
+   al; main ilerlediyse değişikliği yeni main üzerinde yeniden dene.
+5. Derleme kontrolü artık kaynak JS, CSS ve şablonda kalan Git birleştirme
+   işaretini dosya/satırla reddeder. Ham işaretleri saklamak yerine çöz;
+   istemeden geçerli bir kuralı silme.
+
+### Paralel modül numarası: merkezî rezervasyon
+
+Yeni iş için önce güncel `main` ile görev dalını eşitle, sonra `python3 tools/plan.py sonek modul_adi` kullan.
+Komut bütün görünür kaynak ve rezervasyon numaralarını tarar, `ops/sonek-rezervasyonlari` dalındaki
+`reservations.json` kaydına normal fast-forward ile ekler. İki eşzamanlı işlem aynı üst commit'ten
+numara alırsa yalnız biri kabul edilir; diğer işlem güncel kaydı tekrar okur ve yeni numara alır.
+Kayıt ağ hatasında kapalı kalır; yanıt kaybolursa kendi kimliğini merkezden doğrular.
+Atanan numara görev dalı yazılamasa bile tekrar dağıtılmaz. Bu ops dalını silme veya main'e birleştirme.
+Eski betiği kullanan oturumlar merkezî rezervasyonu atlayabilir; herkes betiği güncellemeli.
+Birleşmeden önce `tools/hybrid_guard.py` ve kaynak/kanca kontrolleri de uygulanmaya devam eder.
+Yerel doğrulama: `python3 tools/tests/test_suffix_reservation.py`.

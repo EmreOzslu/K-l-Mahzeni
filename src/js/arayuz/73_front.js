@@ -4,19 +4,19 @@
  [...box.querySelectorAll('button')].forEach(b=>{if(/Bulut/.test(b.textContent))b.remove();});
  const ash=Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${-(i*1.37)%9}s;animation-duration:${7+(i*13)%7}s;--dx:${((i*29)%40)-20}px"></i>`).join('');
  const wrap=document.createElement('div');wrap.className='fr5w';
- wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>BİR İNİŞ HİKÂYESİ · SEZON 1<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
- <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
+ wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>${dil1084('BİR İNİŞ HİKÂYESİ','A STORY OF DESCENT')}<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
+ <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMBUY():''}</div>`;
  if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Ashbelow</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
- item(cont,'▶');item(nw,'✦','Kül Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'❖','Tüm karakterlerin');
- const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();
+ item(cont,'');item(nw,'','Pas Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'','Tüm karakterlerin');
+ const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'','Kayıtların her cihazda');ab.onclick=()=>accOpen();
  box.style.display='none';st.appendChild(wrap);
  const acc=document.createElement('div');acc.id='accO';acc.className='hide';document.body.appendChild(acc);
  $('#fr5acc').onclick=()=>accOpen();})();
 /* devam kartı: emblem + isim + sınıf/seviye */
 {const _st=showTitle;showTitle=function(){const r=_st.apply(this,arguments);try{const b=$('#bCont');const d=loadSave();if(d&&b){const C=CLASSES[d.cls];
  b.style.setProperty('--cc',C.rc);b.innerHTML=`<svg viewBox="0 0 48 48">${EMBLEM[d.cls]||''}</svg><span><small>${T16('DEVAM ET','CONTINUE')}</small><b>${esc(d.name)}</b><em>${esc(typeof semanticLabel473==='function'?semanticLabel473(C.n):C.n)} · ${d.ilah?T16('İlah ','Divine ')+d.ilah:T16('Seviye ','Level ')+d.lvl}${d.maxFloor?' · '+T16(d.maxFloor+'. kat','Floor '+d.maxFloor):''}</em></span><u>›</u>`;b.classList.add('fr5c');}
- const sb=$('#bSlots');if(sb){const n=(sb.textContent.match(/\((\d+)\/16\)/)||[])[1];sb.textContent=T16('Karakterler','Characters');if(n)sb.dataset.sub=n+T16(' / 16 yuva dolu',' of 16 slots used');}const yb=$('#bNew');if(yb)yb.dataset.sub=T16('Kül Şövalyesi veya Fırtına Cadısı ile başla','Begin as the Ash Knight or the Storm Witch');frAccChip();if(typeof VITRIN996!=='undefined'){VITRIN996.koru(document.querySelector('#bCont b'));VITRIN996.ciz();}}catch(e){}return r;};}
+ const sb=$('#bSlots');if(sb){const n=(sb.textContent.match(/\((\d+)\/16\)/)||[])[1];sb.textContent=T16('Karakterler','Characters');if(n)sb.dataset.sub=n+T16(' / 16 yuva dolu',' of 16 slots used');}const yb=$('#bNew');if(yb)yb.dataset.sub=T16('Pas Şövalyesi veya Fırtına Cadısı ile başla','Begin as the Rust Knight or the Storm Witch');frAccChip();if(typeof VITRIN996!=='undefined'){VITRIN996.koru(document.querySelector('#bCont b'));VITRIN996.ciz();}}catch(e){}return r;};}
 function frAccChip(){const c=$('#fr5acc');if(!c)return;const ab=$('#bAcc');
  if(accOn()){c.className='fr5acc on';c.innerHTML=`<i></i><span><b>${esc(ACC.user||'Hesap')}</b><small>${ACC.busy?'Eşitleniyor…':ACC.st&&/Hata/.test(ACC.st)?esc(ACC.st):'Bulutta · '+accAgo(ACC.last)}</small></span>`;if(ab)ab.dataset.sub=T16(ACC.user+' olarak giriş yapıldı','Signed in as '+ACC.user);}
  else{c.className='fr5acc';c.innerHTML=`<i></i><span><b>${T16('Misafir','Guest')}</b><small>${T16('Kayıtlar bu cihazda · Giriş yap','Saved on this device · Sign in')}</small></span>`;if(ab)ab.dataset.sub=T16('Giriş yap · kayıtların her cihazda','Sign in · your saves on every device');}}

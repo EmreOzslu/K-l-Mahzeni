@@ -6,7 +6,7 @@ const LOADCARD297=(()=>{
  const startTips=[
   ['İlk mahzene Kül Kalesi meydanındaki Kül Kuyusu’ndan inersin.','Enter the first crypt from the Ash Well in the keep square.'],
   ['Kat Bekçisi’nin sandığı çıkışı açar. İpuçlarını dinlenme taşının defterinden de okuyabilirsin.','The Floor Guard’s chest unlocks the exit. Read more tips in the rest stone journal.'],
-  ['Kül Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlü. İlk mahzende ikisinin de ritmini dene.','The Ash Knight excels up close; the Storm Witch at range. Try both styles in the first crypt.']
+  ['Pas Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlü. İlk mahzende ikisinin de ritmini dene.','The Rust Knight excels up close; the Storm Witch at range. Try both styles in the first crypt.']
  ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
@@ -22,7 +22,7 @@ const LOADCARD297=(()=>{
   const finish=ok=>{if(artFlight297!==f)return;artFlight297=null;image.onload=image.onerror=null;
    if(job!==q)return;if(!ok||!image.naturalWidth){fail();return;}
    if(image.naturalWidth*image.naturalHeight<=1048576){artCache297.set(url,image);while(artCache297.size>2)artCache297.delete(artCache297.keys().next().value);}show(image);};
-  image.onload=()=>finish(true);image.onerror=()=>finish(false);image.src=url;
+  image.onload=()=>finish(true);image.onerror=()=>finish(false);image.src=GORSEL744.yol(url);
  }
 
  let prep=null,prepFlight=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
@@ -59,7 +59,7 @@ const LOADCARD297=(()=>{
   n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Preserve the gradient and reuse the two most recent ready pictures.
-  requestArt297(m.art,q,()=>n.style.setProperty('--load-art297','url("'+m.art+'")'),()=>{credit.hidden=true;});
+  requestArt297(m.art,q,()=>n.style.setProperty('--load-art297','url("'+GORSEL744.yol(m.art)+'")'),()=>{credit.hidden=true;});
  }
  function release(){releaseGfx69();if(typeof IBUF!=='undefined')IBUF.i=-1;INP.lockE=null;INP.padAim=false;}
  const eligible=()=>MODE==='play'&&P&&!P.dead&&Z&&!NET.on&&!Z.pvp&&!GFX69.lost;

@@ -9,7 +9,7 @@
        %20 iyileştirir ya da oyuncuyla boğuşana 2,2 sn kalkan örer. Büyü sırasında vurulursa kesilir. 6. kattan önce yok.
   4  · Komutan (100'lük belge 39): dört ve üstü düşmanlı mangada bir seçkin (yoksa en iri ön saf) Çavuş olur; 6,5 sn'de bir
        boru çalar (sarı halka): kuşat, hücum (jeton +1, %15 hız) ya da geri çekil. Öldürülünce manga morali çöker. 8. kattan önce yok.
-  5  · Moral (belge 20): manga morali 0–100. Ölüm (çavuş 40, seçkin 14, sıradan 7) ve Kül İnfazı (22) düşürür; sessizlikte geri
+  5  · Moral (belge 20): manga morali 0–100. Ölüm (çavuş 40, seçkin 14, sıradan 7) ve Zincir İnfazı (22) düşürür; sessizlikte geri
        dolar. Cesaret eşiğinin altına düşen düşman kaçar (2,5 sn, sonsuz kovalatmaz), siner (1,8 sn, %20 fazla hasar alır) ya da
        çılgına döner (%25 hız, %20 hasar). Patron, bekçi, lord ve çavuş korkmaz.
   6  · Haberci: uyanan düşman bazen 0,95 sn bağırır (sarı halka, hırıltı); vurulup sersemlerse ya da ölürse bağıramaz. Bağırırsa
@@ -39,7 +39,7 @@ function chanTick622(e,dt){const c=e.ch622;if(!c)return false;
  if(c.k==='her'){let n=0;const L=pool621().filter(o=>!o.dead&&!o.aggro&&!o.boss&&Math.hypot(o.x-e.x,o.z-e.z)<20).sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z));
   for(const o of L){if(n>=3)break;o.aggro=true;o.aw622=1;o.call622=1;n++;fx622(o.x,o.z,0xffc040);}
   if(n)try{sfx('roar');}catch(_){}}
- else if(c.k==='heal'&&c.tg&&!c.tg.dead){c.tg.hp=Math.min(c.tg.max,c.tg.hp+c.tg.max*.2);fx622(c.tg.x,c.tg.z,0x60ff90);try{sparks(c.tg.x,1.2,c.tg.z,[[.5,1,.6]],12,3,.4,.1);}catch(_){}}
+ else if(c.k==='heal'&&c.tg&&!c.tg.dead){c.tg.hp=Math.min(c.tg.max,c.tg.hp+c.tg.max*.2*DAY1081.sifa(c.tg));fx622(c.tg.x,c.tg.z,0x60ff90);try{sparks(c.tg.x,1.2,c.tg.z,[[.5,1,.6]],12,3,.4,.1);}catch(_){}}
  else if(c.k==='shield'&&c.tg&&!c.tg.dead){c.tg.shieldT=Math.max(c.tg.shieldT||0,2.2);try{sfx('shield');}catch(_){}}
  else if(c.k==='cmd'){YZ622.order=c.tg;YZ622.orderT=c.tg==='cekil'?2:4;fx622(e.x,e.z,0xffd060);
   try{bigMsg(T16(c.tg==='kusat'?'KUŞATIN!':c.tg==='hucum'?'HÜCUM!':'ÇEKİLİN!',c.tg==='kusat'?'SURROUND!':c.tg==='hucum'?'CHARGE!':'FALL BACK!'),'#ffd060');}catch(_){}}

@@ -38,7 +38,7 @@ gl_FragColor=vec4(c,a);}`;
   document.body.appendChild(d);S.el=d;}
  function pickTown(){const h=Math.random(),win=new Date().getMonth();const w=(win>=10||win<=1);
   return h<(w?.38:.12)?'kar':h<(w?.62:.42)?'yagmur':h<(w?.7:.52)?'firtina':h<(w?.8:.62)?'kul':'';}
- function want(){const z=Z;if(!z)return '';if(z.kind==='town'){if(S.z!==z){S.z=z;S.town=pickTown();}return S.town;}
+ function want(){const z=Z;if(!z)return '';if(z.kind==='town'){if(S.z!==z){S.z=z;S.town=pickTown();}/* 1091: kül kışında ve ağır külde gökten kül iner */if(typeof ORTU1091!=='undefined'&&ORTU1091.S.kis)return 'kul';return S.town;}
   S.z=z;if(z.kind!=='dungeon'||z.boss&&z.bossE&&!z.wx)return '';const k=z.wx&&z.wx.k;if(k==='yagmur')return z.ff%5===0?'firtina':'yagmur';if(k==='kar')return 'kar';
   if(z.act===3)return 'kul';return '';}
  /* çakış yarım kalırsa (hava ya da kat değişti) perde ekranda asılı kalıyordu: grileşme */

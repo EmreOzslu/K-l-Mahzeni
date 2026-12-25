@@ -222,7 +222,7 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
    const state=step>0?step+'-'+count:'';
    if(el.dataset.chain!==state)el.dataset.chain=state;
   }
-  const was=HC['rd'+i];HC['rd'+i]=cd>0;if(was&&cd<=0){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');sfx('ready');}
+  const was=HC['rd'+i];HC['rd'+i]=cd>0;if(was&&cd<=0){readyFlash09(el);sfx('ready');}
   setS('#s'+i,'--hg-lv',f.toFixed(2));setS('#s'+i+' .cd','background',f>0?`conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 ${(f*360).toFixed(0)}deg,transparent 0)`:'none');setT('#s'+i+' .ct',cd>0?(cd>=3?Math.ceil(cd):(Math.ceil(cd*10)/10).toFixed(1)):'');
   const c=SKILLS[key].cost*ST.costMul;const ok=ST.bloodMagic?P.hp>c*1.2:P.mp>=c;if(el.classList.contains('no')===ok)el.classList.toggle('no',!ok);}
  setS('#sR','--hg-lv',Math.min(1,P.rollCd/.6).toFixed(2));setS('#sR .cd','background',P.rollCd>0?`conic-gradient(rgba(0,0,0,.66) ${(P.rollCd/.6*360).toFixed(0)}deg,transparent 0)`:'none');
@@ -255,6 +255,15 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
   const hp=Number.isFinite(tg.hp)&&Number.isFinite(tg.max)&&tg.max>0?clamp(tg.hp/tg.max,0,1):0,hf=(hp*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(Number.isFinite(HC.bbg)?HC.bbg:100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(clamp(Number.isFinite(tg.ail?.stunB)?tg.ail.stunB:0,0,1)*100).toFixed(1)+'%');}else{HC.bbt=null;setS('#bb','display','none');}
  const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');
 }
+/* Aynı parıltıyı iki eş keyframe adıyla yeniden başlat: normal
+   karede layout okuması gerekmez. Aynı oyun karesinde art arda
+   yeniden tetiklenirse eski yolu koru (stil henüz işlenmemiş olabilir). */
+function readyFlash09(el){
+ if(el._readyT09===T){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');}
+ else if(el.classList.contains('ready'))el.classList.toggle('ready-alt09',!el.classList.contains('ready-alt09'));
+ else{el.classList.remove('ready-alt09');el.classList.add('ready');}
+ el._readyT09=T;
+}
 /* flask / orb feedback */
 function flaskFx(i){const e=$('#f'+i);if(!e)return;e.classList.remove('drink');void e.offsetWidth;e.classList.add('drink');const o=$(i?'#oM':'#oH');o.classList.remove('gain');void o.offsetWidth;o.classList.add('gain');
  const r1=e.getBoundingClientRect(),r2=o.getBoundingClientRect();for(let k=0;k<7;k++){const d=document.createElement('i');d.className='fsp '+(i?'m':'h');d.style.left=(r1.left+r1.width/2)+'px';d.style.top=(r1.top+r1.height*.35)+'px';
@@ -275,7 +284,7 @@ function drawMap(){if(!Z)return;const W=Z.W,H=Z.H,cw=200,s=Math.min(cw/30,4.2)*(
  // A transformed/composited/shadowed canvas can paint outside the ordinary marker bound.
  const clipCanvas=mmc.globalCompositeOperation==='source-over'&&!mmc.shadowBlur&&!mmc.shadowOffsetX&&!mmc.shadowOffsetY&&(mmc.filter==='none'||mmc.filter===undefined)&&typeof mmc.getTransform==='function'&&mmc.getTransform().isIdentity;
  const clipMarks=clipCanvas&&Z.inter.length>=12;
- for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;if(!Number.isFinite(it.x)||!Number.isFinite(it.z)||it.x<0||it.z<0||it.x>=W||it.z>=H)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;mmc.fillStyle=Z.lord&&lordExitBlocked46(Z,it)?'#8d7166':it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
+ for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;if(!Number.isFinite(it.x)||!Number.isFinite(it.z)||it.x<0||it.z<0||it.x>=W||it.z>=H)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;mmc.fillStyle=Z.lord&&lordExitBlocked46(Z,it)?'#8d7166':it.kind==='portal'||it.kind==='bossexit'?'#e6d8bd':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
   if(clipMarks&&(X< -8||Y< -8||X>mmc.canvas.width+8||Y>mmc.canvas.height+8)&&Number.isFinite(X)&&Number.isFinite(Y))continue;
   mmc.save();mmc.translate(X,Y);mmc.rotate(Math.PI/4);mmc.fillRect(-3.5,-3.5,7,7);mmc.strokeRect(-3.5,-3.5,7,7);mmc.restore();}
  // Reject the distant square first, retain the exact circular cutoff for nearby dots.

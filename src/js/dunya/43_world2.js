@@ -41,7 +41,7 @@ const CLUT=['moon_rock_01','moon_rock_02','moon_rock_03','moon_rock_04','moon_ro
 const CLH={moon_rock_01:.35,moon_rock_02:.3,moon_rock_03:.4,moon_rock_04:.25,moon_rock_05:.3,stone_01:.2,sand_rocks_small_01:.15,rock_moss_set_02:.3,coast_rocks_01:.35,dry_branches_medium_01:.3,bark_debris_01:.1};
 function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;const lite=typeof P2L==='function'&&P2L();const W=z.W,H=z.H;
  /* çatlaklar: zemine ve duvar diplerine onlarca */
- const nc=lite?45:80;let c=0;for(let t=0;t<nc*6&&c<nc;t++){const x=R(1,W-1),y=R(1,H-1);if(!free(z,x,y))continue;const nw=nearWall(z,x,y);if(!nw&&chance(.45))continue;decal(crackTex(),x,y,R(1,2.6)*(nw?1.2:1),chance(.25)?0x3fe0cc:0xffffff,R(.55,.85),9999);c++;}
+ const nc=lite?45:80;let c=0;for(let t=0;t<nc*6&&c<nc;t++){const x=R(1,W-1),y=R(1,H-1);if(!free(z,x,y))continue;const nw=nearWall(z,x,y);if(!nw&&chance(.45))continue;decal(crackTex(),x,y,R(1,2.6)*(nw?1.2:1),derin1086(z)&&chance(.25)?0x3fe0cc:0xffffff,R(.55,.85),9999);c++;}
  /* moloz yığınları: duvar dipleri ve köşeler */
  const rub=[],bones=[];for(let t=0;t<(lite?900:1600);t++){const x=R(1,W-1),y=R(1,H-1);if(!free(z,x,y)||!nearWall(z,x,y))continue;const k=RI(2,6);for(let i=0;i<k;i++)rub.push([x+R(-.35,.35),y+R(-.35,.35),R(.04,.16)]);if(chance(.25))bones.push([x+R(-.4,.4),y+R(-.4,.4)]);if(rub.length>(lite?350:700))break;}
  w5Rubble(z,rub);w5Bones(z,bones);

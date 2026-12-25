@@ -70,7 +70,7 @@ const MR584=(()=>{
    const d=new Date(),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
    const p=batt?Math.round(batt.level*100):null;
    el.textContent=t+(p!=null?' · %'+p+(batt.charging?'+':''):'');el.hidden=false;
-   if(batt&&!batt.charging&&p!=null&&p<=15&&!S.batSaid&&SET.bat!==true){S.batSaid=true;note(tx('Pil %'+p+'. Ayarlar → Pil tasarrufu ile oyun daha az pil harcar.','Battery at '+p+'%. Settings → Battery saver uses less power.'));}
+   if(batt&&!batt.charging&&p!=null&&p<=15&&!S.batSaid&&SET.fps!==30){S.batSaid=true;note(tx('Pil %'+p+'. Ayarlar → Görüntü → 30 FPS seçersen oyun daha az pil harcar.','Battery at '+p+'%. Settings → Display → 30 FPS uses less power.'));}
   }catch(e){}
  }
 

@@ -4,7 +4,7 @@ html:root body #panel#panel .ph #open932,#comfort932 button{
  background:linear-gradient(#382e21,#211c17)!important;border:1px solid #967a50!important;border-radius:4px!important;
  min-height:36px!important;height:auto!important;width:auto!important;padding:5px 10px!important;margin:0 4px!important;cursor:pointer;touch-action:manipulation;
 }
-html:root body #panel#panel .ph #open932[data-active="1"]{border-color:#8accc1!important;color:#b3ece1!important}
+html:root body #panel#panel .ph #open932[data-active="1"]{border-color:#c9a468!important;color:#b3ece1!important}
 html:root body #panel#panel .ph:has(#open932) #pGold{display:none!important}
 #comfort932{padding:0;width:min(570px,93vw);max-width:95vw;max-height:92vh;max-height:92dvh;box-sizing:border-box;margin:auto;position:fixed;inset:0;overflow:hidden;color:#f4e5cb;background:#171412;border:1px solid #987f57;border-radius:6px;box-shadow:0 14px 60px #0009;font:14px/1.4 system-ui,sans-serif;text-align:left;touch-action:pan-y}
 #comfort932:not([open]){display:none!important}
@@ -21,10 +21,10 @@ html:root body #panel#panel .ph:has(#open932) #pGold{display:none!important}
 #comfort932 section>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(212px,100%),1fr));gap:6px}
 #comfort932 label{display:flex;align-items:center;gap:10px;border:1px solid #463c30;border-radius:4px;background:#211d19;cursor:pointer;padding:10px;min-height:46px;box-sizing:border-box}
 #comfort932 label:has(:checked){border-color:#688e85;background:#1d2c29}
-#comfort932 input{appearance:auto!important;position:static!important;opacity:1!important;width:19px;height:19px;margin:0;flex:none;accent-color:#8ed2c1}
+#comfort932 input{appearance:auto!important;position:static!important;opacity:1!important;width:19px;height:19px;margin:0;flex:none;accent-color:#c9a468}
 #comfort932 summary{cursor:pointer;padding:13px 4px;color:#e3c590}
 #comfort932 p{overflow-wrap:anywhere;border-top:1px solid #403932;margin:0;padding:7px 0;user-select:text}
-#comfort932 :focus-visible,#panel :is(button,input,summary,select):focus-visible{outline:2px solid #9fddce!important;outline-offset:-2px}
+#comfort932 :focus-visible,#panel :is(button,input,summary,select):focus-visible{outline:2px solid #e6c78e!important;outline-offset:-2px}
 #panel #pTabs,#panel #pBody,#panel #pBody :is(.tipw,.tabs15,.pane616,.grid){overscroll-behavior:contain;scroll-padding:6px}
 #panel #pTabs{scroll-snap-type:x proximity}
 #panel #pTabs button{scroll-snap-align:center;touch-action:manipulation}

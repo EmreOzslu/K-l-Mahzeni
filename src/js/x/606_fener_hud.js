@@ -9,7 +9,7 @@ const BTN606=(()=>{
  const overlap=(a,b)=>a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;
  const box=(r,x=0,y=0)=>({l:r.left+x,r:r.right+x,t:r.top+y,b:r.bottom+y});
  const bounded=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
- let req=0;
+ let req=0,tekrar=0;
  function solve(all,fixed,bounds){
   const placed=[...fixed],moves=new Map();
   for(const p of all){
@@ -88,6 +88,8 @@ const BTN606=(()=>{
    if(landscape)arc(all);
    moves=solve(all,fixed,bounds);if(moves)break;
   }
+  /* açılışta mini harita ya da kart henüz son yerinde değilse çözüm çıkmıyor, düğmeler ham yerinde (iki yuva üst üste) kalıyordu: çıkana dek kısa aralıkla yine dene */
+  if(moves)tekrar=0;else if(++tekrar<=20)setTimeout(later,300);
   if(moves){
    const neighbors=fixed.slice(0,fixed.length-nodes.filter(e=>isManual(e.id)&&get(e)).length);
    for(const e of nodes){
@@ -124,6 +126,7 @@ const BTN606=(()=>{
  btApply77=function(){const r=beforeLayout.apply(this,arguments);later();return r;};
  addEventListener('resize',later,{passive:true});
  addEventListener('orientationchange',later,{passive:true});
+ ON.add('bolge',()=>{tekrar=0;later();setTimeout(later,1200);},0,'btn606');
  later();
  return {solve,apply,parentScale};
 })();

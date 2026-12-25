@@ -18,7 +18,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 
 ## Alfa 1.5 · Sağlam Bağ
 
-- **Arena düzeltildi ⚔**: Kül Arenası'nda bir oyuncunun ekranında üstüne yapışık, durmadan yeniden doğan hayalet "Rakip" düşmanı artık çıkmıyor (oda sahibinin görünmez vuruş vekili ağa gerçek düşman olarak gidiyordu).
+- **Arena düzeltildi ⚔**: Zincir Arenası'nda bir oyuncunun ekranında üstüne yapışık, durmadan yeniden doğan hayalet "Rakip" düşmanı artık çıkmıyor (oda sahibinin görünmez vuruş vekili ağa gerçek düşman olarak gidiyordu).
 - **Kimin vuruşu kimin ⚔**: arkadaşın saldırınca onun kılıç savrulması, sesi ve sarsıntısı artık senin karakterinde oynamıyor; efekt onun yerinde çıkar, uzak vuruş sende oyunu dondurmaz (zindan ve arena).
 - **Ağ akıcılığı ◍**: gönderen saatiyle zamanlama, ağa göre uyarlanan gecikme, yumuşak eğrili ara konum ve sönümlü öngörü; düşman konumları santimetre hassasiyetinde. Online parti kafes asansörüyle mahzene birlikte iner.
 - **İtibar ✪**: 20 unvan, amblem, renk şeması, rakip, mühür, geçmiş ve parti rozetleri; plakada itibar parıltısı. Dünya patronu partide paylaşılır.
@@ -40,7 +40,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 - **Denge** · Ganimet ve altın 30. seviyeye kadar daha kıt, sonra yavaş yavaş açılır; mitik eşya iki kat nadir.
 - **Kalabalık ve sarsıntı** · Düşmanlar artık tek noktada üst üste binmiyor, çevrene dağılıp seni sarıyor. Kamera sarsıntısı rastgele titreme yerine pürüzsüz bir darbe gibi; gücü aynı.
 - **Derinlik paneli 🜂** · Paragon tahtaları ve glifler, Güç Kodeksi (eşsiz etkiyi parçalayıp sakla), tavlama ve 12 kademeli ustalık, beceri dalları, X ile ikinci silah takımı. 6 yeni eşsiz.
-- **Meydan Okumalar 🜄** · Kâbus katları, Çukur, 5 dalgalı sürü savunması, 3 katlık Sınav (Kaos modu), in patronu, Yarık Lordu, şöhret ve hesap geneli heykeller, Kül Seli saatleri, atlas pasifi.
+- **Meydan Okumalar 🜄** · Kâbus katları, Çukur, 5 dalgalı sürü savunması, 3 katlık Sınav (Kaos modu), in patronu, Yarık Lordu, şöhret ve hesap geneli heykeller, Kuyu Seli saatleri, atlas pasifi.
 - **Zindan yaşıyor** · Katlarda heykel, ritüel sunağı, lanetli sandık, sefer kalıntısı ve kamp; patronlarda %50 ve %22 fazları, savaşa göre değişen müzik.
 - **Topluluk 🜁** · Partideki oyuncuya hediye, birlik etiketi, paylaşılabilir yapı kodu, üs baskını, 2 saatte bir uyanan dünya patronu, TURN rölesi ayarı.
 - **Okunurluk** · Kodeks 4 başlıkta, kilitli beceriler ayrı satırda, uzun ipuçları katlanır, eşya özelliklerinde T1–T8 kademe rozeti, ölüm ekranında son 5 sn vuruş dökümü, öğretici şeridi ve oturum hedefleri.
@@ -73,7 +73,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 ## Alfa 1.1 · Destansı Patronlar
 
 - **Destansı patron savaşları** · Sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde takla gerektiren şok halkaları; kademe arttıkça yardımcı çağırma, kül yağmuru ve öfke fazı.
-- **Yeni ve yenilenen sınıflar** · Kül Rahibesi artık **Kül Mızrakçısı** (uzun mızrak); Zincir Bekçisi kendi zincirli gürz setine kavuştu; yeni sınıf **Ayna Dansçısı** (çift hilal bıçak, yansımalar). Her birine 12 özel beceri, özel animasyonlar ve 5 nihai beceri.
+- **Yeni ve yenilenen sınıflar** · Kül Rahibesi artık **Kıyı Mızrakçısı** (uzun mızrak); Zincir Bekçisi kendi zincirli gürz setine kavuştu; yeni sınıf **Ayna Dansçısı** (çift hilal bıçak, yansımalar). Her birine 12 özel beceri, özel animasyonlar ve 5 nihai beceri.
 - **Zor başlangıç** · Sv 30'a kadar hasar %60'tan başlar, otomatik Kül Mızrağı ve Tanrı Çağrısı kapalı: düşmanlar artık kendiliğinden ölmez. 15. kata kadar mahzen temposu yarı, 25. kata kadar düşmanlardan eşya düşüşü yarı.
 - **Son beş kat** · En zor kademede 246–250. katlarda düşmanlar ×2,6 can, ×1,9 hasar: mitik eşya ve doğru build olmadan geçilmez.
 - **Eşya çeşitliliği ×4** · 1.908 taban eşya (Kadim, Kararmış, Külden Dövülme türevleri) ve 328 benzersiz (yankı türevleri).
@@ -93,13 +93,13 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 - **Görüntü bozulması** · Sekme değiştirip dönünce görüntünün her seferinde biraz daha bulanıklaşması düzeldi; kalite geçici düşüşten sonra kendini toparlar.
 - **Online** · Daha doğru ping, uzak oyuncular daha az gecikmeli (sabit 110 ms yerine bağlantına göre), arenada 30 Hz, kısa kopmalarda partiden düşmeme, P2P/RÖLE göstergesi, taklaya karşı adil PvP vuruşu.
 - **Ses ayarı** · Ayarlar'da ayrı Müzik ve Efekt kaydırıcıları; varsayılan müzik %60, efektler %80.
-- **Co-op etkinlikleri** · Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); partide yakındaki her üye +%15 tecrübe. Oda sahibi ayrılırsa en küçük numaralı oyuncu odayı devralır.
-- **Açık dünya** · Kaleden 4 yöne kapı: Kuzey/Kül Dağları, Doğu/Yanık Topraklar, Batı/Kurumuş Ovalar, Güney/Kül Bozkırı; her dünyada Büyük Mahzen girişi.
+- **Co-op etkinlikleri** · Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kuyu Yarığı (30 sn gölge akını); partide yakındaki her üye +%15 tecrübe. Oda sahibi ayrılırsa en küçük numaralı oyuncu odayı devralır.
+- **Açık dünya** · Kaleden 4 yöne kapı: Kuzey/Kurşun Dağları, Doğu/Yanık Topraklar, Batı/Kurumuş Ovalar, Güney/Yel Bozkırı; her dünyada Büyük Mahzen girişi.
 - **Talim Alanı** · Üç kukla, canlı DPS sayacı ve ganimetsiz patron provası.
 - **Grafik ve ses** · 8× doku filtreleme, masaüstünde FXAA kenar yumuşatma; yay, arbalet, görev, kapı, köpek, kuzgun ve at sesleri; şarj pozu ve nihai beceriler online görünür.
 - **Seviye eğrisi ve İlah kapısı** · Sv 20'den sonra seviye kademeli zorlaşır, 80'den sonra ciddi biçimde. Sv 100'den İlah'a geçmek için en zor kademede (IV · İşkence) Kemik Katedrali'nin 50. kat patronunu yenmelisin.
 - **Arazi gölgeleri** · Basamak diplerinde gölge, kenarlarda taş kenarlık, uçlarda incelen uzuvlar.
-- **Prolog** · Yeni karakterler Kül Yolu geçidinde başlar: ilk dövüş, ağır düşmana takla, kale kapısı. İstersen atlayabilirsin.
+- **Prolog** · Yeni karakterler İskele Yolu geçidinde başlar: ilk dövüş, ağır düşmana takla, kale kapısı. İstersen atlayabilirsin.
 - **Engebeli arazi** · Zindanlarda yükseltilmiş odalar, tapınak platformları ve koridorlara inen taş basamaklar; karakterler, düşmanlar, ganimet ve uyarı halkaları zemine oturur.
 - **Kumanda donması düzeldi** · R1 ya da başka bir tuşu basılı tutup çubuğa dokunmayınca birkaç saniye sonra kumandanın tamamen kilitlenmesi giderildi.
 - **Arena** · Rakibin üstünde beliren yapışık zombi gitti; görünmez pencere yüzünden oyunun duraklatılmış kalması düzeldi.
@@ -161,7 +161,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 - **Vuruş tokluğu** · Her isabette hedefte anlık parlama, sıkışıp uzama ve ağır darbede şok halkası. Silah ağırlığına göre duraksama (hançer/yay hafif, kılıç orta, balta/gürz/tırpan ağır). Üst üste binen duraksamalar 240 ms pencerede sınırlanır, oyun donmaz. Orta yaratıklar 3 vuruşta bir sendeler; zırhlılardan metal kıvılcım çıkar.
 - **Element ölümleri** · Soğukla ölen buz parçalarına dağılır, ateşle ölen korlaşıp yere çöker, yıldırımla ölen parlayarak söner. Boss barında 280 ms gecikmeli eriyen hasar izi.
 - **Hasar alma** · Darbe yönünü gösteren ince yay, can küresinde sarsıntı, üst gövde irkilmesi (yürüyüş kilitlenmez). Canının %15'inden büyük darbede kısa duraksama, kamera itişi ve tok ses. Enerji kalkanı turkuaz kıvılcımla emer, kırılınca halka ve uyarı. Takla ile savuşturulan darbede "SIYRILDI". Can %30'un altında kalp atışı ve iksir nabzı. Yanma/zehirde ekran sarsılmaz, küre kenarında nabız.
-- **Kül Arenası** · Raunt başında can, mana, kalkan, bekleme süreleri ve iksirler sıfırlanır. Takla dokunulmazlığı ağ paketinde işaretli: o anda gelen vuruş "KAÇTI" olur. Arenada paket hızı 20 Hz, zindanda 12-15 Hz. Üstte ince raunt/skor/rakip can şeridi, maç sonunda hasar/isabet/en yüksek vuruş özeti. Rakibe vurunca zırhlıysa metal kıvılcım, değilse kan; rakip modeli sıkışıp uzar.
+- **Zincir Arenası** · Raunt başında can, mana, kalkan, bekleme süreleri ve iksirler sıfırlanır. Takla dokunulmazlığı ağ paketinde işaretli: o anda gelen vuruş "KAÇTI" olur. Arenada paket hızı 20 Hz, zindanda 12-15 Hz. Üstte ince raunt/skor/rakip can şeridi, maç sonunda hasar/isabet/en yüksek vuruş özeti. Rakibe vurunca zırhlıysa metal kıvılcım, değilse kan; rakip modeli sıkışıp uzar.
 - **Arkadaş görünümü** · Görünüm paketi artık birleştirilir (eksik alan eskisini silmez), sırası geç gelse bile atılmaz, ilk paket gelince beklemeden model kurulur. Kat ve arena geçişinde herkes görünümünü yeniden yollar; sahneden kopan model geri takılır. İsim yanında bağlantı noktası (yeşil/sarı/kırmızı).
 - **Parti güvenliği** · Oylama kumandada artık LB+RB (kabul) ve LT+RT (red) ile; ilk 600 ms girdi kilitli, 20 sn sonra kendiliğinden iptal. Parti üyeleri aynı noktaya üst üste doğmaz. Patron arenası mühürlendikten sonra gelen misafir içeri alınır. Ağ hataları oyunu durduran kutu yerine köşede söner. Bozuk ağ paketleri yutulur. Açık oda listesi yalnız son 45 sn'de canlı odaları gösterir.
 
@@ -176,7 +176,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 ## Alfa 0.9.8.5 · Parti
 
 - **Online görüntü** · Arkadaşların artık kendi zırh ve silahlarıyla görünür; eşya değişince model bozulmadan yenilenir. Sırası karışan paketler atılır, saldırılar baştan başa akar, sıçrama ve fırıldak dönüşü yansır, ölen arkadaş yerde yatar. Uzak takla ya da bölge değişiminde bozuk kalan duruş düzeltildi.
-- **Parti oylaması** · Kat inişi, Kül Arenası ve "herkes kaleye" isteğini kim açarsa açsın herkese bildirim gider (ses + titreşim), oyunu durdurmayan üst kart açılır. Herkes kabul ederse birlikte geçilir; biri reddederse iptal.
+- **Parti oylaması** · Kat inişi, Zincir Arenası ve "herkes kaleye" isteğini kim açarsa açsın herkese bildirim gider (ses + titreşim), oyunu durdurmayan üst kart açılır. Herkes kabul ederse birlikte geçilir; biri reddederse iptal.
 
 ## Alfa 0.9.8.4
 
@@ -184,7 +184,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 
 ## Alfa 0.9.8.3 · Arena
 
-- **Kül Arenası** · Skor hatası giderildi; skor ve raunt tek elden (oda sahibi) yönetilir, herkes aynısını görür. 3 sn geri sayım, raunt başına tek sonuç.
+- **Zincir Arenası** · Skor hatası giderildi; skor ve raunt tek elden (oda sahibi) yönetilir, herkes aynısını görür. 3 sn geri sayım, raunt başına tek sonuç.
 - **Tok PvP vuruşu** · Vuranda rakip modeli parlar, kıvılcım, hasar sayısı, kısa duraksama, sarsıntı; vurulan geri itilir, kırmızı parlar, titreşir. Büyük vuruşlar daha sert.
 
 ## Alfa 0.9.8.1

@@ -1,6 +1,6 @@
 /* 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728).
    Önce: bahis kesenin %20'siydi, tavanı yoktu; kazanç servetle katlanıyor, dövüşmeden sonsuz büyüyordu.
-   • Kül Kasası (80_faz5): riske at, kafesle beş kat aşağı in, iki katını al, tekrarla. Artık beş katın en az üçü yürüyerek inilir; tavan bir katlık gelir.
+   • Kuyu Kasası (80_faz5): riske at, kafesle beş kat aşağı in, iki katını al, tekrarla. Artık beş katın en az üçü yürüyerek inilir; tavan bir katlık gelir.
    • Kader Zarı (63_innov): "%80 temizle" kalanlara bakıyordu, son düşmanın yanında atınca kesin kazanıyordu. Artık katın çoğu ayaktayken atılır; tavan yarım katlık gelir.
    • Cüzdan Hırsızı (21_fun2): çaldığının iki katını verir; tavan yarım katlık gelir.
    • Myrwen'in keşfi (98_town10): "yeni kat" yazıyor, aynı kata üç kez girmeyi sayıyordu, ödülü de sınırsız artıyordu. Artık üç ayrı kat, en derinden en çok on kat yukarıda; artış 20. görevde durur.

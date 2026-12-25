@@ -62,7 +62,7 @@ const SPELL282=(()=>{
    transparent:true,depthWrite:false,side:THREE.FrontSide,fog:true});
  }
  function flame(x,y,z,w,h,life,style='column',dx=0,dz=0){
-  const gain=density(64);if(!gain)return;
+  const gain=density(64)*(typeof ALAN03==='undefined'?.7:ALAN03);if(!gain)return;/* 1075: alan efektleri %30 saydam */
   const mat=material(x,y,z,gain,style==='wall'?.87:.52),uniform=mat.uniforms;
   const m=new THREE.Mesh(plane,mat);m.name='spell282-flame-'+style;
   // Guaranteed presentation-only budget; no late gameplay RNG or extra texture.
@@ -94,7 +94,7 @@ const SPELL282=(()=>{
   ice.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));return ice;
  }
  function frost(x,y,z,r){
-  const gain=density(66);if(!gain)return;
+  const gain=density(66)*(typeof ALAN03==='undefined'?.7:ALAN03);if(!gain)return;
   const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,
    transparent:true,depthWrite:false,opacity:gain*.92});
   const m=new THREE.Mesh(shards(),mat);m.name='spell282-ice-shards';m.position.set(x,y,z);

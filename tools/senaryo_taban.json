@@ -1,18 +1,18 @@
 {
- "ganimet": "weapon:Kadim Kral Çifte Arbalet:0:0|helm:Rahip Kukuletası:1:2|weapon:Kadim Mezar Gürzü:2:4|gloves:Kadim Mahzen Sargı Eldiven:3:5|helm:Yarım Demir Siper:0:0|weapon:Kadim Katakomb Savaş Baltası:1:1|belt:Mahzen Zincir Kemer:2:5|ring:Katedral Kurt Yüzüğü:3:4|weapon:Katakomb Savaş Baltası:0:0|gloves:Kadim Demir Eldiven:1:2|ring:Kral Kemik Yüzük:2:3|weapon:Katedral Çelik Kılıç:3:4|ring:Kadim Kral Kemik Yüzük:0:0|weapon:Kadim Orman Mezar Gürzü:1:1|ring:Kadim Katedral Kemik Yüzük:2:3|armor:Dövme Ocak Zırhı:3:5|gloves:Mahzen Avcı Eldiveni:0:0|ring:Kadim Topaz Yüzük:1:2|weapon:Kadim İki Elli Kılıç:2:3|armor:Dövme Ocak Zırhı:3:3|weapon:Kadim Savaş Baltası:0:0|amulet:Dökümhane Akik Kolye:1:2|helm:Katakomb Gezgin Başlığı:2:3|boots:Kadim Orman Demir Çizme:3:4|weapon:Kadim Orman Mezar Gürzü:0:0|belt:Kadim Katedral Ayin Kuşağı:1:1|ring:Kral Safir Yüzük:2:4|amulet:Kadim Katakomb Kehribar Kolye:3:3|weapon:Kadim Savaş Baltası:0:0|gloves:Orman Demir Eldiven:1:2|weapon:Kadim Savaş Baltası:2:5|weapon:Kadim Orman Mezar Gürzü:3:5|weapon:Orman Mezar Gürzü:0:0|ring:Mercan Yüzük:1:1|weapon:Kadim Katakomb Savaş Baltası:2:5|belt:Kral Ayin Kuşağı:3:5|armor:Kırık Kayış Göğüslüğü:0:0|gloves:Kadim Sargı Eldiven:1:2|ring:Kadim Katedral Safir Yüzük:2:5|gloves:Sargı Eldiven:3:3",
- "para": "alch=16,aug=24,chaos=8,divine=1,exalt=5,regal=14,scrap=17,trans=26,vaal=6,whet=26,wis=57",
- "dusman": "angel:327,arbalist12:63,archer:60,bellpriest12:112,bloat12:93,bloodweave12:95,bomber:71,bonebeast12:49",
+ "ganimet": "weapon:Kadim Kül Mızrağı:0:0|helm:Rahip Kukuletası:1:2|weapon:Yemin Palası:2:5|ring:Kadim Kemik Yüzük:3:4|weapon:Perçin Usturası:0:0|weapon:Kömür Usturası:1:1|weapon:Mezar Gürzü:2:5|helm:Kor Alınlığı:3:4|belt:Dökümhane Kuşak:0:0|armor:Dövme Ocak Zırhı:1:2|ring:Katedral Kemik Yüzük:2:4|weapon:Kadim Kül Kılıcı:3:4|ring:Kadim Kral Kemik Yüzük:0:0|weapon:Çifte Kılıç:1:1|belt:Kadim Dökümhane Ağır Kemer:2:3|armor:Körükçü Muhafazası:3:4|amulet:Lal Kolye:0:0|helm:Körükçü Tolgası:1:2|weapon:Kömür Usturası:2:4|armor:Körükçü Muhafazası:3:3|weapon:Kadim İki Elli Kılıç:0:0|amulet:Dökümhane Akik Kolye:1:2|helm:Katakomb Gezgin Başlığı:2:3|boots:Kadim Orman Demir Çizme:3:4|weapon:Çifte Kılıç:0:0|gloves:Kadim Sargı Eldiven:1:1|helm:Körükçü Tolgası:2:4|ring:Mahzen Demir Yüzük:3:3|boots:Kadim Yol Çizmesi:0:0|amulet:Orman Akik Kolye:1:2|ring:Katedral Kurt Yüzüğü:2:4|gloves:Kadim Sargı Eldiven:3:5|belt:Orman Kuşak:0:0|ring:Kadim Yakut Yüzük:1:2|boots:Kadim Dökümhane Demir Çizme:2:5|weapon:Körüğün Yemini:3:4|belt:Kadim Katedral Ayin Kuşağı:0:0|helm:Körükçü Tolgası:1:1|armor:Dövme Ocak Zırhı:2:5|belt:Kadim Ağır Kemer:3:4",
+ "para": "alch=15,aug=27,chaos=8,divine=1,exalt=4,regal=14,scrap=17,trans=27,vaal=7,whet=24,wis=56",
+ "dusman": "angel:181,arbalist12:35,archer:33,ayna716:139,ayna_yavrusu:41,bellpriest12:62,bloat12:51,bloodweave12:53",
  "savas": {
-  "vurus": 44,
-  "hasar": 254,
+  "vurus": 32,
+  "hasar": 207,
   "olum": 8,
-  "xp": 1000083
+  "xp": 1000081
  },
  "kat": {
   "tur": "dungeon",
   "kat": 3,
   "alvl": 2,
-  "dusman": 40,
-  "oda": 13
+  "dusman": 28,
+  "oda": 9
  }
 }

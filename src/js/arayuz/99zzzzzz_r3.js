@@ -42,7 +42,7 @@ const CR14={col:new THREE.Color(),base:null};
   else if(CR14.base){torch.color.copy(CR14.base);CR14.base=null;}}catch(e){}return r;};}
 
 /* ---------- Y11 · Panel açıkken HUD gizli (tek otorite body.pan14) + P1 · tek tip kapatma ---------- */
-document.addEventListener('pointerdown',e=>{try{if(!PANEL||PANEL==='npc')return;if(e.target&&e.target.tagName==='CANVAS'&&!document.querySelector('.modal')){closePanel();e.stopPropagation();}}catch(x){}},true);
+document.addEventListener('pointerdown',e=>{try{if(!PANEL||PANEL==='npc')return;if(e.target&&e.target.closest&&e.target.closest('#panel'))return;/* panelin kendi tuvali oyun alanı değil (1102); alttaki satır yayın yamasının çapası, değiştirme */if(e.target&&e.target.tagName==='CANVAS'&&!document.querySelector('.modal')){closePanel();e.stopPropagation();}}catch(x){}},true);
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const b=$('#pBody');if(b)b.querySelectorAll('button').forEach(x=>{const t=(x.textContent||'').trim();if(/^(Kapat|Close)$/i.test(t)&&!x.dataset.keep)x.style.display='none';});}catch(e){}return r;};}
 
 /* ---------- F12 · Pasif ağaç: dal renkleri ve keystone çerçevesi ---------- */
@@ -62,7 +62,7 @@ function goals14(){const L=[];try{const today=typeof dayKey==='function'?dayKey(
  try{if(typeof S1==='function'&&typeof S1J!=='undefined'){const S=S1();const i=S1J.findIndex((q,j)=>!S.cl.includes(j));if(i>=0){const q=S1J[i],[a,b]=q.v(S);L.push(['✦','Sezon: '+esc(q.n),a>=b?'<i class="ok">ödül hazır</i>':`${Math.min(a,b)}/${b} · ${esc(q.d)}`]);}}}catch(e){}
  return L;}
 let G14={h:'',t:0};
-function goalsTick14(){try{const show=typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&P&&!SET.goalsOff14&&!document.querySelector('#dly5,.modal,#kmnew,#s1intro');
+function goalsTick14(){try{const show=typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&P&&!SET.goalsOff14&&!ilkGece1093()&&!document.querySelector('#dly5,.modal,#kmnew,#s1intro');
  let e=document.getElementById('gl14');if(!show){if(e)e.style.display='none';return;}
  if(!e){e=document.createElement('div');e.id='gl14';document.body.appendChild(e);e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.g==='x'){SET.goalsOff14=1;saveSet();e.style.display='none';msg('Hedef kartı gizlendi · Ayarlar > Oyun\'dan açılır');return;}
    if(b.dataset.g==='go'){try{const f=P.maxFloor||1;const c=Math.max(1,Math.min(ckptOf(f),(P.ckpt&&P.ckpt[floorAct(f)])||1));enterFloor(c);}catch(x){msg('Mahzene portaldan in');}}};}

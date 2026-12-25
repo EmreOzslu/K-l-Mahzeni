@@ -25,7 +25,7 @@ html body #map114.cart854>.m114{display:grid;--cartSide854:min(58vw,66dvh,550px,
 #map114 .cartList854>button b{font:600 12px/1.22 var(--fb76),sans-serif}
 #map114 .cartList854>button small{font-size:10px;color:#b3a48c;margin-top:3px}
 #map114 .cartGlyph854{width:13px;height:13px;flex:0 0 13px;box-sizing:border-box;border:1.5px solid #d8c9b4;transform:rotate(45deg)}
-#map114 .cartGlyph854.gate{transform:none;border-radius:7px 7px 0 0;border-color:#78bcb4}
+#map114 .cartGlyph854.gate{transform:none;border-radius:7px 7px 0 0;border-color:#c9a468}
 #map114 .cartGlyph854.chest{transform:none;height:10px;border-color:#d6b578;box-shadow:inset 0 3px #d6b57835}
 #map114 .cartGlyph854.shrine{border-color:#bc99c8}
 #map114 .cartGlyph854.service{transform:none;border-radius:50%;border-color:#c1c7d8}

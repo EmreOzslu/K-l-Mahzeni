@@ -22,7 +22,7 @@ export function patchLoadingArt1452(s){
  s=swap(s,`n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Preserve the gradient and reuse the two most recent ready pictures.
-  requestArt297(m.art,q,()=>n.style.setProperty('--load-art297','url("'+m.art+'")'),()=>{credit.hidden=true;});`,
+  requestArt297(m.art,q,()=>n.style.setProperty('--load-art297','url("'+GORSEL744.yol(m.art)+'")'),()=>{credit.hidden=true;});`,
  `if(!m.art)return;
   // Exactly one live request; cached images retain their pixels and the same CSS framing.
   requestArt297(m.art,q,image=>{image.alt='';image.hidden=false;bg.append(image);n.dataset.artReady='1';},()=>{delete n.dataset.artReady;credit.hidden=true;});`);

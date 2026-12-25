@@ -55,22 +55,22 @@ if(typeof qIcon10==='function'){const _qi=qIcon10;const QM={};qIcon10=function(s
 const BP12={king:'boss_kral',nun:'boss_rahibe',kok:'boss_agac',smith:'boss_demir',bishop:'boss_piskopos'};
 function bossKey12(b){if(!b)return null;for(const k in BOSS)if(b.d===BOSS[k]||b.t===k)return k;const n=b.name||'';for(const k in BOSS)if(n.indexOf(BOSS[k].n)>=0)return k;return null;}
 {const _in=intro11;intro11=function(b){const r=_in.apply(this,arguments);try{const k=bossKey12(b);if(!k||!BP12[k])return r;let d=$('#bpc12');if(!d){d=document.createElement('div');d.id='bpc12';document.body.appendChild(d);}
-  d.innerHTML=`<img src="${IC12.u+BP12[k]}.webp" alt=""><b>${esc(b.name||BOSS[k].n)}</b><small>${esc(bossTitle11(b))}</small>`;d.classList.remove('on');void d.offsetWidth;d.classList.add('on');setTimeout(()=>d.classList.remove('on'),3600);
-  const bb=$('#bb');if(bb){let im=bb.querySelector('.bp12');if(!im){im=document.createElement('img');im.className='bp12';bb.prepend(im);}im.src=IC12.u+BP12[k]+'.webp';}}catch(e){}return r;};}
+  d.innerHTML=`<img src="${GORSEL744.yol(IC12.u+BP12[k]+'.webp')}" alt=""><b>${esc(b.name||BOSS[k].n)}</b><small>${esc(bossTitle11(b))}</small>`;d.classList.remove('on');void d.offsetWidth;d.classList.add('on');setTimeout(()=>d.classList.remove('on'),3600);
+  const bb=$('#bb');if(bb){let im=bb.querySelector('.bp12');if(!im){im=document.createElement('img');im.className='bp12';bb.prepend(im);}im.src=GORSEL744.yol(IC12.u+BP12[k]+'.webp');}}catch(e){}return r;};}
 /* --- bestiyer: düşman portreleri (Kodeks → Bestiyer) --- */
 const EP12={ghoul:0,zombie:1,eel:2,wraith:3,archer:4,hound:5,cultist:6,crawler:7,wolf:8,knight:9,gravedog:10,treant:11,forgeghost:12,brute:13,gargoyle:14,shade:15,flagell:16,huntress:17,caster:18,siren:19,
  golem:20,necro:21,fiend:22,angel:23,smelter:24,drowned:1,imp:12,bomber:1,charger:7,leech:10,dryad:11,stag:8,spore:10,slag:5,magmaw:24,inquis:21,choir:18};
 function enPort12(t){const d=ENEMY[t];if(d&&d.p12!=null)return d.p12;return EP12[t]!=null?EP12[t]:h12(t)%25;}
 {const _cx=XP.codex;_cx.tabs.push(['be12','Bestiyer']);const _h=_cx.html;_cx.html=function(){if((PTAB||'c')!=='be12')return _h.apply(this,arguments);
  const seen=P.kills12||{};const L=Object.keys(ENEMY).filter(k=>ENEMY[k]&&ENEMY[k].n&&!/dummy|pvp|mimic|kulsutun/.test(k));
- return`<div class="be12">${Object.keys(BOSS).map(k=>`<div class="bec12 boss"><img src="${IC12.u+BP12[k]}.webp" alt=""><b>${esc(BOSS[k].n)}</b><small>Bölge patronu</small></div>`).join('')}
- ${L.map(k=>{const d=ENEMY[k],n=seen[k]||0;return`<div class="bec12${n?'':' un'}"><i style="${ic12Css('en',enPort12(k))}"></i><b>${n?esc(d.n):'???'}</b><small>${n?n+' öldürme · '+({melee:'yakın',flank:'kuşatan',ranged:'menzilli',slammer:'ezici',blink:'ışınlanan',leaper:'sıçrayan',exploder:'patlayan',charger:'hücumcu',summoner:'çağırıcı'}[d.ai]||d.ai):'henüz karşılaşılmadı'}</small></div>`;}).join('')}</div>`;};}
+ return`<div class="be12">${Object.keys(BOSS).map(k=>`<div class="bec12 boss"><img src="${GORSEL744.yol(IC12.u+BP12[k]+'.webp')}" alt=""><b>${esc(BOSS[k].n)}</b><small>Bölge patronu</small></div>`).join('')}
+ ${L.map(k=>{const d=ENEMY[k],n=seen[k]||0;return`<div class="bec12${n?'':' un'}"><i style="${typeof DEFTER1090!=='undefined'&&DEFTER1090.css(k)||ic12Css('en',enPort12(k))}"></i><b>${n?esc(d.n):'???'}</b><small>${n?n+' öldürme · '+({melee:'yakın',flank:'kuşatan',ranged:'menzilli',slammer:'ezici',blink:'ışınlanan',leaper:'sıçrayan',exploder:'patlayan',charger:'hücumcu',summoner:'çağırıcı'}[d.ai]||d.ai):'henüz karşılaşılmadı'}</small></div>`;}).join('')}</div>`;};}
 PERSIST.push('kills12');
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&e.t&&!e.pvp){P.kills12=P.kills12||{};P.kills12[e.t]=(P.kills12[e.t]||0)+1;}}catch(x){}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* --- dünya haritası (M) : 4 yön, kale, üs; kalede yöne dokun = yolculuk --- */
-const WM12={kuzey:[50,14,'Kül Dağları'],dogu:[84,46,'Yanık Topraklar'],bati:[14,46,'Kurumuş Ovalar'],bozkir:[50,84,'Kül Bozkırı']};
+const WM12={kuzey:[50,14,'Kurşun Dağları'],dogu:[84,46,'Yanık Topraklar'],bati:[14,46,'Kurumuş Ovalar'],bozkir:[50,84,'Yel Bozkırı']};
 function openMap12(){const here=Z&&Z.world?(Z.dir10||'bozkir'):Z===TOWN?'kale':'mahzen';const b=P.base11&&P.base11.k;
- modal(`<div class="rcw wm12"><small>DÜNYA HARİTASI</small><div class="wmi12"><img src="${IC12.u}worldmap.webp" alt="">
+ modal(`<div class="rcw wm12"><small>DÜNYA HARİTASI</small><div class="wmi12"><img src="${GORSEL744.yol(IC12.u+'worldmap.webp')}" alt=""><svg class="duzelt90" viewBox="0 0 160 89" aria-hidden="true"><path stroke-width=".5" d="M31 21l9 5m0-6l-8 8M112 17c6-3 13-1 13 4s-9 7-14 4-3-7 3-9M48 66c8 3 15 2 22-3m-3-2l3 2-1 4M121 63l11 1m-10 2l10 1M80 49c1 6 0 11-1 17m-2-3l2 3 3-3"/></svg>
  <button class="wmp12 kale${here==='kale'?' on':''}" style="left:50%;top:47%" data-wm="kale"><span>Kül Kalesi</span></button>
  ${Object.keys(WM12).map(k=>{const[x,y,n]=WM12[k];return`<button class="wmp12${here===k?' on':''}" style="left:${x}%;top:${y}%" data-wm="${k}"><span>${n}${b===k?' · ⌂ üssün':''}</span></button>`;}).join('')}</div>
  <p style="font-size:12px;opacity:.8">${Z===TOWN?'Bir bölgeye dokun: oraya yola çık.':'Yolculuk yalnız Kül Kalesi\'nden. Konumun parlıyor.'}</p><button class="btn" data-wmx>Kapat</button></div>`,o=>{

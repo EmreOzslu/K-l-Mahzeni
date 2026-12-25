@@ -1,16 +1,16 @@
 /* ================= RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi =================
    Rekabet: her zindan katında Derinlik Puanı (DP) = mahzen derinliği × dünya kademesi çarpanı. Haftalık ve tüm zamanların en iyisi,
-   rütbe (Bakır → Kül Lordu), yeni rekorda afiş + ses + ışık halkası; haftalık arkadaş tablosu (Kül Kuyusu tablosuyla aynı MQTT yolu, ayrı konu).
+   rütbe (Bakır → Dip Lordu), yeni rekorda afiş + ses + ışık halkası; haftalık arkadaş tablosu (Kül Kuyusu tablosuyla aynı MQTT yolu, ayrı konu).
    Minimap üstünde saydam satır: "Kademe II · Bölge · Mahzen 7 · 140 DP".
    Geçit Taşı paneli: Geçit | Dünya Kademesi | Rekabet sekmeleri (Kademe Sunağı da çalışmaya devam eder).
    60 FPS: büyük ekranlarda (iPad, 4K PC) iç çözünürlük piksel bütçesiyle sınırlanır; tüm işler saniyede bir ya da olayla. */
-const RK17={mult:t=>1+t*.75,ranks:[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[3000,'Kül Lordu','#ff7040']],
+const RK17={mult:t=>1+t*.75,ranks:[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[3000,'Dip Lordu','#ff7040']],
  pix:{high:3.7e6,mid:1.6e6,low:1.0e6},lbMs:60000};
 PERSIST.push('dp17');
 function dpX17(){if(!P)return null;const w='w'+weekNo();P.dp17=P.dp17||{w,best:0,all:0,f:0,t:0};if(P.dp17.w!==w){P.dp17.w=w;P.dp17.best=0;delete P.dp17.wf;delete P.dp17.wt;}return P.dp17;}
 function dpOf17(z){if(!z||z.kind!=='dungeon'||!z.floor)return 0;return Math.round(z.floor*RK17.mult(P.tier||0)*10);}
 function rank17(s){let r=RK17.ranks[0];for(const x of RK17.ranks)if(s>=x[0])r=x;return r;}
-function mahzen17(z,sh){if(!z)return'';if(z.kind==='town')return'Kül Kalesi';if(z.kind!=='dungeon')return z.name||'';const a=!sh&&ACTS&&ACTS[z.act]?ACTS[z.act].n:'';return `${a?a+' · ':''}Mahzen ${((z.floor-1)%50)+1}`;}
+function mahzen17(z,sh){if(!z)return'';if(z.kind==='town')return'Kül Kalesi';if(z.kind!=='dungeon'||z.an)return z.name||'';/* z.an: 1103'ün anlatılan gecesi */const a=!sh&&ACTS&&ACTS[z.act]?ACTS[z.act].n:'';return `${a?a+' · ':''}Mahzen ${((z.floor-1)%50)+1}`;}
 function tierN17(){try{return (TIERS[P.tier||0].n||'').split('·')[0].trim();}catch(e){return'';}}
 /* yeni kat → puan, rekor */
 const DP17={lb:0};

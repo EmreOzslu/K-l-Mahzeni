@@ -36,7 +36,7 @@
   m.position.set(x,.15,z);m.rotation.y=(x*.71+z*.36)%tau458;
   function step(o,t){const spread=.24+.76*(1-(1-Math.min(1,t*1.8))**2);
    o.scale.set(r*spread,.68+Math.sin(Math.PI*t)*.25,r*spread);
-   o.material.opacity=(LOW?.32:.48)*Math.min(1,.54+t*6)*(1-t)**1.3;}
+   o.material.opacity=(LOW?.32:.48)*(typeof ALAN03==='undefined'?.7:ALAN03)/* 1075 */*Math.min(1,.54+t*6)*(1-t)**1.3;}
   step(m,0);addFx(m,.32,step);return old;
  };
  const oldHit458=dealHit;

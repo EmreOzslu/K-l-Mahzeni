@@ -31,9 +31,9 @@ with sync_playwright() as w,w.chromium.launch(**opt) as b:
    if phone:g.tap()
    else:g.click()
    assert g.get_attribute('aria-pressed')=='true'
-   assert panel.locator('[data-set="q:auto"]').count()==1
+   assert panel.locator('[data-fps1112]').count()==2 and panel.locator('[data-set^="q:"],[data-hz],[data-net132]').count()==0
    g.focus();p.keyboard.press('ArrowRight')
-   assert ev("document.activeElement.dataset.st==='ses'&&ST15.tab==='ses'")
+   assert ev("document.activeElement.dataset.st==='ses'&&ST15.tab==='ses'"),ev("JSON.stringify([document.activeElement.outerHTML.slice(0,120),ST15.tab,[...document.querySelectorAll('#pBody .tabs15 [data-st]')].map(e=>e.dataset.st)])")
    search=panel.locator('.sq26 input')
    search.fill('sarsıntı')
    toggle=panel.locator('[data-shk110]')

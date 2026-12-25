@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/kalici1105/ (1105a_iz, 1105b_kiraci, 1105c_katlar)

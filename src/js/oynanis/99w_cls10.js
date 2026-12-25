@@ -19,7 +19,7 @@ SA10('dn_cut',G.slash(-1,.9,.4,Math.PI*.35,1));SA10('dn_step',G.dash());SA10('dn
 function addSk10(L){const out=[];for(const d of L){const[k,n,lvl,el,a,ic,cost,cd,mult,tags,p,anim,dsc,x]=d;SKILLS[k]=Object.assign({n,lvl,el,a,ic,cost,mult,tags,p,anim,d:dsc},cd?{cd}:{},x||{});out.push(k);}return out;}
 const MZ10=addSk10([
  ['m_durtus','Delici Dürtüş',1,'phys','line','line',0,0,1.05,['attack','melee'],{len:4.2,w:1.2},'sp_thrust','Mızrağı ileri savurup hattaki her şeyi deler. Odak üretir.',{gen:7}],
- ['m_supurge','Kül Süpürgesi',1,'fire','arc','arc',12,0,1.4,['attack','melee','area'],{r:3.2,arc:3.6},'sp_sweep','Mızrağı geniş bir yayda süpürür, tutuşturur.',{ign:.25}],
+ ['m_supurge','Kıyı Süpürgesi',1,'fire','arc','arc',12,0,1.4,['attack','melee','area'],{r:3.2,arc:3.6},'sp_sweep','Mızrağı geniş bir yayda süpürür, tutuşturur.',{ign:.25}],
  ['m_firlat','Mızrak Fırlatışı',2,'phys','proj','spear',10,0,1.6,['attack','projectile'],{kind:'arrowbig',spd:26,n:1,life:.8,pierce:3},'sp_throw','Mızrağını fırlatır; üç düşmanı deler.'],
  ['m_sicrama','Kartal Sıçrayışı',3,'phys','leap','leap',16,5,1.9,['attack','melee','area'],{range:8,r:2.8},'sp_vault','Mızrağa dayanıp sıçrar, ucu yere saplayarak iner.',{stun:1.2}],
  ['m_kasirga','Mızrak Kasırgası',4,'phys','whirl','whirl',20,6,.55,['attack','melee','area'],{dur:2,r:2.9},'sp_spin','Mızrağı başının üstünde çevirerek ilerler.'],
@@ -63,7 +63,7 @@ const rbase=BASES.weapon.filter(b=>b.cls==='rahibe'),bbase=BASES.weapon.filter(b
 const SPN=['Kül Mızrağı','Uzun Kargı','Ejder Mızrağı','Yaban Zıpkını','Falanks Kargısı','Kızıl Gönder'];rbase.forEach((b,i)=>{b.m='spear';b.n=SPN[i%SPN.length]+(i>=SPN.length?' '+(i+1):'');});
 const FLN=['Zincirli Gürz','Pas Topuzu','Kanca Gürzü','Demir Salkım','Bekçi Topuzu','Kafes Gürzü'];bbase.forEach((b,i)=>{b.m='flail';b.n=FLN[i%FLN.length]+(i>=FLN.length?' '+(i+1):'');});
 BASES.weapon.push({n:'Hilal Bıçakları',m:'blades',cls:'dansci',imp:{physFlat:[3,6],aspd:[6,6]}},{n:'Ay Kanatları',m:'blades',cls:'dansci',imp:{physFlat:[4,8],crit:[5,5]}},{n:'Gümüş Yansımalar',m:'blades',cls:'dansci',imp:{physFlat:[5,9],aspd:[8,8]}},{n:'Tutulma Çiftesi',m:'blades',cls:'dansci',imp:{physFlat:[7,12],crit:[8,8]}});
-Object.assign(CLASSES.rahibe,{n:'Kül Mızrakçısı',res:'Odak',rc:'#ff9a40',d:'Uzun mızraklı savaş ustası. Deler, süpürür, sıçrar; uzaktan fırlatır, falanks gibi hücum eder.',
+Object.assign(CLASSES.rahibe,{n:'Kıyı Mızrakçısı',res:'Odak',rc:'#ff9a40',d:'Uzun mızraklı savaş ustası. Deler, süpürür, sıçrar; uzaktan fırlatır, falanks gibi hücum eder.',
  look:{col:0x5a3a22,skin:0xc89a78,cloak:0x8a2a14,pads:0xa08a5a,helm:0x8a7a5a},wpn:['spear'],start:rbase[0]&&rbase[0].n,base:{life:20,armor:15,eva:10},rage:0,tree:0,sk:MZ10.slice(),load:[MZ10[0],MZ10[1],null,null,null],stars:{dmg:4,def:3,spd:4,diff:2}});
 Object.assign(CLASSES.bekci,{d:'Dev zincirli gürzüyle düşmanları çeker, savurur, yere çakar; zincirden duvar ve kafes örer.',wpn:['flail'],start:bbase[0]&&bbase[0].n,sk:ZB10.slice(),load:[ZB10[0],ZB10[1],null,null,null]});
 CLASSES.dansci={n:'Ayna Dansçısı',res:'Ritim',rc:'#bfe8ff',d:'Çift hilal bıçaklı, gümüş maskeli bir dansçı. Yansımalar bırakarak ışınlanır, bıçak dansıyla akar, ay ışığını bükerek savaşır.',

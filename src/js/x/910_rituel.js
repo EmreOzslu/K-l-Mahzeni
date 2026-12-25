@@ -28,7 +28,7 @@ gl_FragColor=vec4(vec3(1.,.36,.12)*v,1.);}`});
  function lit(A,k){const f=A.it.g.userData.fls||[];for(let i=0;i<f.length;i++)f[i].visible=i<k;
   while(A.lights<k&&A.lights<4){const a=A.lights*Math.PI/2+Math.PI/4;A.z.lights.push({x:A.x+Math.cos(a)*3.2,y:1.4,z:A.y+Math.sin(a)*3.2,c:0xff6a2a,i:1.3,r:5,fl:1});A.lights++;}}
  function reward(A){const T=typeof T16==='function'?T16:(a,b)=>a,x=A.x,y=A.y,z=A.z;const gold=Math.round(60*Math.pow(1.075,z.alvl||1));
-  modal(`<div class="rcw rit910"><small>${T('KÜL RİTÜELİ TAMAM','ASH RITUAL COMPLETE')}</small><h3>${T('Haracını seç','Choose your tribute')}</h3><div class="xpc">
+  modal(`<div class="rcw rit910"><small>${T('KUYU RİTÜELİ TAMAM','WELL RITUAL COMPLETE')}</small><h3>${T('Haracını seç','Choose your tribute')}</h3><div class="xpc">
 <button class="btn" data-r910="0"><b>${T('Kader','Fate')}</b><small>${T('Bir efsanevi eşya','One legendary item')}</small></button>
 <button class="btn" data-r910="1"><b>${T('Hazine','Treasure')}</b><small>${T(gold+' altın',gold+' gold')}</small></button>
 <button class="btn" data-r910="2"><b>${T('Lütuf','Boon')}</b><small>${T('Bu kat boyunca +%30 hasar, +%15 hız','This floor: +30% damage, +15% speed')}</small></button></div></div>`,
@@ -37,16 +37,16 @@ gl_FragColor=vec4(vec3(1.,.36,.12)*v,1.);}`});
    else if(k===1){P.gold+=gold;for(let i=0;i<5;i++)after(.08*i,()=>{try{fireBurst(x+R(-1,1),.4,y+R(-1,1),.5);}catch(_){}});msg(`+${gold} ${T('altın','gold')}`);try{sfx('gold');}catch(_){}}
    else{z.rit910=1;buffOn('rit910',9999);bigMsg(T('RİTÜEL LÜTFU','RITUAL BOON'),'#ff7a3a');}
    try{sfx('myth');}catch(_){}}));}
- function start(it,z){if(S.a||guestNet())return;it.used=true;it.label=(typeof T16==='function'?T16('Kül Sunağı · ritüel sürüyor','Ash Altar · ritual active'):'Kül Sunağı · ritüel sürüyor');
+ function start(it,z){if(S.a||guestNet())return;it.used=true;it.label=(typeof T16==='function'?T16('Kuyu Sunağı · ritüel sürüyor','Well Altar · ritual active'):'Kuyu Sunağı · ritüel sürüyor');
   S.a={it,z,x:it.x,y:it.z,w:0,e:[],t:1.2,lights:0,st:'bek'};lit(S.a,1);try{sfx('bell');}catch(e){}}
  function fail(A,why){S.a=null;S.U.on.value=0;const T=typeof T16==='function'?T16:(a,b)=>a;banner(T('Ritüel bozuldu','Ritual broken'),why);for(const e of A.e)if(!e.dead)e.rit910=0;}
  function place(z){if(!z||z.kind!=='dungeon'||z.boss||guestNet())return;let p=null;for(let i=0;i<16&&!p;i++){const q=rndSpot(z);if(q&&(typeof blocked!=='function'||!blocked(q.x,q.z,2.5))&&!(z.inter||[]).some(i=>Math.hypot(i.x-q.x,i.z-q.z)<7))p=q;}if(!p)return;
-  const T=typeof T16==='function'?T16:(a,b)=>a;const it=inter(z,p.x,p.z,'rit910',T('Kül Sunağı · ritüeli başlat','Ash Altar · begin the ritual'),0xff6a2a,function(){start(this,z);},build);}
+  const T=typeof T16==='function'?T16:(a,b)=>a;const it=inter(z,p.x,p.z,'rit910',T('Kuyu Sunağı · ritüeli başlat','Well Altar · begin the ritual'),0xff6a2a,function(){start(this,z);},build);}
  if(!off){if(typeof FEV!=='undefined')FEV.rituel910=function(z){if(Math.random()<.7)place(z);};
   XSTAT.push(add=>{if(BUFF.rit910>0&&Z&&Z.rit910){add('allMore',30);add('move',15);}});
   XTICK.push(dt=>{try{S.U.T.value=(S.U.T.value+dt)%1000;const A=S.a;if(!A)return;if(Z!==A.z){S.a=null;S.U.on.value=0;return;}
    S.U.on.value=Math.min(1,S.U.on.value+dt);if(P.dead)return fail(A,'');if(Math.hypot(P.x-A.x,P.z-A.y)>18)return fail(A,typeof T16==='function'?T16('Sunaktan uzaklaştın','You left the altar'):'');
    if(A.st==='bek'){A.t-=dt;if(A.t<=0){A.st='dov';wave(A);lit(A,A.w+2);}return;}
-   if(A.e.every(e=>e.dead||e.gone)){A.w++;if(A.w>=3){S.a=null;lit(A,4);A.it.label=typeof T16==='function'?T16('Kül Sunağı · tamamlandı','Ash Altar · complete'):'';reward(A);return;}A.st='bek';A.t=2.2;}}catch(e){if(++S.err<3)console.warn('rit910',e);}});}
+   if(A.e.every(e=>e.dead||e.gone)){A.w++;if(A.w>=3){S.a=null;lit(A,4);A.it.label=typeof T16==='function'?T16('Kuyu Sunağı · tamamlandı','Well Altar · complete'):'';reward(A);return;}A.st='bek';A.t=2.2;}}catch(e){if(++S.err<3)console.warn('rit910',e);}});}
  return {S,place,start,reward,lit};
 })();

@@ -10,5 +10,5 @@ Emre 25 özgün önerinin hepsini istedi. Beş dal: dövüş 1–7 (930–939), 
 | 979 | Yenilikler notu | Sürüm rozeti |
 
 **Kapatma** `?c970=0`, `?c971=0`, `?c972=0`. **Kayıt** `guc970`, `bag971`; eski kayıt etkilenmez. Üçü de ortak oyunda kapalıdır.
-**Sınama** `node tools/tests/ozgun25_patron.cjs` (dört bölüm aynı anda), ekran: `.github/workflows/ozgun25.yml`.
+**Sınama** `node tools/tests/ozgun25_patron.cjs` (dört bölüm aynı anda), ekran: `.github/workflows/ozgun25.yml` (dal bitti, iş akışı kaldırıldı; gerekirse git geçmişinde).
 **692** 972 için akan şehir: `z.kay972` sütun sayısı, `UCURUM692.U.kx` kayma. Başka katlarda davranış aynı.

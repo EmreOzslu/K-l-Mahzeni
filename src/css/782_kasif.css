@@ -31,7 +31,7 @@ html body #map114:not(.cart854) .atlas782 button{
 }
 #map114:not(.cart854) .atlas782 button[hidden]{display:none!important}
 html body #map114:not(.cart854) .atlas782 nav button{display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;border:0;border-bottom:1px solid #554633;background:#13151580}
-html body #map114:not(.cart854) .atlas782 button[aria-pressed=true]{color:#baf3df;border-color:#65988a;background:#203b36}
+html body #map114:not(.cart854) .atlas782 button[aria-pressed=true]{color:#f0d9ae;border-color:#8f7b58;background:#203b36}
 html body #map114:not(.cart854) .atlas782 button.go782{color:#201813;background:linear-gradient(#f3d59b,#c69861);font-weight:bold}
 html body #map114:not(.cart854) .atlas782 button:disabled{opacity:.46;cursor:default}
 html body #map114:not(.cart854) .atlas782 button:is(:focus-visible,:hover):enabled{outline:1px solid #ffd58c;outline-offset:-2px}
@@ -50,8 +50,8 @@ html body #map114:not(.cart854) .atlas782 .tools782 button{font-size:13px;paddin
 #map114:not(.cart854) .scroll782 article section{padding:9px 7px;border-bottom:1px solid #514332;background:#151514}
 #map114:not(.cart854) .scroll782 article b{font-size:15px;color:#edd6ab}
 #map114:not(.cart854) .scroll782 article small{display:block;margin-top:3px;font:14px/1.35 system-ui,sans-serif;color:#c6bcac}
-#map114:not(.cart854) .scroll782 article .won782{background:linear-gradient(100deg,#24423c,#19211d);border-left:2px solid #8be2c4}
-#map114:not(.cart854) .scroll782 article .won782 b{color:#acf4dc}
+#map114:not(.cart854) .scroll782 article .won782{background:linear-gradient(100deg,#3a3022,#1c1914);border-left:2px solid #c9a468}
+#map114:not(.cart854) .scroll782 article .won782 b{color:#f0d9ae}
 
 /* Filtreli Haritacı kendi düzenini ve rota onayını kullanır. */
 #map114.cart854 .atlas782 :is(.side782,.go782,.del782){display:none!important}

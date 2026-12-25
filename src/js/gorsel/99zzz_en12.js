@@ -4,7 +4,7 @@ const EN12=[
  /*  anahtar     ad                      taban        bölge port  renk      göz       element  hp  dmg  özellik */
  ['ghoul12',   'Kapüşonlu Leşçi',     'ghoul',     0, 0, 0x4a4238,0xffb040,'phys', 1.0,1.0,'leech'],
  ['bloat12',   'Şişkin Bataklık',     'bomber',    1, 1, 0x5a7044,0xc8ff6a,'phys', 1.3,1.1,'poison'],
- ['serpent12', 'Kül Yılanı',          'eel',       3, 2, 0x5a5650,0xffd040,'phys', 1.2,1.1,'quick'],
+ ['serpent12', 'Kanal Yılanı',          'eel',       3, 2, 0x5a5650,0xffd040,'phys', 1.2,1.1,'quick'],
  ['glass12',   'Cam Hayalet',         'wraith',    4, 3, 0x6adcd8,0x9ffcff,'cold', 1.0,1.2,'mirror'],
  ['helmskel12','Miğferli İskelet',    'archer',    0, 4, 0x8a7a60,0x7fd0ff,'phys', 1.2,1.0,'armored'],
  ['lavahound12','Lav Tazısı',         'hound',     3, 5, 0x3a2620,0xff7a20,'fire', 1.1,1.2,'burn'],

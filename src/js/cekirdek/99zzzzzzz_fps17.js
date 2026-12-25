@@ -32,11 +32,25 @@ function flat17i(g0,M){const A=g0.attributes,P=A.position,N=A.normal,U=A.uv&&A.u
  const I=g0.index;let ix;if(I){ix=new Uint32Array(I.count);for(let i=0;i<I.count;i++)ix[i]=I.getX(i);}else{ix=new Uint32Array(c);for(let i=0;i<c;i++)ix[i]=i;}
  /* negatif ölçek (ayna) üçgen yönünü çevirir: dönüştürülmüş indekssiz kopyada applyMatrix4 bunu düzeltmiyordu, burada da aynı (davranış korunur) */
  return {p,n,u,ix,c,col};}
-function geo17(L,bi,inv){/* L: parçalar; bi: parça→kemik sırası; inv: kök tersi. Kök-yerel, kemik indeksli tek İNDEKSLİ geometri */
- const M=FPS17.M||(FPS17.M=new THREE.Matrix4());let n=0,ni=0;const parts=L.map(m=>{M.multiplyMatrices(inv,m.matrixWorld);const g=flat17i(m.geometry,M);n+=g.c;ni+=g.ix.length;return g;});
- const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4),IX=n>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,oi=0;
- const CL=parts[0]&&parts[0].col?new Float32Array(n*3):null;
- parts.forEach((g,k)=>{const c=g.c;pos.set(g.p,o*3);nor.set(g.n,o*3);uv.set(g.u,o*2);if(CL&&g.col)CL.set(g.col,o*3);const b=bi[k];for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}for(let i=0;i<g.ix.length;i++)IX[oi+i]=g.ix[i]+o;o+=c;oi+=g.ix.length;});
+function geo17(L,bi,inv){/* one final indexed allocation; no per-part transformed arrays or copy pass */
+ const M=FPS17.M||(FPS17.M=new THREE.Matrix4()),NM=FPS17.NM||(FPS17.NM=new THREE.Matrix3());let n=0,ni=0;
+ for(const m of L){const g=m.geometry,c=g.attributes.position.count;n+=c;ni+=g.index?g.index.count:c;}
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4),IX=n>65535?new Uint32Array(ni):new Uint16Array(ni);
+ const first=L[0]?.geometry.attributes.color,CL=first&&first.itemSize===3?new Float32Array(n*3):null;let o=0,oi=0;
+ // Normalized/interleaved GLB attributes must use Three's accessors; the
+ // common unnormalized BufferAttribute can read the exact same native values.
+ const raw=a=>a&&!a.normalized&&!a.isInterleavedBufferAttribute&&!a.isGLBufferAttribute?a.array:null;
+ for(let k=0;k<L.length;k++){const m=L[k],g=m.geometry,A=g.attributes,P=A.position,N=A.normal,U=A.uv&&A.uv.itemSize===2?A.uv:null,C=A.color&&A.color.itemSize===3?A.color:null,c=P.count,b=bi[k];
+  M.multiplyMatrices(inv,m.matrixWorld);const e=M.elements;NM.getNormalMatrix(M);const q=NM.elements,pa=P.itemSize===3?raw(P):null,na=N.itemSize===3?raw(N):null,ua=raw(U),ca=raw(C);
+  for(let i=0;i<c;i++){const j=i*3,d=(o+i)*3,v=i*2,w=(o+i)*2,sk=(o+i)*4;
+   const x=pa?pa[j]:P.getX(i),y=pa?pa[j+1]:P.getY(i),z=pa?pa[j+2]:P.getZ(i);
+   pos[d]=e[0]*x+e[4]*y+e[8]*z+e[12];pos[d+1]=e[1]*x+e[5]*y+e[9]*z+e[13];pos[d+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+   const a=na?na[j]:N.getX(i),bb=na?na[j+1]:N.getY(i),dd=na?na[j+2]:N.getZ(i);
+   let X=q[0]*a+q[3]*bb+q[6]*dd,Y=q[1]*a+q[4]*bb+q[7]*dd,Z=q[2]*a+q[5]*bb+q[8]*dd;const l=Math.hypot(X,Y,Z)||1;nor[d]=X/l;nor[d+1]=Y/l;nor[d+2]=Z/l;
+   if(U){uv[w]=ua?ua[v]:U.getX(i);uv[w+1]=ua?ua[v+1]:U.getY(i);}if(CL&&C){CL[d]=ca?ca[j]:C.getX(i);CL[d+1]=ca?ca[j+1]:C.getY(i);CL[d+2]=ca?ca[j+2]:C.getZ(i);}si[sk]=b;sw[sk]=1;
+  }
+  const I=g.index,ia=I?.itemSize===1?raw(I):null;if(I)for(let i=0;i<I.count;i++)IX[oi++]=(ia?ia[i]:I.getX(i))+o;else for(let i=0;i<c;i++)IX[oi++]=i+o;o+=c;
+ }
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));if(CL)G.setAttribute('color',new THREE.BufferAttribute(CL,3));
  G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));G.setIndex(new THREE.BufferAttribute(IX,1));G.computeBoundingSphere();
  const s=G.boundingSphere;s.radius=s.radius*1.3+.3;return G;}
@@ -131,13 +145,25 @@ function warm17(){try{if(!renderer||!scene||!camera)return;lights17();const hid=
    her kare görünür çubukların dünya matrisi geometri+malzeme başına bir InstancedMesh'e kopyalanır (kare başına new yok) ---- */
 const BAR17={P:new Map(),A:[]};
 function barPool17(g,m,ro,need){/* ro: mutlak renderOrder */const k=g.uuid+'|'+m.uuid;let im=BAR17.P.get(k);if(im&&im.instanceMatrix.count>=need)return im;const cap=Math.max(64,need*2);
- if(im){scene.remove(im);im.dispose();BAR17.A.splice(BAR17.A.indexOf(im),1);}
- im=new THREE.InstancedMesh(g,m,cap);im.count=0;im.frustumCulled=false;im.renderOrder=ro;im.userData.bar17=1;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);BAR17.P.set(k,im);BAR17.A.push(im);scene.add(im);return im;}
+ const old=im,used=old?old.count:0;
+ if(old){scene.remove(old);old.dispose();BAR17.A.splice(BAR17.A.indexOf(old),1);}
+ im=new THREE.InstancedMesh(g,m,cap);im.count=used;im.frustumCulled=false;im.renderOrder=ro;im.userData.bar17=1;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ // Growing a pool during a crowded frame must retain the already-written instances.
+ if(used)im.instanceMatrix.array.set(old.instanceMatrix.array.subarray(0,used*16));
+ BAR17.P.set(k,im);BAR17.A.push(im);scene.add(im);return im;}
 function bars17(){const A=BAR17.A;for(let i=0;i<A.length;i++)A[i].count=0;if(!Z||!Z.enemies)return;
+ const O=THREE.Object3D.prototype,IM=THREE.InstancedMesh.prototype;
  for(const e of Z.enemies){const rg=e.rig;if(!rg)continue;let bl=rg.blob17;if(bl===undefined){bl=rg.blob17=rg.root.children.find(c=>c.isMesh&&c.material===blobMat)||null;if(bl){bl.layers.set(FPS17.L);barPool17(bl.geometry,bl.material,bl.renderOrder,1);}}
-  if(bl&&bl.visible&&rg.root.visible&&rg.root.parent===Z.group&&!e.dead){rg.root.updateWorldMatrix(true,false);bl.updateMatrixWorld();let im=BAR17.P.get(bl.geometry.uuid+'|'+bl.material.uuid);if(im.count>=im.instanceMatrix.count)im=barPool17(bl.geometry,bl.material,bl.renderOrder,im.count+1);im.setMatrixAt(im.count++,bl.matrixWorld);}
-  const b=e.bar;if(!b)continue;if(!b.userData.b17){b.userData.b17=1;let j=0;for(const c of b.children){j++;if(c.isMesh&&!BAR17.P.get(c.geometry.uuid+'|'+c.material.uuid))barPool17(c.geometry,c.material,900+j,1);}b.traverse(o=>{if(o.isMesh)o.layers.set(FPS17.L);});}
-  const R=e.rig.root;if(!b.visible||!R.visible||R.parent!==Z.group)continue;b.updateWorldMatrix(true,true);let j=0;
+  let rootFresh=false;
+  if(bl&&bl.visible&&rg.root.visible&&rg.root.parent===Z.group&&!e.dead){const R=rg.root;R.updateWorldMatrix(true,false);bl.updateMatrixWorld();let im=BAR17.P.get(bl.geometry.uuid+'|'+bl.material.uuid);
+   if(!im||im.count>=im.instanceMatrix.count)im=barPool17(bl.geometry,bl.material,bl.renderOrder,im?im.count+1:1);
+   else rootFresh=bl.parent===R&&!bl.children.length&&bl.updateMatrixWorld===O.updateMatrixWorld&&R.updateWorldMatrix===O.updateWorldMatrix&&im.setMatrixAt===IM.setMatrixAt;
+   im.setMatrixAt(im.count++,bl.matrixWorld);}
+  const b=e.bar;if(!b)continue;if(!b.userData.b17){rootFresh=false;b.userData.b17=1;let j=0;for(const c of b.children){j++;if(c.isMesh&&!BAR17.P.get(c.geometry.uuid+'|'+c.material.uuid))barPool17(c.geometry,c.material,900+j,1);}b.traverse(o=>{if(o.isMesh)o.layers.set(FPS17.L);});}
+  const R=e.rig.root;if(!b.visible||!R.visible||R.parent!==Z.group)continue;
+  // A native, direct sibling blob has just updated this root and its ancestors.
+  // Custom methods, reparented groups and pool growth keep the full native path.
+  b.updateWorldMatrix(!(rootFresh&&b.parent===R&&b.updateWorldMatrix===O.updateWorldMatrix),true);let j=0;
   for(const c of b.children){j++;if(!c.isMesh||!c.visible)continue;let im=BAR17.P.get(c.geometry.uuid+'|'+c.material.uuid);if(!im||im.count>=im.instanceMatrix.count)im=barPool17(c.geometry,c.material,900+j,im?im.count+1:1);im.setMatrixAt(im.count++,c.matrixWorld);}}
  for(let i=0;i<A.length;i++){const im=A[i];im.visible=im.count>0;if(im.count)im.instanceMatrix.needsUpdate=true;}}
 {const _rn=render;render=function(){try{bars17();}catch(e){}return _rn.apply(this,arguments);};}
@@ -166,10 +192,31 @@ function decKey17(m){
 }
 function decOk17(m,root){const t=m.material;if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||!t||Array.isArray(t)||t.transparent||t.vertexColors||t.aoMap||t.lightMap||t.envMap||m.morphTargetInfluences||m.userData.dyn17||m.userData.own)return false;
  const a=m.geometry&&m.geometry.attributes;if(!a||!a.position||!a.normal||a.position.itemSize!==3)return false;let p=m;while(p&&p!==root){if(!p.visible)return false;p=p.parent;}return p===root;}
-function decBuild17(c){/* c: {L:[src], mesh, root} → geometriyi kur */const inv=DEC17.M.copy(c.root.matrixWorld).invert();const M=new THREE.Matrix4();let n=0;
- const parts=c.L.map(s=>{const g=flat17(s.m.geometry);M.multiplyMatrices(inv,s.m.matrixWorld);g.applyMatrix4(M);n+=g.attributes.position.count;return g;});
+/* Flatten native Float32 decor directly into the final arrays. Indexed
+   parts transform each shared vertex once, retaining the old Float32
+   rounding, exact triangle order and Three's native normal transform. */
+function decCopy17(g,M,pos,nor,uv,o,V,NM){
+ const A=g.attributes,P=A.position,N=A.normal,U=A.uv,I=g.index,k=I?I.count:P.count;
+ const raw=(a,w)=>a&&a.itemSize===w&&a.array instanceof Float32Array&&!a.normalized&&!a.isInterleavedBufferAttribute&&a.getX===THREE.BufferAttribute.prototype.getX&&a.getY===THREE.BufferAttribute.prototype.getY&&(w<3||a.getZ===THREE.BufferAttribute.prototype.getZ);
+ if(!raw(P,3)||!raw(N,3)||P.count!==N.count||(U&&(!raw(U,2)||U.count!==P.count))||
+    (I&&(I.normalized||I.itemSize!==1||I.getX!==THREE.BufferAttribute.prototype.getX||!(I.array instanceof Uint16Array||I.array instanceof Uint32Array||I.array instanceof Uint8Array)))){
+  const x=flat17(g);x.applyMatrix4(M);pos.set(x.attributes.position.array,o*3);nor.set(x.attributes.normal.array,o*3);
+  if(x.attributes.uv&&x.attributes.uv.itemSize===2)uv.set(x.attributes.uv.array,o*2);x.dispose();return k;}
+ NM.getNormalMatrix(M);const pa=P.array,na=N.array,ua=U&&U.array,ia=I&&I.array;
+ if(I&&I.count>P.count*1.25){
+  const pp=new Float32Array(pa.length),nn=new Float32Array(na.length);
+  for(let j=0;j<pa.length;j+=3){V.fromArray(pa,j).applyMatrix4(M).toArray(pp,j);V.fromArray(na,j).applyNormalMatrix(NM).toArray(nn,j);}
+  for(let i=0;i<k;i++){const j=ia[i]*3,d=(o+i)*3;pos[d]=pp[j];pos[d+1]=pp[j+1];pos[d+2]=pp[j+2];nor[d]=nn[j];nor[d+1]=nn[j+1];nor[d+2]=nn[j+2];
+   if(ua){uv[(o+i)*2]=ua[ia[i]*2];uv[(o+i)*2+1]=ua[ia[i]*2+1];}}
+ }else for(let i=0;i<k;i++){const j=I?ia[i]:i,d=(o+i)*3;
+  V.fromArray(pa,j*3).applyMatrix4(M).toArray(pos,d);V.fromArray(na,j*3).applyNormalMatrix(NM).toArray(nor,d);
+  if(ua){uv[(o+i)*2]=ua[j*2];uv[(o+i)*2+1]=ua[j*2+1];}}
+ return k;
+}
+function decBuild17(c){/* c: {L:[src], mesh, root} → geometriyi kur */const inv=DEC17.M.copy(c.root.matrixWorld).invert();const M=new THREE.Matrix4(),V=new THREE.Vector3(),NM=new THREE.Matrix3();let n=0;
+ for(const s of c.L){const g=s.m.geometry;n+=g.index?g.index.count:g.attributes.position.count;}
  const vc=decKey17(c.L[0].m.material).indexOf('|vc|')>0;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),col=vc?new Float32Array(n*3):null;let o=0;
- parts.forEach((g,j)=>{const A=g.attributes,k=A.position.count;pos.set(A.position.array,o*3);nor.set(A.normal.array,o*3);if(A.uv&&A.uv.itemSize===2)uv.set(A.uv.array,o*2);if(col){const C=c.L[j].m.material.color;for(let i=o;i<o+k;i++){col[i*3]=C.r;col[i*3+1]=C.g;col[i*3+2]=C.b;}}o+=k;g.dispose();});
+ for(const s of c.L){M.multiplyMatrices(inv,s.m.matrixWorld);const k=decCopy17(s.m.geometry,M,pos,nor,uv,o,V,NM);if(col){const C=s.m.material.color;for(let i=o;i<o+k;i++){col[i*3]=C.r;col[i*3+1]=C.g;col[i*3+2]=C.b;}}o+=k;}
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));if(col)G.setAttribute('color',new THREE.BufferAttribute(col,3));G.computeBoundingSphere();
  if(c.mesh){c.mesh.geometry.dispose();c.mesh.geometry=G;}else{const m0=c.L[0].m;c.mesh=new THREE.Mesh(G,vc?decMat17(m0.material):m0.material);c.mesh.castShadow=m0.castShadow;c.mesh.receiveShadow=m0.receiveShadow;c.mesh.renderOrder=m0.renderOrder;c.mesh.userData.dec17=1;c.mesh.matrixAutoUpdate=false;c.root.add(c.mesh);c.mesh.updateMatrix();}}
 const DMAT17=new Map();function decMat17(m){const k=decKey17(m);let x=DMAT17.get(k);if(!x){x=m.clone();x.color.setRGB(1,1,1);x.vertexColors=true;x.userData={dec17:1};DMAT17.set(k,x);}return x;}

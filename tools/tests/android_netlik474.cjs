@@ -8,7 +8,7 @@ const net=read('132_netlik.js').split('/* 31_net:')[0];
 const own=read('474_android_netlik.js');
 function setup({android=true,low=false,safe=false,tv=false,prefs={},w=851,h=393,dpr=3}={}){
  let now=0,intervals=[],updates=[];
- const c=vm.createContext({ANDROID296:android,TV10:tv,LOW:low,renderSafe03:safe,SET:{...prefs},document:{hidden:false,addEventListener(){}},navigator:{webdriver:true},location:{search:''},renderer:{debug:{}},FGOV:{lv:0,grace:0,ema:16.7},GFX69:{lost:false},MODE:'play',innerWidth:w,innerHeight:h,devicePixelRatio:dpr,performance:{now:()=>now},setInterval:f=>intervals.push(f),dprBase10:()=>2,on138:()=>true,netOn31:()=>true,loop(){},fgApply(){updates.push([c.dprBase10(),c.on138()]);}});
+ const c=vm.createContext({ANDROID296:android,TV10:tv,LOW:low,renderSafe03:safe,SET:{...prefs},document:{hidden:false,addEventListener(){}},navigator:{webdriver:true},location:{search:''},renderer:{debug:{}},FGOV:{lv:0,grace:0,ema:16.7},GFX69:{lost:false},MODE:'play',innerWidth:w,innerHeight:h,devicePixelRatio:dpr,performance:{now:()=>now},setInterval:f=>intervals.push(f),queueQuality69:()=>c.fgApply(),dprBase10:()=>2,on138:()=>true,netOn31:()=>true,loop(){},fgApply(){updates.push([c.dprBase10(),c.on138()]);}});
  const ev=s=>vm.runInContext(s,c);
  ev(net+refresh+own);
  return {c,ev,updates,refresh(hz){for(let i=1;i<=91;i++)c.loop(i*1000/hz);},tick(t,fps){now=t;c.FGOV.ema=1000/fps;for(const f of intervals)f();}};

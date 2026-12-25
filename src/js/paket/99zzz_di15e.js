@@ -15,7 +15,7 @@ function rg15(){if(RG15.a)return;const mk=(r0,r1,c,o)=>{const m=new THREE.Mesh(n
 const ULT15={v:0,on:0,glow:-1,t:0};
 function ultAdd15(x){if(ULT15.on>0||!P||P.dead)return;ULT15.v=Math.min(1,ULT15.v+x);}
 {const _us=useSkill;useSkill=function(i){const go=i===0&&ULT15.v>=1&&!(ULT15.on>0)&&P&&!P.dead&&Z&&Z.kind!=='town';
- const r=_us.apply(this,arguments);try{if(go&&r!==false){ULT15.on=DI15E.ult.dur;ULT15.v=0;try{sfx('b_seal');shake(.35);banner('Kül Öfkesi','8 saniye');}catch(e){}}if(r!==false&&ULT15.on>0&&P.busy>0)P.busy*=DI15E.ult.spd;if(r!==false&&P.load&&P.load[i]){const k=P.load[i];P.sku15=P.sku15||{};P.sku15[k]=(P.sku15[k]||0)+1;rankFx15(k);}}catch(e){}return r;};}
+ const r=_us.apply(this,arguments);try{if(go&&r!==false){ULT15.on=DI15E.ult.dur;ULT15.v=0;try{sfx('b_seal');shake(.35);banner('Ocak Öfkesi','8 saniye');}catch(e){}}if(r!==false&&ULT15.on>0&&P.busy>0)P.busy*=DI15E.ult.spd;if(r!==false&&P.load&&P.load[i]){const k=P.load[i];P.sku15=P.sku15||{};P.sku15[k]=(P.sku15[k]||0)+1;rankFx15(k);}}catch(e){}return r;};}
 XTICK.push(dt=>{if(!P)return;if(ULT15.on>0){ULT15.on-=dt;if(ULT15.on<=0){ULT15.on=0;}}
  rg15();const a=RG15.a,on=ULT15.on>0&&!P.dead&&MODE==='play';a.visible=on;if(on){a.position.set(P.x,.06,P.z);a.rotation.z+=dt*2;const s=1+.08*Math.sin(T*8);a.scale.set(s,s,s);a.material.opacity=Math.min(.5,ULT15.on*.5);}
  const f=RG15.f;if(RG15.ft>0){RG15.ft-=dt;const k=1-RG15.ft/.45;f.visible=true;f.position.set(P.x,.07,P.z);const s=(.8+k*1.6)*f.userData.sc;f.scale.set(s,s,s);f.material.opacity=.7*(1-k);if(RG15.ft<=0)f.visible=false;}

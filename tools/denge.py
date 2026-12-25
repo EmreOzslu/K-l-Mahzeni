@@ -14,11 +14,12 @@ V8-11 · --sim: sınıf × yükseliş build simülasyonu, kat eğrisi boyunca (1
   Pasif ağaç, destek taşları, mücevher ve efsanevi eşya simüle EDİLMEZ (hepsi için eşit: sıfır).
   Kullanım: python3 tools/denge.py --sim [--json] [--kapi]"""
 import asyncio, functools, http.server, socketserver, threading, os, sys, glob, json
+from lib import oyun
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
+s=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
 MEASURE=r"""(()=>{const out=[];const z=Z;const old=z.enemies.slice();
  const TRM={leech:1.12,burn:1.15,chill:1.08,curse:1.1,stagger:1.1,poison:1.12,summon:1.25,mirror:1.15,quick:1,armored:1};
  const ref={pk:{phys:100,fire:0,cold:0,light:0,chaos:0},crit:0,stun:0,key:null,sk:null,cosm:false};
@@ -37,13 +38,9 @@ async def main():
         b=await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0],args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
         pg=await (await b.new_context(viewport={'width':640,'height':400})).new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-        await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(4000)
-        ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
-        clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-        await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
-        await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
-        await ev("(()=>{enterFloor(5,91);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean)
+        ev=await oyun.gir(pg,f'http://127.0.0.1:{s.server_address[1]}/index.html',ciz=False)
+        await oyun.kat(pg,5,91)
+        await ev("(()=>{let x=12345;Math.random=()=>((x=(x*16807)%2147483647)/2147483647);return 1})()")   # tohumlu: aynı kod aynı sonucu verir
         rows=json.loads(await ev(MEASURE)); await b.close()
     if '--json' in sys.argv: print(json.dumps(rows,ensure_ascii=False,indent=1))
     bad=0
@@ -89,17 +86,10 @@ async def sim():
         b=await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0],args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
         pg=await (await b.new_context(viewport={'width':640,'height':400})).new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-        await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(4000)
-        ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
-        clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-        skip="(()=>{try{if(MODE==='ship176'&&typeof shipFinish176==='function')shipFinish176();}catch(e){}try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"
-        await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
-        await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean); await ev(skip); await pg.wait_for_timeout(2000); await ev(clean); await ev(skip)
+        ev=await oyun.gir(pg,f'http://127.0.0.1:{s.server_address[1]}/index.html',ciz=False)
         await ev("(()=>{ON.add('die',()=>0,9999,'denge-sim');return 1})()")
         for f in FL:
-            await ev(f"(()=>{{enterFloor({f},{f*31+5});return 1}})()"); await pg.wait_for_timeout(3000)
-            await pg.wait_for_function("()=>!(document.querySelector('#kmWellLoad297')?.getClientRects().length)",timeout=60000); await ev(clean)  # yükleme kartı (297) açıkken düşman vuruşu yok sayılır
+            await oyun.kat(pg,f,f*31+5)
             await ev("(()=>{for(const e of Z.enemies){e.aggro=0;}return 1})()")
             res.append(json.loads(await ev(f"({SIMF})({f})")))
         await b.close()

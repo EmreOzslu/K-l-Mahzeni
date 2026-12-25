@@ -227,7 +227,7 @@ const WELL626=(()=>{
  pad=v=>String(v).padStart(2,'0'),fmt=v=>N(v).toLocaleString(T('tr-TR','en-US'),{maximumFractionDigits:2}),
  glyph=(i)=>svg158(i,TIERS.length),
  names=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'],
- tierEN=['Story','Hard','Nightmare','Torment','Curse','Apocalypse','Ruin','Abyss','Ash Shadow','Blood Moon','Dead Star','Silent Bell','Bone Throne','Crimson Mist','Blind God','Void','Last Flame','Endless Winter','Rotten Crown','Burnt World','Black Sun','Soulfire','God’s Grave','Divine Punishment'],
+ tierEN=['Story','Hard','Nightmare','Torment','Curse','Apocalypse','Ruin','Abyss','Well Shadow','Blood Moon','Dead Star','Silent Bell','Bone Throne','Crimson Mist','Blind God','Void','Last Flame','Endless Winter','Rotten Crown','Burnt World','Black Sun','Soulfire','God’s Grave','Divine Punishment'],
  label=(i)=>T(TIERS[i].n,names[i]+' · '+(tierEN[i]||TIERS[i].n)),
  aName=(i)=>typeof semanticLabel473==='function'?semanticLabel473(ACTS[i].n):ACTS[i].n;
  let ui=null;

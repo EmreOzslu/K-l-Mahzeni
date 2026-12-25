@@ -128,7 +128,7 @@ window.__s628.kontrast=(ac)=>{KR628.on=ac?1:0;KR628.u.value.setHex(ac?0x2a3a52:0
 
 /* --- darbe (P094): yakın dövüş temas sesinin yüzey ailesi (265 metal/sert/yumuşak, 580 metal/kemik).
  İki dosya da aynı kaba kuralı kullanıyor: res.phys>=17 ya da adında golem/knight/iron/smelter varsa metal,
- iskelet donanımı sert/kemik, gerisi yumuşak et. Sayım (ENEMY+BOSS): hayaletler (Hayalet, Kül Korosu,
+ iskelet donanımı sert/kemik, gerisi yumuşak et. Sayım (ENEMY+BOSS): hayaletler (Hayalet, Boğulanlar Korosu,
  Boğulmuş Rahibe Ilse) metal çalıyor; Taş Gargoyl ve Lav Ağzı metal; Kemik Sürüngen ve Kemik Yılanı et.
  Burada yalnız sınıflama düzeltilir: FOLEY281.contact çağrısı boyunca e.res/e.d geçici kopyayla değişir,
  dönüşte (finally) aynı nesneler geri konur. Ses dosyası, hasar, direnç, bağışıklık, kamera değişmez.

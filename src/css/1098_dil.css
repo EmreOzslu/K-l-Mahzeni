@@ -1,0 +1,20 @@
+/* 1098 · Taş Defteri */
+#panel .td98{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;font:400 var(--fb76,15px)/1.4 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}
+#panel .td98.bos{display:block;max-width:560px;font-size:18px}#panel .td98 p{margin:0}
+#panel .td98 svg{display:block;width:34px;height:42px;fill:none;stroke:#d9c69a;stroke-width:7.5}
+#panel .td98 button[data-tg],#panel .td98 button[data-tp],#panel .td98 button[data-tx]{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:46px;padding:5px 4px 4px;background:none;border:1px solid transparent;color:#a99b84;font:inherit;cursor:pointer}
+#panel .td98 button:is([data-tg],[data-tp],[data-tx]):is(:hover,:focus-visible){border-color:#6b5d43;outline:none}#panel .td98 button[data-tg].on{border-color:#c9b07c}
+#panel .td98 i{font-style:normal;font-size:13px;line-height:1.15;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:15px}
+#panel .td98 .d8tz{display:flex;flex-wrap:wrap;gap:2px 4px}
+#panel .td98 .d8bu,#panel .td98 .d8kur{display:flex;align-items:center;justify-content:center;min-height:190px;padding:22px 16px;background:#26221c;border:1px solid #3d362b;border-bottom:5px solid #1a1712}
+#panel .td98 .d8kur{flex-wrap:wrap;justify-content:center;gap:4px}#panel .td98 .d8kur p{color:#a0927c}
+#panel .td98 .d8bu .d8tz{justify-content:center}#panel .td98 .d8bu svg,#panel .td98 .d8kur svg{width:56px;height:69px}#panel .td98 .d8bu i,#panel .td98 .d8kur i{font-size:16px;color:#e8d6ae}
+#panel .td98 .d8ye{margin:14px 0 0;font-size:17px;color:#e2d4b8}#panel .td98 small{font-size:13px;color:#a0927c;margin-left:6px}
+#panel .td98 .d8tu{display:flex;align-items:center;gap:14px;margin-top:14px;color:#a99b84}#panel .td98 .d8tu .btn{min-height:42px;margin:0}
+#panel .td98 .d8ya{margin-top:16px;display:grid;gap:10px;font-size:17px;color:#e8d6ae}
+#panel .td98 .d8tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}#panel .td98 .d8tg button{padding:9px 4px 7px;background:#1b1713;border-color:#2f2a23}
+#panel .td98 .d8tb{display:flex;align-items:flex-end;gap:14px}#panel .td98 .d8tb svg.b{width:62px;height:77px;flex:none}#panel .td98 .d8tb label{flex:1;min-width:0;display:grid;gap:5px;color:#a99b84}
+#panel .td98 input{width:100%;box-sizing:border-box;min-height:42px;background:#171310;color:#f3e4c2;border:1px solid #4d443a;padding:0 10px;font:inherit;font-size:17px}#panel .td98 .d8tb .btn{min-height:42px;margin:0;flex:none}
+#panel .td98 .d8ts{margin:14px 0 2px;color:#a0927c}#panel .td98 ul{list-style:none;margin:0;padding:0}#panel .td98 li{padding:10px 0;border-top:1px solid #2f2923}#panel .td98 li p{margin-top:4px;color:#b9ab93}
+@media (max-width:1000px) and (orientation:landscape),(max-height:560px){#panel .td98{gap:16px}#panel .td98 .d8sl{position:sticky;top:0}#panel .td98 .d8bu,#panel .td98 .d8kur{min-height:120px;padding:10px 8px}#panel .td98 .d8bu svg,#panel .td98 .d8kur svg{width:42px;height:52px}#panel .td98 .d8tb{flex-wrap:wrap;gap:10px}#panel .td98 .d8tb svg.b{width:46px;height:57px}}
+@media (max-width:640px) and (orientation:portrait){#panel .td98{grid-template-columns:1fr;gap:18px}#panel .td98 .d8bu,#panel .td98 .d8kur{min-height:130px;padding:14px 8px}#panel .td98 .d8bu svg,#panel .td98 .d8kur svg{width:46px;height:57px}#panel .td98 .d8tb{flex-wrap:wrap}}

@@ -11,13 +11,14 @@ NATIVE=ANDROID+' KulMahzeniAndroid/1'
 opts={'args':['--no-sandbox','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 if os.getenv('KM_CHROMIUM'):opts['executable_path']=os.environ['KM_CHROMIUM']
 url='http://device.test/'
+# 1112: çözünürlük kipi tektir; cihaz seçimi ölçümle yapılır, eski Android otomatiği kapalıdır.
 cases=[
- (NATIVE,'en-US','tr-TR,en-US',8,{},'',('tr','auto','auto','mid','oto',True)),
- (ANDROID,'tr-TR','',2,{},'',('tr','auto','auto','low','oto',True)),
- (ANDROID,'en-US','',8,{},'',('en','auto','auto','mid','oto',True)),
- (NATIVE,'tr-TR','en-GB',2,{'lang':'tr','q':'high','netlik':'ultra'},'',('tr','tr','high','high','ultra',False)),
- (ANDROID,'de-DE','',8,{'lang':'auto','q':'low'},'',('en','auto','low','low','ultra',False)),
- (NATIVE,'tr-TR','tr-TR',8,{'lang':'tr'},'?lang=en',('en','tr','auto','mid','oto',True)),
+ (NATIVE,'en-US','tr-TR,en-US',8,{},'',('tr','auto','auto','mid','dengeli',False)),
+ (ANDROID,'tr-TR','',2,{},'',('tr','auto','auto','low','dengeli',False)),
+ (ANDROID,'en-US','',8,{},'',('en','auto','auto','mid','dengeli',False)),
+ (NATIVE,'tr-TR','en-GB',2,{'lang':'tr','q':'high','netlik':'ultra'},'',('tr','tr','high','high','dengeli',False)),
+ (ANDROID,'de-DE','',8,{'lang':'auto','q':'low'},'',('en','auto','low','low','dengeli',False)),
+ (NATIVE,'tr-TR','tr-TR',8,{'lang':'tr'},'?lang=en',('en','tr','auto','mid','dengeli',False)),
 ]
 with sync_playwright() as pw:
  with pw.chromium.launch(**opts) as b:

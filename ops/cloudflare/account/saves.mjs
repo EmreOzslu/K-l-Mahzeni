@@ -1,3 +1,4 @@
+import {cacheControl,cacheVary} from './cache-policy.mjs';
 const dec=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const td=new TextDecoder(), enc=new TextEncoder();
 const unpack=s=>JSON.parse(td.decode(dec(s)));
@@ -42,6 +43,10 @@ export function sameReceipt(row,body){
  return row?.rev===body.rev+1&&row.data===body.data&&(body.data!==null||body.intent==='delete');
 }
 // Validate the persisted character envelope, not item values or game balance.
+// The opening (1110) creates the character before its name is known; the name
+// is written once, on the deed, in the same snapshot that closes the 'gemi' stage.
+const signsDeed1110=(old,next)=>old?.s1110?.st==='gemi'&&['yol','bitti'].includes(next?.s1110?.st)&&
+ typeof next.name==='string'&&next.name.trim().length>=2&&next.name.length<=16;
 // Preserve older readable records without newer metadata. Never replace the
 // known identity or a structurally intact inventory with a damaged payload.
 const record=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -54,7 +59,9 @@ function validSnapshot(old,next){
  for(const k of ['inv','stash'])if((next[k]!==undefined||Array.isArray(old?.[k]))&&!Array.isArray(next[k]))return false;
  if((next.eq!==undefined||record(old?.eq))&&!record(next.eq))return false;
  if(old){
-  for(const k of ['cls','name'])if(typeof old[k]==='string'&&old[k].trim()&&next[k]!==old[k])return false;
+  // A signed deed never reopens, so the name step above cannot be repeated.
+  if(next.s1110?.st==='gemi'&&old.s1110?.st!=='gemi')return false;
+  for(const k of ['cls','name'])if(typeof old[k]==='string'&&old[k].trim()&&next[k]!==old[k]&&!(k==='name'&&signsDeed1110(old,next)))return false;
   if(Number.isSafeInteger(old.createdAt)&&old.createdAt>0&&next.createdAt!==old.createdAt)return false;
   if(Number.isSafeInteger(old.lvl)&&old.lvl<=100&&next.lvl<old.lvl)return false;
  }
@@ -97,7 +104,7 @@ export function createSavesWorker(identify=identity){return {async fetch(req,env
  const user=await identify(req,env);if(!user)return response({error:'unauthenticated'},401);
  if(url.pathname==='/api/account'&&req.method==='GET')return response({email:user.email,isAdmin:user.isAdmin,accountId:user.sub});
  const m=/^\/api\/saves\/(0|[1-9]|1[0-5])$/.exec(url.pathname);
- if(!m){if(url.pathname.startsWith('/api/'))return response({error:'not_found'},404); const r=await env.ASSETS.fetch(req);const h=new Headers(r.headers);h.set('Cache-Control','private, no-store');return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});}
+ if(!m){if(url.pathname.startsWith('/api/'))return response({error:'not_found'},404); const r=await env.ASSETS.fetch(req);const h=new Headers(r.headers);const policy=cacheControl(url.pathname,r.status);h.set('Cache-Control',policy);if(policy==='private, no-cache')cacheVary(h);return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});}
  const slot=Number(m[1]),db=env.SAVES;
  if(!db)return response({error:'unavailable'},503);
  try{

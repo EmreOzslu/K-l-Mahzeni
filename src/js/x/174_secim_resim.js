@@ -28,6 +28,7 @@
    if(!id||!Object.hasOwn(palette,id)){visible174(false);folio.replaceChildren();return;}
    const existing=store.get(id);
    if(existing){show174(id,existing);return;}
+   if(typeof VIT1089!=='undefined'&&VIT1089.sinif(id)){/* oynanabilir sınıflar resim değil: güvertede oyundaki model (1089) */visible174(true);folio.replaceChildren();return;}
    // Clear the old portrait immediately; pending or failed loads use the same matte.
    visible174(true);
    folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
@@ -46,5 +47,6 @@
    };
   }
   sync174();
+  addEventListener('vitrin1089yok',()=>{selected='';sync174();});/* 3B kurulamazsa eski portre */
  }
 }

@@ -4,10 +4,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..'),base=process.env.KM_BASE_SOURCE,assetroot=process.env.KM_ASSET_SOURCE||root;
 const rel=['src/js/x/772_dovus_okunur.js','src/js/x/908_islak.js'];
+const matrixOnly=process.env.KM_MATRIX_ONLY==='1';if(matrixOnly)assert(base,'KM_MATRIX_ONLY requires previous source checkout');
 const cand=rel.map(p=>fs.readFileSync(path.join(root,p),'utf8'));
 // The checked-in regression test keeps the pre-optimization behavior as a test-only source transform.
 function legacy(s,i){
- if(i===0)return s.replaceAll('.onUpload(PSys.uploaded)','').replace('im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);','').replace('iz4(aR,n,','aR.setXYZW(n,').replace('iz4(aP,n,','aP.setXYZW(n,').replace('if(n)PSys.dirty(im.instanceMatrix,0,n*16);','if(n){im.instanceMatrix.needsUpdate=true;aR.needsUpdate=true;aP.needsUpdate=true;}');
+ if(i===0)return s.replaceAll('.onUpload(PSys.uploaded)','').replace('im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);','').replace('iz4(aR,n,','aR.setXYZW(n,').replace('iz4(aP,n,','aP.setXYZW(n,').replace(/if\(hi>lo\)PSys\.dirty\(im\.instanceMatrix,lo\*16,hi\*16\);|if\(n\)PSys\.dirty\(im\.instanceMatrix,0,n\*16\);/,'if(n){im.instanceMatrix.needsUpdate=true;aR.needsUpdate=true;aP.needsUpdate=true;}');
  return s.replaceAll('.onUpload(PSys.uploaded)','').replace('if(n)PSys.dirty(S.pud.instanceMatrix,0,n*16);','S.pud.instanceMatrix.needsUpdate=true;').replace('PSys.dirty(S.ft.instanceMatrix,16*i,16*(i+1));','S.ft.instanceMatrix.needsUpdate=true;').replace('PSys.dirty(bt,i,i+1);','bt.needsUpdate=true;');
 }
 const old=base?rel.map(p=>fs.readFileSync(path.join(base,p),'utf8')):cand.map(legacy);
@@ -33,7 +34,7 @@ try {
    const camera=new THREE.PerspectiveCamera(48,W/H,.1,100);camera.position.set(0,8,9);camera.lookAt(0,0,0);
    const PSys=eval(helpers+'\nPSys'),XTICK=[],SET={q:'high'},P={x:0,z:0,dead:false},Z={kind:'dungeon',enemies:[]};
    const GOK902={S:{k:'yagmur'},on:()=>true},ISLAK697={on:()=>false};
-   const DVS770={acik:true,on:()=>true},KR628={set:new Set(),u:{value:new THREE.Color(0)}};
+   const DVS770={acik:true,on:()=>true},G671={pr:{}},KR628={set:new Set(),u:{value:new THREE.Color(0)}};
    let T=0,MODE='play',kenar628=()=>{},kenarE628=()=>{},dmgNum=()=>{},ON={add(){}},DNS=[];
    const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),gY10=()=>0;
    const initialRandom=Math.random;let rng=71237,randCalls=0;Math.random=()=>{randCalls++;rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
@@ -43,7 +44,7 @@ try {
     T=f*.2;
     if(!i){
      const n=f===40?0:(f<15?7:f<35?29:f<55?3:64);
-     Z.enemies=Array.from({length:n},(_,k)=>({dead:k===8&&f%2===0,gone:false,ally:false,rig:{root:{visible:true}},x:-4+k%8+((f%5===0)?f*.006:0),z:-4+Math.floor(k/8),aggro:k%3===0,rar:k%7===0?2:0,ail:k%5===0?{frozen:f%7===0?1:0}:{},act:f%2===0,hitDone:false,actT:f%6*.03,actDur:1}));
+     Z.enemies=Array.from({length:n},(_,k)=>({dead:k===8&&f%2===0,gone:false,ally:false,rig:{root:{visible:true,traverse(){}}},x:-4+k%8+((f%5===0)?f*.006:0),z:-4+Math.floor(k/8),aggro:k%3===0,rar:k%7===0?2:0,ail:k%5===0?{frozen:f%7===0?1:0}:{},act:f%2===0,hitDone:false,actT:f%6*.03,actDur:1}));
     }else{
      // Generate multiple stamps without a render, wrap the ring and force a fresh puddle region.
      P.x+=.7;P.z=(f%2===0?.2:-.2);if(f===18||f===51)Z.kind='town';if(f===20||f===53)Z.kind='dungeon';
@@ -71,5 +72,5 @@ try {
   return summary;
  },{old,cand,helpers});
  console.log(JSON.stringify(result,null,2));assert.deepEqual(errors,[]);
- for(const row of result){assert.equal(row.diff,0);assert(row.visible>0);assert(row.exactState);assert.deepEqual(row.errors,[]);assert(row.drop>.35);}
+ for(const row of result){assert.equal(row.diff,0);assert(row.visible>0);assert(row.exactState);assert.deepEqual(row.errors,[]);if(matrixOnly){if(row.module==='772')assert(row.drop>0);else assert.equal(row.drop,0);}else assert(row.drop>.35);}
 } finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

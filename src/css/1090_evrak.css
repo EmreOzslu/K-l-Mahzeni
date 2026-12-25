@@ -1,0 +1,59 @@
+/* 1090 · Arayüz bir eşya (sunum_1083, 3. madde): kafesçi loncasının evrakı. Yerleşim ve yazı tipi aynı; yaldız yok.
+   Koyu kâğıt, basılı satır, tek pas mürekkebi (mühür). Metinler x/1090_evrak.js'ten --ev-* olarak gelir. */
+html:root{
+ --ka-line:#6a6558;--ka-copper:#4d493f;--ka-ivory:#ebe3d2;--ka-dim:#bdb4a2;--pas90:#b04a2a;
+ --ka-surface:linear-gradient(180deg,#1f1e1bf0,#171613f5),url(assets/ui673/evrak.webp) center/300px;
+ /* sol üst: zımba deliği ve sicim · sağ alt: kıvrık köşe · öteki ikisi boş */
+ --ka-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 74'%3E%3Ccircle cx='21' cy='20' r='7' fill='%230b0a09' stroke='%236a6558' stroke-width='1.6'/%3E%3Cpath d='M21 20C15 9 8 5 0 3M21 20C13 18 6 20 0 25' fill='none' stroke='%23a89f8c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+ --ka-tr:none;--ka-bl:none;
+ --ka-br:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 74'%3E%3Cpath d='M104 40L70 74h34z' fill='%230b0a09'/%3E%3Cpath d='M104 40L70 74 76 49z' fill='%2338352e' stroke='%236a6558' stroke-width='1.2'/%3E%3C/svg%3E")
+}
+html:root body :is(#panel,#slotO>.slotArchive,#createO>.cl,#createO>.cr,#startO>div,#deadO>div,#boonO .bo-t,#rcO .rcbox,#rest457){--ka-inner:inset 0 0 0 1px #0d0c0b,inset 0 0 0 5px #1a1916,inset 0 0 0 6px #6a655855,0 14px 40px #0009}
+html:root body :is(#panel,#slotO .slotArchive,#createO,#startO,#deadO) :is(.btn,.tab):not(:disabled){border-color:#6a6558;background:#25231f;color:var(--ka-ivory)}
+html:root body :is(#panel,#slotO .slotArchive,#createO,#startO,#deadO) :is(.btn.pri,.btn.hot,.tab.on):not(:disabled){border-color:#c96a45;background:#6e2f1c;box-shadow:inset 0 0 0 2px #2a130b;color:#fff3e2}
+
+/* büyük panel: deri, parşömen ve demir yerine aynı defterin sayfası */
+html:root body #panel#panel#panel[data-m673]{--m673:url(assets/ui673/evrak.webp);--golge:inset 0 0 calc(60*var(--q)) #0a0908b0;border-radius:calc(2*var(--q))!important;
+ background:linear-gradient(#0c0b0a4d,#0c0b0a14 30%,#0c0b0a66),var(--m673) center/calc(300*var(--q))!important}
+html:root body #panel#panel#panel[data-m673]::after{content:"";position:absolute;inset:calc(5*var(--q));border:calc(1*var(--q)) solid #6a655866!important;border-radius:0;pointer-events:none;display:block!important;
+ background:var(--ka-corner) calc(3*var(--q)) calc(3*var(--q))/calc(50*var(--q)) no-repeat!important;opacity:.8}
+html:root body #panel#panel#panel[data-m673]>.ph{background:linear-gradient(#6a6558,#6a6558) 0 100%/100% 1px no-repeat,linear-gradient(#6a655877,#6a655877) 0 calc(100% - 3px)/100% 1px no-repeat!important}
+html:root body #panel#panel#panel[data-m673] #pBody .invHead615{color:var(--ka-dim)}
+html:root body #panel#panel#panel[data-m673="deri"] #pBody .ic5{border-radius:0!important;outline:calc(1*var(--q)) solid #8c85722e;outline-offset:0;background:#12110f8c!important;box-shadow:none!important}
+html:root body #panel#panel#panel[data-m673="deri"] #pBody button.ic5{background:radial-gradient(ellipse at 50% 108%,var(--n),transparent 66%),#1b1916!important;box-shadow:inset 0 0 0 1px #0008!important}
+html:root body #panel#panel#panel[data-m673="deri"] #pBody button.ic5.sel{outline:calc(2*var(--q)) solid #d9764f!important}
+.evrak90{display:none}
+@media(min-width:760px) and (min-height:430px){html:root body #panel#panel>.ph>.evrak90{display:block;flex:none;margin:0 12px;color:#a79e8b;font-size:11.5px;line-height:1.25;letter-spacing:.02em;white-space:nowrap}.evrak90 b{color:#c8745a;font-weight:600}}
+
+/* ölüm: ad defterden çizilir, altına sıradaki yazılır */
+html:root body #deadO#deadO h1{color:#d6cdb9!important;background:none!important;-webkit-text-fill-color:currentColor;text-shadow:none!important;letter-spacing:.04em!important;margin-left:0!important;filter:none!important}
+html:root body #deadO#deadO h1::after{margin-left:0!important;height:1px!important;background:#6a6558!important}
+#kayit90{margin:2px auto 12px;max-width:460px;border-top:1px solid #6a6558;text-align:left;font-size:15px;color:#d6cdb9}
+#kayit90 li{display:grid;grid-template-columns:4.2em 1fr auto;gap:10px;padding:7px 4px;border-bottom:1px solid #6a655870;list-style:none}
+#kayit90 li>i{font-style:normal;color:#a79e8b;font-variant-numeric:tabular-nums}#kayit90 li>small{color:#a79e8b;font-size:12.5px}
+#kayit90 s{text-decoration:none;background:linear-gradient(178.6deg,#0000 46%,#b04a2a 47% 54%,#0000 55%) 0 0/0 100% no-repeat;animation:ciz90 .5s .9s ease-in forwards}
+#kayit90 li+li{opacity:0;animation:yaz90 .4s 1.7s forwards}
+@keyframes ciz90{to{background-size:100% 100%}}@keyframes yaz90{to{opacity:1}}
+
+/* seviye: ışık değil, mühür */
+#lvlfx#lvlfx b{display:inline-block;padding:.1em .34em .06em;border:.07em solid #b9502e;outline:.025em solid #b9502e;outline-offset:.06em;color:#c85a36;text-shadow:none!important;font-size:clamp(30px,5.6vw,58px)!important;rotate:-6deg;background:#14110fb8;-webkit-mask:var(--murek90);mask:var(--murek90)}
+#lvlfx#lvlfx span{display:block;margin-top:12px;letter-spacing:.06em!important;color:#e6dfd0;font-weight:600}
+#lvlfx#lvlfx.on b{animation:vur90 .26s cubic-bezier(.3,0,.9,.5) both}
+@keyframes vur90{0%{scale:2.1;opacity:0}70%{scale:.95;opacity:1}100%{scale:1;opacity:1}}
+html{--murek90:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .13' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -7 5.1'/%3E%3C/filter%3E%3Crect width='220' height='120' filter='url(%23f)'/%3E%3C/svg%3E")}
+
+/* harita: elle düzeltilmiş kesit */
+.wm12 .wmi12>.duzelt90{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#c2532f;stroke-width:2.4;stroke-linecap:round;opacity:.9}
+@media(prefers-reduced-motion:reduce){#lvlfx#lvlfx.on b{animation:none}#kayit90 s{animation-duration:.01s}#kayit90 li+li{animation-duration:.01s}}
+html body #map114#map114:not(.cart854)>.m114.atlas782{background:var(--ka-surface);border:1px solid #6a6558;box-shadow:0 10px 36px #000c;color:var(--ka-ivory)}
+html body #map114#map114:not(.cart854)>.m114.atlas782>canvas{outline:1px solid #0d0c0b}
+html body #map114#map114 .atlas782 .m114h b,html body #map114#map114 .side782 strong{color:var(--ka-ivory)}
+html body #map114#map114:not(.cart854) .atlas782 button{border-color:#6a6558;background:#25231f;color:var(--ka-ivory)}
+html body #map114#map114:not(.cart854) .atlas782 nav button{border:0;border-bottom:1px solid #6a655870;background:none}
+html body #map114#map114:not(.cart854) .atlas782 button[aria-pressed=true]{border-color:#c96a45;background:#4a2115}
+html body #map114#map114:not(.cart854) .atlas782 button.go782{border-color:#c96a45;background:#6e2f1c;color:#fff3e2}
+html body #map114#map114 .scroll782 article .won782{background:none;border-left-color:#c2532f}
+/* tek başına açılan pencereler */
+html:root body :is(#rcO > :is(.rcw,.rcCard,.rcbox,.panel,.y18m,.ct63,.sv80,.kb70),#rcV > .rcw.rcv,#cmdO > .cw,#map114 > .m114,#kmnew > .in,#s1intro > .in,#sfres > .in,#dly5 > .in,#ex77 > .in,#atl7 > div,#kdx15,#accO > div,#drw10,#kmBrorestPlayers,dialog#kmCloudSaveDialog[open] > form){background-color:#1b1a17!important;box-shadow:inset 0 0 0 1px #0d0c0b,inset 0 0 0 5px #1a1916,inset 0 0 0 6px #6a655855,0 14px 30px #0009!important}
+html:root body :is(#halk29,#dlg.on){border-color:#6a6558}
+html:root body #panel#panel{background-color:#171613!important}

@@ -14,7 +14,7 @@ function popIn(o,h){o.vy=R(3,4.5);o.y=.6;o.h=h||0;}
 /* Ganimet kaynağı yalnız eşya gerçekten zemine konurken okunur; kayda yazılmaz. */
 let wardenDropOrigin08=null;
 function withWardenDropOrigin08(origin,fn){const previous=wardenDropOrigin08;wardenDropOrigin08=origin;try{return fn();}finally{wardenDropOrigin08=previous;}}
-function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=lerp(z,P.z,.5);}const g=new THREE.Group();const col=it.kind==='support'?0x5fe0c8:it.kind==='charm'?0x9fe8ff:it.kind==='waystone'?0xb0c8d8:RCOL[it.rar];
+function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=lerp(z,P.z,.5);}const g=new THREE.Group();const col=it.kind==='support'?0xa9bd8c:it.kind==='charm'?0x9fe8ff:it.kind==='waystone'?0xb0c8d8:RCOL[it.rar];
  const b=mesh(RG.box,mkMat(col,{e:col,ei:.35,nomap:1}),g,0,.08,0,it.kind==='gear'?.3:.22,.1,it.kind==='gear'?.42:.22);b.rotation.y=R(0,3);
  if(it.kind!=='gear'||it.rar>0){const my=it.rar===5;const op=it.rar>=3?.75:.42;const bm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,my?9:it.rar>=3?3:1.6,6,1,true),fadeMat(my?0x0e7a60:col,my?.32:op));bm.userData.own=1;bm.position.y=my?4.5:it.rar>=3?1.5:.8;bm.scale.set(my?3:it.rar>=3?2.4:1.2,1,my?3:it.rar>=3?2.4:1.2);g.add(bm);g.userData.bm=bm;}
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'item',it,g,x,z,t:0};popIn(o);yayla08(o);groundLabel(o,labelText(it),rarCls(it));Z.ground.push(o);
@@ -260,7 +260,7 @@ function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){
  const L={x,y:1,z:y,c:0xffc050,i:2.2,r:6};z.lights.push(L);if(typeof addZoneLight==='function')addZoneLight(L);ringFx(x,y,0xffc050,.3,2.4,.6);flashFx(x,.8,y,0xffd080,3,.3);sfx('drop3');
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
 function openGuardChest(it){if(!it||it.used||!Z?.inter?.includes(it))return;const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);/* denge-15 · 12: 1–12. katta erken altın desteği (gösterilen ~2 altın) */if((Z.act||0)===0&&Z.floor>=1&&Z.floor<=12&&(typeof realFloor!=='function'||realFloor(Z)))dropGold(440,it.x+R(-.6,.6),it.z+R(.4,1));sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
- const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
+ const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0xd8cdb4,.3,3,.8);}
  P.keys=(P.keys||0)+1;
  if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));
  else banner('Kat Anahtarı','Alt katın mührü kırıldı · +1 Mühür Anahtarı ('+P.keys+')');
@@ -269,7 +269,7 @@ function openGuardChest(it){if(!it||it.used||!Z?.inter?.includes(it))return;cons
  dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();
  if(src&&ex&&!ex.hidden)ON.emit('wardenChestOpen',Z,it);}
 function addVault(z,x,y){const g=chestMesh(false);g.scale.setScalar(1.55);g.position.set(x,0,y);z.group.add(g);
- const rn=new THREE.Mesh(FXG.plane,propMats().rune.clone());rn.material.color.setHex(0x3fe0ff);rn.material.opacity=.55;rn.rotation.x=-Math.PI/2;rn.position.set(x,.03,y);rn.scale.setScalar(3.4);z.group.add(rn);z.anim.push({t:'rot',o:rn});
+ const rn=new THREE.Mesh(FXG.plane,propMats().rune.clone());rn.material.color.setHex(0xd8cdb4);rn.material.opacity=.55;rn.rotation.x=-Math.PI/2;rn.position.set(x,.03,y);rn.scale.setScalar(3.4);z.group.add(rn);z.anim.push({t:'rot',o:rn});
  z.lights.push({x,y:1,z:y,c:0x3fc0ff,i:1.8,r:6});
  z.inter.push({kind:'vault',x,z:y,r:1.8,get label(){return 'Mühürlü Sandık · '+(P.keys||0)+' anahtar';},g,act:function(){openVault(this);}});}
 function openVault(it){if(!(P.keys>0)){msg('<b style="color:#7fe0ff">Mühür Anahtarı</b> gerekli · Kat Bekçilerinin sandıklarından düşer');sfx('ui_err');return;}

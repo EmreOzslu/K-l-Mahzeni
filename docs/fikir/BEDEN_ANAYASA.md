@@ -55,9 +55,11 @@
 |---|---|---|---|---|
 | Kahraman | 62 / 51K / 3 | 64 / 55K | ≤ 40 çç | ekipman dahil; zırh GLB'leri birleştirilecek (V6-14) |
 | Kasaba NPC | 13 / 5,8K / 14,6 | 14 / 6K | kutu parça 0; 25 m üstünde ≤ 2 çç | isimli GLB NPC'ler 20–31K üçgen: uzak LOD şart (V6-15) |
-| Sıradan düşman | 4 / 1,9K / 0,9 | 8 / 3K | ayak kusuru 0 | ekranda 30+ olabilir |
-| Patron | 13 / 5K / 2,8 | 24 / 12K | aksesuarlar birleştirilmiş | |
+| Sıradan düşman | 2 / 6,2K / 0 | 6 / 11K | ayak kusuru 0 | 760 yontma gövde, dış hat dahil; ekranda 30+ olabilir; `lavahound12` (14K) tek aşan |
+| Patron | 2 / 25K / 0 | 6 / 28K | aksesuarlar birleştirilmiş | 760 yontma gövde, dış hat dahil |
 | Hayvan | 6,5 / 0,3K / 9,5 | 6 / 1,5K | kutu parça 0 | köpek/at bugün tamamen kutu (V6-12) |
+
+**Tavan değişti (25 Ara 2026, Emre'nin onayıyla):** 760 gövdeleri görünüş için korundu. Düşman 3K → 11K, patron 12K → 28K üçgen; karşılığında çizim çağrısı tavanı 8 → 6 ve 24 → 6 oldu. Telefonda ölçülmedi. Öneri (karar değil): kalabalıkta kare düşerse önce uzaktaki dış hat sadeleşsin, yakın gövde değil. Kahraman, NPC ve hayvan tavanı aynı.
 
 **Kapı:** `python3 tools/beden.py --kapi` tabana (`tools/beden_taban.json`) göre kategori ortalamasında gerileme arar (çç +%8, üçgen +%12, kutu parça +0,6, ayak kusuru). Taban, bilinçli bir iyileştirmeden sonra `--taban` ile yenilenir. Yakın çekim: `--foto [ad…]`, kara siluet: `--foto --siluet`.
 

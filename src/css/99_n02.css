@@ -34,7 +34,7 @@
 /* Ayar satırları */
 #panel .clw{border:1px solid var(--line,#3D3731)!important;background:rgba(23,20,18,.62)!important;border-radius:3px!important}
 #panel .clw small{color:var(--dim,#A7A096)}
-#panel .clw a{color:var(--tq2,#4A9BA1)}
+#panel .clw a{color:var(--tq2,#b39a6c)}
 #panel .clw input{border-color:var(--line,#3D3731);border-radius:2px}
 #panel .clw.n26 .lb26{font:600 13px/1.3 var(--ft76);letter-spacing:.04em;color:var(--ink,#D9D2CA)}
 #panel .clw.n26 .bg26{gap:0!important;border:1px solid var(--line,#3D3731);border-radius:2px;background:rgba(13,11,9,.6);padding:2px}
