@@ -315,7 +315,7 @@
 | `x/82_ortam.js` | x82 · Ortam etkileşimi + kurulum→sonuç becerileri + Hades tarzı ruh kartları | 3 |
 | `x/83_vitrin.js` | x83 · Demirci önce→sonra (tasarım: "Demirci Ocağı") | 1 |
 | `x/95_studyo.js` | DV95 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) | 55 |
-| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 10 |
+| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 11 |
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
 | `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 24 |
@@ -996,3 +996,7 @@
 | `x/1110_e_liman.js` | 1110 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
 | `x/1110_f_senet.js` | 1110 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
 | `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
+| `x/1112_dil_kalinti.js` | 1112 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar). | 11 |
+| `x/1113_doku_butce.js` | 1113 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini | 1 |
+| `x/1114_tus_ac_kapa.js` | 1114 · Pencere tuşları. (1) Açan tuş kapatır: M L N'de eksikti; I K C P O U B zaten böyleydi, Esc değişmez. | 1 |
+| `x/1115_kale_etiket.js` | 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir. | 1 |

@@ -1,7 +1,7 @@
 /* Şehir ve zindan adları için 126'nın mevcut 300 ms ölçüm turunu kullan.
    Görünmez etiketin de kutusu ölçülebilir; kadraj değiştiğinde yeniden açılır. */
 const hudZones162=['plate','mmw','info','ml17','bMenu26','ctx','hgm','f0','f1',
- 'oH','oM','s0','s1','s2','s3','s4','sR','sT','tut25','gl14','xqt'];
+ 'oH','oM','s0','s1','s2','s3','s4','sR','sT','tut25','gl14','xqt','reh96'];
 function labelBoxes162(zone,player,doc){
  const labels=[],blocked=[],hide=[];
  if(!zone.labels||!zone.labels.length)return labels;

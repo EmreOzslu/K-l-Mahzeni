@@ -34,8 +34,8 @@ function guard126(){if(typeof MODE==='undefined'||MODE!=='play'||!P||!Z||documen
   if(on!==ll.classList.contains('mv126'))ll.classList.toggle('mv126',on);if(top&&top!==C126.lg){C126.lg=top;ll.style.setProperty('--llt126',top);}}
  /* dünya etiketleri: çakışan çiftte uzaktakini soldur; etkileşim nesnesinin etiketini vurgula */
  const L=labelBoxes162(Z,P,D);
- const dim=new Set();for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3)){const pi=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[i][0].t||''),pj=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[j][0].t||'');/* gece testi: kişi adı (ikonsuz) istasyon etiketine yenilmesin */dim.add(pi!==pj?(pi?L[j][1]:L[i][1]):(L[i][3]>L[j][3]?L[i][1]:L[j][1]));}
- for(const e of C126.dim)if(!dim.has(e))e.classList.remove('dim126');for(const e of dim)if(!C126.dim.has(e))e.classList.add('dim126');C126.dim=dim;
+ const dim=new Set();if(Z===TOWN)kaleEtiket1115(L,dim);else for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3)){const pi=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[i][0].t||''),pj=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[j][0].t||'');/* gece testi: kişi adı (ikonsuz) istasyon etiketine yenilmesin */dim.add(pi!==pj?(pi?L[j][1]:L[i][1]):(L[i][3]>L[j][3]?L[i][1]:L[j][1]));}
+ for(const e of C126.dim)if(!dim.has(e))e.classList.remove('dim126','gizli1115');for(const e of dim)if(!C126.dim.has(e))e.classList.add(Z===TOWN?'gizli1115':'dim126');C126.dim=dim;
  let hl=null;try{const it=nearestInter();if(it&&rc126(D.getElementById('ctx'))){for(const x of L)if(Math.hypot(x[0].x-it.x,x[0].z-it.z)<.7){hl=x[1];break;}}}catch(e){}
  if(hl!==C126.hl){if(C126.hl)C126.hl.classList.remove('hl126');if(hl)hl.classList.add('hl126');C126.hl=hl;}
  /* günlük hedef kartı: mobilde katlı başlar */const g=D.getElementById('gl14');if(g&&mob&&!g.dataset.k126){g.dataset.k126='1';g.classList.add('kat126');const h=g.querySelector('h4');if(h)h.addEventListener('click',ev=>{if(ev.target.closest('button'))return;g.classList.toggle('kat126');});}
