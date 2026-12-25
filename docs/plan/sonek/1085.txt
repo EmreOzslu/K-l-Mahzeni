@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-24
+modül: src/js/x/halk1085/ (1085a_terzi, 1085b_kadro, 1085c_giydir, 1085d_esnaf)
