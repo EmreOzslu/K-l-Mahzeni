@@ -26,7 +26,7 @@ async def ana():
         g.on('pageerror', lambda e: hata.append(str(e)[:200]))
         g.on('response', lambda r: eksik.append(r.url) if r.status == 404 and 'baski1090' in r.url else None)
         await g.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'low',sound:false,lang:'tr'}))")
-        await g.goto(f"http://127.0.0.1:{s.server_address[1]}/index.html?lang=tr&c1087=0{'' if AC else '&c1090=0&c1091=0'}", wait_until='commit')
+        await g.goto(f"http://127.0.0.1:{s.server_address[1]}/index.html?lang=tr&c1087=0{'' if AC else '&c1090evrak=0&c1091anit=0'}", wait_until='commit')
         ev = lambda c: g.evaluate('c=>window.__ev(c)', c)
         await g.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'", timeout=60000)
         yol = await ev("[GORSEL744.yol('assets/ic12/sk1.webp'),GORSEL744.yol('assets/equip547/gear-model-00.png'),GORSEL744.yol('assets/ic12/yok.webp')].join('|')")
