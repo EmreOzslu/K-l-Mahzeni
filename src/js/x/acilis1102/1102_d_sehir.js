@@ -141,9 +141,13 @@ function su1102(F){const R=F.filter(f=>f[2]>74&&f[2]<83).slice(0,10);while(R.len
    const l=q.labels.find(a=>a.t===T76('council'));if(l){l.x=30;l.z=3.4;l.y=7;}}return r;};}
  KENT1102.feda=1;
  const basla=()=>kentKur1102(TOWN).catch(e=>{console.warn('1102 kent',e);KENT1102.hazir=0;KENT1102.hata=(KENT1102.hata||0)+1;if(KENT1102.hata<4)setTimeout(basla,4000*KENT1102.hata);});KENT1102.basla=basla;setTimeout(basla,1200);
- {const _s=switchZone;switchZone=function(q){const r=_s.apply(this,arguments);if(q===TOWN&&!KENT1102.hazir)basla();return r;};}
+ ON.add('bolge',q=>{if(q===TOWN&&!KENT1102.hazir)basla();},0,'kent1102');
  /* boş yapı yerleri (720) taş döşemede düz gri levha gibi duruyordu: toprağa çekilir */
  let ars=0;const arsa=()=>{for(const m of(TOWN.group||scene).children)if(m.userData&&m.userData.insa720&&!m.userData.k1102){m.userData.k1102=1;const g=m.geometry,p=g.attributes.position,c=g.attributes.color;if(!c)continue;let en=0;for(let i=0;i<p.count;i++)en=Math.max(en,p.getY(i));if(en>1.5)continue;for(let i=0;i<p.count;i++){const k=p.getY(i)<.2?.34:.7;c.setXYZ(i,c.getX(i)*k,c.getY(i)*k*.92,c.getZ(i)*k*.8);}c.needsUpdate=true;}};
- XTICK.push(dt=>{if(Z!==TOWN||!KENT1102.U)return;if((ars-=dt)<0){ars=2;arsa();}const U=KENT1102.U,k=U.uK.value,i=typeof IN27!=='undefined'&&IN27.on;if(!i&&P)k.set(P.x,1.1,P.z,5.6);if(KENT1102.su){const u=KENT1102.su.material.uniforms;u.t.value+=dt;u.sis.value.copy(scene.fog.color);u.sa.value=scene.fog.near;u.sb.value=scene.fog.far;}
+ /* geniş parçaların küresi kadraja hep değiyordu (saray 31 bin üçgen boşuna çiziliyordu): kutuyla sınanır; sinematikte hepsi açık */
+ let ele=0,parca=null;const fr=new THREE.Frustum(),pm=new THREE.Matrix4();
+ const eleme=()=>{if(!parca){parca=[];TOWN.group.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&/^(kent1102_|saray1102)/.test(m.name)){m.updateWorldMatrix(true,false);m.geometry.computeBoundingBox();parca.push([m,new THREE.Box3().copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld).expandByScalar(m.name==="saray1102"?.6:1.5)]);}});if(!parca.length)parca=null;return;}
+  const hep=typeof IN27!=='undefined'&&IN27.on;if(!hep)fr.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));for(const [m,b] of parca)m.visible=hep||fr.intersectsBox(b);};
+ XTICK.push(dt=>{if(Z!==TOWN||!KENT1102.U)return;if((ars-=dt)<0){ars=2;arsa();}if((ele-=dt)<0||IN27.on){ele=.12;eleme();}const U=KENT1102.U,k=U.uK.value,i=typeof IN27!=='undefined'&&IN27.on;if(!i&&P)k.set(P.x,1.1,P.z,5.6);if(KENT1102.su){const u=KENT1102.su.material.uniforms;u.t.value+=dt;u.sis.value.copy(scene.fog.color);u.sa.value=scene.fog.near;u.sb.value=scene.fog.far;}
   const n=typeof GUN918!=='undefined'?GUN918.S.nt:1;U.uG.value=.72+.28*n;});
 }catch(e){console.warn('1102 sehir',e);}}
