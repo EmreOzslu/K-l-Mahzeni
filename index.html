@@ -17599,7 +17599,7 @@ function ailTick(e,dt){const A=e.ail;
 }
 const LEECH07={t:0,u:0};
 function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||{};if(e.shieldT>0){if(!surface265.blocked(e,s,o,FOLEY281.block(s,o)))sparks(e.x,1,e.z,[[1,.9,.5]],4,2,.3,.08);return 0;}
- mult=mult||1;const p={};let crit=chance(s.crit/100)||!!P.buff.olum;let more=1;const A=e.ail;
+ mult=mult||1;const p={};let crit=typeof ON==='undefined'?(chance(s.crit/100)||!!P.buff.olum):ON.critRoll(s);let more=1;const A=e.ail;
  if(A.shock>0)more*=1.2;if(A.curse>0)more*=1.25;if(A.vuln>0)more*=1.2*(1+ST.vsVuln/100);if(A.stunned>0)more*=1.3*(1+ST.vsStun/100);if(A.frozen>0)more*=1+ST.vsFrozen/100;if(A.ign>0)more*=1+ST.vsIgnited/100;
  let tot=0,top='phys',tv=0;for(const el of ELS){const v0=s.pk[el]*mult;if(!v0){p[el]=0;continue;}let v=v0*(1-clamp(e.res[el],-100,90)/100)*more;if(crit)v*=ST.critM;p[el]=v;tot+=v;if(v>tv){tv=v;top=el;}}
  tot=Math.max(1,Math.round(tot*R(.93,1.07)));e.hp-=tot;if(NET.on&&!NET.host&&e.nid!=null)sendP(NET.peers[0],{k:'dm',z:zoneKey(),n:e.nid,v:tot});e.flash=.11;e.hurt=Math.min(1,e.hurt+.5);aggro(e);if(e.bar)e.bar.visible=true;
@@ -20493,7 +20493,7 @@ function bossMech(dt){if(!inDungeon()||guestNet())return;for(const e of Z.enemie
 
 /* ===================== 6) RASTGELE OLAYLAR ===================== */
 ENEMY.goblin=Object.assign({},ENEMY.imp||ENEMY.zombie,{n:'Hazine Goblini',spd:0,dmg:0,xp:60,col:0xc8a020,eye:0xffe060,sc:.9});
-function evRoll(){if(!inDungeon()||guestNet()||Z.boss)return;const z=Z;after(1.5,()=>{if(Z!==z)return;const rooms=z.rooms.slice(1);if(!rooms.length)return;const n=chance(.55)?1:0;for(let i=0;i<n+(chance(.15)?1:0);i++){const r=pick(rooms);const p=randIn(z,r,1.5);if(!p)continue;const ev=pick(['goblin','cage','pact','goblin','cage','legion','storm','charon','chaos','legion']);EV[ev](z,p.x,p.z);}});}
+function evRoll(){if(!inDungeon()||guestNet()||Z.boss)return;const z=Z;after(1.5,()=>{if(Z!==z)return;const rooms=z.rooms.slice(1);if(!rooms.length)return;const n=chance(.55)?1:0;for(let i=0;i<n+(chance(.15)?1:0);i++){const r=pick(rooms);const p=randIn(z,r,1.5);if(!p)continue;const ev=pick(['goblin','cage','pact','goblin','cage','legion','storm','charon','chaos','legion']);if((ev==='charon'||ev==='legion')&&typeof KSF950!=='undefined'&&!KSF950.yer(z,ev))continue;EV[ev](z,p.x,p.z);}});}
 const EV={
  goblin(z,x,y){const e=spawnEnemy(z,'goblin',x,y,2,{});if(!e)return;e.max=e.hp=e.max*6;e.gob=22;e.gobLoot=1;msg('<b style="color:#ffd040">Hazine Goblini</b> bu katta! Kaçmadan yakala.');sfx('coin');},
  cage(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);for(let i=0;i<8;i++){const a=i/8*6.28;mesh(RG.cyl,propMats().metal,g,Math.cos(a)*.7,.9,Math.sin(a)*.7,.06,1.8,.06);}mesh(RG.cyl,propMats().metal,g,0,1.8,0,.8,.08,.8);
@@ -20962,7 +20962,7 @@ let DDLEFT=0;
 {const _pd2=playerDie;playerDie=function(){if(DDLEFT>0&&inDungeon()&&!P.dead){DDLEFT--;P.hp=ST.maxHp*.5;P.ifr=2.5;hitstop(.4);shake(.9);flashFx(P.x,1.2,P.z,0xff2040,5,.5);ringFx(P.x,P.z,0xff2040,.3,7,.8);const s=uS();if(s)hitArea(P.x,P.z,6,s,3,{kb:10});bigMsg('ÖLÜME MEYDAN OKUMA','#ff4060');sfx('myth');msg(`Kalan hak: ${DDLEFT}`);return;}_pd2();};}
 {const _sz3=switchZone;switchZone=function(z,pos){const from=Z;_sz3(z,pos);if(from===TOWN&&z&&z.kind==='dungeon'){DDLEFT=mir('dd');RUNHP=0;calcStats();}};}
 
-{const _ef6=enterFloor;enterFloor=function(f,s){const b=Z;_ef6(f,s);if(Z!==b&&inDungeon()){P.kara=(P.kara||0)+2;doorOffer();chaosFloor();barrels();if(chance(.12))after(2,()=>EV.charon(Z,Z.start.x+R(-3,3),Z.start.z+R(-3,3)));}};}
+{const _ef6=enterFloor;enterFloor=function(f,s){const b=Z;_ef6(f,s);if(Z!==b&&inDungeon()){P.kara=(P.kara||0)+2;doorOffer();chaosFloor();barrels();if(chance(.12)){const z=Z;after(2,()=>{if(Z===z&&(typeof KSF950==='undefined'||KSF950.yer(z,'charon')))EV.charon(z,z.start.x+R(-3,3),z.start.z+R(-3,3));});}}};}
 const KEEPS={smith:{n:'Örsten Kıvılcım',d:'+%15 zırh, +%5 hasar',st:{armP:15,allMore:5}},alch:{n:'Boş Şişe',d:'+%30 iksir etkisi, +%2 can yenileme',st:{flaskP:30,regen:20}},occ:{n:'Mühürlü Göz',d:'+%5 kritik şansı',st:{crit:5}},gam:{n:'Hileli Zar',d:'+%20 eşya nadirliği, +%15 altın',st:{rares:20}},stab:{n:'Nal Tılsımı',d:'+%12 hareket hızı',st:{move:12}}};
 XSTAT.push(add=>{const k=P.keep&&KEEPS[P.keep];if(k)for(const s in k.st)add(s,k.st[s]);});
 XP.mirror={t:'Gece Aynası',tabs:[['m','Ayna'],['k','Emanetler']],html(){X2();if((PTAB||'m')==='m')return `<div class="xsh"><b style="color:#b080ff">☾ Karanlık: ${P.kara}</b><small>Katlardan, elitlerden ve patronlardan kazanılır. Güçlendirmeler kalıcıdır.</small></div><div class="xmc">${Object.keys(MIRROR).map(k=>{const M2=MIRROR[k],l=mir(k),c=M2.c[l];return `<div class="xmcc"><b>${M2.n}</b><div class="xtl">${Array.from({length:M2.max},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</div><small>${M2.d}</small>${l>=M2.max?'<div class="xtm">TAMAM</div>':`<button class="btn${P.kara>=c?' pri':''}" data-mir="${k}" ${P.kara>=c?'':'disabled'}>☾ ${c}</button>`}</div>`;}).join('')}</div>`;
@@ -24611,7 +24611,7 @@ function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FS
   if(P.nem&&z.floor>=P.nem.f){const p=pick(z.rooms.slice(2));const q=p&&randIn(z,p);if(q){const e=spawnEnemy(z,P.nem.t,q.x,q.z,2,{});if(e){e.nem=1;e.max*=1.6;e.hp=e.max;e.dmg*=1.25;e.name='İntikamcı '+(P.nem.n||'');e.champ=e.name;const sp=v5Spr('☠','#ff3a2a',1.1);sp.position.y=2.6;e.rig.root.add(sp);
    banner('Bir intikamcı seni arıyor',`Seni ${P.nem.f}. katta deviren ${P.nem.n} geri döndü`);sfx('bgrowl');}}}
   const el=z.enemies.filter(e=>!e.dead&&e.rar>=1&&!e.gob&&!e.nem&&!e.boss);if(el.length&&!ilkGece1093()){const b=pick(el);b.bounty=performance.now();const sp=v5Spr('☠','#ffd040',.9);sp.position.y=2.4;b.rig.root.add(sp);msg('<b style="color:#ffd070">☠ Kan Avı</b> · '+esc(b.name)+' ödüllü · 90 sn içinde tam ödül');}
-  if(chance(.3)&&!isHand557(z)&&!ilkGece1093()){/* elle kurulmuş ilk iki kata rastgele sunak düşmez */const s=z.start;const p=freeSpot(z,s.x+2,s.z+1);const g=new THREE.Group();const M=propMats();mesh(RG.box,M.stoneD||new THREE.MeshStandardMaterial({color:0x2a2030}),g,0,.5,0,1.1,1,1.1);const f=new THREE.Mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xb050ff}));f.scale.setScalar(.25);f.position.y=1.3;g.add(f);g.position.set(p.x,0,p.z);z.group.add(g);z.lights.push({x:p.x,y:1.6,z:p.z,c:0xb050ff,i:1,r:4});
+  if(chance(.3)&&!isHand557(z)&&!ilkGece1093()&&(typeof KSF950==='undefined'||KSF950.yer(z,'curse5'))){/* elle kurulmuş ilk iki kata rastgele sunak düşmez */const s=z.start;const p=freeSpot(z,s.x+2,s.z+1);const g=new THREE.Group();const M=propMats();mesh(RG.box,M.stoneD||new THREE.MeshStandardMaterial({color:0x2a2030}),g,0,.5,0,1.1,1,1.1);const f=new THREE.Mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xb050ff}));f.scale.setScalar(.25);f.position.y=1.3;g.add(f);g.position.set(p.x,0,p.z);z.group.add(g);z.lights.push({x:p.x,y:1.6,z:p.z,c:0xb050ff,i:1,r:4});
    const C=pick([['Düşman canı +%35','hp'],['Düşman hızı +%20','spd'],['Düşman hasarı +%25','dmg']]);const it={kind:'curse5',x:p.x,z:p.z,r:1.8,label:'Lanet Sunağı · '+C[0]+' → ganimet +%40',g,act(){if(z.curse)return;z.curse=C[1];v5c('curse');for(const e of z.enemies){if(e.dead)continue;if(C[1]==='hp'){e.max*=1.35;e.hp*=1.35;}if(C[1]==='spd')e.spd*=1.2;if(C[1]==='dmg')e.dmg*=1.25;}f.material.color.setHex(0xff3050);sfx('phase');banner('Lanet kabul edildi',C[0]+' · bu kat ganimet +%40');z.inter.splice(z.inter.indexOf(it),1);}};z.inter.push(it);z.labels.push({x:p.x,y:2.2,z:p.z,t:'Lanet Sunağı',sub:C[0]});}
   if(false){const r=pick(z.rooms.slice(1));const p=r&&randIn(z,r);if(p){const g=new THREE.Group();mesh(RG.box,new THREE.MeshStandardMaterial({color:0x140c08,emissive:0x400a04,emissiveIntensity:.6}),g,0,.45,0,1.1,.9,.75);g.position.set(p.x,0,p.z);z.group.add(g);
    const it={kind:'cchest5',x:p.x,z:p.z,r:1.6,label:'Lanetli Sandık · 20 sn hayatta kal',g,act(){z.inter.splice(z.inter.indexOf(it),1);cchestRun(z,p,g);}};z.inter.push(it);z.labels.push({x:p.x,y:1.8,z:p.z,t:'Lanetli Sandık',sub:'dalga etkinliği'});}}
@@ -24817,7 +24817,7 @@ let BEZ5=null;
 let ZAR63=null;function zarDoku63(){if(ZAR63)return ZAR63;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#d8c498';g.fillRect(0,0,64,64);
  g.strokeStyle='#5a4226';g.lineWidth=7;g.strokeRect(0,0,64,64);g.fillStyle='#8a6c42';for(let i=0;i<40;i++)g.fillRect(i*37%64,i*23%64,1+i%3,1);
  g.fillStyle='#24140a';for(const [x,y] of [[18,18],[46,18],[32,32],[18,46],[46,46]]){g.beginPath();g.arc(x,y,5.5,0,7);g.fill();}ZAR63=new THREE.CanvasTexture(c);ZAR63.encoding=THREE.sRGBEncoding;return ZAR63;}
-{const _ef=enterFloor;enterFloor=function(){const pz=Z;if(BEZ5&&BEZ5.z===pz){betEnd(false,'kat terk edildi');}const r=_ef.apply(this,arguments);try{if(Z!==pz&&Z.kind==='dungeon'&&!Z.boss&&chance(.4)&&P.gold>=200){const z=Z,s=z.start,p=freeSpot(z,s.x-2,s.z+1);const g=new THREE.Group();const d=new THREE.Mesh(RG.box,new THREE.MeshStandardMaterial({map:zarDoku63(),color:0xa89470,emissive:0x3a2408,emissiveIntensity:.35,roughness:.8}));d.scale.setScalar(.55);d.position.y=1.1;d.rotation.set(.6,.7,0);g.add(d);g.position.set(p.x,0,p.z);z.group.add(g);z.anim.push({t:'rot',o:d});
+{const _ef=enterFloor;enterFloor=function(){const pz=Z;if(BEZ5&&BEZ5.z===pz){betEnd(false,'kat terk edildi');}const r=_ef.apply(this,arguments);try{if(Z!==pz&&Z.kind==='dungeon'&&!Z.boss&&chance(.4)&&P.gold>=200&&(typeof KSF950==='undefined'||KSF950.yer(Z,'bet5'))){const z=Z,s=z.start,p=freeSpot(z,s.x-2,s.z+1);const g=new THREE.Group();const d=new THREE.Mesh(RG.box,new THREE.MeshStandardMaterial({map:zarDoku63(),color:0xa89470,emissive:0x3a2408,emissiveIntensity:.35,roughness:.8}));d.scale.setScalar(.55);d.position.y=1.1;d.rotation.set(.6,.7,0);g.add(d);g.position.set(p.x,0,p.z);z.group.add(g);z.anim.push({t:'rot',o:d});
  const it={kind:'bet5',x:p.x,z:p.z,r:1.7,label:'Kader Zarı · '+bahis996(.2,.5,z.floor)+' altın bahis',g,act(){if(BEZ5)return;if(!zar996(z))return;const st=bahis996(.2,.5,z.floor);P.gold-=st;BEZ5={z,st,t:180,tot:z.enemies.filter(e=>!e.dead&&!e.summon).length||1,k0:z.enemies.filter(e=>e.dead).length};z.group.remove(g);z.inter.splice(z.inter.indexOf(it),1);sfx('coins');banner('Kader Zarı atıldı',`${st} altın · 3 dakikada %80 temizle, ölme → ${Math.floor(st*2.5)} altın`);}};z.inter.push(it);z.labels.push({x:p.x,y:2,z:p.z,t:'Kader Zarı',sub:'bahis'});}}catch(e){self.KH&&KH(e)}return r;};}
 function betEnd(win,why){if(!BEZ5)return;const b=BEZ5;BEZ5=null;const h=document.getElementById('bet5');if(h)h.remove();if(win){const g=Math.floor(b.st*2.5);P.gold+=g;sfx('coins');sfx('lvl');inv5Toast('ZAR TUTTU',`+${g} altın`,'#ffd070');}else{sfx('ui_err');inv5Toast('ZAR TUTMADI',why||'','#ff6a5a');}save();}
 XTICK.push(dt=>{if(!BEZ5)return;if(Z!==BEZ5.z)return;BEZ5.t-=dt;let alive=0;for(const e of Z.enemies)if(!e.dead&&!e.summon)alive++;const clr=Math.max(0,1-alive/BEZ5.tot);let h=document.getElementById('bet5');if(!h){h=document.createElement('div');h.id='bet5';document.body.appendChild(h);}
@@ -25984,7 +25984,7 @@ function evAdd7(kind,label,col,act){const r=evRoom7();if(!r)return;const x=r.cx+
  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.05,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;g.add(ring);g.position.set(x,0,z);Z.group.add(g);
  const o={kind:'ev7',x,z,r:1.6,label,g,act:function(){if(this.used)return;this.used=true;g.visible=false;act(x,z);}};Z.inter.push(o);Z.labels&&Z.labels.push({x,y:2,z,t:label});XTICK7.push(dt=>{m.rotation.y+=dt*2;m.position.y=1.3+Math.sin(performance.now()/400)*.12;});}
 const XTICK7=[];XTICK.push(dt=>{if(!Z||Z.kind==='town'){XTICK7.length=0;return;}for(const f of XTICK7)f(dt);});
-function evSpawn7(){if(!Z||Z.kind!=='dungeon'||!Z.rooms||Z.ev7)return;Z.ev7=1;if(!chance(.45))return;XTICK7.length=0;const k=pick(['rehine','tuccar','duello','tavan']);const A=ACTS[Z.act]||ACTS[0];
+function evSpawn7(){if(!Z||Z.kind!=='dungeon'||!Z.rooms||Z.ev7)return;Z.ev7=1;if(!chance(.45)||!(typeof KSF950==='undefined'||KSF950.yer(Z,'ev7')))return;XTICK7.length=0;const k=pick(['rehine','tuccar','duello','tavan']);const A=ACTS[Z.act]||ACTS[0];
  if(k==='rehine')evAdd7(k,'⛓ Rehine · kurtar',0x7fe0ff,(x,z)=>{for(let i=0;i<6;i++)spawnEnemy(Z,pick(A.mobs),x+R(-4,4),z+R(-4,4),i<1?1:0);banner('Pusu!','Rehineyi kurtarmak için dalgayı temizle');const want=Z.enemies.filter(e=>!e.dead).length;let n=0;const chk=()=>{if(!Z)return;const al=Z.enemies.filter(e=>!e.dead&&!e.ally&&dist(e.x,e.z,x,z)<10).length;if(al===0||n++>60){P.gold+=150+P.lvl*15;gainXp(xpNeed(P.lvl)*.08);dropItem(makeGear(Z.alvl,2),x,z);banner('Rehine kurtarıldı','+altın, +tecrübe, nadir eşya');sfx('lvl');}else after(1,chk);};after(2,chk);});
  if(k==='tuccar'){const it=makeGear(Z.alvl+1,chance(.3)?3:2);const pr=Math.round(itemValue(it)*3+100);evAdd7(k,'⚖ Gezgin tüccar · '+pr+' altın',0xffd060,(x,z)=>{if(P.gold<pr){llPush('⚖ Tüccar: “Altının yetmiyor, yolcu.”');const o=Z.inter[Z.inter.length-1];if(o){o.used=false;o.g.visible=true;}return;}P.gold-=pr;dropItem(it,x,z);llPush('⚖ Tüccardan alındı: '+labelText(it));sfx('gold');});}
  if(k==='duello')evAdd7(k,'⚔ Lanetli düello',0xff4060,(x,z)=>{const e=spawnEnemy(Z,pick(A.mobs),x,z,2);if(e){e.hp*=2.5;e.max*=2.5;e.dmg*=1.3;e.name=(e.name||'')+' · Düellocu';e.duel7=1;}banner('Lanetli düello','Onu yen, ödül senin');});
@@ -30580,17 +30580,20 @@ const ON={_:{},err:{},cf:0,
  reduce(ev,v,a,b,c){const L=this._[ev];if(!L)return v;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(v,a,b,c);if(r!==undefined)v=r;}catch(x){this._e(ev,h,x);}if(!(v>0))return v;}return v;},
  first(ev,a,b){/* undefined dönmeyen ilk sonuç */const L=this._[ev];if(!L)return undefined;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(a,b);if(r!==undefined)return r;}catch(x){this._e(ev,h,x);}}return undefined;},
  list(){const o={};for(const k in this._)o[k]=this._[k].map(h=>(h.id||'?')+':'+h.p);return o;}};
-ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];
+ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];ON.critFlag=0;
+/* Roll once per original hit; overrides never mutate the shared skill or player buff. */
+ON.critRoll=function(s){const f=ON.critFlag;return chance(f===-1?0:s.crit/100)||!!P.buff.olum||f===1;};
 /* ---------- tek sarmalayıcılı tetikleyiciler ---------- */
-{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))||!e||e.dead||!s)return _dh.apply(this,arguments);
+{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!e||e.dead||!s)return _dh.apply(this,arguments);
+  if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))&&!ON.critFlag)return _dh.apply(this,arguments);
   /* Nested chain/kill-nova hits and their listeners must not overwrite the parent critical flag. */
-  const parentCrit=ON.cf;try{
+  const parentCrit=ON.cf,parentFlag=ON.critFlag;ON.critFlag=0;try{
   const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
-  let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
+  let res;ON.critFlag=C.crit?1:C.nocrit?-1:0;
   let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
-  if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;
-  }finally{ON.cf=parentCrit;}};}
+  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;ON.critFlag=0;}
+  if(res>0)ON.emit('hit',e,s,res,!!(ON.cf||(C.crit&&!(o&&o.ashStaffEcho6))),o);return res;
+  }finally{ON.cf=parentCrit;ON.critFlag=parentFlag;}};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}const olc=P&&ON.has('hurtSon'),h=olc?P.hp+(P.es||0):0,r=_eh.call(this,src,dmg,el,kind);if(olc&&P)ON.emit('hurtSon',src,h-P.hp-(P.es||0));return r;};}
@@ -94985,14 +94988,21 @@ const HUD950=(()=>{
    ve işaret çizeri (nota, ünlem, hançer, zzz: tek InstancedMesh, kameraya dönük, ışıksız). Kapatma: ?c950=0 (kanarya) ?c952=0 ?c954=0 ?c955=0 */
 const KSF950=(()=>{
  const T=(a,b)=>T16(a,b),AY={};
- /* 2026-12-25 (Emre): bu üçü oyuna kendiliğinden karışıyordu, Ayarlar'dan açılana kadar kapalı durur. Deneme: ?cNNN=1. Kayıtları silinmez */
- const KAPALI={1078:1,1100:1,1105:1},UQ=new URLSearchParams(location.search),secik=n=>KAPALI[n]?SET['k'+n]===true||SET['k'+n]!==false&&UQ.get('c'+n)==='1':SET['k'+n]!==false;
+ /* KAPALI: yalnız Emre'nin onayıyla kapalı başlatılan modül numaraları (şimdilik yok; 1078, 1100, 1105 açık). Deneme: ?cNNN=1. Kayıtları silinmez */
+ const KAPALI={},UQ=new URLSearchParams(location.search),secik=n=>KAPALI[n]?SET['k'+n]===true||SET['k'+n]!==false&&UQ.get('c'+n)==='1':SET['k'+n]!==false;
  const acik=n=>acik710(n)&&(typeof SET==='undefined'?!KAPALI[n]:secik(n));
  /* özel iş konabilir mi: elle kurulu 1-2 (557), 5'li dönüm katları (713), patron, bölüm bekçisi (25), eğitim, giriş ve arena katları hariç */
  const donum=z=>!!(z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.eski955||z.kuyu||(z.el713&&!z.ds767)||(z.ff||z.floor)%5===0);
  const uygun=z=>!!(z&&z.kind==='dungeon'&&realFloor(z)&&!donum(z));
  /* sade kat: ayrıca 268'in dönüm (Diyar Bekçisi) ve güvenli oda katı değil. Av ve eski kat yalnız buralarda başlar */
  const sade=z=>{if(!uygun(z))return false;const p=plan268(z.floor);return !p.donum&&!p.safe;};
+ /* Kat sırası: her sistem kendi başına zar atınca tek kata yedi karşılaşma düşüyordu (ölçüldü: 7. kat). Karşılaşmalar tek yerden yer ister:
+    eski dolgular (kayıkçı, lejyon, lanet sunağı, zar, 77'nin odası) kat başına en çok 2; canlı dünyanınkiler (inişçi, yalancı dirilen, korkuluk, eser) usta ve kuşatılmış ekiple birlikte en çok 2.
+    Yer bulamayan kaybolmaz: kendi kaydı durur, bir kez geri çevrilen ikincide yerini alır. */
+ const DOLGU={charon:1,legion:1,curse5:1,bet5:1,ev7:1},BEK={};
+ function yer(z,k){if(!z||!z.floor)return true;const q=z.sira950||(z.sira950={d:0,y:0,v:{}});if(DOLGU[k]&&q.v[k])return false;/* aynı dolgu iki kez düşmez */if(q.v[k]!==undefined)return q.v[k];if(DOLGU[k])return q.v[k]=q.d<2&&!!++q.d;
+  let s=q.y;try{if(typeof USTA1134!=='undefined'&&USTA1134.on()){const r=USTA1134.rec(),u=r&&USTA1134.burada(r,z.floor);if(u&&(!r.l[u]||r.o[u]))s++;}}catch(e){self.KH&&KH(e)}const ek=P&&P.k1078&&P.k1078.ekp;if(ek&&ek.some&&ek.some(e=>e.d==='kayip'&&e.f===z.floor))s++;
+  if(s<2||(BEK[k]|0)>=1){BEK[k]=0;q.y++;return q.v[k]=true;}BEK[k]=(BEK[k]|0)+1;return q.v[k]=false;}
  const tohum=(a,b)=>{let h=Math.imul((a|0)^Math.imul((b|0)+1,0x9e3779b1),0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^(h>>>16))>>>0;};
  const RNG=a=>{a=a>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
  /* hedefe yürüme uzaklığı: her açık hücrede adım sayısı (dört yön) */
@@ -95037,7 +95047,7 @@ const KSF950=(()=>{
  /* söz verilmiş ödül: eleğe (53, 415) takılmaz. Eşsiz ve İlahi yine oyunun ganimet saatine (418) bağlı; sabit verilen tek parça hariç */
  const odul=(it,x,z,sabit)=>{if(it){it._k=1;sabit?CAD418.fixed(it,x,z):dropItem(it,x,z);}};
  const nadir=(r,yedek)=>CAD418.ready(r)?r:yedek;
- return{odul,nadir,T,acik,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
+ return{odul,nadir,T,acik,yer,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
 })();
 
 /* 950 · Kanarya (Emre'nin 12. seçimi). Eski madencinin kafesli kuşu omuzdaki sırıkta taşınır.
@@ -101270,7 +101280,7 @@ const RAK1078=(()=>{
  const odaSec=(z,rn)=>{const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.w>=4&&o.h>=4&&o.k713!=='v');return O[Math.floor(rn()*O.length)]||null;};
  function katta(){S.o=null;S.rig=null;const z=Z;S.z=z;if(!C.dy()||!C.gercek(z)||z.boss||z.hand557)return;const r=rec(),rn=KSF950.RNG((z.seed||1)^0x1f78);
   const g=r.gomu.find(o=>!o.al&&o.k===z.floor);if(g){const o=odaSec(z,rn),p=o&&C.yer(z,o.cx+rn()*2-1,o.cy+rn()*2-1,2.4);if(p)cesetKur(z,g,p);}
-  if(!C.sade(z))return;const c=r.rak.find(o=>o.p!=='kale'&&Math.abs(o.k-z.floor)<=(o.p==='in'?1:0)&&o.gor!==z.floor);if(c&&rn()<.6){const o=odaSec(z,rn),p=o&&C.yer(z,o.cx,o.cy,3.4);if(p){c.k=z.floor;c.gor=z.floor;canliKur(z,c,p);}}}
+  if(!C.sade(z))return;const c=r.rak.find(o=>o.p!=='kale'&&Math.abs(o.k-z.floor)<=(o.p==='in'?1:0)&&o.gor!==z.floor);if(c&&rn()<.6){const o=odaSec(z,rn),p=o&&C.yer(z,o.cx,o.cy,3.4);if(p&&KSF950.yer(z,'inisci')){c.k=z.floor;c.gor=z.floor;canliKur(z,c,p);}}}
  function cesetKur(z,o,p){const g=new THREE.Group(),m=new THREE.Mesh(ceset(),KIR718.mt());g.position.set(p.x,0,p.z);g.rotation.y=o.i*1.7;m.userData.keep12=1;g.add(m);z.group.add(g);decal(TEX.blood[o.i%3],p.x,p.z,2,0x3a0c08,.6,1e9,false,z);
   z.inter.push({kind:'ceset1078',x:p.x,z:p.z,r:1.7,g,label:ad(o.i),act(){if(this.used)return;const it=this;BOON_OPEN=true;
    modal(`<div class="rcw iki719" data-dur><small>${T(`${o.g}. gün · ${o.k}. kat`,`Day ${o.g} · floor ${o.k}`)}</small><h3>${esc(ad(o.i))}</h3><p>${T(NED[o.n][0],NED[o.n][1])}</p><p><i>${T(NOT[o.t][0],NOT[o.t][1])}</i></p><div class="iki719s"><button class="iki719o" data-s="0"><b>${T('Çantasını al','Take the bag')}</b><small>${T('Bir silah ya da zırh. Geri kalanını toprak bile istemez, burada toprak yok.','A weapon or armour. Even the earth wants none of the rest, and there is no earth here.')}</small></button><button class="iki719o" data-s="1"><b>${T('Üstünü taşla ört','Cover them with stones')}</b><small>${T('Eşyası onda kalır. İnişçiler bunu duyar: hepsi sana biraz daha yakın.','They keep what is theirs. The delvers will hear of it: all of them warm to you a little.')}</small></button></div></div>`,
@@ -101341,7 +101351,7 @@ const TAR1078=(()=>{
  function yerles(){const r=C.dy()?rec():null,n=r?Math.min(EN,Math.ceil(r.mur*.7)):0;S.q=n;if(S.son===n)return;S.son=n;for(let i=0;i<EN;i++){const y=S.Y[(i*5)%EN],k=i<n?.95+((i*37)%10)*.016:0,sn=cellAt(TOWN,y[0]|0,y[1]|0)===0;Q.setFromAxisAngle(YY,y[2]+((i*13)%7-3)*.03);const s=sn?k:0;M4.compose(V.set(y[0],s?0:-9,y[1]),Q,SC.setScalar(s+.0001));S.im.setMatrixAt(i,M4);
    M4.compose(V.set(y[0]+Math.sin(y[2])*.43*s,s?.84*s:-9,y[1]+Math.cos(y[2])*.43*s),Q,SC.set(.028,.06,.028));S.al.setMatrixAt(i,M4);}S.im.instanceMatrix.needsUpdate=S.al.instanceMatrix.needsUpdate=true;S.im.visible=S.al.visible=n>0;}
  /* ---------- Yalancı Dirilen ---------- */
- function katta(){const z=Z;if(!C.dy()||!C.sade(z)||(z.ff||0)<4||!P.k1078)return;const r=rec();if(!(r.yal>=1))return;const rn=KSF950.RNG((z.seed||1)^0x1c78);if(rn()>.4)return;const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.k713!=='v'),o=O[Math.floor(rn()*O.length)],p=o&&C.yer(z,o.cx,o.cy,2);if(!p)return;r.yal-=1;
+ function katta(){const z=Z;if(!C.dy()||!C.sade(z)||(z.ff||0)<4||!P.k1078)return;const r=rec();if(!(r.yal>=1))return;const rn=KSF950.RNG((z.seed||1)^0x1c78);if(rn()>.4)return;const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.k713!=='v'),o=O[Math.floor(rn()*O.length)],p=o&&C.yer(z,o.cx,o.cy,2);if(!p||!KSF950.yer(z,'yalanci'))return;r.yal-=1;
   const e=spawnEnemy(z,ENEMY.flagell?'flagell':'cultist',p.x,p.z,2,{hpMul:.8});if(!e)return;e.dir1078=1;e.name=T('Yalancı Dirilen','False Returned');for(let i=0;i<3;i++){const q=freeSpot(z,p.x+Math.sin(i*2.1)*1.6,p.z+Math.cos(i*2.1)*1.6),d=spawnEnemy(z,'cultist',q.x,q.z,0,{});if(d)d.name=T('Küskün Mürit','Bitter Follower');}
   after(4,()=>{if(Z===z&&!P.dead)msg(`<i style="color:#c9a890">${T('Bu katta biri senin sözlerini tekrar ediyor. Yanlış yerlerini vurgulayarak.','Someone on this floor is repeating your words, stressing the wrong ones.')}</i>`);});}
  if(C.AK){
@@ -101377,7 +101387,7 @@ const TOR1078=(()=>{
   const n=Math.min(LOW||MOBILE?6:12,Math.ceil(L.length*.4));for(const e of L.slice(0,n)){e.tor1078=k;for(const w in q.r)e.res[w]=(e.res[w]||0)+q.r[w];if(q.sp)e.spd*=q.sp;if(q.hp){e.max*=q.hp;e.hp=Math.min(e.hp,e.max);}
    const s=(e.d.sc||1),m=new THREE.Mesh(geo(k),KIR718.mt()),by=e.d.rig==='beast'?.62:1.08;m.position.set(0,by*s,(e.d.rig==='beast'?-.05:-.27)*s);if(e.d.rig==='beast')m.rotation.x=-1.4;m.scale.setScalar(kl(s,.75,1.35));m.userData.keep12=1;e.rig.yaw.add(m);e.torM=m;S.L.push(e);}
   const ks=`${T(q.n[0],q.n[1])}: ${T(q.a[0],q.a[1])}`;if(r.torS!==z.act+k){r.torS=z.act+k;after(6.5,()=>{if(Z===z&&!P.dead)msg(`${T('Burada sana','Here they call you')} <b style="color:#d4ba8a">${T(AD[k][0],AD[k][1])}</b>${T(' diyorlar',' ')} · ${ks}`);});}
-  if(C.sade(z)&&(z.ff||0)>5&&rn()<.34){const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.w>=4&&o.h>=4&&o.k713!=='v'),o=O[Math.floor(rn()*O.length)],p=o&&C.yer(z,o.cx,o.cy,2.4);if(p){const g=new THREE.Group(),m=new THREE.Mesh(korkuluk(),KIR718.mt());m.userData.keep12=1;m.castShadow=true;g.position.set(p.x,0,p.z);const s0=z.start||p;g.rotation.y=Math.atan2(s0.x-p.x,s0.z-p.z);g.add(m);z.group.add(g);
+  if(C.sade(z)&&(z.ff||0)>5&&rn()<.34){const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.w>=4&&o.h>=4&&o.k713!=='v'),o=O[Math.floor(rn()*O.length)],p=o&&C.yer(z,o.cx,o.cy,2.4);if(p&&KSF950.yer(z,'korkuluk')){const g=new THREE.Group(),m=new THREE.Mesh(korkuluk(),KIR718.mt());m.userData.keep12=1;m.castShadow=true;g.position.set(p.x,0,p.z);const s0=z.start||p;g.rotation.y=Math.atan2(s0.x-p.x,s0.z-p.z);g.add(m);z.group.add(g);
     S.it={kind:'kork1078',x:p.x,z:p.z,r:1.8,g,label:T(`Senin korkuluğun · “${AD[k][0]}” · kır`,`Your effigy · “${AD[k][1]}” · break it`),act(){if(this.used)return;this.used=true;g.visible=false;kir(z,t,p);}};z.inter.push(S.it);}}}
  function kir(z,t,p){for(const e of S.L)if(!e.dead)coz(e);t.b=Math.max(C.rec().g+1,t.b-4);sfx('break');shake(.25);smoke(p.x,.8,p.z,LOW?4:10,[.3,.26,.2],.9,1.3);dropMat('ruh',2,p.x,p.z);let n=0;for(const e of z.enemies)if(!e.dead&&!e.boss&&!e.aggro&&Math.hypot(e.x-p.x,e.z-p.z)<22){e.aggro=true;n++;}msg(T('Korkuluk dağıldı. Töre bu katta çözüldü, ama sesi duyuldu.','The effigy falls apart. The custom is broken on this floor, but the noise carried.'));save();}
  if(C.AK){
@@ -104273,7 +104283,7 @@ const ESER1100=(()=>{
   return RS[k]=cv.toDataURL('image/png');}
  /* ---------- zindan ---------- */
  const kaide=()=>{const b=RG.box,c=RG.cyl;return KIR718.paint([[c,0,.1,0,.72,.2,.72,0x4c463c],[c,0,.42,0,.42,.5,.42,0x5e574b],[c,0,.72,0,.56,.12,.56,0x6c6456],[b,.5,.08,.4,.3,.14,.22,0x544d42,0,0,.5],[b,-.52,.06,.3,.2,.1,.26,0x544d42,0,0,-.4]]);};
- function kur(z){if(z.t1100)return;z.t1100=1;const r=rec();if(z.floor<3||r.e.length>=12)return;r.bs++;const x=Q.rast((r.s^Math.imul(z.floor,3331)^Math.imul(r.no+r.bs*17,911))|0);if(r.no&&r.bs<4&&x()>.36)return;const O=(z.rooms||[]).filter(o=>o.w>5&&o.h>5&&!(z.start&&z.start.x>o.x&&z.start.x<o.x+o.w&&z.start.z>o.y&&z.start.z<o.y+o.h));for(const o of Q.kar(O,x).slice(0,7)){const p=C.yer(z,o.x+o.w/2+(x()-.5)*2,o.y+o.h/2+(x()-.5)*2,2.6);if(!p||p.x<o.x||p.x>o.x+o.w||p.z<o.y||p.z>o.y+o.h)continue;koy(z,p,x);return;}}
+ function kur(z){if(z.t1100)return;z.t1100=1;const r=rec();if(z.floor<3||r.e.length>=12)return;r.bs++;const x=Q.rast((r.s^Math.imul(z.floor,3331)^Math.imul(r.no+r.bs*17,911))|0);if(r.no&&r.bs<4&&x()>.36||!KSF950.yer(z,'eser'))return;const O=(z.rooms||[]).filter(o=>o.w>5&&o.h>5&&!(z.start&&z.start.x>o.x&&z.start.x<o.x+o.w&&z.start.z>o.y&&z.start.z<o.y+o.h));for(const o of Q.kar(O,x).slice(0,7)){const p=C.yer(z,o.x+o.w/2+(x()-.5)*2,o.y+o.h/2+(x()-.5)*2,2.6);if(!p||p.x<o.x||p.x>o.x+o.w||p.z<o.y||p.z>o.y+o.h)continue;koy(z,p,x);return;}}
  function koy(z,p,x){const r=rec(),e=r.ky.length&&x()<.6?r.ky[0]:Q.eser(yasa(),x);KIR718.ob(z,kaide(),p.x,0,p.z);const m=ag(e,1.15);m.position.set(p.x,.78,p.z);z.group.add(m);const it={kind:'eser1100',x:p.x,z:p.z+.6,r:1.7,label:ad(e),get used(){return !!m.userData.al;},act(){if(m.userData.al)return;if(rec().e.length>=12){msg(T2('Çantada yer yok. Eserleri kalede bırak.','No room. Leave some at the keep.'));return;}m.userData.al=1;z.group.remove(m);al(e,z.floor);}};z.inter.push(it);S.mz={z,m,it};return it;}
  function al(e,kat){const r=rec();r.ky=r.ky.filter(q=>q!==e);e.no=++r.no;e.kat=kat;r.bs=0;r.e.push(e);sfx('unique');msg(`<b style="color:#d4ba8a">${ad(e)}</b> · ${T2('Ne yaptığı yazmıyor.','It does not say what it does.')}`);save();return e;}
  /* ---------- deney ---------- */
