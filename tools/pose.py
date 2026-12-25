@@ -4,11 +4,12 @@ Kullanım: python3 tools/pose.py SINIF [silah ...] [--act ANIM@t] [--out dizin]
   ör. python3 tools/pose.py sovalye sword great axe --act slash@.45
 Çıktı: <out>/<sinif>_<silah>_<idle|act>_<yan|on>.png (ölçek 1). Sınıflar: sovalye cadi avci rahip arbalet"""
 import asyncio, functools, http.server, socketserver, threading, os, glob, sys
+from lib import oyun
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
+s=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
 a=[x for x in sys.argv[1:] if x!='--dun']; out='qa_out/pose'; act=None
 dun='--dun' in sys.argv[1:]
 if dun: sys.argv.remove('--dun')
@@ -28,16 +29,10 @@ async def main():
         b=await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0],args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
         pg=await (await b.new_context(viewport={'width':640,'height':640})).new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');")
-        await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(4000)
-        ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
-        clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-        await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
-        await pg.wait_for_selector('#cName',state='visible',timeout=120000)
-        await pg.evaluate("c=>{const b=document.querySelector('#clsCards [data-cls='+c+']');if(b)b.click()}",cls); await pg.wait_for_timeout(300)
-        await pg.fill('#cName','QA'); await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
+        ev=await oyun.gir(pg,f'http://127.0.0.1:{s.server_address[1]}/index.html',sinif=cls); clean=oyun.TEMIZ
         await ev("(()=>{document.querySelectorAll('.modal,[id^=dly],.ovl').forEach(x=>x.remove());try{modalClose()}catch(e){};P.daily={last:dayKey(),st:1};const f=freeSpot(Z,P.x+3,P.z+3);P.x=f.x;P.z=f.z;P.ang=0;return 1})()")
         if dun:
-            await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)
+            await oyun.kat(pg,2,55)
             await ev("(()=>{for(const e of Z.enemies){if(e.mesh)e.mesh.visible=false;if(e.rig&&e.rig.root)e.rig.root.visible=false;}Z.enemies.length=0;P.hp=P.maxHp=1e9;return 1})()")
         if os.environ.get('KM_CB'): await ev("(()=>{GRIP15.force=%s;return 1})()"%os.environ['KM_CB'])
         await ev(CAM); await ev("(()=>{P.face=0;const _a=animRig;animRig=function(r,dt,s){if(window.__walk&&P.rig===r){s.spd=2.4;}return _a.apply(this,arguments)};return 1})()"); await pg.wait_for_timeout(600)

@@ -54,8 +54,8 @@ function hue13(col,h={}){HC13.setRGB(1,1,1).set(col).getHSL(h);return h;}
   else if(h.h>.45&&h.h<.7)spr13(h.l>.6?'frost':'bolt',x,y,z,sc,.45,{gr:.5});else if(h.h>.2&&h.h<.45)spr13('poison',x,y,z,sc*1.2,.9,{gr:.8,op:.7});else if(h.h>.7)spr13('dsmoke',x,y,z,sc,.8,{gr:.8,op:.7});}catch(e){}return ret;};}
 {const _bf=boltFx;boltFx=function(pts){const r=_bf.apply(this,arguments);try{if(FX13.on&&pts&&pts.length>1){const p=pts[pts.length-1];spr13('bolt',p[0],(p[1]||1),p[2],1.3,.25,{gr:.2});}}catch(e){}return r;};}
 /* ---- büyü: rün çemberi ---- */
-{const _us=useSkill;useSkill=function(i){const st=P&&P.actStamp;const r=_us.apply(this,arguments);try{if(FX13.on&&P&&P.actStamp!==st){const sk=SKILLS[P.load[i]];if(sk&&sk.tags&&sk.tags.includes('spell')&&!(sk.tags.includes('attack')&&i===0))decal13('rune',P.x,P.z,2.4,1.1,{op:.8,spin:1.6,col:ELFX13[sk.el]?ELFX13[sk.el][1]:0xffd890});}}catch(e){}return r;};}
-{const _tl=tele;tele=function(o){const r=_tl.apply(this,arguments);try{if(FX13.on&&o&&o.own==='p'&&o.r>1.2&&o.shape==='circle')decal13('rune',o.x,o.z,o.r*2.1,(o.delay||.6)+.3,{op:.55,spin:.8,col:0xffd0a0});}catch(e){}return r;};}
+{const _us=useSkill;useSkill=function(i){const st=P&&P.actStamp;const r=_us.apply(this,arguments);try{if(FX13.on&&P&&P.actStamp!==st){const sk=SKILLS[P.load[i]];if(sk&&sk.tags&&sk.tags.includes('spell')&&!(sk.tags.includes('attack')&&i===0))decal13('rune',P.x,P.z,2.4,1.1,{op:.8*ALAN03,spin:1.6,col:ELFX13[sk.el]?ELFX13[sk.el][1]:0xffd890});}}catch(e){}return r;};}
+{const _tl=tele;tele=function(o){const r=_tl.apply(this,arguments);try{if(FX13.on&&o&&o.own==='p'&&o.r>1.2&&o.shape==='circle')decal13('rune',o.x,o.z,o.r*2.1,(o.delay||.6)+.3,{op:.55*ALAN03,spin:.8,col:0xffd0a0});}catch(e){}return r;};}
 /* ---- durum katmanları ---- */
 function statusClear13(e){const s=e.st13;if(!s)return;s.removeFromParent();s.material.dispose();e.st13=null;}
 XTICK.push(()=>{if(!FX13.on||!Z||!Z.enemies)return;for(const e of Z.enemies){const A=e.ail,root=e.rig?.root;const want=!FX13.on||!A||!root||e.dead?null:A.frozen>0?'frost':A.shock>0?'bolt':A.ign>0?'ember':null;

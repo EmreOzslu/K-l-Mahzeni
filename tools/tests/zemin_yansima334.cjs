@@ -4,7 +4,7 @@ const engine=read('cekirdek/03_engine.js'),biome=read('dunya/75_biomes.js'),fx=r
 const calls=[],texture={image:{width:4,height:4}};
 const ctx2={drawImage:img=>calls.push(img),fillRect:()=>calls.push(ctx2.globalCompositeOperation)};
 class Mesh{constructor(g,m){this.material=m;this.rotation={};this.position={set(){}};this.scale={setScalar(){}};}}
-const ctx=vm.createContext({Z:{kind:'dungeon'},FXG:{ring:{}},THREE:{Mesh},SURFACE_HAZE276:.4,
+const ctx=vm.createContext({Z:{kind:'dungeon'},FXG:{ring:{}},THREE:{Mesh,PlaneGeometry:class{},FrontSide:0},SURFACE_HAZE276:.4,
  cnv:(width,height)=>({width,height,getContext:()=>ctx2}),ctex:image=>({image}),
  decal:(...a)=>a,addFx:(m,t,cb)=>{m.update=cb;return m;},fadeMat:(color,opacity)=>({color,opacity}),
  lerp:(a,b,t)=>a+(b-a)*t,easeOut:x=>x});

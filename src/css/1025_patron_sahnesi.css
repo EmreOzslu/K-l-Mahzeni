@@ -1,0 +1,6 @@
+/* 1025 · patron çubuğunun altında özellik ya da görev satırı durur; patronun lafı onun altına iner */
+body.gorev1025 #bark602{top:calc(var(--st,0px) + 92px)}
+body.mob.gorev1025 #bark602{top:calc(var(--st,0px) + 88px)}
+@media(orientation:landscape){body.gorev1025:has(#bark602.on) #hamle850{top:calc(var(--st,0px) + 150px)}}
+/* telefonda afiş, başlık ve faz da o satırın altında durur */
+html:root body.hud-mob.gorev1025 :is(#banner,#w1title,.ph5,#y1025#y1025#y1025#y1025#y1025){top:calc(var(--st,0px) + 90px)!important}

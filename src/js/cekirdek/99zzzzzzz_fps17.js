@@ -32,11 +32,25 @@ function flat17i(g0,M){const A=g0.attributes,P=A.position,N=A.normal,U=A.uv&&A.u
  const I=g0.index;let ix;if(I){ix=new Uint32Array(I.count);for(let i=0;i<I.count;i++)ix[i]=I.getX(i);}else{ix=new Uint32Array(c);for(let i=0;i<c;i++)ix[i]=i;}
  /* negatif ölçek (ayna) üçgen yönünü çevirir: dönüştürülmüş indekssiz kopyada applyMatrix4 bunu düzeltmiyordu, burada da aynı (davranış korunur) */
  return {p,n,u,ix,c,col};}
-function geo17(L,bi,inv){/* L: parçalar; bi: parça→kemik sırası; inv: kök tersi. Kök-yerel, kemik indeksli tek İNDEKSLİ geometri */
- const M=FPS17.M||(FPS17.M=new THREE.Matrix4());let n=0,ni=0;const parts=L.map(m=>{M.multiplyMatrices(inv,m.matrixWorld);const g=flat17i(m.geometry,M);n+=g.c;ni+=g.ix.length;return g;});
- const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4),IX=n>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,oi=0;
- const CL=parts[0]&&parts[0].col?new Float32Array(n*3):null;
- parts.forEach((g,k)=>{const c=g.c;pos.set(g.p,o*3);nor.set(g.n,o*3);uv.set(g.u,o*2);if(CL&&g.col)CL.set(g.col,o*3);const b=bi[k];for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}for(let i=0;i<g.ix.length;i++)IX[oi+i]=g.ix[i]+o;o+=c;oi+=g.ix.length;});
+function geo17(L,bi,inv){/* one final indexed allocation; no per-part transformed arrays or copy pass */
+ const M=FPS17.M||(FPS17.M=new THREE.Matrix4()),NM=FPS17.NM||(FPS17.NM=new THREE.Matrix3());let n=0,ni=0;
+ for(const m of L){const g=m.geometry,c=g.attributes.position.count;n+=c;ni+=g.index?g.index.count:c;}
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4),IX=n>65535?new Uint32Array(ni):new Uint16Array(ni);
+ const first=L[0]?.geometry.attributes.color,CL=first&&first.itemSize===3?new Float32Array(n*3):null;let o=0,oi=0;
+ // Normalized/interleaved GLB attributes must use Three's accessors; the
+ // common unnormalized BufferAttribute can read the exact same native values.
+ const raw=a=>a&&!a.normalized&&!a.isInterleavedBufferAttribute&&!a.isGLBufferAttribute?a.array:null;
+ for(let k=0;k<L.length;k++){const m=L[k],g=m.geometry,A=g.attributes,P=A.position,N=A.normal,U=A.uv&&A.uv.itemSize===2?A.uv:null,C=A.color&&A.color.itemSize===3?A.color:null,c=P.count,b=bi[k];
+  M.multiplyMatrices(inv,m.matrixWorld);const e=M.elements;NM.getNormalMatrix(M);const q=NM.elements,pa=P.itemSize===3?raw(P):null,na=N.itemSize===3?raw(N):null,ua=raw(U),ca=raw(C);
+  for(let i=0;i<c;i++){const j=i*3,d=(o+i)*3,v=i*2,w=(o+i)*2,sk=(o+i)*4;
+   const x=pa?pa[j]:P.getX(i),y=pa?pa[j+1]:P.getY(i),z=pa?pa[j+2]:P.getZ(i);
+   pos[d]=e[0]*x+e[4]*y+e[8]*z+e[12];pos[d+1]=e[1]*x+e[5]*y+e[9]*z+e[13];pos[d+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+   const a=na?na[j]:N.getX(i),bb=na?na[j+1]:N.getY(i),dd=na?na[j+2]:N.getZ(i);
+   let X=q[0]*a+q[3]*bb+q[6]*dd,Y=q[1]*a+q[4]*bb+q[7]*dd,Z=q[2]*a+q[5]*bb+q[8]*dd;const l=Math.hypot(X,Y,Z)||1;nor[d]=X/l;nor[d+1]=Y/l;nor[d+2]=Z/l;
+   if(U){uv[w]=ua?ua[v]:U.getX(i);uv[w+1]=ua?ua[v+1]:U.getY(i);}if(CL&&C){CL[d]=ca?ca[j]:C.getX(i);CL[d+1]=ca?ca[j+1]:C.getY(i);CL[d+2]=ca?ca[j+2]:C.getZ(i);}si[sk]=b;sw[sk]=1;
+  }
+  const I=g.index,ia=I?.itemSize===1?raw(I):null;if(I)for(let i=0;i<I.count;i++)IX[oi++]=(ia?ia[i]:I.getX(i))+o;else for(let i=0;i<c;i++)IX[oi++]=i+o;o+=c;
+ }
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));if(CL)G.setAttribute('color',new THREE.BufferAttribute(CL,3));
  G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));G.setIndex(new THREE.BufferAttribute(IX,1));G.computeBoundingSphere();
  const s=G.boundingSphere;s.radius=s.radius*1.3+.3;return G;}

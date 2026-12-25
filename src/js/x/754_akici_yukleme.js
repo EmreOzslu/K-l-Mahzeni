@@ -145,7 +145,8 @@ const AKICI754=(()=>{
   /* kasaba: yakındaki kasabalıların bedeni yürürken, vitray camı oyunun ilk saniyesinde tek karede kuruluyordu (4-28 ms). İkisi de kart altında biter; kasabalı gizli durur, görünürlüğünü 29 verir */
   if(Z===TOWN&&!S.kat){const t0=simdi();try{VIT964.kur();}catch(e){console.warn('754 vitray',e);}await kare();
    try{const L=HK29.list.filter(o=>o.root&&!o.rig).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,LOW?8:HIGH?48:32);
-    await dilim(L.length,i=>{if(simdi()-t0>1500)return;try{rig29(L[i]);if(!L[i].wantVis){L[i].root.visible=false;if(L[i].inter)L[i].inter.hidden=true;}}catch(e){}},canli,67,72);}catch(e){console.warn('754 halk',e);}
+    await dilim(L.length,i=>{if(simdi()-t0>1500)return;try{rig29(L[i]);if(!L[i].wantVis){L[i].root.visible=false;if(L[i].inter)L[i].inter.hidden=true;}}catch(e){}},canli,67,72);
+    /* 1090: isimli esnaf ve devriye */if(typeof ESNAF1090!=='undefined'&&HALK1090.AK){const E=ESNAF1090.liste();await dilim(E.length,i=>ESNAF1090.giy(E[i]),canli,72,74);}}catch(e){console.warn('754 halk',e);}
    say('halk',t0);if(!canli()||Z!==z)return;}
   topla=prova();
   try{

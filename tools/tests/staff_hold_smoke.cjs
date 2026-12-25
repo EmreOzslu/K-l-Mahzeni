@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'), vm=require('node:vm'),fs=require('fs');
-const source=fs.readFileSync(process.argv[2],'utf8').split('const AIMO=')[1].split('function aimShow')[0];
+const source=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../../src/js/paket/60_final.js'),'utf8').split('const AIMO=')[1].split('function aimShow')[0];
 const cases=[];
 function harness({klass='cadi',weapon='staff',busy=0,allow=true}={}){
  const shots=[], listeners={},btns={},make=()=>({style:{},classList:{add(){},remove(){},toggle(){}},setPointerCapture(){},

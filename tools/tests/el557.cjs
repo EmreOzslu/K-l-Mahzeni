@@ -5,10 +5,10 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const THREE=require('../../vendor/three-r147/build/three.min.js');
 const read=f=>fs.readFileSync(path.resolve(__dirname,'../..',f),'utf8');
 const ctx={THREE,Math,Object,Number,Array,JSON,console,Set,Map,Uint8Array,Int32Array,Float32Array,
- document:{getElementById:()=>null,createElement:()=>({style:{}}),addEventListener(){},body:{classList:{add(){},remove(){}}}}};
+ document:{getElementById:()=>null,createElement:()=>({style:{},getContext:()=>new Proxy({},{get:(t,k)=>t[k]||(()=>({addColorStop(){}})),set:(t,k,v)=>(t[k]=v,true)})}),addEventListener(){},body:{classList:{add(){},remove(){}}}}};
 vm.createContext(ctx);
 vm.runInContext(`
-var SET={},MODE='play',LOW=false,HIGH=false,XTICK=[],Z=null,T=0;
+var ANIMS={};function basicAI(){return 0}function paceLife07(){return 1}function losClear(){return true}function blocked(){return false}var SET={},MODE='play',LOW=false,HIGH=false,XTICK=[],Z=null,T=0;
 var NET={on:false,host:false};var P={x:0,z:0,dead:false};
 var ACTS=[{flame:0xff8a3a,mobs:['zombie']}];
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
@@ -19,7 +19,7 @@ function cellAt(z,x,y){return x<0||y<0||x>=z.W||y>=z.H?1:z.grid[y*z.W+x]}
 function freeSpot(z,x,y){for(let r=0;r<6;r+=.5)for(let a=0;a<6.28;a+=.6){const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;if(cellAt(z,Math.floor(px),Math.floor(py))===0)return{x:px,z:py};}return{x,z:y};}
 function guestNet(){return NET.on&&!NET.host}
 function msg(){}function bigMsg(){}function sfx(){}function say(){}function smoke(){}function sparks(){}function shake(){}function ringFx(){}function after(){}function fireBurst(){}function impactDecal(){}function bossCard(){}function bossSeal(){}function aggro(){}
-var teles=[];function tele(o){teles.push(o);return o}function enemyAct(e,a,d){e.act=a;e.actT=0;e.actDur=d}function teleHits(){return true}function moveEnt(o,dx,dz){o.x+=dx;o.z+=dz}var after_=[];
+var teles=[];function tele(o){teles.push(o);return o}function enemyAct(e,a,d){e.act=a;e.actT=0;e.actDur=d;e.actStamp=(e.actStamp||0)+1}function teleHits(){return true}function moveEnt(o,dx,dz){o.x+=dx;o.z+=dz}var after_=[];
 var PA={n:0,emit(){this.n++}};var decals=0;function decal(){decals++}
 var TEX={crack:1,dot:2,grime:3,rune:4,scorch:5,blood:[6,7,8]};
 var RG={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,6),sph:new THREE.SphereGeometry(1,6,4),cone:new THREE.ConeGeometry(1,1,6)};
@@ -31,14 +31,14 @@ function brazier(z,x,y,c){z.lights.push({x,y:1.3,z:y,c});z.braz=(z.braz||0)+1;if
 function addChest(z,x,y,c){z.inter.push({kind:'chest',x,z:y,cursed:!!c})}function addShrine(z,x,y){z.inter.push({kind:'shrine',x,z:y})}
 function addExit(z,x,y,kind){const g=new THREE.Group();g.position.set(x,0,y);z.group.add(g);const it={kind,x,z:y,g,r:1.6};z.inter.push(it);return it}
 function placeGLB(){}
-var spawned=[];function spawnEnemy(z,t,x,y,rar,o){o=o||{};const e={t,x,z:y,rar,hp:100*(o.hpMul||1),max:100*(o.hpMul||1),dmg:10,spd:2,r:.4,res:{phys:0},aff:rar===2?['hiz','dirc']:(o.aff||[]),ail:{},dead:0,rig:{root:new THREE.Group()},summon:!!o.summon};
+var spawned=[];function spawnEnemy(z,t,x,y,rar,o){o=o||{};const e={t,x,z:y,rar,hp:100*(o.hpMul||1),max:100*(o.hpMul||1),dmg:10,spd:2,r:.4,res:{phys:0},aff:rar===2?['hiz','dirc']:(o.aff||[]),ail:{},dead:0,tm:{},kb:[0,0],rig:{root:new THREE.Group()},summon:!!o.summon};
  if(e.aff.includes('hiz'))e.spd*=1.45;if(e.aff.includes('dirc'))for(const k in e.res)e.res[k]+=35;z.enemies.push(e);spawned.push(t);return e}
 var eski={gen:0,dec:0,sp:0,ter:0,w4:0,w3:0};
 function genDungeon(z){eski.gen++;z.W=20;z.H=20;z.grid=new Uint8Array(400).fill(1);z.rooms=[{x:2,y:2,w:5,h:5,cx:4,cy:4}];z.exitRoom=z.rooms[0];z.start={x:4.5,z:4.5};}
 function decorate(z){eski.dec++}function spawnZone(z){eski.sp++}function terGen10(z){eski.ter++}function w4FirstFloor(z){eski.w4++}
 function w3Ledge(){eski.w3++}function w3Crack(){eski.w3++}function w3Secrets(z){z.w3s={n:1,f:0};eski.w3++}function w3Seal(){eski.w3++}
 function dealHit(){return 0}function dmgNum(){}function enemyHitPlayer(){}function doRoll(){}function killEnemy(){}function payCost(){return true}function playerDie(){}function updateEnemies(){}function useSkill(){}function enterFloor(){}function spawnProj(){}function switchZone(){}function renderPanel(){}function closePanel(){}
-function newZone(floor,o){return Object.assign({kind:'dungeon',act:0,floor,ff:floor,seed:4242,group:new THREE.Group(),enemies:[],inter:[],brk:[],lights:[],anim:[],emit:[],labels:[],decals:[],pil:new Set()},o||{})}
+function newZone(floor,o){return Object.assign({kind:'dungeon',act:0,floor,ff:floor,seed:4242,group:new THREE.Group(),enemies:[],inter:[],brk:[],lights:[],anim:[],emit:[],tele:[],labels:[],decals:[],pil:new Set()},o||{})}
 /* oyunun iniş zinciri: preFloor işareti, sonra tohumlu üretim, süs, düşman, floor olayı */
 function descend(floor,o){const z=newZone(floor,o);ON.first('preFloor',floor,z.seed);seeded(z.seed,()=>genDungeon(z));seeded(z.seed+1,()=>decorate(z));terGen10(z);seeded(z.seed+2,()=>spawnZone(z));ON.emit('floor',floor,z.seed);return z}
 `,ctx);
@@ -97,7 +97,7 @@ assert.equal(V('z2.g557.st'),1,'arenada dövüş başladı');assert.ok(V('z2.bos
 /* iki dövüşün bütün evreleri: hata vermeden uyarı alanı açar, çağırır, kapakları kaydırır */
 const warns=[];ctx.console={...console,warn:(...a)=>warns.push(a.join(' '))};
 for(const fl of[1,2]){V(`Z=z${fl};var G=z${fl}.g557;G.e.dead=0;P.dead=false;P.x=G.e.x;P.z=G.e.z+6;teles=[];`);
- for(const f of[.9,.5,.2]){V(`G.e.hp=G.e.max*${f};for(let i=0;i<60*12;i++){G.e.act=null;XTICK.forEach(f=>f(1/60));}`);}
+ for(const f of[.9,.5,.2]){V(`G.e.hp=G.e.max*${f};for(let i=0;i<60*12;i++){const w=G.hask557&&G.hask557.warn;/* Hask'ın uyarısı kendi süresinde çözülür; ötekiler sahte motorda hemen biter */if(w){if((w.gecen=(w.gecen||0)+1/60)>=w.delay)w.onRes();}else if(!G.hask557)G.e.act=null;XTICK.forEach(f=>f(1/60));}`);}
  assert.ok(V('teles.length')>=4,fl+'. bekçi uyarı alanları açtı');assert.equal(V('G.ph'),2,fl+'. bekçi üç evreden geçti');
  V('teles.forEach(o=>o.onRes&&o.onRes())');}
 assert.ok(V('z1.lid557.every(l=>l.open)'),'çan lahitleri açtı');assert.ok(V('z2.g557.snap'),'karşı ağırlık koptu');

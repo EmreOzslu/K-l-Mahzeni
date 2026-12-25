@@ -78,7 +78,7 @@ const DIL773=(()=>{
  const yer=(x,z)=>(typeof gY10==='function'?gY10(x,z)||0:0);
  /* işaret koy: {tip,el,x,z,y,r,sx,sz,yon,omur,h,g,guc,izle} */
  function koy(o){if(CANLI.length>=EN){const e=CANLI.find(q=>!q.o.kal)||CANLI[0];birak(e);}
-  const m=HAVUZ.pop()||yeni(),U=m.material.uniforms,e=EL[o.el]??0,pl=PAL[!e&&P?.cls==='sovalye'?4:e],q={m,o,t:0};U.tip.value=TIP[o.tip];U.el.value=e;U.c0.value=pl[0];U.c1.value=pl[1];U.c2.value=pl[2];U.k.value=0;U.t.value=T;U.s.value=(S.n*1.37)%9;U.h.value=o.h??1;U.g.value=o.g??0;U.en.value=o.en??1;U.h2.value=(o.guc??1)*(DVS770.sakin()?.7:1);
+  const m=HAVUZ.pop()||yeni(),U=m.material.uniforms,e=EL[o.el]??0,pl=PAL[!e&&P?.cls==='sovalye'?4:e],q={m,o,t:0};U.tip.value=TIP[o.tip];U.el.value=e;U.c0.value=pl[0];U.c1.value=pl[1];U.c2.value=pl[2];U.k.value=0;U.t.value=T;U.s.value=(S.n*1.37)%9;U.h.value=o.h??1;U.g.value=o.g??0;U.en.value=o.en??1;U.h2.value=(o.guc??1)*(DVS770.sakin()?.7:1)*(o.tip==='mermi'||o.tip==='serit'?1:ALAN03);/* 1075: alan biçimleri %30 saydam; mermi ve şimşek aynı */
   const d=o.tip==='perde';m.geometry=o.geo||(d?geo().perde:o.tip==='hat'?geo().hat:geo().yer);m.rotation.set(0,o.yon||0,0);const sx=o.sx??o.r,sz=o.sz??o.r;m.scale.set(sx,d?o.boy||1:1,sz);if(o.geo){m.scale.set(1,1,1);m.rotation.set(0,0,0);}if(o.geo2)m.geometry=geo().hat;
   m.position.set(o.x||0,o.geo?0:(o.y??(yer(o.x,o.z)+.062+.003*(S.n%6))),o.z||0);m.renderOrder=d||o.tip==='mermi'||o.tip==='serit'?6:2;m.visible=true;(o.ana||scene).add(m);if(o.guncel)o.guncel(q);S.n++;S.tur[o.tip]=(S.tur[o.tip]||0)+1;CANLI.push(q);S.zirve=Math.max(S.zirve,CANLI.length);return q;}
  function birak(q){const i=CANLI.indexOf(q);if(i>=0)CANLI.splice(i,1);q.bitti=1;q.m.removeFromParent();if(q.o.geo)q.o.geo.dispose();if(HAVUZ.length<EN)HAVUZ.push(q.m);}

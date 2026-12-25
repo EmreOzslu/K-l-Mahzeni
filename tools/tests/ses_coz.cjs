@@ -7,6 +7,7 @@ function ortam(yanit){
  const c={Promise,Error,ASSET_BASE:'assets/',VOV:'v2',VOB:{},VO:{hask:{f:'hask738'}},istek:[],coz:0,SMP:{},SND10:{t0:1},SN12:{ok:false,b:'s/',map:{hit:'punchM'}}};
  c.fetch=u=>{c.istek.push(u);return Promise.resolve(yanit(c.istek.length));};
  c.AU={ctx:{decodeAudioData(b,ok,no){c.coz++;if(b==='ses'){ok('pcm');return Promise.resolve('pcm');}const e=Error('Decoding failed');no&&no(e);return Promise.reject(e);}}};
+ c.queueBackgroundAudio45=job=>job();/* 1005: sırayla indirir; burada sıra yok */
  vm.createContext(c);vm.runInContext([satir('src/js/ses/42_vo.js','sesCoz10'),satir('src/js/ses/42_vo.js','voBuf'),satir('src/js/ses/99zzz_snd12.js','snd12Load')].join('\n'),c);return c;
 }
 const kacak=async f=>{const L=[],h=e=>L.push(e);process.on('unhandledRejection',h);try{await f();await new Promise(r=>setTimeout(r,20));}finally{process.off('unhandledRejection',h);}return L.map(String);};

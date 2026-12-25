@@ -32,7 +32,7 @@ function WQ14(){const w=weekNo();let q=P.wq14;if(!q||q.w!==w){q=P.wq14={w,k:0,f:
 function wqDef14(){const w=weekNo();return[{k:'k',n:'Düşman öldür',t:200+(w%4)*50,r:40},{k:'f',n:'Zindan katı in',t:6+(w%3)*2,r:40},{k:'b',n:'Patron yen',t:2+(w%2),r:50}];}
 function wqChk14(){const q=WQ14(),D=wqDef14();D.forEach((d,i)=>{if(!q.got[i]&&q[d.k]>=d.t){q.got[i]=1;const S=S1();S.kr+=d.r;S.krT+=d.r;try{ntfMid10('Haftalık görev: '+d.n+' · +'+d.r+' Kül Kristali','#ff9a50');}catch(e){msg('Haftalık görev tamam: +'+d.r+' Kül Kristali');}try{sfx('crystal');}catch(e){}}});
  if(!q.all&&q.got.every(Boolean)){q.all=1;const S=S1();S.kr+=30;S.krT+=30;try{banner('Haftalık görevler tamam','+30 Kül Kristali');}catch(e){}}}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&e.dead;const r=_ke.apply(this,arguments);try{if(e&&!was&&e.dead&&!e.summon&&!e.ally&&P&&Z&&Z.kind!=='town'&&!Z.train){const q=WQ14();q.k++;if(e.boss)q.b++;wqChk14();}}catch(x){}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _ef=enterFloor;enterFloor=function(){const z0=Z;const r=_ef.apply(this,arguments);try{if(Z&&Z!==z0&&Z.kind==='dungeon'&&!Z.train){WQ14().f++;wqChk14();}}catch(e){}return r;};}
 function wqHTML14(){const q=WQ14(),D=wqDef14(),nx=Math.ceil(7-((Date.now()/864e5+3)%7));
  return`<div class="wq14"><b>Haftalık görevler</b> <small>yenilenmeye ${nx} gün · hepsi: +30 bonus</small>${D.map((d,i)=>`<div class="wq14r${q.got[i]?' ok':''}"><span>${d.n}</span><i><u style="width:${Math.min(100,Math.round(q[d.k]/d.t*100))}%"></u></i><em>${Math.min(q[d.k],d.t)}/${d.t}</em><b>${q.got[i]?'✓':'+'+d.r}</b></div>`).join('')}</div>`;}

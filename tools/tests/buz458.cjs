@@ -13,7 +13,7 @@ const env={THREE,scene,fxl,LOW:false,P:{cls:'cadi'},NET:{cosm:false},SET:{nf12:f
  dealHit(e,s){if(e.shieldT)return 0;e.hp-=s.dmg;e.ail.frz+=s.frz;return s.dmg;}};
 const ctx=vm.createContext(env);
 const chunk=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b));
-vm.runInContext(chunk(combat,'function ailTick','function dealHit')+chunk(skills,'function hitArea','function arcFx')+chunk(skills,'function circleAt','function novaAt')+'\n'+source,ctx);
+vm.runInContext(chunk(combat,'function ailTick','function dealHit')+chunk(skills,'function inRadius07b','function hitArea')+'\n'+combat.match(/^function controlLife07.*$/m)[0]+'\n'+chunk(skills,'function hitArea','function arcFx')+chunk(skills,'function circleAt','function novaAt')+'\n'+source,ctx);
 const a=(frz,x)=>({x,z:5,hp:60,r:.34,ail:{frz,frozen:0},tm:{}}),spell={key:'c_buzhalka',sk:{el:'cold'},frz:.74,dmg:5};
 const e=a(.4,4),slow=a(0,6),outside=a(.9,15);
 ctx.Z.enemies=[e,slow,outside];

@@ -85,7 +85,7 @@ V(`P.lords['0:5']={t:0};Z=dz;XTICK.forEach(f=>f(.016));switchZone(TOWN);XTICK.fo
 const imN=V('TOWN.group.children.filter(o=>o.isInstancedMesh).length');assert.equal(imN,5,'5 çizim çağrısı (direk, fener, ip, levha, mühür)');
 
 /* 8) künye zinciri */
-V(`for(let i=0;i<60;i++){const z={kind:'dungeon',floor:3+i,rooms:[{x:0,y:0},{x:4,y:4}],inter:[],group:new THREE.Group()};K519.drop(z);const it=z.inter.find(x=>x.kind==='kunye519');if(it)it.act();if(K519.ky().h>=10)break;}`);
+V(`for(let i=0;i<600;i++){const z={kind:'dungeon',floor:3+i%90,rooms:[{x:0,y:0},{x:4,y:4}],inter:[],group:new THREE.Group()};K519.drop(z);const it=z.inter.find(x=>x.kind==='kunye519');if(it)it.act();if(K519.ky().h>=10)break;}`);
 assert.equal(V('K519.ky().h'),10,'10 künye bulundu');
 V(`said.length=0;golds.length=0;drops.length=0;talk29({n:'Asger'})`);
 assert.equal(V('K519.ky().d'),10);assert.equal(V('golds.length'),1);assert.equal(V('drops.length'),1,'zincir sonu ödülü');

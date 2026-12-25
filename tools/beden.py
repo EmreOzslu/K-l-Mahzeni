@@ -20,6 +20,7 @@ Bütçe (docs/fikir/BEDEN_ANAYASA.md) aşılırsa satır kırmızıdır.
 Gerekenler: playwright, /opt/pw-browsers/chromium-*. Yazılım çizicide yavaştır (~3-5 dk).
 """
 import asyncio, functools, glob, http.server, json, os, socketserver, sys, threading
+from lib import oyun
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(ROOT, 'tools', 'beden_taban.json')
@@ -28,13 +29,13 @@ BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (8, 3000), 'patro
 AYAK = 4  # cm
 
 MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3();
- window.BD6=function(root){BD6.n=(BD6.n||0)+1;try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;/* ayak teması (x/99_canli plant99) yakında her kare çalışır; ölçüm yakın görünümü ölçer */try{const R=FPS17.rigs.find(x=>x.root===root);if(R&&typeof plant99==='function'&&R.fp99!==0)plant99(R,5,false);}catch(e){}/* ekran dışı dondurma (70_perf lodFreeze) kökün matris güncellemesini boşa çıkarır: ölçüm dondurulmuş doğuş pozunu okurdu */if(root.__r5)root.__r5.off5=false;root.updateMatrixWorld(true);
+ window.BD6=function(root){BD6.n=(BD6.n||0)+1;try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;/* ayak teması (x/99_canli plant99) yakında her kare çalışır; ölçüm yakın görünümü ölçer */try{const R=FPS17.rigs.find(x=>x.root===root);if(R&&typeof plant99==='function'&&R.fp99!==0){plant99(R,5,false);if(R===P.rig&&typeof plant168==='function')plant168(R,5,true);}}catch(e){}/* ekran dışı dondurma (70_perf lodFreeze) kökün matris güncellemesini boşa çıkarır: ölçüm dondurulmuş doğuş pozunu okurdu */if(root.__r5)root.__r5.off5=false;root.updateMatrixWorld(true);
  let dc=0,tri=0,parts=0,prim=0,acc=0,glb=0;const bb=new THREE.Box3(),tb=new THREE.Box3();let any=false;
  root.traverseVisible(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry,drawn=o.layers.test(camL);
   const nm=Array.isArray(o.material)?o.material.length:1,pa=g.attributes&&g.attributes.position,pc=pa?pa.count:0;
   const n=Math.round((g.index?g.index.count:pc)/3)*(o.isInstancedMesh?o.count:1);
   const blob=(typeof blobMat!=='undefined'&&o.material===blobMat)||/^(Circle|Plane|Ring)(Buffer)?Geometry$/.test(g.type);
-  const ol=o.userData&&o.userData.ol&&!o.userData.sk17;
+  const ol=o.userData&&o.userData.ol&&!o.userData.sk17&&!o.userData.p760&&!o.userData.h76;/* 760 düşman gövdesi ve kahraman parçaları ol taşır ama dış hat değildir */
   if(drawn){dc+=nm;tri+=n;if(window.BD6DBG)(BD6DBG.L||(BD6DBG.L=[])).push((o.userData.sk17?'sk':o.userData.ol?'ol':o.isSkinnedMesh?'glb':'m')+':'+(o.material&&o.material.color?o.material.color.getHexString():'')+':'+n);}
   if(blob||ol)return;
   if(!(o.isSkinnedMesh&&o.userData&&o.userData.sk17)){parts++;if(o.isSkinnedMesh)glb++;if(/^(Box|Cylinder|Capsule)(Buffer)?Geometry$/.test(g.type))prim++;if(o.userData&&o.userData.acc){/* askıda/saplı aksesuar: üst zincirinde soket grubu (userData.sock99) yoksa */let q=o.parent,ok=false;while(q&&q!==root){if(q.userData&&q.userData.sock99){ok=true;break;}q=q.parent;}if(!ok)acc++;}}
@@ -59,25 +60,11 @@ async def olc():
     exe = next(iter(sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))), None)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or exe, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
-        pg = await (await b.new_context(viewport={'width': 1280, 'height': 720})).new_page()
+        pg = await (await b.new_context(viewport={'width': 320, 'height': 180})).new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-        await pg.goto(f'http://127.0.0.1:{port}/index.html')
-        await pg.wait_for_timeout(4000)
-        ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
-        clean = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
-        await ev(clean)
-        await pg.evaluate("()=>document.querySelector('#bNew').click()")
-        await pg.wait_for_timeout(1500)
-        await pg.wait_for_selector('#cName', state='visible', timeout=120000)
-        await pg.fill('#cName', 'Beden')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()")
-        await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
-        await pg.wait_for_timeout(6000)
-        await ev(clean)
-        await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()")  # açılış sineması kahramanı ata/tekneye bindirir
-        await pg.wait_for_timeout(1500)
+        ev = await oyun.gir(pg, f'http://127.0.0.1:{port}/index.html', ad='Beden'); clean = oyun.TEMIZ  # çizim AÇIK kalmalı: doğuş yükselmesi (88_look) ve kahraman birleştirmesi render() içinde ilerler
         await ev(MEAS)
         rows = []
         town = await ev("""(()=>{const R=[];R.push(['kahraman','kahraman ('+P.cls+')',BD6(P.rig.root)]);
@@ -90,12 +77,17 @@ async def olc():
         c0 = await ev("(()=>P.cls)()")
         for c in ('sovalye', 'cadi', 'avci', 'rahip', 'arbalet', 'rahibe', 'bekci', 'dansci'):
             await ev(f"(()=>{{P.cls='{c}';buildPlayerRig();return 1}})()")
-            await pg.wait_for_timeout(300)
-            rows.append(await ev(f"(()=>['kahraman','kahraman ({c})',BD6(P.rig.root)])()"))
+            # model (GLB) ve parça birleştirme sonradan gelir: ölçüm art arda üç kez aynı çıkana kadar bekle, yoksa boş rig ölçülür
+            son = None; ayni = 0
+            for _ in range(40):
+                await pg.wait_for_timeout(500)
+                r = await ev(f"(()=>['kahraman','kahraman ({c})',BD6(P.rig.root)])()"); k = (r[2]['dc'], r[2]['tri'])
+                ayni = ayni + 1 if k == son and (r[2]['boy'] or 0) > 1.2 else 0; son = k
+                if ayni >= 3: break
+            else: print(f'  uyarı: {c} 20 sn içinde durulmadı', file=sys.stderr)
+            rows.append(r)
         await ev(f"(()=>{{P.cls='{c0}';buildPlayerRig();return 1}})()")
-        await ev("(()=>{enterFloor(2,55);return 1})()")
-        await pg.wait_for_timeout(5000)
-        await ev(clean)
+        await oyun.kat(pg, 2, 55)
         await ev(MEAS)
         types = await ev("(()=>[Object.keys(ENEMY).filter(k=>!/^(dummy|pvpd)/.test(k)),Object.keys(BOSS)])()")
         batches = [('dusman', t, False) for t in types[0]] + [('patron', t, True) for t in types[1]]

@@ -31,6 +31,7 @@ const BK602=(()=>{
  function pick(k){const a=L[k];if(!a)return null;let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===S.lastK[k])i=(i+1)%a.length;S.lastK[k]=i;return a[i];}
  function show(e,k,force){
   if(!on()||!e)return false;if(!force&&S.t<S.next)return false;
+  if(typeof SAHNE1025!=='undefined'&&SAHNE1025.sira&&!SAHNE1025.sira(e,k))return false;/* 1025: önemli bir yazı varken laf sırasını bekler */
   const ln=pick(k);if(!ln||typeof document==='undefined'||!document.body)return false;
   if(!S.el){S.el=document.createElement('div');S.el.id='bark602';S.el.setAttribute('aria-hidden','true');S.el.innerHTML='<b></b><span></span>';document.body.appendChild(S.el);}
   S.el.firstChild.textContent=e.name||'';S.el.lastChild.textContent=T16(ln[0],ln[1]);

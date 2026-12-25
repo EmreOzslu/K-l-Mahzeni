@@ -37,6 +37,9 @@ function robePanels10(r){const sk=r.skirt;if(!sk||!r.hips)return;sk.visible=fals
   const cm=capMat10(o.pads!=null?o.pads:0x6a6a72);const sph=GEO_CACHE10.get('sph')||(GEO_CACHE10.set('sph',new THREE.SphereGeometry(1,12,8)),GEO_CACHE10.get('sph'));
   for(const K of[r.kneeL,r.kneeR]){const c=new THREE.Mesh(sph,cm);c.scale.set(.075,.07,.08);c.position.set(0,0,.02);K.add(c);}
   for(const E of[r.elbowL,r.elbowR]){const c=new THREE.Mesh(sph,cm);c.scale.set(.06,.06,.065);E.add(c);}
+  /* kapağı 168 her oyuncuda sonradan büyütür: baştan birleştirilirse heal17 bütün bedeni ilk saniyelerde söküp yeniden kuruyordu (tek karede 12-18 ms).
+     Ağ oyununda başkasının kapağı değişmez, birleşik kalsın */
+  if(typeof NET==='undefined'||!NET.on)for(const J of[r.kneeL,r.kneeR,r.elbowL,r.elbowR])for(const c of J.children)if(c.geometry===sph)c.userData.dyn17=1;
   if(r.skirt)robePanels10(r);
   r.ax10={};r.cb10=0;r.T10=Math.random()*9;}}catch(e){console.warn('rig10',e);}return r;};}
 /* --- sınıf bekleme duruşları (ekle-üstüne; harmanlanır) --- */

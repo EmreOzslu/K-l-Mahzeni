@@ -33,7 +33,7 @@ try {
    const camera=new THREE.PerspectiveCamera(48,W/H,.1,100);camera.position.set(0,8,9);camera.lookAt(0,0,0);
    const PSys=eval(helpers+'\nPSys'),XTICK=[],SET={q:'high'},P={x:0,z:0,dead:false},Z={kind:'dungeon',enemies:[]};
    const GOK902={S:{k:'yagmur'},on:()=>true},ISLAK697={on:()=>false};
-   const DVS770={acik:true,on:()=>true},KR628={set:new Set(),u:{value:new THREE.Color(0)}};
+   const DVS770={acik:true,on:()=>true},G671={pr:{}},KR628={set:new Set(),u:{value:new THREE.Color(0)}};
    let T=0,MODE='play',kenar628=()=>{},kenarE628=()=>{},dmgNum=()=>{},ON={add(){}},DNS=[];
    const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),gY10=()=>0;
    const initialRandom=Math.random;let rng=71237,randCalls=0;Math.random=()=>{randCalls++;rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
@@ -43,7 +43,7 @@ try {
     T=f*.2;
     if(!i){
      const n=f===40?0:(f<15?7:f<35?29:f<55?3:64);
-     Z.enemies=Array.from({length:n},(_,k)=>({dead:k===8&&f%2===0,gone:false,ally:false,rig:{root:{visible:true}},x:-4+k%8+((f%5===0)?f*.006:0),z:-4+Math.floor(k/8),aggro:k%3===0,rar:k%7===0?2:0,ail:k%5===0?{frozen:f%7===0?1:0}:{},act:f%2===0,hitDone:false,actT:f%6*.03,actDur:1}));
+     Z.enemies=Array.from({length:n},(_,k)=>({dead:k===8&&f%2===0,gone:false,ally:false,rig:{root:{visible:true,traverse(){}}},x:-4+k%8+((f%5===0)?f*.006:0),z:-4+Math.floor(k/8),aggro:k%3===0,rar:k%7===0?2:0,ail:k%5===0?{frozen:f%7===0?1:0}:{},act:f%2===0,hitDone:false,actT:f%6*.03,actDur:1}));
     }else{
      // Generate multiple stamps without a render, wrap the ring and force a fresh puddle region.
      P.x+=.7;P.z=(f%2===0?.2:-.2);if(f===18||f===51)Z.kind='town';if(f===20||f===53)Z.kind='dungeon';
