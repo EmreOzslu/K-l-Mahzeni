@@ -196,12 +196,22 @@ const YONTU760=(()=>{
   puskul(Y,n,F){const q=Math.round(n*(Y.q<1?.5:1));for(let i=0;i<q;i++){const a=F(i,q,Y.R);Y.serit(...a);}return Y;},
   silah(Y,b,F){Y.k(b);F(Y);return Y;}};
  /* ---------- canlandırma: 04_rig zincirinin SONUNDA (ilk karede kurulur) ---------- */
+ /* An already neutral native wrist does not need another quaternion
+    calculation. Exact positive-zero / identity checks retain signed zero,
+    external pose writes, custom callbacks and all non-default Euler orders. */
+ const ZHAND760={code:Function.prototype.toString.call(scene.rotation._onChangeCallback),set:THREE.Euler.prototype.set};
+ function cbHand760(n){const o=n.rotation,cb=o._onChangeCallback;
+  return Object.getPrototypeOf(o)===THREE.Euler.prototype&&typeof cb==='function'&&Function.prototype.toString.call(cb)===ZHAND760.code?cb:null;}
+ function zeroHand760(n,cb){const o=n.rotation,q=n.quaternion;
+  if(cb&&cb===o._onChangeCallback&&o.set===ZHAND760.set&&o.order==='XYZ'&&q.setFromEuler===THREE.Quaternion.prototype.setFromEuler&&
+    Object.is(o.x,0)&&Object.is(o.y,0)&&Object.is(o.z,0)&&Object.is(q.x,0)&&Object.is(q.y,0)&&Object.is(q.z,0)&&q.w===1)return;
+  o.set(0,0,0);}
  const QA=new THREE.Quaternion(),KOP=['armL','armR','head'];
  const gun=(r,dt,s)=>{const B=r.B760,T=r.T760;if(!B||!s)return;const t=s.T||0,f=r.f760??(r.f760=(T.no*1.7+S.n*.37)%6.28),sp=Math.max(0,s.spd||0),a=Math.min(1,sp/2.2),k=dt?Math.min(1,dt*6):1;r.h760=(r.h760||0)+(a-(r.h760||0))*k;const N=B.N,h=r.h760;let ak=0;if(s.act){const u=cl(s.actT/(s.actDur||1),0,1);ak=Math.sin(u*PI);}
   if(T.isk!=='dort'){
    if(!r.foe10){const ph=r.ph||0,sw=Math.sin(ph),L=N.kneL,R=N.kneR,b1=-(T.dirsek??.28);if(L){L.rotation.x=.08+a*(.25+.55*Math.max(0,Math.cos(ph)));R.rotation.x=.08+a*(.25+.55*Math.max(0,-Math.cos(ph)));}N.elbL.rotation.set(b1-.25*a-ak*.45,0,0);N.elbR.rotation.set(b1-.25*a-ak*.45,0,0);}
    if(r.bac760){const ph=t*2.2+f,m=.06+.22*a;r.bac760.L.rotation.x=Math.sin((r.ph||0))*m;r.bac760.R.rotation.x=-Math.sin((r.ph||0))*m;}
-   const D=T.durus;if(D){N.handL.rotation.set(0,0,0);N.handR.rotation.set(0,0,0);const hd=s.act?0:mix(1,T.yk??.4,sm(.15,1.6,sp))*(1-cl((s.hurt||0)*3,0,1));r.w760=(r.w760??1)+(hd-(r.w760??1))*(dt?Math.min(1,dt*(s.act?16:5)):1);const v=r.w760;if(v>.01){const br=Math.sin(t*1.6+f);for(const n in D){const o=N[n],d=D[n];if(!o)continue;const q=o.rotation;q.set(mix(q.x,d[0]+br*(d[3]||.015),v),mix(q.y,d[1]||0,v),mix(q.z,d[2]||0,v));}}}
+   const D=T.durus;if(D){const hc=B.hc760||(B.hc760=[cbHand760(N.handL),cbHand760(N.handR)]);zeroHand760(N.handL,hc[0]);zeroHand760(N.handR,hc[1]);const hd=s.act?0:mix(1,T.yk??.4,sm(.15,1.6,sp))*(1-cl((s.hurt||0)*3,0,1));r.w760=(r.w760??1)+(hd-(r.w760??1))*(dt?Math.min(1,dt*(s.act?16:5)):1);const v=r.w760;if(v>.01){const br=Math.sin(t*1.6+f);for(const n in D){const o=N[n],d=D[n];if(!o)continue;const q=o.rotation;q.set(mix(q.x,d[0]+br*(d[3]||.015),v),mix(q.y,d[1]||0,v),mix(q.z,d[2]||0,v));}}}
    const hz=s.hurt||0,wv=Math.sin(t*1.9+f),w2=Math.sin(t*1.35+f*2);N.pel1.rotation.set(.05+.24*h+.025*wv+ak*.12-hz*.1,0,.025*w2);N.pel2.rotation.set(.04+.36*h+.05*Math.sin(t*2.3+f+1)+ak*.2,0,.05*wv);N.etek.rotation.set(.02*wv-.06*h+ak*.05,.03*w2,.018*w2);}
   if(T.anim)T.anim(r,N,{t,dt,s,f,a,h,ak});
   if(T.isk!=='dort')for(const n of KOP){const o=N[n],q=o.visible?1:.0001;if(o.scale.x!==q&&(q<1||o.scale.x<.01))o.scale.setScalar(q);}/* kopan uzuv */
