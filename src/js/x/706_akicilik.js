@@ -3,6 +3,33 @@
    Kart yetişiyorsa ölçek 1'dir ve görüntü bire bir eskisidir. Eskiden Ultra'da çözünürlük hiç inmez, kare hızı düşerdi.
    Karar: kart süresi ölçülebiliyorsa (EXT_disjoint_timer_query_webgl2) doğrudan ondan; yoksa kare aralığından. İşlemci yüzünden yavaşlayan
    karede çözünürlük düşürmek boşuna: iki adımda kazanç gelmezse geri alınır. Kapatma: SET.akici706=false ya da ?c706=0 · __km706() durumu verir */
+/* Automatic mobile performance path: one real 3D buffer, one quality owner.
+   Before this, the 706 minimum 1.9 overrode the iPad pixel budget, and a
+   smaller viewport still allocated/cleared/resolved a full-size 4x target.
+   Reserve the native Ultra/manual profiles; HUD and input stay CSS-pixel true. */
+const FPSDEEP706={off:/[?&](?:fpsdeep=0(?:&|$)|c706=)/.test(location.search),budget:[2000000,1650000,1350000,1120000,920000,750000],step:2,bad:0,good:0,hold:0,last:0,ups:0,down:0,pc:false,pcBad:0,pcLast:0};
+function deepEligible706(){return !FPSDEEP706.off&&!TV10&&!renderSafe03&&SET.q==='auto'&&SET.netlik!=='ultra'&&SET.netlik!=='pil'&&SET.net31!==false&&!SET.bat&&!SET.bat14&&SET.akici706!==false&&SET.net706!==false;}
+function deepAuto706(){return deepEligible706()&&(MOBILE||FPSDEEP706.pc);}
+function deepMaybePC706(s,now,ema,gpu,cpu){
+ if(s.pc||now-s.pcLast<300)return false;s.pcLast=now;
+ // Desktop retains its current quality until persistent severe load. Only
+ // then move the actual scene/composer buffer, not merely its viewport.
+ if(ema<27||gpu>0&&gpu<10&&cpu>15){s.pcBad=0;return false;}
+ if(++s.pcBad<4)return false;s.pc=true;s.step=0;s.bad=s.good=0;s.hold=now+1200;return true;
+}
+function deepRatio706(step,w,h,dpr){return Math.min(Math.max(.1,dpr||1),2,Math.sqrt(FPSDEEP706.budget[step]/Math.max(1,w*h)));}
+function deepTick706(s,now,ema,gpu,cpu,hz){
+ const H=1000/Math.max(30,Math.min(60,hz||60));if(now<s.hold||now-s.last<250||!(ema>0))return 0;s.last=now;
+ // When measured GPU is idle and CPU dominates, another blur step cannot help.
+ const cpuBound=gpu>0&&gpu<H*.62&&cpu>H*.82;
+ if(ema>H*1.12||gpu>H*.94){s.good=0;if(cpuBound){s.bad=0;return 0;}
+  if(++s.bad<2||s.step>=FPSDEEP706.budget.length-1)return 0;
+  const n=Math.min(FPSDEEP706.budget.length-1,s.step+(ema>H*1.8||gpu>H*1.45?2:1));s.step=n;s.bad=0;s.down++;s.hold=now+1700;return -1;}
+ s.bad=0;
+ if(ema>H*1.035||gpu>H*.76||s.step===0){s.good=0;return 0;}
+ // A long stable period is required before investing more pixels again.
+ if(++s.good<40)return 0;s.step--;s.good=0;s.ups++;s.hold=now+3200;return 1;
+}
 const AKICI706=(()=>{
  const off=/[?&]c706=0/.test(location.search),zorla=+(/[?&]c706=(0?\.\d+)/.exec(location.search)||[])[1]||0;
  const S={s:1,h:1,ema:0,son:0,cpu:0,gpu:0,t:0,iyi:0,bek:2500,uyku:0,dene:0,e0:0,s0:1,yuk:0,adim:0,q:null,ex:undefined,kul:0,n:0,kare:0};
@@ -16,7 +43,7 @@ const AKICI706=(()=>{
     Zayıf cihaz, pil tasarrufu ve elle seçilen düşük çözünürlük eski sınırlarında kalır */
  const zayif=()=>LOW||renderSafe03||SET.bat||SET.bat14||typeof FPS486!=='undefined'&&FPS486.weak||off||SET.net706===false;
  const secili=()=>{try{const m=typeof mode132==='function'?mode132():'oto';return m==='pil';}catch(e){return true;}};
- const taban=()=>{const n=Math.min(devicePixelRatio||1,3);if(zayif()||secili())return 0;const t=n>=1.9?Math.max(1.9,n*.7):n>1.2?n*.85:n*.9;return S.zor?t*.74:t;};
+ const taban=()=>{const n=Math.min(devicePixelRatio||1,3);if(deepAuto706()||zayif()||secili())return 0;const t=n>=1.9?Math.max(1.9,n*.7):n>1.2?n*.85:n*.9;return S.zor?t*.74:t;};
  const alt=()=>{const p=renderer.getPixelRatio(),t=taban();return t?Math.max(.6,Math.min(1,t*.94/p)):Math.max(.62,Math.min(.8,1.55/p));};
  /* işlemci sınırı: kart boşta ya da karenin çoğu betikte. Çözünürlük düşürmek burada yalnız görüntüyü bozar */
  const islemci=()=>S.gpu>0?S.gpu<hedef()*.72:S.cpu>S.ema*.78&&S.ema>0;
@@ -73,12 +100,20 @@ void main(){vec2 p=vUv*dr/px,t=floor(p-.5)+.5,f=p-t,a=f*(-.5+f*(1.-.5*f)),b=1.+f
   else{S.dene=0;if(E<H*1.045){S.iyi+=200;if(S.iyi>=BK&&S.h<1){S.h=Math.min(1,S.h+(cb?.06:.03));S.iyi=0;S.yuk=now;}}}}
  if(!off){const _r=render;render=function(){const n=performance.now(),d=n-S.son;S.son=n;
    if(!on()&&!zorla){S.h=S.s=1;return _r.apply(this,arguments);}
+   if(!MOBILE&&!FPSDEEP706.pc&&deepEligible706()&&MODE==='play'&&!document.hidden&&!PANEL&&!GFX69.lost&&!GFX69.recover&&n>FGOV.grace&&FGOV.grace!==Infinity&&deepMaybePC706(FPSDEEP706,n,Math.max(FGOV.ema,S.ema),S.gpu,S.cpu))queueQuality69();
+   if(deepAuto706()){
+    S.h=S.s=1;/* no secondary target / no compounded scale on the automatic mobile path */
+    if(MODE==='play'&&!document.hidden&&!PANEL&&!GFX69.lost&&!GFX69.recover&&n>FGOV.grace&&FGOV.grace!==Infinity){
+     if(d>0&&(d<400||FGOV.agir>1)){S.ema=S.ema?S.ema+(Math.min(d,120)-S.ema)*.18:Math.min(d,120);const ch=deepTick706(FPSDEEP706,n,Math.max(FGOV.ema,S.ema),S.gpu,S.cpu,FGOV.hz);if(ch)queueQuality69();}
+    }else{FPSDEEP706.bad=FPSDEEP706.good=0;}
+    const o=_r.apply(this,arguments),b=document.timeline&&document.timeline.currentTime;if(b){const c=performance.now()-b;if(c>0&&c<400)S.cpu+=(c-S.cpu)*.1;}return o;
+   }
    if(MODE==='play'&&!document.hidden&&d<1500&&n>FGOV.grace&&FGOV.grace!==Infinity&&!PANEL){S.ema=S.ema?S.ema+(Math.min(d,100)-S.ema)*.1:d;if(n-S.t>200){S.t=n;if(S.kul)karar(n);else S.h=1;S.kul=0;}}else if(zorla)S.h=zorla;
    if(S.s!==S.h){const k=S.h-S.s;S.s=Math.abs(k)<.012?S.h:S.s+Math.sign(k)*Math.max(.01,Math.abs(k)*.2);}
    birlestir();
    const o=_r.apply(this,arguments),b=document.timeline&&document.timeline.currentTime;if(b){const c=performance.now()-b;if(c>0&&c<400)S.cpu+=(c-S.cpu)*.1;}return o;};
-  window.__km706=()=>({olcek:+S.s.toFixed(3),hedef:+S.h.toFixed(3),kare:+S.ema.toFixed(1),islemci:+S.cpu.toFixed(1),kart:+S.gpu.toFixed(1),en_az:+alt().toFixed(2),taban:+taban().toFixed(2),oran:+renderer.getPixelRatio().toFixed(2),zor:S.zor||0,isl_sinir:islemci(),uyku:S.uyku>performance.now()});}
- return{S,D,on,karar,alt,taban,islemci,zayif};
+  window.__km706=()=>({olcek:+S.s.toFixed(3),hedef:+S.h.toFixed(3),kare:+S.ema.toFixed(1),islemci:+S.cpu.toFixed(1),kart:+S.gpu.toFixed(1),en_az:+alt().toFixed(2),taban:+taban().toFixed(2),oran:+renderer.getPixelRatio().toFixed(2),zor:S.zor||0,isl_sinir:islemci(),uyku:S.uyku>performance.now(),direct:deepAuto706(),pixelBudget:deepAuto706()?FPSDEEP706.budget[FPSDEEP706.step]:null,pixelTier:FPSDEEP706.step});}
+ return{S,D,on,karar,alt,taban,floor:()=>deepAuto706()?deepRatio706(FPSDEEP706.budget.length-1,innerWidth,innerHeight,devicePixelRatio):taban(),islemci,zayif};
 })();
 /* öteki yöneticiler aynı tabana uyar: piksel oranı tabanın altına kurulmaz; işlemci sınırında çözünürlük basamağı atlanır, sıra doğrudan
    görüntüyü bozmayan yüke (efekt, zemin karmaşıklığı) geçer. Geçen oturumdan kalan düşük çözünürlük de taşınmaz */
@@ -86,14 +121,32 @@ if(!/[?&]c706=0/.test(location.search)){
  window.sabit706=()=>AKICI706.on()&&AKICI706.taban()>0;
  /* web paketi (steady-render.mjs) kademe başına ayrı piksel bütçesi koyar: sabitken hep birinci kademeninki geçerlidir */
  if(typeof ashPixelRatio==='function'){const a0=ashPixelRatio;ashPixelRatio=function(pr,w,h,lv,m){return a0(pr,w,h,sabit706()?0:lv,m);};}
- const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){const t=AKICI706.taban();if(!t||v>=t)return p0.call(this,v);if(Math.abs(this.getPixelRatio()-t)>.004)p0.call(this,t);};
- const f0=fgApply;fgApply=function(){const t=AKICI706.taban(),o=t?FG_PR.slice():null;if(o)for(let i=1;i<o.length;i++)FG_PR[i]=Math.max(o[i],.94);let r;try{r=f0.apply(this,arguments);}finally{if(o)for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}
-  if(t&&composer&&composer._pixelRatio<t-.004){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}return r;};
+ const p0=renderer.setPixelRatio;renderer.setPixelRatio=function(v){
+  if(deepAuto706()&&this===renderer){const d=deepRatio706(FPSDEEP706.step,innerWidth,innerHeight,devicePixelRatio);if(Math.abs(this.getPixelRatio()-d)>.0001)return p0.call(this,d);return;}
+  const t=AKICI706.taban();if(!t||v>=t)return p0.call(this,v);if(Math.abs(this.getPixelRatio()-t)>.004)p0.call(this,t);};
+ // One direct scene pass on automatic mobile: native canvas MSAA is retained
+ // if enabled at boot; avoid the extra full-screen CAS/half-float target.
+ const o138=on138;on138=function(){return !(MOBILE&&deepAuto706())&&o138.apply(this,arguments);};
+ // Oto mobile targets useful 60 FPS rather than 90/120 work/thermal pressure.
+ // Explicit refresh targets and desktop modes remain on the existing ladder.
+ if(typeof hzPick64==='function'){const hr=hzPick64;hzPick64=function(){const r=hr.apply(this,arguments);if(MOBILE&&deepAuto706()&&(SET.hz64||'oto')==='oto'&&FGOV.hz>60){HZ64.tgt=60;FGOV.hz=60;FGOV.next=0;}return r;};}
+
+ const composerRatio706=c=>{if(!c||c._deep706Ratio||typeof c.setPixelRatio!=='function')return;const f=c.setPixelRatio;c._deep706Ratio=true;c.setPixelRatio=function(v){return f.call(this,deepAuto706()&&this===composer?renderer.getPixelRatio():v);};};
+ const f0=fgApply;fgApply=function(){composerRatio706(composer);const t=AKICI706.taban(),o=t?FG_PR.slice():null;if(o)for(let i=1;i<o.length;i++)FG_PR[i]=Math.max(o[i],.94);let r;try{r=f0.apply(this,arguments);}finally{if(o)for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}
+  if(composer){composerRatio706(composer);if(deepAuto706()&&Math.abs(composer._pixelRatio-renderer.getPixelRatio())>.0001||t&&composer._pixelRatio<t-.004){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}}return r;};
  if(typeof T63!=='undefined'&&T63.tik){const t0=T63.tik;T63.tik=function(now,fps){
+   if(deepAuto706()){T63.bad=T63.good=0;return;}
    if(!AKICI706.taban()||fps>=T63.taban()||!sabit706()&&!AKICI706.islemci())return t0.apply(this,arguments);
    /* küçülmeyi 706 tuvale dokunmadan yapar: o daha inebiliyorsa beklenir; indiyse ya da boşunaysa sıra efektlere gelir */
    if(sabit706()&&!AKICI706.islemci()&&!(AKICI706.S.uyku>now)&&AKICI706.S.h>AKICI706.alt()+.005){FGOV.bad=0;return;}
    const i=T63.i;T63.i=T63.adim.length-1;T63.kayit=now;try{return t0.apply(this,arguments);}finally{T63.i=i;}};
   setTimeout(()=>{if(AKICI706.taban()&&T63.i){T63.i=0;T63.s=1;try{localStorage.removeItem('km_t63');}catch(e){}fgApply();}},0);}
- if(typeof AND474!=='undefined')setInterval(()=>{if(AKICI706.taban()&&AKICI706.islemci())AND474.bad=0;},180);
+ if(typeof AND474!=='undefined')setInterval(()=>{if(deepAuto706()){AND474.bad=AND474.good=0;}else if(AKICI706.taban()&&AKICI706.islemci())AND474.bad=0;},180);
+ if(deepAuto706()){
+  // Start phones conservatively; large tablets retain a sharper initial tier.
+  // A stable 60 automatically earns the higher pixel budgets again.
+  if(MOBILE&&!(typeof IP153!=='undefined'&&IP153.big))FPSDEEP706.step=3;
+  if(typeof FPS486!=='undefined'&&FPS486.weak)FPSDEEP706.step=4;
+  try{hzPick64();fgApply();}catch(e){}
+ }
 }
