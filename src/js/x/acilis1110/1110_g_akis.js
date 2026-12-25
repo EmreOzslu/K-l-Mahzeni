@@ -8,7 +8,9 @@ const AKIS1110=(()=>{
  {const _n=newPlayer;newPlayer=function(){const p=_n.apply(this,arguments);if(!ACIK)return p;p.gold=5;if(A.bos){p.gold=0;p.s1110={st:'gemi'};p.intro27=1;p.prolog10=1;}return p;};}
  /* Oyna düğmesi: ad boşsa yer tutucuyla geçer, limanda sorulur */
  if(ACIK){const go=$('#cGo'),ad=$('#cName'),kap=document.getElementById('createO');if(kap)kap.classList.add('adsiz1110');if(ad){ad.tabIndex=-1;ad.setAttribute('aria-hidden','true');}
-  document.addEventListener('click',e=>{if(!ad||!go||!(e.target===go||go.contains(e.target)))return;const v=ad.value.trim(),kum=typeof PAD!=='undefined'&&PAD.active;/* kumandada ad alanına hazır ad yazılır (1073), oyuncunun seçimi değildir */if(v&&!kum)return;ad.value=T16('Yolcu','Traveller');A.bos=true;setTimeout(()=>{A.bos=false;ad.value='';},0);},true);}
+  document.addEventListener('click',e=>{if(!go||!(e.target===go||go.contains(e.target)))return;const b=adsiz();if(b)setTimeout(b,0);},true);}
+ /* Ad boşsa yer tutucuyu koyar, geri alan işlevi döndürür. Web betası karakteri kendi düğme koduyla kurar (canonical-game.mjs draft), bunu oradan çağırır. */
+ function adsiz(){const ad=$('#cName');if(!ACIK||!ad)return null;const v=ad.value.trim(),kum=typeof PAD!=='undefined'&&PAD.active;/* kumandada ad alanına hazır ad yazılır (1073), oyuncunun seçimi değildir */if(v&&!kum)return null;ad.value=T16('Yolcu','Traveller');A.bos=true;return()=>{A.bos=false;ad.value='';};}
  /* oyuncular seçim ekranında arkada inmeye başlar */
  let ön=0;function onYukle(){if(ön)return;ön=1;(async()=>{try{await OY1110.hareket();for(const a of['gemi','thyra','ingrid','hroald','vidar','jorunn','sunniva','skarde','aslak','toke','tyge','einar','kandilci','mico','stig','birger','oddvar']){await OY1110.yukle(a);await uykusu(30);}}catch(e){ön=0;}})();}
  if(ACIK){const _s=showCreate;showCreate=function(){const r=_s.apply(this,arguments);setTimeout(onYukle,900);return r;};}
@@ -38,7 +40,7 @@ const AKIS1110=(()=>{
  function gec(){if(SHIP176.active&&SHIP176.active.b1110)gemiBitti(true);else if(LIMAN1110.S.on)LIMAN1110.atla();}
  {const _f=shipFinish176;shipFinish176=function(){const a=SHIP176.active;if(a&&a.b1110){gemiBitti(true);return;}return _f.apply(this,arguments);};const _r=shipRender176;shipRender176=function(a){if(a&&a.b1110){gemiKare(a);return;}return _r.apply(this,arguments);};}
  {const _s=step27;step27=function(){if(A.on)return;return _s.apply(this,arguments);};}
- return{A,gec,kurtar,onYukle};
+ return{A,adsiz,gec,kurtar,onYukle};
 })();
 /* 175 artık yalnız güverte vitrininin (1089, oyuncusuz) sahnesi. 176'nın kısa yolu ad önceden verilince çalışır (testler): sahne beklemez, çizmez. */
 if(typeof shipScene175==='function'){const _g=shipScene175;shipScene175=function(o){if(o&&o.oyuncusuz)return _g.apply(this,arguments);return{ready:Promise.resolve({hero:1,thyra:1}),render(){},dispose(){}};};}

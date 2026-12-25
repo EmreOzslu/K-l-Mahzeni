@@ -202,7 +202,7 @@ const LIMAN1110=(()=>{
  function silahVer(){const A=S.A;masada('hero');S.E.altin.forEach((c,i)=>c.position.set(altX(i),.822,78.90));silahKur();if(S.sil)S.sil.visible=true;ev.ver=S.t+5.2;A.oddvar.egilH=.1;A.oddvar.baksin(()=>S.u<2.4?t1.set(77,.9,78.8):t1.copy(camera.position),2.6);
   const pz=(x)=>(oy,v)=>{silahYer(t2);return v.copy(t2).add(yk.set(x,-.02,0));};A.oddvar.elle('l',pz(.24),{f:dn(-.1,.15,1),n:dn(0,1,0),yerel:false,sik:.6,hizi:7}).elle('r',pz(-.24),{f:dn(.1,.15,1),n:dn(0,1,0),yerel:false,sik:.6,hizi:7});}
  const silahYer=v=>{const k=ss(.6,2.4,S.u),g=ss(3.0,4.6,S.u);return v.set(77,.62+.54*k+.02*g,78.27+.17*k+.42*g);};
- function imzalandi(ad){const M=P.s1110||(P.s1110={});S.bekle=false;S.ad=ad||P.name;P.name=S.ad;senede();if(M.st!=='yol'&&M.st!=='bitti'){P.gold=Math.max(0,P.gold||0)+5;const w=M.w;if(w&&!P.eq.weapon)P.eq.weapon=w;delete M.w;M.st='yol';}try{calcStats();buildPlayerRig();}catch(e){console.warn('1110 silah',e);}try{save();}catch(e){}gir(ix('altin'));}
+ function imzalandi(ad){const M=P.s1110||(P.s1110={});S.bekle=false;S.ad=ad||P.name;P.name=S.ad;senede();if(M.st!=='yol'&&M.st!=='bitti'){P.gold=Math.max(0,P.gold||0)+5;const w=M.w;if(w&&!P.eq.weapon)P.eq.weapon=w;delete M.w;M.st='yol';}try{calcStats();buildPlayerRig();}catch(e){console.warn('1110 silah',e);}/* web betası: imza gerçek ilerlemedir, buluta yazılsın */try{dispatchEvent(new Event('ash-cloud-advance145'));}catch(e){}try{save();}catch(e){}gir(ix('altin'));}
  const heroSilah=g=>{const r=P.rig;if(!r)return;for(const k of ['weapon','shield','weaponL10','book2'])if(r[k])r[k].scale.setScalar(g?1:.0001);};
  /* ---------- olaylar ---------- */
  function olay(dt){const A=S.A,t=S.t;
