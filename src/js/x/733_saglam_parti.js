@@ -17,7 +17,7 @@ const KOLTUK733=(()=>{const T=(a,b)=>T16(a,b),AK=acik710(733),SN=60000,K='km_cid
   /* 43_world2 çukur ve sahanlıkları tohumsuz seçip duvar koyuyordu; düşük kalitede hiç koymuyordu */
   /* three.js her nesnenin kimliği için de Math.random çeker; önbelleğe göre sayısı değişir ve tohumlu katı kaydırırdı.
      Parti ve yarış katı kurulurken kimlikler ayrı akıştan gelir (vendor/three: __uid733). */
-  {const r0=Math.random,kos=()=>NET.on||typeof YOL730!=='undefined'&&YOL730.S.want;
+  {const r0=Math.random,kos=()=>NET.on||typeof YOL730!=='undefined'&&YOL730.S.want||typeof KALICI1105!=='undefined'&&KALICI1105.on()/* kalıcı kat her dönüşte aynı kurulur */;
    ON.add('preFloor',()=>{if(kos()){globalThis.__uid733=r0;setTimeout(()=>{globalThis.__uid733=null;},0);}return undefined;},1e6,'uid733');
    /* model inmeden kurulan süs ve düşman başka sayıda rastgele çeker: her biri kendi tohumunda kurulur, ana akış kaymaz */
    const ayir=f=>function(){if(!globalThis.__uid733)return f.apply(this,arguments);const a=arguments;return seeded((Math.random()*1e9)|0,()=>f.apply(this,a));};

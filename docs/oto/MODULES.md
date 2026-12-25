@@ -986,6 +986,9 @@
 | `x/1104a_akil.js` | 1104a · Han'da bir gece: akıl. Yolu kar kapatmış, içeride on iki kişi var, biri yoldan değil kuyudan gelmiş. | 21 |
 | `x/1104b_salon.js` | 1104b · Yol Hanı. Tek salon, ahır ve karlı avlu; on iki kişi kasabanın bedenleriyle ayakta durur, saat ilerledikçe yer değiştirir. | 18 |
 | `x/1104c_konus.js` | 1104c · Konuşma, not defteri ve karar. Defter söyleneni yazar, neyin çeliştiğini göstermez; iki notu yan yana koymak oyuncunun işidir. | 10 |
+| `x/1105a_iz.js` | 1105a · Kalıcı mahzen. Her kat bir kez kazılır ve öyle kalır: aynı plan, aynı salonlar, gezdiğin yer haritada açık durur. | 6 |
+| `x/1105b_kiraci.js` | 1105b · Dönünce bulduğun: iz dekoru tek birleşik ağ (kemik, kırık, devrik sütun, boş sandık), boşalan salonların yeni kiracıları ve yuvaları. | 14 |
+| `x/1105c_katlar.js` | 1105c · Kuyu Defteri'nde "Katların": indiğin katların, gezdiğin yer kadar bilinen gerçek planı; kiracılar, kemiklerin, bıraktığın eşya. | 6 |
 | `x/1110_a_oyuncu.js` | 1110 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
 | `x/1110_b_gemi.js` | 1110 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
 | `x/1110_c_gemisahne.js` | 1110 · Gemi sahnesinin kurgusu. Süreler SURE1110'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |

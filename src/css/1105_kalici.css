@@ -1,0 +1,22 @@
+/* 1105 · Kuyu Defteri: bildiğin katlar */
+#panel .kt11{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:20px;align-items:start}
+#panel .kt11l{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:4px 10px}
+#panel .kt11l button{position:relative;display:block;height:150px;padding:0;background:none;border:0;border-bottom:1px solid #3d3731;color:#d9ccb0;font:inherit;text-align:left;cursor:pointer}
+#panel .kt11l canvas{position:absolute;inset:0 0 24px;width:100%;height:calc(100% - 24px)}
+#panel .kt11l b{position:absolute;left:4px;top:4px;font-size:20px;color:#e6c88e;text-shadow:0 1px 3px #000}
+#panel .kt11l small{position:absolute;left:4px;bottom:5px;color:#a8946e;font-size:13px}
+#panel .kt11l button:hover{background:#2a201855}
+#panel .kt11l button[aria-pressed=true]{background:#3a281a66;border-color:#c98a4a}
+#panel .kt11 aside{position:sticky;top:0;font-size:15px;line-height:1.4}
+#panel .kt11 aside h4{margin:0;font-size:22px;color:#efe0c0}
+#panel .kt11 aside>small{color:#a8946e}
+#panel .kt11 dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0}
+#panel .kt11 dt{color:#b7a581}#panel .kt11 dd{margin:0;color:#f0e2c4}
+#panel .kt11 ul{list-style:none;margin:0 0 12px;padding:0}
+#panel .kt11 li{padding:6px 0;border-top:1px solid #3d3731}
+#panel .kt11 li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+#panel .kt11 li em{color:#a8946e;font-style:normal}
+#panel .kt11 .btn{min-height:46px;margin:0 6px 8px 0}
+@media (max-width:760px) and (orientation:portrait){#panel .kt11{grid-template-columns:1fr}#panel .kt11 aside{position:static;order:-1}#panel .kt11l{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .kt11l button{height:128px}}
+@media (max-height:480px){#panel .kt11{grid-template-columns:minmax(0,1fr) 230px}#panel .kt11l{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#panel .kt11l button{height:118px}}
+@media (max-width:640px){#panel .ck8>nav button{flex:1 1 0;min-width:0;padding-inline:4px}#panel .ck8>nav button.on{flex:0 0 auto;padding-inline:8px}}
