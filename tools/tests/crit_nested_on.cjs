@@ -12,3 +12,11 @@ function run(a,b,raw=false){events=[];numbers=[];P.buff.olum=0;const e={id:1,dmg
 for(const a of [false,true])for(const b of [false,true])for(const raw of [false,true]){const r=JSON.parse(vm.runInContext(`run(${a},${b},${raw})`,context));assert.deepStrictEqual(r.events,[[2,7,b],[1,23,a]],JSON.stringify({a,b,raw,r}));assert.deepStrictEqual(r.hp,[77,93]);assert.equal(r.result,23);assert.equal(r.depth,0);}
 vm.runInContext("try{dealHit({id:3,error:true},{pk:{phys:1},crit:0},1,{})}catch(e){}",context);assert.equal(vm.runInContext('ON.yd',context),0);assert.equal(vm.runInContext('ON.cf',context),0);
 console.log('8 nested critical pairs, raw nested effect and exception cleanup exact');
+// The original base always rolls chance before reading the true global buff.
+vm.runInContext(`var rolls=[];function chance(p){rolls.push(p);return p>=1;}`,context);
+for(const flag of [0,-1,1])for(const buff of [0,5])for(const chance of [-1000,0,1000]){
+ const got=JSON.parse(vm.runInContext(`rolls=[];ON.critFlag=${flag};P.buff.olum=${buff};JSON.stringify([ON.critRoll({crit:${chance}}),rolls])`,context));
+ assert.deepStrictEqual(got,[flag===1||!!buff||(flag!==-1&&chance>=100),[flag===-1?0:chance/100]]);
+}
+vm.runInContext('ON.critFlag=0;P.buff.olum=0;',context);
+console.log('18 scoped critical roll cases: same single-hit RNG, forced precedence, true player buff');
