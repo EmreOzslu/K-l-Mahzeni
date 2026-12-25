@@ -225,7 +225,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function optApply(){X3();const g=$('#grain');if(g)g.style.display=P.opt.grain?'':'none';document.body.classList.toggle('cb',!!P.opt.cb);}
 {const _sk2=shake;shake=function(a){return _sk2(a*(P&&P.opt?P.opt.shake:1));};}
 setTimeout(()=>{try{optApply();}catch(e){}},1500);
-{let lastF=0;const _rq=requestAnimationFrame;window.requestAnimationFrame=function(cb){if(P&&P.opt&&P.opt.save)return _rq.call(window,t=>{if(t-lastF<30){_rq.call(window,cb);return;}lastF=t;cb(t);});return _rq.call(window,cb);};}
+/* karakter başına 30 FPS kısması kalktı: kare hızı tek yerde, Görüntü ayarında (1112) */
 
 /* ===== 20) SEZON 1: KÜL AĞACI ===== */
 const FRUITS=[['ates','Ateş Meyvesi','+%20 ateş hasarı',{fireP:20}],['buz','Buz Meyvesi','+%20 soğuk hasar',{coldP:20}],['can','Can Meyvesi','+%15 can',{lifeP:15}],['hiz','Rüzgâr Meyvesi','+%10 hareket, +%8 saldırı hızı',{move:10,aspd:8}],['kri','Göz Meyvesi','+%5 kritik',{crit:5}],['alt','Altın Meyvesi','+%20 nadirlik',{rares:20}],['dir','Taş Meyvesi','+%10 tüm dirençler',{allRes:10}],['guc','Güç Meyvesi','+%10 hasar',{allMore:10}]];

@@ -4,10 +4,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..'),base=process.env.KM_BASE_SOURCE,assetroot=process.env.KM_ASSET_SOURCE||root;
 const rel=['src/js/x/772_dovus_okunur.js','src/js/x/908_islak.js'];
+const matrixOnly=process.env.KM_MATRIX_ONLY==='1';if(matrixOnly)assert(base,'KM_MATRIX_ONLY requires previous source checkout');
 const cand=rel.map(p=>fs.readFileSync(path.join(root,p),'utf8'));
 // The checked-in regression test keeps the pre-optimization behavior as a test-only source transform.
 function legacy(s,i){
- if(i===0)return s.replaceAll('.onUpload(PSys.uploaded)','').replace('im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);','').replace('iz4(aR,n,','aR.setXYZW(n,').replace('iz4(aP,n,','aP.setXYZW(n,').replace('if(n)PSys.dirty(im.instanceMatrix,0,n*16);','if(n){im.instanceMatrix.needsUpdate=true;aR.needsUpdate=true;aP.needsUpdate=true;}');
+ if(i===0)return s.replaceAll('.onUpload(PSys.uploaded)','').replace('im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);','').replace('iz4(aR,n,','aR.setXYZW(n,').replace('iz4(aP,n,','aP.setXYZW(n,').replace(/if\(hi>lo\)PSys\.dirty\(im\.instanceMatrix,lo\*16,hi\*16\);|if\(n\)PSys\.dirty\(im\.instanceMatrix,0,n\*16\);/,'if(n){im.instanceMatrix.needsUpdate=true;aR.needsUpdate=true;aP.needsUpdate=true;}');
  return s.replaceAll('.onUpload(PSys.uploaded)','').replace('if(n)PSys.dirty(S.pud.instanceMatrix,0,n*16);','S.pud.instanceMatrix.needsUpdate=true;').replace('PSys.dirty(S.ft.instanceMatrix,16*i,16*(i+1));','S.ft.instanceMatrix.needsUpdate=true;').replace('PSys.dirty(bt,i,i+1);','bt.needsUpdate=true;');
 }
 const old=base?rel.map(p=>fs.readFileSync(path.join(base,p),'utf8')):cand.map(legacy);
@@ -71,5 +72,5 @@ try {
   return summary;
  },{old,cand,helpers});
  console.log(JSON.stringify(result,null,2));assert.deepEqual(errors,[]);
- for(const row of result){assert.equal(row.diff,0);assert(row.visible>0);assert(row.exactState);assert.deepEqual(row.errors,[]);assert(row.drop>.35);}
+ for(const row of result){assert.equal(row.diff,0);assert(row.visible>0);assert(row.exactState);assert.deepEqual(row.errors,[]);if(matrixOnly){if(row.module==='772')assert(row.drop>0);else assert.equal(row.drop,0);}else assert(row.drop>.35);}
 } finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

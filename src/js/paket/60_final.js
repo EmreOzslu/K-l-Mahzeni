@@ -294,7 +294,7 @@ let LKR=null,TLOCK=null;XTICK.push(()=>{const e=TLOCK;if(!e||e.dead||!Z.enemies.
  XTICK.push(dt=>{if(!P||!ST.maxHp)return;const f=Math.max(0,Math.min(1,P.hp/ST.maxHp));if(f<T.f-.001){T.hold=.3;}T.f=f;if(T.ft<f)T.ft=f;else if(T.hold>0)T.hold-=dt;else T.ft=Math.max(f,T.ft-dt*.9);
   d.style.bottom=(f*100)+'%';d.style.height=Math.max(0,(T.ft-f)*100)+'%';});}}
 /* 4) Dinamik parçacık bütçesi: kare hızı düşerse yeni parçacıklar kısılır, vuruşlar aynı kalır */
-let PBUD=1;setInterval(()=>{const f=typeof FPS!=='undefined'?FPS:60;PBUD=f<28?.35:f<40?.6:f<50?.8:1;},500);
+let PBUD=1;setInterval(()=>{const f=(typeof FPS!=='undefined'?FPS:60)*60/Math.min(60,typeof FGOV!=='undefined'&&FGOV.hz||60)/* 30 hedefinde 30 tam puandır */;PBUD=f<28?.35:f<40?.6:f<50?.8:1;},500);
 {const _sp=sparks;sparks=function(x,y,z,cols,n,...r){return _sp.call(this,x,y,z,cols,Math.max(1,Math.round(n*PBUD)),...r);};}
 {const _sm=smoke;smoke=function(x,y,z,n,...r){return _sm.call(this,x,y,z,Math.max(1,Math.round(n*PBUD*(PBUD<1?.8:1))),...r);};}
 /* 5) Vuruş tepkisi: düşman gövdesi 90 ms sıkışıp uzar (ağır düşmanlarda yarısı) */

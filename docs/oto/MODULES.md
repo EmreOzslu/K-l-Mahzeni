@@ -18,7 +18,7 @@
 | `01d_gorsel744.js` | 744 · Görsel standardı, tek yükleme yolu. | 7 |
 | `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
 | `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
-| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 25 |
+| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 28 |
 | `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
 | `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 13 |
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
@@ -80,7 +80,7 @@
 | `35_sfxhooks.js` | ElevenLabs: süper hareketlere ve olaylara özel tok sesler | 0 |
 | `36_auto.js` | Y (Tanrı Çağrısı), V (Kül Mızrağı) ve 5-9 süper hareketler ekrandan kalktı: artık otomatik ve kombo ile tetiklenir | 2 |
 | `37_wave1.js` | DALGA 1: kilit odalar · ritim (gerilim→doruk→nefes) · çevre etkileşimi · taktik düşman rolleri · sahnelenmiş patronlar | 11 |
-| `38_wave2.js` | DALGA 2: yol gösterme · ödül ritmi · sinematik atmosfer/ses · arayüz cilası + dinamik çözünürlük | 7 |
+| `38_wave2.js` | DALGA 2: yol gösterme · ödül ritmi · sinematik atmosfer/ses · arayüz cilası + dinamik çözünürlük | 6 |
 | `39_wave3.js` | DALGA 3: dikeylik (okçu balkonları, çatlak zemin) · sırlar · build kimliği/sinerji · oyun sonu (mühürler, sezon kuralı, rekorlar) | 10 |
 | `40_wave4.js` | DALGA 4: hikâye omurgası (4 perde) · sinematik açılış · ilk 10 dakika | 8 |
 | `41_props.js` | ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim | 7 |
@@ -772,7 +772,7 @@
 | `x/767_desen.js` | 767 · V9-DESEN · Taş Dili: katların tasarım dili. | 73 |
 | `x/770_dovus_kural.js` | 770 · Dövüş kuralı ve can uyarısı (Emre, 23 Ara 2026) | 6 |
 | `x/771_dovus_cikis.js` | 771 · Atış silahın ucundan çıkar. Mermi, zincir ve nefes göğüs hizasından (x,1.1,z) doğuyordu. | 4 |
-| `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 7 |
+| `x/772_dovus_okunur.js` | 772 · Dövüş okunurluğu: önem sırası = tehlike > düşman > kendi becerin > sayı > yazı. | 8 |
 | `x/773_beceri_dili.js` | 773 · Beceri dili (Emre, 23 Ara 2026: "skillerin anlamı ve etkisi tarzı daha büyük olmalı buna iyi çalış") | 23 |
 | `x/774_dovus_ses.js` | 774 · Cadının temel saldırısı için ağır ses (Emre, 23 Ara 2026: "büyücünün temel saldırsının sesi oyuncak gibi geliyor daha güçlü bir ses seçer misin?") | 3 |
 | `x/780_muhur.js` | 780 · Mühür dili: paneller ve HUD tek dil konuşur (damga seti: 781_damga.js, görünüş: src/css/780_muhur.css). | 27 |
@@ -999,3 +999,4 @@
 | `x/1110_e_liman.js` | 1110 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
 | `x/1110_f_senet.js` | 1110 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
 | `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
+| `x/1112_kalite.js` | 1112 · Görüntü tek elden: oyuncu 30 ya da 60 FPS seçer, görüntüyü oyun ayarlar. | 15 |
