@@ -1,9 +1,9 @@
-/* 1092 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0).
+/* 1102 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0).
    Klip yalnız temeldir; üstüne her karede ayak kilidi, denge, nefes, bakış, el hedefi ve kavrama kurulur.
    Oyuncu kendi üst grubunun (gemi ya da kasaba) içinde yaşar; oy.x/z/yon o grubun ölçüsündedir. Karede nesne üretmez. */
 /* telefon dik tutulurken (87_portrait) sahne durur, katmanlar gizlenir */
-function dik1092(){return typeof landscapeBlock87==='function'&&landscapeBlock87();}
-const OY1092=(()=>{
+function dik1102(){return typeof landscapeBlock87==='function'&&landscapeBlock87();}
+const OY1102=(()=>{
  const T=THREE,KISI=new Map(),H={p:null,k:null,kemik:null};
  const v1=new T.Vector3(),v2=new T.Vector3(),v3=new T.Vector3(),v4=new T.Vector3(),v5=new T.Vector3(),v6=new T.Vector3(),v7=new T.Vector3(),
   q1=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),q4=new T.Quaternion(),q5=new T.Quaternion(),e1=new T.Euler(),m1=new T.Matrix4(),X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),Zz=new T.Vector3(0,0,1);
@@ -12,13 +12,13 @@ const OY1092=(()=>{
  const coz=s=>{const b=atob(s),a=new Int16Array(b.length/2);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i*2)|(b.charCodeAt(i*2+1)<<8);return a;};
  function hareket(){return H.p||(H.p=fetch('assets/kisi/hareket.json').then(r=>{if(!r.ok)throw Error('hareket');return r.json();}).then(j=>{H.kemik=j.kemik;H.k={};for(const k in j.klip){const c=j.klip[k];H.k[k]={...c,q:coz(c.q),p:coz(c.p)};}return H.k;}).catch(e=>{H.p=null;throw e;}));}
  /* kumaş dokuması: yalnız pürüzlü (kumaş, deri) piksele biner; ten ve metal etkilenmez */
- let dok=null;function dokuma(m){if(!m||m.userData.d1092)return;m.userData.d1092=1;if(!dok){dok=GORSEL744.doku('assets/tex/rough_linen_diff.webp',t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;});}
-  m.onBeforeCompile=s=>{s.uniforms.dok1092={value:dok};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D dok1092;float dk1092=0.;')
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n#ifdef USE_UV\n{float km=smoothstep(.62,.76,roughnessFactor);float a=texture2D(dok1092,vUv*22.).g,b=texture2D(dok1092,vUv*5.3+.37).g;dk1092=(a-.62)*km;diffuseColor.rgb*=1.+km*((a-.62)*1.1+(b-.62)*.55);roughnessFactor=mix(roughnessFactor,.93-(a-.62)*.3,km);}\n#endif')
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(dFdx(vViewPosition)*dFdx(dk1092)+dFdy(vViewPosition)*dFdy(dk1092))*-3.5/max(1e-6,dot(dFdx(vViewPosition),dFdx(vViewPosition)))*.004);');};m.customProgramCacheKey=()=>'kisi1092';}
+ let dok=null;function dokuma(m){if(!m||m.userData.d1102)return;m.userData.d1102=1;if(!dok){dok=GORSEL744.doku('assets/tex/rough_linen_diff.webp',t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;});}
+  m.onBeforeCompile=s=>{s.uniforms.dok1102={value:dok};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D dok1102;float dk1102=0.;')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n#ifdef USE_UV\n{float km=smoothstep(.62,.76,roughnessFactor);float a=texture2D(dok1102,vUv*22.).g,b=texture2D(dok1102,vUv*5.3+.37).g;dk1102=(a-.62)*km;diffuseColor.rgb*=1.+km*((a-.62)*1.1+(b-.62)*.55);roughnessFactor=mix(roughnessFactor,.93-(a-.62)*.3,km);}\n#endif')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(dFdx(vViewPosition)*dFdx(dk1102)+dFdy(vViewPosition)*dFdy(dk1102))*-3.5/max(1e-6,dot(dFdx(vViewPosition),dFdx(vViewPosition)))*.004);');};m.customProgramCacheKey=()=>'kisi1102';}
  /* ortak indirme sırası (744): inmezse sırada yeniden denenir; bekleyen 45 sn'de bırakır, sonraki istek aynı sıraya bağlanır */
  function yukle(ad){if(!KISI.has(ad))KISI.set(ad,new Promise((ok,no)=>{const sure=setTimeout(()=>no(Error('GLB gecikti: '+ad)),45000);
-  GORSEL744.iste('acilis1092:'+ad,(tm,no)=>{const L=glbLoader();if(!L)return no(0);L.load(GORSEL744.yol('assets/kisi/'+ad+'.glb'),tm,null,no);},g=>{clearTimeout(sure);if(!YAPI.has(ad))g.scene.traverse(n=>{if(n.isSkinnedMesh)dokuma(n.material);});ok(g);});}).catch(e=>{KISI.delete(ad);throw e;}));return KISI.get(ad);}
+  GORSEL744.iste('acilis1102:'+ad,(tm,no)=>{const L=glbLoader();if(!L)return no(0);L.load(GORSEL744.yol('assets/kisi/'+ad+'.glb'),tm,null,no);},g=>{clearTimeout(sure);if(!YAPI.has(ad))g.scene.traverse(n=>{if(n.isSkinnedMesh)dokuma(n.material);});ok(g);});}).catch(e=>{KISI.delete(ad);throw e;}));return KISI.get(ad);}
  const YAPI=new Set(['gemi','kasaba','saray']);
  const PARMAK=['thumb','index','middle','ring','pinky'],KOL={l:['upperarm_l','lowerarm_l','hand_l'],r:['upperarm_r','lowerarm_r','hand_r']},BAC={l:['thigh_l','calf_l','foot_l'],r:['thigh_r','calf_r','foot_r']};
  function klon(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});const S=[],D=[];src.traverse(o=>{if(o.isSkinnedMesh)S.push(o);});c.traverse(o=>{if(o.isSkinnedMesh)D.push(o);});
@@ -35,7 +35,7 @@ const OY1092=(()=>{
   U.getWorldQuaternion(q1);q2.setFromUnitVectors(v5.subVectors(b,a).normalize(),v6.subVectors(bx,a).normalize());dunyaYaz(U,q3.copy(q2).multiply(q1));U.updateWorldMatrix(false,true);
   b.setFromMatrixPosition(L.matrixWorld);c.setFromMatrixPosition(E.matrixWorld);L.getWorldQuaternion(q1);q2.setFromUnitVectors(v5.subVectors(c,b).normalize(),v6.subVectors(son,b).normalize());dunyaYaz(L,q3.copy(q2).multiply(q1));L.updateWorldMatrix(false,true);}
  class Oyuncu{
-  constructor(ad,g,o={}){const k=klon(g.scene);this.ad=ad;this.K=k.by;this.mesh=k.D[0];this.kok=new T.Group();this.kok.name='kisi1092 '+ad;this.kok.add(k.c);const B=this.K,s=this.tohum=o.tohum??[...ad].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%97/9.7;
+  constructor(ad,g,o={}){const k=klon(g.scene);this.ad=ad;this.K=k.by;this.mesh=k.D[0];this.kok=new T.Group();this.kok.name='kisi1102 '+ad;this.kok.add(k.c);const B=this.K,s=this.tohum=o.tohum??[...ad].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%97/9.7;
    for(const m of k.D){m.frustumCulled=false;m.castShadow=o.golge!==false;m.receiveShadow=true;}
    this.kok.updateMatrixWorld(true);this.dinlen={};for(const n in B)this.dinlen[n]=B[n].quaternion.clone();
    const wp=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld);

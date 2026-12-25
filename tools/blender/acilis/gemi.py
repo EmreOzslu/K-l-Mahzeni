@@ -233,4 +233,4 @@ KF = Yapi('fener'); fener(KF, (0, 0, -.22), 1.05); KF.boru('demir', [(0, 0, 0), 
 if '--bak' in sys.argv:
     kf.location = FN['kamara'] + V(0, 0, .22); TH.location = ((GA + GB) / 2, -3.1, GZ + .05)
     bak('gemi', [((17, -19, 9), (0, 0, 3), 40), ((-3.2, -1.8, 3.1), (-7.5, .7, 2.6), 24), ((-6.7, -.6, 3.0), (-3, .6, 2.6), 22), ((9.5, 2.2, 4.4), (-3, 0, 2.6), 28), ((-11.3, 1.2, 6.2), (3, -.4, 2.8), 26), ((-10.4, -.5, 2.9), (-6, .5, 2.4), 22)], dict(govde=0x5a4532, ahsap=0x7a5c3e, guverte=0x9a8468, demir=0x3c3e40, pirinc=0xa88448, ip=0x9a8458, bez=0xa89878, cam=0xffb060))
-else: ver('gemi1092')
+else: ver('gemi1102')
