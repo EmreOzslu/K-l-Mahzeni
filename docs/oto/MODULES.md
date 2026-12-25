@@ -983,3 +983,6 @@
 | `x/1102a_celik.js` | 1102a · Gerçek dövme (öneri 51), çelik ve biçim hesabı. Zar yoktur: aynı maden, aynı ısı, aynı çizim hep aynı namluyu verir; oyuncu öğrenir. | 4 |
 | `x/1102b_namlu.js` | 1102b · Dövülen namlu: taslak, eşya, desen dokusu, eldeki model, çanta resmi. | 12 |
 | `x/1102c_tezgah.js` | 1102c · Dövme tezgâhı. Dört durak: biçim (namlu elle çizilir), ocak (ısı renginden okunur), meneviş (renk koşar, sen çekersin), iş. | 14 |
+| `x/1103a_anlati.js` | 1103a · Kapağın çatladığı gece: beş ağız, beş ayrı gece. Yıl 7'de Büyük Kapak çatladı; kalede beş kişi o geceyi anlatır, beşi de ötekini yalanlar. | 10 |
+| `x/1103b_gece.js` | 1103b · O gece. Kuyu başı, Yıl 7: kapak, dört mangal, iskele, tahta perde. Aynı yer beş kez kurulur, her seferinde başkasının hatırladığı gibi. | 32 |
+| `x/1103c_defter.js` | 1103c · Ölü Defteri, Yıl 7 sayfası. Kuyu başında boş bir levha durur; defter oradan açılır. Beş sütun beş ağızdır, satırlar aynı sorulardır; hiçbir satırda iki cevap aynı çıkmaz. | 6 |

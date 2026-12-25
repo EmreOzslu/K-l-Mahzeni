@@ -8,7 +8,7 @@ const KACAK1101=(()=>{
  const T2=(a,b)=>T16(a,b),C=CK1078,E0=ESER1100,O=ORTAK1101,Y=YER1097,V=DIVAN1099,AK=acik710(1101)&&E0.AK&&Y.AK&&V.AK,EK=KATIL1094.ek,S={g:null,q:0};
  const on=()=>AK&&E0.on()&&Y.on(),gun=()=>C.rec().g,rec=()=>{const r=P.k1101||(P.k1101={});if(r.s==null)r.s=(Math.random()*2147483647)|0;for(const k of['is','sn'])if(!Array.isArray(r[k]))r[k]=[];for(const k of['o','ru'])if(!r[k]||typeof r[k]!=='object')r[k]={};r.ku=O.kl(r.ku||0,0,100);r.n=r.n|0;return r;};
  const talep=()=>O.talep(rec().s,Math.floor(gun()/7)),kisi=n=>Y.B.B.get(n),ork=n=>rec().o[n]||(rec().o[n]={n:0,k:0});
- const ham=e=>E0.fiyat(e),deger=L=>Math.round(L.reduce((t,e)=>t+ham(e)*O.carpan(e,talep()),0)),yuk=L=>deger(L)/Math.max(1,Y.kur(70));
+ const ham=e=>E0.fiyat(e),deger=L=>Math.round(L.reduce((t,e)=>t+ham(e)*O.carpan(e,talep()),0)*(typeof KAPAK1103!=='undefined'?KAPAK1103.kacak():1)),yuk=L=>deger(L)/Math.max(1,Y.kur(70));
  const eserler=N=>N.map(n=>E0.bul(n)).filter(Boolean),cikar=L=>{const r=E0.rec();for(const e of L){const i=r.e.indexOf(e);if(i>=0)r.e.splice(i,1);r.ku=r.ku.filter(n=>n!==e.no);}};
  const kus=d=>{const r=rec();r.ku=O.kl(r.ku+d,0,100);};
  /* ---------- ortaklar ---------- */

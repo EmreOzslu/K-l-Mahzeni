@@ -15,7 +15,7 @@ const KAL1078=(()=>{
  const grev=()=>{const r=P&&P.k1078;return !!(r&&r.grv);};
  const kitlik=()=>{const r=P&&P.k1078;return !!(r&&r.amb<20);};
  /* 728'e giden iki çarpan */
- function kafesCarp(){if(!C.on()||!P.k1078)return 1;const r=P.k1078;return (r.grv?1.8:1)*(r.amb<20?1.25:1)*(r.kul>60?1.15:1)*(C.yasa('kafes')?.5:1);}
+ function kafesCarp(){if(!C.on()||!P.k1078)return 1;const r=P.k1078;return (r.grv?1.8:1)*(r.amb<20?1.25:1)*(r.kul>60?1.15:1)*(C.yasa('kafes')?.5:1)*(typeof KAPAK1103!=='undefined'?KAPAK1103.kafes():1);}
  const pay=()=>!C.on()?.1:C.yasa('pay5')?.05:C.yasa('supur')?.13:C.yasa('pay15')?.15:.1;
  function adim(r,g,x){rec();const m=Math.floor(g/10)%4;
   if(m!==r.mev){r.mev=m;C.yaz(['Yağmur başladı. Oluklardan gri su akıyor.','Kül Kışı geldi. Gökten yağan kar değil.','Sis çöktü. Kafesin ipi üç adım ötede kayboluyor.','Hava kurudu. Kül yerinde durmuyor.'][m],['The rains have begun. Grey water runs in the gutters.','Ash Winter is here. What falls from the sky is not snow.','Fog has settled. The cage rope vanishes three steps away.','The air has dried out. The ash will not lie still.'][m],'kule',2);}
