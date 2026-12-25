@@ -24,6 +24,6 @@
  if(K.AK){for(const k in Y){const[kod,a,b,tr,en,boy,o,c]=Y[k],sc=o.sc||Math.round(boy/1.8*20)/20;ENEMY[k]=Object.assign({},ENEMY[b],{wpn:null,horns:0,antlers:0,tusks:0,pose:null,bow:0,crown:0,bloat:0},o,{n:T(tr,en),sc,kem:kod});ACTS[a].mobs.push(k);K.tarif(k,Object.assign({kod,k:1/sc},c));}
   /* gövdeler bölgeye girerken iner: önce bulunulan diyar, sonra sıradaki */
   const diyar=a=>{for(const k in Y)if(Y[k][1]===a)K.yukle(Y[k][0]);};let z0=null;
-  XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const a=Z.act;if(Z.kind==='dungeon'&&a!=null){diyar(a);if(floorFF(Z.ff||1)>42&&a<4)setTimeout(()=>diyar(a+1),9000);}else setTimeout(()=>{if(P&&Z&&Z.kind==='town')diyar(Math.min(4,floorAct(Math.max(1,P.maxFloor||1))));},4000);});
+  XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const a=Z.act;if(Z.kind==='dungeon'&&a!=null){diyar(a);if(floorFF(Z.ff||1)>42&&a<4)setTimeout(()=>diyar(a+1),9000);}else setTimeout(()=>{if(P&&Z&&Z.kind==='town')diyar(Math.min(4,floorAct(Math.max(1,P.maxFloor||1))));},900);});
   {const _s=spawnEnemy;spawnEnemy=function(z,t){const q=K.TARIF.get(t);if(q&&!K.hazir(q.kod))K.yukle(q.kod);return _s.apply(this,arguments);};}}
 })();

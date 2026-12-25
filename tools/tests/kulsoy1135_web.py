@@ -18,13 +18,20 @@ SAHNE_=r'''
     fn("bos();const q=genis();git(q[0],q[1]);P.face=0;P.rig.root.visible=true;return 1");ev("adim(30,()=>{temiz();tam();});1")
     JS="""window.koy=(t,o)=>{o=o||{};bos();const p=!!(BOSS[t]&&!ENEMY[t]),e=spawnEnemy(Z,t,orta[0]+(o.x==null?2.6:o.x),orta[1]+(o.z==null?-1.2:o.z),0,{boss:p});e.rise=e.rise35=0;e.rise10=null;e.rig.root.position.y=0;e.spd=0;e.cd=99;e.kdon=1;e.max*=o.can||1;e.hp=e.max;e.face=o.yuz==null?.55:o.yuz;e.rig.yaw.rotation.y=e.face;window.B=e;return e.rig.p760;};
       window.poz=(n,s)=>{const e=B;for(let i=0;i<n;i++)animRig(e.rig,.033,Object.assign({spd:0,act:null,actT:0,actDur:1,hurt:0,T:(window.pt=(window.pt||0)+.033)},s));};
-      window.kutu=(b)=>{const e=B,h=(e.rig.T760?e.rig.T760.D.M.boy:2)*(b||1),v=new THREE.Vector3(),L=[[0,0],[0,h*1.05]].map(q=>{v.set(e.x,q[1],e.z).project(camera);return[(v.x+1)/2,(1-v.y)/2];});return[L[0][0],L[0][1],L[1][1]];};1"""
+      window.kutu=(b)=>{const e=B,h=(e.rig.T760&&e.rig.T760.D?e.rig.T760.D.M.boy:2)*(b||1),v=new THREE.Vector3(),L=[[0,0],[0,h*1.05]].map(q=>{v.set(e.x,q[1],e.z).project(camera);return[(v.x+1)/2,(1-v.y)/2];});return[L[0][0],L[0][1],L[1][1]];};1"""
     ev(JS)
     def kes(k=None,pay=1.25):
         """Kamera yalnız gövdenin çevresini tam çözünürlükte çizer: küçük kareden büyütme yok."""
         x,y0,y1=ev("(()=>{const c=camera;c.clearViewOffset&&c.clearViewOffset();c.updateProjectionMatrix();return kutu()})()");vw,vh=pg.viewport_size['width'],pg.viewport_size['height'];h=abs(y0-y1)*vh*pay+18;cx=x*vw;cy=(y0+y1)/2*vh;w=h*vw/vh
         ev(f"camera.setViewOffset({vw},{vh},{cx-w/2},{cy-h/2},{w},{h});camera.updateProjectionMatrix();render();1");k=ham();ev("camera.clearViewOffset();camera.updateProjectionMatrix();1");W_,H_=k.size;return k.crop(((W_-H_)//2,0,(W_+H_)//2,H_)).resize((420,420),Image.LANCZOS)
     SAK="const e=B;e.cd=99;temiz();tam();P.cds={};"
+    if SAHNE in('levha','olum'): ev("dealHit=()=>0;1")
+    if SAHNE=='bak':
+        t=TR[0];ev(f"koy('{t}')");ev(f"adim(16,()=>{{{SAK}}});1")
+        print(ev("(()=>{const r=B.rig,m=r.y760.material,L=[];r.root.traverse(o=>{if(o.isMesh)L.push([o.name,o.visible,o.material.name||o.material.type,o.material.opacity,o.material.transparent,o.layers.mask])});return JSON.stringify([m.type,m.opacity,m.transparent,m.customProgramCacheKey&&m.customProgramCacheKey(),!!m.map,m.map&&m.map.image&&m.map.image.width,m.color&&m.color.getHexString(),B.t,B.x,P.x,B.dead,B.gone,L.slice(0,12)])})()"),flush=True)
+        ev("B.hp=0;killFX(B,{dx:1,dz:.3,force:1.3,over:.5,crit:true,big:true});B.dead=.01;1")
+        for i in range(6):
+            print(ev("(()=>{const R=B.rig.ceset35;return JSON.stringify([KEM1135.L.length,R&&[R.t,R.uyu,R.C.map(c=>[c.ad,+c.x.y.toFixed(2),+(c.x.x-B.x).toFixed(2),+c.v.length().toFixed(1)])],B.dead,B.rig.root.parent&&1,KEM1135.S.err,typeof HS!='undefined'&&HS,Z.enemies.includes(B)])})()"),flush=True);ev("adim(6,()=>{temiz();tam();});1")
     if SAHNE=='levha':
         for g in range(0,len(TR),6):
             L=[]
@@ -58,4 +65,5 @@ SAHNE_=r'''
             ok(t+' ceset: yerde, bağlı, uyudu',bool(r) and r[0]>-.4 and r[1]<16 and r[2]<.16 and r[3]==1 and not r[4],str(r))
         ev("bos();1");ev("adim(4);1");ok('cesetler temizlendi',ev("KEM1135.L.filter(r=>!r.tek).length")==0)
 '''
+src=src.replace("if (m.type=='error' and","if 'WebSocket' not in m.text and (m.type=='error' and")
 exec(compile(src.replace(ESKI_,SAHNE_.strip('\n').lstrip()),'kulsoy1135_web','exec'))
