@@ -1,0 +1,3 @@
+dal: claude/keen-hypatia-t0mvtc
+tarih: 2026-12-25
+modül: src/js/x/1112_-h.js
