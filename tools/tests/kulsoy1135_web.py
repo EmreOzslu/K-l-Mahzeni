@@ -2,7 +2,8 @@
 """1135 · Kül Soyu gerçek oyunda. Kullanım: kulsoy1135_web.py index.html çıktı --sahne=levha|kural|olum|lord [--tur=a,b] [--log]
 levha: tür başına duruş, yürüyüş, saldırı, darbe kareleri. olum: ceset fiziği kareleri. kural: gövde, kemik, kopma, uyku, bütçe denetimi (✔/✘). lord: dokuz patron, 860 kol koparma.
 Taşıyıcı sabah830_web.py'nindir."""
-import os,sys
+import os,sys  # playwright: taşıyıcı açar
+if len(sys.argv)<2 or sys.argv[1].startswith('--'):sys.argv[1:1]=['index.html','/tmp/kulsoy1135']
 if not any(x.startswith('--prm=') for x in sys.argv): sys.argv.append('--prm=c940=0&c971=0')
 D=os.path.dirname(os.path.abspath(__file__));src=open(os.path.join(D,'sabah830_web.py'),encoding='utf-8').read()
 ESKI_="exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sabah830_sahne.py')).read(),'sabah830_sahne.py','exec'))"
@@ -64,6 +65,21 @@ SAHNE_=r'''
             r=ev("(()=>{const c=B.rig.ceset35;if(!c)return null;let mn=9,mx=0,ek=0;for(const b of c.C){mn=Math.min(mn,b.x.y);mx=Math.max(mx,Math.hypot(b.x.x-B.x,b.x.z-B.z));if(b.us>=0){const o=c.C[b.us],a=b.jc.clone().applyQuaternion(b.q).add(b.x),d=b.jp.clone().applyQuaternion(o.q).add(o.x);ek=Math.max(ek,a.distanceTo(d));}}return[+mn.toFixed(2),+mx.toFixed(1),+ek.toFixed(3),c.uyu,KEM1135.S.err]})()")
             ok(t+' ceset: yerde, bağlı, uyudu',bool(r) and r[0]>-.4 and r[1]<16 and r[2]<.16 and r[3]==1 and not r[4],str(r))
         ev("bos();1");ev("adim(4);1");ok('cesetler temizlendi',ev("KEM1135.L.filter(r=>!r.tek).length")==0)
+    if SAHNE=='lord':
+        L=[]
+        for t in TR:
+            kod=ev(f"KEM1135.PAT['{t}'][0]");a,ff=ev(f"[KEM1135.PAT['{t}'][1],KEM1135.PAT['{t}'][2]]")
+            r=ev(f"(()=>{{const L=lordOf({a},{ff});return[L&&L.n===BOSS['{t}'].n,!!(L&&L.pw&&L.pw.n),KEM1135.GV[L.id]==='{t}',!!G518.line(L.n,0),!!G518.line(L.n,1)]}})()");ok(t+' lord kaydı, gücü, sözü',all(r),str(r))
+            ok(t+' giydi',ev(f"koy('{t}',{{can:50}})")==t);ev(f"adim(16,()=>{{{SAK}}});1")
+            r=ev("(()=>{const r=B.rig,K=YONTU760.GEO.get(B.t+'|1');let nn=0;r.y760.skeleton.bones.forEach(b=>{for(const x of b.matrixWorld.elements)if(!isFinite(x))nn++;});return[K.tri,r.y760.skeleton.bones.length,nn,YONTU760.S.err]})()");ok(t+' bütçe ve kemik',r[0]<=15500 and r[1]<=110 and r[2]==0 and not r[3],str(r))
+            for ad,s in [('durus','{}'),('yuru','{spd:2.2}'),('vur',"{spd:0,act:'slam',actT:.42,actDur:.8}"),('arka','{}')]:
+                if ad=='arka':ev("B.face=3.6;B.rig.yaw.rotation.y=3.6;1")
+                ev(f"adim(1,()=>{{{SAK}}});if('{ad}'==='yuru')B.rig.ph=(B.rig.ph||0)+.6;poz(12,{s});1");L.append((t[:9]+' '+ad,kes()))
+            r=ev("(()=>{const U=UZUV860,u=U.kur(B),p0=(B.d.pat||[]).length,n0=B.rig.y760.geometry.index.count;let h=null;try{U.kopar(B,u.L[0]);}catch(e){h=String(e).slice(0,200);}return[p0,(B.d.pat||[]).length,n0-B.rig.y760.geometry.index.count,U.S.err||null,h,u&&u.L.length]})()");ok(t+' kolu koptu, hamlesi bitti',r[1]<r[0] and r[2]>60 and not r[3] and not r[4],str(r))
+            ev(f"adim(20,()=>{{{SAK}}});1");L.append((t[:9]+' kolsuz',kes()))
+            ev("B.hp=0;killFX(B,{dx:1,dz:.2,force:1.3,over:.5,crit:true,big:true});B.dead=.01;1");ev("adim(12,()=>{temiz();tam();});1");L.append((t[:9]+' düşüş',kes(None,1.6)));ev("adim(100,()=>{temiz();tam();});1");L.append((t[:9]+' ceset',kes(None,1.6)))
+            r=ev("(()=>{const c=B.rig.ceset35;if(!c)return null;let mn=9,mx=0;for(const b of c.C){mn=Math.min(mn,b.x.y);mx=Math.max(mx,Math.hypot(b.x.x-B.x,b.x.z-B.z));}return[+mn.toFixed(2),+mx.toFixed(1),c.uyu,KEM1135.S.err]})()");ok(t+' ceset yerde',bool(r) and r[0]>-.5 and r[1]<16 and not r[3],str(r));ev("bos();1")
+        levha('lord',L,7,300,85)
 '''
-src=src.replace("if (m.type=='error' and","if 'WebSocket' not in m.text and (m.type=='error' and")
+src=src.replace("pg.on('console',lambda m:","pg.on('console',lambda m:None if 'WebSocket' in m.text else ")
 exec(compile(src.replace(ESKI_,SAHNE_.strip('\n').lstrip()),'kulsoy1135_web','exec'))

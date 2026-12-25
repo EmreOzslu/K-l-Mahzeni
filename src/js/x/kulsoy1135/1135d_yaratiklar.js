@@ -21,6 +21,8 @@
   kuyugoz1135:['c17',4,'shade','Kuyu Gözü','The Well Eye',2.75,{rig:'golem',col:0x7c7a76,eye:0xfff0b0,hp:96,dmg:15,el:'cold',spd:1.5,xp:31,ai:'ranged',proj:'cold',sc:1.4,res:{phys:25,cold:30}},{ucar:1,yk:1,sk:1,govdeSal:.12,kan:[.5,.48,.46]}],
   suvari1135:['c18',4,'charger','Derisiz Süvari','The Skinless Rider',2.55,{rig:'hum',col:0x8a2a24,skin:0x9a3a30,eye:0xfff0d0,hp:128,dmg:21,el:'phys',spd:3.0,xp:36,ai:'charger',reach:1.5,sc:1.4,res:{}},{yk:.7,ad:.75,adim:1.25,kan:[.5,.03,.03]}]};
  K.YAR=Y;
+ /* ekoloji (1078): avcılar ve leşçiller; kalanlar sürü sayılır */
+ if(K.AK&&typeof EKO1078!=='undefined'){const e=EKO1078.TK;for(const k of ['tabut','kabuklu','kutuk','koruk','zincir','org','suvari','puhu'])e[k+'1135']=1;for(const k of ['fenerci','mantar','yuz','urna'])e[k+'1135']=2;}
  if(K.AK){for(const k in Y){const[kod,a,b,tr,en,boy,o,c]=Y[k],sc=o.sc||Math.round(boy/1.8*20)/20;ENEMY[k]=Object.assign({},ENEMY[b],{wpn:null,horns:0,antlers:0,tusks:0,pose:null,bow:0,crown:0,bloat:0},o,{n:T(tr,en),sc,kem:kod});ACTS[a].mobs.push(k);K.tarif(k,Object.assign({kod,k:1/sc},c));}
   /* gövdeler bölgeye girerken iner: önce bulunulan diyar, sonra sıradaki */
   const diyar=a=>{for(const k in Y)if(Y[k][1]===a)K.yukle(Y[k][0]);};let z0=null;

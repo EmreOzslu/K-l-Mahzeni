@@ -90,7 +90,7 @@ const UZUV860=(()=>{
  /* uzvun dünyadaki yeri: işaret, patlama ve damlama burayı kullanır. k: 0 kopma yeri, 1 uzvun ortası */
  const ust=(K,d)=>{const a=K.J[d.k],b=K.J['elb'+d.k.slice(3)];return K.kem?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):a[1]-b[1];};
  function yer(e,d,k,out){const o=N(e,d.k);if(!o)return out.set(e.x,1.4*(e.d.sc||1),e.z);const K=e.uz860.K;if(d.tac)out.set(-.05-.25*k,.24+.20*k,-.08);else if(d.k==='agir')out.set(0,-.12-.75*k,.14);else if(k)return N(e,'elb'+d.k.slice(3)).getWorldPosition(out);else out.set(0,-ust(K,d)*d.kes,0);return o.localToWorld(out);}
- function bant(e,u){const o=N(e,u.d.k);if(!o)return;if(!u.b){u.b=kor(bantGeo(),u.d.kor,1.8);const K=e.uz860.K,d=u.d;if(d.tac)u.b.position.set(0,.205,-.06);else if(d.k==='agir')u.b.position.set(0,-.10,.14);else u.b.position.set(0,-(K.J[d.k][1]-K.J['elb'+d.k.slice(3)][1])*d.kes,0);o.add(u.b);}const q=u.d.tac?.165:u.d.ka*1.18;u.b.scale.set(q,(u.st>1?.13:.075)*(u.d.ka>.1?1.4:1),q);}
+ function bant(e,u){const o=N(e,u.d.k);if(!o)return;if(!u.b){u.b=kor(bantGeo(),u.d.kor,1.8);const K=e.uz860.K,d=u.d;if(d.tac)u.b.position.set(0,.205,-.06);else if(d.k==='agir')u.b.position.set(0,-.10,.14);else u.b.position.set(0,-ust(K,d)*d.kes,0);o.add(u.b);}const q=u.d.tac?.165:u.d.ka*1.18;u.b.scale.set(q,(u.st>1?.13:.075)*(u.d.ka>.1?1.4:1),q);}
  const KIP=()=>{S.ip++;msg(`<b style="color:#ffd9a0">${T6('Parlayan uzva vur.','Strike the glowing limb.')}</b> ${T6('Üç çatlakta kopar, o saldırısı biter, uzvu eline alırsın.','Three cracks tear it off: that attack ends and the limb is yours.')}`);};
 
  /* ---------- hasar uzva işler ---------- */

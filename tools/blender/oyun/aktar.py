@@ -5,8 +5,9 @@ import sys,json,time,math,pathlib
 K=pathlib.Path(__file__).resolve().parent;sys.path[:0]=[str(K.parent/'canavar'),str(K.parent/'boss')]
 import numpy as np,bpy
 import boya,fizik
+import os
 from yont import *
-ARA=pathlib.Path('/tmp/bl/oyun');ARA.mkdir(exist_ok=True)
+ARA=pathlib.Path(os.environ.get('ARA','/tmp/bl/oyun'));ARA.mkdir(exist_ok=True)
 def bul(k):
     if k[0]=='c':
         n=int(k[1:]);M=__import__('yaratik_'+'abc'[(n-1)//6]);return getattr(M,f'c{n:02d}'),n
@@ -41,6 +42,11 @@ def oku(o,ad):
     n=len(o.data.vertices);c=np.zeros(n*4,np.float32);o.data.color_attributes[ad].data.foreach_get('color',c);return c.reshape(-1,4)[:,:3]
 def ag(o):
     me=o.data;n=len(me.vertices);v=np.zeros(n*3,np.float32);me.vertices.foreach_get('co',v);me.calc_loop_triangles();t=np.zeros(len(me.loop_triangles)*3,np.int32);me.loop_triangles.foreach_get('vertices',t);return v.reshape(-1,3),t.reshape(-1,3)
+def metal(L):
+    r=[]
+    for o in L:
+        q=o.data.materials[0].node_tree.nodes.get('Principled BSDF') if len(o.data.materials) and o.data.materials[0].use_nodes else None;r.append((float(q.inputs['Metallic'].default_value),float(q.inputs['Roughness'].default_value),float(q.inputs['Transmission Weight'].default_value)) if q else (0,.8,0))
+    return r
 def kur(k):
     t0=time.time();f,n=bul(k);s=boya.bos();s.render.threads=int(next((a[4:] for a in sys.argv if a.startswith('--t=')),3));Y=f();bpy.context.view_layer.update()
     fizik.kur(Y);mn,mx=Y.sinir();bo=float(mx[2]-max(mn[2],0));dg=bpy.context.evaluated_depsgraph_get()
@@ -50,18 +56,19 @@ def kur(k):
     Y.L=[o for o in Y.L if len(o.data.polygons)]
     s.cycles.samples=1;s.render.bake.margin=0;R=cek_ao(bo,k[0]=='b')
     for m,nt,out,e,e2,var in R:nt.links.new(e.outputs[0],out.inputs[0])
-    pisir(s,Y.L,'C')
-    isi=[o for o in Y.L if any(var and m in o.data.materials[:] for m,_,_,_,_,var in R)]
-    for m,nt,out,e,e2,var in R:nt.links.new(e2.outputs[0],out.inputs[0])
-    if isi:pisir(s,isi,'E')
-    V=[];F=[];C=[];E=[];G=[];ad=[];b=0
+    # tek ağ: Cycles her nesne için sahneyi baştan eşliyordu, bin nesnede süre buradan gidiyordu
+    m0=[o.data.materials[0].name if len(o.data.materials) else '' for o in Y.L];ad=[o.name.split('.')[0] for o in Y.L];met=metal(Y.L);isili=any(var and m in o.data.materials[:] for o in Y.L for m,_,_,_,_,var in R)
+    for o in s.objects:o.select_set(False)
     for i,o in enumerate(Y.L):
-        v,t=ag(o);V.append(v);F.append(t+b);C.append(oku(o,'C'));E.append(oku(o,'E') if o in isi else np.zeros((len(v),3),np.float32));G.append(np.full(len(v),i,np.int32));ad.append(o.name.split('.')[0]);b+=len(v)
-    m0=[o.data.materials[0].name if len(o.data.materials) else '' for o in Y.L]
-    met=[]
-    for o in Y.L:
-        q=o.data.materials[0].node_tree.nodes.get('Principled BSDF') if len(o.data.materials) and o.data.materials[0].use_nodes else None;met.append((float(q.inputs['Metallic'].default_value),float(q.inputs['Roughness'].default_value),float(q.inputs['Transmission Weight'].default_value)) if q else (0,.8,0))
-    np.savez(ARA/f'{k}.npz',V=np.vstack(V),F=np.vstack(F),C=np.vstack(C),E=np.vstack(E),G=np.concatenate(G))
+        if o.data.users>1:o.data=o.data.copy()
+        n=len(o.data.vertices);q=o.data.attributes.new('sira','INT','POINT');q.data.foreach_set('value',np.full(n,i,np.int32));o.select_set(True)
+    J=Y.L[0];bpy.context.view_layer.objects.active=J;bpy.ops.object.join();me=J.data
+    pisir(s,[J],'C')
+    for m,nt,out,e,e2,var in R:nt.links.new(e2.outputs[0],out.inputs[0])
+    if isili:pisir(s,[J],'E')
+    v,t=ag(J);b=len(v);g=np.zeros(b,np.int32);me.attributes['sira'].data.foreach_get('value',g);c=oku(J,'C');e=oku(J,'E') if isili else np.zeros((b,3),np.float32)
+    w=np.argsort(g,kind='stable');ters=np.empty(b,np.int64);ters[w]=np.arange(b);t=ters[t];t=t[np.argsort(g[w][t[:,0]],kind='stable')];V,F,C,E,G=v[w],t,c[w],e[w],g[w]
+    np.savez(ARA/f'{k}.npz',V=V,F=F,C=C,E=E,G=G)
     json.dump(dict(ad=ad,mal=m0,met=met,boy=bo,ic=getattr(Y,'ic','et'),B=[dict(ad=q['ad'],ust=q['ust'],tip=q['tip'],z=q['z'],s=q['s'],a=list(map(float,q['a'])),b=list(map(float,q['b']))) for q in Y.B],K=[dict(z=q['z'],s=int(q['s']),o=float(q['o']),kemik=q['kemik'],yer=list(map(float,q['yer'])),yon=list(map(float,q['yon']))) for q in Y.K],kem=[a for a,_ in Y.kem],bag=getattr(Y,'bag',{}),agirlik=getattr(Y,'agirlik',{}),sabit=list(getattr(Y,'sabit',{}))),open(ARA/f'{k}.json','w'),ensure_ascii=False)
     print(k,'pişti %.0f sn'%(time.time()-t0),'köşe %.2f M'%(b/1e6),'boy %.2f'%bo,sorted(set(ad)),flush=True)
 if __name__=='__main__':

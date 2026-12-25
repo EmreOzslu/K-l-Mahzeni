@@ -23363,7 +23363,7 @@ const LD_LCREST={ring:'<circle cx="12" cy="12" r="8" fill="none" stroke="current
  chain:'<rect x="3" y="9" width="8" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="8" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 11.5h6" stroke="currentColor" stroke-width="2"/>',
  mirror:'<ellipse cx="12" cy="11" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8l4-2M9 11l6-3" stroke="currentColor" stroke-width="1.3" opacity=".7"/><path d="M12 19v3" stroke="currentColor" stroke-width="2"/>',
  poison:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" fill="currentColor"/><circle cx="10" cy="14" r="1.4" fill="#120c08"/><circle cx="14" cy="16" r="1" fill="#120c08"/>'};
-function lordBook(){const R0=lordRec();const AN=['Kül Mahzeni','Boğuk Katakomblar','Kızıl Dökümhane','Kemik Katedrali'];const done=LD_LORDS.filter(L=>R0[L.id]).length;
+function lordBook(){const R0=lordRec();const AN=ACTS.map(a=>a.n);/* lordun diyarı ACTS sırasıdır; 1135 beşinciyi doldurur */const done=LD_LORDS.filter(L=>R0[L.id]).length;
  const h=`<div class="lbk"><div class="lbh"><h3>Kat Lordları</h3><span>${done} / ${LD_LORDS.length} yenildi · Şu anki kademe: ${TIERS[P.tier||0].n}</span><button data-lx>Kapat</button></div>
  <p class="lbn">Her lord, yenildiği en yüksek dünya kademesine göre kalıcı bir yetenek verir. Kademenin %70'ine kadar ölçülü (×1–1,7), üstünde bereket (×8'e kadar).</p>
  ${AN.map((an,a)=>`<div class="lba"><h4>${an}</h4><div class="lbg">${LD_LORDS.filter(L=>L.a===a).map(L=>{const r=R0[L.id],c='#'+L.c.toString(16).padStart(6,'0');const m=r?lordMag(r.t):lordMag(P.tier||0);
@@ -92699,7 +92699,7 @@ const UZUV860=(()=>{
  /* uzvun dünyadaki yeri: işaret, patlama ve damlama burayı kullanır. k: 0 kopma yeri, 1 uzvun ortası */
  const ust=(K,d)=>{const a=K.J[d.k],b=K.J['elb'+d.k.slice(3)];return K.kem?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):a[1]-b[1];};
  function yer(e,d,k,out){const o=N(e,d.k);if(!o)return out.set(e.x,1.4*(e.d.sc||1),e.z);const K=e.uz860.K;if(d.tac)out.set(-.05-.25*k,.24+.20*k,-.08);else if(d.k==='agir')out.set(0,-.12-.75*k,.14);else if(k)return N(e,'elb'+d.k.slice(3)).getWorldPosition(out);else out.set(0,-ust(K,d)*d.kes,0);return o.localToWorld(out);}
- function bant(e,u){const o=N(e,u.d.k);if(!o)return;if(!u.b){u.b=kor(bantGeo(),u.d.kor,1.8);const K=e.uz860.K,d=u.d;if(d.tac)u.b.position.set(0,.205,-.06);else if(d.k==='agir')u.b.position.set(0,-.10,.14);else u.b.position.set(0,-(K.J[d.k][1]-K.J['elb'+d.k.slice(3)][1])*d.kes,0);o.add(u.b);}const q=u.d.tac?.165:u.d.ka*1.18;u.b.scale.set(q,(u.st>1?.13:.075)*(u.d.ka>.1?1.4:1),q);}
+ function bant(e,u){const o=N(e,u.d.k);if(!o)return;if(!u.b){u.b=kor(bantGeo(),u.d.kor,1.8);const K=e.uz860.K,d=u.d;if(d.tac)u.b.position.set(0,.205,-.06);else if(d.k==='agir')u.b.position.set(0,-.10,.14);else u.b.position.set(0,-ust(K,d)*d.kes,0);o.add(u.b);}const q=u.d.tac?.165:u.d.ka*1.18;u.b.scale.set(q,(u.st>1?.13:.075)*(u.d.ka>.1?1.4:1),q);}
  const KIP=()=>{S.ip++;msg(`<b style="color:#ffd9a0">${T6('Parlayan uzva vur.','Strike the glowing limb.')}</b> ${T6('Üç çatlakta kopar, o saldırısı biter, uzvu eline alırsın.','Three cracks tear it off: that attack ends and the limb is yours.')}`);};
 
  /* ---------- hasar uzva işler ---------- */
@@ -96677,9 +96677,9 @@ const VIT964=(()=>{
  const ton2=(c,k)=>{const n=parseInt(c.slice(1),16),f=v=>(v*k|0);return hx(f(n>>16&255)<<16|f(n>>8&255)<<8|f(n&255));};
  function lordCam(X,w,h,L,on){X.save();sol=!on;X.strokeStyle=KUR;X.lineJoin='round';const s=w/100,H=h/s;X.scale(s,s);X.lineWidth=2.6;const c=hx(L.c);let i=0;for(const[x,y]of[[0,0],[100,0],[100,H],[0,H]]){const n=[[100,0],[100,H],[0,H],[0,0]][i++];cam(X,[x,y,n[0],n[1],50,H/2],ton2(c,.24+.05*i));}X.translate(0,(H-100)/2);X.lineWidth=2.8;SIM[L.k](X,c);sol=null;X.restore();}
  function isilti(X,x,y,w,h){const g=X.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'rgba(255,250,230,.16)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.22)');X.fillStyle=g;X.fillRect(x,y,w,h);}
- /* bir kemerin tamamı: üstte patron, altta sekiz lord (beşinci kemer baştan sona patronun) */
- function kemer(X,w,h,a){const L=LD_LORDS.filter(l=>l.a===a),r=L.length?w*.43:0,sh=h-(L.length?r*4:0),on=patron(a);X.fillStyle=KUR;X.fillRect(0,0,w,h);X.save();X.beginPath();X.rect(0,0,w,sh);X.clip();sahne(X,w,sh,a,on);X.restore();if(on)isilti(X,0,0,w,sh);
-  L.forEach((l,i)=>{X.save();X.translate((i%2)*w/2,sh+(i/2|0)*r);X.beginPath();X.rect(0,0,w/2,r);X.clip();lordCam(X,w/2,r,l,lord(l));X.restore();});X.fillStyle=KUR;X.fillRect(0,sh-2,w,4);if(L.length){X.fillRect(w/2-1.5,sh,3,h-sh);for(let i=1;i<4;i++)X.fillRect(0,sh+i*r-1.5,w,3);}}
+ /* bir kemerin tamamı: üstte patron, altta sekiz lord (beşinci kemerde dört lord: sahne orada daha uzun) */
+ function kemer(X,w,h,a){const L=LD_LORDS.filter(l=>l.a===a),st=Math.ceil(L.length/2),r=L.length?w*.43:0,sh=h-r*st,on=patron(a);X.fillStyle=KUR;X.fillRect(0,0,w,h);X.save();X.beginPath();X.rect(0,0,w,sh);X.clip();sahne(X,w,sh,a,on);X.restore();if(on)isilti(X,0,0,w,sh);
+  L.forEach((l,i)=>{X.save();X.translate((i%2)*w/2,sh+(i/2|0)*r);X.beginPath();X.rect(0,0,w/2,r);X.clip();lordCam(X,w/2,r,l,lord(l));X.restore();});X.fillStyle=KUR;X.fillRect(0,sh-2,w,4);if(L.length){X.fillRect(w/2-1.5,sh,3,h-sh);for(let i=1;i<st;i++)X.fillRect(0,sh+i*r-1.5,w,3);}}
  /* ---------- duvar ---------- */
  const G={z:null,g:null,cam:null,yer:null,im:'',C:null,tx:null,par:0};
  const EN=1.62,AR=.42,BOY=4.7,TAB=.75,N5=5,TOP=EN*5+AR*4;const kx=i=>-TOP/2+EN/2+i*(EN+AR);
@@ -107948,6 +107948,8 @@ const KEM1135=(()=>{
   kuyugoz1135:['c17',4,'shade','Kuyu Gözü','The Well Eye',2.75,{rig:'golem',col:0x7c7a76,eye:0xfff0b0,hp:96,dmg:15,el:'cold',spd:1.5,xp:31,ai:'ranged',proj:'cold',sc:1.4,res:{phys:25,cold:30}},{ucar:1,yk:1,sk:1,govdeSal:.12,kan:[.5,.48,.46]}],
   suvari1135:['c18',4,'charger','Derisiz Süvari','The Skinless Rider',2.55,{rig:'hum',col:0x8a2a24,skin:0x9a3a30,eye:0xfff0d0,hp:128,dmg:21,el:'phys',spd:3.0,xp:36,ai:'charger',reach:1.5,sc:1.4,res:{}},{yk:.7,ad:.75,adim:1.25,kan:[.5,.03,.03]}]};
  K.YAR=Y;
+ /* ekoloji (1078): avcılar ve leşçiller; kalanlar sürü sayılır */
+ if(K.AK&&typeof EKO1078!=='undefined'){const e=EKO1078.TK;for(const k of ['tabut','kabuklu','kutuk','koruk','zincir','org','suvari','puhu'])e[k+'1135']=1;for(const k of ['fenerci','mantar','yuz','urna'])e[k+'1135']=2;}
  if(K.AK){for(const k in Y){const[kod,a,b,tr,en,boy,o,c]=Y[k],sc=o.sc||Math.round(boy/1.8*20)/20;ENEMY[k]=Object.assign({},ENEMY[b],{wpn:null,horns:0,antlers:0,tusks:0,pose:null,bow:0,crown:0,bloat:0},o,{n:T(tr,en),sc,kem:kod});ACTS[a].mobs.push(k);K.tarif(k,Object.assign({kod,k:1/sc},c));}
   /* gövdeler bölgeye girerken iner: önce bulunulan diyar, sonra sıradaki */
   const diyar=a=>{for(const k in Y)if(Y[k][1]===a)K.yukle(Y[k][0]);};let z0=null;
@@ -107978,11 +107980,22 @@ const KEM1135=(()=>{
    ['armL_2',['Asa kolu','Staff arm'],['nova','wave'],['Yıldız patlaması ve dalgası bitti.','No more star nova or wave.'],'light',0xa0d0ff,'asa',2.3],['armR',['Yıldız eli','Star hand'],['rain','pools'],['Yıldız yağmuru bitti.','No more falling stars.'],'light',0xa0d0ff,'kol',1.35]],
   azmerith1135:['b9',4,45,['Azmerith, Kül Tutulması','Azmerith, the Ash Eclipse'],4.8,{rig:'hum',col:0x2a2420,skin:0x3a302a,eye:0xff7a1a,hp:3500,dmg:31,el:'fire',spd:2.4,pat:['line','wave','nova','rain','charge','blink','summon','pools'],summon:'vitray1135',res:{fire:45,light:20}},{yk:.9,sk:.4,kanat:[1.9,.15],ad:.4,kan:[1,.42,.1]},
    ['armR',['Mızrak kolu','Spear arm'],['line','wave'],['Mızrağı ve kor dalgası bitti.','No more spear or ember wave.'],'fire',0xff8a30,'kilic',2.5],['armL',['Tutulma eli','Eclipse hand'],['rain','summon'],['Kül yağmuru ve çağrısı bitti.','No more ash rain or summons.'],'fire',0xff8a30,'kol',1.4]]};
+ /* 518'in defteri: kısa unvan, giriş, son söz (TR, EN) */
+ SOZ={
+  hadran1135:['Bin Kilit','Bin kapı kilitledim. Anahtarları yuttum. Hangisinden çıkmayı düşünüyorsun?','Bir kilit... açık kalmış.','I locked a thousand doors and swallowed the keys. Which one did you plan to leave by?','One lock... was left open.'],
+  selmeth1135:['Yas Gelini','Altı elim var. Hiçbiri onu tutmaya yetmedi. Seni tutarım.','Duvağımı kaldırın. Yüzünü göreyim.','I have six hands. None could hold him. They will hold you.','Lift my veil. Let me see his face.'],
+  nauthar1135:['Derin Kâhin','Geleceğini suda gördüm. Yüzükoyundun.','Su... bunu göstermemişti.','I saw your future in the water. You were face down.','The water... did not show me this.'],
+  ismere1135:['Diken Kraliçe','Bahçem susuz. Sen kanıyorsun. Yaklaş.','Kökleri kesmeyin. Bahar gelecek.','My garden is dry. You are bleeding. Come closer.','Leave the roots. Spring will come.'],
+  vargrim1135:['Zincirli Ejder','(Zincirler gerilir. Nefesi taşı kızartır.)','(Zincir gevşer. İlk kez kanadını tam açar.)','(The chains pull tight. Its breath turns the stone red.)','(The chain goes slack. For the first time, it opens its wings all the way.)'],
+  serafel1135:['Kör Melek','Gözlerimi ben söktüm. Sizi görmek istemedim. Ama kokunuz duruyor.','Işık... sonunda karardı.','I took out my own eyes so I would not see you. Your smell remains.','The light... goes dark at last.'],
+  rothgar1135:['Kılıç Mezarı','Sırtımdaki her kılıcın bir sahibi vardı. Seninkine de yer ayırdım.','Kılıçları sahiplerine verin.','Every sword in my back had an owner. I saved a place for yours.','Give the swords back to their owners.'],
+  ovidar1135:['Gökküre Bekçisi','Yıldızları saydım. Bu gece bir tanesi fazla.','Küre durdu. Saat kaç?','I counted the stars. There is one too many tonight.','The sphere has stopped. What hour is it?'],
+  azmerith1135:['Kül Tutulması','Güneşi ben örttüm. Geriye kül kaldı. Sen de ondan bir avuçsun.','Bakın... gün ağarıyor.','I covered the sun. Only ash was left. You are a handful of it.','Look... the day is breaking.']};
  K.PAT=P9;if(!K.AK)return;
  const GV={},HZ=Math.PI/2+.1;
  for(const t in P9){const[kod,a,ff,ad,boy,o,c,k1,k2]=P9[t],sc=Math.round(boy/2.05*20)/20;BOSS[t]=Object.assign({},o,{n:T(...ad),sc,kem:kod});K.tarif(t,Object.assign({kod,k:1/sc},c));
   if(typeof UZUV860!=='undefined'&&UZUV860.TAB)UZUV860.TAB[t]=[k1,k2].map(([k,n,pat,bit,el,kor,tip,b])=>({k,yan:k[3],ad:n,bit,pat,kem:[k,'elb'+k.slice(3),'hand'+k.slice(3)],kes:.40,don:[-.15,tip==='kol'?-.1:HZ-Math.PI/2],ka:.085,boy:b,el,r:tip==='kol'?3:3.6,arc:2.4,m:tip==='kol'?.95:1.08,kor,tip}));
-  /* lord kaydı: kimlik (kat) aynı, eski kayıtlar ve güçler yerinde; ad ve beden değişir */let L=lordOf(a,ff);if(!L){const i=LD_LFL.indexOf(ff),k=LD_AKEYS[(i+a*3)%8],E={el:o.el,c:o.el==='fire'?0xff7a28:o.el==='phys'?0xd0a878:0xe0d0ff,t:o.el==='fire'?'Kor':o.el==='phys'?'Demir':'Kutsal'};L={id:a+':'+ff,a,ff,k,c:E.c,el:o.el,pw:{n:LD_PWR[k].n.replace('{t}',E.t),d:LD_PWR[k].d.replace(/\{t\}/g,E.t.toLowerCase()),st:LD_PWR[k].st,k}};LD_LORDS.push(L);}L.n=BOSS[t].n;GV[L.id]=t;}
+  /* lord kaydı: kimlik (kat) aynı, eski kayıtlar ve güçler yerinde; ad ve beden değişir */let L=lordOf(a,ff);if(!L){const i=LD_LFL.indexOf(ff),k=LD_AKEYS[(i+a*3)%8],E={el:o.el,c:o.el==='fire'?0xff7a28:o.el==='phys'?0xd0a878:0xe0d0ff,t:o.el==='fire'?'Kor':o.el==='phys'?'Demir':'Kutsal'};L={id:a+':'+ff,a,ff,k,c:E.c,el:o.el,pw:{n:LD_PWR[k].n.replace('{t}',E.t),d:LD_PWR[k].d.replace(/\{t\}/g,E.t.toLowerCase()),st:LD_PWR[k].st,k}};LD_LORDS.push(L);}L.n=BOSS[t].n;GV[L.id]=t;if(typeof G518!=='undefined'&&G518.L)G518.L[L.n]=SOZ[t];}
  {const _l=lordSpawn;lordSpawn=function(z){const l=z&&z.lord,t=l&&l.L&&!z.sir714&&!z.sirt972&&GV[l.L.id];if(!t)return _l.apply(this,arguments);K.yukle(P9[t][0]);const i=(l.L.a+LD_LFL.indexOf(l.L.ff))%LD_LBOSS.length,o=LD_LBOSS[i];LD_LBOSS[i]=t;try{return _l.apply(this,arguments);}finally{LD_LBOSS[i]=o;}};}
  /* beden, lordun katına inerken yüklenir */let z0=null;XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const L=Z.lord&&Z.lord.L,t=L&&GV[L.id];if(t){K.yukle(P9[t][0]);if(BOSS[t].summon&&K.TARIF.get(BOSS[t].summon))K.yukle(K.TARIF.get(BOSS[t].summon).kod);}});
  K.GV=GV;

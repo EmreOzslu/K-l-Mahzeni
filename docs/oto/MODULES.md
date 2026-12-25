@@ -1031,4 +1031,4 @@
 | `x/1135b_canlandirma.js` | 1135b · Canlandırma: yürüyüş, saldırı ve isabet pozu oyunun animRig'inden gelir; burada modelin kendi duruşuna karıştırılır. | 6 |
 | `x/1135c_kopma.js` | 1135c · Kopma ve ceset. Ölen gövde kukla gibi düşmez, dağılır: her kemik kendi kütlesiyle bir katı cisimdir, eklemler nokta bağıdır, dönmeleri sınırlıdır. | 12 |
 | `x/1135d_yaratiklar.js` | 1135d · On sekiz yaratık. Her diyarın havuzuna üçer tane girer, son altısı Katedral'dedir. Yapay zekâ ve denge oyunun kendi alanlarıdır (ENEMY); gövde gelene kadar temel türün gövdesi durur. | 5 |
-| `x/1135e_patronlar.js` | 1135e · Dokuz patron, dokuz Kat Lordu. Her biri kendi katında bekler; hamleleri BOSS havuzundan, kopan kolları 860'ın defterinden gelir. | 7 |
+| `x/1135e_patronlar.js` | 1135e · Dokuz patron, dokuz Kat Lordu. Her biri kendi katında bekler; hamleleri BOSS havuzundan, kopan kolları 860'ın defterinden gelir. | 9 |
