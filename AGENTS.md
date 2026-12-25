@@ -11,3 +11,4 @@ Türkçe, kısa yaz. Yalnız verilen işi yap. Gizli bilgileri çıktıya veya d
 - İş kodu varsa `python3 tools/plan.py bak KOD` (V1–V10); iş seçmen istendiyse `python3 tools/plan.py siradaki -n 3`.
 - V8 (20 kritik geliştirme) sırayla yapılıyor: önce `docs/plan/V8_yol_haritasi.md` başındaki kuralları oku. Her maddenin notu yalnız `docs/plan/not/V8-xx.md`'de; başka maddenin notuna yazma.
 - Web yayını, giriş, erişim ve CI için önce [yayın raporu ve ajan devrini](docs/WEB_RELEASE.md) oku. Eski GitHub Pages adresini yeniden açma; testçi erişimi repo izni değildir.
+- Emre işleri canlı binadan izliyor: kod değiştiren işin başında, takılınca ve bitince dairene kısa durum yaz ([nasıl](docs/studyo/BINA.md)).
