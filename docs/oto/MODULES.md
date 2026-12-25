@@ -947,8 +947,8 @@
 | `x/1090d_esnaf.js` | 1090d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu. | 12 |
 | `x/1092_a_oyuncu.js` | 1092 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
 | `x/1092_b_gemi.js` | 1092 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
-| `x/1092_c_gemisahne.js` | 1092 · Gemi sahnesinin kurgusu. Süreler SURE1092'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 30 |
+| `x/1092_c_gemisahne.js` | 1092 · Gemi sahnesinin kurgusu. Süreler SURE1092'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |
 | `x/1092_d_sehir.js` | 1092 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 26 |
-| `x/1092_e_liman.js` | 1092 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 62 |
+| `x/1092_e_liman.js` | 1092 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
 | `x/1092_f_senet.js` | 1092 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
 | `x/1092_g_akis.js` | 1092 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
