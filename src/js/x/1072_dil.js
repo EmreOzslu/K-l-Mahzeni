@@ -2,7 +2,7 @@
 const DIL1072=(()=>{
  const tr=T16,terms={
   'Kat Bekçisi':'Floor Guardian','Kat bekçisi':'Floor Guardian','Bekçi Sandığı':'Guardian’s Chest',
-  'Kül Kalesi':'Ash Keep','Kül Kuyusu':'Ash Well','Kül Şövalyesi':'Ash Knight','Fırtına Cadısı':'Storm Witch',
+  'Kül Kalesi':'Ash Keep','Kül Kuyusu':'Ash Well','Pas Şövalyesi':'Rust Knight','Fırtına Cadısı':'Storm Witch',
   'Açık portal':'Open portal','Alt kata in':'Descend','Mahzene in':'Enter the dungeon','Kasabaya dön':'Return to town',
   'Kuşanırsan':'If equipped','Kuşan':'Equip','Kuşanıldı':'Equipped','Kuşanılmış':'Equipped','Tüm değişimler':'All changes',
   'Takılı':'Equipped','Hızlı karşılaştırma':'Quick comparison','Yüzük 1':'Ring 1','Yüzük 2':'Ring 2',

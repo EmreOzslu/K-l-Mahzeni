@@ -1,6 +1,6 @@
 /* ================= VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç ================= */
 const ACTS=[
- {n:'Kül Mahzeni',floor:{b:[96,86,76],m:[34,30,26]},floor2:{b:[84,80,74],m:[36,42,28]},wall:{b:[100,86,72],m:[38,32,26]},fog:0x0b0806,hemi:[0x4a546e,0x180c06,.6],dir:[0x6fd0c8,.28],flame:0xff8a2a,liquid:null,
+ {n:'Kül Mahzeni',floor:{b:[96,86,76],m:[34,30,26]},floor2:{b:[84,80,74],m:[36,42,28]},wall:{b:[100,86,72],m:[38,32,26]},fog:0x0b0806,hemi:[0x4a546e,0x180c06,.6],dir:[0x98a2aa,.28],flame:0xff8a2a,liquid:null,
   mobs:['zombie','fiend','caster','archer','brute','bomber','cultist','gravedog','knight','crawler'],props:['urn','coffin','bones','candles','banner','statue','web'],ban:'#6a1a14',boss:'king',amb:'crypt'},
  {n:'Boğuk Katakomblar',floor:{b:[74,88,86],m:[22,40,38]},floor2:{b:[64,78,80],m:[30,52,40]},wall:{b:[72,86,88],m:[22,34,34]},fog:0x040e0e,hemi:[0x3a6a72,0x061010,.6],dir:[0x60e0d0,.32],flame:0x40e0d0,liquid:'water',
   mobs:['drowned','wraith','caster','archer','ghoul','necro','siren','leech','eel','crawler'],props:['urn','bones','candles','web','statue','coffin'],ban:'#14484a',boss:'nun',amb:'water'},
@@ -20,14 +20,14 @@ const TOWNPAL={n:'Kül Kalesi',floor:{b:[98,90,78],m:[44,40,30]},floor2:{b:[90,8
 
 const ENEMY={
  zombie:{n:'Çürümüş',rig:'hum',col:0x5a6648,skin:0x7f8c62,eye:0xc8ff6a,hp:34,dmg:7,el:'phys',spd:1.7,xp:9,sc:1,ai:'melee',reach:1.05,pose:'zombie',res:{}},
- fiend:{n:'Kül İblisi',rig:'hum',col:0x7a2a1c,skin:0x8a3020,eye:0xffb030,hp:22,dmg:5,el:'fire',spd:3.6,xp:8,sc:.82,ai:'flank',reach:.95,pose:'hunch',horns:1,res:{fire:30}},
+ fiend:{n:'Baca İblisi',rig:'hum',col:0x7a2a1c,skin:0x8a3020,eye:0xffb030,hp:22,dmg:5,el:'fire',spd:3.6,xp:8,sc:.82,ai:'flank',reach:.95,pose:'hunch',horns:1,res:{fire:30}},
  caster:{n:'Kemik Rahip',rig:'robe',col:0x3c2f52,skin:0xcfc3a8,eye:0x7cf2e6,hp:26,dmg:9,el:'cold',spd:2.1,xp:13,ai:'ranged',proj:'cold',res:{cold:20}},
  brute:{n:'Mezar Devi',rig:'hum',col:0x4a4440,skin:0x6a6058,eye:0xff4030,hp:110,dmg:16,el:'phys',spd:1.35,xp:28,sc:1.5,ai:'slammer',reach:1.5,res:{phys:15}},
  archer:{n:'İskelet Okçu',rig:'skel',col:0xcfc3a8,eye:0xff5030,hp:22,dmg:8,el:'phys',spd:2.4,xp:11,ai:'ranged',proj:'arrow',res:{cold:20},bow:1},
  drowned:{n:'Boğulmuş',rig:'hum',col:0x2f5a5a,skin:0x5a8a80,eye:0x7cf2e6,hp:42,dmg:8,el:'cold',spd:1.6,xp:11,ai:'melee',reach:1.05,pose:'zombie',res:{cold:30}},
  wraith:{n:'Hayalet',rig:'wraith',col:0x8fc8d8,eye:0xe0ffff,hp:28,dmg:9,el:'cold',spd:2.8,xp:14,ai:'blink',reach:1,res:{phys:30,cold:30}},
  golem:{n:'Cüruf Golemi',rig:'golem',col:0x3a302a,eye:0xff7a20,hp:150,dmg:20,el:'fire',spd:1.2,xp:35,sc:1.15,ai:'slammer',reach:1.7,res:{fire:40,phys:20}},
- hound:{n:'Kül Tazısı',rig:'beast',col:0x3a2420,eye:0xff9a30,hp:24,dmg:6,el:'fire',spd:4.2,xp:9,ai:'flank',reach:1.1,res:{fire:20}},
+ hound:{n:'Kazan Tazısı',rig:'beast',col:0x3a2420,eye:0xff9a30,hp:24,dmg:6,el:'fire',spd:4.2,xp:9,ai:'flank',reach:1.1,res:{fire:20}},
  imp:{n:'Kıvılcım İmpi',rig:'hum',col:0xb04018,skin:0xc05020,eye:0xffe060,hp:16,dmg:7,el:'fire',spd:3,xp:9,sc:.62,ai:'ranged',proj:'fire',horns:1,res:{fire:40}},
  shade:{n:'Gölge Rahip',rig:'robe',col:0x22182e,skin:0x40304a,eye:0xd070ff,hp:30,dmg:10,el:'light',spd:2,xp:15,ai:'ranged',proj:'light',res:{light:30}},
  ghoul:{n:'Leş Yiyen',rig:'hum',col:0x4a3a3a,skin:0x6a5050,eye:0xff3030,hp:30,dmg:9,el:'phys',spd:3,xp:12,sc:.9,ai:'leaper',reach:1,pose:'hunch',res:{}},
@@ -37,7 +37,7 @@ const ENEMY={
  treant:{n:'Kök Bekçisi',rig:'golem',col:0x3a2a1a,eye:0x9fe07a,hp:140,dmg:18,el:'phys',spd:1.15,xp:32,sc:1.15,ai:'slammer',reach:1.7,antlers:1,res:{cold:30,fire:-30}},
  necro:{n:'Mezar Çağırıcı',rig:'robe',col:0x2a2a20,skin:0x9a9a80,eye:0x9fe07a,hp:34,dmg:8,el:'cold',spd:1.9,xp:18,ai:'summoner',proj:'cold',res:{cold:20}},
  /* --- 20 new enemy types --- */
- cultist:{n:'Kül Tarikatçısı',rig:'robe',col:0x5a1a10,skin:0xb08060,eye:0xff6a20,hp:30,dmg:10,el:'fire',spd:2.2,xp:14,ai:'ranged',proj:'fire',res:{fire:25}},
+ cultist:{n:'Mum Tarikatçısı',rig:'robe',col:0x5a1a10,skin:0xb08060,eye:0xff6a20,hp:30,dmg:10,el:'fire',spd:2.2,xp:14,ai:'ranged',proj:'fire',res:{fire:25}},
  gravedog:{n:'Mezar Köpeği',rig:'beast',col:0xbcb098,eye:0xff3020,hp:20,dmg:6,el:'phys',spd:4.8,xp:8,sc:.85,ai:'flank',reach:1,res:{cold:10}},
  knight:{n:'Düşmüş Şövalye',rig:'skel',col:0x8a8a92,eye:0xff4020,hp:80,dmg:14,el:'phys',spd:2,xp:24,sc:1.2,ai:'charger',reach:1.3,wpn:'sword',crown:0,res:{phys:25}},
  crawler:{n:'Kemik Sürüngen',rig:'beast',col:0xd8ccb0,eye:0x7cf2e6,hp:18,dmg:6,el:'cold',spd:3.8,xp:7,sc:.75,ai:'leaper',reach:1,long:1,res:{cold:20}},
@@ -55,7 +55,7 @@ const ENEMY={
  inquis:{n:'Engizitör',rig:'robe',col:0x6a5a3a,skin:0xd8c8a8,eye:0xfff0a0,hp:40,dmg:12,el:'light',spd:2.1,xp:18,ai:'ranged',proj:'light',crown:1,res:{light:30}},
  gargoyle:{n:'Taş Gargoyl',rig:'golem',col:0x5a5a60,eye:0xd070ff,hp:110,dmg:16,el:'phys',spd:2.4,xp:28,sc:.95,ai:'leaper',reach:1.4,horns:1,res:{phys:35}},
  flagell:{n:'Kırbaçlı Mürit',rig:'hum',col:0x3a1e3e,skin:0xb09090,eye:0xff60d0,hp:44,dmg:12,el:'light',spd:3,xp:15,ai:'flank',reach:1.25,pose:'hunch',res:{light:20}},
- choir:{n:'Kül Korosu',rig:'wraith',col:0xd0c0e0,eye:0xff60d0,hp:34,dmg:10,el:'light',spd:2.2,xp:17,ai:'summoner',proj:'light',res:{light:40,phys:20}},
+ choir:{n:'Boğulanlar Korosu',rig:'wraith',col:0xd0c0e0,eye:0xff60d0,hp:34,dmg:10,el:'light',spd:2.2,xp:17,ai:'summoner',proj:'light',res:{light:40,phys:20}},
  angel:{n:'Kararmış Melek',rig:'hum',col:0x2a2030,skin:0xe0d8d0,eye:0xffffff,hp:120,dmg:20,el:'light',spd:2.6,xp:34,sc:1.4,ai:'charger',reach:1.4,wpn:'sword',crown:1,res:{light:40,phys:15}}
 };
 const BOSS={
@@ -102,7 +102,7 @@ const SKILLS={
  s_yarma:{n:'Yarma',lvl:1,el:'phys',a:'arc',ic:'arc',cost:0,gen:9,mult:1.05,tags:['attack','melee','area'],p:{r:2.4,arc:2.4},anim:'swing',d:'Önündeki yaydaki düşmanları yarar. Öfke üretir.'},
  s_ezici:{n:'Ezici Darbe',lvl:1,el:'phys',a:'line',ic:'line',cost:16,mult:2.0,tags:['attack','melee','area'],p:{len:4.6,w:2.2},stun:2.5,vuln:1,anim:'slam',d:'Yeri döverek önündeki hattı yarar, savunmasız bırakır.'},
  s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:30,tags:['warcry'],p:{key:'nara',dur:12,r:4,kat:1.8,isik:30}/* 1078: önce 30 sn ×3, bekleme 48 (zamanın %62'si açık); güç 12 sn, ışık 30 sn */,anim:'cast',d:'Köz Öfkesi · 12 sn boyunca saldırıların ateşle %80, diğer hasarın %30, zırhın %25 artar. Yakındakileri sersemletir. Yanan kılıç mahzeni 30 sn aydınlatır.'},
- s_hamle:{n:'Kül Hamlesi',lvl:3,el:'fire',a:'leap',ic:'leap',cost:18,cd:5,mult:1.7,tags:['attack','melee','area'],p:{range:8,r:2.7},ign:.3,anim:'slam',d:'Havaya sıçrar ve alevle yere çakılır.'},
+ s_hamle:{n:'Çöküş Hamlesi',lvl:3,el:'fire',a:'leap',ic:'leap',cost:18,cd:5,mult:1.7,tags:['attack','melee','area'],p:{range:8,r:2.7},ign:.3,anim:'slam',d:'Havaya sıçrar ve alevle yere çakılır.'},
  s_kasirga:{n:'Kasırga',lvl:4,el:'phys',a:'whirl',ic:'whirl',cost:22,cd:6,mult:.5,tags:['attack','melee','area'],p:{dur:2.4,r:2.5},anim:'swing',d:'Kılıcıyla dönerek ilerler, değdiği her şeyi doğrar.'},
  s_alev:{n:'Alev Yarığı',lvl:6,el:'fire',a:'cone',ic:'cone',cost:16,mult:1.5,tags:['attack','area'],p:{r:4.8,arc:1.3},ign:.35,anim:'swing',d:'Kılıcından önüne yayılan bir alev dalgası savurur.'},
  s_kalkan:{n:'Kalkan Hücumu',lvl:8,el:'phys',a:'dash',ic:'dash',cost:14,cd:4,mult:1.4,tags:['attack','melee'],p:{dist:6,w:1.6},stun:4,anim:'swing',d:'İleri atılır, yolundakileri ezip sersemletir.'},
@@ -114,7 +114,7 @@ const SKILLS={
  s_totem:{n:'Savaş Totemi',lvl:20,el:'phys',a:'totem',ic:'totem',cost:25,cd:10,mult:1.2,tags:['attack','totem','area'],p:{kind:'slam',dur:8,rate:1.1,r:2.6},anim:'slam',d:'Etrafını döven bir totem diker.'},
  s_gok:{n:'Gök Gürültüsü',lvl:23,el:'light',a:'circle',ic:'circle',cost:22,cd:4,mult:2.2,tags:['attack','area'],p:{r:3.6},shk:.5,anim:'slam',d:'Kılıcını yere saplar; şimşek halkası patlar.'},
  s_zincir:{n:'Cehennem Zinciri',lvl:26,el:'fire',a:'chain',ic:'bolt',cost:18,mult:1.5,tags:['attack','chain'],p:{chains:5},ign:.4,anim:'cast',d:'Düşmandan düşmana sıçrayan alev zinciri.'},
- s_kiyamet:{n:'Kül Kıyameti',lvl:30,el:'fire',a:'ground',ic:'ground',cost:40,cd:12,mult:7,tags:['attack','area'],p:{r:4.2,delay:1.1,meteor:1,haz:1},ign:.6,anim:'cast',d:'Gökten dev bir kor kütlesi indirir.'},
+ s_kiyamet:{n:'Ocak Kıyameti',lvl:30,el:'fire',a:'ground',ic:'ground',cost:40,cd:12,mult:7,tags:['attack','area'],p:{r:4.2,delay:1.1,meteor:1,haz:1},ign:.6,anim:'cast',d:'Gökten dev bir kor kütlesi indirir.'},
  // Fırtına Cadısı
  c_kivilcim:{n:'Kıvılcım Oku',lvl:1,el:'light',a:'proj',ic:'bolt',cost:0,gen:3,mult:.95,tags:['spell','projectile'],p:{kind:'bolt',spd:18,n:1,life:.9},shk:.25,anim:'cast',d:'Hızlı bir şimşek oku. Mana üretir.'},
  c_atestopu:{n:'Ateş Topu',lvl:1,el:'fire',a:'proj',ic:'fire',cost:9,mult:1.5,tags:['spell','projectile','area'],p:{kind:'fireball',spd:14,expl:1.6},ign:.25,anim:'cast',d:'Basılı tut, bırakınca fırlat: şarj arttıkça sert vurur. Tek dokunuş kibrit çakar, asan 25 sn meşale olur.'},
@@ -184,7 +184,7 @@ const SKILLS={
  b_kiyamet:{n:'Demir Fırtına',lvl:30,el:'fire',a:'rain',ic:'rain',cost:40,cd:10,mult:1.3,tags:['attack','area'],p:{n:34,r:5,sr:1.3,dur:2.6,vis:'arrow'},ign:.3,anim:'barrage',d:'Durmaksızın ateş eden arbalet bir alanı demir ve aleve boğar.'}
 };
 const CLASSES={
- sovalye:{n:'Kül Şövalyesi',res:'Öfke',rc:'#ff6a2a',d:'Ağır zırhlı yakın dövüşçü. Öfkeyle beslenir; ezer, yakar, sarsar.',look:{col:0x4a4a52,skin:0xc89a78,cloak:0x6a1a10,pads:0x8a8a92,helm:0x6a6a72},wpn:['sword','axe','mace','great'],start:'Kül Kılıcı',base:{life:30,armor:25},rage:1,tree:0,
+ sovalye:{n:'Pas Şövalyesi',res:'Öfke',rc:'#ff6a2a',d:'Ağır zırhlı yakın dövüşçü. Öfkeyle beslenir; ezer, yakar, sarsar.',look:{col:0x4a4a52,skin:0xc89a78,cloak:0x6a1a10,pads:0x8a8a92,helm:0x6a6a72},wpn:['sword','axe','mace','great'],start:'Kül Kılıcı',base:{life:30,armor:25},rage:1,tree:0,
   sk:Object.keys(SKILLS).filter(k=>k.startsWith('s_')&&k!=='s_kanli'),load:['s_yarma','s_ezici',null,null,null],stars:{dmg:3,def:5,spd:2,diff:1}},
  cadi:{n:'Fırtına Cadısı',res:'Mana',rc:'#4a8aff',d:'Kırılgan ama yıkıcı. Buz, ateş ve şimşekle alanları siler.',look:{col:0x24305a,skin:0xd8b090,cloak:0x18264a,hood:0x24305a},wpn:['staff','wand','orb'],start:'Fırtına Değneği',base:{mana:25,es:15},tree:1,
   sk:Object.keys(SKILLS).filter(k=>k.startsWith('c_')&&k!=='c_atesyag'),load:['c_kivilcim','c_atestopu',null,null,null],stars:{dmg:5,def:1,spd:3,diff:3}},
@@ -228,7 +228,7 @@ const SUPP={
 
 /* ---------- materials / mounts ---------- */
 const MATS={demir:{n:'Demir Parçası',c:'#c0c0c8'},ruh:{n:'Ruh Tozu',c:'#8fb0ff'},kor:{n:'Kor Özü',c:'#ff8a24'},sir:{n:'Kadim Sır',c:'#d4a35a'}};
-const MOUNTS={at:{n:'Kül Atı',spd:40,col:0x4a3426,eye:0xff9a40,cost:{gold:1800,demir:30},d:'Sağlam, sadık, sıradan.'},
+const MOUNTS={at:{n:'Kömürcü Atı',spd:40,col:0x4a3426,eye:0xff9a40,cost:{gold:1800,demir:30},d:'Sağlam, sadık, sıradan.'},
  kurt:{n:'Kemik Kurdu',spd:55,col:0xcfc3a8,eye:0x7cf2e6,cost:{gold:4500,demir:40,ruh:15},d:'Ölü ama hızlı.'},
  aygir:{n:'Gölge Aygırı',spd:70,col:0x1a1420,eye:0xff4060,cost:{gold:9000,ruh:25,kor:6},d:'Ardında kor izi bırakır.'}};
 
@@ -238,7 +238,7 @@ const ARMS=[
   no:[{n:'Ayı Gücü',st:{lifeP:10,physP:15}},{n:'Ezici Darbe',st:{stunP:40,physP:12}},{n:'Taş Deri',st:{armP:30,regen:2}},{n:'Savaş Narası',st:{aspd:8,physFlat:4}},{n:'Kor Yürek',st:{fireP:25,ignite:10}},{n:'Demir Bilek',st:{physP:20,critM:15}}],
   key:{n:'Kan Büyüsü',st:{bloodMagic:1,lifeP:20},d:'Beceriler mana yerine can harcar. %20 artırılmış maksimum can.'}},
  {ang:-Math.PI/4,col:'#5a8ae0',small:[{es:10},{spellP:6},{mana:10},{cspd:3},{coldP:6},{lightP:6}],
-  no:[{n:'Kül Bilgeliği',st:{fireP:25,ignite:10}},{n:'Fırtına Gözü',st:{lightP:25,shock:10}},{n:'Kış Kalbi',st:{coldP:25,freezeP:30}},{n:'Işık Örtüsü',st:{esP:25,cspd:6}},{n:'Derin Kuyu',st:{manaP:25,manaRegen:30}},{n:'Büyü Ustası',st:{spellP:25,areaP:10}}],
+  no:[{n:'Ocak Bilgeliği',st:{fireP:25,ignite:10}},{n:'Fırtına Gözü',st:{lightP:25,shock:10}},{n:'Kış Kalbi',st:{coldP:25,freezeP:30}},{n:'Işık Örtüsü',st:{esP:25,cspd:6}},{n:'Derin Kuyu',st:{manaP:25,manaRegen:30}},{n:'Büyü Ustası',st:{spellP:25,areaP:10}}],
   key:{n:'Ruh Kalkanı',st:{soulShield:1},d:'Maksimum canının %40\'ı kadar enerji kalkanı kazanırsın. Can yenilenmesi durur.'}},
  {ang:Math.PI/4,col:'#5ad06a',small:[{eva:20},{aspd:3},{crit:.6},{move:2},{critM:8},{physP:5}],
   no:[{n:'Akrep Kuyruğu',st:{crit:3,critM:30}},{n:'Rüzgâr Dansı',st:{move:6,evaP:30}},{n:'Avcı Gözü',st:{luck:25,aspd:6}},{n:'Zehirli Bıçak',st:{leech:1,physP:12}},{n:'Keskin Nişan',st:{physP:20,crit:2}},{n:'Gölge Ruhu',st:{evaP:25,cdr:6}}],

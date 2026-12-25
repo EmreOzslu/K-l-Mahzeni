@@ -71,7 +71,7 @@ $('#wrap').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,15,31);
 const camera=new THREE.PerspectiveCamera(40,1,.1,120);scene.add(camera);
 const hemi=new THREE.HemisphereLight(0x4a546e,0x180c06,.6);scene.add(hemi);
-const dirL=new THREE.DirectionalLight(0x6fd0c8,.3);dirL.position.set(-6,12,3);scene.add(dirL);scene.add(dirL.target);
+const dirL=new THREE.DirectionalLight(0x98a2aa,.3);dirL.position.set(-6,12,3);scene.add(dirL);scene.add(dirL.target);
 const torch=new THREE.PointLight(0xffb070,1.3,11,1.6);scene.add(torch);
 const LP=[];for(let i=0;i<(LOW?2:MID?3:5);i++){const l=new THREE.PointLight(0xff9050,0,8.5,2);scene.add(l);LP.push(l);}
 /* 1075 · alan efektinin opaklığı: göze %30 daha saydam. Bloom'lu masaüstünde karışım doğrusal ışıkta olduğundan aynı sonuç ×0,5 ister (ölçüm: masaüstü 0,71, telefon 0,70). */

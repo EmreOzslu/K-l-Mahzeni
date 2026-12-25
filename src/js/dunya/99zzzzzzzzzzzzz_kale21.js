@@ -102,9 +102,9 @@ Bag21.prototype.box=function(x,y,z,sx,sy,sz,col,ry){return this.add(G21.box,x,y,
 Bag21.prototype.cyl=function(x,y,z,r,h,col,seg){return this.add(seg===6?G21.cyl6:G21.cyl,x,y,z,r*2,h,r*2,col);};
 Bag21.prototype.build=function(mat,parent,ud){if(!this.L.length)return null;let n=0;for(const p of this.L)n+=p.g.attributes.position.count;
  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),col=new Float32Array(n*3);let o=0;
- for(const p of this.L){const P0=p.g.attributes.position,N0=p.g.attributes.normal,c=p.g.attributes.position.count;C21.setHex(p.col);
+ for(const p of this.L){const P0=p.g.attributes.position,N0=p.g.attributes.normal,U1=p.g.userData.uv1091&&p.g.attributes.uv,c=p.g.attributes.position.count;C21.setHex(p.col);
   for(let i=0;i<c;i++){const x=P0.getX(i),y=P0.getY(i),zz=P0.getZ(i),nx=N0.getX(i),ny=N0.getY(i),nz=N0.getZ(i),k=(o+i);pos[k*3]=x;pos[k*3+1]=y;pos[k*3+2]=zz;nor[k*3]=nx;nor[k*3+1]=ny;nor[k*3+2]=nz;
-   const s=p.uvs;if(Math.abs(ny)>.6){uv[k*2]=x*s;uv[k*2+1]=zz*s;}else if(Math.abs(nx)>Math.abs(nz)){uv[k*2]=zz*s;uv[k*2+1]=y*s;}else{uv[k*2]=x*s;uv[k*2+1]=y*s;}
+   const s=p.uvs;if(U1){uv[k*2]=U1.getX(i);uv[k*2+1]=U1.getY(i);}else if(Math.abs(ny)>.6){uv[k*2]=x*s;uv[k*2+1]=zz*s;}else if(Math.abs(nx)>Math.abs(nz)){uv[k*2]=zz*s;uv[k*2+1]=y*s;}else{uv[k*2]=x*s;uv[k*2+1]=y*s;}
    col[k*3]=C21.r;col[k*3+1]=C21.g;col[k*3+2]=C21.b;}o+=c;p.g.dispose();}
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));G.setAttribute('color',new THREE.BufferAttribute(col,3));G.computeBoundingSphere();
  const m=new THREE.Mesh(G,mat);m.userData.k21=1;m.userData.dyn17=1;if(ud)Object.assign(m.userData,ud);m.receiveShadow=true;if(parent)parent.add(m);this.L.length=0;return m;};
@@ -131,7 +131,7 @@ const BC21={han:BEAM21,demir:0x3e2c20,simya:0x4a3a2a,muhur:0x4a4246,carsi:0x5a3e
 const BT21={han:['nw_brick_0','nr_slate_0',0xd8c8b0],demir:['tw_brick','nr_slate_0',0xf0e6dc],simya:['nw_stone_1','nf_straw_0',0xccd0c4],muhur:['castle_wall_varriation','nr_slate_0',0xc4bcc6],carsi:['medieval_blocks_05','nr_wood_0',0xc4b8a8],talim:['nw_dbrick_0','old_planks_02',0xd0c8c0]};
 const BM21={};
 function bmat21(b){if(BM21[b.id])return BM21[b.id];const M=mats21(),t=BT21[b.id];const mk=(base,n)=>{const m=base.clone();try{if(typeof txSet12==='function')txSet12(m,n);else m.map=pbr(n,'diff');}catch(e){}return m;};
- return BM21[b.id]=t?{wall:mk(M.stone,t[0]),roof:mk(M.wood,t[1])}:{wall:M.stone,roof:M.wood};}
+ return BM21[b.id]=t?{wall:mk(M.stone,t[0]),roof:mk(M.wood,b.id==='han'&&typeof tekne1091==='function'&&acik1091()?'old_planks_02':t[1])}:{wall:M.stone,roof:M.wood};}
 function wallC21(b){const t=BT21[b.id];return mix21(t?t[2]:STONE21,b.col,b.id==='han'||b.id==='carsi'?.34:.29);}
 /* köşe kapısı ('se','sw','ne','nw', m): köşe 45° pahlanır, kapı kuyuya bakar; m: pah boyu (hücre), ortadaki m-1 hücre açık */
 function cor21(b){const[ds,m]=b.door;if(ds.length!==2)return null;const[x0,y0,x1,y1]=b.r;const sz=ds[0]==='s'?1:-1,sx=ds[1]==='e'?1:-1;
@@ -172,7 +172,9 @@ function shell21(b,S,W,Cl,Gl,Mt,fadeS,fadeR,WB){WB=WB||S;const[x0,y0,x1,y1]=b.r;
  for(const[px,pz] of [[X0,Z0],[X1,Z0],[X0,Z1],[X1,Z1]]){if(K&&((px===X1)===(K.sx>0))&&((pz===Z1)===(K.sz>0)))continue;W.box(px+(px===X0?.08:-.08),H/2,pz+(pz===Z0?.08:-.08),.36,H+.1,.36,BC);}
  /* çatı: işleve göre renk/eğim; Talimhane düz dam + mazgal */
  const rc=RC21[b.id]||[mix21(ROOF21,b.col,.42),.62];const rcol=mix21(rc[0],b.col,.07);let rh=0;
- if(rc[1]>0)rh=roof21(fadeR,X0,X1,Z0,Z1,H+.2,rcol,dim21(SC,.72),.34,rc[1]);
+ const an=typeof tekne1091==='function'&&acik1091();
+ if(an&&b.id==='han')rh=tekne1091(fadeR,X0,X1,Z0,Z1,H+.2,((Z1-Z0)/2+.34)*.62);
+ else if(rc[1]>0)rh=roof21(fadeR,X0,X1,Z0,Z1,H+.2,rcol,dim21(SC,.72),.34,rc[1]);
  else{fadeR.box(cx,H+.26,cz,w+.5,.3,d+.5,dim21(rcol,.9));const ph=.55,PB=fadeS;PB.box(cx,H+.41+ph/2,Z0+.05,w+.5,ph,.4,SC);PB.box(cx,H+.41+ph/2,Z1-.05,w+.5,ph,.4,SC);PB.box(X0+.05,H+.41+ph/2,cz,.4,ph,d+.5,SC);PB.box(X1-.05,H+.41+ph/2,cz,.4,ph,d+.5,SC);
   for(let x=X0+.4;x<=X1-.3;x+=1.3){PB.box(x,H+.41+ph+.25,Z0+.05,.6,.5,.42,SC);PB.box(x,H+.41+ph+.25,Z1-.05,.6,.5,.42,SC);}
   for(let z2=Z0+1.6;z2<=Z1-1.2;z2+=1.3){PB.box(X0+.05,H+.41+ph+.25,z2,.42,.5,.6,SC);PB.box(X1-.05,H+.41+ph+.25,z2,.42,.5,.6,SC);}rh=1.2;}
@@ -264,12 +266,12 @@ function ext21(b,S,W,Cl,Gl,Mt,fS,fR,o){const{X0,X1,Z0,Z1,cx,cz,w,d,H,SC,BC,rcol,
     if(horizF)bag.box((a0+a1)/2,2.55,fixed+out*.52,a1-a0-.4,.14,.06,BC);else bag.box(fixed+out*.52,2.55,(a0+a1)/2,.06,.14,a1-a0-.4,BC);};
    tim(W,true,Z0+.5,X0,X1,-1);tim(W,false,X0+.5,Z0,Z1,-1);tim(W,false,X1-.5,Z0,Z1,1);
    {const[,hda,hdc]=b.door;for(const t of [X0+1.0,X0+2.6,X1-2.6,X1-1.0])fS.box(t,H/2,Z1-.5+.52,.18,H-.2,.06,BC);fS.box((X0+hda-.4)/2,2.55,Z1+.02,hda-.4-X0,.14,.06,BC);fS.box((hdc+1.4+X1)/2,2.55,Z1+.02,X1-hdc-1.4,.14,.06,BC);}
-   const half=d/2+.55,rr=half*.62;for(const dx of [X0+3.5,X1-3.5]){const dz=cz+2.4,y=H+.2+rr*(1-2.4/half);
+   const half=d/2+.55,rr=half*.62;if(!(typeof tekne1091==='function'&&acik1091()))for(const dx of [X0+3.5,X1-3.5]){const dz=cz+2.4,y=H+.2+rr*(1-2.4/half);
     fR.box(dx,y,dz,1.7,1.5,1.8,SC);fR.add(G21.tri,dx,y+.72,dz,2.1,.9,2.0,rcol);fR.box(dx,y-.05,dz+.92,.75,.65,.05,0xffc070);fR.box(dx,y-.05,dz+.95,.95,.08,.08,BC);}
    for(const[x,z] of [[X0+.7,Z1+.45],[X0+1.5,Z1+.42],[X1-.8,Z1+.45]]){W.cyl(x,.45,z,.38,.9,0x6a4a2e);Mt.cyl(x,.2,z,.395,.06,0x3a3632);Mt.cyl(x,.7,z,.395,.06,0x3a3632);}
    W.box(X0+1.1,.94,Z1+.42,1.5,.08,.5,0x8a6040);break;}
   case'demir':{/* büyük ocak bacası + kor ağzı, isli üst kuşak, duvarda kalkan ve maşa */
-   const[chx,chz]=b.chim;S.box(chx,(H+rh*1.9)/2,chz,1.6,H+rh*1.9,1.6,0x6a625c);S.box(chx,H+rh*1.9+.1,chz,1.9,.2,1.9,0x4a4440);Gl.box(chx,H+rh*1.9+.22,chz,1.1,.06,1.1,0xff6a20);
+   const[chx,chz]=b.chim;if(!(typeof ocak1091==='function'&&acik1091()))S.box(chx,(H+rh*1.9)/2,chz,1.6,H+rh*1.9,1.6,0x6a625c);S.box(chx,H+rh*1.9+.1,chz,1.9,.2,1.9,0x4a4440);Gl.box(chx,H+rh*1.9+.22,chz,1.1,.06,1.1,0xff6a20);
    b.emit.push([chx,H+rh*1.9+.3,chz,'flame']);
    S.box(cx,H-.32,Z0+.5-.52,w,.5,.06,0x3a3430);S.box(X0+.5-.52,H-.32,cz,.06,.5,d,0x3a3430);fS.box((X0+o.X1)/2-1.5,H-.32,Z1-.5+.52,w-4,.5,.06,0x3a3430);
    const FD=b._fD||Mt;for(const[i,x] of [[0,X0+1.6],[1,X0+3.2],[2,X0+4.8]]){FD.add(G21.cyl,x,1.95,Z1+.06,.85,.08,.85,[0x6a6660,b.col,0x5a5650][i],Math.PI/2,0,0);FD.add(G21.sph,x,1.95,Z1+.1,.22,.22,.12,0x9a968e);}
@@ -344,15 +346,16 @@ function furn21(b,f,S,W,Cl,Gl,Mt){const[t,x,z,a,c,col]=f;const rot=c==='e'?Math.
   case'straw':Cl.box(x,.03,z,a,.02,c,col);break;}}
 /* ---------- kuyu: kademeli taş kürsü, 8 payanda, 4 mangal ve derin kor boğazı ---------- */
 function well21(z,S,W,Mt,Gl){const cx=K21.cx,cz=K21.cz,M=mats21();
- /* 1) iki kademeli dairesel taş amfi kürsüsü + 28 bloklu ağır taş bilezik */
- for(let i=0;i<28;i++){const a=i/28*Math.PI*2,sn=Math.sin(a),cs=Math.cos(a);
+ const anit=typeof anit1091==='function'&&acik1091();if(anit)anit1091(z,S,W,Mt,Gl);
+ /* 1) iki kademeli dairesel taş amfi kürsüsü + 28 bloklu ağır taş bilezik (1091 kapalıyken) */
+ if(!anit)for(let i=0;i<28;i++){const a=i/28*Math.PI*2,sn=Math.sin(a),cs=Math.cos(a);
   S.add(G21.box,cx+sn*5.5,.09,cz+cs*5.5,1.28,.18,.9,i%2?0x6e665e:0x787068,0,a,0);
   S.add(G21.box,cx+sn*4.8,.2,cz+cs*4.8,1.12,.22,.85,i%2?0x7e766e:0x888078,0,a,0);
   S.add(G21.box,cx+sn*4.05,.52,cz+cs*4.05,1.04,.88,.82,i%2?0x8a8078:0x9a9088,0,a,0);
   S.add(G21.box,cx+sn*4.05,1.02,cz+cs*4.05,1.1,.16,.96,0x5e564e,0,a,0);
   if(i%2===0)Mt.add(G21.box,cx+sn*4.48,.58,cz+cs*4.48,.96,.08,.06,0x4a4038,0,a,0);}
  /* 2) 8 bazalt payanda sütun + 4 ana yönde demir kor mangalı (ek dinamik ışık yok, emissif kor) */
- for(let i=0;i<8;i++){const a=i*Math.PI/4,sn=Math.sin(a),cs=Math.cos(a),px=cx+sn*4.68,pz=cz+cs*4.68;
+ if(!anit)for(let i=0;i<8;i++){const a=i*Math.PI/4,sn=Math.sin(a),cs=Math.cos(a),px=cx+sn*4.68,pz=cz+cs*4.68;
   S.add(G21.box,px,.72,pz,.78,1.44,.82,0x5c544e,0,a,0);
   S.add(G21.box,px,1.52,pz,.9,.18,.94,0x48423c,0,a,0);
   Mt.add(G21.box,px+sn*.42,.82,pz+cs*.42,.36,.52,.06,0x9a8252,0,a,0);
@@ -467,11 +470,20 @@ function keeperTick21(dt){if(Z!==TOWN||!K21.keep.length)return;for(const K of K2
  /* etkileşim noktası NPC'nin tezgâhında kalır; etiketi NPC'yi izler */
  }}
 function lerpAng21(a,b,k){let d=b-a;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return a+d*k;}
-const GREET21={han:['Hoş geldin! Sıcak bir şey koyayım mı?','Panoda yeni işler var, bak istersen.','Yorgun görünüyorsun, otur biraz.'],demir:['Örs soğumadan getir ne getireceksen.','Kılıcın ağlıyor, bir bakayım.','Kömür az, laf çok. Ne lazım?'],
- simya:['Kazana dokunma, henüz kaynamadı.','Küre mi, iksir mi?','Bugün yosun kokusu ağır, kusura bakma.'],muhur:['Mühürler fısıldıyor… sen de duyuyor musun?','Kodeks seni bekliyordu.','Aynaya fazla bakma.'],
- carsi:['Talih cesurlara güler, hadi bir el!','Çark döner, kul döner.','Kale Ustası seni soruyordu.'],talim:['Atlar huysuz bugün, yavaş yaklaş.','Kukla dayanıklı, sen de öyle ol.','Sancak altında kardeş olunur.']};
-const GREEN21={han:['Welcome! Something warm?','New jobs on the board.','You look tired, sit a while.'],demir:['Bring it before the anvil cools.','Your blade is weeping, let me see.','Little coal, much talk. What is it?'],simya:['Don\'t touch the cauldron.','Orb or potion?','Heavy moss smell today, sorry.'],
- muhur:['The seals whisper… do you hear?','The Codex was waiting for you.','Don\'t stare at the mirror too long.'],carsi:['Fortune smiles on the bold!','The wheel turns.','The Keepmaster was asking for you.'],talim:['Horses are moody today.','The dummy holds; so should you.','Under the banner we are kin.']};
+/* 1084 · her esnafın tek konuşma huyu: hancı her şeyi tencereden anlatır, demirci ölçü verir, simyacı sayarken kesilir,
+   mühürcü tutanak tutar, çarşıcı her cümleyi bahse çevirir, seyis sana değil ata konuşur. Yeni satır eklerken huyu koru. */
+const GREET21={han:['Mercimek var, dibi tutmadı. Bugün işler iyi demektir.','Panodaki işler dünkü çorba gibi: ısıtıp ısıtıp koyuyorlar.','Otur. Aç karna inen, tencereyi de beni de üzer.','Rengin suyunu çekmiş pilava dönmüş, otur biraz.'],
+ demir:['Ağzı iki parmak körelmiş. Ver.','Üç vuruş, bir su. Fazlasını isteyen şehre gitsin.','Kömür yarım çuval, lafım ondan da az.','Bir tırnak eğri. Sen görmezsin, ben görürüm.'],
+ simya:['Dokuz, on, on bi… Neyse, buyur. Baştan sayarım.','Dört damla, beş… sen mi geldin? Altı.','Elini çek, kırka kadar… kaçta kalmıştım?','İki ölçü yosun, üç… Kokuya bakma, üç.'],
+ muhur:['Kayda geçsin: ayakta geldi.','Yazıyorum. Saat belirsiz, yüzü solgun.','Adın defterde duruyor. Üstü çizilmemiş, iyi.','Ayna hakkında soru soruldu, cevap verilmedi. İmza.'],
+ carsi:['İki altınına bahse girerim, eli boş çıkmazsın.','Üçe bir veriyorum, yarın yine yağar.','Kale Ustası seni sordu. Yazı gelirse söylerim ne dediğini.','Kaybeden çay ısmarlar. Ben hiç ısmarlamadım.'],
+ talim:['Dur kızım, dur. Yabancı değil bu. Galiba.','Bak, sana elma getirmemiş. Unutma bunu.','Kuklaya vursun da görelim, değil mi oğlum?','Kulağını dikti. Seni sevmiş, ben karışmam.']};
+const GREEN21={han:['Lentils today, not even burnt. So business is good.','Those jobs on the board are like yesterday\'s soup: reheated, again.','Sit. Going down hungry insults the pot and me.','You look like rice that boiled dry. Sit a while.'],
+ demir:['Edge is two fingers dull. Hand it over.','Three strikes, one quench. Want more, go to the city.','Half a sack of coal, and fewer words than that.','It is a nail\'s width off. You won\'t see it. I do.'],
+ simya:['Nine, ten, elev… Never mind, come in. I\'ll start over.','Four drops, five… oh, you. Six.','Hands off, up to forty… where was I?','Two parts moss, three… Ignore the smell. Three.'],
+ muhur:['Let it be recorded: arrived standing.','Noted. Hour unclear, face pale.','Your name is in the book. Not struck out. Good.','A question was asked about the mirror. No answer given. Signed.'],
+ carsi:['Two gold says you won\'t leave empty-handed.','Three to one it rains again tomorrow.','The Keepmaster asked for you. Heads, I tell you what he said.','Loser buys the tea. I have never bought the tea.'],
+ talim:['Easy, girl, easy. Not a stranger, this one. I think.','Look, no apple for you. Remember that.','Let\'s watch them hit the dummy, eh, boy?','Ears are up. She likes you. Not my doing.']};
 function greet21(K){try{const L=(KEN21?GREEN21:GREET21)[K.b.id];if(!L)return;if(typeof TL10==='undefined')return;if(!TL10.bark){const d=document.createElement('div');d.id='bark10';document.body.appendChild(d);TL10.bark=d;}
  TL10.bark.textContent=L[Math.floor(Math.random()*L.length)];TL10.bark.style.display='block';TL10.barkO={x:K.r.root.position.x,z:K.r.root.position.z,root:K.r.root};TL10.barkT=3.4;TL10.barkCd=8;
  if(typeof tlSfx10==='function')tlSfx10(320,.08,'triangle',.05,K.r.root.position.x,K.r.root.position.z);}catch(_){}}

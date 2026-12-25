@@ -15,7 +15,7 @@ const FL557={
  1:{W:70,H:88,n:'Kafes Ağzı',
   rooms:[['a','Kafes İnişi',29,74,12,10,0,'Kafes burada durur. Yukarısı artık yalnız bir ışık.'],['b','Çentik Koridoru',33,58,4,16,0,'İlk inenler günlerini bu duvarlara kazırdı.'],
    ['c','İlk Kamp',8,56,16,13,0,'Ateş çoktan sönmüş. Uyuyanlar uyanmamış.'],['d','Kemik Nişleri',48,40,9,26,0,'Ölüler duvara dizilmiş. Bazıları yerinde değil.'],
-   ['e','Çöken Kapı Evi',25,39,20,15,0,'Kapıyı tutanlar kapının altında kaldı.'],['f','Kül Şapeli',6,28,14,13,0,'Sunak hâlâ sıcak. Birileri dua ediyor.'],
+   ['e','Çöken Kapı Evi',25,39,20,15,0,'Kapıyı tutanlar kapının altında kaldı.'],['f','Gemici Şapeli',6,28,14,13,0,'Sunak hâlâ sıcak. Birileri dua ediyor.'],
    ['g','Hazine Mahzeni',50,24,12,10,0,'Kale vergisinin yarısı buraya inmiş, hiç çıkmamış.'],['h','Kapı Avlusu',25,10,21,21,1,'Çan asılı. Bekçi bekliyor.'],['k','Kapı Ardı',31,2,9,6,0,'Aşağı inen basamaklar.']],
   cor:[[24,63,32,63,3],[33,54,33,57,4],[37,60,47,60,3],[45,46,47,46,3],[12,41,12,55,3],[20,36,23,42,3,1],[52,34,52,39,3],[33,31,33,38,4],[34,8,34,9,3]],
   niche:[[47,42],[47,51],[47,54],[47,57],[47,64],[57,42],[57,45],[57,48],[57,51],[57,54],[57,57],[57,60],[57,63]],

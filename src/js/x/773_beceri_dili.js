@@ -8,7 +8,7 @@
    Tek gölgelendirici, ortak geometri, en çok 26 canlı işaret; ışık ve doku yok. Hasar, menzil, süre, bekleme değişmez. Kapatma: SET.beceri773=false ya da ?d770=0 */
 const DIL773=(()=>{
  const on=()=>DVS770.on('beceri773'),S={n:0,canli:0,zirve:0,tur:{}},EN=26;
- const EL={phys:0,fire:1,cold:2,light:3},PAL=[[[.12,.085,.065],[.70,.50,.32],[1,.91,.74]]/*fiziksel*/,[[.24,.025,.0],[.98,.30,.02],[1,.86,.38]],[[.02,.10,.30],[.12,.58,1],[.86,.98,1]],[[.12,.03,.32],[.55,.24,1],[.95,.89,1]],/* 4: Kül Şövalyesi'nin çeliği: taş kırığı, içinde kor */[[.13,.06,.035],[.80,.33,.09],[1,.90,.66]]].map(a=>a.map(c=>new THREE.Vector3(...c)));
+ const EL={phys:0,fire:1,cold:2,light:3},PAL=[[[.12,.085,.065],[.70,.50,.32],[1,.91,.74]]/*fiziksel*/,[[.24,.025,.0],[.98,.30,.02],[1,.86,.38]],[[.02,.10,.30],[.12,.58,1],[.86,.98,1]],[[.12,.03,.32],[.55,.24,1],[.95,.89,1]],/* 4: Pas Şövalyesi'nin çeliği: taş kırığı, içinde kor */[[.13,.06,.035],[.80,.33,.09],[1,.90,.66]]].map(a=>a.map(c=>new THREE.Vector3(...c)));
  const TIP={halka:0,yay:1,koni:2,hat:3,hedef:4,patla:5,perde:6,serit:7,mermi:8,girdap:9,cember:10};
  const VS='varying vec2 u;varying float yk;void main(){u=uv;yk=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
  const FS=`uniform int tip,el;uniform float k,t,s,h,g,en;uniform vec3 c0,c1,c2;varying vec2 u;varying float yk;

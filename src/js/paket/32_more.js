@@ -17,7 +17,7 @@ XTICK.push(dt=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(!e.baff||e
 {const _dh7=dealHit;dealHit=function(e,s,m,o){if(e&&e.twinOf&&!e.twinOf.dead&&!e.dead){const r=_dh7(e,s,m,o);_dh7(e.twinOf,s,(m||1)*.5,Object.assign({},o||{},{kb:0}));return r;}return _dh7(e,s,m,o);};}
 /* Bozkır görev zinciri: kapıdaki Gözcü Aldis */
 PERSIST.push('wq');
-const WQ=[{n:'Haydut Belası',d:'Haydut Kampı\'nı temizle',k:'bandit',r:'gold'},{n:'Sessiz Dua',d:'Harabe Şapel\'i temizle',k:'chapel',r:'leg'},{n:'Ulu Kurt',d:'Kurt İni\'ni temizle',k:'wolf',r:'leg'},{n:'Ölü Köyün Laneti',d:'Terk Edilmiş Köy\'ü temizle',k:'village',r:'leg2'},{n:'Kraterin Tiranı',d:'Kül Krateri\'ni temizle',k:'crater',r:'final'}];
+const WQ=[{n:'Haydut Belası',d:'Haydut Kampı\'nı temizle',k:'bandit',r:'gold'},{n:'Sessiz Dua',d:'Harabe Şapel\'i temizle',k:'chapel',r:'leg'},{n:'Ulu Kurt',d:'Kurt İni\'ni temizle',k:'wolf',r:'leg'},{n:'Ölü Köyün Laneti',d:'Terk Edilmiş Köy\'ü temizle',k:'village',r:'leg2'},{n:'Kraterin Tiranı',d:'Cam Krateri\'ni temizle',k:'crater',r:'final'}];
 function wqStep(){return P.wq||0;}
 function wqGive(r){const il=Math.max(Z.alvl,P.lvl);if(r==='gold')dropGold(Math.round(300*(1+P.lvl*.8)),P.x,P.z+1);if(r==='leg'){CAD418.fixed(makeGear(il+1,4),P.x,P.z+1);}if(r==='leg2'){for(let i=0;i<2;i++)CAD418.fixed(makeGear(il+2,4),P.x+R(-1,1),P.z+1);}
  if(r==='final'){for(let i=0;i<3;i++)CAD418.fixed(makeGear(il+3,4),P.x+R(-1,1),P.z+1);if(chance(.25))dropItem(makeMythic(il),P.x,P.z+1.5);P.titles=P.titles||{};P.titles.bozkir=1;bigMsg('BOZKIR HÜKÜMDARI','#ffd060');}}

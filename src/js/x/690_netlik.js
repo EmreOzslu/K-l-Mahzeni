@@ -6,11 +6,11 @@
 const NET690={halka:null,kabuk:null,k:{value:new THREE.Vector3(0,1,0)},n:0};
 {const T=THREE,N=NET690;
  /* kalkan: ortası tam boş, yalnız siluet kenarında ince ışık */
- const kabuk=()=>N.kabuk||(N.kabuk=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.FrontSide,blending:T.NormalBlending,uniforms:{c:{value:new T.Color(0x6fd8d0)}},
+ const kabuk=()=>N.kabuk||(N.kabuk=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.FrontSide,blending:T.NormalBlending,uniforms:{c:{value:new T.Color(0xd8cdb4)}},
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',
   fragmentShader:'uniform vec3 c;varying vec3 n,v;void main(){float k=1.-abs(dot(normalize(n),normalize(v)));k=smoothstep(.80,.97,k)*(1.-smoothstep(.97,1.,k)*.6);if(k<.02)discard;gl_FragColor=vec4(c,k*.42);}'}));
- const renk=c=>{const k=new T.Color(c||0x6fd8d0),e=Math.min(k.r,k.g,k.b);if(e>.7)k.set(0x6fd8d0);return k;};/* beyaza yakın renk turkuaza döner */
- const halka=()=>{if(!N.halka){const m=N.halka=new T.Mesh(FXG.ring,fadeMat(0x6fd8d0,.6));m.rotation.x=-Math.PI/2;m.position.y=.05;m.scale.setScalar(.95);m.renderOrder=3;m.userData.own=1;m.visible=false;}return N.halka;};
+ const renk=c=>{const k=new T.Color(c||0xd8cdb4),e=Math.min(k.r,k.g,k.b);if(e>.7)k.set(0xd8cdb4);return k;};/* beyaza yakın renk turkuaza döner */
+ const halka=()=>{if(!N.halka){const m=N.halka=new T.Mesh(FXG.ring,fadeMat(0xd8cdb4,.6));m.rotation.x=-Math.PI/2;m.position.y=.05;m.scale.setScalar(.95);m.renderOrder=3;m.userData.own=1;m.visible=false;}return N.halka;};
  XTICK.push(()=>{
   const r=P&&P.rig;if(!r)return;const k=P.shieldM;
   if(k){if(!k.userData.n690){k.userData.n690=1;k.userData.own=1;k.material.dispose();k.material=kabuk();k.scale.set(.82,1.2,.82);scene.add(k);}

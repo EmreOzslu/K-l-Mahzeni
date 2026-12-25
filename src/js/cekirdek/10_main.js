@@ -72,7 +72,7 @@ function returnToDungeon(){
  if(!backPoint10(z,z.start)){msg(T16('Dönüş yolu kapalı. Şimdilik kasabada kaldın.','Return path is blocked. You stayed in town.'));return;}
  switchZone(z,z.start);sfx('portal');
 }
-function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
+function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0xd8cdb4,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
 function deathCheckpoint470(z,p){

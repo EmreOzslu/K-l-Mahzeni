@@ -6,4 +6,4 @@
 :is(body.mob,body.sm26) .hk26 small{display:none}
 :is(body.mob,body.sm26) #pBody:has(#hq26:not(:placeholder-shown)) .hk26 small{display:block;grid-column:1/-1}
 :is(body.mob,body.sm26) .hk26 small u{display:inline}
-.rec61 .ht26{color:#7fe0ff}
+.rec61 .ht26{color:#c8bfae}

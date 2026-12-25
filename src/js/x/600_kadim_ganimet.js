@@ -4,8 +4,8 @@
  1) Yapıya bakan çekiliş: yalnız düşmandan düşen eşyada (dropLoot içinde), yuvalı becerilerin elementi ve
     etiketleri kullanım sıklığıyla tartılır; yapına uyan hasar özellikleri ×2, hiç uymayanlar ×0,45 ağırlık.
     Savunma ve direnç özellikleri değişmez. Satıcı ve zanaat etkilenmez (dropLoot dışı).
- 2) Hatıralı (◆) özellik: değer ×1,5. Şans eşya seviyesiyle artar (il 25 altı yok, en çok %18), Kül Yükü
-    (522) ve Kül İnfazıyla (599) biraz daha. İpucunda üstte ◆ satırı ve "Yapına uygun" etiketi görünür.
+ 2) Hatıralı (◆) özellik: değer ×1,5. Şans eşya seviyesiyle artar (il 25 altı yok, en çok %18), İniş Yükü
+    (522) ve Zincir İnfazıyla (599) biraz daha. İpucunda üstte ◆ satırı ve "Yapına uygun" etiketi görünür.
  3) Patron/lord ölünce bir hedefli nadir: en zayıf (ya da boş) yuvan için, yapına uyan en az bir özellikle.
     İnfazla düşen seçkinde %35 ihtimal. Kozmetik/misafir yollarına dokunmaz (guestNet).
  Not: mod nesnesine yalnız ka600:1 eklenir; kayıt biçimi aynı kalır. */

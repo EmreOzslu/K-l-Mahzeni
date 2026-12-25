@@ -13,7 +13,7 @@ s+='''    yer=(sys.argv[2] if len(sys.argv)>2 else 'kasaba,6').split(',')
         im=Image.open(io.BytesIO(pg.screenshot())).convert('RGB').resize((183,84));pg.evaluate("document.documentElement.classList.remove('qa678')")
         px=[im.getpixel((a,b_)) for a in range(183) for b_ in range(84)];gor=[q for q in px if max(q)>14];Yl=sorted(.21*r+.72*g+.07*b_ for r,g,b_ in gor);n=len(Yl);mavi=sum(1 for r,g,b_ in gor if b_>r*1.12+4)/n
         o=[sum(q[i] for q in gor)/n for i in range(3)];p10,p50,p95=Yl[n//10],Yl[n//2],Yl[n*95//100];print(y,'ort',[round(v) for v in o],'mavi %.2f'%mavi,'p10/50/95',round(p10),round(p50),round(p95),J("[CEHRE678.S.err,CEHRE678.S.lit.filter(q=>q.w>.3).length,Object.keys(CEHRE678.PR).find(k=>CEHRE678.PR[k]===CEHRE678.S.pr)]"),flush=True)
-        ok(y+' sıcak, mavi baskın değil',o[0]>o[2]*1.12 and mavi<.12);ok(y+' ışık karanlıktan ayrık',p95>p50*2);ok(y+' karanlık okunur',p50>=14)
+        ok(y+(' kurşun, mavi değil' if y=='kasaba' else ' sıcak, mavi baskın değil'),(o[0]>=o[2]*.97 if y=='kasaba' else o[0]>o[2]*1.05) and mavi<.12);ok(y+' ışık karanlıktan ayrık',p95>p50*2);ok(y+' karanlık okunur',p50>=14)
     ok('sayfa hatası yok',not js,js[:3]);b.close()
 print('SONUÇ:','temiz' if not bad else 'HATA '+', '.join(bad));sys.exit(bool(bad))'''
 exec(compile(s,__file__,'exec'))

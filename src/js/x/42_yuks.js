@@ -1,8 +1,8 @@
 /* ================= YUKS42 · Yükseliş: tüm güç ilerlemesi tek çatı altında =================
  Eskiden güç ilerlemesi beş ayrı yere dağılmıştı: Gelişim paneli (Ağaç / Yükseliş / Karakter + sonradan eklenen "Yeminler" sekmesi),
- Derinlik paneli (Paragon, Güç Kodeksi, Beceri dalları karışık biçimde Tavlama ve Silah takımıyla), ayrı Yeminler paneli, Kül Ağacı istasyonu
+ Derinlik paneli (Paragon, Güç Kodeksi, Beceri dalları karışık biçimde Tavlama ve Silah takımıyla), ayrı Yeminler paneli, Avlu Ağacı istasyonu
  ve menüde her birine ayrı giriş. Hiçbir mekanik silinmedi ya da kısılmadı; hepsi "Yükseliş" adlı tek merkezin sekmesi oldu:
-   Özet · Pasif Ağaç · Yol & Uyanış · Yeminler · Paragon · Güç Kodeksi · Beceri Dalları · Kül Ağacı · Karakter
+   Özet · Pasif Ağaç · Yol & Uyanış · Yeminler · Paragon · Güç Kodeksi · Beceri Dalları · Avlu Ağacı · Karakter
  • Özet: zincirin tamamı tek sayfada (ne açık, ne kilitli, ne kadar boş puan var, hangisi neyi besliyor) + doğrudan geçiş.
  • Her sekme kendi panelini aynen açar (iç mantık, kayıt alanı, tıklama işleyicileri olduğu gibi); üstte ortak Yükseliş şeridi gezdirir.
  • Derinlik paneli artık yalnız eşya ustalığıdır (Tavlama · Ustalık, Silah takımı); güç sekmeleri Yükseliş'e taşındı.
@@ -18,7 +18,7 @@ const YK42={on:!(typeof SET!=='undefined'&&SET.yuks42===false),last:null,
   ['par','Paragon','◈',{x:'dp25',t:'par'}],
   ['asp','Güç Kodeksi','◇',{x:'dp25',t:'asp'}],
   ['br','Beceri Dalları','⑂',{x:'dp25',t:'br'}],
-  ['kul','Kül Ağacı','♣',{x:'tree',st:1}],
+  ['kul','Avlu Ağacı','♣',{x:'tree',st:1}],
   ['kar','Karakter','♙',{p:'char'}]]};
 YK42.M={};for(const it of YK42.IT)YK42.M[it[0]]=it;
 function try42(f,d){try{const v=f();return v==null?d:v;}catch(e){return d;}}
@@ -31,7 +31,7 @@ function ctx42(){if(!YK42.on)return null;
  return null;}
 function go42(id){const it=YK42.M[id];if(!it)return false;const o=it[3];SEL=null;
  if(o.p){if(PANEL!=='pas')openPanel('pas',o.p);else{PTAB=o.p;renderPanel();}return true;}
- if(o.st&&typeof TOWN!=='undefined'&&Z!==TOWN){msg('Kül Ağacı kaledeki istasyonda büyür · <b>T</b> ile kaleye dön');return false;}
+ if(o.st&&typeof TOWN!=='undefined'&&Z!==TOWN){msg('Avlu Ağacı kaledeki istasyonda büyür · <b>T</b> ile kaleye dön');return false;}
  if(!XP[o.x]){msg('Bu bölüm henüz açılmadı');return false;}
  openX(o.x,o.t||null);return true;}
 /* sekme başına boş puan / dikkat rozeti */
@@ -69,7 +69,7 @@ function ozHTML42(){if(!P)return '';const b=badge42(),lv=P.lvl||1,tot=Object.val
   'Her beceri için bir dal seçimi (ör. hasar / alan / hız): aynı beceriyi farklı oynatır. Değiştirmek ücretsiz.',
   'Yol becerin ve ağaçtaki tarzınla uyumlu dalları seç; Paragon ve Kodeks bu dalların verdiği çarpanı büyütür.');
  h+=row('kul',`Seviye ${kt.lv||0} · ❦ ${P.seeds||0} tohum`,true,
-  'Sezon ağacı: elitler Kül Tohumu düşürür; tohum dikince ağaç büyür, her seviyede kalıcı ve üst üste binen bir meyve seçersin. Kaledeki istasyonda.',
+  'Sezon ağacı: elitler Avlu Tohumu düşürür; tohum dikince ağaç büyür, her seviyede kalıcı ve üst üste binen bir meyve seçersin. Kaledeki istasyonda.',
   'Sezon boyunca tüm basamakların üstüne eklenen genel güç; özellikle Paragon öncesi düşük seviyelerde fark yaratır.');
  h+=row('kar','Değerler, savunma, hasar dökümü',true,
   'Tüm basamakların toplamı: can, kalkan, direnç, hasar, hız ve etkin can.',
@@ -100,7 +100,7 @@ try{if(YK42.on&&typeof HUB26!=='undefined'){
  const drop={pas:1,'x:oath':1,'s:tree':1};
  for(const cat of HUB26){const L=cat[2];
   for(let i=L.length-1;i>=0;i--){const id=L[i][0];
-   if(id==='pas')L[i]=['x:yk42','⟁','Yükseliş','Pasif ağaç · Yol & Uyanış · Yeminler · Paragon · Güç Kodeksi · Beceri dalları · Kül Ağacı · Karakter'];
+   if(id==='pas')L[i]=['x:yk42','⟁','Yükseliş','Pasif ağaç · Yol & Uyanış · Yeminler · Paragon · Güç Kodeksi · Beceri dalları · Avlu Ağacı · Karakter'];
    else if(id==='x:dp25')L[i]=['x:dp25','🜂','Derinlik · Ustalık','Tavlama, ustalık ve silah takımı (güç sekmeleri Yükseliş\'te)'];
    else if(drop[id])L.splice(i,1);}}}
  if(typeof badges26==='function'){const _b=badges26;badges26=function(){const o=_b.apply(this,arguments);if(!YK42.on)return o;

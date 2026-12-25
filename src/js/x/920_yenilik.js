@@ -7,7 +7,7 @@
 <li><b>${T('Işık havuzları','Light pools')}</b>: ${T('her meşale ve mangal zemine titreyen ışık bırakır, alevden kor yükselir.','every torch and brazier casts flickering light on the floor, embers rise.')}</li>
 <li><b>${T('Gece ve gündüz','Day and night')}</b>: ${T('Kale halkın saatiyle kararır; şafak ve akşam turuncu, gece fenerler parlar. Bulut gölgeleri ve havanın sesi.','the keep darkens with its people\u2019s clock; orange dawns and dusks, lanterns glow at night. Cloud shadows and the sound of weather.')}</li>
 <li><b>${T('Kaos Kapısı','Chaos Gate')}</b>: ${T('taş kemer, içinde dönen girdap; yeni seçim kartları.','stone arch with a swirling vortex; new choice cards.')}</li>
-<li><b>${T('Kül Ritüeli','Ash Ritual')}</b>: ${T('dört mangallı sunak, üç dalga, sonunda haraç: Kader, Hazine ya da Lütuf.','an altar with four braziers, three waves, then a tribute: Fate, Treasure or Boon.')}</li>
+<li><b>${T('Kuyu Ritüeli','Well Ritual')}</b>: ${T('dört mangallı sunak, üç dalga, sonunda haraç: Kader, Hazine ya da Lütuf.','an altar with four braziers, three waves, then a tribute: Fate, Treasure or Boon.')}</li>
 <li><b>${T('Yol Kampı','Road Camp')}</b>: ${T('zindanın ortasında ateşte dinlen, tüccar sandığından sat ve demirci işlerini yap.','rest by a fire deep in the dungeon, sell and smith at the trader\u2019s chest.')}</li>
 <li><b>${T('Kül Yağmuru ve gizli hazine','Ash Rain and hidden treasure')}</b>: ${T('uyarı halkalı göktaşları ve çekirdek ödülü; duvardaki ışıldayan çatlağı kır, arkasında hazine.','meteors with warning rings and a core reward; break the glowing wall crack for hidden treasure.')}</li></ul>`;
  if(s)s.insertAdjacentHTML('beforebegin',h);}}catch(e){}return r;};}

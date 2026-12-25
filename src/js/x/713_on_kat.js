@@ -38,7 +38,7 @@ const KAT713=(()=>{
   yol:[['a','g',5],['b',[14,60],3],['c',[66,60],3],['d',[16,34],3],['e',[64,34],3],['g','k',5],['d','k',3,1],['e','k',3,1]],
   cukur:[{k:'w',c:[19,39,3,0]},{k:'w',c:[61,58,3.4,0]}],kopru:[],sutun:[]},
  45:{n:['Körük Tapınağı','Temple of the Bellows'],W:78,H:88,
-  rooms:[['a','Kül Eşiği','Ash Step',32,75,14,9],['b','Nefes Odası','Breath Room',5,58,17,14],['c','Is Odası','Soot Room',56,58,17,14],['f','Körük Salonu','Bellows Hall',22,32,34,34],['d','Rahip Hücreleri',"Priests' Cells",4,30,12,18],['e','Adak Odası','Offering Room',62,30,12,18],['k','Ocak Ağzı','The Furnace Mouth',29,5,20,20,1]],
+  rooms:[['a','Kuyu Eşiği','Well Step',32,75,14,9],['b','Nefes Odası','Breath Room',5,58,17,14],['c','Is Odası','Soot Room',56,58,17,14],['f','Körük Salonu','Bellows Hall',22,32,34,34],['d','Rahip Hücreleri',"Priests' Cells",4,30,12,18],['e','Adak Odası','Offering Room',62,30,12,18],['k','Ocak Ağzı','The Furnace Mouth',29,5,20,20,1]],
   yol:[['a','f',4],['b',[23,62],3,1],['c',[54,62],3,1],['b','d',3],['c','e',3],['d',[31,14],3],['e',[46,14],3],['f','k',4]],
   cukur:[],kopru:[],sutun:[[24,40],[53,40],[24,57],[53,57]]},
  50:{n:['Sönmüş Taht','The Unlit Throne'],W:80,H:104,

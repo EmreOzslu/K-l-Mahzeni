@@ -12,7 +12,7 @@ const WPOI=[
  {k:'tower',n:'Gözcü Kulesi',x:150,y:160,r:9,mobs:['archer','huntress','archer'],lead:'huntress',ch:2},
  {k:'lake',n:'Göl Adası',x:150,y:42,r:4,vault:1},
  {k:'village',n:'Terk Edilmiş Köy',x:96,y:166,r:12,mobs:['zombie','ghoul','bomber'],lead:'ghoul',ch:3},
- {k:'crater',n:'Kül Krateri',x:172,y:100,r:11,mobs:['imp','golem','smelter','slag'],lead:'golem',ch:1,wboss:1},
+ {k:'crater',n:'Cam Krateri',x:172,y:100,r:11,mobs:['imp','golem','smelter','slag'],lead:'golem',ch:1,wboss:1},
  {k:'hub',n:'Yol Ağzı',x:92,y:96,r:5,merchant:1}];
 const WREG=[{x:30,y:95,mobs:['zombie','ghoul','gravedog','bomber']},{x:96,y:30,mobs:['knight','caster','shade','wraith']},{x:45,y:150,mobs:['wolf','charger','stag','huntress']},{x:60,y:60,mobs:['cultist','fiend','brute']},
  {x:150,y:50,mobs:['drowned','leech','siren','eel']},{x:165,y:110,mobs:['imp','hound','golem','smelter']},{x:140,y:160,mobs:['archer','dryad','spore','treant']},{x:100,y:150,mobs:['zombie','ghoul','necro']}];
@@ -62,7 +62,7 @@ function decorateWorld(z){const W=z.W,M=propMats();
  /* orman zemini */
  {const pos=[],uv=[];for(let y=0;y<W;y++)for(let x=0;x<W;x++){if(z.grid[y*W+x]!==1)continue;pos.push(x,0,y,x+1,0,y+1,x+1,0,y,x,0,y,x,0,y+1,x+1,0,y+1);const u=(x%3)/3,v=(y%3)/3,d=1/3;uv.push(u,v,u+d,v+d,u+d,v,u,v,u,v+d,u+d,v+d);}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.computeVertexNormals();z.group.add(new THREE.Mesh(G,new THREE.MeshLambertMaterial({color:0x4a5038,map:LOW?null:pbr('brown_mud_leaves_01','diff')})));}
  /* su */
- {const mat=new THREE.MeshStandardMaterial({map:TEX.water.clone(),color:0x2a6a6e,transparent:true,opacity:.9,roughness:.15,metalness:.35,emissive:0x041616});mat.map.needsUpdate=true;mat.map.wrapS=mat.map.wrapT=THREE.RepeatWrapping;mat.map.repeat.set(W/4,W/4);
+ {const mat=new THREE.MeshStandardMaterial({map:TEX.water.clone(),color:0x3c474d,transparent:true,opacity:.9,roughness:.15,metalness:.35,emissive:0x041616});mat.map.needsUpdate=true;mat.map.wrapS=mat.map.wrapT=THREE.RepeatWrapping;mat.map.repeat.set(W/4,W/4);
   const pl=new THREE.Mesh(FXG.plane,mat);pl.rotation.x=-Math.PI/2;pl.position.set(W/2,-.18,W/2);pl.scale.set(W,W,1);z.group.add(pl);z.anim.push({t:'liquid',o:mat.map,s:.03});
   const dk=new THREE.Mesh(FXG.plane,new THREE.MeshBasicMaterial({color:0x031010}));dk.rotation.x=-Math.PI/2;dk.position.set(W/2,-.6,W/2);dk.scale.set(W,W,1);z.group.add(dk);}
  /* köprüler: nehir üstünde yol */
@@ -94,13 +94,13 @@ function decorateWorld(z){const W=z.W,M=propMats();
 /* POI bekçileri */
 function wGuards(z,p){if(!p.mobs)return;const n=RI(5,8);p.alive=[];for(let i=0;i<n;i++){const fp=freeSpot(z,p.x+R(-p.r*.7,p.r*.7),p.y+R(-p.r*.7,p.r*.7));const e=spawnEnemy(z,pick(p.mobs.filter(m=>ENEMY[m])),fp.x,fp.z,i<2?1:0,{});if(e){e.poi=p.k;p.alive.push(e);}}
  const fp=freeSpot(z,p.x+.5,p.y+.5);const L=spawnEnemy(z,ENEMY[p.lead]?p.lead:p.mobs[0],fp.x,fp.z,2,{hpMul:2});if(L){L.poi=p.k;L.name=p.n+' Lideri · '+L.name;L.rig.root.scale.setScalar(1.25);p.alive.push(L);}
- if(p.wboss&&chance(.5)){const bk=pick(ACTS.map(a=>a.boss).filter(b=>BOSS[b]));const fp2=freeSpot(z,p.x+.5,p.y+3);const b=spawnEnemy(z,bk,fp2.x,fp2.z,3,{boss:true,hpMul:.6});if(b){b.poi=p.k;b.wboss=1;b.name='Bozkır Tiranı · '+(b.name||b.d.n);p.alive.push(b);msg('<b style="color:#ff5a3a">Kül Krateri\'nde bir tiran uyandı</b>');}}
+ if(p.wboss&&chance(.5)){const bk=pick(ACTS.map(a=>a.boss).filter(b=>BOSS[b]));const fp2=freeSpot(z,p.x+.5,p.y+3);const b=spawnEnemy(z,bk,fp2.x,fp2.z,3,{boss:true,hpMul:.6});if(b){b.poi=p.k;b.wboss=1;b.name='Bozkır Tiranı · '+(b.name||b.d.n);p.alive.push(b);msg('<b style="color:#ff5a3a">Cam Krateri\'nde bir tiran uyandı</b>');}}
  p.cleared=false;p.resp=0;}
-function enterWorld(){if(guestNet()&&!NET.lock){msg('Partide lider girer');return;}const z=newZone('dungeon',{act:2,alvl:Math.max(1,P.lvl),floor:0});z.world=1;z.seed=9091;z.ff=1;z.depth=1;z.name='Kül Bozkırı';z.labels=z.labels||[];
+function enterWorld(){if(guestNet()&&!NET.lock){msg('Partide lider girer');return;}const z=newZone('dungeon',{act:2,alvl:Math.max(1,P.lvl),floor:0});z.world=1;z.seed=9091;z.ff=1;z.depth=1;z.name='Yel Bozkırı';z.labels=z.labels||[];
  seeded(9091,()=>genWorld(z));seeded(9092,()=>decorateWorld(z));buildTiles(z);z.netReady=1;for(const p of WPOI){p.alive=null;p.found=false;}seeded(9093,()=>WPOI.forEach(p=>wGuards(z,p)));
  if(DZ)disposeZone(DZ);DZ=z;switchZone(z,z.start);P.wpoi=P.wpoi||{};
- if(!P.mount){P.mount='at';P.mountLend=1;msg('Bozkır için ödünç <b>Kül Atı</b> verildi · binmek için binek tuşu');}
- banner('Kül Bozkırı','Açık dünya · canavarlar seviyene göre güçlenir');sfx('portal');WT.t=WT.t||60;}
+ if(!P.mount){P.mount='at';P.mountLend=1;msg('Bozkır için ödünç <b>Kömürcü Atı</b> verildi · binmek için binek tuşu');}
+ banner('Yel Bozkırı','Açık dünya · canavarlar seviyene göre güçlenir');sfx('portal');WT.t=WT.t||60;}
 {const _sz5=switchZone;switchZone=function(z,p){const was=Z&&Z.world;_sz5(z,p);if(was&&!(z&&z.world)&&P.mountLend){if(P.riding)dismount();P.mount=null;P.mountLend=0;}};}
 setTimeout(()=>{if(P&&P.mountLend&&!(Z&&Z.world)){P.mount=null;P.mountLend=0;}},4000);
 /* dinamik doğma / temizleme / keşif / gece-gündüz */
@@ -128,7 +128,7 @@ XTICK.push(dt=>{if(!Z||!Z.world)return;const ph=(WT.t%480)/480;const n=clamp((Ma
  for(let i=BIRDS.length-1;i>=0;i--){const b=BIRDS[i];b.t+=dt;b.g.position.x+=b.vx*dt;b.g.position.z+=b.vz*dt;b.g.rotation.y=Math.atan2(b.vx,b.vz);b.g.children.forEach((c,k)=>{c.rotation.z=Math.sin(b.t*14+k)*.6;});if(b.t>12||b.z!==Z){b.z.group.remove(b.g);BIRDS.splice(i,1);}}});
 /* kasabada giriş taşı */
 townStation('world',17,36,0x9fe07a,'Bozkır Kapısı','Açık dünya · atla gez',()=>enterWorld());
-SYSL.push(['♞','Kül Bozkırı','Kasabanın güneyindeki Bozkır Kapısı: açık dünya, 10 önemli yer, nehir, göl, gece-gündüz, seviyene göre canavarlar.',null]);
+SYSL.push(['♞','Yel Bozkırı','Kasabanın güneyindeki Bozkır Kapısı: açık dünya, 10 önemli yer, nehir, göl, gece-gündüz, seviyene göre canavarlar.',null]);
 window.__w={enterWorld,WPOI,WT};
 window.__dbg=()=>{try{renderer.render(scene,camera);return 'ok'}catch(e){return String(e.stack).slice(0,900)}};
 window.__dbg2=()=>{const bad=[];scene.traverse(o=>{if(!o.geometry)return;const a=o.geometry.attributes;for(const k in a)if(!a[k])bad.push([o.type,o.geometry.type,k]);if(o.geometry.attributes.position&&!o.geometry.attributes.position.count)bad.push(['empty',o.type,o.geometry.type]);if(o.isInstancedMesh&&!o.count)bad.push(['inst0',o.geometry.type]);});return bad.slice(0,10);};

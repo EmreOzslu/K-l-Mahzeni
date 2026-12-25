@@ -19,7 +19,7 @@ function w6Expand(z){const oW=z.W,oH=z.H,og=z.grid;const W=104,H=92;const g=new 
  for(let x=12;x<32;x+=4)for(let y=66;y<74;y+=3){g[y*W+x]=1;z.pil.add(y*W+x);}
  z.W=W;z.H=H;z.grid=g;z.seen=new Uint8Array(W*H).fill(1);z.rooms.push({x:60,y:2,w:42,h:48,cx:80,cy:27},{x:2,y:52,w:48,h:38,cx:24,cy:69},{x:52,y:52,w:50,h:38,cx:78,cy:71});}
 /* --- 2) mahalleleri giydir --- */
-const DIST3=[['Çarşı Mahallesi',80,27],['Kül Bahçeleri & Mezarlık',24,69],['Kanal Rıhtımı',78,71]];
+const DIST3=[['Çarşı Mahallesi',80,27],['Duvar Bahçeleri & Mezarlık',24,69],['Kanal Rıhtımı',78,71]];
 /* Sahne kümeleri: ön cephesi açık raflar, kıyıda yükler, ev yanında gündelik işler.
    x/z, hedef yükseklik, dönüş, taban çapı tavanı. Yeni ışık/doku/varlık dosyası yok. */
 const YARDS3={
@@ -52,7 +52,7 @@ function w6Town(z){if(!z||z.w6||z.kind!=='town')return;z.w6=1;
  const M=propMats();for(let x=13;x<32;x+=4)for(let y=67;y<74;y+=3){if(chance(.25))continue;const m=mesh(RG.box,M.stoneD,z.group,x+.5+R(-.2,.2),.45,y+.5+R(-.1,.1),.55,.9,.18);m.rotation.z=R(-.12,.12);}
  /* kanal: koyu ıslak şerit + rıhtım ışıkları */
  const cw=new THREE.Mesh(new THREE.PlaneGeometry(40,3.8),new THREE.MeshStandardMaterial({color:0x0b1a1e,roughness:.04,metalness:.7,transparent:true,opacity:.88}));cw.rotation.x=-Math.PI/2;cw.position.set(78,.02,84.5);z.group.add(cw);
- for(let x=60;x<98;x+=8)z.lights.push({x,y:1.4,z:82.8,c:0x3fe0cc,i:.8,r:4});
+ for(let x=60;x<98;x+=8)z.lights.push({x,y:1.4,z:82.8,c:0xffa860,i:.8,r:4});
 }
 /* --- 3) ortam NPC'leri: her mahallede yaşam --- */
 const NPC3={
@@ -118,12 +118,12 @@ let K3QT=0;XTICK.push(dt=>{K3QT+=dt;if(K3QT<1)return;K3QT=0;if(P&&P.qs&&P.qs.on)
 /* takipçi */
 {const _xh6=xhud;xhud=function(dt){_xh6(dt);const el=$('#xhud');if(!el)return;const s=P&&P.qs,q=s&&s.on&&K3QS[s.i];let ex=el.querySelector('.xq');if(!q){if(ex)ex.remove();return;}const L=K3qProg(q,s.c);const t=(s.ready?'✓ ':'◆ ')+q.n+(s.ready?' · Sigrun\'a dön':' · '+L.map(([a,b])=>a+'/'+b).join(' '));if(!ex){el.insertAdjacentHTML('beforeend',`<span class="xc x2 xq" style="color:#d0a0ff"></span>`);ex=el.querySelector('.xq');}if(ex.textContent!==t)ex.textContent=t;};}
 /* görev defteri: L / komuta menüsü */
-function K3qBook(){const s=K3qS(),b=P.qb;modal(`<div class="rcbox" style="max-width:560px;max-height:80vh;overflow:auto"><h3 style="font-family:Cinzel,serif;color:#d0a0ff">Külün On Mührü</h3><p style="color:#a19380">Kâhin Sigrun · Kül Kalesi, eski meydanın güneyi. Kalıcı ödüller: Mitik +%${b.my} · İlahi +%${(b.dv||0).toFixed(1)}</p>${K3QS.map((q,i)=>`<div style="padding:7px 0;border-top:1px solid #3a2a1a;opacity:${i>s.i?.4:1}"><b style="color:${i<s.i?'#9fe07a':i===s.i?'#ffc050':'#a19380'}">${i<s.i?'✓':i===s.i?'◆':'·'} ${q.n}${q.tut?' <small style="color:#3fe0cc">rehber</small>':''}</b><br><small>${i<=s.i?q.goal:'mühürlü'}</small></div>`).join('')}<button data-qb style="margin-top:10px;padding:8px 16px;background:#222;border:1px solid #555;border-radius:8px;color:#ccc">Kapat</button></div>`,o=>{o.querySelector('[data-qb]').onclick=modalClose;});}
+function K3qBook(){const s=K3qS(),b=P.qb;modal(`<div class="rcbox" style="max-width:560px;max-height:80vh;overflow:auto"><h3 style="font-family:Cinzel,serif;color:#d0a0ff">Külün On Mührü</h3><p style="color:#a19380">Kâhin Sigrun · Kül Kalesi, eski meydanın güneyi. Kalıcı ödüller: Mitik +%${b.my} · İlahi +%${(b.dv||0).toFixed(1)}</p>${K3QS.map((q,i)=>`<div style="padding:7px 0;border-top:1px solid #3a2a1a;opacity:${i>s.i?.4:1}"><b style="color:${i<s.i?'#9fe07a':i===s.i?'#ffc050':'#a19380'}">${i<s.i?'✓':i===s.i?'◆':'·'} ${q.n}${q.tut?' <small style="color:#d9b27a">rehber</small>':''}</b><br><small>${i<=s.i?q.goal:'mühürlü'}</small></div>`).join('')}<button data-qb style="margin-top:10px;padding:8px 16px;background:#222;border:1px solid #555;border-radius:8px;color:#ccc">Kapat</button></div>`,o=>{o.querySelector('[data-qb]').onclick=modalClose;});}
 addEventListener('keydown',e=>{if(MODE==='play'&&!e.repeat&&e.code==='KeyL')K3qBook();});
 setTimeout(()=>{try{if(typeof CMDS!=='undefined'&&!CMDS.some(c=>c[1]==='Görev Defteri'))CMDS.push(['❡','Görev Defteri','L',()=>K3qBook()]);}catch(e){}},600);
 /* ilk kez kasabaya girene Sigrun'u işaret et */
 {let told=0;XTICK.push(()=>{if(told||!Z||Z.kind!=='town'||MODE!=='play'||!P)return;const s=K3qS();if(s.i===0&&!s.on){told=1;after(6,()=>msg('<b style="color:#d0a0ff">Kâhin Sigrun</b> meydanın güneyinde seni bekliyor · mor ışık'));}else told=1;});}
-SYSL.push(['❡','Külün On Mührü','Kâhin Sigrun\'un 10 parçalık görev serisi (ilk 5\'i eşya rehberi). Her görev kalıcı olarak mitik şansını +%1, ilahi şansını +%0,1 artırır (seçkin, patron ve sandık düşüşlerinde). Defter: L. Şehir 3 katına çıktı: Çarşı Mahallesi, Kül Bahçeleri & Mezarlık, Kanal Rıhtımı.',null]);
+SYSL.push(['❡','Külün On Mührü','Kâhin Sigrun\'un 10 parçalık görev serisi (ilk 5\'i eşya rehberi). Her görev kalıcı olarak mitik şansını +%1, ilahi şansını +%0,1 artırır (seçkin, patron ve sandık düşüşlerinde). Defter: L. Şehir 3 katına çıktı: Çarşı Mahallesi, Duvar Bahçeleri & Mezarlık, Kanal Rıhtımı.',null]);
 /* yerinde genişlet: eski zemin/duvar örneklerini kaldır, ızgarayı büyüt, karoları yeniden diz, yeni evleri kur (temeliyle birlikte kuyuya dönük, +%50 büyük) */
 function w6Houses(z){const roofM=[mkMat(0x5a2418),mkMat(0x3a2a22),mkMat(0x2a3440)],wallM=actMats('town').wall,winM=new THREE.MeshBasicMaterial({color:0xffc060}),doorM=mkMat(0x3a2414),M=propMats();
  z.houses.filter(h=>h.n3).forEach((hs,i)=>{const g=new THREE.Group(),hh=R(3.3,4.6),cx=hs.cx!=null?hs.cx:hs.x+hs.w/2,cz=hs.cz!=null?hs.cz:hs.y+hs.h/2,ry=hs.ry!=null?hs.ry:Math.atan2(30-cx,26-cz);

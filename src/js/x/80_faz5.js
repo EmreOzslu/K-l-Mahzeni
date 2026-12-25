@@ -2,8 +2,8 @@
    1) 35. kattan sonra kuyu "Eski Kuyu" değil "Kefaret Kuyusu" diye anılır (kale etiketi + iniş afişi)
    2) 37. kat: 37. Singvar karşılaşması. %66 ve %33 canda kırılma/çöküş pencereleri (4 sn sersem, +%35 alınan hasar).
       Ölünce iki gri seçim: Yükü üstlen (+%12 verilen hasar, +%8 alınan hasar) · Zinciri kır (+%15 deneyim, kuyu mühürlenir). Kalıcı, unvan verir.
-   3) Kül İvmesi: bir katı 150 sn içinde geçip inmek yığın verir (en çok 5; yığın başı +%4 hasar), kaleye dönünce söner
-   4) Kül Kasası: her 5. katta seçim: altını kilitle (güvende) ya da %20'sini riske at (sonraki 5. kata ölmeden ulaşırsan 2 katı, ölürsen gider)
+   3) İniş İvmesi: bir katı 150 sn içinde geçip inmek yığın verir (en çok 5; yığın başı +%4 hasar), kaleye dönünce söner
+   4) Kuyu Kasası: her 5. katta seçim: altını kilitle (güvende) ya da %20'sini riske at (sonraki 5. kata ölmeden ulaşırsan 2 katı, ölürsen gider)
    5) Dinlenme ocağı: her katta bir kez, canın %30'unu doldurur
    6) Rekabet sekmesine paylaşım kartı (görsel: ad, sınıf, rütbe, DP, en derin kat)
    60 FPS: hepsi olay tabanlı; kare başına iş yok (patron pencereleri 4 Hz). */
@@ -15,8 +15,8 @@ Object.assign(T76D,{
  choice:['Singvar düştü. Zincir hâlâ kuyuya bağlı.','Singvar has fallen. The chain is still bound to the well.'],
  c1:['Yükü üstlen','Take on the burden'],c1d:['Zinciri sen taşırsın: +%12 verilen hasar, +%8 alınan hasar. Kuyu açık kalır.','You carry the chain: +12% damage dealt, +8% damage taken. The well stays open.'],
  c2:['Zinciri kır','Break the chain'],c2d:['Kuyu mühürlenir: +%15 deneyim. Aşağıdakiler bir daha kimseyi beklemez.','The well is sealed: +15% experience. Nothing below waits for anyone again.'],
- iv:['Kül İvmesi','Ash Momentum'],ivd:['hızlı iniş · yığın','fast descent · stack'],
- vault:['Kül Kasası','Ash Vault'],vq:['Altının ne olacak?','What of your gold?'],lock:['Kilitle','Lock it'],lockd:['Güvende kalır.','It stays safe.'],
+ iv:['İniş İvmesi','Descent Momentum'],ivd:['hızlı iniş · yığın','fast descent · stack'],
+ vault:['Kuyu Kasası','Well Vault'],vq:['Altının ne olacak?','What of your gold?'],lock:['Kilitle','Lock it'],lockd:['Güvende kalır.','It stays safe.'],
  risk:['Riske at','Risk it'],riskd:['%20 kasaya; sonraki kontrol noktasına ölmeden inersen 2 katı.','20% into the vault; reach the next checkpoint alive for double.'],
  won:['Kasa açıldı','Vault opened'],lost:['Kasa kayboldu','Vault lost'],
  hearth:['Dinlenme Ocağı','Resting Hearth'],hearthd:['bir kez · can %30','once · 30% life'],

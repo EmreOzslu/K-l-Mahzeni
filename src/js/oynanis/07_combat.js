@@ -341,7 +341,7 @@ function charmTrigger(trig){for(let i=0;i<ST.charm;i++){const c=P.charms[i];if(!
   else if(trig==='shock'){P.ail.shock=0;buff('topB',dur,'Şok bağışıklığı','#f0e070');}
   else if(trig==='low'){P.hot=Math.max(P.hot,2);P.hotA=ST.maxHp*.3/2;}
   else if(trig==='elite'){buff('kac',dur,'Kaçış','#9fff9f');calcStats();}
-  msg(`<span class="rch">${esc(c.name)}</span> tetiklendi`);sfx('shield');ringFx(P.x,P.z,0x5fe0c8,.4,2,.5);return;}}
+  msg(`<span class="rch">${esc(c.name)}</span> tetiklendi`);sfx('shield');ringFx(P.x,P.z,0xa9bd8c,.4,2,.5);return;}}
 function buff(k,t,n,c){P.buff[k]=t;P.buffN[k]={n,c,max:t};}
 
 /* ---------- telegraphs & hazards ---------- */

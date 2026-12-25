@@ -2,7 +2,7 @@
    Y3 · Canlanınca görünmez karakter. Kök nedenler (yeniden üretildi):
      a) "Takla → 1,5 sn görünmezlik" eşya etkisi (07d_extra) PAYLAŞILAN malzemelerin opaklığını .35 yapar, yalnız kendi tick'i 1'e döndürür;
         o sırada "İkinci Nefes" hayaleti (63_innov ghostVis) malzemeleri klonlayıp sonra ESKİLERİ geri takınca .35 kalıcı olur.
-     b) Kül Arenası girişi (86_net10) P.dead=false yapar ama rig'i görünür yapmaz.
+     b) Zincir Arenası girişi (86_net10) P.dead=false yapar ama rig'i görünür yapmaz.
      c) Hayaletteyken bölge değişirse GHZ5 sayacı kalede de işler ve orada öldürür.
    Çözüm: tek "görünürlük bekçisi" — temiz durumdayken (ölü değil, hayalet değil, görünmezlik yok) rig görünür ve her malzeme ilk görülen opaklığına döner. */
 const FIX16={t:0,seen:new WeakMap()};

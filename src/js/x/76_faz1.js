@@ -1,5 +1,5 @@
 /* ===== x76 · FAZ 1 · Sanat dili ve temizlik =====
-   1) Font önayarları (Kadim Yazıt varsayılan · Karanlık Parşömen · Kül Kronikleri · Saf Okunurluk), kalıcı (SET.font76)
+   1) Font önayarları (Kadim Yazıt varsayılan · Karanlık Parşömen · Kale Kronikleri · Saf Okunurluk), kalıcı (SET.font76)
    2) Dev patlama yazıları (Katliam/Parçalandı/K.O./Kusursuz…) gösterilmez, yan etkileri (puan, ses) korunur; şok halkaları ve parlamalar küçük
    3) Neon renkler kül/pirinç paletine çekilir (etkileşim nesneleri, mabetler); rastgele fıçı yığınları seyreltilir; Gizli İn kaldırıldı
    4) Etkileşimli nesne / NPC: yakındaki en fazla 2 nesneye nefes alan altın-bakır dış hat (rgb 200,150,90); tek paylaşılan malzeme, kare başına yalnız 1 uniform yazımı
@@ -7,7 +7,7 @@
    6) Ekonomi: zor → nefes → zor ritmi (her 5. kat "nefes" katı: +%20 TP, az kesinti); diğer katlarda %20 daha az TP, sıradan düşmandan eşya düşüşü seyrek
    Merkezi sözlük: T76(k) → LANG12'ye göre EN/TR. */
 const T76D={
- font:['Yazı stili','Type style'],kadim:['Kadim Yazıt','Ancient Inscription'],parsomen:['Karanlık Parşömen','Dark Parchment'],kronik:['Kül Kronikleri','Ash Chronicles'],saf:['Saf Okunurluk','Pure Legibility'],
+ font:['Yazı stili','Type style'],kadim:['Kadim Yazıt','Ancient Inscription'],parsomen:['Karanlık Parşömen','Dark Parchment'],kronik:['Kale Kronikleri','Keep Chronicles'],saf:['Saf Okunurluk','Pure Legibility'],
  fontd:['Cinzel sabit; ön ayarlar yalnızca boyu, ağırlığı ve aralığı değiştirir.','Cinzel stays the same; presets change size, weight and spacing only.'],
  relief:['Nefes katı','Breather floor'],reliefd:['Bu katta daha çok deneyim ve ganimet.','More experience and loot on this floor.']};
 function T76(k){const r=T76D[k];if(!r)return k;return (typeof LANG12!=='undefined'&&LANG12==='en')?r[1]:r[0];}

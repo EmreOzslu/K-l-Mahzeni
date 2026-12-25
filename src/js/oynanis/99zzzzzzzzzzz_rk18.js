@@ -14,11 +14,11 @@
    (22) parti üyeleri de (yalnız oda sahibi değil) indikleri katın DP'sini kazanır.
    60 FPS: her şey saniyede bir ya da olayla; kare başına yalnız halka nabzı (iki sayı ataması). ================= */
 const RK18={
- ti:[[0,'Yüzey Kazıcısı'],[20,'Mum Taşıyıcı'],[50,'Merdiven Sayıcı'],[100,'Kül Yürüyücüsü'],[150,'Mahzen Faresi'],[220,'Dehliz Avcısı'],[300,'Kemik Okuyucu'],
+ ti:[[0,'Yüzey Kazıcısı'],[20,'Mum Taşıyıcı'],[50,'Merdiven Sayıcı'],[100,'Merdiven Yürüyücüsü'],[150,'Mahzen Faresi'],[220,'Dehliz Avcısı'],[300,'Kemik Okuyucu'],
   [400,'Kuyu Dinleyen'],[520,'Sessiz Kat'],[700,'Kor Taşıyıcı'],[900,'Mühür Kıran'],[1150,'Derin Ses'],[1500,'Karanlığın Haritacısı'],[1900,'Kül Yemini'],
-  [2400,'Dipsiz Bakış'],[3000,'Kül Lordu'],[3700,'Derinliğin Kendisi'],[4500,'Son Basamak'],[5500,'Işıksız'],[7000,'Dipsiz']],
+  [2400,'Dipsiz Bakış'],[3000,'Dip Lordu'],[3700,'Derinliğin Kendisi'],[4500,'Son Basamak'],[5500,'Işıksız'],[7000,'Dipsiz']],
  em:[['◆',0],['▲',50],['✦',100],['☾',300],['✶',700],['❖',900],['♜',1500],['☠',1900],['⚜',3000],['✹',4500]],
- th:[['Bakır','#b87a4a',0],['Tunç','#c8945a',100],['Gümüş','#d8dce8',300],['Altın','#ffd070',700],['Kan Ayı','#ff3a5a',1150],['Elmas','#8fe8ff',1500],['Kükürt','#3fe6c8',2400],['Kül Lordu','#ff7040',3000]],
+ th:[['Bakır','#b87a4a',0],['Tunç','#c8945a',100],['Gümüş','#d8dce8',300],['Altın','#ffd070',700],['Kan Ayı','#ff3a5a',1150],['Elmas','#8fe8ff',1500],['Kükürt','#3fe6c8',2400],['Dip Lordu','#ff7040',3000]],
  t:0,css:'',aura:null,auraP:0,lastAll:-1,rival:null,auto:0,pfMax:null};
 PERSIST.push('dp18');
 function h18(){if(!P)return null;const H=P.dp18=P.dp18||{};H.ic=H.ic||0;H.th=H.th||0;H.hist=H.hist||[];H.seal=H.seal||{};H.beat=H.beat||{};H.cw=H.cw||'';H.cb=H.cb||0;return H;}

@@ -7,9 +7,9 @@
    4) Eksik sözlük + kalıp (rx) kayıtları. Yalnız LANG12==='en' iken etkilidir. */
 if(typeof EN12D!=='undefined'){
 Object.assign(EN12D.ui,{
- 'Yüzey Kazıcısı':'Surface Digger','Mum Taşıyıcı':'Candle Bearer','Merdiven Sayıcı':'Stair Counter','Kül Yürüyücüsü':'Ash Walker','Mahzen Faresi':'Crypt Rat','Dehliz Avcısı':'Tunnel Hunter',
+ 'Yüzey Kazıcısı':'Surface Digger','Mum Taşıyıcı':'Candle Bearer','Merdiven Sayıcı':'Stair Counter','Merdiven Yürüyücüsü':'Stair Walker','Mahzen Faresi':'Crypt Rat','Dehliz Avcısı':'Tunnel Hunter',
  'İlk Kül':'First Ash','Fırtına Çocuğu':'Child of the Storm','menü':'menu','Yükseliş · Pasif Ağaç':'Ascension · Passive Tree','Yükseliş':'Ascension','Özet':'Summary','Pasif Ağaç':'Passive Tree',
- 'Yol & Uyanış':'Path & Awakening','Güç Kodeksi':'Power Codex','Beceri Dalları':'Skill Branches','Kül Ağacı':'Ash Tree','sekme seç':'select tab','sekme':'tab','geri':'back','kapat':'close',
+ 'Yol & Uyanış':'Path & Awakening','Güç Kodeksi':'Power Codex','Beceri Dalları':'Skill Branches','Avlu Ağacı':'Courtyard Tree','sekme seç':'select tab','sekme':'tab','geri':'back','kapat':'close',
  'Kare hızı hedefi':'Frame rate target','Raporu göster':'Show report','FPS kara kutusu':'FPS black box',
  'Son 5 dakikanın kare hızı ve her takılmanın anı. Takılma olunca buraya gelip Kopyala → bize gönder.':'Frame rate of the last 5 minutes and the moment of every stutter. When it stutters, come here and Copy → send it to us.',
  'Yerde göster':'Show on ground','Hepsi':'All','Büyülü+':'Magic+','Nadir+':'Rare+',

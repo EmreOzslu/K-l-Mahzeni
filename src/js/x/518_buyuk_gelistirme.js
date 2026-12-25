@@ -4,10 +4,10 @@
   2 Silahın anısı    · silah nerede, kimden düştüğünü, kuşanılıyken kaç can aldığını, hangi lordu devirdiğini hatırlar.
                        Eşikte kazanılmış unvan (lord devirdiyse "<lord> Susturan") ve küçük kalıcı hasar (+%2/%4/%6). Eşya ipucunda görünür.
   3 Adlı seçkinler   · 78_r3'ün rastgele heceleri (Vorgar, Zuldun) yerine ISIMLER kuralına uyan kısa Kuzey adı + özelliğinden gelen
-                       Türkçe lakap ("Yanık Brakk", "Kabuklu Velda"). Lakapsızsa eski unvan önde ("Kül Yiyen Hrolf").
-  4 İntikamcı rütbesi· seni yine deviren intikamcı rütbe atlar (Kinci → Kan Davacısı → Kül Celladı), güçlenir, kendi sözüyle gelir;
+                       Türkçe lakap ("Yanık Brakk", "Kabuklu Velda"). Lakapsızsa eski unvan önde ("Cüruf Yiyen Hrolf").
+  4 İntikamcı rütbesi· seni yine deviren intikamcı rütbe atlar (Kinci → Kan Davacısı → Zincir Celladı), güçlenir, kendi sözüyle gelir;
                        öldürünce rütbeye göre ödül. Ad artık "İntikamcı İntikamcı …" diye üst üste binmez.
-  5 Kül Günlüğü      · her inişin kısa hikâyesi kaleye dönünce yazılır (son 12 iniş, Defter → Kül Günlüğü). "KAT TEMİZLENDİ"
+  5 İniş Günlüğü      · her inişin kısa hikâyesi kaleye dönünce yazılır (son 12 iniş, Defter → İniş Günlüğü). "KAT TEMİZLENDİ"
                        altına o katın tek cümlelik anısı (süre, öldürme, en ağır darbe, kıl payı).
  Karede iş yok: yalnız olaylar (ON kill/hurt/preHit/floor) ve 2 Hz denetim. Misafir (guestNet) yalnız yazı görür, ödül/ad kurmaz.
  Kapatma: SET.g518=false (hepsi), SET.g518s=false (yalnız sözler). Kayıt: P.ng518 (intikamcı rütbesi), P.kg518 (günlük). */
@@ -43,13 +43,13 @@ const G518={on(){return SET.g518!==false;},lk:null,src:null,run:null,fl:null,tk:
  'Çan Kulesi Hayaleti':['Çan Kulesi Hayaleti','Her saat başı birini çağırırım. Bu saat senin.','Saat durdu. Çan beklesin.','Every hour I call someone. This hour is yours.','The hour stopped. Let the bell wait.'],
  'Mezmurcu Selwyn':['Mezmurcu','Mezmurun son dizesi senin adın.','Son dize hiç yazılmamış.','The psalm ends with your name.','The last verse was never written.'],
  'Haç Taşıyan Sitra':['Haç Taşıyan','Sırtımdakini bir de sen taşı.','Yük indi. Omzum hâlâ eğri.','Carry what is on my back, then.','The weight is down. My shoulder is still bent.'],
- 'Kül Ayini Ustası':['Kül Ayini Ustası','Ayin başladı. Kurban sensin, ben yalnız okurum.','Ayin yarıda kaldı. Kül kızacak.','The rite has begun. You are the offering. I only read.','The rite is broken off. The ash will be angry.'],
+ 'Mum Ayini Ustası':['Mum Ayini Ustası','Ayin başladı. Kurban sensin, ben yalnız okurum.','Ayin yarıda kaldı. Kül kızacak.','The rite has begun. You are the offering. I only read.','The rite is broken off. The ash will be angry.'],
  'Kemik Org Çalan':['Org Çalan','Borularım kemik, nefesim ölüm. Dinle.','Org sustu. Katedral ilk kez sessiz.','My pipes are bone, my breath is death. Listen.','The organ is silent. The cathedral, quiet for once.'],
  'Son Vaiz Hilmar':['Son Vaiz','Vaazım bitti, dinleyen kalmadı. Sen son dinleyicisin.','Kimse amin demedi.','My sermon is over and no one is left. You are the last listener.','No one said amen.'],
  'Piskoposun Gölgesi':['Piskoposun Gölgesi','Piskopos yukarıda dua ediyor. Ben burada onun yapamadığını yaparım.','Gölge sahibine dönüyor.','The bishop prays above. Down here I do what he cannot.','The shadow returns to its owner.']},
  line(n,i){const a=this.L[n];if(!a)return '';return T16(a[i===0?1:2],a[i===0?3:4]);},
  /* --- 2) silahın anısı --- */
- TIT:[[600,'Mahzen Yorgunu','Cellar-Weary',.06],[200,'Kül Biçen','Ash Reaper',.04],[60,'Kan Tadan','Blood-Tasted',.02]],
+ TIT:[[600,'Mahzen Yorgunu','Cellar-Weary',.06],[200,'Kör Biçen','Blind Reaper',.04],[60,'Kan Tadan','Blood-Tasted',.02]],
  memo(it){if(!it||it.kind!=='gear'||it.slot!=='weapon')return null;const o=it.o518||null,k=it.k518||0,l=it.l518||null;
   let t=null,b=0;if(l){t=(this.L[l]?this.L[l][0]:l)+T16(' Susturan',' Silencer');b=.06;}
   for(const[n,tr,en,bb]of this.TIT)if(k>=n){if(!t)t=T16(tr,en);b=Math.max(b,bb);break;}
@@ -61,9 +61,9 @@ const G518={on(){return SET.g518!==false;},lk:null,src:null,run:null,fl:null,tk:
  elite(e){if(!e||!(e.rar>=1)||e.boss||e.lord||e.nem||e.ally||e.duel7||e.n518)return;const nm=pick(this.N);
   const a=e.afx&&e.afx.length&&this.AE[e.afx[0]],t=a?T16(a[0],a[1]):(e.title8||'');e.n518=nm;e.name=(t?t+' ':'')+nm;e.champ=e.champ&&e.name;},
  /* --- 4) intikamcı rütbesi --- */
- RK:[['Kinci','Grudge-Holder',1,1],['Kan Davacısı','Blood-Feuder',1.3,1.12],['Kül Celladı','Ash Executioner',1.65,1.25]],
+ RK:[['Kinci','Grudge-Holder',1,1],['Kan Davacısı','Blood-Feuder',1.3,1.12],['Zincir Celladı','Chain Executioner',1.65,1.25]],
  RL:[['Seni hatırlıyorum. Sen beni unuttun.','I remember you. You forgot me.'],['İkinci kez. Bu sefer kemiğini saklayacağım.','The second time. This time I keep your bones.'],['Adını kül defterine üç kez yazdım. Sayfa doldu.','I have written your name in the ash ledger three times. The page is full.']],
- base(n){return String(n||'').replace(/^(İntikamcı|Kinci|Kan Davacısı|Kül Celladı|Grudge-Holder|Blood-Feuder|Ash Executioner)\s+/,'').replace(/^(İntikamcı|Kinci|Kan Davacısı|Kül Celladı)\s+/,'');},
+ base(n){return String(n||'').replace(/^(İntikamcı|Kinci|Kan Davacısı|Zincir Celladı|Grudge-Holder|Blood-Feuder|Chain Executioner)\s+/,'').replace(/^(İntikamcı|Kinci|Kan Davacısı|Zincir Celladı)\s+/,'');},
  /* --- 5) Kül Günlüğü --- */
  sec(ms){return Math.max(1,Math.round(ms/1000));},
  floorLine(F){if(!F)return '';const s=this.sec(F.ms),k=F.k||0;let a;
@@ -126,7 +126,7 @@ ON.add('hit',(e,s,dmg)=>{const F=G518.fl;if(F&&s&&s.key&&dmg>F.big)F.big=dmg;},-
 /* kaleye dönüş: switchZone sıcak, sarmalamak yerine kare başında bölge değişimine bakılır (tek karşılaştırma) */
 {let lz=null;XTICK.push(()=>{if(Z===lz)return;const from=lz,z=lz=Z;try{if(G518.on()&&z===TOWN&&from&&from.kind==='dungeon'&&G518.run){const R=G518.run;G518.run=null;G518.fl=null;
  if(R.k>0||R.f1>R.f0||R.died){const t=G518.runLine(R);P.kg518=(P.kg518||[]);P.kg518.unshift({d:Date.now(),t,f:R.f1});P.kg518.length=Math.min(P.kg518.length,12);
-  msg('<b style="color:#b89b6a">'+T16('Kül Günlüğü','Ash Journal')+'</b> · '+esc(t));}}}catch(x){}});}
-XP.kg518={t:'Kül Günlüğü',html(){const L=P.kg518||[];if(!L.length)return '<p class="kg518e">'+T16('Henüz yazılmış bir iniş yok. Aşağı in, kale dönüşünü yazar.','No descent written yet. Go down; the keep writes your return.')+'</p>';
+  msg('<b style="color:#b89b6a">'+T16('İniş Günlüğü','Descent Journal')+'</b> · '+esc(t));}}}catch(x){}});}
+XP.kg518={t:'İniş Günlüğü',html(){const L=P.kg518||[];if(!L.length)return '<p class="kg518e">'+T16('Henüz yazılmış bir iniş yok. Aşağı in, kale dönüşünü yazar.','No descent written yet. Go down; the keep writes your return.')+'</p>';
  return '<ol class="kg518">'+L.map(x=>'<li><b>'+T16('En derin ','Deepest ')+(x.f|0)+'</b><p>'+esc(x.t)+'</p></li>').join('')+'</ol>';}};
-try{const c=HUB26.find(c=>c[2].some(it=>it[0]==='x:sig63'))||HUB26[HUB26.length-1];if(!c[2].some(it=>it[0]==='x:kg518'))c[2].push(['x:kg518','❖','Kül Günlüğü','İnişlerinin kısa hikâyesi']);}catch(e){}
+try{const c=HUB26.find(c=>c[2].some(it=>it[0]==='x:sig63'))||HUB26[HUB26.length-1];if(!c[2].some(it=>it[0]==='x:kg518'))c[2].push(['x:kg518','❖','İniş Günlüğü','İnişlerinin kısa hikâyesi']);}catch(e){}

@@ -64,7 +64,7 @@ function deathStyle(e){const el=e.lastEl||'phys',x=e.x,z=e.z;const over=e.hp<-e.
 
 /* ===================== 4) USTALIK YOLLARI ===================== */
 const PATHS={
- sovalye:{a:{n:'Kan Muhafızı',c:0xc01020,d:'+%35 can, +%60 zırh. Sana vuranlara hasarın %40\'ı geri yansır.',st:{lifeP:35,armP:60}},b:{n:'Kül Celladı',c:0xff7a20,d:'+%30 hasar, +%40 kritik çarpanı. İnfaz eşiği %20.',st:{allMore:30,critM:40}}},
+ sovalye:{a:{n:'Kan Muhafızı',c:0xc01020,d:'+%35 can, +%60 zırh. Sana vuranlara hasarın %40\'ı geri yansır.',st:{lifeP:35,armP:60}},b:{n:'Zincir Celladı',c:0xff7a20,d:'+%30 hasar, +%40 kritik çarpanı. İnfaz eşiği %20.',st:{allMore:30,critM:40}}},
  cadi:{a:{n:'Buz Ruhbanı',c:0x7fd8ff,d:'+%70 soğuk hasar; donan düşmanlar %30 fazla hasar alır.',st:{coldP:70,freezeP:40}},b:{n:'Fırtına Çağıran',c:0xffe060,d:'+%70 yıldırım; her büyü %25 ihtimalle zincir şimşek çağırır.',st:{lightP:70,shock:20}}},
  avci:{a:{n:'Gölge Bıçağı',c:0x9a60ff,d:'+%10 kritik, +%70 kritik çarpanı; takla sonrası ilk vuruş 2 kat.',st:{crit:10,critM:70}},b:{n:'Tuzak Ustası',c:0x9fe07a,d:'+%40 alan, +%30 hasar; hareket hızı +%15.',st:{areaP:40,allMore:20,move:15}}},
  rahip:{a:{n:'Kan Lordu',c:0xa01030,d:'+%3 can çalma, +%25 can; yakındaki düşmanlar kanar.',st:{leech:3,lifeP:25}},b:{n:'Veba Taşıyıcı',c:0x6ac040,d:'Etrafındaki düşmanlar saniyede zehir hasarı alır; +%25 hasar.',st:{allMore:25}}},
@@ -182,6 +182,6 @@ XP.ench={t:'Efsun Masası',tabs:[['e','Efsun'],['o','Öz Aktarma'],['g','Mücevh
 townStation('ench',8,13.5,0xb080ff,'Efsun Masası','Efsun · öz · mücevher · mitik',()=>openX('ench','e'));
 townStation('tav',38,13.5,0xff9a40,'Taverna','Yoldaş kirala',()=>openX('tav'));
 townStation('rune',9,26,0x7fe0ff,'Rün Sunağı','Kat kuralı taşları',()=>openX('rune'));
-townStation('seas',37.5,31,0x3dffd0,'Sezon Panosu','Sezon yolu · kırıntılar',()=>openX('seas','y'));
+townStation('seas',37.5,31,0xd9b27a,'Sezon Panosu','Sezon yolu · kırıntılar',()=>openX('seas','y'));
 (function(){for(const it of TOWN.inter){if(!['xs_ench','xs_tav','xs_rune','xs_seas'].includes(it.kind))continue;const L=TOWN.labels.find(l=>Math.abs(l.x-it.x)<.1&&Math.abs(l.z-it.z)<.1);if(L){if(L.el){L.el.remove();L.el=null;}L.t={xs_ench:'✧ ',xs_tav:'♁ ',xs_rune:'ᚱ ',xs_seas:'⚑ '}[it.kind]+L.t;}}})();
 window.__y={PATHS,enterRift,enterHeart,gemGive,compareIt,riftAlarm,mercSpawn,finisher};

@@ -1,7 +1,7 @@
 /* 426 · Omuz kuşağı: GLB kahramanda köprücük kemikleri kolu izler (kürek-kol ritmi).
    Kol yukarı kalkınca omuz başı yükselir, öne uzanınca (iki elle kılıç, asa ileri) omuz öne gelir.
    Köprücük dönüşü üst kola geri verilir: kolun dünya yönü aynı kalır, yalnız omuz eklemi birkaç cm kayar.
-   Kül Şövalyesi hariç: onun duruş/yürüyüş/koşu/yetenek mocap'ları (375-422) köprücüğü zaten taşıyor.
+   Pas Şövalyesi hariç: onun duruş/yürüyüş/koşu/yetenek mocap'ları (375-422) köprücüğü zaten taşıyor.
    Tutuş (170) bundan sonra el kemiğini okur; silah ele oturur. Kare başına tahsis yok. Kapatma: SET.omuz426=false */
 const OMUZ426={L:.34,F:.2,up:new THREE.Vector3(),side:new THREE.Vector3(),fwd:new THREE.Vector3(),d:new THREE.Vector3(),c:new THREE.Vector3(),
  a:new THREE.Vector3(),b:new THREE.Vector3(),ax:new THREE.Vector3(),z:new THREE.Vector3(),sc:new THREE.Vector3(),

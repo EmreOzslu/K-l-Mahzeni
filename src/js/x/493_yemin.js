@@ -29,7 +29,7 @@ const Y493={
   ['geri1','geri',1,'gloves','Demir Eldiven','Asla\'nın Dönüş Kancası',{physP:18,aspd:8,crit:1},'Kılıç Fırlatma\'nın kılıcı çarptığı yere saplanır (en çok 6, 8 sn). Yarma kullanınca saplı kılıçların hepsi sana uçar; dönüş yolundaki her düşmanı keser (%60).','Kılıç Fırlatma artık tutuşturmaz.','Gitmeyi öğrettim. Dönmeyi de.'],
   ['geri2','geri',2,'amulet','Diş Kolye','Sapın Çağrısı',{physP:16,life:20,move:5},'Kalkan Hücumu düşman yerine en yakın saplı kılıca atılır; vardığında kılıç patlar, çevresi 1,5 sn sersemler.','Kalkan Hücumu\'nun kendi sersemletmesi yok.','Demir demiri bulur.'],
   ['san1','san',1,'armor','Zincir Zırh','Ivor\'un Yırtık Sancağı',{life:40,armP:30,fireRes:12},'Savaş Narası yere 12 sn\'lik bir sancak diker. Sancağın 5 m içinde öfke saniyede 6 dolar, Nara\'nın etkisi sürer; dışına çıkınca biter.','Nara artık sersemletmez; sancaktan uzakta Nara etkisi yok.','Bayrak düşmedi. Taşıyanlar düştü.'],
-  ['san2','san',2,'ring','Demir Yüzük','Sabırlı Totem',{physFlat:5,life:18,regen:3},'Savaş Totemi\'nin her vuruşu 4 öfke verir. Öfke doluyken totemin vuruşuyla birlikte Kül Kıyameti iner (bedelsiz, 8 sn\'de bir).','Totem süresi yarıya iner.','Ağaç da öfkelenir. Yavaş.'],
+  ['san2','san',2,'ring','Demir Yüzük','Sabırlı Totem',{physFlat:5,life:18,regen:3},'Savaş Totemi\'nin her vuruşu 4 öfke verir. Öfke doluyken totemin vuruşuyla birlikte Ocak Kıyameti iner (bedelsiz, 8 sn\'de bir).','Totem süresi yarıya iner.','Ağaç da öfkelenir. Yavaş.'],
   ['hes1','hes',1,'helm','Demir Miğfer','Sverr\'in Borç Defteri',{life:30,armP:25,allRes:6},'Demir Deri açıkken gelen hasar hesaba yazılır. Süre bitince ya da Kalkan Hücumu\'nda hesabın %150\'si önündeki hatta tek darbe olarak ödenir (en çok canının 3 katı, boslarda %60).','Demir Deri anında can vermez.','Her darbe not edildi.'],
   ['hes2','hes',2,'boots','Demir Çizme','Gecikmiş Ceza',{move:6,life:20,armP:15},'Kalkan Hücumu sırasında ve sonraki 1 sn\'de aldığın hasar 3 sn ertelenir. Erteleme bitmeden bir elit öldürürsen ertelenen hasarın yarısı silinir.','Kalkan Hücumu\'nun menzili %30 kısa.','Ödeme günü gelir. Bugün değil.'],
   ['kor1','kor',1,'ring','Yakut Yüzük','Bölünen Söz',{fireP:20,spellP:12,mana:15},'Ateş Topu patlayınca 3 küçük topa bölünür (her biri %40 hasar, 120 derecelik yelpaze, ileri doğru). Küçük toplar bir daha bölünmez.','Ateş Topu ek mermi almaz.','Bir kez söyledi. Üç kez duyuldu.'],
@@ -52,7 +52,7 @@ const Y493={
  has(k){return this.H.has(k);},
  bond(y){return this.B.has(y);},
  sub(s,m,x){const n=Object.assign({},s,{pk:{},y493:1},x||{});for(const el of ELS)n.pk[el]=(s.pk&&s.pk[el]||0)*m;return n;},
- seal(x,z){ringFx(x,z,0x40e0d0,.2,LOW?.6:1.1,.25,.22,.5);this.snd('zap');},
+ seal(x,z){ringFx(x,z,0xf0d49a,.2,LOW?.6:1.1,.25,.22,.5);this.snd('zap');},
  snd(k){if(T-this.st0>1){this.st0=T;this.sn=0;}if(this.sn++<6)sfx(k);},
  bm2(y){if(T-(this.bm[y]||-9)<4)return;this.bm[y]=T;try{dmgNum(P.x,P.z,'Bağ: '+this.Y[y].bag,'light',false,1.4);}catch(_){}},
  lineHit(x,z,fx,fz,len,w,s,m){let k=0;for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-x,dz=e.z-z,al=dx*fx+dz*fz,pe=Math.abs(dx*fz-dz*fx);
@@ -84,14 +84,14 @@ Y493.roll=function(slot){const f=Z.floor||1,S=this.sk(),got=new Set(S.seen),mine
 Y493.note=function(it){if(!it||!this.def[it.uid])return it;it.yem493=1;const S=this.sk();if(!S.seen.includes(it.uid))S.seen.push(it.uid);return it;};
 {const _mu=makeUnique;Y493.mu=_mu;makeUnique=function(il,slot,forceId){if(forceId)return Y493.note(_mu.apply(this,arguments));
  let id=null;try{if(Y493.drops())id=Y493.roll(slot);}catch(_){id=null;}if(!id)return _mu.apply(this,arguments);return Y493.note(_mu.call(this,il,null,id));};}
-{const _di=dropItem;dropItem=function(it,x,z){const r=_di.apply(this,arguments);try{if(it&&it.yem493&&Y493.on())ringFx(x,z,0x40e0d0,.3,.9,.9,.22,.6);}catch(_){}return r;};}
+{const _di=dropItem;dropItem=function(it,x,z){const r=_di.apply(this,arguments);try{if(it&&it.yem493&&Y493.on())ringFx(x,z,0xf0d49a,.3,.9,.9,.22,.6);}catch(_){}return r;};}
 
 /* ---------- ipucu ---------- */
 {const _tp=tipHTML;tipHTML=function(it){let h=_tp.apply(this,arguments);try{const d=it&&it.kind==='gear'&&!it.unid&&Y493.def[it.uid];if(!d)return h;
  const Yy=d.y?Y493.Y[d.y]:null,act=d.y&&Y493.bond(d.y);
- h+=`<div style="margin-top:6px;padding:6px 8px;border:1px solid #40e0d055;border-radius:6px"><div style="color:#40e0d0;font-size:11px;letter-spacing:.08em">${T16('YEMİN','OATH')} · ${esc(Yy?Yy.n:T16('Tek parça','Single piece'))}${d.pc?` · ${d.pc}/2`:''}</div>`
+ h+=`<div style="margin-top:6px;padding:6px 8px;border:1px solid #f0d49a55;border-radius:6px"><div style="color:#f0d49a;font-size:11px;letter-spacing:.08em">${T16('YEMİN','OATH')} · ${esc(Yy?Yy.n:T16('Tek parça','Single piece'))}${d.pc?` · ${d.pc}/2`:''}</div>`
   +`<div style="color:#B89B6A;margin-top:3px"><b>${T16('Dönüşüm','Change')}:</b> ${esc(d.don)}</div><div style="color:#8a8178;margin-top:3px"><b>${T16('Bedel','Price')}:</b> ${esc(d.bed)}</div>`
-  +(Yy?`<div style="color:${act?'#40e0d0':'#6b6b6b'};margin-top:3px"><b>${T16('Bağ','Bond')} · ${esc(Yy.bag)}:</b> ${esc(Yy.bt)}</div>`:'')
+  +(Yy?`<div style="color:${act?'#f0d49a':'#6b6b6b'};margin-top:3px"><b>${T16('Bağ','Bond')} · ${esc(Yy.bag)}:</b> ${esc(Yy.bt)}</div>`:'')
   +(Y493.on()?'':`<div style="color:#8a8178;margin-top:3px">${T16('Yeminler kapalı (Ayarlar).','Oaths are off (Settings).')}</div>`)+`</div>`;}catch(_){}return h;};}
 
 /* ---------- ayar ---------- */
@@ -284,7 +284,7 @@ XTICK.push(dt=>{try{Y493.tick(dt);}catch(e){if(!Y493.err){Y493.err=1;console.war
 /* ---------- dinlenme defteri: Yemin sekmesi ve build sayfaları ---------- */
 Y493.slotN=s=>(typeof SLN!=='undefined'&&SLN[s])||s;
 Y493.pieceHTML=function(r){const id='y493_'+r[0],S=this.sk(),seen=S.seen.includes(id),wear=this.H.has(r[0]);
- return`<p><b style="color:${wear?'#40e0d0':'#B89B6A'}">${esc(r[5])}</b> · ${esc(this.slotN(r[3]))}${r[2]?` · <span style="opacity:.7">${r[0]==='kapi'?T16('Mahzen 50 · Vorh','Floor 50 · Vorh'):r[2]===2?T16('Mahzen 16 ve sonrası','Floor 16+'):T16('Mahzen 1 ve sonrası','Floor 1+')}</span>`:r[0]==='kapi'?` · <span style="opacity:.7">${T16('Mahzen 50 · Vorh','Floor 50 · Vorh')}</span>`:` · <span style="opacity:.7">${T16('Mahzen 1 ve sonrası','Floor 1+')}</span>`}<br>${esc(r[7])}<br><span style="color:#8a8178">${T16('Bedel','Price')}: ${esc(r[8])}</span>${seen?`<br><i style="opacity:.75">${esc(r[9])}</i>`:''}</p>`;};
+ return`<p><b style="color:${wear?'#f0d49a':'#B89B6A'}">${esc(r[5])}</b> · ${esc(this.slotN(r[3]))}${r[2]?` · <span style="opacity:.7">${r[0]==='kapi'?T16('Mahzen 50 · Vorh','Floor 50 · Vorh'):r[2]===2?T16('Mahzen 16 ve sonrası','Floor 16+'):T16('Mahzen 1 ve sonrası','Floor 1+')}</span>`:r[0]==='kapi'?` · <span style="opacity:.7">${T16('Mahzen 50 · Vorh','Floor 50 · Vorh')}</span>`:` · <span style="opacity:.7">${T16('Mahzen 1 ve sonrası','Floor 1+')}</span>`}<br>${esc(r[7])}<br><span style="color:#8a8178">${T16('Bedel','Price')}: ${esc(r[8])}</span>${seen?`<br><i style="opacity:.75">${esc(r[9])}</i>`:''}</p>`;};
 Y493.book=function(){const S=this.sk();let h='';
  if(!S.intro&&S.seen.length){h+=`<div class="nt hot">${T16('Bu eşya bir beceriyi değiştirir. İkinci parçasını bulursan bağ açılır.','This item changes a skill. Find its second piece to open the bond.')}</div>`;S.intro=1;}
  h+=`<div class="nt">${T16('Yapı sayfaları: beceri yuvaları, onlara bağlı destekler ve giyilen eşyalar. Yalnız dinlenme taşında kaydedilir ve değişir.','Build pages: skill slots, their supports and worn items. Saved and swapped only at the rest stone.')}</div>`;
@@ -292,10 +292,10 @@ Y493.book=function(){const S=this.sk();let h='';
  const own=Object.keys(this.Y).filter(y=>this.Y[y].cls===P.cls);
  if(!own.length)h+=`<div class="nt">${T16('Bu sınıfın yeminleri çok yakında.','Oaths for this class are coming soon.')}</div>`;
  for(const y of own){const Yy=this.Y[y],ps=this.D.filter(r=>r[1]===y),mk=S.mk===y,act=this.bond(y);
-  h+=`<div class="cd" style="${mk?'border-left:3px solid #B89B6A;':''}"><span class="ic" style="color:#40e0d0">${ps.map(r=>S.seen.includes('y493_'+r[0])?'●':'○').join('')}</span><div class="tx"><b>${esc(Yy.n)} · ${esc(Yy.i)}</b>${ps.map(r=>this.pieceHTML(r)).join('')}`
-   +`<p style="color:${act?'#40e0d0':'#6b6b6b'}"><b>${T16('Bağ','Bond')} · ${esc(Yy.bag)}:</b> ${esc(Yy.bt)}</p><button class="btn sm" data-y493="mk:${y}">${mk?T16('İşareti kaldır','Unmark'):T16('İşaretle','Mark')}</button></div></div>`;}
+  h+=`<div class="cd" style="${mk?'border-left:3px solid #B89B6A;':''}"><span class="ic" style="color:#f0d49a">${ps.map(r=>S.seen.includes('y493_'+r[0])?'●':'○').join('')}</span><div class="tx"><b>${esc(Yy.n)} · ${esc(Yy.i)}</b>${ps.map(r=>this.pieceHTML(r)).join('')}`
+   +`<p style="color:${act?'#f0d49a':'#6b6b6b'}"><b>${T16('Bağ','Bond')} · ${esc(Yy.bag)}:</b> ${esc(Yy.bt)}</p><button class="btn sm" data-y493="mk:${y}">${mk?T16('İşareti kaldır','Unmark'):T16('İşaretle','Mark')}</button></div></div>`;}
  h+=`<div class="nt">${T16('Her sınıfa açık','Open to every class')}</div>`;
- for(const r of this.D)if(!r[1])h+=`<div class="cd"><span class="ic" style="color:#40e0d0">${S.seen.includes('y493_'+r[0])?'●':'○'}</span><div class="tx">${this.pieceHTML(r)}</div></div>`;
+ for(const r of this.D)if(!r[1])h+=`<div class="cd"><span class="ic" style="color:#f0d49a">${S.seen.includes('y493_'+r[0])?'●':'○'}</span><div class="tx">${this.pieceHTML(r)}</div></div>`;
  h+=`<div class="nt" style="opacity:.6">${T16('Diğer yeminler çok yakında.','Other oaths coming soon.')}</div>`;return h;};
 Y493.savePage=function(i){const S=this.sk(),eq={};for(const sl of EQS){const it=P.eq[sl];if(it)eq[sl]=it.id;}let n=null;
  for(const y in this.Y)if(this.D.some(r=>r[1]===y&&this.H.has(r[0]))){n=this.Y[y].n.replace(/ Yemini$/,'');break;}

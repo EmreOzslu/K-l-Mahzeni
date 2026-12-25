@@ -1,10 +1,10 @@
 /* ================= RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi =================
    Rekabet: her zindan katında Derinlik Puanı (DP) = mahzen derinliği × dünya kademesi çarpanı. Haftalık ve tüm zamanların en iyisi,
-   rütbe (Bakır → Kül Lordu), yeni rekorda afiş + ses + ışık halkası; haftalık arkadaş tablosu (Kül Kuyusu tablosuyla aynı MQTT yolu, ayrı konu).
+   rütbe (Bakır → Dip Lordu), yeni rekorda afiş + ses + ışık halkası; haftalık arkadaş tablosu (Kül Kuyusu tablosuyla aynı MQTT yolu, ayrı konu).
    Minimap üstünde saydam satır: "Kademe II · Bölge · Mahzen 7 · 140 DP".
    Geçit Taşı paneli: Geçit | Dünya Kademesi | Rekabet sekmeleri (Kademe Sunağı da çalışmaya devam eder).
    60 FPS: büyük ekranlarda (iPad, 4K PC) iç çözünürlük piksel bütçesiyle sınırlanır; tüm işler saniyede bir ya da olayla. */
-const RK17={mult:t=>1+t*.75,ranks:[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[3000,'Kül Lordu','#ff7040']],
+const RK17={mult:t=>1+t*.75,ranks:[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[3000,'Dip Lordu','#ff7040']],
  pix:{high:3.7e6,mid:1.6e6,low:1.0e6},lbMs:60000};
 PERSIST.push('dp17');
 function dpX17(){if(!P)return null;const w='w'+weekNo();P.dp17=P.dp17||{w,best:0,all:0,f:0,t:0};if(P.dp17.w!==w){P.dp17.w=w;P.dp17.best=0;delete P.dp17.wf;delete P.dp17.wt;}return P.dp17;}
