@@ -1,0 +1,13 @@
+/* 1091 · Kuyu Defteri > Yüzey: ufuk çizgisi ve köy kartları (1078'in dilinde) */
+#panel .yz9u{border:1px solid #3d3731;background:#131517;line-height:0}
+#panel .yz9u svg{width:100%;height:auto;aspect-ratio:760/170;max-height:210px;display:block}
+#panel .ck8yz .ck8q{grid-template-columns:repeat(3,minmax(0,1fr))}
+#panel .ck8yz article.d4,#panel .ck8yz article.d5{background:#12100e}
+#panel .ck8yz article.d4 h4,#panel .ck8yz article.d4 p{color:#a0927c}
+#panel .ck8yz h4 em{font:400 12.5px/1.3 'Alegreya Sans',system-ui,sans-serif;color:#b9a68a}
+#panel .ck8yz h4 em.or{color:#dfb874}#panel .ck8yz h4 em.kz{color:#e58a6a}
+#panel .yz9b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#panel .yz9b .btn{flex:1 1 110px}
+@media(max-width:1000px),(max-height:560px){#panel .ck8yz .ck8q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:560px){#panel .yz9u svg{max-height:128px}}
+@media(max-width:640px){#panel .ck8yz .ck8q{grid-template-columns:1fr}}

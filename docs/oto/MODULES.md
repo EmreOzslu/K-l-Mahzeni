@@ -930,7 +930,7 @@
 | `x/1078g_murit.js` | 1078g · Dirilenin müritleri: ölüp geri dönen tek kişi sensin ve bunu gören insanlar var. Her ölümün kuyunun başına birkaç kişi daha diz çöktürür; onları kalede mumlarıyla görürsün. | 8 |
 | `x/1078h_tore.js` | 1078h · Düşman töresi: beş bölümün halkı seni tanır. Nasıl öldürdüğün sayılır; bir alışkanlık baskınlaşınca o bölümün düşmanı buna karşı töre edinir ve on iki gün taşır. | 6 |
 | `x/1078i_kesit.js` | 1078i · Kuyunun kesiti: 250 katın tamamı tek canlı maket. Üstte kale (mevsim, kül yığını, mumlar, grev), altta her kat bir oda; her bölümün mimarisi ayrı. | 18 |
-| `x/1078j_panel.js` | 1078j · Kuyu Defteri: Canlı Kuyu'nun tek penceresi. Altı bölüm: Kesit (canlı maket + katman kartı), Konsey, Ekipler, İnişçiler, Kale, Olaylar. | 20 |
+| `x/1078j_panel.js` | 1078j · Kuyu Defteri: Canlı Kuyu'nun tek penceresi. Yedi bölüm: Kesit (canlı maket + katman kartı), Konsey, Ekipler, İnişçiler, Kale, Yüzey (1091b), Olaylar. | 20 |
 | `x/1078k_icses.js` | 1078k · İç sesler: karakterin içinde altı ses var. Sınıftan değil, oynayışından büyürler: öldürdükçe El, kazandıkça Tartı, birini geride bıraktıkça Utanç, | 11 |
 | `x/1078l_esya.js` | 1078l · Eşya biyografisi: silah nerede ilk kan akıttığını, kaç can aldığını, en çok neyi öldürdüğünü ve hangi lordları bitirdiğini taşır; başka bir inişçiden kaldıysa onun adını da. | 2 |
 | `x/1079a_ortak.js` | 1079 · Patron bedenleri baştan (öneri 84). 763'ün beş patronu kartındaki kişiye benzemiyordu: hepsi aynı kahverengi kumaş şeritleriydi. | 8 |
@@ -948,3 +948,5 @@
 | `x/1090b_kadro.js` | 1090b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. | 31 |
 | `x/1090c_giydir.js` | 1090c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1090a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır. | 8 |
 | `x/1090d_esnaf.js` | 1090d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu. | 12 |
+| `x/1091a_ortu.js` | 1091a · Kül örtüsü: kalenin külü (1078c, 0–100) ve gömülen köyler (1091b) kasabanın yüzeyinde görünür. Yukarı bakan her yüz (çatı, tente, varil, duvar başı) lekeler hâlinde kül tutar, | 5 |
+| `x/1091b_koyler.js` | 1091b · Yüzeyin bedeli (öneri 10): kuyuyu derinleştirdikçe çevredeki köyler sırayla küle gömülür. Varnholm yandı, Kazan boşaldı; kalan altısı burada. | 15 |
