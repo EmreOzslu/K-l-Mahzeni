@@ -12,7 +12,7 @@ SAHNE_=r'''
     TUM=json.loads(ev("JSON.stringify(Object.keys(KEM1135.YAR))"));PATR=json.loads(ev("JSON.stringify(Object.keys(KEM1135.PAT||{}))"));TR=[x for x in A('tur','').split(',') if x] or (PATR if SAHNE=='lord' else TUM)
     def yukle(L):
         ev("[...KEM1135.TARIF].filter(([t])=>%s.includes(t)).forEach(([t,o])=>KEM1135.yukle(o.kod));1"%json.dumps(L))
-        pg.wait_for_function("()=>__ev(\"%s.every(t=>YONTU760.TAR.has(t))\")"%json.dumps(L).replace('"',"'"),timeout=60000)
+        pg.wait_for_function("()=>__ev(\"%s.every(t=>YONTU760.TAR.has(t))\")"%json.dumps(L).replace('"',"'"),timeout=60000,polling=250)
     yukle(TR)
     ev("document.head.insertAdjacentHTML('beforeend','<style>body>*:not(canvas):not(#c){visibility:hidden!important}canvas{visibility:visible!important}</style>');1")
     fn("bos();const q=genis();git(q[0],q[1]);P.face=0;P.rig.root.visible=true;return 1");ev("adim(30,()=>{temiz();tam();});1")
