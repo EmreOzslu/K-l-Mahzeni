@@ -127,7 +127,7 @@ function addAlly(o){o.cd=0;o.hp=o.max=o.kind==='minion'?(o.mk==='golem'?ST.maxHp
  Z.allies.push(o);return o;}
 function killAlly(a){const i=Z.allies.indexOf(a);if(i<0)return;Z.allies.splice(i,1);if(a.rig){smoke(a.x,.5,a.z,6,[.3,.28,.25]);for(let k=0;k<4;k++)spawnDebris(a.x,.6,a.z,R(-3,3),R(2,5),R(-3,3),'bone');Z.group.remove(a.rig.root);disposeRig(a.rig);}if(a.g)Z.group.remove(a.g);}
 function nearestEnemy(x,z,r){let b=null,bd=r;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,x,z);if(d<bd){bd=d;b=e;}}return b;}
-function updateAllies(dt){for(let i=Z.allies.length-1;i>=0;i--){const a=Z.allies[i];a.t-=dt;a.cd-=dt;if(a.t<=0||a.hp<=0){killAlly(a);continue;}
+function updateAllies(dt){for(let i=Z.allies.length-1;i>=0;i--){const a=Z.allies[i];a.t-=dt;a.cd-=dt;if(a.t<=0||a.hp<=0){killAlly(a);continue;}if(a.tik){a.tik(dt);continue;}
   if(a.kind==='totem'){a.g.scale.setScalar(Math.min(1,a.g.scale.x+dt*4));a.g.children[1].rotation.y+=dt*3;if(a.cd>0)continue;const e=nearestEnemy(a.x,a.z,a.tk==='slam'?2.8:9);if(!e)continue;a.cd=a.rate;
    if(a.tk==='slam'){circleAt(a.x,a.z,a.s,a.s.p.r||2.6,1);a.g.position.y=.3;after(.1,()=>{if(a.g)a.g.position.y=0;});}
    else if(a.tk==='chain'){chainFrom(a.x,a.z,1.8,a.s,new Set(),true,e);}

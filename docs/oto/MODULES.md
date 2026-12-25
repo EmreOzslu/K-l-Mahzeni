@@ -1014,3 +1014,7 @@
 | `x/1130b_kale.js` | 1130b · Üç kuşak: kaledeki kapı pervazı, çırak, eski kahramanlar, yanında inen çırak ve atalarının katlarda bıraktığı işaret. | 12 |
 | `x/1130c_pencere.js` | 1130c · Üç kuşak penceresi: solda çentikli pervaz (soyun gerçek kaydı), sağda sen, çırağın, dersler ve devir. | 10 |
 | `x/1131_kul_ortusu.js` | 1131 · Hacimli kül: zindanda yere çöken kül bir madde gibi davranır. Yürüyen, yuvarlanan, vurulan ve düşen her beden onu iter; yarılır, döner, yavaşça geri kapanır. | 10 |
+| `x/1132a_gen.js` | 1132 · Ağıl: kuyudan yumurta, soy ve melezleme. Her hayvan iki takım gen taşır; bedeni bu genlerden örülür, gücü bedeninden gelir. | 10 |
+| `x/1132b_beden.js` | 1132b · Ağıl: genden beden. Gövde, boyun, baş, bacak, kuyruk ve boynuz kesitlerden örülür, yirmi bir kemiğe yumuşak bağlanır; hayvan başına tek çizim. | 16 |
+| `x/1132c_yer.js` | 1132c · Ağıl: kaledeki açık ağıl, katlardaki yuva ve anne, sırttaki yumurta, yanında inen hayvan, heybe ve kaçaklar. | 17 |
+| `x/1132d_pencere.js` | 1132d · Ağıl penceresi: solda hayvanlar ve yumurtalar, sağda seçili hayvan. Yalnız gerçekten görülen ya da soy ağacından bilinen yazılır. | 8 |
