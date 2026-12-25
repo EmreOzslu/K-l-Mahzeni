@@ -102348,7 +102348,18 @@ const HALK1090=(()=>{
  const ol=(o,v)=>{const q=v<.02?.0001:v;if(o.scale.x!==q)o.scale.setScalar(q);};
  function giy(o){const r=o.rig;if(!AK||!YONTU760.ac()||!r||r.p760)return;const id='halk1090:'+o.n;
   if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,1e-4)};/* aura yok; 0 olursa gölge kaldırma da kapanır */T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
-  if(!YONTU760.tak({rig:r,d:{},h29:1},id)){S.hata++;S.err=YONTU760.S.err;return;}
+  /* 76 may have cached the old mesh outline before the streamed body arrived.
+     Remove only its generated children (their geometry/material are shared),
+     so 760 can retire the old mesh and 1090d can bind the new material. */
+  const vurgular=[],z0=typeof TOWN!=='undefined'&&TOWN,z1=typeof Z!=='undefined'&&Z;
+  for(const z of z0===z1?[z0]:[z0,z1])if(z&&z.inter)for(const it of z.inter){
+   if(!it||it.g!==r.root||it._g76===undefined)continue;const H=it._g76,on=!!(H&&H.some(h=>h.visible));
+   if(H)for(const h of H){h.visible=false;if(h.userData?.h76&&h.parent)h.parent.remove(h);}
+   delete it._g76;vurgular.push([it,z,on]);
+  }
+  const giydi=YONTU760.tak({rig:r,d:{},h29:1},id);
+  for(const[it,z,on]of vurgular){const H=glObj76(it,z);if(H)glSet76(H,on);}
+  if(!giydi){S.hata++;S.err=YONTU760.S.err;return;}
   const N=r.B760.N;r.h1090={o,N,T:TAR.get(id),q:null,kp:1+Math.random()*4,k:-1,cn:0,ara:0,sol:0,bar:0};
   /* 29 kucaktakini o.box ile açar ve boyunu verir: o.box artık bedenin kendi kemiği. Eski kutu ve silindir gövdeyle birlikte kalktı */if(o.box){o.box=N.kutu;N.kutu.visible=false;}N.kutu.scale.setScalar(.0001);o.tool=null;for(const n of['dik','ara','sol','bar','kapak'])N[n].scale.setScalar(.0001);
   r.eyes99=null;r.fp99=0;S.n++;}
