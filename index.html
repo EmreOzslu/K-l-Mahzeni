@@ -2670,9 +2670,15 @@ html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .doll5>.
 html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .dollw>.st5{display:grid!important;grid-template-columns:1fr 1fr;gap:calc(2*var(--q)) calc(16*var(--q));padding:calc(4*var(--q)) 0!important}
 html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .dollw>.st5>:not(.sb5){grid-column:1/-1}
 html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .bag5{grid-template-columns:repeat(auto-fill,minmax(calc(52*var(--q)),1fr))!important}
-html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.tipw{height:100%;box-sizing:border-box}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.tipw{height:0!important;min-height:100%!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box}/* uzun eşya metni kendi içinde kayar, öteki sütunları uzatmaz */
 html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.bagw{position:relative!important}
 html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .bagw .bt5>.cap5{position:absolute!important;right:0;top:calc(3*var(--q));margin:0!important}
+/* İzler (1095) başlık satırının sağında durur: kendi satırını açıp yuvaları ve kahramanı aşağı itmez */
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw{position:relative!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw>.hf95a{position:absolute!important;top:0;right:0;min-height:0!important;height:calc(24*var(--q))!important;padding-block:0!important;z-index:2}
+/* uzun ekranda sütunlar panelin dibine iner; altta boş bant kalmaz */
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody{grid-template-rows:auto minmax(min-content,1fr)!important;align-content:stretch!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw>.doll5{max-height:min(calc(760*var(--q)),calc(100svh - 270px))!important}
 }
 
 /* 1112 · Kare hızı seçimi: iki büyük düğme, tek durum satırı. */
@@ -2686,6 +2692,38 @@ html body #panel#panel #pBody .kareSec1112[aria-pressed="true"] small{color:#f0d
 html body #panel#panel #pBody .kareSec1112:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
 html body #panel#panel #pBody .kare1112 p{margin:10px 2px 0;font-size:14px;line-height:1.45;color:#cdbb9a}
 html body #panel#panel #pBody .kareBek1112{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 2px 0;font-size:14px;color:#cdbb9a}
+
+/* 1115 · Okunurluk: ganimet günlüğü, kesilen adlar, kilit seviyesi, kale etiketleri. Yazı tipi KMCinzel kalır. */
+#labels .gizli1115{visibility:hidden!important}
+@layer km218{
+ /* kalede artık en çok iki yazılı ad var: dinlenme modunda .24'e inip okunmaz olmasın */
+ html:root body.town60.rest994 #labels#labels .lbl.npc:not(.hl126,.pl){opacity:.82!important}
+ /* sağ kenardaki kısa bildirimler: koyu şerit, tam opaklık, en çok iki satır */
+ html:root body #lootlog#lootlog :is(.ll,.ll9):not(.out){opacity:1!important}
+ html:root body #lootlog#lootlog :is(.ll,.ll9){
+  background:#120e0be8!important;color:#f4e6cc!important;
+  font-size:12.5px!important;line-height:1.3!important;
+  white-space:normal!important;max-width:min(340px,42vw)!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
+ }
+ html:root body:is(.mob,.tch68) #lootlog#lootlog :is(.ll,.ll9){font-size:11.5px!important;padding:2px 7px!important}
+ /* yatay telefonda yer tek bildirimlik: yalnız en yeni satır, iki satıra kadar tam boy */
+ @media (min-aspect-ratio:1/1){
+  html:root body:is(.mob,.tch68).hud-mob #lootlog#lootlog{max-height:36px!important;max-width:min(150px,22vw)!important}
+  html:root body:is(.mob,.tch68).hud-mob #lootlog#lootlog>*{flex-shrink:0!important}
+  html:root body:is(.mob,.tch68).hud-mob #lootlog#lootlog>:nth-last-child(n+2){display:none!important}
+ }
+ /* beceri ve seçenek adları tek satıra sığmazsa ikinci satıra iner */
+ html:root body :is(.lds,.skt,.nsl,.aut,.mst,.spn,.wph) b{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;max-width:calc(100% + 6px)!important}
+ /* kilit seviyesi: simgenin dibinde koyu şerit (resmin üstüne çıplak yazı değil) */
+ html:root body #pBody .skt.lk .sf>i{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;padding:1px 0 2px!important;background:#0d0a08e6!important;color:#ffc49a!important;text-align:center}
+}
+/* alçak ekranda çanta özeti iki sütun: son satırlar panelin altında kalmasın */
+@media (min-width:900px) and (max-height:780px){
+ html:root body:not(.mob) #pBody .st5{display:grid!important;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:3px}
+ html:root body:not(.mob) #pBody .st5 .sb5>:nth-child(2){display:none!important}
+}
 
 /* x111 · N18: İngilizce sekme adları daha uzun → masaüstünde sekme satırı taşmak yerine ikinci satıra iner (mobilde kaydırma kalır) */
 body:not(.mob) #panel #pTabs{flex-wrap:wrap!important;row-gap:4px;overflow-x:visible!important;max-width:100%}
@@ -15455,8 +15493,8 @@ window.__el=()=>Object.keys(SMPB64).filter(k=>k.startsWith('el_')).map(k=>k+':'+
 const GORSEL744=(()=>{
  const SURUM={"assets/ArmChair_01.glb":"0cfd323","assets/Barrel_01.glb":"acdd922","assets/Barrel_02.glb":"6d3f17f","assets/Chandelier_01.glb":"49164fc","assets/Chandelier_02.glb":"8fca02b","assets/Chandelier_03.glb":"e288bf0","assets/CheeseBox_01.glb":"abf9022","assets/ClassicConsole_01.glb":"21006d2","assets/ClassicNightstand_01.glb":"dda3743","assets/GothicBed_01.glb":"2c8d77f","assets/GothicCabinet_01.glb":"517127f","assets/GothicCommode_01.glb":"893969e","assets/Lantern_01.glb":"420a4b6","assets/Rockingchair_01.glb":"f2358f6","assets/Shelf_01.glb":"ca94a4a","assets/WoodenChair_01.glb":"7f287ed","assets/WoodenTable_01.glb":"7697016","assets/WoodenTable_02.glb":"b1281ab","assets/WoodenTable_03.glb":"8e4c651","assets/ammo_box.glb":"50140a6","assets/antique_ceramic_vase_01.glb":"6ebf1ab","assets/antique_estoc.glb":"67d7c35","assets/antique_katana_01.glb":"412d6e8","assets/bark_debris_01.glb":"27e4b10","assets/barrel_03.glb":"d5679c5","assets/bench_vice_01.glb":"024cfca","assets/brass_blowtorch.glb":"8c8b37b","assets/brass_candleholders.glb":"5950b7d","assets/brass_diya_lantern.glb":"3f0edd5","assets/brass_vase_01.glb":"db585b6","assets/brass_vase_02.glb":"5d2a776","assets/brass_vase_03.glb":"28dd0e1","assets/brass_vase_04.glb":"cee4425","assets/bull_head.glb":"d41fbc6","assets/caged_hanging_light.glb":"bdca8c0","assets/can_rusted.glb":"a599ede","assets/cannon_01.glb":"09a8c69","assets/cement_bag.glb":"154e497","assets/ceramic_vase_01.glb":"0019693","assets/ceramic_vase_02.glb":"1fde3a6","assets/ceramic_vase_03.glb":"93a637b","assets/ceramic_vase_04.glb":"361565d","assets/coast_rocks_01.glb":"4fbd351","assets/cross_pein_hammer.glb":"f032c5e","assets/crowbar_01.glb":"e7e84a8","assets/dead_quiver_branch_01.glb":"69efe2e","assets/dead_quiver_trunk.glb":"b8638eb","assets/dead_tree_trunk.glb":"18c31da","assets/dead_tree_trunk_02.glb":"236618b","assets/dining_chair_02.glb":"a858c83","assets/dining_table.glb":"b27eb59","assets/drawer_cabinet.glb":"451d739","assets/dry_branches_medium_01.glb":"28c02eb","assets/fancy_picture_frame_01.glb":"d012840","assets/fancy_picture_frame_02.glb":"2bac3bc","assets/fern_02.glb":"cfc7d82","assets/fire_hydrant.glb":"2e7a5cb","assets/fishermans_hat.glb":"bf9343a","assets/folding_wooden_stool.glb":"660cfa1","assets/gate_latch_01.glb":"ae9fa89","assets/gothic_coffee_table.glb":"2eca084","assets/gothic_statue.glb":"f16e745","assets/handsaw_wood.glb":"9f35663","assets/hanging_industrial_lamp.glb":"55a9cf4","assets/hanging_picture_frame_01.glb":"6beb115","assets/hanging_picture_frame_02.glb":"03363ed","assets/hatchet.glb":"30ae610","assets/horse_head.glb":"eb52acf","assets/horse_statue_01.glb":"097eeb6","assets/industrial_caged_sconce.glb":"b25639d","assets/industrial_pipe_lamp.glb":"4f16c23","assets/industrial_wall_lamp.glb":"66fec6c","assets/industrial_wall_sconce.glb":"f139f27","assets/kite_shield.glb":"70c7f71","assets/lantern_chandelier_01.glb":"b18cb12","assets/large_castle_door.glb":"7e34e1f","assets/large_iron_gate.glb":"b5008fc","assets/lion_head.glb":"06deae3","assets/machete.glb":"a2cbe02","assets/marble_bust_01.glb":"5060157","assets/metal_jerrycan.glb":"5b4a4c6","assets/metal_tool_chest.glb":"b63908e","assets/modular_airduct_circular_01.glb":"9998916","assets/modular_industrial_pipes_01.glb":"4049a75","assets/modular_metal_gutter.glb":"68f0a0f","assets/modular_pipes.glb":"a73fd0b","assets/moon_rock_01.glb":"3e4a385","assets/moon_rock_02.glb":"9265a6b","assets/moon_rock_03.glb":"03a4747","assets/moon_rock_04.glb":"cb8dcb0","assets/moon_rock_05.glb":"909c5ab","assets/moss_01.glb":"75b82ac","assets/namaqualand_boulder_02.glb":"5354f6b","assets/namaqualand_boulder_03.glb":"86d792b","assets/namaqualand_boulder_04.glb":"9625d28","assets/namaqualand_boulder_05.glb":"b184ffb","assets/namaqualand_rocks_01.glb":"1b7add7","assets/namaqualand_stones_01.glb":"ed64a9e","assets/nettle_plant.glb":"0b4931d","assets/oil_tin.glb":"30a49e9","assets/old_bed_frame.glb":"6d043fa","assets/old_drill_press.glb":"19cb007","assets/old_gas_mask.glb":"c413bda","assets/old_military_crate.glb":"b0bbdb4","assets/ornate_medieval_dagger.glb":"8db5357","assets/ornate_medieval_mace.glb":"74df949","assets/ornate_mirror_01.glb":"cb3e4f9","assets/ornate_war_hammer.glb":"9f2ea6d","assets/painted_wooden_bench.glb":"d18656e","assets/painted_wooden_cabinet.glb":"fb354f4","assets/painted_wooden_stool.glb":"ce0ce63","assets/picke_dirty_01.glb":"20c5314","assets/pine_roots.glb":"197ec59","assets/pine_sapling_small.glb":"77117a2","assets/planter_pot_clay.glb":"b87d5f4","assets/power_box_01.glb":"a723e28","assets/propane_tank.glb":"ac95883","assets/rock_07.glb":"0330509","assets/rock_09.glb":"4ed1a72","assets/rock_face_01.glb":"1645ca2","assets/rock_moss_set_01.glb":"0020e62","assets/rock_moss_set_02.glb":"3411f33","assets/root_cluster_01.glb":"229a51e","assets/root_cluster_02.glb":"b7542e0","assets/round_wooden_table_01.glb":"7acaf06","assets/rubber_boots.glb":"175d1c0","assets/rusted_hacksaw.glb":"640d56a","assets/rusted_spade_01.glb":"ebe756e","assets/sand_rocks_small_01.glb":"e7a897b","assets/seadogs_compass.glb":"e92ef83","assets/shrub_03.glb":"0fe239d","assets/single_root.glb":"b7219f9","assets/sledgehammer_01.glb":"99df19a","assets/small_oil_can_01.glb":"6300723","assets/spinning_wheel_01.glb":"1f8d452","assets/standing_picture_frame_01.glb":"d3b8305","assets/stone_01.glb":"81bd70c","assets/stone_fire_pit.glb":"f830879","assets/street_lamp_01.glb":"76fd445","assets/street_lamp_02.glb":"a7e83b3","assets/street_rat.glb":"1a1ba22","assets/treasure_chest.glb":"e4f6881","assets/tree_stump_01.glb":"9a098f3","assets/tree_stump_02.glb":"2e84021","assets/utility_box_01.glb":"7c62ce1","assets/vintage_cabinet_01.glb":"37dc59b","assets/vintage_crutches_01.glb":"58ab834","assets/vintage_hand_drill.glb":"52433c0","assets/vintage_oil_lamp.glb":"7dbdbfa","assets/vintage_suitcase.glb":"97f3d25","assets/vintage_wooden_drawer_01.glb":"d0a9634","assets/wall_clock.glb":"88453d2","assets/water_manhole_cover.glb":"ee4f29a","assets/watering_can_metal_01.glb":"71975b0","assets/wicker_basket_01.glb":"3884b32","assets/wicker_basket_02.glb":"d72d1c4","assets/wine_barrel_01.glb":"a78c0c6","assets/wooden_axe.glb":"331d955","assets/wooden_axe_02.glb":"8663454","assets/wooden_axe_03.glb":"21868cb","assets/wooden_barrels_01.glb":"a9f8c15","assets/wooden_bookshelf_worn.glb":"a044c35","assets/wooden_broom.glb":"4723a6c","assets/wooden_bucket_01.glb":"41118cc","assets/wooden_bucket_02.glb":"9fbbf00","assets/wooden_candlestick.glb":"3fc3b44","assets/wooden_crate_01.glb":"e2b65e6","assets/wooden_crate_02.glb":"f922c8c","assets/wooden_display_shelves_01.glb":"f39d103","assets/wooden_hammer_01.glb":"4a6c524","assets/wooden_handle_saber.glb":"089c97f","assets/wooden_ladder.glb":"29a6814","assets/wooden_ladder_02.glb":"42f6f90","assets/wooden_lantern_01.glb":"d754b0a","assets/wooden_military_crate.glb":"1678b30","assets/wooden_picnic_table.glb":"0dd20a9","assets/wooden_stool_01.glb":"339d74d","assets/wooden_stool_02.glb":"1a2f30c","assets/worn_metal_rack.glb":"1bbe7f2","assets/hero/arbalet.glb":"c11766f","assets/hero/avci.glb":"bc92f02","assets/hero/aykirigi.glb":"117820d","assets/hero/bekci.glb":"da68258","assets/hero/bulutcozgusu.glb":"4cb42bf","assets/hero/cadi.glb":"d16b4a2","assets/hero/cadi_yeni.glb":"19626a8","assets/hero/cadi_zirh.glb":"075e676","assets/hero/cirakdemiri.glb":"8304df9","assets/hero/dansci.glb":"8d9d73e","assets/hero/ejder.glb":"e0bc5a5","assets/hero/gecemuhru.glb":"0ffefa8","assets/hero/ilknobet.glb":"64a85a9","assets/hero/iscidemiri.glb":"17952a5","assets/hero/isperdesi.glb":"31c64b6","assets/hero/kapimuhru.glb":"46a1b8d","assets/hero/kecemuhur.glb":"6b3da15","assets/hero/kirikayna.glb":"c7d5489","assets/hero/kiyamet.glb":"793c65f","assets/hero/kizildis.glb":"a65cf39","assets/hero/km20_arbalet_burc.glb":"be2b745","assets/hero/km20_arbalet_civi.glb":"fb635b8","assets/hero/km20_arbalet_kuzgun.glb":"e6a006e","assets/hero/km20_arbalet_ulak.glb":"fa79f88","assets/hero/km20_avci_alabalik.glb":"5dd2e77","assets/hero/km20_avci_guve.glb":"574d5d9","assets/hero/km20_avci_omurga.glb":"0db0b3b","assets/hero/km20_avci_yaban.glb":"027027b","assets/hero/km20_bekci_halka.glb":"a9f2edf","assets/hero/km20_bekci_pul.glb":"78c6ce1","assets/hero/km20_bekci_sefer.glb":"bda6a03","assets/hero/km20_bekci_sirt.glb":"cadc441","assets/hero/km20_cadi_gece.glb":"7b9d7d6","assets/hero/km20_cadi_ruzgar.glb":"db151ff","assets/hero/km20_cadi_sarmal.glb":"c0f71ea","assets/hero/km20_cadi_simsek.glb":"5e9302f","assets/hero/km20_cadi_tufan.glb":"82cf2f9","assets/hero/km20_dansci_girdap.glb":"23bf7c6","assets/hero/km20_dansci_ilmek.glb":"503bcb2","assets/hero/km20_dansci_perde.glb":"34ffcac","assets/hero/km20_dansci_raks.glb":"4b690d4","assets/hero/km20_dansci_tuy.glb":"0102377","assets/hero/km20_rahibe_gecit.glb":"c9b42e6","assets/hero/km20_rahibe_mabet.glb":"e9d9d8f","assets/hero/km20_rahibe_oluk.glb":"b83d446","assets/hero/km20_rahibe_yemin.glb":"c8ecfab","assets/hero/km20_rahip_cenaze.glb":"29bacb2","assets/hero/km20_rahip_kizil.glb":"9c0602a","assets/hero/km20_rahip_sukut.glb":"bcdf837","assets/hero/km20_rahip_yildiz.glb":"e422d4c","assets/hero/km20_sovalye_gun.glb":"339c30f","assets/hero/km20_sovalye_kor.glb":"d957ce4","assets/hero/km20_sovalye_yol.glb":"ff44ae6","assets/hero/korizi.glb":"347e026","assets/hero/kultaci.glb":"2305e76","assets/hero/ocaksancagi.glb":"313238c","assets/hero/patikaderisi.glb":"f3f0dac","assets/hero/provaizi.glb":"d01915c","assets/hero/pul.glb":"285a7af","assets/hero/rahibe.glb":"cb28d3e","assets/hero/rahip.glb":"0527ce9","assets/hero/ruhdugumu.glb":"4354142","assets/hero/sarnic.glb":"c05e85c","assets/hero/sessizpusu.glb":"39b0797","assets/hero/siperkusagi.glb":"3b84f9a","assets/hero/sovalye.glb":"1fe0b0e","assets/hero/sovalye_yeni.glb":"7686137","assets/hero/sovalye_zirh.glb":"cbab8f2","assets/hero/tahkimmuhru.glb":"c1ca470","assets/hero/yildizyarigi.glb":"c7242c5","assets/hero/zirh_doku.webp":"af09444","assets/equip547/category-00.png":"6513a9a","assets/equip547/category-01.png":"a8af487","assets/equip547/gear-detail-00.png":"1da03f0","assets/equip547/gear-model-00.png":"d5ab2bf","assets/equip547/gear-model-01.png":"eeb8e39","assets/equip547/gear-model-02.png":"5d6e6cc","assets/equip547/legacy-00.png":"a0bc321","assets/equip547/legacy-01.png":"a3b19c7","assets/equip547/legacy-02.png":"c7b54a0","assets/equip547/painted-equip-00.png":"e02dc9d","assets/equip547/painted-weapons-01.png":"8ccf1c3","assets/equip547/painterly-400-00.png":"a4d7ef8","assets/equip547/painterly-400-01.png":"6bd03d9","assets/equip547/painterly-400-02.png":"231a98a","assets/equip547/painterly-400-03.png":"9acdf4d","assets/ic12/a.webp":"9befae2","assets/ic12/acc.webp":"364e553","assets/ic12/ban.webp":"54cbf22","assets/ic12/cls.webp":"4d65ca4","assets/ic12/craft.webp":"6406dd2","assets/ic12/cur.webp":"30161c0","assets/ic12/en.webp":"b772126","assets/ic12/gem.webp":"4265f9e","assets/ic12/misc.webp":"8296ed6","assets/ic12/pas.webp":"59f8b12","assets/ic12/poi.webp":"d058d61","assets/ic12/set.webp":"2a88a2c","assets/ic12/sk1.webp":"78dd432","assets/ic12/skd.webp":"7779a64","assets/ic12/skm.webp":"3962c09","assets/ic12/sp.webp":"e022b5c","assets/ic12/st.webp":"d037df9","assets/ic12/u1.webp":"04a97a6","assets/ic12/u2.webp":"ca9c26e","assets/ic12/w.webp":"825deb8","assets/ic12/wp2.webp":"619de28","assets/ui12/bar1.webp":"0245991","assets/ui12/bar2.webp":"8c45b83","assets/ui12/boss_agac.webp":"f49d155","assets/ui12/boss_demir.webp":"e49f42a","assets/ui12/boss_kral.webp":"e65a2ee","assets/ui12/boss_piskopos.webp":"2223e98","assets/ui12/boss_rahibe.webp":"568a85d","assets/ui12/frame.webp":"078c102","assets/ui12/orb2_b.webp":"b334d80","assets/ui12/orb2_r.webp":"e458a73","assets/ui12/orb_b.webp":"d0d4a9b","assets/ui12/orb_r.webp":"92041c0","assets/ui12/slot.webp":"e529810","assets/ui12/slot0.webp":"5c90948","assets/ui12/slot1.webp":"d36650d","assets/ui12/slot2.webp":"42c5046","assets/ui12/slot3.webp":"b81fb42","assets/ui12/slot4.webp":"90ab44c","assets/ui12/tex_clothdark.webp":"ec607ed","assets/ui12/tex_leather.webp":"61a406f","assets/ui12/tex_rune.webp":"542fec9","assets/ui12/tex_wood.webp":"185463a","assets/ui12/worldmap.webp":"2e7f27e","assets/fx13/blood_0.webp":"f2a385a","assets/fx13/blood_1.webp":"687b48d","assets/fx13/blood_2.webp":"ce08b75","assets/fx13/blood_3.webp":"0881ecb","assets/fx13/bolt_0.webp":"92e7885","assets/fx13/bolt_1.webp":"5a81ad6","assets/fx13/bolt_2.webp":"3821483","assets/fx13/dsmoke_0.webp":"6ebf8bc","assets/fx13/dsmoke_1.webp":"3322b4c","assets/fx13/dsmoke_2.webp":"33b123b","assets/fx13/ember_0.webp":"8adfae1","assets/fx13/ember_1.webp":"a1167ea","assets/fx13/ember_2.webp":"e93f099","assets/fx13/frost_0.webp":"0994c50","assets/fx13/frost_1.webp":"866164f","assets/fx13/frost_2.webp":"c08adbd","assets/fx13/poison_0.webp":"eb0e024","assets/fx13/poison_1.webp":"66ff2e4","assets/fx13/rune_0.webp":"0ce9dcc","assets/fx13/rune_1.webp":"9232d2f","assets/fx13/rune_2.webp":"3b9b4ab","assets/fx13/shatter_0.webp":"381d055","assets/fx13/shatter_1.webp":"2c6808c","assets/fx13/smoke_0.webp":"70ae853","assets/fx13/smoke_1.webp":"3e239c9","assets/fx13/smoke_2.webp":"700eb16","assets/tex/bark_brown_02_diff.webp":"cc26ccb","assets/tex/bark_brown_02_nor.webp":"7183fcf","assets/tex/bark_brown_02_rough.webp":"16a2695","assets/tex/brown_leather_diff.webp":"fd6ca32","assets/tex/brown_leather_nor.webp":"e638a3d","assets/tex/brown_leather_rough.webp":"b7dfaeb","assets/tex/brown_mud_leaves_01_diff.webp":"e2b7680","assets/tex/brown_mud_leaves_01_nor.webp":"226ba2b","assets/tex/brown_mud_leaves_01_rough.webp":"cb09042","assets/tex/burned_ground_01_diff.webp":"ee3147a","assets/tex/burned_ground_01_nor.webp":"70b3660","assets/tex/burned_ground_01_rough.webp":"6534192","assets/tex/castle_wall_varriation_diff.webp":"584cda5","assets/tex/castle_wall_varriation_nor.webp":"18270c7","assets/tex/castle_wall_varriation_rough.webp":"c381116","assets/tex/cobblestone_floor_04_diff.webp":"e9758aa","assets/tex/cobblestone_floor_04_nor.webp":"1bbc83a","assets/tex/cobblestone_floor_04_rough.webp":"368164b","assets/tex/dark_rock_diff.webp":"4d2171a","assets/tex/dark_rock_nor.webp":"b7eb592","assets/tex/dark_rock_rough.webp":"eccfe26","assets/tex/dirt_floor_diff.webp":"372a081","assets/tex/dirt_floor_nor.webp":"8d1a5c1","assets/tex/dirt_floor_rough.webp":"9731234","assets/tex/dirty_carpet_diff.webp":"cc038ef","assets/tex/dirty_carpet_nor.webp":"90ca2e0","assets/tex/dirty_carpet_rough.webp":"4fdcc6e","assets/tex/em_caverock_diff.webp":"6a75f52","assets/tex/em_caverock_nor.webp":"5141161","assets/tex/em_caverock_rough.webp":"26146fe","assets/tex/em_cliff_diff.webp":"35f2cac","assets/tex/em_cliff_nor.webp":"480f5a2","assets/tex/em_cliff_rough.webp":"3d0887a","assets/tex/em_crackstone_diff.webp":"29cacef","assets/tex/em_crackstone_nor.webp":"5d40fce","assets/tex/em_crackstone_rough.webp":"0fa0712","assets/tex/em_lavarock_diff.webp":"a770430","assets/tex/em_lavarock_nor.webp":"1822809","assets/tex/em_lavarock_rough.webp":"cb8c700","assets/tex/em_leaves_diff.webp":"a661d44","assets/tex/em_leaves_nor.webp":"136a4e0","assets/tex/em_leaves_rough.webp":"5fac7d7","assets/tex/em_mossflag_diff.webp":"7b6e046","assets/tex/em_mossflag_nor.webp":"bee6613","assets/tex/em_mossflag_rough.webp":"2bc1992","assets/tex/em_ruinbrick_diff.webp":"6581708","assets/tex/em_ruinbrick_nor.webp":"5228eea","assets/tex/em_ruinbrick_rough.webp":"494055c","assets/tex/em_wood_diff.webp":"1885db5","assets/tex/em_wood_nor.webp":"2b7e9f6","assets/tex/em_wood_rough.webp":"b1f5e05","assets/tex/fabric_leather_01_diff.webp":"0c666ba","assets/tex/fabric_leather_01_nor.webp":"1ec9370","assets/tex/fabric_leather_01_rough.webp":"5da32a1","assets/tex/fabric_leather_02_diff.webp":"5b479fd","assets/tex/fabric_leather_02_nor.webp":"cd87cec","assets/tex/fabric_leather_02_rough.webp":"593ab04","assets/tex/forest_ground_04_diff.webp":"35fdfbb","assets/tex/forest_ground_04_nor.webp":"d3314c0","assets/tex/forest_ground_04_rough.webp":"c862384","assets/tex/forest_leaves_02_nor.webp":"342403d","assets/tex/forest_leaves_02_rough.webp":"44da5e0","assets/tex/fx_blood_0_diff.webp":"c535ad1","assets/tex/fx_blood_1_diff.webp":"fbe3e38","assets/tex/fx_bolt_0_diff.webp":"7c4373b","assets/tex/fx_ember_0_diff.webp":"75b4014","assets/tex/fx_frost_0_diff.webp":"575605b","assets/tex/fx_frost_1_diff.webp":"3b71f71","assets/tex/fx_poison_0_diff.webp":"e7216cf","assets/tex/fx_rune_0_diff.webp":"08b7605","assets/tex/fx_smoke_0_diff.webp":"66d9725","assets/tex/fx_water_0_diff.webp":"f2c617c","assets/tex/grass_path_3_diff.webp":"3d2c62e","assets/tex/grass_path_3_nor.webp":"49a399f","assets/tex/grass_path_3_rough.webp":"8816520","assets/tex/hessian_230_diff.webp":"c303088","assets/tex/hessian_230_nor.webp":"825e514","assets/tex/hessian_230_rough.webp":"e8938e3","assets/tex/leafy_grass_diff.webp":"eeb1baa","assets/tex/leafy_grass_nor.webp":"126ccf9","assets/tex/leafy_grass_rough.webp":"7f61616","assets/tex/leather_red_02_nor.webp":"6a84980","assets/tex/leather_red_02_rough.webp":"28072d9","assets/tex/medieval_blocks_05_diff.webp":"77149b1","assets/tex/medieval_blocks_05_nor.webp":"0e885ce","assets/tex/medieval_blocks_05_rough.webp":"337ddc0","assets/tex/medieval_wall_02_diff.webp":"471b94a","assets/tex/medieval_wall_02_nor.webp":"d1c30cb","assets/tex/medieval_wall_02_rough.webp":"dea30c3","assets/tex/medieval_wood_diff.webp":"27b7c34","assets/tex/medieval_wood_nor.webp":"13ac710","assets/tex/medieval_wood_rough.webp":"6fda60b","assets/tex/metal_plate_02_diff.webp":"e91af14","assets/tex/metal_plate_02_nor.webp":"0ec0d6b","assets/tex/metal_plate_02_rough.webp":"47a276c","assets/tex/metal_plate_diff.webp":"ecd0829","assets/tex/metal_plate_nor.webp":"13e52fd","assets/tex/metal_plate_rough.webp":"c02d046","assets/tex/monastery_stone_floor_diff.webp":"3911511","assets/tex/monastery_stone_floor_nor.webp":"26d31b2","assets/tex/monastery_stone_floor_rough.webp":"201ff03","assets/tex/mossy_cobblestone_diff.webp":"6a97ee6","assets/tex/mossy_cobblestone_nor.webp":"173887b","assets/tex/mossy_cobblestone_rough.webp":"6b63129","assets/tex/nc_bone_0_diff.webp":"b8d0f2b","assets/tex/nc_bone_0_nor.webp":"ceb95c5","assets/tex/nc_bone_0_rough.webp":"6d076b4","assets/tex/nc_bone_1_diff.webp":"8bcf90e","assets/tex/nc_bone_1_nor.webp":"e7de9d6","assets/tex/nc_bone_1_rough.webp":"0815cdb","assets/tex/nc_fur_0_diff.webp":"23f5df5","assets/tex/nc_fur_0_nor.webp":"8a0de1b","assets/tex/nc_fur_0_rough.webp":"f597047","assets/tex/nc_fur_1_diff.webp":"56092f5","assets/tex/nc_fur_1_nor.webp":"3c53444","assets/tex/nc_fur_1_rough.webp":"bc1fe32","assets/tex/nc_pale_0_diff.webp":"d0c0e75","assets/tex/nc_pale_0_nor.webp":"939159b","assets/tex/nc_pale_0_rough.webp":"c99c4ae","assets/tex/nc_scale_0_diff.webp":"972a1f2","assets/tex/nc_scale_0_nor.webp":"9c8b70e","assets/tex/nc_scale_0_rough.webp":"c2de213","assets/tex/nc_scale_1_diff.webp":"fc20e4a","assets/tex/nc_scale_1_nor.webp":"17cb382","assets/tex/nc_scale_1_rough.webp":"9000bf7","assets/tex/nc_skin_0_diff.webp":"3c670b3","assets/tex/nc_skin_0_nor.webp":"d3c1412","assets/tex/nc_skin_0_rough.webp":"087fcd9","assets/tex/nc_skin_1_diff.webp":"1e97c8f","assets/tex/nc_skin_1_nor.webp":"f6578e1","assets/tex/nc_skin_1_rough.webp":"0b79a0a","assets/tex/nc_skin_e0_diff.webp":"e3aee91","assets/tex/nc_skin_e0_nor.webp":"f13dc5f","assets/tex/nc_skin_e0_rough.webp":"3e90e84","assets/tex/nc_skin_e1_diff.webp":"13f7a6e","assets/tex/nc_skin_e1_nor.webp":"c7aa1c9","assets/tex/nc_skin_e1_rough.webp":"832f703","assets/tex/nc_skin_e2_diff.webp":"b25cd61","assets/tex/nc_skin_e2_nor.webp":"57c44e2","assets/tex/nc_skin_e2_rough.webp":"ea0c4bb","assets/tex/nc_skin_e3_diff.webp":"b3b0f4c","assets/tex/nc_skin_e3_nor.webp":"43c489a","assets/tex/nc_skin_e3_rough.webp":"334b1a4","assets/tex/nf_ash_0_diff.webp":"9bd2cc5","assets/tex/nf_ash_0_nor.webp":"3ac181d","assets/tex/nf_ash_0_rough.webp":"b2d4e24","assets/tex/nf_clay_0_diff.webp":"49583e0","assets/tex/nf_clay_0_nor.webp":"49429e4","assets/tex/nf_clay_0_rough.webp":"fa6a785","assets/tex/nf_crack_0_diff.webp":"f161840","assets/tex/nf_crack_0_nor.webp":"f4dfb44","assets/tex/nf_crack_0_rough.webp":"d70340b","assets/tex/nf_dirt_0_diff.webp":"6e41bc4","assets/tex/nf_dirt_0_nor.webp":"a026cf4","assets/tex/nf_dirt_0_rough.webp":"2fb4ba1","assets/tex/nf_leaves_0_diff.webp":"e695dd9","assets/tex/nf_leaves_0_nor.webp":"e955c01","assets/tex/nf_leaves_0_rough.webp":"1b4acf7","assets/tex/nf_mosaic_0_diff.webp":"c9db2ea","assets/tex/nf_mosaic_0_nor.webp":"a9810ca","assets/tex/nf_mosaic_0_rough.webp":"2647766","assets/tex/nf_sand_0_diff.webp":"7ac0967","assets/tex/nf_sand_0_nor.webp":"7d2eea6","assets/tex/nf_sand_0_rough.webp":"e69a3b0","assets/tex/nf_slate_0_diff.webp":"4156a47","assets/tex/nf_slate_0_nor.webp":"b11493b","assets/tex/nf_slate_0_rough.webp":"320229b","assets/tex/nf_stonecut_0_diff.webp":"3af22d3","assets/tex/nf_stonecut_0_nor.webp":"8176c21","assets/tex/nf_stonecut_0_rough.webp":"2fccae5","assets/tex/nf_straw_0_diff.webp":"37f9ea9","assets/tex/nf_straw_0_nor.webp":"f73fc33","assets/tex/nf_straw_0_rough.webp":"0cc9ce3","assets/tex/nf_volc_0_diff.webp":"9fd5d44","assets/tex/nf_volc_0_nor.webp":"565d483","assets/tex/nf_volc_0_rough.webp":"a9ad8b7","assets/tex/nf_volc_1_diff.webp":"4a2ec68","assets/tex/nf_volc_1_nor.webp":"2a27643","assets/tex/nf_volc_1_rough.webp":"a5fbbc5","assets/tex/nh_damask_0_diff.webp":"3534714","assets/tex/nh_damask_0_nor.webp":"8c33b9d","assets/tex/nh_damask_0_rough.webp":"f4a3b2e","assets/tex/nh_steel_0_diff.webp":"e128a4c","assets/tex/nh_steel_0_nor.webp":"fcf53a2","assets/tex/nh_steel_0_rough.webp":"9d93337","assets/tex/nh_steel_1_diff.webp":"c11fe58","assets/tex/nh_steel_1_nor.webp":"e6e53bf","assets/tex/nh_steel_1_rough.webp":"c44cd44","assets/tex/nh_wood_0_diff.webp":"f575e51","assets/tex/nh_wood_0_nor.webp":"5742571","assets/tex/nh_wood_0_rough.webp":"3784ad7","assets/tex/nh_wrap_0_diff.webp":"252a1c1","assets/tex/nh_wrap_0_nor.webp":"549cdd5","assets/tex/nh_wrap_0_rough.webp":"cf322e7","assets/tex/ni_chain_0_diff.webp":"4055fee","assets/tex/ni_chain_0_nor.webp":"338a075","assets/tex/ni_chain_0_rough.webp":"003559a","assets/tex/ni_cloth_0_diff.webp":"6c9ee2b","assets/tex/ni_cloth_0_nor.webp":"f31fab3","assets/tex/ni_cloth_0_rough.webp":"ca207e5","assets/tex/ni_cloth_1_diff.webp":"8ba0b27","assets/tex/ni_cloth_1_nor.webp":"6855191","assets/tex/ni_cloth_1_rough.webp":"12e6c6b","assets/tex/ni_hammer_1_diff.webp":"b1080b9","assets/tex/ni_hammer_1_nor.webp":"714092f","assets/tex/ni_hammer_1_rough.webp":"fdbd012","assets/tex/ni_leather_0_diff.webp":"2c676fc","assets/tex/ni_leather_0_nor.webp":"2c1b9cc","assets/tex/ni_leather_0_rough.webp":"4665ce5","assets/tex/ni_leather_1_diff.webp":"211f37b","assets/tex/ni_leather_1_nor.webp":"eaaf577","assets/tex/ni_leather_1_rough.webp":"cd79641","assets/tex/nr_slate_0_diff.webp":"a7d3789","assets/tex/nr_slate_0_nor.webp":"4d50b1d","assets/tex/nr_slate_0_rough.webp":"63d9c9f","assets/tex/nr_wood_0_diff.webp":"8e65240","assets/tex/nr_wood_0_nor.webp":"0f4e5cc","assets/tex/nr_wood_0_rough.webp":"d49565a","assets/tex/nw_brick_0_diff.webp":"2f712ad","assets/tex/nw_brick_0_nor.webp":"61b5819","assets/tex/nw_brick_0_rough.webp":"988c7d8","assets/tex/nw_dbrick_0_diff.webp":"b0f0cf4","assets/tex/nw_dbrick_0_nor.webp":"b4b16f1","assets/tex/nw_dbrick_0_rough.webp":"21aa5b0","assets/tex/nw_stone_1_diff.webp":"4b37391","assets/tex/nw_stone_1_nor.webp":"7163981","assets/tex/nw_stone_1_rough.webp":"59c7f15","assets/tex/old_planks_02_diff.webp":"4ef4f15","assets/tex/old_planks_02_nor.webp":"e9486d5","assets/tex/old_planks_02_rough.webp":"b011497","assets/tex/old_stone_wall_diff.webp":"d13c700","assets/tex/old_stone_wall_nor.webp":"f3eb389","assets/tex/old_stone_wall_rough.webp":"91565ad","assets/tex/portre760.webp":"e77e072","assets/tex/rough_linen_diff.webp":"eafe27e","assets/tex/rough_linen_nor.webp":"7108f7f","assets/tex/rough_linen_rough.webp":"5e49013","assets/tex/rusty_metal_02_diff.webp":"9744c4f","assets/tex/rusty_metal_02_nor.webp":"a1f7c99","assets/tex/rusty_metal_02_rough.webp":"3af2fce","assets/tex/rusty_metal_04_diff.webp":"6ab34d4","assets/tex/rusty_metal_04_nor.webp":"a0db208","assets/tex/rusty_metal_04_rough.webp":"fd19c92","assets/tex/rusty_metal_diff.webp":"4ab5f8d","assets/tex/rusty_metal_nor.webp":"27f2703","assets/tex/rusty_metal_rough.webp":"5781ae9","assets/tex/sx_castle_wall_1_diff.webp":"2b15f57","assets/tex/sx_castle_wall_1_nor.webp":"f5f9c17","assets/tex/sx_castle_wall_1_rough.webp":"c4f2dcf","assets/tex/sx_cave_0_diff.webp":"ba1a6b0","assets/tex/sx_cave_0_nor.webp":"4610848","assets/tex/sx_cave_0_rough.webp":"7711c10","assets/tex/sx_rock_face_0_diff.webp":"a2944c3","assets/tex/sx_rock_face_0_nor.webp":"75d155f","assets/tex/sx_rock_face_0_rough.webp":"7530ea9","assets/tex/tw_brick_diff.webp":"c74d82a","assets/tex/tw_brick_nor.webp":"e330fd0","assets/tex/tw_brick_rough.webp":"84fc54e","assets/tex/tw_cobble_diff.webp":"ed9946f","assets/tex/tw_cobble_nor.webp":"6f8d628","assets/tex/tw_cobble_rough.webp":"1cdaf24","assets/tex/tw_flag_0_diff.webp":"303a651","assets/tex/tw_flag_0_nor.webp":"c99bcc4","assets/tex/tw_flag_0_rough.webp":"b50c6c0","assets/tex/tw_flag_1_diff.webp":"5494e42","assets/tex/tw_flag_1_nor.webp":"ae55677","assets/tex/tw_flag_1_rough.webp":"1ef8882","assets/tex/velour_velvet_diff.webp":"fec25ab","assets/tex/velour_velvet_nor.webp":"6204052","assets/tex/velour_velvet_rough.webp":"75f77d5","assets/tex/wool_boucle_diff.webp":"d75685f","assets/tex/wool_boucle_nor.webp":"240abbd","assets/tex/wool_boucle_rough.webp":"7d3ef88","assets/baski1090/boss_agac.webp":"8fc3f6c","assets/baski1090/boss_demir.webp":"1bd29a8","assets/baski1090/boss_kral.webp":"2221479","assets/baski1090/boss_piskopos.webp":"e5f5f5b","assets/baski1090/boss_rahibe.webp":"cb33801","assets/baski1090/dusman.webp":"dde02b4","assets/baski1090/eq-category-00.webp":"a144dfe","assets/baski1090/eq-category-01.webp":"4e91353","assets/baski1090/eq-gear-detail-00.webp":"680484b","assets/baski1090/eq-gear-model-00.webp":"4a14143","assets/baski1090/eq-gear-model-01.webp":"12acde5","assets/baski1090/eq-gear-model-02.webp":"58db2d0","assets/baski1090/eq-legacy-00.webp":"2fddc8c","assets/baski1090/eq-legacy-01.webp":"79ae6ff","assets/baski1090/eq-legacy-02.webp":"360c131","assets/baski1090/eq-painted-equip-00.webp":"9e2a512","assets/baski1090/eq-painted-weapons-01.webp":"9c13368","assets/baski1090/eq-painterly-400-00.webp":"0e7b54d","assets/baski1090/eq-painterly-400-01.webp":"b94d569","assets/baski1090/eq-painterly-400-02.webp":"1e9c116","assets/baski1090/eq-painterly-400-03.webp":"39260d9","assets/baski1090/ic12-a.webp":"4302904","assets/baski1090/ic12-acc.webp":"6493be9","assets/baski1090/ic12-ban.webp":"1a17f7a","assets/baski1090/ic12-cls.webp":"5deb3cf","assets/baski1090/ic12-craft.webp":"9f9f05b","assets/baski1090/ic12-cur.webp":"bb00b35","assets/baski1090/ic12-gem.webp":"0d84057","assets/baski1090/ic12-misc.webp":"2229152","assets/baski1090/ic12-pas.webp":"e0a1634","assets/baski1090/ic12-poi.webp":"ad73db9","assets/baski1090/ic12-set.webp":"85a63a0","assets/baski1090/ic12-sk1.webp":"a94c51a","assets/baski1090/ic12-skd.webp":"9a6abcc","assets/baski1090/ic12-skm.webp":"7684518","assets/baski1090/ic12-sp.webp":"6f8b5b0","assets/baski1090/ic12-st.webp":"3b64d2c","assets/baski1090/ic12-u1.webp":"9b6c6fb","assets/baski1090/ic12-u2.webp":"23c67ae","assets/baski1090/ic12-w.webp":"d27b29b","assets/baski1090/ic12-wp2.webp":"e296cba","assets/baski1090/kart-g-01.webp":"d285dab","assets/baski1090/kart-g-02.webp":"b190170","assets/baski1090/kart-g-03.webp":"bd10ea6","assets/baski1090/kart-g-05.webp":"4304dff","assets/baski1090/kart-g-06.webp":"2ba669a","assets/baski1090/kart-g-07.webp":"c8711e6","assets/baski1090/kart-g-08.webp":"557e2a1","assets/baski1090/kart-g-09.webp":"b48188e","assets/baski1090/kart-muhur-01.webp":"013d3df","assets/baski1090/kart-muhur-02.webp":"b35d600","assets/baski1090/kart-muhur-03.webp":"c3451a5","assets/baski1090/kart-muhur-04.webp":"a4f38fc","assets/baski1090/kart-muhur-05.webp":"3017004","assets/baski1090/kart-muhur-06.webp":"4bf9278","assets/baski1090/kart-muhur-07.webp":"6a17f7b","assets/baski1090/kart-muhur-08.webp":"4b8ae2d","assets/baski1090/kart-muhur-09.webp":"0b04fef","assets/baski1090/worldmap.webp":"1f3c6f4"},ARA=[1500,4000,9000,20000,45000];
  const isler=new Map(),sayfalar=[],adres=new Map();
- /* 1090 · ağaç baskı: boyalı ikon sayfası yerine aynı ölçülerdeki baskısı açılır (tools/agac_baski.py). Tek geçiş yeri burası. Kapatma: ?c1090=0 */
- const BASKI=typeof location==='undefined'||!/[?&]c1090=0/.test(location.search);
+ /* 1090 · ağaç baskı: boyalı ikon sayfası yerine aynı ölçülerdeki baskısı açılır (tools/agac_baski.py). Tek geçiş yeri burası. Kapatma: ?c1090evrak=0 */
+ const BASKI=typeof location==='undefined'||!/[?&]c1090evrak=0(?:&|$)/.test(location.search);
  const baski=u=>{if(!BASKI)return u;const m=/^assets\/(ic12|equip547|ui12|artbook)\/([\w-]+)\.(?:webp|png)$/.exec(u);if(!m)return u;
   const v='assets/baski1090/'+(m[1]==='ic12'?'ic12-':m[1]==='equip547'?'eq-':m[1]==='artbook'?'kart-':'')+m[2]+'.webp';return Object.hasOwn(SURUM,v)?v:u;};
  const yol=u=>{u=baski(u);return u.includes('?')||!Object.hasOwn(SURUM,u)?u:u+'?v='+SURUM[u];};
@@ -39698,6 +39736,8 @@ function rehMark96(){
  if(e._x96!==mx||e._y96!==my){e._x96=mx;e._y96=my;e.style.transform='translate3d('+mx+'px,'+my+'px,0)';}
  if(e._a96!==a){e._a96=a;e.style.setProperty('--aim96',a+'deg');}
  e.classList.toggle('edge',edge);
+ /* hedefin kendi etiketi ekrandaysa adı ikinci kez yazma */
+ if(!edge&&!waypoint&&hedefEtiketi1115(g)){e.hidden=true;return;}
  const name=e.lastElementChild;const label=waypoint?L96('Bu yönden','This way'):g.name;if(name.textContent!==label)name.textContent=label;
  e.hidden=false;
 }
@@ -42678,8 +42718,8 @@ function guard126(){if(typeof MODE==='undefined'||MODE!=='play'||!P||!Z||documen
   if(on!==ll.classList.contains('mv126'))ll.classList.toggle('mv126',on);if(top&&top!==C126.lg){C126.lg=top;ll.style.setProperty('--llt126',top);}}
  /* dünya etiketleri: çakışan çiftte uzaktakini soldur; etkileşim nesnesinin etiketini vurgula */
  const L=labelBoxes162(Z,P,D);
- const dim=new Set();for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3)){const pi=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[i][0].t||''),pj=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[j][0].t||'');/* gece testi: kişi adı (ikonsuz) istasyon etiketine yenilmesin */dim.add(pi!==pj?(pi?L[j][1]:L[i][1]):(L[i][3]>L[j][3]?L[i][1]:L[j][1]));}
- for(const e of C126.dim)if(!dim.has(e))e.classList.remove('dim126');for(const e of dim)if(!C126.dim.has(e))e.classList.add('dim126');C126.dim=dim;
+ const dim=new Set();if(Z===TOWN)kaleEtiket1115(L,dim);else for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3)){const pi=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[i][0].t||''),pj=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[j][0].t||'');/* gece testi: kişi adı (ikonsuz) istasyon etiketine yenilmesin */dim.add(pi!==pj?(pi?L[j][1]:L[i][1]):(L[i][3]>L[j][3]?L[i][1]:L[j][1]));}
+ for(const e of C126.dim)if(!dim.has(e))e.classList.remove('dim126','gizli1115');for(const e of dim)if(!C126.dim.has(e))e.classList.add(Z===TOWN?'gizli1115':'dim126');C126.dim=dim;
  let hl=null;try{const it=nearestInter();if(it&&rc126(D.getElementById('ctx'))){for(const x of L)if(Math.hypot(x[0].x-it.x,x[0].z-it.z)<.7){hl=x[1];break;}}}catch(e){self.KH&&KH(e)}
  if(hl!==C126.hl){if(C126.hl)C126.hl.classList.remove('hl126');if(hl)hl.classList.add('hl126');C126.hl=hl;}
  /* günlük hedef kartı: mobilde katlı başlar */const g=D.getElementById('gl14');if(g&&mob&&!g.dataset.k126){g.dataset.k126='1';g.classList.add('kat126');const h=g.querySelector('h4');if(h)h.addEventListener('click',ev=>{if(ev.target.closest('button'))return;g.classList.toggle('kat126');});}
@@ -44662,7 +44702,7 @@ if(typeof EN12D!=='undefined'){const U161={
 /* Şehir ve zindan adları için 126'nın mevcut 300 ms ölçüm turunu kullan.
    Görünmez etiketin de kutusu ölçülebilir; kadraj değiştiğinde yeniden açılır. */
 const hudZones162=['plate','mmw','info','ml17','bMenu26','ctx','hgm','f0','f1',
- 'oH','oM','s0','s1','s2','s3','s4','sR','sT','tut25','gl14','xqt'];
+ 'oH','oM','s0','s1','s2','s3','s4','sR','sT','tut25','gl14','xqt','reh96'];
 function labelBoxes162(zone,player,doc){
  const labels=[],blocked=[],hide=[];
  if(!zone.labels||!zone.labels.length)return labels;
@@ -101876,9 +101916,9 @@ const VIT1089=(()=>{
 
 /* 1090 · Lonca evrakı ve baskı defteri (sunum_1083, 3. ve 5. madde · Emre 24 Ara: "lan hepsini yap bitir").
    Panel başlığına form adı ve sicil no, ölümde üstü çizilen ad, canavar defterinde oyundaki modelden baskı.
-   Resim eşlemesi 01d_gorsel744.js'te, görünüş css/1090_evrak.css'te. Kare başı iş yok. Kapatma: ?c1090=0 (resimler ve ekler) */
+   Resim eşlemesi 01d_gorsel744.js'te, görünüş css/1090_evrak.css'te. Kare başı iş yok. Kapatma: ?c1090evrak=0 (resimler ve ekler) */
 const DEFTER1090=(()=>{
- const AK=!/[?&]c1090=0/.test(location.search),SIRA=['zombie','fiend','caster','brute','archer','drowned','wraith','golem','hound','imp','shade','ghoul','bomber','charger','wolf','treant','necro','cultist','gravedog','knight','crawler','siren','leech','eel','dryad','stag','spore','huntress','smelter','slag','forgeghost','magmaw','inquis','gargoyle','flagell','choir','angel','v_zombie','v_fiend','v_caster','v_brute','v_archer','v_drowned','v_wraith','v_golem','v_hound','v_imp','v_shade','v_ghoul','v_bomber','v_charger','v_wolf','v_treant','v_necro','v_cultist','v_gravedog','v_knight','v_crawler','v_siren','v_leech','v_eel','v_dryad','v_stag','v_spore','v_huntress','v_smelter','v_slag','v_forgeghost','v_magmaw','v_inquis','v_gargoyle','v_flagell','v_choir','v_angel','kulsutun','goblin','mimic','ghoul12','bloat12','serpent12','glass12','helmskel12','lavahound12','horned12','bonebeast12','shadowolf12','rustknight12','plague12','whiteroot12','vortex12','chained12','wingarg12','frostlich12','reaper12','arbalist12','bellpriest12','bloodweave12','kemik_kamburu','ayna_yavrusu','ters_omur','kul_muhafizi','mezar_kandili','muhurcam','kulucka716','yumurta716','yavru716','ayna716','cilaci716','kirik716','dikici716','yamali716','kol716'],SUT=12;
+ const AK=!/[?&]c1090evrak=0(?:&|$)/.test(location.search),SIRA=['zombie','fiend','caster','brute','archer','drowned','wraith','golem','hound','imp','shade','ghoul','bomber','charger','wolf','treant','necro','cultist','gravedog','knight','crawler','siren','leech','eel','dryad','stag','spore','huntress','smelter','slag','forgeghost','magmaw','inquis','gargoyle','flagell','choir','angel','v_zombie','v_fiend','v_caster','v_brute','v_archer','v_drowned','v_wraith','v_golem','v_hound','v_imp','v_shade','v_ghoul','v_bomber','v_charger','v_wolf','v_treant','v_necro','v_cultist','v_gravedog','v_knight','v_crawler','v_siren','v_leech','v_eel','v_dryad','v_stag','v_spore','v_huntress','v_smelter','v_slag','v_forgeghost','v_magmaw','v_inquis','v_gargoyle','v_flagell','v_choir','v_angel','kulsutun','goblin','mimic','ghoul12','bloat12','serpent12','glass12','helmskel12','lavahound12','horned12','bonebeast12','shadowolf12','rustknight12','plague12','whiteroot12','vortex12','chained12','wingarg12','frostlich12','reaper12','arbalist12','bellpriest12','bloodweave12','kemik_kamburu','ayna_yavrusu','ters_omur','kul_muhafizi','mezar_kandili','muhurcam','kulucka716','yumurta716','yavru716','ayna716','cilaci716','kirik716','dikici716','yamali716','kol716'],SUT=12;
  return{AK,SIRA,css(k){const i=SIRA.indexOf(k);if(!AK||i<0)return'';const R=Math.ceil(SIRA.length/SUT),c=i%SUT,r=Math.floor(i/SUT);
   return`background-image:url(${GORSEL744.yol('assets/baski1090/dusman.webp')});background-size:${SUT*100}% ${R*100}%;background-position:${c/(SUT-1)*100}% ${R>1?r/(R-1)*100:0}%;background-repeat:no-repeat`;}};})();
 if(DEFTER1090.AK){
@@ -102259,8 +102299,8 @@ function kasaba1090(){return typeof Z!=='undefined'&&Z===TOWN;}
 
 /* 1091 · Kuyu anıt (sunum_1083, 6. madde). Dünyayı temsil eden tek nesne elle kurulur: well21 (kale21) taşlarını buradan alır.
    Blok blok yazılmış bir dizilim: hiçbir taş ötekinin aynısı değil, rastgelelik yok. Birleşik kale ağına girer, ek çizim çağrısı yok.
-   İşlevler yukarı taşınan bildirimlerdir (kasaba bu modülden önce kurulur); modül seviyesinde sabit kullanma. Kapatma: ?c1091=0 */
-function acik1091(){return !/[?&]c1091=0/.test(location.search);}
+   İşlevler yukarı taşınan bildirimlerdir (kasaba bu modülden önce kurulur); modül seviyesinde sabit kullanma. Kapatma: ?c1091anit=0 */
+function acik1091(){return !/[?&]c1091anit=0(?:&|$)/.test(location.search);}
 /* yontma taş: köşeleri kırık, yüzü hafif şiş kutu. t: tohum, k: kırık payı, dik: uzun kenarı düşey */
 function tas1091(t,k,dik){let g=new THREE.BoxGeometry(1,1,1,3,2,2);const p=g.attributes.position,h=(x,y,z)=>{const v=Math.sin(x*91.7+y*47.3+z*133.1+t*17.17)*43758.5;return v-Math.floor(v);};
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const X=Math.round(x*6),Y=Math.round(y*4),Z=Math.round(z*4),ku=(Math.abs(x)>.49)+(Math.abs(y)>.49)+(Math.abs(z)>.49);
@@ -102692,11 +102732,11 @@ const MASA1092=(()=>{
    Dün inen dönmedi: halatçı Solveig. Yolu kırmızı düğümlerle işaretli. Düğümlerin anlamı yalnız 1. kattaki cetveli okuyana söylenir.
      1  tek düğüm, cetvel   2  iki düğüm, kesik ip → Njal seni yukarı çeker   kale  Aldrek'in kancası → kuyu   3  ateşi ılık kamp, "Fazla"   4  yarım düğüm
      5  Solveig ve karar: ipi kes (o döner; Fazlalar aşağıda kalır ve bazen peşine düşer) ya da bırak (o kalır; her katta bir düğümün altına erzak koyar)
-   Kasaba dedikodusundaki "fazla çıkanlar" (74_rv_c) aynı iptir. Yalnız yeni karakter, tek kişi. Seslendirme yok. Kayıt: P.ip1093. Kapatma: ?c1093=0 */
+   Kasaba dedikodusundaki "fazla çıkanlar" (74_rv_c) aynı iptir. Yalnız yeni karakter, tek kişi. Seslendirme yok. Kayıt: P.ip1093. Kapatma: ?c1093ip=0 */
 /* ilk gece kapanana kadar yan sistemler (hedef kartı, kasa, ödüllü av, sunak) bekler */
 function ilkGece1093(){try{return IPL1093.AK&&!!P&&!!P.ip1093&&!P.ip1093.son&&(P.maxFloor||1)<=5&&!NET.on;}catch(e){return false;}}
 const IPL1093=(()=>{
- const T=(a,b)=>T16(a,b),AK=!/[?&]c1093=0/.test(location.search);PERSIST.push('ip1093');
+ const T=(a,b)=>T16(a,b),AK=!/[?&]c1093ip=0(?:&|$)/.test(location.search);PERSIST.push('ip1093');
  const N={i:T('Kırmızı ip','Red rope'),s:T('Halatçı Solveig','Solveig the Roper'),j:T('Kafesçi Njal','Njal the Cage-man'),a:T('Demirci Aldrek','Aldrek the Smith'),f:T('Fazla','One Too Many')},
   RK={i:'#d9806a',s:'#e8b8a0',j:'#c9b48a',a:'#ffb060',f:'#a9b6ae'};
  const R0=()=>P&&P.ip1093,tek=()=>!NET.on&&!guestNet();
@@ -102782,7 +102822,7 @@ const IPL1093=(()=>{
   if(s.k==='birak'){const L=(z.rooms||[]).filter(r=>r!==z.exitRoom&&Math.hypot(r.cx-z.start.x,r.cy-z.start.z)>10),r=L.length&&pick(L),p=r&&randIn(z,r);if(!p)return;const g=koy(z,p.x,p.z,dugumL().concat([[RG.box,.05,.17,.6,.6,.34,.42,0x7a6040]]),0,dugumI(1).concat([[RG.box,.05,.355,.6,.64,.04,.09,0xb8341e],[RG.box,.05,.355,.6,.09,.045,.46,0xb8341e]]));
    okuma(z,p.x,p.z,T('Solveig’in erzağı','Solveig’s supplies'),()=>{P.fl[0]=Math.min((ST.flMax&&ST.flMax[0])||Math.max(3,P.fl[0]),P.fl[0]+1);P.hot=Math.max(P.hot||0,3);P.hotA=ST.maxHp*.35/3;dropGold(Math.round(25*(1+P.lvl*.3)),p.x+1,p.z);g.children[0].scale.setScalar(.96);msg(`<b style="color:${RK.s}">${N.s}</b> · ${T('can ve bir yudum iksir','health and a sip of potion')}`);});}}
  /* denge (oto.py): 3–6. katlarda şövalye kat başına 1,9 can havuzu, cadı 0,5 hasar yiyordu; çoğu dibine girene kadar aldığı ok ve alan hasarı.
-    1. bölgede şövalye bütün düşman hasarını %18 az alır, 10–15. katlar arasında sıfıra iner. Kapatma: ?c1093=0 */
+    1. bölgede şövalye bütün düşman hasarını %18 az alır, 10–15. katlar arasında sıfıra iner. Kapatma: ?c1093ip=0 */
  ON.add('hurt',(d,src)=>AK&&P&&P.cls==='sovalye'&&Z&&Z.kind==='dungeon'&&(Z.act||0)===0&&Z.floor<15&&src?d*(1-.18*Math.min(1,(15-Z.floor)/5)):undefined,40,'denge1093');
  ON.add('kill',e=>{if(e&&e.fazla93)dropGold(Math.round(90*(1+P.lvl*.35)),e.x,e.z);},0,'ip1093');
  ON.add('floor',()=>{const z=Z;try{
@@ -106349,7 +106389,7 @@ const KALITE1112=(()=>{
  /* [etki kademesi (FGOV.lv), yerel çözünürlüğün payı] ve ekran kartına göreli maliyeti */
  const M=[[0,1],[0,.87],[0,.76],[1,.87],[1,.76],[1,.67],[2,.67],[2,.58],[3,.58],[3,.5],[4,.43],[5,.36]],FX=[1,.8,.62,.5,.46,.42];
  const W=M.map(b=>FX[b[0]]*(.18+.82*b[1]*b[1])),SON=M.length-1,KAT={low:.68,mid:1,high:1.5},SIRA=['low','mid','high'];
- const S={i:0,y:0,kotu:0,iyi:0,tut:0,cik:0,bek:8000,dn:null,kare:0,son:0,agir:0,n:0,top:0,gec:0,ct:0,cpu:0,gpu:0,ort:0,fps:0,z:0,dusuk:0,sag:0,m:0,c:0,sure:0,log:[],q:null,ex:undefined,acik:0,bos:0};
+ const S={i:0,y:0,kotu:0,iyi:0,tut:0,cik:0,bek:8000,dn:null,kare:0,son:0,agir:0,n:0,top:0,gec:0,ct:0,cpu:0,gpu:0,gpuAt:-1,gpuI:-1,gpuLv:-1,qAt:-1,qI:-1,qLv:-1,ort:0,fps:0,z:0,dusuk:0,sag:0,m:0,c:0,sure:0,log:[],q:null,ex:undefined,acik:0,bos:0};
  const D=KARE03.d,hedef=()=>SET.fps===30?30:60,H=()=>1000/(FGOV.hz||60);
  /* --- çözünürlük: yerel yoğunluk, bellek için bir tavan, basamağın payı. Yoğunluğu düşük ekranda pay yumuşar: orada her piksel görünür --- */
  function oran(i){const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight),d=devicePixelRatio||1;
@@ -106358,7 +106398,7 @@ const KALITE1112=(()=>{
  /* --- uygulama: tuval yalnız gerçekten değişince yeniden kurulur; birleştirici hiç sökülmez, sahne yeniden derlenmez --- */
  const olcu=new THREE.Vector2();
  function uygula(){try{
-  const lv=Math.max(M[S.i][0],S.y),pr=oran();FGOV.lv=lv;FGOV.base=pr;
+  S.y=Math.min(FX.length-1,Math.max(0,S.y));const lv=Math.max(M[S.i][0],S.y),pr=oran();FGOV.lv=lv;FGOV.base=pr;
   if(FGOV.comp&&!composer)composer=FGOV.comp;FGOV.comp=null;
   if(typeof TX12!=='undefined'&&TX12.qb!=null)TX12.q.value=Math.min(TX12.qb,[1,1,.5,0,0,0][lv]);
   if(typeof FX13!=='undefined'){if(FX13.max0==null)FX13.max0=FX13.max;FX13.max=lv>=3?Math.min(FX13.max0,35):FX13.max0;}
@@ -106377,14 +106417,23 @@ const KALITE1112=(()=>{
  const hizSec=(ekran,t)=>{let r=t;for(let k=1;k<=16;k++){const h=ekran/k;if(h<t*.985)break;if(h<=t*1.4)r=h;}return Math.round(r*10)/10;};
  /* --- karar: saf işlev (testi tools/tests/kalite1112.cjs). o: now,H,a ort. kare,g geciken pay,c işlemci ms,k kart ms (0 = okunamıyor),tk kart altı ölçümden tahmini kart ms,sakin --- */
  function karar(s,o){
-  const{now,H,a,g,c,k}=o,kk=k>0?k:o.tk||0;if(now<s.tut)return 0;
+  const{now,H,a,g,c,k}=o,kk=k>0?k:o.tk||0;
+  if(s.y>FX.length-1){s.y=FX.length-1;return 1;}
+  if(now<s.tut)return 0;
+  /* CPU yükünü bir basamak kıs: kare/işlemci kazancı yoksa geri al, gereksiz efekt kaybını kalıcılaştırma. */
+  if(s.yD){const d=s.yD;s.yD=null;
+   if(d.i===s.i&&s.y===d.y+1&&!(k>H*.75)){
+    if(a>=d.a*.95&&c>=d.c*.95&&g>=d.g-.10){s.y=d.once;s.yBosa=(s.yBosa|0)+1;s.yBek=now+Math.min(300000,30000*Math.pow(4,s.yBosa-1));s.tut=now+1500;return 1;}
+    s.yBosa=0;s.yBek=0;
+   }}
   if(a>H*1.07||g>.14||k>H*.94&&g>.05){
    s.iyi=0;if(++s.kotu<(a>H*1.35?1:2))return 0;s.kotu=0;
    if(s.cik&&now-s.cik<20000){s.bek=Math.min(300000,s.bek*3);s.cik=0;s.on=null;}
    if(!o.sakin&&!s.on)s.on=[s.i,s.y];/* dövüşten önceki yer: bitince tek adımda dönülür */
    const isl=c>H*.8&&!(k>H*.75);
    if(!isl&&k>0&&k<H*.62)return 0;/* kart da işlemci de boş: sebep görüntü değil */
-   if(isl||s.i>=SON){if(s.y>=5)return 0;s.y=Math.max(s.y,M[s.i][0])+1;s.tut=now+2500;return 1;}
+   if(isl||s.i>=SON){const y=Math.max(s.y,M[s.i][0]);if(y>=FX.length-1||isl&&now<(s.yBek||0))return 0;
+    if(isl)s.yD={i:s.i,y,once:s.y,a,c,g};s.y=y+1;s.tut=now+2500;return 1;}
    if(!(k>0)){/* kart süresi okunamıyor (Safari, Firefox): üç iniş işe yaramadıysa geri al */
     if(!s.dn||now-s.dn.t>12000)s.dn={a,i:s.i,n:0,t:now};else if(++s.dn.n>=3&&a>s.dn.a*.95){s.i=s.dn.i;s.dn=null;s.bosa=(s.bosa|0)+1;s.tut=now+Math.min(900000,30000*Math.pow(4,s.bosa-1));return 1;}}
    const pay=H*.76/(k>0?Math.max(k,Math.min(a,H*2)*.5):a),en=Math.min(SON,s.i+(k>0?4:2));let j=s.i+1;while(j<en&&W[j]/W[s.i]>pay)j++;
@@ -106426,15 +106475,24 @@ const KALITE1112=(()=>{
    if(tah(S.i)>B){alt=S.i;if(S.i>=SON)break;let j=S.i+1;while(j<SON&&tah(j)>B)j++;await dene(j);if(tah(j)<=B)break;}
    else{let j=0;while(j<S.i&&(j<=alt||tah(j)>B*.88))j++;if(j>=S.i)break;const eski=S.i;await dene(j);if(tah(j)>B){await dene(eski);break;}}}
   S.sure=Math.round(performance.now()-t0);sifir(performance.now()+2500);kademeYaz();}
- function sifir(tut){S.kotu=S.iyi=S.n=S.top=S.gec=S.ct=S.dusuk=S.sag=0;S.dn=null;S.cik=0;S.bek=8000;S.bosa=0;S.on=null;S.gpu=0;S.tut=tut||0;FGOV.ema=H();S.son=0;}
+ function sifir(tut){S.kotu=S.iyi=S.n=S.top=S.gec=S.ct=S.dusuk=S.sag=0;S.dn=null;S.cik=0;S.bek=8000;S.bosa=0;S.on=null;S.yD=null;S.yBosa=S.yBek=0;gpuSil();S.qAt=-1;S.tut=tut||0;FGOV.ema=H();S.son=0;}
  /* --- kart süresi: altı karede bir, sonucu beklemeden. Başka ölçüm sürüyorsa karışmaz --- */
- function sorBas(){const gl=renderer.getContext();if(gl.isContextLost())return false;if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){self.KH&&KH(e)}}
-  const x=S.ex;if(!x)return false;
-  if(S.q){if(!gl.getQueryParameter(S.q,gl.QUERY_RESULT_AVAILABLE)){if(++S.bos>120){gl.deleteQuery(S.q);S.q=null;S.ex=null;S.gpu=0;}return false;}
-   const v=gl.getQueryParameter(S.q,gl.QUERY_RESULT)/1e6,d=gl.getParameter(x.GPU_DISJOINT_EXT);gl.deleteQuery(S.q);S.q=null;if(!d&&v>.05&&v<400)S.gpu=S.gpu?S.gpu+(v-S.gpu)*.3:v;}
+ /* Son ölçüm en çok 1,5 saniye yaşar; eski kalite/bağlamdaki sorgu yeni kademeyi düşüremez. */
+ const GPU_TAZE=1500;
+ const etki=s=>Math.max(M[s.i][0],s.y);
+ const gpuTaze=(s,now)=>s.gpu>0&&s.gpuAt>=0&&now>=s.gpuAt&&now-s.gpuAt<=GPU_TAZE&&s.gpuI===s.i&&s.gpuLv===etki(s)?s.gpu:0;
+ function gpuSil(){S.gpu=0;S.gpuAt=-1;S.gpuI=S.gpuLv=-1;AKICI706.S.gpu=0;}
+ function sorBas(){const gl=renderer.getContext();if(gl.isContextLost()){gpuSil();return false;}if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){self.KH&&KH(e)}}
+  const x=S.ex;if(!x){if(S.gpu||S.gpuAt>=0||AKICI706.S.gpu)gpuSil();return false;}
+  const now=performance.now();if((S.gpu||S.gpuAt>=0||AKICI706.S.gpu)&&!gpuTaze(S,now))gpuSil();
+  if(S.q){if(!gl.getQueryParameter(S.q,gl.QUERY_RESULT_AVAILABLE)){if(++S.bos>120){gl.deleteQuery(S.q);S.q=null;S.ex=null;gpuSil();}return false;}
+   const v=gl.getQueryParameter(S.q,gl.QUERY_RESULT)/1e6,d=gl.getParameter(x.GPU_DISJOINT_EXT);gl.deleteQuery(S.q);S.q=null;
+   if(!d&&v>.05&&v<400&&S.qAt>=0&&now>=S.qAt&&now-S.qAt<=GPU_TAZE&&S.qI===S.i&&S.qLv===etki(S)){
+    S.gpu=S.gpu?S.gpu+(v-S.gpu)*.3:v;S.gpuAt=S.qAt;S.gpuI=S.i;S.gpuLv=etki(S);
+   }else gpuSil();}
   if(S.kare%6||gl.getQuery(x.TIME_ELAPSED_EXT,gl.CURRENT_QUERY))return false;
-  S.q=gl.createQuery();S.bos=0;gl.beginQuery(x.TIME_ELAPSED_EXT,S.q);return true;}
- const temiz=()=>{S.q=null;S.ex=undefined;S.gpu=0;};renderer.domElement.addEventListener('webglcontextlost',temiz);renderer.domElement.addEventListener('webglcontextrestored',temiz);
+  S.q=gl.createQuery();S.bos=0;S.qAt=now;S.qI=S.i;S.qLv=etki(S);gl.beginQuery(x.TIME_ELAPSED_EXT,S.q);return true;}
+ const temiz=()=>{S.q=null;S.ex=undefined;S.bos=0;S.qAt=-1;gpuSil();};renderer.domElement.addEventListener('webglcontextlost',temiz);renderer.domElement.addEventListener('webglcontextrestored',temiz);
  {const _r=render;render=function(){S.kare++;AKICI706.S.ex=null;const a=sorBas();try{return _r.apply(this,arguments);}finally{if(a)try{const gl=renderer.getContext();if(!gl.isContextLost())gl.endQuery(S.ex.TIME_ELAPSED_EXT);}catch(e){self.KH&&KH(e)}}};}
  const aktif=()=>(MODE==='play'||MODE==='ship176')&&!document.hidden&&!PANEL&&!GFX69.lost&&!GFX69.recover&&!wake10.native&&!(typeof LOADCARD297!=='undefined'&&LOADCARD297.paused?.());
  const sakin=()=>{if(MODE!=='play'||!Z||!Z.enemies||!P)return true;let n=0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&e.aggro&&Math.abs(e.x-P.x)+Math.abs(e.z-P.z)<16&&(e.boss||++n>=4))return false;return true;};
@@ -106444,9 +106502,9 @@ const KALITE1112=(()=>{
   if(ilk||!aktif()||p<FGOV.grace||FGOV.grace===Infinity){S.n=S.top=S.gec=S.ct=0;return;}
   if(d>400){if(++S.agir<3)return;}else S.agir=0;/* tek uzun kare yüklemedir, üst üste üçü yüktür */
   const h=H();S.n++;S.top+=d;S.ct+=c;if(d>h*1.5)S.gec++;if(S.top<500)return;
-  const a=S.top/S.n;S.ort=a;S.fps=1000/a;S.cpu=S.ct/S.n;AKICI706.S.cpu=S.cpu;AKICI706.S.gpu=S.gpu;
-  O.now=p;O.H=h;O.a=a;O.g=S.gec/S.n;O.c=S.cpu;O.k=S.gpu;O.tk=S.m>0?Math.max(.3,S.m-S.c)*W[S.i]/W[S.olcI]:0;O.sakin=sakin();S.n=S.top=S.gec=S.ct=0;
-  const once=S.i;if(karar(S,O)){uygula();if(S.i!==once&&S.gpu)S.gpu*=W[S.i]/W[once];}
+  const a=S.top/S.n;S.ort=a;S.fps=1000/a;S.cpu=S.ct/S.n;AKICI706.S.cpu=S.cpu;const gpu=gpuTaze(S,p);AKICI706.S.gpu=gpu;
+  O.now=p;O.H=h;O.a=a;O.g=S.gec/S.n;O.c=S.cpu;O.k=gpu;O.tk=S.m>0?Math.max(.3,S.m-S.c)*W[S.i]/W[S.olcI]:0;O.sakin=sakin();S.n=S.top=S.gec=S.ct=0;
+  const once=S.i,lv=etki(S);if(karar(S,O)){uygula();if(S.i!==once||etki(S)!==lv){gpuSil();S.qAt=-1;}}
   /* öğren: 20 sn düzgün akınca basamağı sakla; bir dakika boyunca en altlarda kalan kademe sonraki açılışta bir iner */
   if(a<h*1.05){if(++S.sag===40)yaz();}else S.sag=0;
   if(!KARE03.oto&&MODE==='play'&&S.i>=8&&SET.q==='auto'){if(++S.dusuk===120){const n=Math.max(0,SIRA.indexOf(QL)-1),t=hedef();D.b=D.b||{};D.b[t]=Math.min(D.b[t]??2,n);D.t[t]=SIRA[n];yaz();}}else if(S.i<6)S.dusuk=0;
@@ -106482,7 +106540,7 @@ const KALITE1112=(()=>{
  document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-fps1112],[data-uygula1112]');if(!q)return;
   if(q.dataset.uygula1112){if(NET.on)return;try{if(MODE==='play')save();}catch(_){self.KH&&KH(_)}location.reload();return;}
   sec(+q.dataset.fps1112);renderPanel();document.querySelector('#pBody [data-fps1112="'+hedef()+'"]')?.focus({preventScroll:true});});
- window.__km1112=()=>({hedef:hedef(),hiz:FGOV.hz,basamak:S.i,yuk:S.y,kademe:QL,kalite:adlar[ad()][0],oran:+renderer.getPixelRatio().toFixed(2),fps:+S.fps.toFixed(1),islemci:+S.cpu.toFixed(1),kart:+S.gpu.toFixed(1),olcum:S.log,sure:S.sure,kayit:D,hata:S.hata||null});
+ window.__km1112=()=>({hedef:hedef(),hiz:FGOV.hz,basamak:S.i,yuk:S.y,kademe:QL,kalite:adlar[ad()][0],oran:+renderer.getPixelRatio().toFixed(2),fps:+S.fps.toFixed(1),islemci:+S.cpu.toFixed(1),kart:+gpuTaze(S,performance.now()).toFixed(1),olcum:S.log,sure:S.sure,kayit:D,hata:S.hata||null});
  return{S,M,W,O,karar,kademe,hizSec,olc,uygula,sec,durum,kalite,oran,bekleyen};
 })();
 
@@ -106599,6 +106657,164 @@ function tezgah1113({kabza,topuz,agiz,balcak,ca,mx,yay,Or,BOY,DIP,TUR}){const PI
   if(R>=4)for(const s of [1,-1])o.le([[s*W*.6,.11],[s*(W+.026),.15],[s*W*.7,.17]],.005,.005,C.k,ca(C.k,1.5));
   if(R>=6)for(const s of [1,-1])o.bo(yay(9,t=>[s*(W+.012)*Math.sin(t*PI*.9+.2),0,.13+t*.24]),t=>.0032*(1-t*.7),4,C.t,1);};
 }
+
+/* 1114 · Pencere tuşları. (1) Açan tuş kapatır: M L N'de eksikti; I K C P O U B zaten böyleydi, Esc değişmez.
+   (2) Çanta, harita ya da kitap açıkken savaş ve yolculuk tuşları oyuna geçmez: Shift takla attırıyor,
+   T kitabı okurken kaleye ışınlıyordu. Yürüme tuşları ve pencerelerin kendi tuşları serbest. */
+const TUS1114={kod:null,savas:/^(Space|Digit\d|Shift(Left|Right)|Key[QEFRTHVX])$/};
+function pencere1114(){const o=document.getElementById('rcO');return !!PANEL||MAP114.on||!!o&&!o.classList.contains('hide');}
+addEventListener('keydown',e=>{
+ if(MODE!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(TUS1114.savas.test(e.code)){
+  if(!pencere1114())return;
+  if(e.code==='Space')e.preventDefault();/* odaktaki düğmeye yanlışlıkla ikinci kez basılmasın */
+  e.stopImmediatePropagation();return;
+ }
+ if(e.repeat||!/^Key[MLN]$/.test(e.code))return;
+ const o=document.getElementById('rcO'),acik=!!o&&!o.classList.contains('hide');
+ if(e.code==='KeyM'){if(!MAP114.on)return;mapClose114();}
+ else if(acik&&TUS1114.kod===e.code){TUS1114.kod=null;modalClose();}
+ else{TUS1114.kod=e.code;return;}
+ e.preventDefault();e.stopImmediatePropagation();
+},true);
+
+/* 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir.
+   Ölçüm turu 126'nın 300 ms'lik turu; ek zamanlayıcı ve ek kutu okuması yok. L satırı: [etiket, öğe, kutu, uzaklık]. */
+function kaleEtiket1115(L,dim){
+ /* kişi adı istasyon simgesine yenilmesin (126'daki kural): simgeyle başlayan ad 2,5 m uzaktaymış gibi sıralanır */
+ const S=L.map(x=>[x,x[3]+(/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(x[0].t||'')?0:2.5)-(x[1]===C126.hl?99:0)]).sort((a,b)=>a[1]-b[1]);
+ const kal=[];let yazi=0;
+ for(const[x]of S){
+  if(!x[1]._far&&yazi>=2||kal.some(k=>ov126(k[2],x[2],3))){dim.add(x[1]);continue;}
+  kal.push(x);if(!x[1]._far)yazi++;
+ }
+}
+/* rehber iğnesi için: hedefin üstünde görünen bir etiket var mı (hedef başına bir kez aranır) */
+function hedefEtiketi1115(g){
+ if(g.et1115z!==Z||!g.et1115){g.et1115z=Z;g.et1115=(Z&&Z.labels||[]).find(l=>Math.hypot(l.x-g.x,l.z-g.z)<1.6)||{};}
+ const el=g.et1115.el;return !!el&&el.style.display!=='none'&&!el._far&&!el.classList.contains('covered162')&&!el.classList.contains('gizli1115');
+}
+
+/* 1116 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar).
+   Yalnız sözlük: oyun metnine, veriye ve Türkçe ekrana dokunmaz. */
+if(typeof EN12D!=='undefined'){
+ const D=EN12D;
+ Object.assign(D.ui,{
+  'KAPALI BETA 1':'CLOSED BETA 1','Kalekâhya Maren':'Castellan Maren','Sisli':'Misty','Lejyon':'Legion',
+  'Kor Ruhu':'Ember Spirit','Kış Ruhu':'Winter Spirit','Fırtına Ruhu':'Storm Spirit','Kan Ruhu':'Blood Spirit','Gölge Ruhu':'Shadow Spirit','Demir Ruhu':'Iron Spirit',
+  /* kale etiketleri: tek biçim, "Ad the Meslek" */
+  'Kumarbaz Ziska':'Ziska the Gambler','Seyis Halvard':'Halvard the Stablemaster','Kâhya Velkren':'Velkren the Steward','Kâhya Velkren · buildini kur':'Velkren the Steward · plan your build',
+  'Kozmetik · unvan':'Cosmetics · titles','✧ Efsun Masası':'✧ Enchanting Table','♁ Taverna':'♁ Tavern','Taverna':'Tavern','⚑ Sezon Panosu':'⚑ Season Board','Sezon Panosu':'Season Board',
+  '♣ Kül Ağacı':'♣ Ash Tree','♣ Avlu Ağacı':'♣ Courtyard Tree','Avlu Ağacı':'Courtyard Tree','Sezon 1 · tohum dik':'Season 1 · plant a seed','Gezgin Ozan Aric':'Aric the Wandering Bard','Sokak Ulağı Rillik':'Rillik the Street Runner',
+  'Fener Bekçisi Mord':'Mord the Lantern Keeper','Emekli Muhafız Kell':'Kell the Retired Guard','Sur Komutanı Vardek':'Vardek the Wall Commander','Kör Ozan Edrun':'Edrun the Blind Bard',
+  'Yaralı İzci Myrwen':'Myrwen the Wounded Scout','Kâhin Sigrun':'Sigrun the Seer','Okültist Morwen':'Morwen the Occultist',
+  /* beceri paneli: ustalık ve ilah yolu */
+  'Bitirici Darbe':'Finishing Blow','Takla Darbesi':'Rolling Strike','Kritik Dalga':'Critical Wave','Kutsal Hâle':'Holy Halo','Hayalet Ordu':'Phantom Army',
+  /* başarımlar ve pano */
+  '50 infaz':'50 executions','8 Kat Lordu':'8 Floor Lords','İlk Kat Lordu':'First Floor Lord','5 lanet kabul et':'Accept 5 curses','Hazine':'Treasure','Katliam':'Massacre','5 patron yen':'Defeat 5 bosses','patron yen':'defeat bosses','Usta':'Master',
+  'Kuyunun Sesi':'Voice of the Well','Elit Avcısı':'Elite Hunter','Hazine Avcısı':'Treasure Hunter','Kale Lordu':'Keep Lord','Dipteki':'The Deep One','Üç Kilitli Kasa':'Vault of Three Locks','KIZIL AY':'BLOOD MOON','Kızıl Ay':'Blood Moon','Ayak izi':'Footprints','Kül kuyusu':'Ash well',
+  '1. bölüm 25. kat ödülü':'Chapter 1 · floor 25 reward','⚿ 1. bölüm 25. kat ödülü':'⚿ Chapter 1 · floor 25 reward',
+  /* paneller */
+  'Rehber':'Guide','DPS rekoru':'DPS record','Bonuslar':'Bonuses','Build kodu':'Build code','Build kodu yapıştır':'Paste a build code','Hareket':'Movement','Gelişim Günlüğü':'Progress Journal',
+  'Ganimet Filtresi':'Loot Filter','Efsanevi':'Legendary','Mitik':'Mythic','Güvenli Ekipman Setleri':'Safe Gear Sets','Sezon Yolu':'Season Path','Kırıntı Tüccarı':'Crumb Trader',
+  'Puan: öldürme, elit, patron ve görevlerden. Sezon bitince yol sıfırlanır; kozmetikler kalır.':'Points come from kills, elites, bosses and quests. The path resets when the season ends; cosmetics stay.',
+  '❦ Tohum:':'❦ Seeds:','Tohum:':'Seeds:','Ne verir:':'Grants:','Fiziksel':'Physical','En iyi katliam':'Best killing streak','Haritalar':'Maps','Meydan okumalar':'Challenges','Zincirde:':'In chain:',
+  /* Kat Lordları kitabı */
+  'Mum Yiyen Saro':'Saro the Candle Eater','Kemik Katip Orrin':'Orrin the Bone Scribe','Boğulmuş Çan Tora':'Tora the Drowned Bell','Su Gelini Maelis':'Maelis the Water Bride','Sessiz Kayıkçı':'The Silent Boatman',
+  'Midye Kral Ottar':'Ottar the Mussel King','Dipteki Koro':'The Choir Below','Körük Devi Ymar':'Ymar the Bellows Giant','Dökme Melek Lilja':'Lilja the Cast Angel','Kemik Korist Ruven':'Ruven the Bone Chorister',
+  'Çan Kulesi Hayaleti':'The Belfry Ghost','Mezmurcu Selwyn':'Selwyn the Psalmist','Son Vaiz Hilmar':'Hilmar the Last Preacher','Piskoposun Gölgesi':'The Bishop’s Shadow',
+  'Mühür Totemleri':'Seal Totems','Yenilmedi':'Not defeated',
+  'Etrafına aralıklı ateş halkaları çizer; açık bıraktığı tek boşluğu bul.':'Draws rings of fire around itself; find the one gap it leaves open.',
+  'Totemleri yaşadıkça dokunulmazdır; önce totemleri yık.':'Untouchable while its totems stand; break the totems first.',
+  'Dama tahtası gibi düşen taşlar; kareler arasında dans et.':'Stones fall like a chessboard; dance between the squares.',
+  "Her lord, yenildiği en yüksek dünya kademesine göre kalıcı bir yetenek verir. Kademenin %70'ine kadar ölçülü (×1–1,7), üstünde bereket (×8'e kadar).":'Each lord grants a permanent power based on the highest world tier it was defeated at. Modest up to 70% of the tiers (×1–1.7), bountiful above that (up to ×8).',
+  /* Külün On Mührü */
+  'I · Renklerin Dili':'I · The Language of Colours','III · Örsün Dili':'III · The Language of the Anvil','VI · Doruk Avcısı':'VI · Peak Hunter','rehber':'guide','2. kata in ve 15 düşman öldür':'Reach floor 2 and kill 15 enemies',
+  'Ve iki renk daha var, anlatması zor: Mitik ve İlahi. Mitik eşya tanrıların kullandığı bir silahtır; İlahi ise tanrının kendisinden bir parça. Ben ömrümde bir kez gördüm.':'And there are two more colours, hard to explain: Mythic and Divine. A Mythic item is a weapon the gods used; a Divine one is a piece of the god itself. I have seen it once in my life.',
+  'Söküm demir verir; nadir eşyalar ruh, eşsizler kor bırakır. Bunlarla eşyalarını güçlendirirsin, yeni eşya dökersin.':'Salvage gives iron; rare items leave souls, uniques leave embers. With these you strengthen your gear and cast new pieces.',
+  "Bölüm Muhafızı'nı yen. Arenada kalmaya çalış; zincir seni geri çeker.":'Defeat the Chapter Guardian. Try to stay in the arena; the chain pulls you back.',
+  /* tuş atama */
+  'AYARLAR':'SETTINGS','Sol':'Left','Temel saldırı':'Basic attack','Takla':'Dodge','Can iksiri':'Life potion','Mana iksiri':'Mana potion','Hepsini topla':'Pick up everything','Yön okları ve kumanda her zaman çalışır.':'Arrow keys and controllers always work.',
+  /* lütuflar, hava, kat olayları */
+  'Sersemlere vurmak yer yarar':'Striking stunned foes splits the ground','Plazma':'Plasma','Geri Tepen Yıldırım':'Recoiling Lightning','Geri Tepen Şimşek':'Recoiling Lightning','Elit Kalkanı':'Elite Shield','Yedinci Darbe':'Seventh Blow','Buz +%30, hareket -%10':'Cold +30%, movement -10%','Derinlik Mührü':'Seal of the Depths','Bütün düşmanlar elit · ganimet 2 kat':'All enemies are elite · double loot','Üç Kilitli Kasa · 3 anahtar':'Vault of Three Locks · 3 keys',
+  ': anahtar taşıyan 3 elit var':': 3 elites carry the keys',
+  'İşkence Sandığı':'Torture Chest','Dalgalara dayan':'Survive the waves','Pusu!':'Ambush!','● KIZIL AY':'● BLOOD MOON',"Kaos Kapısı · canının %20'si":'Chaos Gate · 20% of your life',"Kurban Taşı · canının %15'i":'Sacrifice Stone · 15% of your life',
+  "Lanetli Kafatası · al (20 sn'de 25 öldür)":'Cursed Skull · take it (kill 25 in 20 s)',
+  '2 kat in':'descend 2 floors','4 kat in':'descend 4 floors','60 düşman öldür':'kill 60 enemies','150 düşman öldür':'kill 150 enemies','1 nadir ya da üstü eşya bul':'find 1 rare or better item','5 elit öldür':'kill 5 elites','3.000 altın kazan':'earn 3,000 gold'
+ });
+ const cev=s=>trStr12(s)||s;
+ /* elit unvanları: ceviri2'deki tablo yalnız tek başına duran unvanı biliyordu */
+ const unvan=s=>{for(const t in ET161)if(s.includes(t))s=s.replace(t,ET161[t]);return s;};
+ const OGE={Kor:'Ember',Ayaz:'Frost','Cüruf':'Slag',Kutsal:'Holy',kor:'ember',ayaz:'frost','cüruf':'slag',kutsal:'holy'};
+ const PWR={'Halkası':'Ring','Ruhları':'Spirits','İzi':'Trail','Yankısı':'Echo','Yağmuru':'Rain','Zinciri':'Chain','Aynası':'Mirror','Çürüklüğü':'Rot'};
+ /* şampiyon adı: sıfat + ad, 14_more CHN/CHS */
+ const SMP={'Kanlı':'Bloody','Çürük Dişli':'Rot-Toothed','Kör':'Blind','Yedi Yaralı':'Seven-Scarred','Külyutan':'Ash Swallower','Sessiz':'Silent','Demir Çeneli':'Iron-Jawed','Uykusuz':'Sleepless','Lanetli':'Cursed','Kemik Kıran':'Bonebreaker'},
+  SAD={'Hıyar Ağa':'Hiyar','Kaşan':'Kashan','Sılık':'Silik','Tırpan':'Tirpan'},
+  SRE='('+CHN.join('|')+') ('+CHS.join('|')+')',smp=(a,b)=>(SAD[b]||b)+' the '+(SMP[a]||a);
+ D.rx.unshift(
+  [new RegExp('^'+SRE+'$'),(m,a,b)=>smp(a,b)],[new RegExp('^'+SRE+' bu katta dolaşıyor$'),(m,a,b)=>smp(a,b)+' roams this floor'],
+  [/^([·◆✓]) ([IVX]+ · .+)$/,(m,i,a)=>i+' '+cev(a)],[/^⚿ (.+)$/,(m,a)=>'⚿ '+cev(a)],[/^(\d+)\. kat · (.+)$/,(m,n,a)=>'Floor '+n+' · '+cev(a)],
+  [/^(\d+) \/ (\d+) yenildi · Şu anki kademe: (.+)$/,(m,a,b,k)=>a+' / '+b+' defeated · Current tier: '+cev(k)],
+  [/^Yenildi · kademe (\d+) · (\d+) kez$/,'Defeated · tier $1 · $2 times'],
+  [/^(Kor|Ayaz|Cüruf|Kutsal) (Halkası|Ruhları|İzi|Yankısı|Yağmuru|Zinciri|Aynası|Çürüklüğü)$/,(m,a,b)=>OGE[a]+' '+PWR[b]],
+  [/^6 sn'de bir etrafında (kor|ayaz|cüruf|kutsal) halkası patlar$/,(m,a)=>{const e=OGE[a];return 'Every 6 s '+(/^[aeiou]/.test(e)?'an ':'a ')+e+' ring bursts around you';}],
+  [/^%([\d.,]+) artırılmış ateş hasarı$/,'$1% increased fire damage'],[/^%([\d.,]+) artırılmış yıldırım hasarı, \+%([\d.,]+) şok$/,'$1% increased lightning damage, +$2% shock'],
+  [/^%([\d.,]+) saldırı ve büyü hızı$/,'$1% attack and cast speed'],[/^\+%([\d.,]+) kritik şansı, \+%([\d.,]+) kritik çarpanı$/,'+$1% critical chance, +$2% critical multiplier'],
+  [/^%([\d.,]+) artırılmış zırh, %([\d.,]+) can$/,'$1% increased armour, $2% life'],[/^Kan ve demir: %([\d.,]+) can, saniyede ([\d.,]+) can$/,'Blood and iron: $1% life, $2 life per second'],
+  [/^(.+?) altınını çaldı! Yakala, 2 katını al\.$/,'stole $1 of your gold! Catch it for double.'],[/^· yakındaki (\d+) dost: \+%([\d.,]+) hasar, \+%([\d.,]+) direnç$/,'· $1 allies nearby: +$2% damage, +$3% resistance'],
+  [/^İşkence Sandığı · (\d+) kor \((\d+)\)$/,'Torture Chest · $1 embers ($2)'],
+  [/^Beceri (\d)$/,'Skill $1'],[/^%([\d.,]+) can emme$/,'$1% life steal'],
+  [/^◎ Oturum hedefi: (.+) · (\+[\d.,]+[KMB]?) altın$/,(m,a,b)=>'◎ Session goal: '+cev(a)+' · '+b+' gold'],[/^Oturum hedefi: (.+?) · (\+.+)$/,(m,a,b)=>'Session goal: '+cev(a)+' · '+b],
+  [/^hedef ~([\d.,]+) sa$/,'target ~$1 h'],[/^✓ fethedildi · ([\d.,]+) sa$/,'✓ conquered · $1 h'],
+  [/^⇧ Derinlik ×([\d.,]+)$/,'⇧ Depth ×$1'],[/^☠ Muhafız bekliyor ⇧ Derinlik ×([\d.,]+)$/,'☠ Guardian awaits ⇧ Depth ×$1'],
+  [/^(\d+) kristal$/,'$1 crystals'],[/^(\d+) tohum$/,'$1 seeds'],[/^Sezon (\d{4}-\d+)$/,'Season $1'],[/^Sv (\d+)$/,'Lv $1'],
+  [/^Kasaba (\S+) · Bağ (\S+)$/,'Town $1 · Bond $2'],
+  [/^(.+ Ruhu) seninle$/,(m,a)=>cev(a)+' is with you'],
+  [/^Silah: (.+) · Zırh: (.+)$/,(m,a,b)=>'Weapon: '+cev(a)+' · Armour: '+cev(b)],
+  [/^· (.+) ödüllü · (\d+) sn içinde tam ödül$/,(m,a,b)=>'· '+trEnemy12(unvan(a))+' bounty · full reward within '+b+' s']
+ );
+ {const en=trEnemy12;trEnemy12=function(n){return en(typeof n==='string'?unvan(n):n);};}
+ /* genel çeviri 140 harften uzunu atlar; sözlükte tam karşılığı olan uzun metni yine de çevir */
+ {const tr=trStr12;trStr12=function(t){const r=tr(t);if(r!=null||t.length<=140||LANG12!=='en')return r;const k=t.trim(),e=D.ui[k];return e?t.replace(k,e):null;};}
+ /* hava bildirimi '❄ Kar · …' parçalı basılır: açıklama başında nokta ile gelir */
+ TC12.clear();for(const w of WX)if(w.d){const e=cev(w.d);if(e!==w.d)D.ui['· '+w.d]='· '+e;}
+ if(LANG12==='en')try{trNode12(document.body);}catch(e){self.KH&&KH(e)}
+}
+
+/* 1117 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini
+   ekran kartından bırakmıyordu (14 farklı katta ~130 MB boşta doku). Bölge değişince, sahnede kullanılmayan
+   model dokuları bütçeyi aşarsa en uzun süredir kullanılmayanlar ekran kartından indirilir. Resim bellekte kalır:
+   model yeniden gerekirse three.js aynı resmi kendisi geri yükler, ağdan bir şey inmez. */
+const DOKU1117={butce:(MOBILE?32:64)*1048576,tur:0,z:null,son:new WeakMap(),birakilan:0,saat:0};
+function dokuBoy1117(t){const g=t.image;return g&&g.width&&g.height?g.width*g.height*4*(t.generateMipmaps?4/3:1):0;}
+function dokuYuklu1117(t){return !!renderer.properties.get(t).__webglTexture;}
+function dokuTopla1117(kok,s){
+ const mat=new Set();
+ kok.traverse(o=>{if(o.material)for(const m of [].concat(o.material))if(m&&!mat.has(m)){mat.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture)s.add(v);}}});
+ return s;
+}
+function dokuBudaj1117(){
+ const D=DOKU1117,s=new Set(),tur=++D.tur;
+ dokuTopla1117(scene,s);if(TOWN&&TOWN.group)dokuTopla1117(TOWN.group,s);if(P&&P.rig&&P.rig.root)dokuTopla1117(P.rig.root,s);
+ const bos=new Set();let top=0;
+ for(const ad in GLBW)for(const t of dokuTopla1117(GLBW[ad].scene,new Set())){
+  if(s.has(t)){D.son.set(t,tur);continue;}
+  if(bos.has(t)||!dokuYuklu1117(t))continue;
+  bos.add(t);top+=dokuBoy1117(t);
+ }
+ if(top<=D.butce)return 0;
+ let n=0;
+ for(const t of [...bos].sort((a,b)=>(D.son.get(a)||0)-(D.son.get(b)||0))){
+  if(top<=D.butce*.75)break;
+  top-=dokuBoy1117(t);t.dispose();n++;
+ }
+ D.birakilan+=n;return n;
+}
+/* yeni bölge oturduktan ~6 sn sonra bir kez; kare başına yalnız bir karşılaştırma */
+XTICK.push(dt=>{const D=DOKU1117;
+ if(D.z!==Z){D.z=Z;D.saat=6;return;}
+ if(D.saat>0&&(D.saat-=dt)<=0)dokuBudaj1117();
+});
 
 /* 1130 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı).
    Zaman 1078'in günüdür: girilen her kat bir gün, iki gün bir yaş. Hiçbir şey kendiliğinden başlamaz: kaledeki kapı pervazına ilk çentiği oyuncu atar.

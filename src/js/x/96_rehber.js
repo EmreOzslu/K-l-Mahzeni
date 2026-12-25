@@ -80,6 +80,8 @@ function rehMark96(){
  if(e._x96!==mx||e._y96!==my){e._x96=mx;e._y96=my;e.style.transform='translate3d('+mx+'px,'+my+'px,0)';}
  if(e._a96!==a){e._a96=a;e.style.setProperty('--aim96',a+'deg');}
  e.classList.toggle('edge',edge);
+ /* hedefin kendi etiketi ekrandaysa adı ikinci kez yazma */
+ if(!edge&&!waypoint&&hedefEtiketi1115(g)){e.hidden=true;return;}
  const name=e.lastElementChild;const label=waypoint?L96('Bu yönden','This way'):g.name;if(name.textContent!==label)name.textContent=label;
  e.hidden=false;
 }

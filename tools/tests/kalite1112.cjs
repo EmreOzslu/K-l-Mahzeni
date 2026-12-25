@@ -28,6 +28,32 @@ c=oyna({kart:14.3,isl:6,ekran:144,hedef:60});ok('144 Hz ekranda da hedef korunur
 c=oyna({kart:14,isl:6,hedef:60,sn:300,dovus:t=>t%40<20?1.5:1});ok('dövüş dalgası: kare korunur, basamak titremez',c.fps>=58&&c.deg<=16,c);
 {const s={i:0,y:0,kotu:0,iyi:0,tut:0,cik:0,bek:8000,dn:null},H=16.67,w=(now,a,k,sakin)=>karar(s,{now,H,a,g:a>H*1.1?.6:0,c:5,k,tk:0,sakin});let t=0;for(;t<9000;t+=500)w(t,30,24*W[s.i],false);const dip=s.i;let t0=t;for(;s.i&&t<t0+20000;t+=500)w(t,H,9*W[s.i],true);
  ok('dövüş bitince görüntü 5 sn içinde tek adımda eski yerine döner',dip>=3&&s.i===0&&t-t0<=5000,{dip,ms:t-t0});}
+/* Güvenlik: en dipteki etkiler 0..5; kazançsız CPU denemesi geri alınır. */
+const yeni=(i=0,y=0)=>({i,y,kotu:0,iyi:0,tut:0,cik:0,bek:8000,dn:null});
+const baski=(s,now,c=26,k=0,a=33.3)=>karar(s,{now,H:1000/60,a,g:1,c,k,tk:0,sakin:true});
+for(const k of [0,30]){const s=yeni(SON);for(let t=0;t<20000;t+=500)assert.equal(baski(s,t,26,k),0);ok('dip basamak: ek etki 6 yok, kart '+k,Math.max(M[s.i][0],s.y)===5&&s.i===SON);}
+{const s=yeni(SON,6);ok('eski sınır dışı değer onarılır',baski(s,0)===1&&s.y===5);}
+{const s=yeni();let dip=0,deg=0;for(let t=0;t<20000;t+=500){if(baski(s,t))deg++;dip=Math.max(dip,s.y);}ok('sabit CPU yükü: kazançsız tek etki denemesi geri alınır',s.i===0&&s.y===0&&dip===1&&deg===2,{i:s.i,y:s.y,dip,deg});}
+{const s=yeni();let y=0;for(let t=0;t<9000;t+=500){baski(s,t,26*Math.pow(.9,s.y),0);y=Math.max(y,s.y);}ok('CPU maliyeti gerçekten düşerse etki azaltma devam eder',s.i===0&&y>=3&&y<=5,{i:s.i,y});}
+{const s=yeni();baski(s,0);baski(s,2500,26,30);ok('geçerli yüksek GPU yükü, CPU denemesi yüzünden engellenmez',s.i>0);}
+ /* Timer lifecycle: gerçek yardımcılar, sahte WebGL sorgusu/monoton saat. */
+{
+ let now=100,available=true,disjoint=false,result=20e6,lost=false,deleted=0,active=null;
+ const ex={TIME_ELAPSED_EXT:1,GPU_DISJOINT_EXT:2},gl={QUERY_RESULT_AVAILABLE:3,QUERY_RESULT:4,CURRENT_QUERY:5,isContextLost:()=>lost,createQuery:()=>({}),getExtension:()=>ex,
+  getQueryParameter:(q,p)=>p===3?available:result,getParameter:()=>disjoint,deleteQuery:()=>deleted++,getQuery:()=>null,beginQuery:(t,q)=>{active=q;}};
+ const events={},renderer={getContext:()=>gl,domElement:{addEventListener:(k,f)=>events[k]=f}},AKICI706={S:{gpu:0}},performance={now:()=>now};
+ const x=new Function('renderer','AKICI706','performance',kes(src,' const M=[[',' const S={')+kes(src,' const S={',' const D=')+kes(src,' const GPU_TAZE=',' {const _r=render;')+'return{S,gpuTaze,sorBas};')(renderer,AKICI706,performance);
+ const S=x.S;S.kare=6;assert(x.sorBas());now+=100;S.kare=7;x.sorBas();assert.equal(x.gpuTaze(S,now),20);
+ ok('geçerli GPU ölçümü taze; 1,5 sn sonra kullanılmaz',x.gpuTaze(S,now+1400)===20&&x.gpuTaze(S,now+1401)===0);
+ S.kare=12;x.sorBas();now+=100;S.kare=13;disjoint=true;x.sorBas();ok('disjoint sorgu eski GPU EMA değerini siler',x.gpuTaze(S,now)===0&&S.gpu===0);
+ disjoint=false;S.kare=18;x.sorBas();now+=100;S.kare=19;result=20e6;x.sorBas();assert.equal(S.gpu,20);
+ S.kare=24;x.sorBas();S.i=2;now+=100;S.kare=25;x.sorBas();ok('eski kademe sorgusu yeni çözünürlükte kullanılmaz',S.gpu===0&&x.gpuTaze(S,now)===0);
+ S.kare=30;x.sorBas();now+=1501;S.kare=31;x.sorBas();ok('geciken sorgu taze ölçüm sayılmaz',S.gpu===0);
+ S.kare=36;x.sorBas();now+=100;S.kare=37;x.sorBas();assert.equal(S.gpu,20);
+ S.kare=42;x.sorBas();now+=100;S.kare=43;result=NaN;x.sorBas();ok('geçersiz sonuç önceki ölçümü temizler',S.gpu===0);
+ result=20e6;S.kare=48;x.sorBas();now+=100;S.kare=49;x.sorBas();assert.equal(S.gpu,20);S.kare=54;x.sorBas();lost=true;events.webglcontextlost();ok('bağlam kaybı sorgu ve süreyi temizler',S.q===null&&S.ex===undefined&&S.gpu===0);
+ lost=false;events.webglcontextrestored();S.kare=60;x.sorBas();now+=100;S.kare=61;x.sorBas();ok('bağlam geri geldiğinde yeni sorgu ölçülür',x.gpuTaze(S,now)===20&&deleted>=6);
+}
 /* doku kademesi */
 const B=t=>1000/t*.68;
 ok('kademe: güçlü cihaz iki hedefte de en üst doku',kademe('mid',0,7,3,B(60))==='high'&&kademe('mid',0,7,3,B(30))==='high');

@@ -2,11 +2,11 @@
    Dün inen dönmedi: halatçı Solveig. Yolu kırmızı düğümlerle işaretli. Düğümlerin anlamı yalnız 1. kattaki cetveli okuyana söylenir.
      1  tek düğüm, cetvel   2  iki düğüm, kesik ip → Njal seni yukarı çeker   kale  Aldrek'in kancası → kuyu   3  ateşi ılık kamp, "Fazla"   4  yarım düğüm
      5  Solveig ve karar: ipi kes (o döner; Fazlalar aşağıda kalır ve bazen peşine düşer) ya da bırak (o kalır; her katta bir düğümün altına erzak koyar)
-   Kasaba dedikodusundaki "fazla çıkanlar" (74_rv_c) aynı iptir. Yalnız yeni karakter, tek kişi. Seslendirme yok. Kayıt: P.ip1093. Kapatma: ?c1093=0 */
+   Kasaba dedikodusundaki "fazla çıkanlar" (74_rv_c) aynı iptir. Yalnız yeni karakter, tek kişi. Seslendirme yok. Kayıt: P.ip1093. Kapatma: ?c1093ip=0 */
 /* ilk gece kapanana kadar yan sistemler (hedef kartı, kasa, ödüllü av, sunak) bekler */
 function ilkGece1093(){try{return IPL1093.AK&&!!P&&!!P.ip1093&&!P.ip1093.son&&(P.maxFloor||1)<=5&&!NET.on;}catch(e){return false;}}
 const IPL1093=(()=>{
- const T=(a,b)=>T16(a,b),AK=!/[?&]c1093=0/.test(location.search);PERSIST.push('ip1093');
+ const T=(a,b)=>T16(a,b),AK=!/[?&]c1093ip=0(?:&|$)/.test(location.search);PERSIST.push('ip1093');
  const N={i:T('Kırmızı ip','Red rope'),s:T('Halatçı Solveig','Solveig the Roper'),j:T('Kafesçi Njal','Njal the Cage-man'),a:T('Demirci Aldrek','Aldrek the Smith'),f:T('Fazla','One Too Many')},
   RK={i:'#d9806a',s:'#e8b8a0',j:'#c9b48a',a:'#ffb060',f:'#a9b6ae'};
  const R0=()=>P&&P.ip1093,tek=()=>!NET.on&&!guestNet();
@@ -92,7 +92,7 @@ const IPL1093=(()=>{
   if(s.k==='birak'){const L=(z.rooms||[]).filter(r=>r!==z.exitRoom&&Math.hypot(r.cx-z.start.x,r.cy-z.start.z)>10),r=L.length&&pick(L),p=r&&randIn(z,r);if(!p)return;const g=koy(z,p.x,p.z,dugumL().concat([[RG.box,.05,.17,.6,.6,.34,.42,0x7a6040]]),0,dugumI(1).concat([[RG.box,.05,.355,.6,.64,.04,.09,0xb8341e],[RG.box,.05,.355,.6,.09,.045,.46,0xb8341e]]));
    okuma(z,p.x,p.z,T('Solveig’in erzağı','Solveig’s supplies'),()=>{P.fl[0]=Math.min((ST.flMax&&ST.flMax[0])||Math.max(3,P.fl[0]),P.fl[0]+1);P.hot=Math.max(P.hot||0,3);P.hotA=ST.maxHp*.35/3;dropGold(Math.round(25*(1+P.lvl*.3)),p.x+1,p.z);g.children[0].scale.setScalar(.96);msg(`<b style="color:${RK.s}">${N.s}</b> · ${T('can ve bir yudum iksir','health and a sip of potion')}`);});}}
  /* denge (oto.py): 3–6. katlarda şövalye kat başına 1,9 can havuzu, cadı 0,5 hasar yiyordu; çoğu dibine girene kadar aldığı ok ve alan hasarı.
-    1. bölgede şövalye bütün düşman hasarını %18 az alır, 10–15. katlar arasında sıfıra iner. Kapatma: ?c1093=0 */
+    1. bölgede şövalye bütün düşman hasarını %18 az alır, 10–15. katlar arasında sıfıra iner. Kapatma: ?c1093ip=0 */
  ON.add('hurt',(d,src)=>AK&&P&&P.cls==='sovalye'&&Z&&Z.kind==='dungeon'&&(Z.act||0)===0&&Z.floor<15&&src?d*(1-.18*Math.min(1,(15-Z.floor)/5)):undefined,40,'denge1093');
  ON.add('kill',e=>{if(e&&e.fazla93)dropGold(Math.round(90*(1+P.lvl*.35)),e.x,e.z);},0,'ip1093');
  ON.add('floor',()=>{const z=Z;try{

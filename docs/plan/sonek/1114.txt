@@ -1,0 +1,3 @@
+dal: claude/keen-davinci-jqbbg0
+tarih: 2026-12-25
+modül: src/js/x/1114_tus_ac_kapa.js, 1115_kale_etiket.js, 1116_dil_kalinti.js, 1117_doku_butce.js, src/css/1115_okuma.css (1114-1117)
