@@ -1034,3 +1034,7 @@
 | `x/1140a_defter.js` | 1140a · Gerçek son (öneri 48): hikâye kapanır, kayıt mühürlenir, yeni oyun aynı kalenin otuz yıl sonrasında başlar. | 13 |
 | `x/1140b_songun.js` | 1140b · Son gün: veda sözleri, kuyu başındaki son taş, dört akıbetin sahnesi, defterin son sayfası ve mühür. | 10 |
 | `x/1140c_otuz.js` | 1140c · Otuz yıl sonra: mirasla açılan yeni oyun. Eski kahramanın heykeli, yadigâr silahı, seçiminin kuyu başındaki izi ve kalenin onu hatırlayışı. | 14 |
+| `x/1141a_defter.js` | 1141a · Aşağı Şehir (öneri 7): mahzenin altındaki şehre inilir. Yaratıklar o şehrin tavanını tutan vardiyadır. | 10 |
+| `x/1141b_sehir.js` | 1141b · Şehrin kendisi: ip sahanlığı, köprü, çarşı, sokak, iki çıkmaz, duvar meydanı. Bir kez kurulur, taş tek ağ, ışıklar tek ağ. | 10 |
+| `x/1141c_sokak.js` | 1141c · Sokak: aynı kişi iki bedenle durur. Silah eldeyken yaratık (gerçek düşman, vurulur ve ölür), inince insan (konuşulur). | 17 |
+| `x/1141d_iz.js` | 1141d · Kuyu ağzındaki ip, saymanın penceresi (duvardaki liste, üç karar), Asger'e giden sayfa ve kararın mahzendeki izi. | 10 |

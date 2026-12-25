@@ -1,0 +1,26 @@
+/* 1141 · Aşağı Şehir: söz satırı, silah düğmesi, saymanın sayfası */
+#as1141{position:fixed;left:50%;bottom:calc(max(29vh,150px) + env(safe-area-inset-bottom));transform:translate(-50%,6px);width:min(560px,86vw);text-align:center;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:8;text-shadow:0 1px 3px #000,0 0 14px #000c}
+#as1141.on{opacity:1;transform:translate(-50%,0)}
+#as1141 b{display:block;min-height:16px;font:600 13px/1.2 var(--f-baslik,inherit);color:#c9a877;margin-bottom:3px}
+#as1141 p{margin:0;font-size:19px;line-height:1.35;color:#efe4cf}
+#as1141.ic p{font-style:italic;color:#d9d2c2}
+#or1141{position:fixed;inset:0;background:#050404;opacity:0;pointer-events:none;z-index:9}
+#in1141{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;min-height:44px;margin:0;padding:0 18px;white-space:nowrap}
+#in1141[hidden]{display:none}
+#in1141 kbd{margin-left:10px;padding:1px 6px;border:1px solid #6b5434;font:600 12px/1.4 inherit;color:#c9a877}
+#panel .sy41{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 28px}
+#panel .sy-l h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font-size:18px;color:#ead9b8}#panel .sy-l h3 b{font-size:24px;font-variant-numeric:tabular-nums;color:#c9a877}
+#panel .sy-l ul{list-style:none;margin:0;padding:0 8px 0 0;max-height:min(46vh,380px);overflow:auto}
+#panel .sy-l li,#panel .sy-k{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:10px;align-items:baseline;margin:0;padding:7px 0;border-bottom:1px solid #6b543440;font-size:15px;color:#b9a98a}
+#panel .sy-l li b{color:#dccbaa;font-weight:600}#panel .sy-l li small{font-size:13px;color:#8d7c5b}#panel .sy-l li em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#c9a877}
+#panel .sy-k{grid-template-columns:minmax(0,1fr) auto;color:#d99a82}#panel .sy-k em{font-style:normal;font-size:13px;color:#a8705c}
+#panel .sy-z{margin:0 0 10px;font-size:17px;line-height:1.4;color:#efe4cf}
+#panel .sy-b{display:block;width:100%;margin:0;padding:11px 14px;text-align:left;background:none;border:0;border-bottom:1px solid #6b543440;font:inherit;cursor:pointer}
+#panel .sy-b b{display:block;font-size:17px;color:#ead9b8}#panel .sy-b span{display:block;font-size:14.5px;line-height:1.35;color:#b9a98a}#panel .sy-b em{display:block;margin-top:3px;font-style:normal;font-size:14px;line-height:1.35;color:#c9a877}
+#panel .sy-b:hover:not(:disabled),#panel .sy-b:focus-visible{background:#6b543424}#panel .sy-b.on{background:#7a5a3038;box-shadow:inset 3px 0 #c9914a}#panel .sy-b:disabled{cursor:default;opacity:.5}
+#panel .sy-a{display:flex;justify-content:flex-end;gap:12px;margin-top:14px}#panel .sy-a .btn{min-height:48px;margin:0}
+@media (max-width:700px){#panel .sy41{grid-template-columns:minmax(0,1fr)}#panel .sy-l ul{max-height:24vh}#panel .sy-l{margin-bottom:16px}#panel .sy-a{flex-direction:column}}
+@media (max-height:460px){#as1141{bottom:calc(112px + env(safe-area-inset-bottom))}#as1141 p{font-size:16px}#in1141{bottom:calc(58px + env(safe-area-inset-bottom))}#panel .sy-l ul{max-height:190px}}
+@media (prefers-reduced-motion:reduce){#as1141{transition:none}}
+body.mob #in1141 kbd{display:none}
+@media (max-width:560px) and (orientation:portrait){#as1141{bottom:calc(410px + env(safe-area-inset-bottom))}#as1141 p{font-size:17px}#in1141{bottom:calc(352px + env(safe-area-inset-bottom))}}
