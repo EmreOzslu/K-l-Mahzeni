@@ -10,7 +10,7 @@ const CIM47={on:()=>!(typeof SET!=='undefined'&&SET.cimri47===false),gold:.65,se
 /* yerdeki altın */
 {const _dg=dropGold;dropGold=function(n,x,z){if(CIM47.on()&&n>0)n=Math.max(1,n*CIM47.gold);return _dg.call(this,n,x,z);};}
 /* satış değeri (dükkân stoğu hariç) */
-{const _iv=itemValue;itemValue=function(it){const v=_iv.apply(this,arguments);if(!CIM47.on()||!it||it.shop47||CIM47.buy||!(v>0))return v;return Math.max(1,Math.round(v*CIM47.sell));};}
+{const _iv=itemValue;itemValue=function(it){const v=_iv.apply(this,arguments);if(!CIM47.on()||!it||it.shop47||CIM47.buy||!(v>0))return v;return Math.max(1,Math.round(v*CIM47.sell*(typeof DIKIS1092!=='undefined'?DIKIS1092.satis():1)));/* 1092: dikili uzuv taşıyana daha az verirler */};}
 {const _mg=makeGear;makeGear=function(){const it=_mg.apply(this,arguments);if(CIM47.buy&&it)it.shop47=1;return it;};}
 function buy47(f){return function(){CIM47.buy++;try{return f.apply(this,arguments);}finally{CIM47.buy--;}};}
 if(typeof merchant16==='function')merchant16=buy47(merchant16);

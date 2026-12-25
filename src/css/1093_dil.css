@@ -1,0 +1,29 @@
+/* 1093 · Kuyunun dili: cümle düzyazı gibi okunur, kelimeleri düğmedir */
+#panel .dl93{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;font:400 var(--fb76,15px)/1.5 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}
+#panel .dl93c{display:grid;gap:12px}
+#panel .dl93 article{padding:14px 16px;background:#141210;border:1px solid #3d3731;border-left:3px solid var(--r,#3d3731)}
+#panel .dl93 article.on{border-color:#6a5a44;border-left-color:var(--r)}
+#panel .dl93 article.boz{border-left-style:dashed}
+#panel .dl93 article.kilit,#panel .dl93 article.yeni{background:none;border-style:dashed;color:#a0927c}
+#panel .dl93 article p{margin:0}
+#panel .dl93s{font-size:21px;line-height:1.7;color:#f0dfbd}
+#panel .dl93s i{font-style:normal;margin-left:-3px}
+#panel .dl93s button{min-height:40px;padding:0 5px;margin:0;background:none;border:0;border-bottom:1px solid #6a5a44;color:inherit;font:inherit;cursor:pointer}
+#panel .dl93s button.on{color:#fff6e0;border-bottom:2px solid var(--r)}
+#panel .dl93s button.bos{font-size:15px;color:#a0927c;border-bottom-style:dashed}
+#panel .dl93s button:hover,#panel .dl93s button:focus-visible{background:#241d16;outline:none}
+#panel .dl93 .dl93n{margin-top:6px;color:#c9b79a}#panel .dl93n b{font-weight:600;color:#ff9a7c}
+#panel .dl93n span{display:block;color:#a0927c}
+#panel .dl93x{min-height:32px;margin-top:4px;padding:0;background:none;border:0;color:#a0927c;font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#panel .dl93x:hover,#panel .dl93x:focus-visible{color:#ff9a7c}
+#panel .dl93 h3{margin:0 0 10px;font-size:15px;color:#f0dfbd}#panel .dl93 h4{margin:18px 0 4px;font-size:13.5px;color:#b9a68a}
+#panel .dl93w{display:flex;flex-wrap:wrap;gap:8px}
+#panel .dl93w button{min-height:44px;padding:0 13px;background:#171412;border:1px solid #3d3731;border-bottom:2px solid var(--r,#5a4c3c);color:#e6d9c0;font:inherit;cursor:pointer}
+#panel .dl93w button.on{background:#2a2118;border-color:#8a7450;border-bottom-color:var(--r,#d8a860);color:#fff6e0}
+#panel .dl93w button.boz{border-style:dashed;color:#d8a08c}
+#panel .dl93w button:hover,#panel .dl93w button:focus-visible{border-color:#8a7450}
+#panel .dl93k ul{list-style:none;margin:0;padding:0}
+#panel .dl93k li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:7px 0;border-bottom:1px solid #2c2722;color:#a0927c}
+#panel .dl93k li b{color:#c9b79a;font-weight:400}#panel .dl93k li em{grid-row:1;grid-column:2;font-style:normal;font-variant-numeric:tabular-nums}#panel .dl93k li span{grid-column:1/-1}
+@media(max-width:1000px),(max-height:560px){#panel .dl93s{font-size:18px}#panel .dl93s button{min-height:46px}#panel .dl93w button{min-height:50px}#panel .dl93{gap:16px}}
+@media(max-width:700px){#panel .dl93{grid-template-columns:1fr}}

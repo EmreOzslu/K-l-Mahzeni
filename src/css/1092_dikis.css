@@ -1,0 +1,29 @@
+/* 1092 · Morwen'in masası: pencere ve ameliyat perdesi */
+#panel .dk92{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);gap:26px;align-items:start;font:400 var(--fb76,15px)/1.5 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}
+#panel .dk92 aside{position:sticky;top:0;text-align:center}
+#panel .dk92 aside svg{width:100%;max-height:330px;display:block;background:#12100e;border:1px solid #3d3731}
+#panel .dk92 aside p{margin:10px 0 0;text-align:left;color:#c9b79a}
+#panel .dk92 h3{margin:0 0 8px;font-size:15px;color:#f0dfbd}
+#panel .dk92 h3+*{margin-top:0}#panel .dk92 section>h3:not(:first-child){margin-top:20px}
+#panel .dk92 ul{list-style:none;margin:0;padding:0;border-top:1px solid #3d3731}
+#panel .dk92 li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 12px;padding:9px 0 9px 12px;border-bottom:1px solid #3d3731;box-shadow:inset 3px 0 0 var(--u)}
+#panel .dk92 li b{color:#a0927c;font-weight:400}#panel .dk92 li span{color:#f0dfbd}
+#panel .dk92 li p,#panel .dk92 li i{grid-column:2;margin:0;color:#c9b79a}#panel .dk92 li i{color:#a0927c}
+#panel .dk92k{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+#panel .dk92k article{display:grid;gap:8px;align-content:start;padding:12px 14px;background:#171412;border:1px solid #3d3731;border-top:3px solid var(--u)}
+#panel .dk92k article.on{border-color:#7a5a34;border-top-color:var(--u)}
+#panel .dk92k h4{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:14.5px;color:#f0dfbd}
+#panel .dk92k h4 em{flex:none;font:400 12.5px/1.3 'Alegreya Sans',system-ui,sans-serif;color:#b9a68a}
+#panel .dk92k small{color:#a0927c}#panel .dk92k p{margin:0}
+#panel .dk92u{color:#e8b08a}
+#panel .dk92b{display:flex;flex-wrap:wrap;gap:8px}#panel .dk92b .btn{flex:1 1 120px;min-height:44px}
+#panel .dk92e{border-color:#a0503a}
+#panel .dk92m{margin-top:18px;color:#a0927c}
+#per1092{position:fixed;inset:0;z-index:9000;display:grid;align-content:center;justify-items:center;gap:22px;background:#080605;opacity:0;transition:opacity .6s ease;pointer-events:none}
+#per1092.on{opacity:1;pointer-events:auto}
+#per1092 p{margin:0;max-width:34ch;text-align:center;font:400 19px/1.5 'Alegreya Sans',system-ui,sans-serif;color:#cbb999;opacity:0}
+#per1092.on p{animation:per1092 .9s ease forwards}#per1092.on p:nth-child(1){animation-delay:.7s}#per1092.on p:nth-child(2){animation-delay:1.7s}#per1092.on p:nth-child(3){animation-delay:2.9s}
+@keyframes per1092{to{opacity:1}}
+@media(max-width:1000px),(max-height:560px){#panel .dk92 .btn{min-height:54px}#panel .dk92{grid-template-columns:150px minmax(0,1fr);gap:16px}#panel .dk92 aside svg{max-height:210px}}
+@media(max-width:640px){#panel .dk92{grid-template-columns:1fr}#panel .dk92 aside{position:static;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}}
+@media(prefers-reduced-motion:reduce){#per1092,#per1092.on p{transition:none;animation-duration:.01s;animation-delay:0s}}

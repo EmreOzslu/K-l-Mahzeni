@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/dil1093/ (1093a_dil, 1093b_halka, 1093c_panel)

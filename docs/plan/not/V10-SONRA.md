@@ -3,7 +3,7 @@
 Emre 2026-12-24'te "şimdilik kalsın" dedi. Hiçbiri onaylı iş değildir; başlamadan önce Emre'ye sor.
 
 ## Bilinen kusurlar
-1. **Kuyu iniş ekranı:** `derleme995_web.py` "kuyu" maddesi kırmızı; 3, 15 ve 40. katta iniş sözü boş geliyor. `d506d67e`'de yeşildi, `671b4a86`'da kırmızı; neden araştırılmadı.
+1. ~~Kuyu iniş ekranı~~ çözüldü (2026-12-25): oyunda kusur yoktu. `4f6cebfd` mühür dokusunu taşla aynı katmana aldı, `derleme995_web.py` eski katmana bakıyordu; test güncellendi.
 2. **Yerdeki dev patron adı:** dövüşte tehlike çizgilerinin üstüne düşüyor. Dövüş başlayınca solmalı ya da alanın dışında kalmalı.
 3. **HUD testi:** `tools/hud.py` 15–16 kalıcı sorun yazıyor (main'de de var). Hangileri gerçek kusur, ayıklanmadı.
 4. **Kasaba perf kapısı sınırda:** aynı kod farklı koşularda 0–3 takılma veriyor (sınır 2).

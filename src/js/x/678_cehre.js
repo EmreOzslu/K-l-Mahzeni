@@ -129,7 +129,7 @@ if(d678[3].x>0.){
  /* ---- 9 · hava: konum GPU'da, kare başına yalnız iki uniform ---- */
  const HV={ /* renk, alfa, hız(x,y,z), en, boy, salınım, adet, toplamalı */
   yagmur:[0xc8c8c4,.46,[-2.1,-17,.9],.016,1.5,0,460,0],kul:[0xa8a098,.42,[.35,-.55,.2],.1,.1,.6,130,0],spor:[0xc8f08a,.62,[.12,.22,.08],.1,.1,.9,90,1],
-  kar:[0xf4ecde,.62,[.5,-1.3,.3],.095,.095,.5,190,0],koz:[0xff7a2a,.9,[.3,1.15,.1],.07,.13,.7,120,1]};
+  kar:[0xf4ecde,.62,[.5,-1.3,.3],.095,.095,.5,190,0],koz:[0xff7a2a,.9,[.3,1.15,.1],.07,.13,.7,120,1],kulkis:[0xb0a79c,.56,[.7,-1.05,.35],.1,.1,.8,320,0]/* 1091: kül kışı */};
  function havaKur(){
   const g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1),n=460,a=new Float32Array(n*4);g.index=q.index;g.attributes.position=q.attributes.position;g.attributes.uv=q.attributes.uv;
   for(let i=0;i<a.length;i++)a[i]=Math.random();g.setAttribute('se',new THREE.InstancedBufferAttribute(a,4));
