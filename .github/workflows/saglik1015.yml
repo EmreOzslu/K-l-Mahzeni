@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths: ['index.html']
   workflow_dispatch:
+    inputs:
+      tohum: { description: 'Kırmızı koşunun yazdığı tohum (boş = rastgele)', required: false, default: '' }
 permissions:
   contents: read
 concurrency:
@@ -30,4 +32,5 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Bot
+        env: { KM_TOHUM: '${{ inputs.tohum }}' }
         run: timeout 400 python3 -u tools/tests/saglik1015_web.py ${{ matrix.kip }}

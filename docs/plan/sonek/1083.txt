@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-24
+modül: src/js/x/1083_soguk_gece.js

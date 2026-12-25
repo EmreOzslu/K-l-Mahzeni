@@ -30,7 +30,10 @@ const APK10=/KulMahzeniAndroid/.test(navigator.userAgent);
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
 const QREQUEST03=qualityBoot489(SET.q,ANDROID296,TV10,navigator.deviceMemory);
 const autoMobile03=MOBILE&&!TV10&&QREQUEST03!=='high'&&SET.aa10==null&&
- SET.netlik==='dengeli';/* V8-15: varsayılan Ultra (kalite önce); Dengeli yalnız elle seçilince */
+ (SET.netlik==='dengeli'||(SET.q==='auto'&&SET.netlik!=='ultra'&&SET.netlik!=='pil'&&SET.net31!==false&&SET.akici706!==false&&SET.net706!==false&&!SET.bat&&!SET.bat14&&!/[?&](?:fpsdeep=0(?:&|$)|c706=)/.test(location.search)));
+ // The real automatic mobile path uses one modest-density canvas. Avoid
+ // keeping 4x native multisampling allocations alive by default; explicit
+ // AA, Ultra, battery/TV and manual quality choices retain their old path.
 const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10&&!autoMobile03);
 let renderSafe03=false,renderBoot03=null;
 try{
