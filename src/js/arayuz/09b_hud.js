@@ -222,7 +222,7 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
    const state=step>0?step+'-'+count:'';
    if(el.dataset.chain!==state)el.dataset.chain=state;
   }
-  const was=HC['rd'+i];HC['rd'+i]=cd>0;if(was&&cd<=0){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');sfx('ready');}
+  const was=HC['rd'+i];HC['rd'+i]=cd>0;if(was&&cd<=0){readyFlash09(el);sfx('ready');}
   setS('#s'+i,'--hg-lv',f.toFixed(2));setS('#s'+i+' .cd','background',f>0?`conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 ${(f*360).toFixed(0)}deg,transparent 0)`:'none');setT('#s'+i+' .ct',cd>0?(cd>=3?Math.ceil(cd):(Math.ceil(cd*10)/10).toFixed(1)):'');
   const c=SKILLS[key].cost*ST.costMul;const ok=ST.bloodMagic?P.hp>c*1.2:P.mp>=c;if(el.classList.contains('no')===ok)el.classList.toggle('no',!ok);}
  setS('#sR','--hg-lv',Math.min(1,P.rollCd/.6).toFixed(2));setS('#sR .cd','background',P.rollCd>0?`conic-gradient(rgba(0,0,0,.66) ${(P.rollCd/.6*360).toFixed(0)}deg,transparent 0)`:'none');
@@ -254,6 +254,15 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
  if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',columns?'<span style="display:inline-block;padding:0 5px;border-radius:2px;background:#171412ed;color:#f6e6c7;font:700 11px/14px var(--fb76),sans-serif">'+T16('Mühür sütunlarını yık','Break the seal pillars')+' · '+(lord.bm.pil.length-columns)+'/'+lord.bm.pil.length+'</span>':hud09BossAff(tg));
   const hp=Number.isFinite(tg.hp)&&Number.isFinite(tg.max)&&tg.max>0?clamp(tg.hp/tg.max,0,1):0,hf=(hp*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(Number.isFinite(HC.bbg)?HC.bbg:100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(clamp(Number.isFinite(tg.ail?.stunB)?tg.ail.stunB:0,0,1)*100).toFixed(1)+'%');}else{HC.bbt=null;setS('#bb','display','none');}
  const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');
+}
+/* Aynı parıltıyı iki eş keyframe adıyla yeniden başlat: normal
+   karede layout okuması gerekmez. Aynı oyun karesinde art arda
+   yeniden tetiklenirse eski yolu koru (stil henüz işlenmemiş olabilir). */
+function readyFlash09(el){
+ if(el._readyT09===T){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');}
+ else if(el.classList.contains('ready'))el.classList.toggle('ready-alt09',!el.classList.contains('ready-alt09'));
+ else{el.classList.remove('ready-alt09');el.classList.add('ready');}
+ el._readyT09=T;
 }
 /* flask / orb feedback */
 function flaskFx(i){const e=$('#f'+i);if(!e)return;e.classList.remove('drink');void e.offsetWidth;e.classList.add('drink');const o=$(i?'#oM':'#oH');o.classList.remove('gain');void o.offsetWidth;o.classList.add('gain');
