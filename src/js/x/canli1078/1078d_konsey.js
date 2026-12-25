@@ -30,7 +30,7 @@ const KON1078=(()=>{
  function agir(r){const m=r.mur||0;return{kafes:.5+(r.ofk||0)*.008,pay5:.6,pay15:.25+(r.amb<35?1.4:0),kapak:.2+(r.kul||0)*.022,karan:(r.has||0)>5?.4+r.has*.07:0,supur:.15+(r.kul||0)*.018,derin:.55-(r.kul||0)*.004,murit:m>8?.2+m*.035:0};}
  function gundem(r,x){const w=agir(r);let t=0;for(const k in w){if(C.yasa(k)||(r.kon&&r.kon.son===k)||(k==='pay5'&&C.yasa('pay15'))||(k==='pay15'&&C.yasa('pay5')))w[k]=0;t+=Math.max(0,w[k]);}let q=x()*t;for(const k in w)if(w[k]>0&&(q-=w[k])<=0)return k;return 'supur';}
  /* üyenin eğilimi: >0 evet. Kalenin hâli eksenleri ağırlaştırır */
- function egilim(id,y){const r=C.rec(),k=rec(),u=BY[id],Y=YASA[y||k.y],w=[1,1+(r.has>12?.4:0)+(r.ofk>55?.3:0)+(r.amb<25?.3:0),1,1+(r.kul>40?(r.kul-40)*.014:0)];let v=0;for(let i=0;i<4;i++)v+=u.e[i]*Y.e[i]*w[i];return v*.95+(k.e[id]||0)*1;}
+ function egilim(id,y){const r=C.rec(),k=rec(),u=BY[id],Y=YASA[y||k.y],w=[1,1+(r.has>12?.4:0)+(r.ofk>55?.3:0)+(r.amb<25?.3:0),1,1+(r.kul>40?(r.kul-40)*.014:0)];let v=0;for(let i=0;i<4;i++)v+=u.e[i]*Y.e[i]*w[i];return v*.95+(k.e[id]||0)*1+(typeof KAPAK1103!=='undefined'?KAPAK1103.oy(y||k.y):0);}
  const KES=.28;
  const durum=v=>v>KES?1:v<-KES?-1:0;
  /* ---------- söz: kese, hatır, kanıt ---------- */

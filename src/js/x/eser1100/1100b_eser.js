@@ -57,7 +57,8 @@ const ESER1100=(()=>{
    default:for(const q of r.e)if(q!==e&&!q.kir)q.g=Math.min(Q.SON-1,q.g+(b?2:1));t=['Ses geri geldi. Dolaptaki bütün eserler aynı anda kıpırdadı.','The sound came back. Every relic on the shelf moved at once.'];}
   yaz(t[0],t[1],b?2:1);return T2(t[0],t[1])+DV(t.d);}
  const kapali=()=>(rec().ka|0)>C.rec().g;
- function sat(no){const r=rec(),e=bul(no);if(!e)return 0;const f=fiyat(e),pay=Math.round(f*.2);r.e.splice(r.e.indexOf(e),1);r.ku=r.ku.filter(n=>n!==no);P.gold+=f-pay;sfx('coins');save();return f-pay;}
+ const KON=()=>.2*(typeof KAPAK1103!=='undefined'?KAPAK1103.pay():1);/* 1103: defter Konsey’i suçluyorsa pay yarıya iner */
+ function sat(no){const r=rec(),e=bul(no);if(!e)return 0;const f=fiyat(e),pay=Math.round(f*KON());r.e.splice(r.e.indexOf(e),1);r.ku=r.ku.filter(n=>n!==no);P.gold+=f-pay;sfx('coins');save();return f-pay;}
  function tak(no){const r=rec();if(!bul(no))return 0;if(r.ku.includes(no))r.ku=r.ku.filter(n=>n!==no);else{if(r.ku.length>=2)r.ku.shift();r.ku.push(no);}save();return 1;}
  /* ---------- dövüş ---------- */
  const SK=el=>{const s=Object.assign({},skillInst(P.load[0]||CLASSES[P.cls].load[0]),{call:1});if(el)s.el=el;return s;},cev=(R0,f)=>{for(const e of Z.enemies.slice())if(!e.dead&&!e.ally&&Math.hypot(e.x-P.x,e.z-P.z)<R0+(e.r||.4))f(e,Math.hypot(e.x-P.x,e.z-P.z)||1);};
@@ -81,5 +82,5 @@ const ESER1100=(()=>{
   ON.add('hurtSon',(q,k)=>{if(P&&P.k1100&&k>=ST.maxHp*.08)uyan(3);},0,'eser1100');ON.add('kill',e=>{if(P&&P.k1100&&!S.ic)uyan(5);},0,'eser1100');ON.add('roll',()=>{if(P&&P.k1100)uyan(6);},0,'eser1100');
   ON.add('preHit',(e,s,q)=>{if(S.of>0&&s&&!s.cosm)q.m*=1.22;},0,'eser1100');
   XTICK.push(dt=>{if(!P||!(dt>0))return;if(Z===TOWN){if((S.t-=dt)<=0){S.t=.5;kale();ustu();}return;}if(S.of>0)S.of-=dt;const r=P.k1100;if(!r||!r.ku||!r.ku.length||MODE!=='play')return;for(const k in S.bk)if(S.bk[k]>0)S.bk[k]-=dt;S.sus+=dt;if(S.sus>3&&S.sus<90){if(Z.enemies.some(e=>!e.dead&&!e.ally&&Math.hypot(e.x-P.x,e.z-P.z)<9)){S.sus=0;uyan(7);}}});}
- return{AK,S,on,rec,yasa,bul,ad,etk,uyn,fiyat,UY,OL,MAL,BIC,IZ,ET,ag,resim,kur,koy,al,deney,kaza,kapali,sat,tak,uyan,calis,kale,ustu,not};
+ return{KON,AK,S,on,rec,yasa,bul,ad,etk,uyn,fiyat,UY,OL,MAL,BIC,IZ,ET,ag,resim,kur,koy,al,deney,kaza,kapali,sat,tak,uyan,calis,kale,ustu,not};
 })();

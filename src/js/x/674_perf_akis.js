@@ -4,7 +4,9 @@ const P674={off:/[?&]p674=0\b/.test(location.search),tut:0,isin:0,z:null,t:0,gor
    o anda hesaplatıyordu (body üzerinde vuruş başına ~13 ms). Burada silme bu karenin, ekleme sonraki karenin olağan hesabına girer (çift rAF: zamanlayıcıdan çağrılınca da silme önce işlensin). */
 function tazele674(el,c){if(!el)return;if(!el.classList.contains(c)){el.classList.add(c);return;}el.classList.remove(c);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add(c)));}
 /* 1 · innerWidth/innerHeight okuması bekleyen yerleşimi zorla hesaplatır; değer yalnız ekran değişince ya da saniyede bir tazelenir */
-if(!P674.off)for(const ad of ['innerWidth','innerHeight']){try{
+/* 700 aynı işi en başta yapar. İkinci önbellek burada kurulunca dinleyicisi motorun resize'ından sonra çalışıyor (pencere olayında kayıt sırası geçerli),
+   ekran dönünce tuval bir önceki boyla kuruluyordu. 700 açıkken burası devreye girmez */
+if(!P674.off&&!(typeof ZAMAN700!=='undefined'&&ZAMAN700.on))for(const ad of ['innerWidth','innerHeight']){try{
  const d=Object.getOwnPropertyDescriptor(window,ad);if(!d||!d.get||!d.configurable)continue;
  let v=d.get.call(window),son=performance.now();const yeni=()=>{v=d.get.call(window);son=performance.now();};
  for(const e of ['resize','orientationchange','pageshow'])addEventListener(e,()=>{son=-1e9;},{capture:true,passive:true});
