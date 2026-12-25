@@ -14,5 +14,5 @@ function houseFill30(i){const c=new THREE.Color(typeof HROOF21!=='undefined'?HRO
   for(const h of Z.houses){if(h.mm30==null)h.mm30=houseFill30(i);i++;const X=ox+h.x*s,Y=oy+h.y*s,Wd=h.w*s,Hd=h.h*s;if(X>200||Y>200||X+Wd<0||Y+Hd<0)continue;mmc.fillStyle=h.mm30;mmc.fillRect(X,Y,Wd,Hd);}}catch(e){}return r;};}
 /* (3) */
 {const _wb=wbTick25;wbTick25=function(){try{if(NET&&NET.on&&!NET.host&&Z&&Z.world){if(!WB25.e){if(!wbWin25())return;const id=wbId25();
-   const e=Z.enemies.find(x=>x.boss&&!x.dead&&x.nid!=null&&typeof BOSS!=='undefined'&&BOSS[x.t]);if(!e)return;e.wb25=id;e.z25=Z;WB25.e=e;WB25.id=id;if(P.wb25!==id)banner('Dünya patronu uyandı','Kül Devi · partiyle birlikte');}
+   const e=Z.enemies.find(x=>x.boss&&!x.dead&&x.nid!=null&&typeof BOSS!=='undefined'&&BOSS[x.t]);if(!e)return;e.wb25=id;e.z25=Z;WB25.e=e;WB25.id=id;if(P.wb25!==id)banner('Dünya patronu uyandı','Kazan Devi · partiyle birlikte');}
   /* buradan sonrası (ödül) aslı gibi */}}catch(e){}return _wb.apply(this,arguments);};}

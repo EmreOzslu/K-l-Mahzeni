@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/obur1106/ (1106a_akil, 1106b_sahne, 1106c_son)

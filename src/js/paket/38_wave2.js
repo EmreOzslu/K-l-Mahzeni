@@ -1,11 +1,11 @@
 /* ================= DALGA 2: yol gösterme · ödül ritmi · sinematik atmosfer/ses · arayüz cilası + dinamik çözünürlük ================= */
-/* --- 4) Yol gösterme: ana yol sıcak kor izleri, çıkışta turkuaz ışık sütunu --- */
+/* --- 4) Yol gösterme: ana yol sıcak kor izleri, çıkışta solgun ışık sütunu --- */
 function w2Path(z){if(!z||z.kind!=='dungeon'||z.w2p||!z.exitRoom||!z.grid)return;z.w2p=1;const W=z.W,s=z.rooms[0],e=z.exitRoom;const S=s.cy*W+s.cx,E=e.cy*W+e.cx;const prev=new Int32Array(W*z.H).fill(-1);prev[S]=S;const q=[S];let h=0;
  while(h<q.length){const c=q[h++];if(c===E)break;const x=c%W,y=(c/W)|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(y+b)*W+x+a;if(prev[n]<0&&z.grid[n]===0){prev[n]=c;q.push(n);}}}
  if(prev[E]<0)return;const path=[];for(let c=E;c!==S;c=prev[c])path.push(c);path.reverse();
  const gm=new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});let k=0;
  for(let i=6;i<path.length-3;i+=7){const c=path[i],x=c%W+.5,y=((c/W)|0)+.5;const f=mesh(RG.oct,gm,z.group,x+R(-.25,.25),.12,y+R(-.25,.25),.07,.1,.07);z.anim.push({t:'flame',o:f,p:k++});decal(TEX.scorch,x,y,.7,0xffb060,.28,9999);}}
-function w2Beacon(z){if(!z||z.w2b||!z.exitIt||z.exitIt.hidden)return;z.w2b=1;const ex=z.exitIt;const m=new THREE.Mesh(new THREE.CylinderGeometry(.55,.9,16,14,1,true),new THREE.MeshBasicMaterial({color:0x3fe0cc,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(ex.x,8,ex.z);z.group.add(m);z.w2bm=m;msg('<b style="color:#3fe0cc">İniş açıldı</b> · turkuaz ışık sütununu izle');}
+function w2Beacon(z){if(!z||z.w2b||!z.exitIt||z.exitIt.hidden)return;z.w2b=1;const ex=z.exitIt;const m=new THREE.Mesh(new THREE.CylinderGeometry(.55,.9,16,14,1,true),new THREE.MeshBasicMaterial({color:0xd8cdb4,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(ex.x,8,ex.z);z.group.add(m);z.w2bm=m;msg('<b style="color:#e6d8bd">İniş açıldı</b> · solgun ışık sütununu izle');}
 {const _ef=enterFloor;enterFloor=function(f,s){const b=Z;_ef(f,s);if(Z!==b)try{w2Path(Z);w2Fog();}catch(e){console.warn('w2',e);}};}
 /* --- 10) Ödül ritmi: nadir düşüş sahnesi + av ganimeti --- */
 function w2Pillar(x,y,col,life){if(!Z)return;const z=Z;const m=new THREE.Mesh(new THREE.CylinderGeometry(.18,.32,9,10,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,4.5,y);z.group.add(m);
@@ -50,8 +50,6 @@ XTICK.push(dt=>{for(let i=W2FX.length-1;i>=0;i--)if(W2FX[i].f())W2FX.splice(i,1)
 /* --- 15) Arayüz cilası + dinamik çözünürlük --- */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.sq,.fk,[data-sa],[data-ch]');if(!b)return;try{if(navigator.vibrate&&(window.IS_APK||matchMedia('(pointer:coarse)').matches))navigator.vibrate(7);}catch(_){}b.classList.remove('w2tap');void b.offsetWidth;b.classList.add('w2tap');},true);
 const W2DR={base:0,f:1,low:0,hi:0,t:0};
-XTICK.push(dt=>{if(MODE!=='play'||typeof renderer==='undefined')return;if(!W2DR.base)W2DR.base=renderer.getPixelRatio();W2DR.t+=dt;if(W2DR.t<.5)return;W2DR.t=0;
- if(FPS<40){W2DR.low++;W2DR.hi=0;}else if(FPS>57){W2DR.hi++;W2DR.low=0;}else{W2DR.low=W2DR.hi=0;}
- let nf=W2DR.f;if(W2DR.low>=4){nf=Math.max(.6,W2DR.f-.1);W2DR.low=0;}else if(W2DR.hi>=10){nf=Math.min(1,W2DR.f+.05);W2DR.hi=0;}
- if(nf!==W2DR.f){W2DR.f=nf;renderer.setPixelRatio(W2DR.base*nf);try{renderer.setSize(innerWidth,innerHeight,false);if(typeof composer!=='undefined'&&composer&&composer.setSize)composer.setSize(innerWidth,innerHeight);}catch(e){}}});
-SYSL.push(['✧','Yol ve Ödül','Ana yol sıcak kor izleriyle işaretli; iniş açılınca çıkıştan turkuaz ışık sütunu yükselir. Nadir eşyalar ışık huzmesiyle düşer, efsaneviler zamanı yavaşlatır. Her 120 avda bir Av Ganimeti. Zindanlar yankılanır, bozkır kurudur; oyun kare hızını korumak için çözünürlüğü kendiliğinden ayarlar.',null]);
+/* çözünürlüğü yalnız 1112 ayarlar; W2DR.base eski okuyucular için durur */
+XTICK.push(()=>{if(MODE==='play'&&!W2DR.base)W2DR.base=renderer.getPixelRatio();});
+SYSL.push(['✧','Yol ve Ödül','Ana yol sıcak kor izleriyle işaretli; iniş açılınca çıkıştan solgun ışık sütunu yükselir. Nadir eşyalar ışık huzmesiyle düşer, efsaneviler zamanı yavaşlatır. Her 120 avda bir Av Ganimeti. Zindanlar yankılanır, bozkır kurudur; oyun kare hızını korumak için çözünürlüğü kendiliğinden ayarlar.',null]);

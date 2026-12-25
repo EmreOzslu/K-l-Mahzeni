@@ -72,7 +72,7 @@ function returnToDungeon(){
  if(!backPoint10(z,z.start)){msg(T16('Dönüş yolu kapalı. Şimdilik kasabada kaldın.','Return path is blocked. You stayed in town.'));return;}
  switchZone(z,z.start);sfx('portal');
 }
-function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
+function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0xd8cdb4,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
 function deathCheckpoint470(z,p){
@@ -242,7 +242,7 @@ function showSlots(note){
    <span class="mark" aria-hidden="true">${num}</span>
    ${rank?`<span class="rank">${tr('İlah','Divine')} ${rank}</span>`:specialization?`<span class="rank">${tr('Yükseliş','Ascended')}</span>`:''}
    <button type="button" class="slp" data-sl="s${i}" aria-pressed="${selected===i}"${ok?'':' disabled'}>
-    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':/^(sovalye|cadi)$/.test(m.cls)?'guverte1':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
+    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
     <b class="slotName">${specialization?esc(specialization):title}</b>
     <small class="slotClass">${specialization?title+' · ':''}${esc(C.n)}${path&&asc&&path!==asc?' · '+esc(asc):''}</small>
     <span class="record"><b>${tr('Seviye','Level')} ${level??'—'} · ${tr('Mahzen','Crypt')} ${floor??'—'}</b>
@@ -349,7 +349,7 @@ function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const
  go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
  $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':k==='sovalye'||k==='cadi'?'guverte1':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
  root.querySelectorAll('.kaPortrait').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail();});
  const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
  $('#clsInfo').innerHTML=`<h3 id="classTitle178" style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>

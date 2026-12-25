@@ -348,6 +348,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion,oyuncusuz}={}){
  inst(fittings,box,bronze,braces);
  bx(fittings,oiled,0,.082,-7.2,2.54,.149,2.57);
  const deckLamp=lantern(fittings,-4.87,.98,-11.82,.88);
+ /* 1087: fırtınayı kayan fener anlatır; güvertede yalpayla bir bordadan ötekine sürüklenir */
+ const slideLamp=/[?&]c1087=0/.test(location.search)?null:lantern(fittings,0,.13,-5.52,.94);
  lantern(fittings,3.23,.87,-17.49,.92);lantern(fittings,-5.7,1.05,5.85,.96);
  for(const [x,z,a] of [[1.59,1.96,.64],[1.71,2.72,.58],[-1.53,3.33,.62]])panel(dCargo,x,0,z,a,a*.78,a*.98);
  for(const side of [-1,1]){
@@ -637,8 +639,9 @@ function shipScene175({renderer,heroClass,player,reducedMotion,oyuncusuz}={}){
   if(port){const k=reduce?1:.89+.18*(Math.exp(-Math.pow((clock%6-1.2)*3.3,2))+Math.exp(-Math.pow((clock%6-2.75)*3.8,2)));beacon.scale.set(.42*k,.57*k,.42*k);}
   clockUniform.value=t;
   ship.position.y=wind*.043;ship.rotation.set(wind*.013,0,tilt*.037);
-  hold.rotation.z=tilt*.009;sail.rotation.x=wind*.048; sail.rotation.y=.047*tilt; aftSail.rotation.y=-.086*tilt;
+  if(slideLamp)ship.rotation.z=tilt*.052;hold.rotation.z=tilt*.009;sail.rotation.x=wind*.048; sail.rotation.y=.047*tilt; aftSail.rotation.y=-.086*tilt;
   holdLight.rotation.z=wind*.086;endLight.rotation.z=-tilt*.09;deckLamp.rotation.z=-.051*wind;
+  if(slideLamp){/* yalpa tepeye varınca kayar, bordaya dayanınca durur */const s=Math.sin(t*.89-.75),g=Math.sign(s)*Math.min(1,Math.pow(Math.abs(s),.55)*1.12);slideLamp.position.x=1.72*g;slideLamp.rotation.y=g*2.3;slideLamp.rotation.z=.16*Math.cos(t*.89-.75);}
   motes.position.y=Math.sin(t*.24)*.48;motes.position.x=Math.sin(t*.4)*.51;
   world.background.setHex(inside?0x19191c:0x324750);
   world.fog.color.setHex(inside?0x211d1b:0x607275);

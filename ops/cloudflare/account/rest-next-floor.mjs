@@ -1,5 +1,5 @@
 export function patchRestNext28(source){
- const marker='return `<div class="cd" data-rest-exit-step="${step}"><span class="ic" aria-hidden="true" style="color:#40e0d0">↧</span><div class="tx"><b>${T16(\'Bu katın çıkışı\',\'Exit this floor\')}</b><p>${T16(copy[0],copy[1])}</p></div></div>`;';
+ const marker='return `<div class="cd" data-rest-exit-step="${step}"><span class="ic" aria-hidden="true" style="color:#d9b27a">↧</span><div class="tx"><b>${T16(\'Bu katın çıkışı\',\'Exit this floor\')}</b><p>${T16(copy[0],copy[1])}</p></div></div>`;';
  if(!source.includes("if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');")||source.split(marker).length!==2)throw new Error('Rest next 28 anchor changed');
  const supplemental=`// 28 · Only the actual fourth-floor refuge gives a clue about its neighbouring floor.
  const refuge=z.safe268, exit=z.exitIt;

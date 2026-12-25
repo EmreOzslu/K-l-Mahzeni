@@ -81,6 +81,7 @@ const SILAH695=(()=>{
    o.to([[z-r-.05,.008],[z-r-.03,.03],[z-r-.005,.034],[z-r+.015,.02]],9,C.k,cx,cy);if(R>=1)for(let i=0;i<9;i++){/* içte dönen yıldız tozu */const a=i*2.4,b=i*.7-2.6;o.ta(cx+Math.cos(a)*Math.cos(b)*r*1.0,cy+Math.sin(a)*Math.cos(b)*r*1.0,z+Math.sin(b)*r*1.0,.0065+R*.0008,.01,C.t,1);}
    if(R>=3)o.bo(yay(28,t=>{const a=t*PI*2;return[cx+Math.cos(a)*r*1.5,cy+Math.sin(a)*r*.5,z+Math.sin(a)*r*.9];}),.0042,5,C.k);if(R>=4)for(let i=0;i<5;i++){const a=i/5*PI*2;o.ta(cx+Math.cos(a)*r*1.52,cy+Math.sin(a)*r*.52,z+Math.sin(a)*r*.92,.011,.022,C.t,1);}if(R>=6)o.bo(yay(28,t=>{const a=t*PI*2;return[cx+Math.sin(a)*r*.5,cy+Math.cos(a)*r*1.6,z+Math.cos(a)*r*-.8];}),.0036,5,C.t,1);}};
  const BOY={sword:1.0,great:1.38,axe:.95,mace:.86,staff:1.24,wand:.62,orb:.25},DIP={staff:-.44,wand:-.1,orb:0};
+ /* ikinci tezgâh: 498'in dokuz türü (1113) */if(typeof tezgah1113==='function')tezgah1113({kabza,topuz,agiz,balcak,ca,mx,yay,Or,BOY,DIP,TUR});
  let MG=null;const ML={};
  function malz(){return MG||(MG=new T.MeshStandardMaterial({vertexColors:true,roughness:.4,metalness:.08,flatShading:false}));}
  function yap(m,cls,rar,yr){if(!TUR[m]||!BOYA[cls])return null;rar=Math.max(0,Math.min(6,rar|0));const a=(yr*997|0)%3,vr=(yr*31|0)%6,k=[m,cls,rar,a,vr].join();let G=GEO.get(k);
@@ -88,9 +89,11 @@ const SILAH695=(()=>{
   const g=new T.Group(),u=new T.Mesh(G.g,malz());u.name='govde695';u.userData.ol=1;g.add(u);if(G.l){const q=ML[rar]||(ML[rar]=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false}));const l=new T.Mesh(G.l,q);l.name='isik695';l.userData.ol=1;l.userData.isik695=1;g.add(l);}g.name='silah695';return g;}
  const tohum=it=>{let h=2166136261;const s=String(it.base||it.name||'')+'|'+(it.id||0);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0)/4294967296;};
  function tak(w,m,cls,it){w.traverse(o=>{if(o!==w&&o.isMesh&&!o.userData.ol695)o.layers.set(31);});const g=yap(m,cls,it.unid?Math.min(2,it.rar|0):it.rar,tohum(it));if(!g){w.traverse(o=>{if(o.isMesh)o.layers.set(0);});return null;}g.traverse(o=>o.userData.ol695=1);w.add(g);w.userData.ocak695=g;S.n++;return g;}
- XTICK.push(dt=>{if(S.err||!P||!P.rig)return;const w=P.rig.weapon,it=P.eq&&P.eq.weapon;S.t+=dt;
+ /* eldeki silah(lar) ocaktan geçer; panel açıkken XTICK durduğu için çanta portresi (688) de çağırır */
+ function giy(){const r=P&&P.rig,w=r&&r.weapon,it=P&&P.eq&&P.eq.weapon;if(S.err||!w||!it||w.userData.ocak695||w.userData.gec695||!on())return;
+  try{if(!r.kg170||!tak(w,it.m,P.cls,it))w.userData.gec695=r.kg170?1:0;else for(const l of [r.weaponL10,r.weaponL498])/* sol eldeki eş */if(l&&!l.userData.ocak695)tak(l,it.m,P.cls,it);}catch(e){S.err=1;console.warn('c695',e);w.traverse(o=>{if(o.isMesh)o.layers.set(0);});}}
+ XTICK.push(dt=>{if(S.err||!P||!P.rig)return;S.t+=dt;
   for(const k in ML){const r=+k;ML[k].color.setScalar(r>=5?1.25+.45*Math.sin(S.t*3.1):r>=3?1.0+.2*Math.sin(S.t*2.2):.85);}
-  if(!w||!it||w.userData.ocak695||w.userData.gec695||!on())return;
-  try{if(!P.rig.kg170||!tak(w,it.m,P.cls,it))w.userData.gec695=P.rig.kg170?1:0;}catch(e){S.err=1;console.warn('c695',e);w.traverse(o=>{if(o.isMesh)o.layers.set(0);});}});
- return {S,yap,on,tohum,TUR};
+  giy();});
+ return {S,yap,on,tohum,TUR,giy};
 })();

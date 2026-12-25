@@ -12,7 +12,7 @@
      Kademe I–III'te düşen mitiklerin yarısı, IV'te dörtte biri efsaneviye döner (ganimet içinden düşenler; görev/sefer ödülü değil).
   5) Mitik kalitesi %40 seviyeye bağlı: değerler × (0,6 + 0,4 × seviye/100). Sv 100'de tam güç.
   6) İlahi: her ilahi üretimi kademeye göre yalnız %5 (I–III) / %10 (IV) / %20 (V+) ihtimalle ilahi kalır, kalanı mitiğe döner.
-  7) Rütbe (rk17) ve itibar (rk18) 24 kademeye yayılır: DP = kat × 10 × 1,3^kademe; Kül Lordu artık IV'ün dibinde, en üst unvanlar XXIV'te.
+  7) Rütbe (rk17) ve itibar (rk18) 24 kademeye yayılır: DP = kat × 10 × 1,3^kademe; Dip Lordu artık IV'ün dibinde, en üst unvanlar XXIV'te.
      Eski kayıtlar bir kez yeni ölçeğe çevrilir (en iyi kat/kademe kayıtlı).
  Kare başına iş yok: süre sayacı birkaç atama, gerisi olaylarda. Kapatma: SET.akis44=false. Hedefler oyun testiyle doğrulanmadı (model). */
 PERSIST.push('ak44');
@@ -51,7 +51,7 @@ function loot44(){const t=P.tier||0,bt=t<=2?[.7,.75,.8][t]:t===3?1:1+.05*(t-3);c
 /* ---------- 7) rütbe ve itibar 24 kademeye yayılır ---------- */
 const dp44=t=>Math.round(MAXFLOOR*10*Math.pow(1.3,t));
 (function(){if(typeof RK17==='undefined')return;RK17.mult=t=>Math.pow(1.3,t||0);
- RK17.ranks=[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[dp44(3),'Kül Lordu','#ff7040'],
+ RK17.ranks=[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[dp44(3),'Dip Lordu','#ff7040'],
   [dp44(7),'Kor Hükümdarı','#ff4a2a'],[dp44(11),'Dip Kralı','#c070ff'],[dp44(15),'Işıksız','#6a8aff'],[dp44(19),'Kükürt Tanrısı','#3fe6c8'],[dp44(23),'Son Kademe','#fff2c0']];
  if(typeof RK18==='undefined')return;const M=[[2500,0],[3000,3],[3700,8],[4500,13],[5500,18],[7000,23]];
  const mp=v=>{if(v<=2500)return v;for(let i=1;i<M.length;i++)if(v<=M[i][0]){const a=M[i-1],b=M[i],u=a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]);return dp44(u);}return dp44(23);};

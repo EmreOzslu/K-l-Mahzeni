@@ -1,0 +1,3 @@
+dal: claude/keen-hypatia-t0mvtc
+tarih: 2026-12-25
+modül: src/js/x/zkalite1112/1112_kalite.js

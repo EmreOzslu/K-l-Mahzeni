@@ -3,7 +3,7 @@
      Cinzel / KMCinzel / 'Noto Sans Symbols 2' yığınlarında dingbatlar (⚔ ☠ ✦ ⚒ …) her cihazda aynı tek renk çizimle çıkar;
      simyasal 🜂 🜄 🜁 🜚 (çoğu cihazda kutu) ve renkli işletim sistemi emojileri 📍 💬 🆘 🧪 💀 🎲 bu fontta
      ◈ ⚔ ❖ ◉ ◎ ❝ ✚ ⚗ ☠ ⚃ çizimlerine eşlenir. Kaynak dosyalara dokunmadan.
-   • #15 Karakter yaratma: oynanabilir iki sınıf (Kül Şövalyesi, Fırtına Cadısı) vitrinde kalır; kilitli sınıflar
+   • #15 Karakter yaratma: oynanabilir iki sınıf (Pas Şövalyesi, Fırtına Cadısı) vitrinde kalır; kilitli sınıflar
      tek satırlık "Gelecek sınıflar" çekmecesine toplanır.
    • #16 Kasaba haritasındaki "Çok Yakında" düğmesi gizlenir (221'in kapı korumaları aynen çalışır; 485 bölüm kilidine dokunulmaz).
    • #14 #panel ve kuyu kapı etiketindeki bulanık cam (backdrop-filter) kalkar, zemin opaklaşır (zayıf GPU'ya da iyi gelir).

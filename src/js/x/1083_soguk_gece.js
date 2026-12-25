@@ -4,10 +4,10 @@
    Yeni çizim, ışık, doku ve kare başına iş yok; yalnız 678'in var olan değerleri değişir. Zindan etkilenmez. LOW'da 678 kapalı olduğu için etkisizdir. */
 const GECE1083=(()=>{
  const q=(/[?&]c1083=([01])/.exec(location.search)||[])[1],S={ac:null,err:null};if(typeof CEHRE678==='undefined'||q==='0')return S;
- const p=CEHRE678.PR.kasaba,TN=CEHRE678.TN,D=CEHRE678.D,E={p:Object.assign({},p),t:TN.slice()};
+ const p=CEHRE678.PR.kasaba,D=CEHRE678.D,E={p:Object.assign({},p)};
  const Y={s:[.40,.90,1.30],h:[1.07,.98,.86],d:.78,m:[.020,.047,.062],mk:.30,b:0x9cc4cc,u:.42},YT=[.74,1.0,1.20];
  const ist=()=>q==='1'||SET.gece1083===1;
- function uygula(ac){Object.assign(p,ac?Y:E.p);for(let i=0;i<3;i++)TN[i]=(ac?YT:E.t)[i];const C=CEHRE678.S;
+ function uygula(ac){Object.assign(p,ac?Object.assign({T:YT},Y):E.p);const C=CEHRE678.S;
   if(S.ac!=null&&Z&&Z.kind==='town'&&C.z===Z&&C.pr){CEHRE678.ortam(false);CEHRE678.gir(Z);C.ent=0;/* bölge girişi değil: kamera yakınlaşmasın */}S.ac=ac;}
  XTICK.push(()=>{if(S.err)return;try{if(!Z)return;const ac=ist();if(ac!==S.ac)uygula(ac);const k=ac&&Z.kind==='town'&&D[12]>0;D[95]=k?1:0;if(!k)return;
   D[19]=.92;/* gölge renginin payı */if(typeof G671!=='undefined')G671.ton.value.setRGB(.74,.98,1.16);

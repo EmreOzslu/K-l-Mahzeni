@@ -16,7 +16,7 @@
   ['g-13','Kök Ana Verdra','Verdra the Root Mother','Solgun Orman’ın kökleri arasında Kök Ana Verdra yaşar.','Verdra the Root Mother lives among the roots of the Pale Forest.'],
   ['g-14','Demirci Ana Kethra','Kethra the Smith Mother','Dökümhane kayıtlarında Kethra’nın adı eski ocaklarla birlikte anılır.','The foundry records name Kethra alongside the old furnaces.'],
   ['g-15','Kül Piskoposu Aurel','Aurel the Ash Bishop','Aurel’in adı Kemik Katedrali’nin kayıtlarında geçer.','Aurel is named in the records of the Bone Cathedral.'],
-  ['g-16','Ostrel’in Savaşçıları','Fighters of Ostrel','Kül Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlüdür.','The Ash Knight excels up close; the Storm Witch at range.'],
+  ['g-16','Ostrel’in Savaşçıları','Fighters of Ostrel','Pas Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlüdür.','The Rust Knight excels up close; the Storm Witch at range.'],
   ['g-17','Ostrel’in Armaları','Crests of Ostrel','Konsey, loncalar ve kıyıdaki topluluklar kendi armalarını taşır.','The Council, guilds, and coastal factions carry their own crests.'],
   ['g-18','Rehber Thyra','Thyra the Guide','Rıhtımda yeni gelenleri Thyra karşılar.','Thyra greets newcomers at the harbor.'],
   ['g-19','Demirci Aldrek','Aldrek the Smith','Aldrek’in çekicinde eskiden kalma bir Ozan damgası vardır.','Aldrek’s hammer bears an old Bard’s mark.'],
@@ -89,7 +89,7 @@
   ['Güvenli odada Dinlenme Taşı’nın defterinden ipuçlarını açabilirsin.','Open the rest stone journal in a safe room to read tips.'],
   ['Düşman saldırısının yer çizgisini görürsen çizginin dışına adım at.','Step out of an enemy’s ground marker before the attack lands.'],
   ['Canın azaldığında alt HUD’daki can iksirini kullan.','Use the life flask on the lower HUD when your health runs low.'],
-  ['Kül Şövalyesi yakın, Fırtına Cadısı uzak mesafede güçlü. Beceri menzilini gözet.','The Ash Knight excels nearby and the Storm Witch at range. Mind your skill’s reach.']
+  ['Pas Şövalyesi yakın, Fırtına Cadısı uzak mesafede güçlü. Beceri menzilini gözet.','The Rust Knight excels nearby and the Storm Witch at range. Mind your skill’s reach.']
  ];
  function setCaption297(q,page){
   const p=node().lastElementChild.children[2];

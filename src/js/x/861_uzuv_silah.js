@@ -20,14 +20,14 @@ const UZSIL861=(()=>{
  function tak(){const r=P.rig,w=r&&P.eq&&P.eq.weapon&&r.weapon||r&&r.handR;if(!w)return;if(H.w!==w){if(H.w)ac();if(H.g.parent)H.g.parent.remove(H.g);w.add(H.g);H.w=w;w.updateWorldMatrix(true,false);}
   if(w===r.weapon)gizle(w);w.getWorldScale(W);const k=H.b/Math.max(.05,W.y);if(Math.abs(H.g.scale.x-k)>.002)H.g.scale.setScalar(k);}
  function al(o){birak();bagla();const d=o.d;o.g.position.set(0,0,0);o.g.rotation.set(0,0,0);H={g:o.g,d,e:o.e,ad:o.ad,b:o.b,q:o.q,n:N0,t:28,z:Z,w:null,gz:new Map(),mk:[],c:0,sp:null};S.n++;
-  try{tak();}catch(x){console.warn('861',x);}centik();sfx('equip');rumble(.5,.5,120);CMB750.sars(.12);ringFx(P.x,P.z,0x4ff0dc,.3,1.7,.4);if(U8.fx())for(let i=0;i<(U8.az()?8:16);i++){const a=i*.42;PA.emit(P.x+Math.cos(a)*.6,.2,P.z+Math.sin(a)*.6,-Math.cos(a)*.6,2.2,-Math.sin(a)*.6,.6,.08,[.35,.95,.88],0,1,0);}
+  try{tak();}catch(x){console.warn('861',x);}centik();sfx('equip');rumble(.5,.5,120);CMB750.sars(.12);ringFx(P.x,P.z,0xd8cdb4,.3,1.7,.4);if(U8.fx())for(let i=0;i<(U8.az()?8:16);i++){const a=i*.42;PA.emit(P.x+Math.cos(a)*.6,.2,P.z+Math.sin(a)*.6,-Math.cos(a)*.6,2.2,-Math.sin(a)*.6,.6,.08,[.35,.95,.88],0,1,0);}
   try{nz(.12,700,.18,1,220,'lowpass');tone(98,.35,'triangle',.16,147);}catch(x){}
-  bigMsg(T6('ARTIK SENİN','NOW IT IS YOURS'),'#7ff4e4');msg(`<b style="color:#7ff4e4">${T6(d.ad[0],d.ad[1])}</b> · ${T6('temel saldırıyla savur, '+N0+' isabet dayanır.','swing it with your basic attack, it lasts '+N0+' hits.')}`);}
+  bigMsg(T6('ARTIK SENİN','NOW IT IS YOURS'),'#f4ead4');msg(`<b style="color:#f4ead4">${T6(d.ad[0],d.ad[1])}</b> · ${T6('temel saldırıyla savur, '+N0+' isabet dayanır.','swing it with your basic attack, it lasts '+N0+' hits.')}`);}
  function birak(kir){if(!H)return;const h=H;if(kir){h.g.updateWorldMatrix(true,false);V.set(0,0,h.q.uz*.55).applyMatrix4(h.g.matrixWorld);U8.kule(null,V);}ac();if(h.g.parent)h.g.parent.remove(h.g);if(h.sp){scene.remove(h.sp);h.sp.material.map.dispose();h.sp.material.dispose();}h.g.traverse(m=>{if(m.material)m.material.dispose();});H=null;}
 
  /* çentikler: baş üstünde tek küçük levha, yalnız sayı değişince çizilir */
  function centik(){if(!H.sp){const c=document.createElement('canvas');c.width=192;c.height=40;H.cv=c;H.sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false}));H.sp.scale.set(1.25,.26,1);H.sp.renderOrder=908;H.sp.name='centik861';scene.add(H.sp);}
-  const x=H.cv.getContext('2d');x.clearRect(0,0,192,40);for(let i=0;i<N0;i++){const X=8+i*22.4;x.beginPath();x.moveTo(X+4,6);x.lineTo(X+18,6);x.lineTo(X+14,34);x.lineTo(X,34);x.closePath();x.fillStyle=i<H.n?(H.n===1?'#ffd98a':'#4ff0dc'):'rgba(12,16,16,.62)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(6,14,14,.85)';x.stroke();}H.sp.material.map.needsUpdate=true;}
+  const x=H.cv.getContext('2d');x.clearRect(0,0,192,40);for(let i=0;i<N0;i++){const X=8+i*22.4;x.beginPath();x.moveTo(X+4,6);x.lineTo(X+18,6);x.lineTo(X+14,34);x.lineTo(X,34);x.closePath();x.fillStyle=i<H.n?(H.n===1?'#ffd98a':'#e6d8bd'):'rgba(12,16,16,.62)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(6,14,14,.85)';x.stroke();}H.sp.material.map.needsUpdate=true;}
 
  /* ---------- savuruş ---------- */
  const SK={};const beceri=d=>SK[d.el]||(SK[d.el]={key:'uzuv860',n:'Kopan Uzuv',a:'arc',tags:['attack','melee'],el:d.el,anim:'uzuv860_0',cost:0,gen:0,mult:1,cd:0,p:{r:d.r,arc:d.arc,hits:1}});
@@ -52,6 +52,6 @@ const UZSIL861=(()=>{
   try{tak();}catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('861',x);}}
   const s=H.sp,y=P.rig.root.position.y;s.position.set(P.x,y+2.55,P.z);s.material.opacity=H.t<5?.45+.5*Math.abs(Math.sin(T*7)):.95;
   if(U8.fx()&&CMB750.rnd()<dt*(U8.az()?7:14)){V.set(0,0,H.q.uz*(.15+.8*CMB750.rnd())).applyMatrix4(H.g.matrixWorld);PA.emit(V.x,V.y,V.z,CMB750.rr(-.3,.3),CMB750.rr(-.4,.3),CMB750.rr(-.3,.3),.5,.06,hexArr(H.d.kor),2,.6,0);}});
- ON.add('kill',e=>{if(e&&e.uzs861!=null&&T-e.uzs861<.25)after(1.7,()=>{bigMsg(T6('KENDİ UZVUYLA DÜŞTÜ','FELLED BY ITS OWN LIMB'),'#7ff4e4');styAdd(60);});},-70,'uz861k');
+ ON.add('kill',e=>{if(e&&e.uzs861!=null&&T-e.uzs861<.25)after(1.7,()=>{bigMsg(T6('KENDİ UZVUYLA DÜŞTÜ','FELLED BY ITS OWN LIMB'),'#f4ead4');styAdd(60);});},-70,'uz861k');
  return{S,al,birak,savur,mesgul,get H(){return H;}};
 })();

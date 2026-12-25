@@ -1,16 +1,16 @@
 /* ===== x76 · FAZ 1 · Kül Mahzeni tasarım sistemi (kül taşı · soluk pirinç · kısık turkuaz) =====
    Kül #0E0E10 #18181B #27272A #A1A1AA · Kahve #1C1613 #2C221E #4A3B32 · Pirinç #8C734B #B89B6A #D4BA8A
-   Turkuaz (yalnız mühür/ruh/derin kat) #1E4E52 #2A6F75 #4A9BA1 · Kor kırmızı #7F2923 #A8382F
+   Turkuaz (yalnız mühür/ruh/derin kat) #1E4E52 #6d6048 #b39a6c · Kor kırmızı #7F2923 #A8382F
    Yalnız transform/opacity animasyonu; parlama yığını, neon ve kalın gölge yok. */
 :root{
  --ash0:#0E0E10;--ash1:#18181B;--ash2:#27272A;--ash3:#A1A1AA;
  --brn0:#1C1613;--brn1:#2C221E;--brn2:#4A3B32;
  --brs0:#8C734B;--brs1:#B89B6A;--brs2:#D4BA8A;
- --tq0:#1E4E52;--tq1:#2A6F75;--tq2:#4A9BA1;
+ --tq0:#1E4E52;--tq1:#6d6048;--tq2:#b39a6c;
  --emb0:#7F2923;--emb1:#A8382F;
  --ink:#D9D2CA;--dim:#A7A096;--ember:#B89B6A;--line:#3D3731;--panel:rgba(18,16,14,.96);
  --gold1:#D4BA8A;--gold2:#8C734B;--gold3:#2C221E;--stone:#1C1815;
- --r1:#7f95c8;--r2:#d8c068;--r3:#c8803a;--r5:#4A9BA1;--sup:#4A9BA1;--cur:#D4BA8A;--way:#9aaab4;
+ --r1:#7f95c8;--r2:#d8c068;--r3:#c8803a;--r5:#4A9BA1;--sup:#a9bd8c;--cur:#D4BA8A;--way:#9aaab4;
  --ft76:Cinzel,Georgia,'Noto Sans Symbols 2',serif;
  --fb76:Inter,'Alegreya Sans',system-ui,'Noto Sans Symbols 2',sans-serif;
  --glow76:rgb(200,150,90)}

@@ -1,7 +1,7 @@
 /* 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği):
    1) AI-Slop temizliği: modern GLB güvenlik eşlemesi, yuvaya duyarlı nadir eşya adları, Ostrel EN para birimleri,
       pirinç SVG ikonlar, kronik dış viki link temizliği, tekrarsız bitiriş adları.
-   2) İn ya da Dön — Kül Yükü (risk/ödül gerilimi: kat indikçe +ganimet/+malzeme/+risk, kasabada Ocak Ödülü).
+   2) İn ya da Dön — İniş Yükü (risk/ödül gerilimi: kat indikçe +ganimet/+malzeme/+risk, kasabada Ocak Ödülü).
    3) Elementel Eşik Patlamaları & Kırılganlık (Ateş Aşırı Isınma, Buz Çatlama, Yıldırım Aşırı Yük, Fiziksel Kırık Duruş).
    4) Seçkin (Elit) Taktiksel Alt Etme ödülü + 4 sn Avcı Akışı.
    5) Canlı Savaş Otopsisi: son 5 sn hasar kaynağı halka tamponu ve ölüm ekranı savunma önerisi.
@@ -116,7 +116,7 @@ const SLOP522=(()=>{
   P.gold=(P.gold||0)+gold;P.mats=P.mats||{};
   P.mats.demir=(P.mats.demir||0)+dm;if(rh)P.mats.ruh=(P.mats.ruh||0)+rh;if(kr)P.mats.kor=(P.mats.kor||0)+kr;
   P.ash522=0;
-  try{msg(T16(`<b>Ocak Ödülü (${n} Kül Yükü):</b> +${gold} altın, +${dm} demir${rh?', +'+rh+' ruh':''}${kr?', +'+kr+' kor':''}`,`<b>Hearth Payout (${n} Ash Load):</b> +${gold} gold, +${dm} iron${rh?', +'+rh+' soul':''}${kr?', +'+kr+' ember':''}`));sfx('crystal');save();}catch(_){}
+  try{msg(T16(`<b>Ocak Ödülü (${n} İniş Yükü):</b> +${gold} altın, +${dm} demir${rh?', +'+rh+' ruh':''}${kr?', +'+kr+' kor':''}`,`<b>Hearth Payout (${n} Descent Load):</b> +${gold} gold, +${dm} iron${rh?', +'+rh+' soul':''}${kr?', +'+kr+' ember':''}`));sfx('crystal');save();}catch(_){}
   return n;
  }
  function ashHud(){
@@ -127,7 +127,7 @@ const SLOP522=(()=>{
   }
   if(!ASH.el)return;
   ASH.el.classList.toggle('on',n>0);
-  if(n>0)ASH.el.textContent=T16(`Kül Yükü ×${n} · +%${n*12} ganimet`,`Ash Load ×${n} · +${n*12}% loot`);
+  if(n>0)ASH.el.textContent=T16(`İniş Yükü ×${n} · +%${n*12} ganimet`,`Descent Load ×${n} · +${n*12}% loot`);
  }
 
  /* ---- 3) Elementel Eşik Patlamaları & Kırılganlık ---- */

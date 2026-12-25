@@ -2,7 +2,7 @@
    atölyede tüm iskelet. Hasar, oyuncu hareketi, silah tutuşu veya kayıt şeması bu modüle bağlı değildir. */
 const HAREKET173={
  ids:['sovalye','bekci','cadi','rahip','avci','arbalet','rahibe','dansci'],
- names:['Kül Şövalyesi','Zincir Bekçisi','Fırtına Cadısı','Kan Rahibi','Gölge Avcısı','Demir Arbaletçi','Kül Mızrakçısı','Ayna Dansçısı'],
+ names:['Pas Şövalyesi','Zincir Bekçisi','Fırtına Cadısı','Kan Rahibi','Gölge Avcısı','Demir Arbaletçi','Kıyı Mızrakçısı','Ayna Dansçısı'],
  upper:['spine_01','spine_02','spine_03','head'], memo:new Map(),
  q:new THREE.Quaternion(),q2:new THREE.Quaternion(),q0:new THREE.Quaternion(),d:new THREE.Quaternion(),neutral:new THREE.Quaternion(),
  studio:null, choice:{id:'idle',phase:0,gain:.29}

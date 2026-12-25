@@ -4,7 +4,7 @@
    O2  Parti içi hediye: çantadan bir eşyayı partideki oyuncuya gönder; alıcı kabul/ret eder (dolu çantada yere düşer).
    O3  Birlik etiketi P.guild25 (en çok 12 harf), HUD adının yanında ve parti selamında.
    O4  Üs baskını: kendi üssünün yakınındayken 8 dk'da bir sürü saldırır; püskürtünce altın + ganimet.
-   O5  Dünya patronu: açık dünyada her 2 saatin ilk 20 dk'sı (UTC çift saat) "Kül Devi" uyanır; pencere başına bir ödül.
+   O5  Dünya patronu: açık dünyada her 2 saatin ilk 20 dk'sı (UTC çift saat) "Kazan Devi" uyanır; pencere başına bir ödül.
    O6  Yapı kodu: beceri dizilimi + pasif ağaç + yükseliş tek satır koda; içe aktarılınca beceri dizilimi uygulanır, ağaç plan olarak gösterilir.
    O7  Kumanda: L1/R1 artık her paneldeki sekmeler arasında gezer (yalnız ayarlar değil).
    Kare başına iş: 0,5 sn adımlı tek zamanlayıcı; DOM yazımı yalnız değişince. */
@@ -40,11 +40,11 @@ function raidTick25(dt){if(!B11.g||Z!==B11.z||P.dead){return;}const g=B11.g.posi
 const WB25={e:null,id:0};
 function wbWin25(){const d=new Date();return d.getUTCHours()%2===0&&d.getUTCMinutes()<20;}
 function wbId25(){return Math.floor(Date.now()/7.2e6);}
-function wbTick25(){if(!Z||!Z.world||P.dead)return;if(WB25.e){if(WB25.e.dead){const id=WB25.e.wb25;WB25.e=null;if(P.wb25!==id){P.wb25=id;const n=Math.round(1500+P.lvl*150);P.gold+=n;P.mats.kor=(P.mats.kor||0)+3;reward25(P.x,P.z,4,3);banner('Kül Devi düştü','+'+n+' altın · 3 kor');save();}}
+function wbTick25(){if(!Z||!Z.world||P.dead)return;if(WB25.e){if(WB25.e.dead){const id=WB25.e.wb25;WB25.e=null;if(P.wb25!==id){P.wb25=id;const n=Math.round(1500+P.lvl*150);P.gold+=n;P.mats.kor=(P.mats.kor||0)+3;reward25(P.x,P.z,4,3);banner('Kazan Devi düştü','+'+n+' altın · 3 kor');save();}}
   else if(WB25.e.z25!==Z)WB25.e=null;return;}
  if(!wbWin25()||P.wb25===wbId25()||WB25.id===wbId25())return;const ks=Object.keys(typeof BOSS!=='undefined'?BOSS:{});if(!ks.length)return;WB25.id=wbId25();
  let e=null;try{e=spawnEnemy(Z,ks[WB25.id%ks.length],P.x+8,P.z+8,3,{boss:1});}catch(x){}if(!e)return;const m=3+Math.min(5,P.lvl/20);e.max*=m;e.hp=e.max;e.wb25=WB25.id;e.z25=Z;WB25.e=e;
- banner('Dünya patronu uyandı','Kül Devi · pencere 20 dk');try{flashFx&&flashFx(.4);}catch(x){}}
+ banner('Dünya patronu uyandı','Kazan Devi · pencere 20 dk');try{flashFx&&flashFx(.4);}catch(x){}}
 /* ---------- O6 yapı kodu ---------- */
 function bcode25(){const o={c:P.cls,l:(P.load||[]).slice(0,6),t:(P.tree||[]).slice(),a:P.asc||null,an:(P.ascN||[]).slice()};return 'KM1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'');}
 function bparse25(s){try{s=String(s||'').trim();if(!s.startsWith('KM1.'))return null;const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));return o&&typeof o==='object'?o:null;}catch(e){return null;}}

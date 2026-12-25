@@ -12,8 +12,8 @@ export function patchAshPayoutCopy50(s){
   const quote=ashPayoutQuote();if(!quote)return 0;
   const {n,gold,dm,rh,kr}=quote;`);
  once("ASH,ashCount,ashCashOut,ashHud,onHitElem","ASH,ashCount,ashPayoutQuote,ashCashOut,ashHud,onHitElem");
- once("if(n>0)ASH.el.textContent=T16(`Kül Yükü ×${n} · +%${n*12} ganimet`,`Ash Load ×${n} · +${n*12}% loot`);",
-      "if(n>0)ASH.el.textContent=T16(`Kül Yükü ×${n} · Nadir ganimet şansı`,`Ash Load ×${n} · Rarity bonus`);");
+ once("if(n>0)ASH.el.textContent=T16(`İniş Yükü ×${n} · +%${n*12} ganimet`,`Descent Load ×${n} · +${n*12}% loot`);",
+      "if(n>0)ASH.el.textContent=T16(`İniş Yükü ×${n} · Nadir ganimet şansı`,`Descent Load ×${n} · Rarity bonus`);");
  once(" const streak=on267()&&DRN267.seri>=2?T16('Kaleye dönüş iniş serisini bitirir.','Returning ends your descent streak.'):'';\n return `<div class=\"cd\" data-ash-rest-choice18>",
  ` const streak=on267()&&DRN267.seri>=2?T16('Kaleye dönüş iniş serisini bitirir.','Returning ends your descent streak.'):'';
  const q=SLOP522.ashPayoutQuote();
@@ -21,7 +21,7 @@ export function patchAshPayoutCopy50(s){
   T16('Altın','Gold')+': +'+T16(gFmt11(q.gold),gFmt11(q.gold).replace(',','.'))+' · '+
   [{v:q.dm,label:T16('Demir Parçası','Iron Shard')},{v:q.rh,label:T16('Ruh Tozu','Soul Dust')},{v:q.kr,label:T16('Kor Özü','Ember Essence')}]
    .filter(m=>m.v>0).map(m=>'+'+m.v+' '+m.label).join(' · ')+'<br>'+
-  T16('Dönüşte Kül Yükü sıfırlanır. İnişe devam edersen nadir ganimet şansı artar.','Returning spends your Ash Load. Keep descending to improve gear rarity odds.')+'</p>':'';
+  T16('Dönüşte İniş Yükü sıfırlanır. İnişe devam edersen nadir ganimet şansı artar.','Returning spends your Descent Load. Keep descending to improve gear rarity odds.')+'</p>':'';
  return \`<div class="cd" data-ash-rest-choice18>`);
  once("${streak?`<p>${streak}</p>`:''}<button class=\"btn sm\" type=\"button\" data-ash-rest-retreat18>",
       "${streak?`<p>${streak}</p>`:''}${payout}<button class=\"btn sm\" type=\"button\" data-ash-rest-retreat18>");

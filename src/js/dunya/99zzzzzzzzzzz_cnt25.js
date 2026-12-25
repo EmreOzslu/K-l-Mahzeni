@@ -3,7 +3,7 @@
    C10 + #63 Oturum: özet (altın, öldürme, seviye, eşya, süre) + oturum başına 3 kısa hedef (ödüllü) + "yarın için 1 hedef".
    Meydan Okumalar paneli (openX('ch25'), 🜄 düğmesi): G7 Kâbus mührü · G8 Çukur (süreli kademe) · G9 Dalga modu + anlaşma ·
    G10 İn patronu (kor ile çağır) · G34/G35 Sınav (3 kat, nimet/lanet; ölüm = başarısız; Kaos: rastgele lanet) · G12 Şöhret ·
-   G31 Haraç dükkânı · G6 Kül Seli (her yarım saatin ilk 10 dk'sı; kırık topla, sandık aç) · G30 Yarık eli · G28 Atlas pasifi.
+   G31 Haraç dükkânı · G6 Kuyu Seli (her yarım saatin ilk 10 dk'sı; kırık topla, sandık aç) · G30 Yarık eli · G28 Atlas pasifi.
    Zindan nesneleri (kat girişinde, kat tohumundan belirlenir → online misafirde aynı): G11 heykel (hesap geneli kalıcı stat) ·
    G31 ritüel sunağı · G32 sefer kalıntısı · #76 lanetli sandık dalgası · G20 yol kampı (demirci/simyacı).
    #77 Patron fazları (%50 yardımcı + öfke, %22 son nefes) · #78 dinamik müzik (8+ saldırgan düşmanda savaş teması, histerezisli).
@@ -79,7 +79,7 @@ function trialPick25(){const T=RUN25.trial;const o=shuffle(BOONS25.slice()).slic
  if(e.rar>=1||e.elite||e.boss)SS25.el=(SS25.el||0)+1;
  if(e.nm25){P.gold+=Math.round((5+P.lvl)*.8);if(Math.random()<.04)reward25(e.x,e.z,1,1);}
  N25.kc=(N25.kc||0)+1;if(N25.kc%10===0){p.ren[Z.act]=(p.ren[Z.act]||0)+1;renChk25();}
- if(seli25()){N25.sk=(N25.sk||0)+1;const g=(e.rar>=1||e.boss)?3:N25.sk%4===0?1:0;if(g){p.ks+=g;if(!N25.seliSeen){N25.seliSeen=1;banner('Kül Seli','Öldürdüklerin Kül Kırığı bırakıyor · Meydan Okumalar → Kül Seli');}}}
+ if(seli25()){N25.sk=(N25.sk||0)+1;const g=(e.rar>=1||e.boss)?3:N25.sk%4===0?1:0;if(g){p.ks+=g;if(!N25.seliSeen){N25.seliSeen=1;banner('Kuyu Seli','Öldürdüklerin Kuyu Kırığı bırakıyor · Meydan Okumalar → Kuyu Seli');}}}
  if(e.breach)p.bh++;
  if(RUN25.pit&&Z===RUN25.pit.z)RUN25.pit.k++;
  if(e.lair25){reward25(e.x,e.z,4,3);P.mats.kor=(P.mats.kor||0);banner('İn patronu düştü','Hedefli ganimet');}
@@ -111,11 +111,11 @@ function waveTick25(){const W=RUN25.wave;if(!W||W.pause)return;if(!inDungeon()){
 function lair25(){if(!inDungeon()){msg('İn patronu zindanda çağrılır');return;}if((P.mats.kor||0)<3){msg('3 kor gerekli');return;}P.mats.kor-=3;closePanel();const ks=Object.keys(BOSS||{});if(!ks.length)return;const k=ks[(ch25().lair++)%ks.length];
  let e=null;try{e=spawnEnemy(Z,k,P.x+3,P.z+3,2,{boss:1});}catch(x){}if(e){e.lair25=1;banner('İn patronu çağrıldı',(BOSS[k]&&BOSS[k].n)||'');}save();}
 /* ---------- HUD şeridi (xhud içinde, yalnız değişince) ---------- */
-function hudTick25(){const el=document.getElementById('xhud');let t='';if(RUN25.pit)t=`⛏ Çukur ${RUN25.pit.k}/${RUN25.pit.need} · ${Math.ceil(RUN25.pit.t)} sn`;else if(RUN25.wave)t=`🜄 Dalga ${RUN25.wave.w}/5`;else if(RUN25.trial)t=`⚖ Sınav ${Math.min(3,RUN25.trial.f)}/3`;else if(EV25.rit)t=`☩ Ritüel ${EV25.rit.w}/3`;else if(Z&&Z.nm25&&inDungeon())t='☠ Kâbus';else if(seli25()&&inDungeon())t='♨ Kül Seli';
+function hudTick25(){const el=document.getElementById('xhud');let t='';if(RUN25.pit)t=`⛏ Çukur ${RUN25.pit.k}/${RUN25.pit.need} · ${Math.ceil(RUN25.pit.t)} sn`;else if(RUN25.wave)t=`🜄 Dalga ${RUN25.wave.w}/5`;else if(RUN25.trial)t=`⚖ Sınav ${Math.min(3,RUN25.trial.f)}/3`;else if(EV25.rit)t=`☩ Ritüel ${EV25.rit.w}/3`;else if(Z&&Z.nm25&&inDungeon())t='☠ Kâbus';else if(seli25()&&inDungeon())t='♨ Kuyu Seli';
  if(!el)return;let c=document.getElementById('c25');if(!t){if(c)c.remove();return;}if(!c){c=document.createElement('span');c.id='c25';c.className='xc';el.appendChild(c);}if(c.textContent!==t)c.textContent=t;}
 /* ---------- panel ---------- */
 const ATL25=[['qty','+%8 eşya miktarı'],['rare','+%5 nadir bulma'],['xp','+%5 deneyim'],['gold','+%10 altın'],['boss','patronlar +1 eşya'],['pack','+1 elit grup']];
-XP.ch25={t:'Meydan Okumalar',tabs:[['ses','Oturum'],['nm','Kâbus'],['pit','Çukur'],['wv','Dalgalar'],['tr','Sınav'],['lair','İn · Yarık'],['ren','Şöhret'],['trib','Haraç · Kül Seli'],['atl','Atlas']],
+XP.ch25={t:'Meydan Okumalar',tabs:[['ses','Oturum'],['nm','Kâbus'],['pit','Çukur'],['wv','Dalgalar'],['tr','Sınav'],['lair','İn · Yarık'],['ren','Şöhret'],['trib','Haraç · Kuyu Seli'],['atl','Atlas']],
  html(){const p=ch25(),t=PTAB||'ses';
   if(t==='ses')return ssHTML25();
   if(t==='nm')return `<p class="xnote">Kâbus mührü açıkken girdiğin her kat kâbusa döner: düşmanlar +%60 can, +%40 hasar; öldürme başına ek altın ve %4 ek ganimet.</p><button class="btn ${p.nm?'pri':''}" data-nm25="1">${p.nm?'Mühür açık · kapat':'Mührü aç'}</button>`;
@@ -124,7 +124,7 @@ XP.ch25={t:'Meydan Okumalar',tabs:[['ses','Oturum'],['nm','Kâbus'],['pit','Çuk
   if(t==='tr')return `<p class="xnote">3 kat üst üste; her kat başında nimet/lanet seç. Can yerine onur: ölürsen sınav biter. Kaos Sınavı: seçim yok, rastgele kural.</p><div class="row"><button class="btn pri" data-tr25="0">Sekhema Sınavı</button><button class="btn" data-tr25="1">Kaos Sınavı</button></div>${RUN25.trial?'<p>Sınav sürüyor: kat '+RUN25.trial.f+'/3</p>':''}`;
   if(t==='lair')return `<p class="xnote">İn patronu: 3 kor ile bulunduğun kata çağır; hedefli ganimet (4 sandık). Yarık eli: yarık düşmanları sayılır, 100'de yarık lordu.</p><p>Kor: <b>${P.mats.kor||0}</b> · Yarık eli: <b>${p.bh}</b>/100</p><div class="row"><button class="btn pri" data-lair25="1" ${(P.mats.kor||0)>=3?'':'disabled'}>İn patronunu çağır</button><button class="btn" data-bh25="1" ${p.bh>=100?'':'disabled'}>Yarık lordunu çağır</button></div>`;
   if(t==='ren')return `<p class="xnote">Diyar başına şöhret: 10 öldürme = 1, kat inişi = 5, heykel = 3. Eşiklerde kalıcı ödül.</p>${ACTS.map((A,i)=>{const v=p.ren[i]||0;return `<div class="gl25${v>=600?' on':''}"><span><b>${esc(A.n)}</b></span><small>${v} · ${REN25.map(([n,d])=>(v>=n?'✔ ':'○ ')+d).join(' · ')}</small></div>`;}).join('')}<p>Heykeller (hesap): ${+localStorage.getItem('km_statn25')||0}</p>`;
-  if(t==='trib')return `<p class="xnote">Ritüel sunaklarından haraç, Kül Seli'nde (her yarım saatin ilk 10 dk'sı) Kül Kırığı toplanır.</p><p>Haraç: <b>${p.trib}</b> · Kül Kırığı: <b>${p.ks}</b> · Kül Seli ${seli25()?'<b style="color:#ff9a50">şu an aktif</b>':'kapalı'}</p><div class="row"><button class="btn" data-tb25s="a" ${p.trib>=40?'':'disabled'}>Nadir sandık (40 haraç)</button><button class="btn" data-tb25s="b" ${p.trib>=60?'':'disabled'}>4 demir (60 haraç)</button><button class="btn" data-tb25s="c" ${p.trib>=60?'':'disabled'}>3 kor (60 haraç)</button><button class="btn pri" data-ks25="1" ${p.ks>=60?'':'disabled'}>Kül sandığı (60 kırık)</button></div>`;
+  if(t==='trib')return `<p class="xnote">Ritüel sunaklarından haraç, Kuyu Seli'nde (her yarım saatin ilk 10 dk'sı) Kuyu Kırığı toplanır.</p><p>Haraç: <b>${p.trib}</b> · Kuyu Kırığı: <b>${p.ks}</b> · Kuyu Seli ${seli25()?'<b style="color:#ff9a50">şu an aktif</b>':'kapalı'}</p><div class="row"><button class="btn" data-tb25s="a" ${p.trib>=40?'':'disabled'}>Nadir sandık (40 haraç)</button><button class="btn" data-tb25s="b" ${p.trib>=60?'':'disabled'}>4 demir (60 haraç)</button><button class="btn" data-tb25s="c" ${p.trib>=60?'':'disabled'}>3 kor (60 haraç)</button><button class="btn pri" data-ks25="1" ${p.ks>=60?'':'disabled'}>Kül sandığı (60 kırık)</button></div>`;
   const pts=Math.floor((P.mapsDone||0)/2),A=p.atl||(p.atl={}),u=Object.keys(A).length;
   return `<p class="xnote">Atlas pasifi: her 2 tamamlanan harita 1 puan. ${P.atlas?'':'(Atlas tüm bölgeler bitince açılır.)'}</p><p>Puan: <b>${pts-u}</b>/${pts}</p>${ATL25.map(([k,d])=>`<button class="btn sm${A[k]?' pri':''}" data-at25="${k}" ${A[k]||pts-u<=0?'disabled':''}>${d}</button>`).join(' ')}`;},
  bind(B){const p=ch25(),on=(s,f)=>B.querySelectorAll(s).forEach(b=>b.onclick=()=>{f(b);if(PANEL)renderPanel();});

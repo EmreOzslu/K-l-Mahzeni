@@ -36,7 +36,7 @@ const KALINTI957=(()=>{
    ['ZİNCİRİN SONU','Kafes aşağı indi. Yukarı yalnız boş halat döndü.','CHAIN’S END','The cage descended. Only an empty rope came back.'],
    ['EŞİKTEKİ SES','Kapı kapandı; aşağıdan taşa üç kez vuruldu.','THRESHOLD ECHO','The gate shut; three knocks came from below.']],
   wp:[
-   ['KÜL İZİ','İlk gezgin buraya döndü. Adını taşa bıraktı.','ASH TRACE','The first traveler returned and left a name in stone.'],
+   ['KOR İZİ','İlk gezgin buraya döndü. Adını taşa bıraktı.','ASH TRACE','The first traveler returned and left a name in stone.'],
    ['YOL HAFIZASI','Taşın yüzündeki son çizgi kaleye bakıyordu.','ROAD MEMORY','The last mark on the stone faced the keep.']]
  };
  function variant(z,it){return ((Math.imul((z.floor|0)+1,0x45d9f3b)^Math.imul(Math.floor(it.x*16),0x27d4eb2d)^Math.imul(Math.floor(it.z*16),0x165667b1)^(z.seed|0))>>>0)%3;}

@@ -125,7 +125,7 @@ function reinforce(){if(!inDungeon()||!P.merc||REIN.cd>0||guestNet())return;cons
 XTICK.push(dt=>{if(REIN.cd>0)REIN.cd-=dt;actBtns();});
 
 /* ===== 16) EVCİL KOLEKSİYONU ===== */
-const PETS={isik:{n:'Işık Ruhu',c:0x9fe8ff,d:'Şimşek atar'},kuzgun:{n:'Kuzgun',c:0x2a2a3a,d:'+%15 altın',st:{}},alev:{n:'Alev Ruhu',c:0xff7a20,d:'Ateş topları atar, +%10 ateş hasarı',st:{fireP:10}},kedi:{n:'Kül Kedisi',c:0xb0a080,d:'+%8 hareket, +%10 nadirlik',st:{move:8,rares:10}},kristal:{n:'Kristal Ruh',c:0xc080ff,d:'+%5 kritik',st:{crit:5}}};
+const PETS={isik:{n:'Işık Ruhu',c:0x9fe8ff,d:'Şimşek atar'},kuzgun:{n:'Kuzgun',c:0x2a2a3a,d:'+%15 altın',st:{}},alev:{n:'Alev Ruhu',c:0xff7a20,d:'Ateş topları atar, +%10 ateş hasarı',st:{fireP:10}},kedi:{n:'Baca Kedisi',c:0xb0a080,d:'+%8 hareket, +%10 nadirlik',st:{move:8,rares:10}},kristal:{n:'Kristal Ruh',c:0xc080ff,d:'+%5 kritik',st:{crit:5}}};
 XSTAT.push(add=>{if(!P.petUnl||P.pet===false)return;const p=PETS[P.petSel||'isik'];if(p&&p.st)for(const k in p.st)add(k,p.st[k]);});
 {const _dg4=dropGold;dropGold=function(n,x,z){return _dg4(n*((P.petSel==='kuzgun')?1.15:1),x,z);};}
 

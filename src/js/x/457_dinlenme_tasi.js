@@ -3,9 +3,9 @@
    · "ekran yukardan film gibi biraz daralır kamera %30 yataylaşır %50 karakterimize yaklaşır"
    · "beceri pasifi itemleri ... ipuçları lore ... combolar hakkında bilgiler" · "statları pasifleri becerileri itemleri düzenleyebileceğimiz"
    · "hasar almaz hasar gelmez (kül yağmuru dahil)" · "tatlı taverna müziği ... rahatlatıcı".
-   Güvenli odada taş yoktu (268 yalnız ateş koyar); taş ateşin yanına eklenir. Yeni ışık yok: rünler ışık saçmayan turkuaz yüzeyler.
+   Güvenli odada taş yoktu (268 yalnız ateş koyar); taş ateşin yanına eklenir. Yeni ışık yok: rünler ışık saçmayan pirinç yüzeyler.
    Hareket: Mesh2Motion insan kütüphanesinden (CC0, github.com/Mesh2Motion/mesh2motion-app) "kneel" (oturuş) ve
-   "meditate" (bağdaş) klipleri, tools/mocap_dinlen457.py ile Kül Şövalyesi ve Fırtına Cadısı iskeletlerine tüm gövdeyle
+   "meditate" (bağdaş) klipleri, tools/mocap_dinlen457.py ile Pas Şövalyesi ve Fırtına Cadısı iskeletlerine tüm gövdeyle
    aktarıldı. Lisanslı veya ticari olmayan kayıttan veri yok. Diğer sınıflarda poz yok; kamera, şerit, defter ve müzik çalışır.
    Müzik: assets/muzik/han457.mp3, tools/han_muzik457.py ile özgün prosedürel (dış örnek yok).
    Oda: güvenli odanın içinde hasar yok (düşman, tuzak, yanma, bölge kuralı: kül yağmuru, zehirli sis, kızgın zemin).
@@ -40,7 +40,7 @@ function restExitCard(z){
   chest:['Bekçi Sandığı’nı aç. Taş geçidin mührü kalkacak.','Open the Warden’s Chest to lift the seal on the stone portal.'],
   portal:['Mühür kalktı. Turkuaz geçitten bir sonraki kata in.','The seal is lifted. Take the turquoise portal to the next floor.']
  }[step];
- return `<div class="cd" data-rest-exit-step="${step}"><span class="ic" aria-hidden="true" style="color:#40e0d0">↧</span><div class="tx"><b>${T16('Bu katın çıkışı','Exit this floor')}</b><p>${T16(copy[0],copy[1])}</p></div></div>`;
+ return `<div class="cd" data-rest-exit-step="${step}"><span class="ic" aria-hidden="true" style="color:#d9b27a">↧</span><div class="tx"><b>${T16('Bu katın çıkışı','Exit this floor')}</b><p>${T16(copy[0],copy[1])}</p></div></div>`;
 }
 // 511 · Hazır takıma göre isteğe bağlı saha talimi; otomatik beceri, ödül ve kayıt yok.
 const REST_TRAIN511={
@@ -74,7 +74,7 @@ function restTrainingCard511(cls,load,z){
  const cards=restTrainingChoices511(cls,load,z);
  const visible=cards.map(p=>{
   const names=p.slice(0,2).map(k=>esc(load.find(s=>s?.key===k).n)).join(' → ');
-  return `<div class="cd" data-training511><span class="ic" style="color:#40e0d0">✦</span><div class="tx"><b>${T16('Saha talimi','Field drill')} · ${esc(T16(...p[2]))}</b><p>${esc(T16(...p[3]))}</p><em>${names}</em></div></div>`;
+  return `<div class="cd" data-training511><span class="ic" style="color:#d9b27a">✦</span><div class="tx"><b>${T16('Saha talimi','Field drill')} · ${esc(T16(...p[2]))}</b><p>${esc(T16(...p[3]))}</p><em>${names}</em></div></div>`;
  }).join('');
  const hint=REST_HINTS06.find(([last])=>z.floor<=last)?.[1];
  return visible+(hint?`<div class="cd" data-rest-hint06><span class="ic" aria-hidden="true">◈</span><div class="tx"><b>${T16('Bölge notu','Area note')}</b><p>${esc(T16(...hint))}</p></div></div>`:'');
@@ -199,7 +199,7 @@ const DIN457={
   // Never record an installed marker when placement didn't succeed.
   if(x==null)return false;
   const M=propMats(),g=new THREE.Group();g.name='dinlenme-tasi457';g.position.set(x,0,y);g.rotation.y=Math.atan2(s.x-x,s.y-y);
-  if(!DIN457.rm)DIN457.rm=new THREE.MeshBasicMaterial({color:0x40e0d0});
+  if(!DIN457.rm)DIN457.rm=new THREE.MeshBasicMaterial({color:0xd9b27a});
   const st=mesh(RG.box,M.stoneD,g,0,.82,0,.52,1.64,.3);st.rotation.z=.05;st.rotation.x=-.04;
   mesh(RG.box,M.stoneD,g,0,1.68,0,.4,.14,.26).rotation.z=-.12;
   for(let i=0;i<5;i++){const a=i/5*6.28;mesh(RG.sph,M.stoneD,g,Math.cos(a)*.42,.05,Math.sin(a)*.3,.16,.1,.16);}
@@ -274,39 +274,39 @@ body.rest457 #hud{opacity:0;pointer-events:none;transition:opacity .6s}
 body.rest457 #hud,body.rest457 #hud *{pointer-events:none!important}
 #rest457{position:fixed;z-index:31;right:2.2vw;top:13vh;bottom:13vh;width:min(420px,40vw);display:flex;flex-direction:column;
  background:linear-gradient(180deg,rgba(18,20,24,.93),rgba(12,13,16,.95));border:1px solid rgba(184,155,106,.35);border-radius:10px;
- box-shadow:0 0 0 1px rgba(64,224,208,.08),0 18px 50px rgba(0,0,0,.6);color:#e8e0d0;font-size:13px;opacity:0;transform:translateX(18px);
+ box-shadow:0 0 0 1px rgba(217,178,122,.08),0 18px 50px rgba(0,0,0,.6);color:#e8e0d0;font-size:13px;opacity:0;transform:translateX(18px);
  transition:opacity .5s,transform .5s;pointer-events:none}
 #rest457.on{opacity:1;transform:none;pointer-events:auto}
 body.mob #rest457{left:3vw;right:3vw;width:auto;top:12vh;bottom:12vh;transform:translateY(12px)}
 body.mob #rest457.on{transform:none}
 #rest457 .hd{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid rgba(184,155,106,.18)}
-#rest457 .hd .gl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#40e0d0;border:1px solid rgba(64,224,208,.45);
- box-shadow:0 0 12px rgba(64,224,208,.25) inset;font-size:16px}
+#rest457 .hd .gl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#d9b27a;border:1px solid rgba(217,178,122,.45);
+ box-shadow:0 0 12px rgba(217,178,122,.25) inset;font-size:16px}
 #rest457 .hd b{font-family:Cinzel,serif;letter-spacing:.06em;color:var(--ember,#B89B6A);font-size:15px}
 #rest457 .hd small{display:block;color:var(--dim,#A7A096);font-size:11px}
 #rest457 .restTabs457{flex:none;display:flex;gap:4px;padding:6px 10px;flex-wrap:wrap}
 #rest457 .restTabs457 button{flex:1 1 auto;min-width:54px;background:rgba(255,255,255,.03);border:1px solid rgba(184,155,106,.22);border-radius:7px;color:#cfc6b4;
  padding:6px 4px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 #rest457 .restTabs457 button i{font-style:normal;font-size:15px;color:var(--ember,#B89B6A)}
-#rest457 .restTabs457 button.on{border-color:#40e0d0;color:#e8fffb;background:rgba(64,224,208,.08)}
-#rest457 .restTabs457 button.on i{color:#40e0d0}
+#rest457 .restTabs457 button.on{border-color:#d9b27a;color:#fff3dc;background:rgba(217,178,122,.08)}
+#rest457 .restTabs457 button.on i{color:#d9b27a}
 #rest457 .restBody457{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 12px 10px}
 #rest457 .cd{display:flex;gap:10px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.05)}
 #rest457 .cd .ic{flex:0 0 34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid currentColor;background:rgba(0,0,0,.25)}
 #rest457 .cd .ic svg{width:20px;height:20px}
 #rest457 .cd .tx b{color:#f2ece0;font-weight:600}
 #rest457 .cd .tx p{margin:2px 0 0;color:var(--dim,#A7A096);line-height:1.35}
-#rest457 .cd .tx em{font-style:normal;color:#40e0d0;font-size:11px}
-#rest457 .cd.ok .tx b{color:#9ff5ea}
+#rest457 .cd .tx em{font-style:normal;color:#d9b27a;font-size:11px}
+#rest457 .cd.ok .tx b{color:#f0d9ae}
 #rest457 .pairs457{margin:4px 0 0;padding-inline-start:16px;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
 #rest457 .cd .ic5{transform:scale(.85);transform-origin:top left}
 #rest457 .nt{color:var(--dim,#A7A096);font-size:11px;padding:6px 6px 2px}
-#rest457 .nt.hot{color:#40e0d0}
+#rest457 .nt.hot{color:#d9b27a}
 #rest457 .lo{font-style:italic;color:#d8cfbd;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.45}
 #rest457 .lo:before{content:'❦ ';color:var(--ember,#B89B6A);font-style:normal}
 #rest457 .ft{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 10px 10px;border-top:1px solid rgba(184,155,106,.18)}
 #rest457 .ft button{background:rgba(184,155,106,.1);border:1px solid rgba(184,155,106,.35);border-radius:7px;color:#efe6d4;padding:7px 2px;font-size:11px;cursor:pointer}
-#rest457 .ft button.up{grid-column:1/-1;background:rgba(64,224,208,.1);border-color:rgba(64,224,208,.45);color:#dffffb}
+#rest457 .ft button.up{grid-column:1/-1;background:rgba(217,178,122,.1);border-color:rgba(217,178,122,.45);color:#dffffb}
 #rest457 .cd .tx{flex:1;min-width:0}
 /* KM-457-MOBIL · Emre: "Dinlenme taşının paneli mobilde iyi açılmıyor ... İpuçları gözükmüyor inanılmaz dar".
    Telefonda (body.mob) eski kutu 76vh'ye sıkışıp başlık, iki satır sekme ve iki satır alt tuşlarla gövdeye ~110 px bırakıyordu.
@@ -400,7 +400,7 @@ body.mob #rest457 .nt{font-size:11.5px}
   return restTrainingCard511(P.cls,L,Z)+L.map(s=>`<div class="cd">${this.iconSk(s)}<div class="tx"><b>${esc(s.n||s.key)}</b>${s.cost?` <em>${s.cost} ${T16('mana','mana')}</em>`:''}<p>${esc(s.d||'')}</p>${(s.tags||[]).length?`<em>${esc(s.tags.join(' · '))}</em>`:''}</div></div>`).join('');},
  h_pas(){const ids=P.tree||[],N=ids.map(i=>TREE[i]).filter(Boolean),big=N.filter(n=>n.t==='k'||n.t==='n'),small=N.filter(n=>n.t==='s').length;
   let h=P.treePts>0?`<div class="nt hot">✦ ${T16(`${P.treePts} pasif puanın harcanmayı bekliyor`,`${P.treePts} passive points unspent`)}</div>`:'';
-  h+=big.map(n=>`<div class="cd"><span class="ic" style="color:${n.t==='k'?'#40e0d0':'#B89B6A'}">${n.t==='k'?'◆':'◇'}</span><div class="tx"><b>${esc(n.name||'')}</b><p>${nodeText(n)}</p></div></div>`).join('');
+  h+=big.map(n=>`<div class="cd"><span class="ic" style="color:${n.t==='k'?'#d9b27a':'#B89B6A'}">${n.t==='k'?'◆':'◇'}</span><div class="tx"><b>${esc(n.name||'')}</b><p>${nodeText(n)}</p></div></div>`).join('');
   h+=`<div class="nt">${T16(`${small} küçük düğüm`,`${small} small nodes`)}${big.length?'':T16(' · henüz büyük düğüm yok',' · no notable yet')}</div>`;return h;},
  h_eq(){const E=P.eq||{},ks=Object.keys(E).filter(k=>E[k]);if(!ks.length)return`<div class="nt">${T16('Kuşanılmış eşya yok.','Nothing equipped.')}</div>`;
   return ks.map(k=>{const it=E[k];return`<div class="cd"><div style="flex:0 0 40px">${cellHTML(it,'',false)}</div><div class="tx"><b style="color:${itemCol(it)}">${esc(labelText(it)||'')}</b><p>${esc((RARN&&RARN[it.rar])||'')}${it.il?' · '+T16('seviye','level')+' '+it.il:''}</p></div></div>`;}).join('');},
@@ -424,11 +424,11 @@ body.mob #rest457 .nt{font-size:11.5px}
    const points=[[route.refuge,T16('Sonraki güvenli oda','Next safe room')],[route.warden,T16('Sonraki Diyar Bekçisi','Next Realm Warden')],[route.gate,T16('Sonraki dönüm hedefi','Next milestone')]]
     .filter(p=>p[0]).sort((a,b)=>a[0]-b[0]).map(([n,name])=>`<li>${esc(name)}: <strong>${T16(`${n}. kat`,`Floor ${n}`)}</strong></li>`).join('');
    const safe=!!(this.station&&P&&inRoom268(this.station.r,P.x,P.z,0));
-   h=`<div class="cd" data-route507><span class="ic" aria-hidden="true" style="color:#40e0d0">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${safe?`<p>${T16('Şu anda güvenli odadasın.','You are in a safe room now.')}</p>`:''}${points?`<ul class="pairs457">${points}</ul>`:`<p>${T16('Bu güzergâhta ileride başka hedef yok.','No further targets remain on this route.')}</p>`}</div></div>`+h;
+   h=`<div class="cd" data-route507><span class="ic" aria-hidden="true" style="color:#d9b27a">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${safe?`<p>${T16('Şu anda güvenli odadasın.','You are in a safe room now.')}</p>`:''}${points?`<ul class="pairs457">${points}</ul>`:`<p>${T16('Bu güzergâhta ileride başka hedef yok.','No further targets remain on this route.')}</p>`}</div></div>`+h;
   }
   h=restExitCard(Z)+h;
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
-  if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
+  if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#d9b27a">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
   return h;},
  h_lore(){const L=typeof LORE!=='undefined'?LORE:[];return L.map(t=>`<div class="lo">${esc(t)}</div>`).join('')||`<div class="nt">—</div>`;}
 };

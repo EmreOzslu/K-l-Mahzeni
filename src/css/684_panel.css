@@ -1,11 +1,11 @@
 /* 684 · pasif ağaç önerisi, ölüm cümlesi, sınıf şeridi */
-#treeSvg .yol684{fill:none;stroke:#4fe0c8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10;opacity:.95}
-#treeSvg .hedef684{fill:none;stroke:#4fe0c8;stroke-width:3;pointer-events:none}
+#treeSvg .yol684{fill:none;stroke:#d9b27a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10;opacity:.95}
+#treeSvg .hedef684{fill:none;stroke:#d9b27a;stroke-width:3;pointer-events:none}
 .oneri684{margin-top:6px;font-size:12.5px;line-height:1.35}
-.oneri684 b{color:#8ff0de}.oneri684 small{display:block;color:#cbbda6;margin:2px 0 5px}
+.oneri684 b{color:#f0d9ae}.oneri684 small{display:block;color:#cbbda6;margin:2px 0 5px}
 .oneri684 .btn{min-height:40px;padding:4px 14px}
 #olum684{max-width:560px;margin:4px auto 10px;color:#e8dcc4;font:500 15px/1.45 system-ui,sans-serif}
-#olum684 p{margin:0 0 3px}#olum684 b{color:#ff9a6a}#olum684 .ek{color:#8fe0d0}
+#olum684 p{margin:0 0 3px}#olum684 b{color:#ff9a6a}#olum684 .ek{color:#e6d8bd}
 @layer km218{
  #deadO:has(#olum684 p) .xrc small{display:none!important}
 }

@@ -1,11 +1,11 @@
 /* 601 · Kül Yükü: unutan arayüz (Opus · 5 büyük gelişim, 3/5)
- Neden: Emre'nin 100 fikir listesinde 1 numara. 522'nin Kül Yükü (0..10) şimdiye kadar yalnız ganimet
+ Neden: Emre'nin 100 fikir listesinde 1 numara. 522'nin İniş Yükü (0..10) şimdiye kadar yalnız ganimet
  yüzdesiydi; artık derinliği hissettiriyor. Kasabaya dönmeden indikçe arayüz "unutur":
    3+  harita küle bulanır (#mmw/#mm soluk ve sepya),
    6+  adlar silikleşir: patron/hedef çubuğundaki ad (#bbN) bulanır, mesaj akışı (#msgs) solar,
    9+  kenarlarda kül perdesi ve ara sıra fısıltı satırı.
  Asla gizlenmez: can/mana, beceriler, uyarı parıltıları (599), patron can çubuğu, eşya ve kapı/portal etiketleri.
- Dinlenme taşında (457) ya da kasabada hepsi geri gelir. 600, Kül Yükü arttıkça Hatıralı şansını artırır.
+ Dinlenme taşında (457) ya da kasabada hepsi geri gelir. 600, İniş Yükü arttıkça Hatıralı şansını artırır.
  Ayar: SET.unut601 'acik' (varsayılan) | 'hafif' (yalnız harita) | 'kapali'. Sınıflar yalnız değişince yazılır. */
 const UN601=(()=>{
  const S={tier:-1,t:0,next:0,el:null,fis:null,fisT:0,last:-1};
@@ -48,7 +48,7 @@ const UN601=(()=>{
  /* ---- ayar satırı ---- */
  if(typeof setHTML==='function'){const _sh=setHTML;setHTML=function(){
   const v=mode(),b=(x,t)=>`<button class="btn sm${v===x?' pri':''}" data-unut601="${x}">${t}</button>`;
-  return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T16('Kül Yükü arayüzü unutsun','Ash Load fades the UI')} ${b('acik',T16('açık','on'))}${b('hafif',T16('hafif','light'))}${b('kapali',T16('kapalı','off'))}</div></div>`;};}
+  return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T16('İniş Yükü arayüzü unutsun','Descent Load fades the UI')} ${b('acik',T16('açık','on'))}${b('hafif',T16('hafif','light'))}${b('kapali',T16('kapalı','off'))}</div></div>`;};}
  if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',ev=>{
   const t=ev.target&&ev.target.closest&&ev.target.closest('[data-unut601]');if(!t)return;
   SET.unut601=t.dataset.unut601;saveSet();S.next=0;if(typeof renderPanel==='function')renderPanel();

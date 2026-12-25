@@ -1,5 +1,5 @@
 /* 161 · İngilizce modda kalan kısa arayüz metinleri (gece testi: ustalık, ilah yolu, set/etiket, zindan bildirimleri) */
-const ET161={'Kemik Kıran':'Bonebreaker','Kül Yiyen':'Ash Eater','Son Nöbetçi':'Last Sentinel','Kör Avcı':'Blind Hunter','Mezar Açan':'Graveopener','Sessiz Cellat':'Silent Executioner','Yarım Ruh':'Half-Soul','Paslı Diş':'Rusttooth','Gölge Dilencisi':'Shadow Beggar','Kan Saymanı':'Blood Counter','Eski Bekçi':'Old Warden','Lanetli Kâtip':'Cursed Scribe'};
+const ET161={'Kemik Kıran':'Bonebreaker','Cüruf Yiyen':'Slag Eater','Son Nöbetçi':'Last Sentinel','Kör Avcı':'Blind Hunter','Mezar Açan':'Graveopener','Sessiz Cellat':'Silent Executioner','Yarım Ruh':'Half-Soul','Paslı Diş':'Rusttooth','Gölge Dilencisi':'Shadow Beggar','Kan Saymanı':'Blood Counter','Eski Bekçi':'Old Warden','Lanetli Kâtip':'Cursed Scribe'};
 if(typeof EN12D!=='undefined'){const U161={
  'Her beceriye seviyeyle açılan 3 varyant · birini seç':'3 variants per skill unlock with level · pick one',
  'Ustalık hareketleri · seviye ilerledikçe açılır':'Mastery moves · unlock as you level up',
@@ -19,7 +19,7 @@ if(typeof EN12D!=='undefined'){const U161={
  'Akrep Kuyruğu':'Scorpion Tail','Altın Dokunuş':'Golden Touch','Ateş Rünü':'Fire Rune','Ayı Gücü':'Bear Strength','Ağır Mekanizma':'Heavy Mechanism','Aşırı Öldürme':'Overkill',
  'Büyü Ustası':'Spell Master','Delici Uç':'Piercing Tip','Dört Vuruşluk Kombo':'Four-Hit Combo','Ember Yürek':'Ember Heart','Gök Kılıcı':'Sky Sword','Göktaşı Darbesi':'Meteor Strike',
  'Gölge Ruhu':'Shadow Spirit','Gölge Takla':'Shadow Roll','Işık Kanatları':'Wings of Light','Işık Örtüsü':'Veil of Light','Kan Avı':'Blood Hunt','Kan Bağı':'Blood Bond','Kan Büyüsü':'Blood Magic',
- 'Kan Hücumu':'Blood Charge','Katliam Hırsı':'Slaughter Greed','Kül Avatarı':'Ash Avatar','Kül Bilgeliği':'Ash Wisdom','Kül Tanrısı':'Ash God','Kül Yağmuru':'Ash Rain','Kıvılcım Çakmağı':'Spark Flint',
+ 'Kan Hücumu':'Blood Charge','Katliam Hırsı':'Slaughter Greed','Ocak Avatarı':'Furnace Avatar','Ocak Bilgeliği':'Furnace Lore','Ocak Tanrısı':'Furnace God','Kül Yağmuru':'Ash Rain','Kıvılcım Çakmağı':'Spark Flint',
  'Kızıl Bıçak Fırtınası':'Crimson Blade Storm','Patlayıcı Cephane':'Explosive Ammo','Ruh Kalkanı':'Spirit Shield','Rüzgâr Dansı':'Wind Dance','Savaş Narası':'War Cry','Sharp Nişan':'Sharp Aim',
  'Venomous Bıçak':'Venomous Blade','Wide Rün':'Wide Rune','Yoğun Rün':'Dense Rune','Yüce Form':'Exalted Form','Zaman Bükücü':'Time Bender','Zaman Kırığı':'Time Shard','Çürüme':'Rot',
  'Yeni Derinlik Rekoru':'New Depth Record','▲ Daha iyi eşya':'▲ Better item','Daha iyi eşya':'Better item','Daha iyi eşya yok':'No better items','Dokun':'Tap',
@@ -32,7 +32,7 @@ if(typeof EN12D!=='undefined'){const U161={
  'İlah 5 · Yıldız Yağmuru':'Divine 5 · Starfall','İlah 6 · Zaman Efendisi':'Divine 6 · Lord of Time','İlah 7 · Kara Delik':'Divine 7 · Black Hole','İlah 8 · Tanrının Eli':'Divine 8 · Hand of God','İlah 9 · KIYAMET':'Divine 9 · APOCALYPSE',
  '%25 daha hızlı hareket edersin; taklan ışınlanmaya dönüşür ve iz bırakır.':'You move 25% faster; your roll becomes a teleport and leaves a trail.',
  '20+ katliam serisinde %25 daha hızlı saldırırsın, kızıl aura kaplar.':'At a 20+ kill streak you attack 25% faster, wrapped in a crimson aura.',
- '30 katliam serisinde Kül Avatarı kendiliğinden uyanır.':'At a 30 kill streak the Ash Avatar awakens on its own.',
+ '30 katliam serisinde Ocak Avatarı kendiliğinden uyanır.':'At a 30 kill streak the Furnace Avatar awakens on its own.',
  'Ayağının altında sürekli yanan kutsal bir daire düşmanları yakar.':'A holy circle always burning under your feet scorches enemies.',
  'Beceri bekleme süreleri %25 kısalır, takla anında yenilenir.':'Skill cooldowns are 25% shorter; roll recharges instantly.',
  "Canı %12'nin altına düşen sıradan ve büyülü düşmanları tek vuruşta parçalarsın.":'Normal and magic enemies below 12% life are shattered in one hit.',
