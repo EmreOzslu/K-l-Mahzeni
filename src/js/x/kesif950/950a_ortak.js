@@ -2,14 +2,21 @@
    ve işaret çizeri (nota, ünlem, hançer, zzz: tek InstancedMesh, kameraya dönük, ışıksız). Kapatma: ?c950=0 (kanarya) ?c952=0 ?c954=0 ?c955=0 */
 const KSF950=(()=>{
  const T=(a,b)=>T16(a,b),AY={};
- /* 2026-12-25 (Emre): bu üçü oyuna kendiliğinden karışıyordu, Ayarlar'dan açılana kadar kapalı durur. Deneme: ?cNNN=1. Kayıtları silinmez */
- const KAPALI={1078:1,1100:1,1105:1},UQ=new URLSearchParams(location.search),secik=n=>KAPALI[n]?SET['k'+n]===true||SET['k'+n]!==false&&UQ.get('c'+n)==='1':SET['k'+n]!==false;
+ /* KAPALI: yalnız Emre'nin onayıyla kapalı başlatılan modül numaraları (şimdilik yok; 1078, 1100, 1105 açık). Deneme: ?cNNN=1. Kayıtları silinmez */
+ const KAPALI={},UQ=new URLSearchParams(location.search),secik=n=>KAPALI[n]?SET['k'+n]===true||SET['k'+n]!==false&&UQ.get('c'+n)==='1':SET['k'+n]!==false;
  const acik=n=>acik710(n)&&(typeof SET==='undefined'?!KAPALI[n]:secik(n));
  /* özel iş konabilir mi: elle kurulu 1-2 (557), 5'li dönüm katları (713), patron, bölüm bekçisi (25), eğitim, giriş ve arena katları hariç */
  const donum=z=>!!(z.boss||z.hand557||z.prolog10||z.train||z.pvp||z.eski955||z.kuyu||(z.el713&&!z.ds767)||(z.ff||z.floor)%5===0);
  const uygun=z=>!!(z&&z.kind==='dungeon'&&realFloor(z)&&!donum(z));
  /* sade kat: ayrıca 268'in dönüm (Diyar Bekçisi) ve güvenli oda katı değil. Av ve eski kat yalnız buralarda başlar */
  const sade=z=>{if(!uygun(z))return false;const p=plan268(z.floor);return !p.donum&&!p.safe;};
+ /* Kat sırası: her sistem kendi başına zar atınca tek kata yedi karşılaşma düşüyordu (ölçüldü: 7. kat). Karşılaşmalar tek yerden yer ister:
+    eski dolgular (kayıkçı, lejyon, lanet sunağı, zar, 77'nin odası) kat başına en çok 2; canlı dünyanınkiler (inişçi, yalancı dirilen, korkuluk, eser) usta ve kuşatılmış ekiple birlikte en çok 2.
+    Yer bulamayan kaybolmaz: kendi kaydı durur, iki kez geri çevrilen üçüncüde yerini alır. */
+ const DOLGU={charon:1,legion:1,curse5:1,bet5:1,ev7:1},BEK={};
+ function yer(z,k){if(!z||!z.floor)return true;const q=z.sira950||(z.sira950={d:0,y:0,v:{}});if(DOLGU[k]&&q.v[k])return false;/* aynı dolgu iki kez düşmez */if(q.v[k]!==undefined)return q.v[k];if(DOLGU[k])return q.v[k]=q.d<2&&!!++q.d;
+  let s=q.y;try{if(typeof USTA1134!=='undefined'&&USTA1134.on()){const r=USTA1134.rec(),u=r&&USTA1134.burada(r,z.floor);if(u&&(!r.l[u]||r.o[u]))s++;}}catch(e){}const ek=P&&P.k1078&&P.k1078.ekp;if(ek&&ek.some&&ek.some(e=>e.d==='kayip'&&e.f===z.floor))s++;
+  if(s<2||(BEK[k]|0)>=2){BEK[k]=0;q.y++;return q.v[k]=true;}BEK[k]=(BEK[k]|0)+1;return q.v[k]=false;}
  const tohum=(a,b)=>{let h=Math.imul((a|0)^Math.imul((b|0)+1,0x9e3779b1),0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^(h>>>16))>>>0;};
  const RNG=a=>{a=a>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
  /* hedefe yürüme uzaklığı: her açık hücrede adım sayısı (dört yön) */
@@ -54,5 +61,5 @@ const KSF950=(()=>{
  /* söz verilmiş ödül: eleğe (53, 415) takılmaz. Eşsiz ve İlahi yine oyunun ganimet saatine (418) bağlı; sabit verilen tek parça hariç */
  const odul=(it,x,z,sabit)=>{if(it){it._k=1;sabit?CAD418.fixed(it,x,z):dropItem(it,x,z);}};
  const nadir=(r,yedek)=>CAD418.ready(r)?r:yedek;
- return{odul,nadir,T,acik,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
+ return{odul,nadir,T,acik,yer,donum,uygun,sade,tohum,RNG,alan,ileri,IL,isaret,surekli,kare,ayar,ok,ses,I};
 })();

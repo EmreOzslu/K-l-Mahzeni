@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Varsayılan oyunda Canlı Kuyu (1078), eserler (1100) ve kalıcı mahzen (1105) kapalı başlar: gün sayacı ve ona bağlı ilişki ağı, Divan, köyler işler,
-   kuyunun dünyası durur; Ayarlar'dan açılınca kaldığı yerden sürer, kayıt silinmez; ?cNNN=1 dener, ?cNNN=0 kapatır.
+"""Canlı Kuyu (1078), eserler (1100) ve kalıcı mahzen (1105) açık başlar; Ayarlar'dan kapatılınca hiçbir izi kalmaz: gün sayacı ve ona bağlı ilişki ağı, Divan, köyler işler,
+   kuyunun dünyası durur; yeniden açılınca kaldığı yerden sürer, kayıt silinmez; ?cNNN=0 kapatır.
 python3 tools/tests/sade_baslangic_web.py"""
 import sys,os,io,re,json,functools,http.server,threading
 from playwright.sync_api import sync_playwright
@@ -28,6 +28,8 @@ with sync_playwright() as p:
     def git(pg,ev,f,s):
         ev(f"window.KF=Z;P.ifr=9e9;P.dead=false;P.hp=ST.maxHp;enterFloor({f},{s});1");pg.wait_for_function("()=>__ev('Z!==KF')&&"+YUK,timeout=240000);pg.wait_for_timeout(700);ev("document.querySelectorAll('#atl7,.modal,#dly5').forEach(x=>x.remove());P.ifr=9e9;1")
     c,pg,js,ev=ac(b);J=jj(ev)
+    r=J("return[CK1078.dy(),ESER1100.dy(),KALICI1105.on(),SET.k1078===undefined]");ok('üçü varsayılan açık',r==[True]*4,r)
+    ev("for(const n of [1078,1100,1105])SET['k'+n]=false;calcStats();1")
     ev("P.lvl=30;P.gold=1e6;P.maxFloor=60;calcStats();P.hp=ST.maxHp;P.atl7={};for(let i=0;i<60;i++)P.atl7[i]='katedral';1")
     r=J("return[CK1078.on(),CK1078.dy(),ESER1100.on(),ESER1100.dy(),KALICI1105.on(),YER1097.on(),DIVAN1099.on(),USTA1134.on()]");ok('üçü kapalı, saat ve bağlı işler açık',r==[True,False,True,False,False,True,True,True],r)
     # kapalıyken elli gün: dünya kıpırdamaz, gün akar, köylerin örtüsü işler, ambar ve öfke yerinde kalır
@@ -51,5 +53,5 @@ with sync_playwright() as p:
     # elde kalan eser satılır, kemerdeki uyanmaz
     r=J("""const E=ESER1100,x=YASA1100.rast(9),r=E.rec();r.e=[];const e=YASA1100.eser(E.yasa(),x);E.al(e,12);E.tak(e.no);E.S.bk={};for(let u=0;u<8;u++)E.uyan(u);const b=Object.keys(E.S.bk).length,g=P.gold,f=E.sat(e.no);return[b,P.gold-g===f&&f>0,r.e.length,KACAK1101.on()]""");ok('elde kalan eser satılır, kemerde uyanmaz',r==[0,True,0,True],r)
     ok('hata yok',not js,js[:3]);c.close()
-    c,pg,js,ev=ac(b,'&c1078=1&c1105=1');r=json.loads(ev("JSON.stringify([CK1078.dy(),ESER1100.dy(),KALICI1105.on()])"));ok('?c1078=1 ile denenir',r==[True,False,True],r);c.close();b.close()
+    c,pg,js,ev=ac(b,'&c1078=0&c1105=0');r=json.loads(ev("JSON.stringify([CK1078.dy(),ESER1100.dy(),KALICI1105.on()])"));ok('?c1078=0 ile kapanır',r==[False,True,False],r);c.close();b.close()
 srv.shutdown();print('TEMİZ' if not hata else 'HATA: '+', '.join(hata));sys.exit(bool(hata))

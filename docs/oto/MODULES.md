@@ -836,7 +836,7 @@
 | `x/943_coken.js` | 943 · Çöken Kat: uçurumun üstünde ince bir geçit. Ayağını bastığın andan az sonra arkandaki taşlar dökülmeye başlar; çıkışa koşarsın. | 12 |
 | `x/944_vagon.js` | 944 · Maden Vagonu: raylı iniş. İki vagon uçurumun üstünde hızla akar; yan rayda yaklaşan vagonlardan üstüne atlarlar. | 20 |
 | `x/950_mobil_savas_hudu.js` | 950 · Mobilde savaş odaklı göstergeler. Kontrol konumları, vuruşlar ve kayıtlar değişmez. | 1 |
-| `x/950a_ortak.js` | 950 · Keşif paketi ortağı (12 kanarya, 13 büyük av, 14 külden önceki kat, 15 feneri kıs): ayar satırı, kat uygunluğu, yürüme uzaklığı alanı | 7 |
+| `x/950a_ortak.js` | 950 · Keşif paketi ortağı (12 kanarya, 13 büyük av, 14 külden önceki kat, 15 feneri kıs): ayar satırı, kat uygunluğu, yürüme uzaklığı alanı | 8 |
 | `x/950b_kanarya.js` | 950 · Kanarya (Emre'nin 12. seçimi). Eski madencinin kafesli kuşu omuzdaki sırıkta taşınır. | 19 |
 | `x/951_savas_renk_dili.js` | 951 · Renkten bağımsız isteğe bağlı işaretler. Mevcut palet/842 dili varsayılan kalır. | 2 |
 | `x/952_akilli_etkilesim.js` | 952 · Yakın bağlarda oyuncunun baktığı ulaşılabilir eşyayı seç. | 2 |

@@ -21,6 +21,7 @@ const suites = [
   game + 'forge_appraisal786.cjs',
   game + 'build958.cjs',
   game + 'kalite1112.cjs',
+  game + 'kat_sirasi950.cjs',
   game + 'hud950.cjs',
   game + 'ozellik964.cjs',
   game + 'ses965.cjs',
