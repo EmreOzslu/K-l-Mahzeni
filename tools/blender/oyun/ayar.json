@@ -8,5 +8,51 @@
   "onem": {
    "Tabuttaki eller": 1.2
   }
+ },
+ "c13": {
+  "bag": {
+   "Klavye": "omurga"
+  }
+ },
+ "c16": {
+  "kok": {
+   "Hüküm iğnesi": "handL"
+  }
+ },
+ "c08": {
+  "kok": {
+   "Asa ve beşik": "handL"
+  }
+ },
+ "c01": {
+  "atla": [
+   "Mum pelerini"
+  ]
+ },
+ "c02": {
+  "bag": {
+   "Urna": "omurga"
+  }
+ },
+ "c10": {
+  "bag": {
+   "Körük karın": "omurga"
+  }
+ },
+ "c15": {
+  "bag": {
+   "Maske pelerin": "omurga"
+  }
+ },
+ "c17": {
+  "bag": {
+   "Göz kapakları": "omurga"
+  }
+ },
+ "c09": {
+  "bag": {
+   "Ağız": "omurga",
+   "Kütük gövde": "omurga"
+  }
  }
 }

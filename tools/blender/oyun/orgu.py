@@ -31,6 +31,62 @@ def agirlik(Y,V,g,M):
         elif b['ust'] in ix and b['ust']!=b['ad']:a=np.clip((.30-t)/.30,0,1)*.5;a=np.where(tek[m],0,a);w[:,0]-=a;w[:,3]=a;I[m,3]=ix[b['ust']]
         W[m]=w
     p=fizik.parca(Y,z,ko);return I,W,p,z,ko
+def ayikla(k,Y,v,f,g,ad,I,W,P):
+    """Tek parça nesne (kılıç, kalkan, körük) yakınından geçtiği yabancı kemiğe bağlanmasın: iskelette birbirine komşu en büyük kemik kümesi kalır, öbür köşeler ağ üzerinde en yakınını izler.
+    ayar.json 'kok': {nesne adı: kemik} kümeyi elle seçer."""
+    from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import connected_components
+    n=len(v);_,et=connected_components(coo_matrix((np.ones(len(f)*3),(f.ravel(),f[:,[1,2,0]].ravel())),shape=(n,n)),directed=False);B=Y.B;ix={b['ad']:i for i,b in enumerate(B)};on={}
+    for i,b in enumerate(B):
+        o=[j for j,q in enumerate(B) if q['z']==b['z'] and q['s']==b['s']-1]
+        if not o and b['ust'] in ix and b['ust']!=b['ad']:o=[ix[b['ust']]]
+        for j in o:on.setdefault(i,set()).add(j);on.setdefault(j,set()).add(i)
+    bas=I[np.arange(n),W.argmax(1)];KOK=AYAR.get(k,{}).get('kok',{})
+    for c in np.unique(et):
+        m=np.where(et==c)[0];u,say=np.unique(bas[m],return_counts=True);adi=ad[g[m[0]]];is_=next((q for a,q in KOK.items() if a in adi),None)
+        if len(u)<2 and is_ is None or adi in AYAR.get(k,{}).get('atla',[]):continue
+        U=set(u.tolist());kum=[];sy=dict(zip(u.tolist(),say.tolist()))
+        while U:
+            q=[U.pop()];y=set(q)
+            while q:
+                for j in on.get(q.pop(),()):
+                    if j in U:U.discard(j);y.add(j);q.append(j)
+            kum.append(y)
+        if is_:
+            sec=next((y for y in kum if any(B[i]['ad']==is_ for i in y)),None)
+            if sec is None:   # bu parça köke hiç değmiyor: bütünüyle onun olur
+                b=ix[is_];h=np.where(bas==b)[0]
+                if len(h):I[m]=0;W[m]=0;I[m,0]=b;W[m,0]=1;P[m]=np.bincount(P[h]).argmax()
+                continue
+            sec={i for i in sec if B[i]['ad']==is_} if is_.startswith(('hand','elb')) else sec
+        else:sec=max(kum,key=lambda y:sum(sy[i] for i in y))
+        iyi=np.isin(bas[m],list(sec))
+        if iyi.all() or not iyi.any():continue
+        if '--dok' in sys.argv or not is_ and len(m)>25:print(k,adi,len(m),'kaldı',{B[i]['ad']:sy[i] for i in sec},'gitti',{B[i]['ad']:sy[i] for i in u if i not in sec},flush=True)
+        q=cKDTree(v[m[iyi]]).query(v[m[~iyi]])[1];kay=m[iyi][q];he=m[~iyi]
+        if is_ or len(sec)<3 and iyi.sum()<len(m)*.5:   # sert nesne: tek kemik, karışım yok
+            I[he]=0;W[he]=0;I[he,0]=bas[kay];W[he,0]=1
+        else:I[he]=I[kay];W[he]=W[kay]
+        P[he]=P[kay]
+def yama(k,Y,v,f,g,ad,I,W,P):
+    """Aynı ağ içinde yabancı kemik adacığı (önlüğe değen elin izi): iskelette uzak iki kemiği birleştiren kenarlar sökülür, ana yamadan kopan adacık komşusunu izler."""
+    from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import connected_components,shortest_path
+    B=Y.B;ix={b['ad']:i for i,b in enumerate(B)};m=len(B);A=np.zeros((m,m));n=len(v)
+    for i,b in enumerate(B):
+        o=[j for j,q in enumerate(B) if q['z']==b['z'] and q['s']==b['s']-1] or ([ix[b['ust']]] if b['ust'] in ix and b['ust']!=b['ad'] else [])
+        for j in o:A[i,j]=A[j,i]=1
+    U=shortest_path(A,unweighted=True);e=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]])
+    for _ in range(3):
+        bas=I[np.arange(n),W.argmax(1)];kot=U[bas[e[:,0]],bas[e[:,1]]]>2
+        if not kot.any():break
+        tum=connected_components(coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(n,n)),directed=False)[1];q=e[~kot];par=connected_components(coo_matrix((np.ones(len(q)),(q[:,0],q[:,1])),shape=(n,n)),directed=False)[1];boy=np.bincount(par);don=0
+        for c in np.unique(tum[e[kot].ravel()]):
+            h=np.where(tum==c)[0];u=np.unique(par[h]);ana=u[boy[u].argmax()];d=h[par[h]!=ana];t=h[par[h]==ana]
+            if not len(d) or len(d)>len(h)*.45:continue
+            y=t[cKDTree(v[t]).query(v[d])[1]];I[d]=I[y];W[d]=W[y];P[d]=P[y];don+=len(d)
+        if not don:break
+    bas=I[np.arange(n),W.argmax(1)];kot=U[bas[e[:,0]],bas[e[:,1]]]>2
+    if kot.any():
+        import collections;print(k,'kalan uzak kenar',int(kot.sum()),collections.Counter((ad[g[a]],B[bas[a]]['ad'],B[bas[b]]['ad']) for a,b in e[kot]).most_common(4),flush=True)
 def seyrek(v,f,h):
     """Yüzlerce küçük parçalı nesne (midye, tüy, boncuk): en iri parçalar kalır, her biri ayrı sadeleşir, kalanlar biraz büyür ki örtü seyrelmesin."""
     from scipy.sparse import coo_matrix
@@ -81,6 +137,7 @@ def yap(k):
     for i in np.unique(g):
         m=np.where(g==i)[0];a,w,p,_,_=agirlik(Y,v[m],ad[i],M);I[m]=a;W[m]=w
         P[m]=0 if(any(q in ad[i] for q in fizik.YUM) or ad[i] in M['sabit']) and ad[i] not in M['bag'] else p
+    ayikla(k,Y,v,f,g,ad,I,W,P);yama(k,Y,v,f,g,ad,I,W,P)
     # üçgenin parçası: çoğunluk; sınır köşeleri iki yana kopyalanır
     pt=P[f];fp=np.where(pt[:,1]==pt[:,2],pt[:,1],pt[:,0])
     N0=normal(v,f)
