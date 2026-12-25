@@ -1,7 +1,7 @@
 /* 1091 · Kuyu anıt (sunum_1083, 6. madde). Dünyayı temsil eden tek nesne elle kurulur: well21 (kale21) taşlarını buradan alır.
    Blok blok yazılmış bir dizilim: hiçbir taş ötekinin aynısı değil, rastgelelik yok. Birleşik kale ağına girer, ek çizim çağrısı yok.
-   İşlevler yukarı taşınan bildirimlerdir (kasaba bu modülden önce kurulur); modül seviyesinde sabit kullanma. Kapatma: ?c1091=0 */
-function acik1091(){return !/[?&]c1091=0/.test(location.search);}
+   İşlevler yukarı taşınan bildirimlerdir (kasaba bu modülden önce kurulur); modül seviyesinde sabit kullanma. Kapatma: ?c1091anit=0 */
+function acik1091(){return !/[?&]c1091anit=0(?:&|$)/.test(location.search);}
 /* yontma taş: köşeleri kırık, yüzü hafif şiş kutu. t: tohum, k: kırık payı, dik: uzun kenarı düşey */
 function tas1091(t,k,dik){let g=new THREE.BoxGeometry(1,1,1,3,2,2);const p=g.attributes.position,h=(x,y,z)=>{const v=Math.sin(x*91.7+y*47.3+z*133.1+t*17.17)*43758.5;return v-Math.floor(v);};
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const X=Math.round(x*6),Y=Math.round(y*4),Z=Math.round(z*4),ku=(Math.abs(x)>.49)+(Math.abs(y)>.49)+(Math.abs(z)>.49);
