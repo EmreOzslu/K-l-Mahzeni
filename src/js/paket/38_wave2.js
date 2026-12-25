@@ -50,8 +50,6 @@ XTICK.push(dt=>{for(let i=W2FX.length-1;i>=0;i--)if(W2FX[i].f())W2FX.splice(i,1)
 /* --- 15) Arayüz cilası + dinamik çözünürlük --- */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.sq,.fk,[data-sa],[data-ch]');if(!b)return;try{if(navigator.vibrate&&(window.IS_APK||matchMedia('(pointer:coarse)').matches))navigator.vibrate(7);}catch(_){}b.classList.remove('w2tap');void b.offsetWidth;b.classList.add('w2tap');},true);
 const W2DR={base:0,f:1,low:0,hi:0,t:0};
-XTICK.push(dt=>{if(MODE!=='play'||typeof renderer==='undefined')return;if(!W2DR.base)W2DR.base=renderer.getPixelRatio();W2DR.t+=dt;if(W2DR.t<.5)return;W2DR.t=0;
- if(FPS<40){W2DR.low++;W2DR.hi=0;}else if(FPS>57){W2DR.hi++;W2DR.low=0;}else{W2DR.low=W2DR.hi=0;}
- let nf=W2DR.f;if(W2DR.low>=4){nf=Math.max(.6,W2DR.f-.1);W2DR.low=0;}else if(W2DR.hi>=10){nf=Math.min(1,W2DR.f+.05);W2DR.hi=0;}
- if(nf!==W2DR.f){W2DR.f=nf;renderer.setPixelRatio(W2DR.base*nf);try{renderer.setSize(innerWidth,innerHeight,false);if(typeof composer!=='undefined'&&composer&&composer.setSize)composer.setSize(innerWidth,innerHeight);}catch(e){}}});
+/* çözünürlüğü yalnız 1112 ayarlar; W2DR.base eski okuyucular için durur */
+XTICK.push(()=>{if(MODE==='play'&&!W2DR.base)W2DR.base=renderer.getPixelRatio();});
 SYSL.push(['✧','Yol ve Ödül','Ana yol sıcak kor izleriyle işaretli; iniş açılınca çıkıştan turkuaz ışık sütunu yükselir. Nadir eşyalar ışık huzmesiyle düşer, efsaneviler zamanı yavaşlatır. Her 120 avda bir Av Ganimeti. Zindanlar yankılanır, bozkır kurudur; oyun kare hızını korumak için çözünürlüğü kendiliğinden ayarlar.',null]);

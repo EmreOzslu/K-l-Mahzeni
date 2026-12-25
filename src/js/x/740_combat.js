@@ -364,7 +364,7 @@ const COMBAT740=(()=>{
   }
  };
  function pressure(ms,level,crowd){
-  const goal=SET.bat?33.33:16.67;
+  const goal=FGOV.hz>0&&FGOV.hz<59?1000/FGOV.hz:16.67;/* 1112: 30 hedefinde 33 ms gecikme değildir */
   const tier=level>=3||ms>goal*1.58||crowd>52?2:
    level>=1||ms>goal*1.15||crowd>24?1:0;
   if(tier>=budget.tier){budget.good=0;budget.tier=tier;}

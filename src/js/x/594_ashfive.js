@@ -11,7 +11,7 @@ const ASH594=(()=>{
  let previous=0,slow=0,adjusted=0;
  XTICK.push(()=>{
   const now=performance.now(),ms=now-previous;previous=now;
-  if(!active()||document.hidden||wake10.native||GFX69.lost||now<FGOV.grace||
+  if(FGOV.sahip||!active()||document.hidden||wake10.native||GFX69.lost||now<FGOV.grace||
      Z.enemies.length<30||FGOV.lv>=FG_PR.length-1||now<adjusted||ms>900||
      ms<(SET.bat?54:33)){slow=0;return;}
   if(++slow<5)return;
