@@ -18,7 +18,7 @@ Kullanım:
   python3 tools/plan.py bitir V1-03 "not" [--commit SHA]   bitti kaydı yaz, sahipliği kaldır
   python3 tools/plan.py sonek [ad]            sıradaki boş modül sonekini ayır (yeni modül: src/js/x/<NN>_<ad>.js)
 """
-import datetime, glob, os, re, subprocess, sys
+import datetime, glob, json, os, re, subprocess, sys, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAN = os.path.join(ROOT, 'docs', 'plan')
@@ -219,38 +219,116 @@ def cmd_bitir(a):
     print(f'✅ {k} bitti kaydı yazıldı: docs/plan/bitti/{k}.md (commit etmeyi unutma; ship.sh yapar)')
 
 
-def used_suffixes():
+SONEK_REF = 'refs/heads/ops/sonek-rezervasyonlari'
+
+
+def git_result(*args, input_=None):
+    return subprocess.run(['git', '-C', ROOT, *args], input=input_, capture_output=True, text=True)
+
+
+def git_strict(*args, input_=None):
+    r = git_result(*args, input_=input_)
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip() or 'Git komutu başarısız: ' + args[0])
+    return r.stdout.strip()
+
+
+def number_paths(paths):
     nums = set()
-    files = [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'src', 'js', '**', '*.js'), recursive=True)]
-    for br in ('HEAD', 'origin/main'):
-        files += [os.path.basename(p) for p in git('ls-tree', '-r', '--name-only', br, 'src/js/').split('\n') if p]
-    for f in files:   # eski adlandırma: ...ad<NN>.js (fx18, pose24) → sonek NN
-        m = re.search(r'[A-Za-z_](\d{2})\.js$', f)
-        if m:
-            nums.add(int(m.group(1)))
-    for f in glob.glob(os.path.join(SONEK, '*.txt')):
-        nums.add(int(os.path.basename(f)[:-4]))
-    for br in git('branch', '-r', '--format=%(refname:short)').split('\n'):
-        for p in git('ls-tree', '--name-only', br, 'docs/plan/sonek/').split('\n'):
-            if p.endswith('.txt'):
-                nums.add(int(os.path.basename(p)[:-4]))
-    for f in glob.glob(os.path.join(ROOT, 'src', 'js', 'x', '**', '*.js'), recursive=True):
-        m = re.match(r'(\d+)_', os.path.basename(f))
+    for path in paths:
+        f = os.path.basename(path)
+        m = re.match(r'(\d+)[a-zA-Z]*_.*\.(?:js|css)$', f) or re.match(r'(\d+)\.txt$', f) or re.search(r'[A-Za-z_](\d{2})\.js$', f)
         if m:
             nums.add(int(m.group(1)))
     return nums
 
 
+def used_suffixes():
+    # Bütün sunucu dallarını açıkça getir: tek-dal clone refspec'i diğer
+    # oturumların numaralarını gizlemesin. Erişim hatasında numara verme.
+    git_strict('fetch', '-q', '--no-tags', 'origin', '+refs/heads/*:refs/remotes/origin/*')
+    paths = glob.glob(os.path.join(ROOT, 'src', 'js', '**', '*.js'), recursive=True)
+    paths += glob.glob(os.path.join(ROOT, 'src', 'css', '**', '*.css'), recursive=True)
+    paths += glob.glob(os.path.join(SONEK, '*.txt'))
+    refs = git_strict('for-each-ref', '--format=%(objectname)', 'refs/remotes/origin').splitlines()
+    refs.append(git_strict('rev-parse', 'HEAD'))
+    for sha in set(refs):
+        paths += git_strict('ls-tree', '-r', '--name-only', sha, 'src/js/', 'src/css/', 'docs/plan/sonek/').splitlines()
+    return number_paths(paths)
+
+
+def reservation_head():
+    r = git_result('ls-remote', '--exit-code', 'origin', SONEK_REF)
+    if r.returncode == 2:
+        return None, {}
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip() or 'Sonek kaydı okunamadı')
+    head = r.stdout.split()[0]
+    # SHA'yı oku: başka worktree'nin FETCH_HEAD'ine bağımlı kalma.
+    git_strict('fetch', '-q', '--no-tags', 'origin', SONEK_REF)
+    d = json.loads(git_strict('show', head + ':reservations.json'))
+    if not isinstance(d, dict) or d.get('version') != 1 or not isinstance(d.get('numbers'), dict):
+        raise RuntimeError('Sonek kayıt biçimi geçersiz')
+    nums = d['numbers']
+    if any(not k.isascii() or not k.isdecimal() or str(int(k)) != k or
+           not isinstance(v, dict) or not isinstance(v.get('token'), str)
+           for k, v in nums.items()):
+        raise RuntimeError('Sonek kayıt girdisi geçersiz')
+    return head, nums
+
+
+def reserve_suffix(ad):
+    if not re.fullmatch(r'[a-zA-Z0-9_]+', ad):
+        raise RuntimeError('Modül adı yalnız harf, sayı ve alt çizgi içerebilir')
+    dal = branch()
+    if dal in ('HEAD', '?', 'main', 'master') or not dal:
+        raise RuntimeError('Önce ayrı görev dalına geç')
+    floor = max(used_suffixes() | {24})
+    token = uuid.uuid4().hex
+    for _ in range(8):
+        head, nums = reservation_head()
+        # Push başarıyla ulaşıp yanıt kaybolursa aynı kaydı tekrar bul.
+        for k, v in nums.items():
+            if v['token'] == token:
+                return int(k)
+        n = max([floor, *map(int, nums)]) + 1
+        nums[str(n)] = {'token': token, 'branch': dal, 'module': ad}
+        blob = git_strict('hash-object', '-w', '--stdin', input_=json.dumps({'version': 1, 'numbers': nums}, sort_keys=True) + '\n')
+        tree = git_strict('mktree', input_=f'100644 blob {blob}\treservations.json\n')
+        parent = ['-p', head] if head else []
+        commit = git_strict('commit-tree', tree, *parent, '-m', f'ops: sonek {n} ayrıldı')
+        # Normal fast-forward: iki adayın aynı parent'ı varsa yalnız biri
+        # kabul edilir; kaybeden yeni head'den yeniden numaralandırır.
+        r = git_result('push', '-q', 'origin', f'{commit}:{SONEK_REF}')
+        new_head, published = reservation_head()
+        if published.get(str(n), {}).get('token') == token:
+            return n
+        if new_head == head:
+            raise RuntimeError(r.stderr.strip() or 'Sonek kaydı yayımlanmadı')
+    raise RuntimeError('Sonek kaydı yoğun; yeniden dene')
+
+
 def cmd_sonek(a):
-    git('fetch', '-q', 'origin')
-    n = max(used_suffixes() | {24}) + 1
     ad = a[0] if a else 'ad'
+    try:
+        n = reserve_suffix(ad)
+    except (RuntimeError, ValueError) as e:
+        sys.exit('Dur: ' + str(e))
     os.makedirs(SONEK, exist_ok=True)
     p = os.path.join(SONEK, f'{n}.txt')
-    open(p, 'w', encoding='utf-8').write(f'dal: {branch()}\ntarih: {datetime.date.today()}\nmodül: src/js/x/{n}_{ad}.js\n')
-    commit_path(p, f'plan: sonek {n} ayrıldı ({ad})')  # hemen dala it: paralel oturumlar aynı soneki almasın
+    # Merkezde ayrılan numara, yerel commit/push başarısız olsa dahi geri
+    # dönüştürülmez. Mevcut çalışma ağacı ve index'e başka dosya ekleme.
+    with open(p, 'x', encoding='utf-8') as f:
+        f.write(f'dal: {branch()}\ntarih: {datetime.date.today()}\nmodül: src/js/x/{n}_{ad}.js\n')
+    try:
+        git_strict('add', '--', p)
+        git_strict('commit', '-q', '-m', f'plan: sonek {n} ayrıldı ({ad})', '--', p)
+        if git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}'):
+            git_strict('push', '-q')
+    except RuntimeError as e:
+        sys.exit(f'Dur: {n} merkezde ayrıldı, yerel dal teslimi tamamlanmadı: {e}')
     print(f'sonek {n} ayrıldı → yeni modül: src/js/x/{n}_{ad}.js · global adların sonu "{n}" (örn. fn{n}, CFG{n})')
-    print('docs/plan/sonek/%d.txt commit edilip dala itildi (paralel oturumlar görür)' % n)
+    print(f'{SONEK_REF}: merkezde doğrulandı; docs/plan/sonek/{n}.txt commit edildi')
 
 
 CMDS = {'durum': cmd_durum, 'siradaki': cmd_siradaki, 'liste': cmd_liste, 'bak': cmd_bak, 'al': cmd_al, 'birak': cmd_birak,
