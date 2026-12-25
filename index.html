@@ -84031,7 +84031,7 @@ gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004
    if(m.userData.sk17||m.userData.h708&&m.userData.h708.geometry===(m.userData.k708||m.geometry)&&(!m.isSkinnedMesh||m.userData.h708.skeleton===m.skeleton))return;const k=Array.isArray(m.material)?m.material[0]:m.material,g=m.geometry;
    if(!k||k.transparent||k.isShaderMaterial||k.isMeshBasicMaterial||k.side===THREE.BackSide||!g||!g.attributes.normal||g.attributes.position.count<60)return;
    if(!m.isSkinnedMesh){if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere.radius*V8.setFromMatrixScale(m.matrixWorld).x<.13)return;}L.push(m);});
-  for(const m of L){if(m.userData.h708)m.remove(m.userData.h708);const h=kabuk(m);m.userData.h708=h;m.add(h);n++;}S.kah=(S.kah|0)+n;}
+  for(const m of L){if(m.userData.h708)m.remove(m.userData.h708);const h=kabuk(m);h.layers.mask=m.layers.mask;/* gizli eski silahın hayalet konturu doğmasın (1102) */m.userData.h708=h;m.add(h);n++;}S.kah=(S.kah|0)+n;}
  XTICK.push(dt=>{if((tt-=dt)>0||!P)return;tt=.5;const b=renderer.getContext(),px=1.1*Math.max(1,renderer.getPixelRatio());HM.uniforms.k.value.set(2*px/b.drawingBufferWidth,2*px/b.drawingBufferHeight);kahraman();
   if(Z&&Z.enemies&&!(typeof FPS486!=='undefined'&&FPS486.weak))for(const e of Z.enemies)if(!e.olDone&&!e.dead&&e.rig&&e.rig.y760&&e.rig.ol==null){outline(e.rig,0x0a0604,.07);}});
  rim10=function(){};
