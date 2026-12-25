@@ -14,7 +14,7 @@ const AHIT1133=(()=>{
   hayvan:{n:['Hayvanlar','The Beasts'],is:'et',ver:'tuz',ra:'les',s:['Eti aldı, yaladığı tuz taşını önüne bıraktı.','It took the meat and dropped the salt stone it had been licking.']}},FK=Object.keys(F);
  const RIG={hum:'les',skel:'kemik',golem:'tas',wraith:'hayal',robe:'cuppe',beast:'hayvan'},aile=e=>RIG[e&&e.d&&e.d.rig]||'les';
  const bos=()=>({v:1,on:0,kat:0,en:0,t:{},g:{},a:[],bo:[],av:{},n:0,ka:0,bd:0,bit:0});
- function rec(){if(!P||!AK)return null;let r=P.k1133;if(!r||r.v!==1||typeof r!=='object')return null;for(const k of['t','g','av'])if(!r[k]||typeof r[k]!=='object')r[k]={};for(const k of['a','bo'])if(!Array.isArray(r[k]))r[k]=[];return r;}
+ function rec(){if(!P||!on())return null;/* ortak inişte kişisel ahit kaydı okunmaz ve değiştirilmez */let r=P.k1133;if(!r||r.v!==1||typeof r!=='object')return null;for(const k of['t','g','av'])if(!r[k]||typeof r[k]!=='object')r[k]={};for(const k of['a','bo'])if(!Array.isArray(r[k]))r[k]=[];return r;}
  const bagli=()=>{const r=rec();return !!(r&&r.on&&on());},say=(r,k)=>r.t[k]|0,yuk=r=>MK.reduce((a,k)=>a+say(r,k),0);
  function bagla(){if(!on())return 0;let r=rec();if(!r)r=P.k1133=bos();if(r.on)return 0;r.on=1;if(!yuk(r)&&!r.kat)for(const k of MK)r.t[k]=1;return 1;}
  /* çözülen düğüm: yol son sağlam ona geri iner, ahitler durur */
