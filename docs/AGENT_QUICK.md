@@ -21,7 +21,8 @@ Terminalde önce `rg -n '^## ' docs/AGENT_QUICK.md` ile sınırları bul; yalnı
 
 ## 1 · 60 FPS şiarı (her şeyden önce)
 - FPS düşüren değişiklik kabul edilmez. Hedef: orta sınıf Android + iPad (MID kalite).
-- **Ölç:** kare başına kod, efekt, shader, nesne/ışık/doku ekleyen her iş → `python3 tools/perf.py` (`--war` 60 düşmanlı savaş). Yazılım çizicidir, yalnız göreli kapı; `--war` gürültülü (±3 takılma) → şüphede `git stash` ile A/B yap.
+- **Ölç:** kare başına kod, efekt, shader, nesne/ışık/doku ekleyen her iş → `python3 tools/perf.py` (`--war` 60 düşmanlı savaş). Yazılım çizicidir, yalnız göreli kapı: kare sayısı tutmazsa origin/main'i aynı makinede kendisi ölçer, yalnız gerçek gerileme kırmızıdır (`--kiyas[=REF]` doğrudan kıyas). `--war` gürültülü (±3 takılma).
+- **Yutulan hata:** boş `catch` hatası 1016 defterine düşer → `python3 tools/yutulan.py --kapi`. **Kayıt alanı** eklenince/değişince `node --expose-gc tools/tests/eski_kayit1118.cjs` (beş eski sürümün gerçek kaydı).
 - **Bütçe (MID):** kare JS < 6 ms · çizim çağrısı kale ≤ 500, zindan ≤ 260 · yeni dinamik ışık yok · kare başına `new`/DOM yazımı yok · tekrar eden dekor `InstancedMesh`.
 - Pahalı özellik kademeli olur ve `fgApply` (`69_fps.js`) / `LOW` ile kapanır. r147'de yarı saydam + `DoubleSide` = 2 geçiş: kaçın.
 - Cihazda ölçülmediyse "cihazda ölçülmedi" yaz. Cihaz ölçümü: oyunda `?prof` → Ölç → İndir → `python3 tools/olcum.py dosya.txt "Cihaz"`.
@@ -37,7 +38,7 @@ Terminalde önce `rg -n '^## ' docs/AGENT_QUICK.md` ile sınırları bul; yalnı
 ## 3 · Altın kurallar
 - **Tek kapsam:** `src/js/<alan>/NN_*.js` (alan klasörü yalnız düzen; sıra dosya adına göre) sonra `src/js/x/NN_*.js` tek fonksiyonda birleşir. Aynı üst düzey ad iki dosyada olamaz → önce `kx.py g '\bAD\b'`.
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` öncekileri siler (ship.sh uyarır).
-- **Oyun olayına tepki → `ON.add('kill',e=>…)`** (preHit hit hurt roll skill kill cost die enemies; `99zzzzzz_on.js`).
+- **Oyun olayına tepki → `ON.add('kill',e=>…)`** (preHit hit hurt roll skill kill cost die enemies; pencere çizilince `panel`; `99zzzzzz_on.js`).
 - Düzenlenen yer yalnız `src/`, `tools/`, `docs/`. `index.html` ve `docs/oto/*` üretilir, elle düzenlenmez. Taşınmaz: `index.html assets/ sw.js og.jpg s1/ manifest.webmanifest icon-*.png`.
 - Materyal/geometri önbellekle (`dispose` bilerek işlemsiz). Harita üretimi `seeded()` içinde (online misafir aynı seed). Kayıt: `PERSIST.push`, ayar `SET.x`+`saveSet()`; kayıt göçü bozulmaz.
 - **Beden:** her insan/NPC/düşman/hayvan `docs/fikir/BEDEN_ANAYASA.md` listesinden geçer (`beden.py --kapi`).

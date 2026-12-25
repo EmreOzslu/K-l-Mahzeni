@@ -53,7 +53,7 @@ const PEN1102=(()=>{
   b.querySelectorAll('[data-dvd]').forEach(q=>{const e=D0.rec().df[+q.dataset.dvd];if(e){const px=Math.min(420/(e.d.L+.32),1500);D0.ciz(q.getContext('2d'),Object.assign({c:C.celik(e.d).cat?1:0},e.d),.29*px,55,Math.min(px,650));}});}
  const ac=()=>{S.say='is';S.soz='';S.tut=null;sfx('ui_open');openX('dovme1102');};
  if(D0.AK){XP.dovme1102={get t(){return T2('Dövme Tezgâhı','The Forge');},html,bind:bagla};try{MUHUR780.PAN['x:dovme1102']='kor';}catch(e){}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P){if(PANEL==='npc'&&NPCK==='smith'&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Namlu döv','Forge a blade')}</button>`);K.querySelector('[data-dvt]').onclick=ac;}
-   else if(PANEL==='x'&&XK==='dovme1102'&&!K.querySelector('[data-dvs]')){K.insertAdjacentHTML('beforeend',[['is',T2('Tezgâh','Bench')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-dvs="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-dvs]').forEach(b=>b.onclick=()=>{S.say=b.dataset.dvs;S.soz='';sfx('ui_tick');renderPanel();});}}}catch(e){}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P){if(PANEL==='npc'&&NPCK==='smith'&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Namlu döv','Forge a blade')}</button>`);K.querySelector('[data-dvt]').onclick=ac;}
+   else if(PANEL==='x'&&XK==='dovme1102'&&!K.querySelector('[data-dvs]')){K.insertAdjacentHTML('beforeend',[['is',T2('Tezgâh','Bench')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-dvs="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-dvs]').forEach(b=>b.onclick=()=>{S.say=b.dataset.dvs;S.soz='';sfx('ui_tick');renderPanel();});}}}catch(e){}},0,'panel1102');}
  return{S,ac,html,hamle,boya,tasi};
 })();

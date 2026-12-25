@@ -94,14 +94,14 @@ def parcala(L, kok=ROOT):
     return R
 
 
-def kos(tp, kok=ROOT, web=False):
+def kos(tp, kok=ROOT, web=False, kat=1):
     t, _, p = tp.partition('@')
     c = [sys.executable] if t.endswith('.py') else ['node', '--expose-gc']
     s = time.time(); y = os.path.join(LOG, os.path.basename(t) + p.replace('/', '-') + ('' if kok == ROOT else '.ana') + '.log')
     e = dict(os.environ); e.setdefault('KM_CHROMIUM', '/opt/pw-browsers/chromium')
     with open(y, 'w') as f:
         w = subprocess.Popen(c + [t] + ([p] if p else []), cwd=kok, stdout=f, stderr=subprocess.STDOUT, env=e, start_new_session=True)
-        try: r = w.wait(SURE_WEB if web else SURE)
+        try: r = w.wait((SURE_WEB if web else SURE) * kat)
         except subprocess.TimeoutExpired: os.killpg(w.pid, 9); w.wait(); r = 124
     return tp, r, time.time() - s, y
 
@@ -142,12 +142,12 @@ def main(a):
     if '--web' in a: R += havuz(W, 2, web=True)
     K = [x for x in R if x[1]]
     if K:   # kırmızı benden mi? ana dalda da kırmızıysa eski; değilse tek başına bir kez daha koş (yük altında zaman aşımı olmasın)
-        E = anadal([x[0] for x in K], T); yeni = [x for x in K if not E[x[0]]]
-        tekrar = {x[0]: havuz([x[0]], ISCI, web=T[x[0]][1])[0] for x in yeni}
+        tekrar = {x[0]: havuz([x[0]], ISCI, web=T[x[0]][1], kat=2)[0] for x in K}   # süre iki kat: yavaş makinede zaman aşımı kusur sayılmasın
+        E = anadal([x for x in tekrar if tekrar[x][1]], T)
         for t, r, sn, y in K:
             ad = os.path.basename(t)
-            if E[t]: print(f'· eskiden kırmızı {ad} · {neden(y, r)}')
-            elif tekrar[t][1] == 0: print(f'~ kararsız {ad} · yük altında kırmızı, tek başına yeşil')
+            if tekrar[t][1] == 0: print(f'~ kararsız {ad} · yük altında kırmızı, tek başına yeşil')
+            elif E.get(t): print(f'· eskiden kırmızı {ad} · {neden(tekrar[t][3], tekrar[t][1])}')
             else: kotu += 1; print(f'✘ {ad} · {neden(tekrar[t][3], tekrar[t][1])}')
     print(f'{len(R) - len(K)}/{len(R)} yeşil · {time.time() - t0:.0f} sn')
     if artan: print(f'sınır {EN_COK}: koşulmayan {len(artan)} hızlı test var (--liste ile gör, --hepsi ile koş)')

@@ -1,12 +1,13 @@
 // 626 panel sadeliği: sarmalayıcılar aslını çağırıyor mu, ayar gezinmesinde onay balonu susuyor mu.
 const fs=require('fs'),vm=require('vm');
 const src=fs.readFileSync('src/js/x/626_panel_sade.js','utf8');
+const olay=[],s1119=fs.readFileSync('src/js/x/1119_panel_olayi.js','utf8');/* 626 artık 'panel' olayını dinler; tek sarmalayıcı 1119'da */
 const ls={doc:{},win:{}},cls=new Set(['mob']);
 const el=()=>({style:{setProperty(){}},classList:{add(){},remove(){},toggle(){},contains:()=>false},dataset:{},append(){},before(){},remove(){}});
 const nav={closest:s=>/ashSettingsNav/.test(s)?{}:null},row={closest:s=>null};
 let toasts=[],rp=0;
 const ctx={
- PANEL:'set',T16:(a)=>a,
+ PANEL:'set',T16:(a)=>a,ON:{add:(e,f)=>{if(e==='panel')olay.push(f)},emit:e=>{if(e==='panel')olay.forEach(f=>f())}},
  performance:{now:()=>Date.now()},
  requestAnimationFrame:f=>{f();return 1},setTimeout:f=>{f();return 1},
  queueMicrotask:f=>f(),getComputedStyle:()=>({position:'static',fontSize:'16px'}),
@@ -21,8 +22,8 @@ const ctx={
  renderPanel(){rp++;return 'r'},
  setToast20(t){toasts.push(t)}
 };
-vm.createContext(ctx);vm.runInContext(src+'\n;globalThis.__rp=renderPanel;globalThis.__t=setToast20;',ctx);
-const errs=[];
+vm.createContext(ctx);vm.runInContext(src+'\n'+s1119+'\n;globalThis.__rp=renderPanel;globalThis.__t=setToast20;',ctx);
+const errs=[];if(olay.length!==1)errs.push('panel olayına bağlı değil');
 if(ctx.__rp()!=='r'||rp!==1)errs.push('renderPanel sarmalayıcısı aslını döndürmüyor');
 if(!cls.has('kh626'))errs.push('kilitli araçlar varsayılan katlı değil');
 ls.doc.clickC.forEach(f=>f({target:nav}));ctx.__t('✓ x');

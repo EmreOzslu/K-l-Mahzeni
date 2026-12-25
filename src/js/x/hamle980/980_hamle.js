@@ -38,7 +38,7 @@ const HAMLE980=(()=>{
   b.addEventListener('contextmenu',e=>e.preventDefault());
   const c=S.cark=document.createElement('div');c.id='hmc980';c.innerHTML='<div class="orta"><b></b><small></small></div>';document.body.appendChild(c);}
  function ciz(){if(!S.btn)return;const g=yer()&&M.length>0&&!P.dead,a=g&&aktif(),m=a||(g&&secili());const k=g?m.k+(a?'!':'')+(m.b>0?'~':'')+(m.hazir&&!m.hazir()&&!a?'-':'')+(MOBILE?1:0):'';if(S.k===k)return;S.k=k;const b=S.btn;
-  b.className=g?'ac'+(a?' ikinci':'')+(m.b>0&&!a?' bek':'')+(!a&&m.hazir&&!m.hazir()?' bos':''):'';if(!g)return;b.querySelector('.ic').innerHTML=svg(a&&m.ikon2?{ikon:m.ikon2}:m);b.querySelector('kbd').textContent=MOBILE?'':tus();
+  b.className=g?'ac'+(a?' ikinci':'')+(m.b>0&&!a?' bek':'')+(!a&&m.hazir&&!m.hazir()?' bos':''):'';if(g!==S.gv){S.gv=g;if(g)kac();}if(!g)return;b.querySelector('.ic').innerHTML=svg(a&&m.ikon2?{ikon:m.ikon2}:m);b.querySelector('kbd').textContent=MOBILE?'':tus();
   const cd=b.querySelector('.cd');cd.style.visibility=m.b>0&&!a?'':'hidden';if(m.b>0&&!a){cd.style.animation='none';void cd.getBoundingClientRect();cd.style.animation=`hm980cd ${m.cb}s linear forwards`;cd.style.animationDelay=`-${(m.cb-m.b).toFixed(2)}s`;}
   b.setAttribute('aria-label',T16(...(a&&m.ad2||m.ad)));}
  /* telefonda yer, beceri yayının dışındaki boşluktur: 2. ve 3. beceri düğmesinin arasından dışarı. Ölçü yalnız kat açılışında ve boyut değişince */
@@ -46,7 +46,9 @@ const HAMLE980=(()=>{
   const a=f('s2'),c=f('s3'),o=f('s0');if(!document.body.classList.contains('hud-mob')||!a||!c||!o){b.style.left=b.style.top=b.style.bottom='';return;}
   const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2; let k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
   while(k<150&&[a,c].some(q=>Math.hypot(mx+dx/l*k-q[0],my+dy/l*k-q[1])<q[2]+31))k+=3;/* büyük ekranda komşu düğmeye binmez */
-  b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';}
+  b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';kac();}
+ /* bu düğme belirince ya da yer değiştirince etkileşim düğmesi (146) yeniden yer seçer; yoksa telefon dönünce eski yerine göre kaçmış kalıyordu */
+ function kac(){try{if(typeof KUY146!=='undefined'&&KUY146.shown)placeCtx146();}catch(e){}}
  addEventListener('resize',()=>setTimeout(yerles,300));if(typeof KUY146!=='undefined'&&KUY146.obs)KUY146.obs.push('hm980');/* yakındaki sandık/kişi düğmesi bu düğmeden kaçar */
  /* çark: telefonda düğmenin çevresinde yelpaze, klavye ve kumandada ekranın ortasında tam halka */
  function acCark(){if(S.ac)return;S.ac=1;S.sec=-1;kur();const c=S.cark,f=S.p&&S.p.tip==='dok',n=M.length;c.querySelectorAll('.h').forEach(x=>x.remove());let cx=innerWidth/2,cy=innerHeight/2,R=Math.min(150,innerHeight*.30);
