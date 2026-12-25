@@ -708,7 +708,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion,oyuncusuz}={}){
     shadow.scale.y=.47+stretch*.82;shadow.rotation.z=inside?-.16:.62;
    }
   }
-  /* 1083 güverte vitrini: aynı gemi, kendi kadrajı ve ışığı */
+  /* 1089 güverte vitrini: aynı gemi, kendi kadrajı ve ışığı */
   if(vitrin)vitrin({skyPlane,feet,silhouettes,world,cam,actors,ship,ambient,key,rim,lamp,fill,sky,seaMood,aspect});
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?.89:1.05;renderer.render(world,cam);}

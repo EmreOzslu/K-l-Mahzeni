@@ -4,7 +4,9 @@ const P674={off:/[?&]p674=0\b/.test(location.search),tut:0,isin:0,z:null,t:0,gor
    o anda hesaplatıyordu (body üzerinde vuruş başına ~13 ms). Burada silme bu karenin, ekleme sonraki karenin olağan hesabına girer (çift rAF: zamanlayıcıdan çağrılınca da silme önce işlensin). */
 function tazele674(el,c){if(!el)return;if(!el.classList.contains(c)){el.classList.add(c);return;}el.classList.remove(c);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add(c)));}
 /* 1 · innerWidth/innerHeight okuması bekleyen yerleşimi zorla hesaplatır; değer yalnız ekran değişince ya da saniyede bir tazelenir */
-if(!P674.off)for(const ad of ['innerWidth','innerHeight']){try{
+/* 700 aynı işi en başta yapar. İkinci önbellek burada kurulunca dinleyicisi motorun resize'ından sonra çalışıyor (pencere olayında kayıt sırası geçerli),
+   ekran dönünce tuval bir önceki boyla kuruluyordu. 700 açıkken burası devreye girmez */
+if(!P674.off&&!(typeof ZAMAN700!=='undefined'&&ZAMAN700.on))for(const ad of ['innerWidth','innerHeight']){try{
  const d=Object.getOwnPropertyDescriptor(window,ad);if(!d||!d.get||!d.configurable)continue;
  let v=d.get.call(window),son=performance.now();const yeni=()=>{v=d.get.call(window);son=performance.now();};
  for(const e of ['resize','orientationchange','pageshow'])addEventListener(e,()=>{son=-1e9;},{capture:true,passive:true});
@@ -139,11 +141,12 @@ function birlesT674(){if(!Z||!Z.enemies||typeof sk17!=='function')return;const t
   birles674(r);if(performance.now()-t0>(P674.yeni>0?8:2.5))break;}
  if(P674.yeni>0)P674.yeni--;}
 if(!P674.off){
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{P674.tut=0;P674.gor.clear();});
  XTICK.push(()=>{try{birlesT674();}catch(e){P674.err=String(e);}});
  XTICK.push(()=>{if(!Z||!Z.enemies)return;const t=performance.now();
   try{if(P674.z!==Z){P674.z=Z;P674.gor.clear();P674.bekle=3;P674.yeni=90;P674.t=t+500;return;}
    if(P674.bekle>0){if(--P674.bekle===0){tut674();efekt674();isit674(24);tut674();}return;}/* yükleme perdesi arkasında, girişten 3 kare sonra */
-   if(t<P674.t)return;P674.t=t+500;tut674();isit674(1);}catch(e){P674.err=String(e);}});}
+   if(t<P674.t||!nobet1084())return;P674.t=t+500;tut674();isit674(1);}catch(e){P674.err=String(e);}});}
 /* 6 · 63 tabanı (Emre: oyun 63'ün altına düşmesin). Ekran 63 Hz'den hızlıysa kare hızı asla 60'a sabitlenmez; düşen şey 3B tamponun çözünürlüğüdür (arayüz tam çözünürlükte kalır).
    Eskiden: 90/120/144 Hz ekranda ilk zorlanmada hedef 60'a iniyordu; Ultra'da çözünürlük kilidi (138) GPU yetişmese de hiç inmiyordu; yönetici ancak 56,5 altında uyanıyordu.
    60 Hz ekranda fiziksel sınır 60'tır: orada taban 58,5. Pil tasarrufu, TV ve SET.taban63=false dışarıda. */

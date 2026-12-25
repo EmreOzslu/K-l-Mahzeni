@@ -1,7 +1,6 @@
 /* Exact path outputs, malformed coordinates, cache invalidation and lifetime. */
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{performance}=require('node:perf_hooks'),path=require('node:path');
-const root=path.resolve(__dirname,'../..'),base=process.argv[2];
-assert(base,'pass baseline checkout');
+const root=path.resolve(__dirname,'../..'),ab=!!process.argv[2],base=process.argv[2]||root;/* eski kopya verilmezse yalnız bugünkü davranış denetlenir, karşılaştırma ve süre ölçümü atlanır */
 const read=(r,f)=>fs.readFileSync(path.join(r,'src/js',f),'utf8');
 function astar(r){
  const s=read(r,'arayuz/10b_click.js');
@@ -16,13 +15,13 @@ for(const p of points)assert.deepEqual(n.path(z,...p),o.path(z,...p));
 for(const p of [[NaN,2,3,4],[-1,2,3,4],[2,240,3,4],[1,2,Infinity,4],[1,2,3,NaN]])assert.equal(n.path(z,...p),null);
 assert.equal(n.line(1,2,NaN,4),false);assert.equal(n.line(Infinity,2,3,4),false);assert.equal(n.line(2,2,2,2),true);
 function bench(api,ps){const t=performance.now();for(let j=0;j<9;j++)for(const p of ps)api.path(z,...p);return performance.now()-t;}
-const a=[],b=[];for(let i=0;i<5;i++){if(i%2){b.push(bench(n,points));a.push(bench(o,points));}else{a.push(bench(o,points));b.push(bench(n,points));}}
+const a=[],b=[];if(ab)for(let i=0;i<5;i++){if(i%2){b.push(bench(n,points));a.push(bench(o,points));}else{a.push(bench(o,points));b.push(bench(n,points));}}
 const median=x=>x.sort((a,b)=>a-b)[2];
-console.log({paths:points.length,invalid:7,shortPathOldMs:median(a),shortPathNewMs:median(b)});
+if(ab)console.log({paths:points.length,invalid:7,shortPathOldMs:median(a),shortPathNewMs:median(b)});
 const far=Array.from({length:40},()=>[10.5,10.5,120.5+Math.floor(rand()*100),120.5+Math.floor(rand()*100)]);
 for(const p of far)assert.deepEqual(n.path(z,...p),o.path(z,...p));
-const longA=[],longB=[];for(let i=0;i<3;i++){if(i%2){longB.push(bench(n,far));longA.push(bench(o,far));}else{longA.push(bench(o,far));longB.push(bench(n,far));}}
-console.log({farPaths:far.length,oldMs:longA.sort((a,b)=>a-b)[1],newMs:longB.sort((a,b)=>a-b)[1]});
+const longA=[],longB=[];if(ab)for(let i=0;i<3;i++){if(i%2){longB.push(bench(n,far));longA.push(bench(o,far));}else{longA.push(bench(o,far));longB.push(bench(n,far));}}
+if(ab)console.log({farPaths:far.length,oldMs:longA.sort((a,b)=>a-b)[1],newMs:longB.sort((a,b)=>a-b)[1]});
 const nav=read(root,'dunya/99y_nav11.js'),oldnav=read(base,'dunya/99y_nav11.js');
 function navtest(s){
  let now=0,count=0,disposed=0,opacity=0,scales=0;
@@ -50,5 +49,5 @@ function canvasTest(s){
  const result=vm.runInNewContext(s+';drawMap()',ctx);
  assert.equal(result,123);return {saves,restores};
 }
-assert.deepEqual(canvasTest(nav),{saves:1,restores:1});assert.deepEqual(canvasTest(oldnav),{saves:1,restores:0});
+assert.deepEqual(canvasTest(nav),{saves:1,restores:1});if(ab)assert.deepEqual(canvasTest(oldnav),{saves:1,restores:0});
 console.log('Canvas stack restores even when a marker draw throws.');

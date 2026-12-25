@@ -66,7 +66,7 @@ function enPort12(t){const d=ENEMY[t];if(d&&d.p12!=null)return d.p12;return EP12
  return`<div class="be12">${Object.keys(BOSS).map(k=>`<div class="bec12 boss"><img src="${GORSEL744.yol(IC12.u+BP12[k]+'.webp')}" alt=""><b>${esc(BOSS[k].n)}</b><small>Bölge patronu</small></div>`).join('')}
  ${L.map(k=>{const d=ENEMY[k],n=seen[k]||0;return`<div class="bec12${n?'':' un'}"><i style="${typeof DEFTER1090!=='undefined'&&DEFTER1090.css(k)||ic12Css('en',enPort12(k))}"></i><b>${n?esc(d.n):'???'}</b><small>${n?n+' öldürme · '+({melee:'yakın',flank:'kuşatan',ranged:'menzilli',slammer:'ezici',blink:'ışınlanan',leaper:'sıçrayan',exploder:'patlayan',charger:'hücumcu',summoner:'çağırıcı'}[d.ai]||d.ai):'henüz karşılaşılmadı'}</small></div>`;}).join('')}</div>`;};}
 PERSIST.push('kills12');
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&e.t&&!e.pvp){P.kills12=P.kills12||{};P.kills12[e.t]=(P.kills12[e.t]||0)+1;}}catch(x){}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */
 /* --- dünya haritası (M) : 4 yön, kale, üs; kalede yöne dokun = yolculuk --- */
 const WM12={kuzey:[50,14,'Kurşun Dağları'],dogu:[84,46,'Yanık Topraklar'],bati:[14,46,'Kurumuş Ovalar'],bozkir:[50,84,'Yel Bozkırı']};
 function openMap12(){const here=Z&&Z.world?(Z.dir10||'bozkir'):Z===TOWN?'kale':'mahzen';const b=P.base11&&P.base11.k;

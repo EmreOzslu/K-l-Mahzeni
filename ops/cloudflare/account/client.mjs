@@ -26,7 +26,8 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  function sameHero(a,b){
   try{
    const x=JSON.parse(a);if(!x?.createdAt)return false;
-   const y=JSON.parse(b);return x.createdAt===y.createdAt&&x.cls===y.cls&&x.name===y.name;
+   const y=JSON.parse(b);// 1110: the first name is signed at the quay, after the character exists (saves.mjs checks the same step).
+   return x.createdAt===y.createdAt&&x.cls===y.cls&&(x.name===y.name||x.s1110?.st==='gemi'&&['yol','bitti'].includes(y.s1110?.st));
   }catch{return false;}
  }
  const send=(slot,body,keepalive=false)=>request('/api/saves/'+slot,{

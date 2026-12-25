@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/dikis1092/ (1092a_et, 1092b_govde, 1092c_masa)

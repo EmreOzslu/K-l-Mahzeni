@@ -10,7 +10,7 @@ function exercise(version,{auto=true,fps,target=60,dpr=3,order=[0,1],stop='',mak
  const apply=s.slice(s.indexOf('const FG_PR='),s.indexOf("addEventListener('resize'"));
  let at=30000,raf=[],timers=[],resizes=[],dprCurrent=0,rawSize=null;
  const mock={
-   SET:{q:'auto'},innerWidth:851,innerHeight:393,devicePixelRatio:dpr,composer:null,autoMobile03:true,renderSafe03:false,
+   SET:{q:'auto'},window:{},innerWidth:851,innerHeight:393,devicePixelRatio:dpr,composer:null,autoMobile03:true,renderSafe03:false,
    MODE:'play',document:{hidden:false},wake10:{native:false},HIGH:false,MID:true,LOW:false,TV10:false,
    renderer:{
       setPixelRatio(v){dprCurrent=v},

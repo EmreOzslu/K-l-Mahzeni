@@ -98,7 +98,7 @@ function seal18(z,owner=P,t=owner?.tier||0){if(MODE!=='play'||P!==owner||!owner|
  for(let f=10;f<=top;f+=10){const k=t+'_'+f;if(!H.seal[k]){H.seal[k]=Date.now();got=f;}}
  if(got)setTimeout(()=>{try{if(MODE==='play'&&P===owner&&(P.tier||0)===t){banner('Derinlik Mührü',`Kademe ${tierN17()} · ${got}. kat mühürlendi`);sfx('drop4');}}catch(e){}},2600);}
 {const _sz=switchZone;let previousOwner=null;switchZone=function(z){const prev=Z,was=previousOwner;const r=_sz.apply(this,arguments);const owner=P,t=owner?.tier||0;previousOwner=owner;try{const H=h18(),D=dpX17();
-  if(z&&z.kind==='dungeon'){if(!H.run||(prev&&prev.kind==='town')||was!==owner)H.run={f0:z.floor,a0:D.all,b0:D.best,fm:z.floor,t0:Date.now()};if(z.floor>H.run.fm)H.run.fm=z.floor;setTimeout(()=>seal18(z,owner,t),1300);
+  if(z&&z.kind==='dungeon'&&!z.an){if(!H.run||(prev&&prev.kind==='town')||was!==owner)H.run={f0:z.floor,a0:D.all,b0:D.best,fm:z.floor,t0:Date.now()};if(z.floor>H.run.fm)H.run.fm=z.floor;setTimeout(()=>seal18(z,owner,t),1300);
    if(NET&&NET.on&&!NET.host)setTimeout(()=>{if(MODE==='play'&&P===owner&&(P.tier||0)===t)dpClient18(z);},1250);}
   else if(z&&z.kind==='town'&&H.run&&prev&&prev.kind==='dungeon'&&was===owner){const R=H.run;H.run=null;setTimeout(()=>{if(MODE==='play'&&P===owner&&Z===z)runSum18(R);},900);}}catch(e){}return r;};}
 /* oda sahibi olmayan parti üyesi: dpCheck17 onları atlıyor; aynı kuralla puanı burada yaz */

@@ -37,7 +37,7 @@ const SEFER1070=(()=>{
   reset();
   if(!active())return prior.apply(this,arguments);
   if(REH96.owner!==P){rehClear96();REH96.owner=P;REH96.voiced.clear();REH96.tour=-1;}
-  if(PANEL||BOON_OPEN||document.hidden||DLG.on||MAP114.on||document.querySelector('.modal,#kmWellLoad297:not([hidden]),#w4intro.on')){
+  if(PANEL||BOON_OPEN||document.hidden||DLG.on||MAP114.on||document.querySelector('.modal')||document.getElementById('kmWellLoad297')?.hidden===false||document.getElementById('w4intro')?.classList.contains('on')){
    rehShow96(false);return;
   }
   REH96.on=true;

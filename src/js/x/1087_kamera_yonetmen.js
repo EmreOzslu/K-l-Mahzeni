@@ -1,4 +1,4 @@
-/* 1087 · Kamera yönetmen (sunum_1083, 7. madde · Emre 24 Ara: "lan hepsini yap bitir"). Kural: kamera nedensiz kıpırdamaz, her çekim tek bilgi verir.
+/* 1087 · Kamera yönetmen (sunum_1089, 7. madde · Emre 24 Ara: "lan hepsini yap bitir"). Kural: kamera nedensiz kıpırdamaz, her çekim tek bilgi verir.
    • İlk bakış: gemiden inen yeni karakter kuyuyu ilk kez başında bekleyenlerin arasından görür. Üç çekim, ~15 sn, müzik susar:
      sıranın sırtı → omuzların üstünden kuyunun ağzı → kahramanın kuyudan aydınlanan yüzü → oyun. Bir kez oynar; Esc, "Geç" ya da Tamam geçer.
      Bekleyenler kasabanın kendi insanlarıdır: çekim boyunca kuyunun başında durur, sonra işlerine döner. Yeni model, ışık, ses yok.

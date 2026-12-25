@@ -29,7 +29,7 @@ async function workerCase(src){
  const countedSet=new Proxy(Set,{construct(t,a){metrics.sets++;return Reflect.construct(t,a);}});
  const ctx=vm.createContext({Set:countedSet,URL,Response,Request,TextDecoder,TextEncoder,Uint8Array,fixtureSnapshot:()=>metrics.snapshots++});
  src=src.replace('function validSnapshot(old,next){','function validSnapshot(old,next){fixtureSnapshot();');
- vm.runInContext(src.replaceAll('export async function ','async function ').replaceAll('export function ','function ').replace('export default createSavesWorker();',''),ctx);
+ vm.runInContext((src.includes("from './cache-policy.mjs'")?fresh('cache-policy.mjs').replaceAll('export function ','function ')+'\n'+src.replace(/^import .*cache-policy\.mjs';\n/m,''):src).replaceAll('export async function ','async function ').replaceAll('export function ','function ').replace('export default createSavesWorker();',''),ctx);
  const worker=vm.runInContext('createSavesWorker(async r=>({sub:r.headers.get("x-fixture-account")}))',ctx);
  const seals=vm.runInContext('validSeals',ctx),rows=new Map();
  const db={prepare(sql){return {bind(...a){return {async first(){return rows.get(a[0]+':'+a[1]);},

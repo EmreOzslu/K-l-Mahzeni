@@ -107,7 +107,7 @@ function w6Sigrun(z){const x=43,y=38;const fp=freeSpot(z,x,y);const rig=buildRig
  z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
 
 /* olay kancaları */
-{const _k=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_k(e,s,i);if(!e||w||e.summon||!inDungeon())return;K3qEvent('kill',e);if(e.mid)K3qEvent('mid');else if(e.boss&&Z.boss)K3qEvent('boss');};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _sv=salvage;salvage=function(it){const n=P.inv.length;const r=_sv.apply(this,arguments);if(P.inv.length<n)K3qEvent('salvage');return r;};}
 {const _ac=applyCurrency;applyCurrency=function(){const r=_ac.apply(this,arguments);K3qEvent('cur');return r;};}
 {const _ds=descend;descend=function(){const sealed=Z&&Z.w3seal;const f0=Z&&Z.floor;_ds.apply(this,arguments);if(sealed&&Z&&Z.floor!==f0)K3qEvent('seal');};}

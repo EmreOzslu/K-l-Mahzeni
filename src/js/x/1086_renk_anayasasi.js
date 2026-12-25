@@ -1,4 +1,4 @@
-/* 1086 · Renk anayasası (docs/plan/sunum_1083.md, karar 2)
+/* 1086 · Renk anayasası (docs/plan/sunum_1089.md, karar 2)
  Yukarı dünya soğuk kurşun ve ıslak taş; sıcak ışık yalnız insan elinin değdiği yerde. Turkuaz yalnız kuyunun dokunduğu şeyde.
  İlk yarım saatte iki kez görünür, ikisi de bir şey ters giderken: kuyunun ilk nefesi (804) ve ilk patronda lambaların kısılması (815).
  12. kattan sonra derinlikle artar, 45. katta tam: taşın tonu (678), uçurumun dibi (830/832), nefes anı.

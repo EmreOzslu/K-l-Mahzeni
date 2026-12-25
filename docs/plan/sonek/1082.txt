@@ -1,0 +1,3 @@
+dal: claude/exciting-hypatia-1dtkqr
+tarih: 2026-12-24
+modül: yok (Savaş Narası dengesi: 02b_data, 07b_skills, 579, 999; eski 1078 Canlı Kuyu ile çakışmasın)

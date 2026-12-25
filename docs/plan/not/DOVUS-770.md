@@ -29,4 +29,4 @@ Zindanda `ringFx` yer halkaları 13 Aralık kararıyla hep beyaz ve en çok .20.
 `tools/ses774.py` depodaki CC0 kayıtları (Kenney, `assets/ash580`) katmanlar; dış indirme yok.
 
 ## Test
-`tools/tests/dovus770_web.py` (`--mod=kalabalik|beceri|gorunur|kural|hiz`, `--eski` taban karşılaştırması), Actions: `dovus770.yml`.
+`tools/tests/dovus770_web.py` (`--mod=kalabalik|beceri|gorunur|kural|hiz`, `--eski` taban karşılaştırması), Actions: `dovus770.yml` (dal bitti, iş akışı kaldırıldı; gerekirse git geçmişinde).

@@ -4,7 +4,7 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 
 | Fonksiyon | Toplam | sonra | önce | sarma | ON olayı |
 |---|---:|---:|---:|---:|---|
-| `killEnemy` | 67 | 52 | 10 | 5 | kill |
+| `killEnemy` | 54 | 39 | 10 | 5 | kill |
 | `dealHit` | 60 | 8 | 44 | 8 | hit |
 | `enterFloor` | 46 | 9 | 34 | 3 | floor |
 | `renderPanel` | 51 | 46 | 4 | 1 | — |
@@ -38,26 +38,13 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `enterFloor` | `src/js/ag/86_net10.js:10` | 263 |
 | `enterFloor` | `src/js/paket/77_r2.js:69` | 334 |
 | `enterFloor` | `src/js/ag/78_r3.js:52` | 1245 |
-| `killEnemy` | `src/js/paket/18_km2.js:133` | 70 |
 | `killEnemy` | `src/js/arayuz/31_padnav.js:97` | 88 |
 | `killEnemy` | `src/js/cekirdek/99zzzzzz_on.js:45` | 97 |
-| `killEnemy` | `src/js/paket/18_km2.js:212` | 103 |
-| `killEnemy` | `src/js/ag/52_sefer.js:21` | 110 |
-| `killEnemy` | `src/js/paket/14_more.js:113` | 115 |
-| `killEnemy` | `src/js/ag/99r_coop10.js:28` | 117 |
 | `killEnemy` | `src/js/paket/40_wave4.js:36` | 120 |
-| `killEnemy` | `src/js/paket/90_flow10.js:10` | 126 |
-| `killEnemy` | `src/js/paket/99zzz_content12.js:42` | 133 |
 | `killEnemy` | `src/js/ag/78_r3.js:104` | 148 |
-| `killEnemy` | `src/js/dunya/45_town3.js:110` | 152 |
-| `killEnemy` | `src/js/dunya/84_regions2.js:21` | 152 |
 | `killEnemy` | `src/js/paket/40_wave4.js:23` | 164 |
 | `killEnemy` | `src/js/paket/77_r2.js:99` | 166 |
-| `killEnemy` | `src/js/arayuz/99zzz_ic12.js:69` | 170 |
-| `killEnemy` | `src/js/paket/18_km2.js:232` | 176 |
-| `killEnemy` | `src/js/ag/99zzzzzz_r5k8.js:35` | 199 |
 | `killEnemy` | `src/js/dunya/98_town10.js:50` | 201 |
-| `killEnemy` | `src/js/oynanis/99zzzzzzzzzzz_cmb25.js:71` | 206 |
 | `killEnemy` | `src/js/paket/77_r2.js:108` | 209 |
 | `killEnemy` | `src/js/paket/13_content.js:59` | 222 |
 | `killEnemy` | `src/js/ses/99zzz_snd12.js:14` | 242 |

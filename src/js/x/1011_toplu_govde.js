@@ -6,7 +6,7 @@
 const TOPLU1011=(()=>{
  const S={off:/[?&]c1011=0\b/.test(location.search),on:true,n:0,grup:0,cizim:0,tek:0,err:null};
  if(S.off||typeof renderer==='undefined'||!renderer||!renderer.capabilities.isWebGL2||typeof YONTU760==='undefined'||!YONTU760)return S;
- const gl=renderer.getContext(),PR=renderer.properties,GEN=256,SAT=64,KAP=GEN*SAT/4,VERI=new Float32Array(GEN*SAT*4);
+ const gl=renderer.getContext(),GEN=256,SAT=64,KAP=GEN*SAT/4,VERI=new Float32Array(GEN*SAT*4);
  const T=new THREE.DataTexture(VERI,GEN,SAT,THREE.RGBAFormat,THREE.FloatType);T.name='kemik1011';T.needsUpdate=true;
  const U={value:T},I=new THREE.Matrix4(),M=new THREE.Matrix4(),FR=new THREE.Frustum(),K=new THREE.Sphere();
  const ISK={bones:[],boneInverses:[],boneMatrices:VERI,boneTexture:T,boneTextureSize:GEN,frame:-1,update(){},dispose(){}};
@@ -51,7 +51,8 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
    const G=grup(g,b,ad,cs),h=r.yo760,hv=h&&G.hat&&h.visible&&h.parent===R&&h.material===HM&&h.geometry===g&&h.layers.mask===1;
    G.L.push(y,m,bas,hv?h:null);if(hv)G.nh++;bas+=B.length;S.n++;}
   if(bas)yukle(Math.ceil(bas*4/GEN));bitir();}
- function yukle(sat){const p=PR.get(T),q=PR.get(T.source);
+ function yukle(sat){/* Context recovery replaces the renderer's WebGLProperties in r147. */
+  const PR=renderer.properties,p=PR.get(T),q=PR.get(T.source);
   if(!p.__webglTexture||p.__version!==T.version||q.__version!==T.source.version||gl.isContextLost()){T.needsUpdate=true;return;}
   renderer.state.bindTexture(3553,p.__webglTexture);gl.pixelStorei(37440,false);gl.pixelStorei(37441,false);gl.pixelStorei(3317,4);gl.pixelStorei(37443,0);gl.texSubImage2D(3553,0,0,0,GEN,sat,6408,5126,VERI);}
  function bitir(){for(const G of GR.values()){const L=G.L,n=L.length/4;if(!n){G.gov.visible=false;if(G.hat)G.hat.visible=false;if(++G.bos>1800)at(G);continue;}G.bos=0;
@@ -67,6 +68,7 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
   scene.onBeforeRender=function(r,s,kam){const o=b.apply(this,arguments);if(!GIZ.length)try{topla(kam||camera);}catch(x){ac();gizle();S.on=false;if(!S.err){S.err=String(x.stack||x);console.warn('1011',x);}}return o;};
   scene.onAfterRender=function(){ac();return a.apply(this,arguments);};
   const _r=render;render=function(){try{return _r.apply(this,arguments);}finally{if(GIZ.length)ac();}};}
+ S.GR=GR;S.U=U;/* 1017 siluet gölgesi aynı kemik dokusunu okur */
  window.__km1011=v=>{if(v!=null)S.on=!!v;return{on:S.on,n:S.n,grup:S.grup,cizim:S.cizim,tek:S.tek,havuz:GR.size,mal:[...MAL.keys()],err:S.err};};
  return S;
 })();

@@ -39,7 +39,7 @@ function chanTick622(e,dt){const c=e.ch622;if(!c)return false;
  if(c.k==='her'){let n=0;const L=pool621().filter(o=>!o.dead&&!o.aggro&&!o.boss&&Math.hypot(o.x-e.x,o.z-e.z)<20).sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z));
   for(const o of L){if(n>=3)break;o.aggro=true;o.aw622=1;o.call622=1;n++;fx622(o.x,o.z,0xffc040);}
   if(n)try{sfx('roar');}catch(_){}}
- else if(c.k==='heal'&&c.tg&&!c.tg.dead){c.tg.hp=Math.min(c.tg.max,c.tg.hp+c.tg.max*.2*DAY1079.sifa(c.tg));fx622(c.tg.x,c.tg.z,0x60ff90);try{sparks(c.tg.x,1.2,c.tg.z,[[.5,1,.6]],12,3,.4,.1);}catch(_){}}
+ else if(c.k==='heal'&&c.tg&&!c.tg.dead){c.tg.hp=Math.min(c.tg.max,c.tg.hp+c.tg.max*.2*DAY1081.sifa(c.tg));fx622(c.tg.x,c.tg.z,0x60ff90);try{sparks(c.tg.x,1.2,c.tg.z,[[.5,1,.6]],12,3,.4,.1);}catch(_){}}
  else if(c.k==='shield'&&c.tg&&!c.tg.dead){c.tg.shieldT=Math.max(c.tg.shieldT||0,2.2);try{sfx('shield');}catch(_){}}
  else if(c.k==='cmd'){YZ622.order=c.tg;YZ622.orderT=c.tg==='cekil'?2:4;fx622(e.x,e.z,0xffd060);
   try{bigMsg(T16(c.tg==='kusat'?'KUŞATIN!':c.tg==='hucum'?'HÜCUM!':'ÇEKİLİN!',c.tg==='kusat'?'SURROUND!':c.tg==='hucum'?'CHARGE!':'FALL BACK!'),'#ffd060');}catch(_){}}

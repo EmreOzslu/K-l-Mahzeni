@@ -10,7 +10,7 @@ PERSIST.push('dp17');
 function dpX17(){if(!P)return null;const w='w'+weekNo();P.dp17=P.dp17||{w,best:0,all:0,f:0,t:0};if(P.dp17.w!==w){P.dp17.w=w;P.dp17.best=0;delete P.dp17.wf;delete P.dp17.wt;}return P.dp17;}
 function dpOf17(z){if(!z||z.kind!=='dungeon'||!z.floor)return 0;return Math.round(z.floor*RK17.mult(P.tier||0)*10);}
 function rank17(s){let r=RK17.ranks[0];for(const x of RK17.ranks)if(s>=x[0])r=x;return r;}
-function mahzen17(z,sh){if(!z)return'';if(z.kind==='town')return'Kül Kalesi';if(z.kind!=='dungeon')return z.name||'';const a=!sh&&ACTS&&ACTS[z.act]?ACTS[z.act].n:'';return `${a?a+' · ':''}Mahzen ${((z.floor-1)%50)+1}`;}
+function mahzen17(z,sh){if(!z)return'';if(z.kind==='town')return'Kül Kalesi';if(z.kind!=='dungeon'||z.an)return z.name||'';/* z.an: 1103'ün anlatılan gecesi */const a=!sh&&ACTS&&ACTS[z.act]?ACTS[z.act].n:'';return `${a?a+' · ':''}Mahzen ${((z.floor-1)%50)+1}`;}
 function tierN17(){try{return (TIERS[P.tier||0].n||'').split('·')[0].trim();}catch(e){return'';}}
 /* yeni kat → puan, rekor */
 const DP17={lb:0};

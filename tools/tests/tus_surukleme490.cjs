@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../../src/js/x/77_faz2.js'),'utf8');
 const area=source.slice(source.indexOf('const BT77='),source.indexOf('setTimeout(btApply77,1500)'));
-const map=new Map(),win=new Map(),el={id:'sR',style:{translate:''},isConnected:true},bar={style:{}};
+const map=new Map(),win=new Map(),el={id:'sR',style:{translate:''},classList:{contains:()=>false,remove(){}},isConnected:true},bar={style:{}};
 const doc={getElementById(id){return id==='sR'?el:id==='bt77'?bar:null},body:{classList:{toggle(){}}},hidden:false,addEventListener(k,f){map.set(k,f)}};
 let captured=null;
 el.setPointerCapture=id=>{captured=id;};

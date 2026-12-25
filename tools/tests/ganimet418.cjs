@@ -5,7 +5,7 @@ const src=fs.readFileSync(path.join(__dirname,'../../src/js/x/418_ganimet_tempos
 vm.runInNewContext(`
 let P={inv:[],ak44:{s:900000}},Z={ground:[]},MODE='play',PANEL=null,BOON_OPEN=false;
 const document={hidden:false},PERSIST=[],XTICK=[],hooks={},ON={add:(name,f)=>hooks[name]=f};
-let saved=0,noticesSent=0;function save(){saved++;}
+let saved=0,noticesSent=0,wardenDropOrigin08=null;function save(){saved++;}
 Math.random=()=>{throw Error('clock drew RNG');};
 function issue(it){Z.ground.push({it});}
 function makeGear(rar,flags){return {rar,kind:'gear',...flags};}

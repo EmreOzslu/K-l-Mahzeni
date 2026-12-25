@@ -1,0 +1,15 @@
+/* 1099 · Divan */
+#panel .dv99{font:400 var(--fb76,15px)/1.45 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}#panel .dv99 p{margin:0}#panel .dv99 ul,#panel .dv99 ol{list-style:none;margin:0;padding:0}
+#panel .dv99 h3{margin:0 0 4px;font-size:24px;line-height:1.15;color:#f3e4c2;font-weight:600}
+#panel .dvd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+#panel .dv99 .v9su{font-size:16px;color:#b9ab93}#panel .dv99 .v9kn{margin:16px 0}#panel .dv99 .v9kn li{padding:8px 0;border-top:1px solid #2f2923;font-size:17px;color:#e8dabb}
+#panel .dv99 .v9lg{display:grid;gap:6px;margin:0 0 14px;color:#d8b27a}
+#panel .dv99 .dve{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#panel .dv99 .btn{min-height:42px;margin:0}
+#panel .dv99 .v9dn{margin-top:12px;color:#a0927c}#panel .dv99 .v9hk{margin-top:10px;font-size:20px;line-height:1.35;color:#f3e4c2}
+#panel .dvy li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid #2f2923}#panel .dvy li:first-child{border-top:0;padding-top:2px}
+#panel .dvy b{font-size:18px;color:#f0dfbd;font-weight:500}#panel .dv99 small{font-size:13px;color:#a0927c}#panel .dvy p{color:#c9bca4}#panel .dvy .v9bg{color:#d8a066}
+#panel .dvt{width:34px;height:28px;margin-top:4px;border-radius:52% 48% 46% 54%/56% 52% 48% 44%;border:1px dashed #5d5344}
+#panel .dvy .v9ko .dvt{border:1px solid #000;background:#16120f;box-shadow:inset 3px 3px 5px #463c32}#panel .dvy .v9ak .dvt{border:1px solid #8f8672;background:#d2c8b2;box-shadow:inset -3px -4px 6px #8f8672}
+#panel .dvl{max-width:640px}#panel .dvl h3{font-size:18px;margin-top:20px}#panel .dvl li{padding:9px 0;border-top:1px solid #2f2923}#panel .dvl li b{color:#f0dfbd;font-weight:500}
+@media (max-width:1000px) and (orientation:landscape),(max-height:560px){#panel .dvd{gap:18px}#panel .dv99 h3{font-size:20px}#panel .dv99 .v9kn{margin:8px 0}#panel .dv99 .v9kn li{font-size:15.5px;padding:5px 0}#panel .dvy li{padding:9px 0;gap:10px}}
+@media (max-width:640px) and (orientation:portrait){#panel .dvd{grid-template-columns:1fr;gap:20px}}

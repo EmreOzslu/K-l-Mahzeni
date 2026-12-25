@@ -69,8 +69,8 @@ test('eşya resmini yalnız 744 seçer',()=>{
  assert.deepEqual(L,[],'iconSVG sarmalanmaz: yeni resim ailesini x/744_gorsel_ikon.js içine ekle');
 });
 test('model ve atlas tek yoldan iner',()=>{
- /* bilinçli istisnalar: gömülü efekt dokuları, kullanılmayan KayKit yuvası, atölye araçları, açılış sahnesi (kendi zaman bütçesi) */
- const izin=/(07e_vfx|04d_models|73_atolye|173_hareket|175_gemi_sahne|177_gemi_oyuncu)\.js$/;
+ /* bilinçli istisnalar: gömülü efekt dokuları, kullanılmayan KayKit yuvası, atölye araçları, güverte sahnesi (kendi zaman bütçesi) */
+ const izin=/(07e_vfx|04d_models|73_atolye|173_hareket|175_gemi_sahne)\.js$/;
  for(const p of dosyalar){if(izin.test(p)||/744/.test(p))continue;const s=yorumsuz(oku(p));
   assert(!/new THREE\.TextureLoader\(\)/.test(s),p+': GORSEL744.doku kullan');
   for(const m of s.matchAll(/\b(?:loader|L|l)\.load\([^;\n]{0,90}(?:\.glb|KG170\.URL|pack\.url)/g))assert(s.slice(Math.max(0,m.index-90),m.index).includes('GORSEL744.iste('),p+': GLB, GORSEL744.iste ile iner');}

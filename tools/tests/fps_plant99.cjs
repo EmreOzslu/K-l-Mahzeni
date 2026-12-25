@@ -1,0 +1,15 @@
+/* Native three r147, exact foot world matrices and fallback guards. */
+const fs=require('fs'),path=require('path'),assert=require('assert'),{performance}=require('perf_hooks');
+const root=path.join(__dirname,'../..'),THREE=require(root+'/vendor/three-r147/build/three.min.js'),SET={};
+const src=fs.readFileSync(root+'/src/js/x/99_canli.js','utf8');
+const {fast}=new Function('THREE','SET',src.slice(src.indexOf('const FPW99='),src.indexOf('function plant99('))+';return {fast:footWorld99}')(THREE,SET);
+function rig(k){let group=new THREE.Group(),root=new THREE.Group(),yaw=new THREE.Group(),body=new THREE.Group(),hip=new THREE.Group(),legL=new THREE.Group(),legR=new THREE.Group(),kneeL=new THREE.Group(),kneeR=new THREE.Group();group.add(root);root.add(yaw);yaw.add(body);body.add(hip);hip.add(legL,legR);if(k%2===0){legL.add(kneeL);legR.add(kneeR)}else{kneeL=legL;kneeR=legR}const nodes=[group,root,yaw,body,hip,legL,legR,kneeL,kneeR];for(let i=0;i<nodes.length;i++){nodes[i].position.set(i*.03,-i*.02,i*.07);nodes[i].rotation.set(k*.001+i*.01,k*.002,-i*.02);nodes[i].scale.set(1+i*.01,1,1-i*.01)}return {root,yaw,body,legL,legR,nodes,st:{S:Array.from({length:8},(_,i)=>[i<4?kneeL:kneeR])}}}
+function old(r){r.root.updateWorldMatrix(true,false);r.st.S[0][0].updateWorldMatrix(true,false);r.st.S[4][0].updateWorldMatrix(true,false)}
+function next(r){r.root.updateWorldMatrix(true,false);if(!fast(r,r.st)){r.st.S[0][0].updateWorldMatrix(true,false);r.st.S[4][0].updateWorldMatrix(true,false)}}
+const snap=r=>r.nodes.map(n=>[...n.matrix.elements,...n.matrixWorld.elements,n.matrixWorldNeedsUpdate]);
+const A=[],B=[];for(let i=0;i<48;i++){A.push(rig(i));B.push(rig(i))}
+let full=0;
+for(let j=0;j<20;j++)for(let i=0;i<A.length;i++){let a=A[i],b=B[i];for(const r of [a,b]){r.yaw.position.y=j*.013;r.legL.rotation.x=Math.sin(j*.1+i);r.legR.rotation.x=Math.cos(j*.1+i)}old(a);next(b);assert.deepStrictEqual(snap(a),snap(b));full++;}
+for(const mod of [r=>r.root.matrixWorldAutoUpdate=false,r=>r.legL.matrixWorldAutoUpdate=false,r=>r.legL.updateMatrix=function(){THREE.Object3D.prototype.updateMatrix.call(this)},r=>r.body.add(r.legL),r=>r.body.updateWorldMatrix=function(){THREE.Object3D.prototype.updateWorldMatrix.apply(this,arguments)}]){const a=rig(0),b=rig(0);mod(a);mod(b);b.root.updateWorldMatrix(true,false);assert.strictEqual(fast(b,b.st),false);old(a);next(b);assert.deepStrictEqual(snap(a),snap(b));}
+const M=THREE.Matrix4.prototype,m=M.multiplyMatrices;let count=0;M.multiplyMatrices=function(){count++;return m.apply(this,arguments)};A.forEach(old);const before=count;count=0;B.forEach(next);const after=count;M.multiplyMatrices=m;
+const measure=(R,fn)=>{let t=performance.now();for(let j=0;j<1200;j++)for(let i=0;i<R.length;i++){R[i].yaw.position.y=j*.001;fn(R[i]);}return performance.now()-t};measure(A,old);measure(B,next);const times=[];for(let i=0;i<6;i++){let a,b;if(i%2){b=measure(B,next);a=measure(A,old)}else{a=measure(A,old);b=measure(B,next)}times.push([a,b]);}console.log(JSON.stringify({full,before,after,times}));

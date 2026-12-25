@@ -8,7 +8,7 @@
 const KALABALIK1010=(()=>{
  const S={off:/[?&]c1010=0\b/.test(location.search),on:true,dok:0,tam:0,ps:0,gizli:0,err:null};
  if(S.off||typeof renderer==='undefined'||!renderer)return S;
- const gl=renderer.getContext(),W2=renderer.capabilities.isWebGL2,PR=renderer.properties;
+ const gl=renderer.getContext(),W2=renderer.capabilities.isWebGL2;
  /* --- pixelStorei --- */
  const D=new Map([[37440,false],[37441,false],[3317,4],[37443,37444]]),ps0=gl.pixelStorei;/* WebGL başlangıç değerleri */
  gl.pixelStorei=function(k,v){if(S.on&&D.has(k)&&D.get(k)===v){S.ps++;return;}ps0.call(this,k,v);if(D.has(k))D.set(k,v);};
@@ -16,7 +16,8 @@ const KALABALIK1010=(()=>{
  /* --- kemik dokusu --- */
  const SK=THREE.Skeleton.prototype,u0=SK.update;
  SK.update=function(){const T=this.boneTexture;if(!T||!S.on||!W2)return u0.apply(this,arguments);
-  const p=PR.get(T),src=T.source,q=src&&PR.get(src),im=T.image;
+  /* r147 context restore creates a new WebGLProperties. Never reuse the old texture handles. */
+  const PR=renderer.properties,p=PR.get(T),src=T.source,q=src&&PR.get(src),im=T.image;
   if(!p.__webglTexture||p.__version!==T.version||!q||q.__version!==src.version||im.data!==this.boneMatrices||T.type!==THREE.FloatType||T.format!==THREE.RGBAFormat||gl.isContextLost()){S.tam++;return u0.apply(this,arguments);}
   this.boneTexture=null;try{u0.apply(this,arguments);}finally{this.boneTexture=T;}
   renderer.state.bindTexture(3553,p.__webglTexture);gl.pixelStorei(37440,false);gl.pixelStorei(37441,false);gl.pixelStorei(3317,4);gl.pixelStorei(37443,0);

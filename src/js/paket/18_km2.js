@@ -130,7 +130,7 @@ XSTAT.push(add=>{if(P.hc&&!P.hcDead)add('rares',30);});
 const BREP={};
 {const _se2=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se2(z,t,x,y,rar,o);if(e&&o&&o.boss){BREP.e=e;}return e;};}
 XTICK.push(dt=>{const e=BREP.e;if(!e||e.dead||guestNet()||!inDungeon())return;e.sig=(e.sig==null?7:e.sig)-dt;if(e.sig<=0&&e.aggro){e.sig=R(8,11);banner(e.name||'Patron','İMZA SALDIRISI');sfx('bgrowl');for(let i=0;i<4;i++){const an=i*Math.PI/2+R(-.2,.2);tele({shape:'line',x:e.x,z:e.z,ang:an,len:14,w:2.2,delay:1.2,dmg:e.dmg*2.2,el:e.d.el||'fire',own:'e',src:e,col:0xff2a40});}}});
-{const _kB=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kB(e,s,i);if(e&&!w&&e.boss&&BREP.e===e)BREP.e=null;};}
+/* 1080: öldürme tepkisi ON.add ile */
 
 /* ===== 8) YENİ DESTEK TAŞLARI ===== */
 Object.assign(SUPP,{
@@ -209,7 +209,7 @@ const DLOG={};
 const FATEG=[['elit',300,'elit öldür'],['kat',60,'kat in'],['patron',8,'patron yen'],['kritik',2000,'kritik vuruş yap']];
 {const _mg=makeGear;makeGear=function(il,rar,slot){const it=_mg(il,rar,slot);if(it&&it.rar===3&&chance(1/60)){const g=pick(FATEG);it.fate={k:g[0],n:g[1],t:g[2],p:0};it.name='☯ '+(it.name||it.base);}return it;};}
 function fateProg(k,n){for(const s in P.eq){const it=P.eq[s];if(!it||!it.fate||it.fate.done||it.fate.k!==k)continue;it.fate.p+=n||1;if(it.fate.p>=it.fate.n){it.fate.done=1;for(let i=0;i<2;i++)addRandMod(it);it.mods.forEach(m=>{if(typeof m.v==='number')m.v=Math.round(m.v*1.6*10)/10;});it.name=it.name.replace('☯ ','☯ Uyanmış ');it.rar=4;calcStats();bigMsg('KADER UYANDI','#ffd060');banner('Kader eşyası uyandı',esc(it.name));sfx('myth');save();}}}
-{const _kF=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kF(e,s,i);if(!e||w)return;if(e.rar>=2)fateProg('elit');if(e.boss)fateProg('patron');};}
+/* 1080: öldürme tepkisi ON.add ile */
 {const _ef8=enterFloor;enterFloor=function(f,s){const b=Z;_ef8(f,s);if(Z!==b)fateProg('kat');};}
 {const _dhF=dealHit;dealHit=function(e,s,m,o){const r=_dhF(e,s,m,o);if(o&&o.cr)fateProg('kritik');return r;};}
 {const _tp2=tipHTML;tipHTML=function(it){let h=_tp2(it);if(it&&it.fate){const f=it.fate;h+=`<div class="ueff" style="color:#ffd060;background:rgba(120,90,10,.15)">☯ Kader: ${f.done?'UYANDI':`${f.n} ${f.t} (${f.p}/${f.n}) — takılıyken ilerler`}</div>`;}return h;};}
@@ -225,11 +225,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function optApply(){X3();const g=$('#grain');if(g)g.style.display=P.opt.grain?'':'none';document.body.classList.toggle('cb',!!P.opt.cb);}
 {const _sk2=shake;shake=function(a){return _sk2(a*(P&&P.opt?P.opt.shake:1));};}
 setTimeout(()=>{try{optApply();}catch(e){}},1500);
-{let lastF=0;const _rq=requestAnimationFrame;window.requestAnimationFrame=function(cb){if(P&&P.opt&&P.opt.save)return _rq.call(window,t=>{if(t-lastF<30){_rq.call(window,cb);return;}lastF=t;cb(t);});return _rq.call(window,cb);};}
+/* karakter başına 30 FPS kısması kalktı: kare hızı tek yerde, Görüntü ayarında (1112) */
 
 /* ===== 20) SEZON 1: KÜL AĞACI ===== */
 const FRUITS=[['ates','Ateş Meyvesi','+%20 ateş hasarı',{fireP:20}],['buz','Buz Meyvesi','+%20 soğuk hasar',{coldP:20}],['can','Can Meyvesi','+%15 can',{lifeP:15}],['hiz','Rüzgâr Meyvesi','+%10 hareket, +%8 saldırı hızı',{move:10,aspd:8}],['kri','Göz Meyvesi','+%5 kritik',{crit:5}],['alt','Altın Meyvesi','+%20 nadirlik',{rares:20}],['dir','Taş Meyvesi','+%10 tüm dirençler',{allRes:10}],['guc','Güç Meyvesi','+%10 hasar',{allMore:10}]];
-{const _kSe=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kSe(e,s,i);if(!e||w||!inDungeon()||guestNet())return;if(e.rar>=2&&chance(.35)){X3();P.seeds=(P.seeds||0)+1;if(P.seeds%5===0)msg(`❦ Avlu Tohumu: ${P.seeds}`);}};}
+/* 1080: öldürme tepkisi ON.add ile */
 XSTAT.push(add=>{const t=P.ktree;if(!t||!t.fruit)return;for(const k in t.fruit){const F=FRUITS.find(f=>f[0]===k);if(F)for(const s in F[3])add(s,F[3][s]*t.fruit[k]);}});
 XP.tree={t:'Avlu Ağacı · Sezon 1',html(){X3();const t=P.ktree;const need=10+t.lv*5;return `<div class="xtree"><div class="xtr" style="--g:${Math.min(1,t.lv/20)}"><i></i><b>♣</b></div><div><b style="font:900 18px Cinzel,serif;color:#9fe07a">Seviye ${t.lv}</b><p class="xnote">Elitler Avlu Tohumu düşürür. Tohumları dik, ağaç büyüsün; her seviyede bir meyve seç (kalıcı, üst üste biner).</p><p>❦ Tohum: <b>${P.seeds||0}</b> / ${need}</p><button class="btn pri" data-tg="1" ${(P.seeds||0)>=need?'':'disabled'}>Tohumları dik → Seviye ${t.lv+1}</button></div></div>
  ${t.pick?`<h4 class="xh4">Bir meyve seç</h4><div class="xmc">${t.pick.map(k=>{const F=FRUITS.find(f=>f[0]===k);return `<div class="xmcc"><b>${F[1]}</b><small>${F[2]}</small><button class="btn pri" data-fr="${k}">Seç</button></div>`;}).join('')}</div>`:''}

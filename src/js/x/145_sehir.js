@@ -178,11 +178,12 @@ if(typeof begin29==='function'){
   const r=_bg29.apply(this,arguments);
   try{
    if(!o||o.hid||!TOWN||spec&&spec.t==='han'||spec&&spec.t==='chat')return r;
-   const tx=o.m==='walk'?o.gx:o.x,tz=o.m==='walk'?o.gz:o.z;
+   /* 'wait': yol hesabı sırada; hedefi gx/gz'dir. Durduğu yer sayılırsa hedefi kendi yanına çekilip hiç gitmiyordu */
+   const yolda=q=>q.m==='walk'||q.m==='wait',tx=yolda(o)?o.gx:o.x,tz=yolda(o)?o.gz:o.z;
    let clash=false;
    for(const q of HK29.list){
     if(q===o||q.hid)continue;
-    const qx=q.m==='walk'?q.gx:q.x,qz=q.m==='walk'?q.gz:q.z;
+    const qx=yolda(q)?q.gx:q.x,qz=yolda(q)?q.gz:q.z;
     if(Math.hypot(qx-tx,qz-tz)<1.15){clash=true;break;}
    }
    if(clash){
@@ -193,12 +194,12 @@ if(typeof begin29==='function'){
      let ok=true;
      for(const q of HK29.list){
       if(q===o||q.hid)continue;
-      const qx=q.m==='walk'?q.gx:q.x,qz=q.m==='walk'?q.gz:q.z;
+      const qx=yolda(q)?q.gx:q.x,qz=yolda(q)?q.gz:q.z;
       if(Math.hypot(qx-nx,qz-nz)<1.1){ok=false;break;}
      }
      if(ok){
       if(snap){o.x=nx;o.z=nz;if(o.root)o.root.position.set(nx,0,nz);}
-      else{o.gx=nx;o.gz=nz;if(o.path&&o.path.length)o.path[o.path.length-1]={x:nx,z:nz};}
+      else{o.gx=nx;o.gz=nz;if(o.m==='wait')o.pk=Math.floor(o.x)+','+Math.floor(o.z)+'>'+Math.floor(nx)+','+Math.floor(nz);else if(o.path&&o.path.length){o.path=o.path.slice();/* dizi ortak önbellekte */o.path[o.path.length-1]={x:nx,z:nz};}}
       break;
      }
     }

@@ -18,4 +18,4 @@ XTICK.push(dt=>{if(!Z||!Z.sec9||!P||Z.kind!=='dungeon')return;Z.sec9t=(Z.sec9t||
 PERSIST.push('petUnl');
 function petUnlock9(){if(P.petUnl)return;P.petUnl=1;P.pet=true;banner('Ödül: Ruh Yoldaşı','Arkanda süzülür ve yakındaki düşmanlara şimşek atar');sfx('lvl');save();}
 XTICK.push(()=>{if(!P||P.petUnl)return;if((P.maxFloor||0)>=26||(Z&&Z.kind==='dungeon'&&Z.floor>=26))petUnlock9();});
-{const _kE=killEnemy;killEnemy=function(e){const w=e&&e.dead;const r=_kE.apply(this,arguments);try{if(e&&!w&&e.guard&&Z&&Z.kind==='dungeon'&&Z.floor===25)after(.8,petUnlock9);}catch(x){}return r;};}
+/* 1080: öldürme tepkisi ON.add ile */

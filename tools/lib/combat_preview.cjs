@@ -80,7 +80,7 @@ function previewEhp(stats,threat,rolls){
   const hp=Math.max(0,read(stats,'hp')),es=Math.max(0,read(stats,'es')),shield=Math.max(0,read(stats,'shield'));
   const raw=read(threat,'rawDamage'),eva=read(stats,'eva'),alvl=read(threat,'level',1);
   const canEvade=threat.kind==='attack'||threat.kind==='proj';
-  const evade=canEvade?clamp(eva/(eva+90+22*alvl),0,.7):0;
+  const evade=canEvade?clamp(eva/(eva+90+22*alvl+4*(read(stats,'lvl',1)||1)),0,.7):0;
   const total=hp+es+shield;
   if(stats.invulnerable||stats.protected||stats.dead)return {effectiveHp:null,expectedLoss:0,pool:total,evade,blocked:true};
   let sum=0;

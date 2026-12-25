@@ -66,7 +66,7 @@ export function patchSteadyRender(html){
  const gameVisible=MODE==='play'&&!document.hidden&&!GFX69.lost&&!wake10.native&&!LOADCARD297.paused();
  const gap=FGOV.last?now-FGOV.last:0;
  ashFrameWindow.sample(gap,Z,!document.hidden,gameVisible);
- ashLoadSample(ashPressure,gap,now,gameVisible&&!SET.bat&&!SET.bat14&&now>FGOV.grace);
+ ashLoadSample(ashPressure,gap>=400?gap:gap*Math.min(60,FGOV.hz||60)/60,now,gameVisible&&now>FGOV.grace);
  if(PFO.on)try{pfoDraw();}catch(err){PFO.on=false;console.warn('FPS panel',err);}`);
  // Avoid counting skipped frames in the performance window.
  edit("requestAnimationFrame(function ashPfoLoop(now){const d=now-PFO.last;PFO.last=now;ashFrameWindow.sample(d,Z,!document.hidden,MODE==='play'&&!LOADCARD297.paused());if(PFO.on)pfoDraw();requestAnimationFrame(ashPfoLoop);});","");

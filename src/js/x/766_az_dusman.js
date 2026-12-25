@@ -87,4 +87,4 @@ const MNG766=(()=>{
   if((e.kb766=(e.kb766||0)+1)>=3){m.visible=false;e.ail.stunned=Math.max(e.ail.stunned||0,.8);if(!HB.ks){HB.ks=1;msg(`<b style="color:#e8d0a0">${T('Kalkan kırıldı.','The shield broke.')}</b> ${T('Şimdi vur.','Strike now.')}`);}}},7,'manga766');
  {const _sh=setHTML;setHTML=function(){const a=!(SET.manga766===false);return _sh.apply(this,arguments)+`<div class="li"><span>${T('Az düşman, gerçek kavga','Fewer enemies, real fights')}<br><small style="opacity:.7">${T('Kapatırsan 16. kattan sonra eski kalabalık döner. Yeni katta geçerli.','Off brings back the old crowds past floor 16. Applies on a new floor.')}</small></span><button class="btn sm${a?' pri':''}" data-b766="1">${a?T('Açık','On'):T('Kapalı','Off')}</button></div>`;};}
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-b766]')){SET.manga766=SET.manga766===false;saveSet();renderPanel();}});
- return{CFG,kur,rol,uygun,sirad,HB,basla,sec};})();
+ return{CFG,kur,cek,rol,uygun,sirad,HB,basla,sec};})();

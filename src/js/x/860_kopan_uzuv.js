@@ -59,7 +59,7 @@ const UZUV860=(()=>{
   if(d.tac){F=new THREE.Matrix4().makeRotationX(H2).multiply(new THREE.Matrix4().makeRotationZ(-.82)).multiply(new THREE.Matrix4().makeTranslation(-A[0]+.07,-A[1]-.20,-A[2]+.07));}
   else if(d.k==='agir')F=new THREE.Matrix4().makeRotationX(-H2).multiply(new THREE.Matrix4().makeTranslation(-A[0],-A[1]+.10,-A[2]-.14));
   else{const y=d.k.slice(3),E=J['elb'+y],H=J['hand'+y],e1=don(E,d.don[0]),h1=e1.clone().multiply(don(H,d.don[1])),kes=(A[1]-E[1])*d.kes;
-   K.B.forEach((b,i)=>{if(b==='elb'+y||b==='yenA'||b==='fener')MB[i].copy(e1);else if(b==='hand'+y)MB[i].copy(h1);});F=new THREE.Matrix4().makeRotationX(-H2).multiply(new THREE.Matrix4().makeTranslation(-A[0],-A[1]+kes+.10,-A[2]));}
+   K.B.forEach((b,i)=>{if(b==='elb'+y||b==='yenA'||b==='fener')MB[i].copy(e1);else if(b==='hand'+y||b==='buh')MB[i].copy(h1);});F=new THREE.Matrix4().makeRotationX(-H2).multiply(new THREE.Matrix4().makeTranslation(-A[0],-A[1]+kes+.10,-A[2]));}
   const MF=MB.map(m=>new THREE.Matrix4().multiplyMatrices(F,m).elements),m=new Map(),ve=[],I=[],al=d.tac?1:0;for(let t=0;t<q.T.length;t++){if(!q.T[t]||al&&q.T[t]!==1)continue;for(let k=0;k<3;k++){const v=ix[t*3+k];if(!m.has(v)){m.set(v,ve.length);ve.push(v);}I.push(m.get(v));}}
   const g=new THREE.BufferGeometry(),n=ve.length,P1=new Float32Array(n*3),N1=new Float32Array(n*3);let uz=0;
   for(let i=0;i<n;i++){const v=ve[i],x=at.position.array[v*3],y=at.position.array[v*3+1],z=at.position.array[v*3+2],a=at.normal.array[v*3],b=at.normal.array[v*3+1],c=at.normal.array[v*3+2];

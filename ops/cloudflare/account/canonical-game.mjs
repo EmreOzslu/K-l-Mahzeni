@@ -32,6 +32,11 @@ once(" refresh:()=>{if(MODE!=='play')showTitle(true);}",String.raw` refresh:()=>
  },
  draft(i){
   if(MODE!=='create'||SLOT!==i||!classPlayable406(SELCLS))return null;
+  // 1110: the creator no longer asks for a name; it is written on the deed at the quay.
+  const undo1110=typeof AKIS1110==='object'&&AKIS1110.adsiz?AKIS1110.adsiz():null;
+  try{return this.draftNamed145();}finally{undo1110?.();}
+ },
+ draftNamed145(){
   const n=$('#cName').value.trim();
   if(n.length<2){$('#cName').focus();$('#cErr').textContent=T16('İsim en az 2 karakter olmalı','Use at least 2 characters');return null;}
   const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK),previous=P;

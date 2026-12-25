@@ -11,9 +11,10 @@ S.adim(50,110);ev('slowmo(.3);1');S.adim(33);const v=ev('SLOW');ev("ON.emit('rol
 S.adim(33,20);ev('cam.shake=0;for(let i=0;i<12;i++)shake(.2);1');A(ev('cam.shake')<=.51,'küçük sarsıntılar birikmez');S.adim(33,20);ev('cam.shake=.45;shake(.9);1');A(ev('cam.shake')>.6,'büyük sarsıntı kısılmaz');
 /* kritik fırtınası birimi */
 const k=J(`(()=>{delete P.buff.kfirtina;calcStats();const a=ST.critM;P.buff.kfirtina=4;calcStats();const b=ST.critM;delete P.buff.kfirtina;calcStats();return JSON.stringify([a,b])})()`);A(Math.abs(k[1]-k[0]-.6)<.01,`kritik fırtınası çarpanı ${k[0].toFixed(2)} → ${k[1].toFixed(2)}`);
-/* çarpan yığını: ×4'e kadar aynen, üstünün onda biri, en çok ×8; iç içe vuruş karışmaz; sıradan düşmana dokunmaz */
-const y=J(`(()=>{const s={key:'x'},u={key:'x'},e={ail:{},rar:2},b={ail:{},rar:0};const d=(q,z,m)=>{ON.yd=2;ON.yE[0]=q;ON.yS[0]=z;ON.yM[0]=1.2;ON.yE[1]=b;ON.yS[1]=u;ON.yM[1]=9;const r=YUM994(q,z,m)/1.2;ON.yd=0;return r;};return JSON.stringify([d(e,s,1.2*3),d(e,s,1.2*4),d(e,s,1.2*14),d(e,s,1.2*200),d(b,s,1.2*14)])})()`);
-A(Math.abs(y[0]-3)<.01&&Math.abs(y[1]-4)<.01&&Math.abs(y[2]-5)<.01&&Math.abs(y[3]-8)<.01&&Math.abs(y[4]-14)<.01,'seçkinde ×3 → ×3, ×14 → ×5, ×200 → ×8; sıradanda ×14 aynen: '+y.map(v=>v.toFixed(1)));
+/* çarpan yığını, patron (994): ×4'e kadar aynen, üstünün onda biri, en çok ×8; seçkin (1081): ×2'ye kadar aynen, üstünün 0,15'i, en çok ×2,7; iç içe vuruş karışmaz; sıradan düşmana dokunmaz */
+const y=J(`(()=>{const s={key:'x'},u={key:'x'},e={ail:{},boss:1},n={ail:{},rar:2},b={ail:{},rar:0};const d=(q,z,m)=>{ON.yd=2;ON.yE[0]=q;ON.yS[0]=z;ON.yM[0]=1.2;ON.yE[1]=b;ON.yS[1]=u;ON.yM[1]=9;const r=YUM994(q,z,m)/1.2;ON.yd=0;return r;};return JSON.stringify([d(e,s,1.2*3),d(e,s,1.2*4),d(e,s,1.2*14),d(e,s,1.2*200),d(b,s,1.2*14),d(n,s,1.2*2),d(n,s,1.2*3),d(n,s,1.2*14)])})()`);
+A(Math.abs(y[0]-3)<.01&&Math.abs(y[1]-4)<.01&&Math.abs(y[2]-5)<.01&&Math.abs(y[3]-8)<.01&&Math.abs(y[4]-14)<.01,'patronda ×3 → ×3, ×14 → ×5, ×200 → ×8; sıradanda ×14 aynen: '+y.slice(0,5).map(v=>v.toFixed(1)));
+A(Math.abs(y[5]-2)<.01&&Math.abs(y[6]-2.15)<.01&&Math.abs(y[7]-2.7)<.01,'seçkinde ×2 → ×2, ×3 → ×2,15, ×14 → ×2,7: '+y.slice(5).map(v=>v.toFixed(2)));
 /* gerçek vuruş yolu: tavan bağlı mı */
 const g=J(`(()=>{const s=skillInst(P.load[0]),e=spawnEnemy(Z,'brute',P.x+2,P.z,2,{});e.max=e.hp=1e12;e.res={phys:0,fire:0,cold:0,light:0};s.crit=0;const pk=Object.values(s.pk).reduce((a,b)=>a+b,0);P.pdBuff=2;P.perfT=2;e.wp=1;e.stun=2;e.ail.stunned=2;e.ail.shock=2;e.ail.curse=2;const h=e.hp;dealHit(e,s,1,{});const r=(h-e.hp)/pk;e.dead=true;P.pdBuff=0;P.perfT=0;return JSON.stringify([r,ON.yd])})()`);
 A(g[0]>2&&g[0]<=8*2.2*1.1&&g[1]===0,`gerçek vuruşta bütün fırsatlar (kritik ×2,1 dahil) ×${g[0].toFixed(1)}, yığın boşaldı`);
