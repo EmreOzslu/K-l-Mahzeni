@@ -18,7 +18,7 @@ const PANEL995=(()=>{
   requestAnimationFrame(bak);}
  /* kartın altında; kahraman bedeni değişmedikçe bir kez */
  async function isit(canli,kare){if(off||!P||!P.rig||MODE!=='play'||PANEL)return;const t0=performance.now();
-  if(S.rig!==P.rig&&P.rig.kg170){S.rig=P.rig;try{POZ688.ciz(document.createElement('canvas'),0);}catch(e){}await kare();try{INCE992.isit();}catch(e){}await kare();}
+  if(S.rig!==P.rig&&P.rig.kg170){S.rig=P.rig;try{if(!MENU698.isit())POZ688.ciz(document.createElement('canvas'),0);}catch(e){}await kare();try{INCE992.isit();}catch(e){}await kare();}
   if(!S.panel&&canli()){S.panel=1;const _s=sfx,od=document.activeElement,b=document.body;b.classList.add('isi995');sfx=function(){};
    try{for(const k of['inv','skills']){if(!canli()||PANEL)break;try{SEL=null;PTAB=null;openPanel(k);await kare();await kare();}finally{if(PANEL===k)closePanel();PTAB=null;}await kare();}}
    catch(e){console.warn('995 panel',e);}finally{sfx=_s;b.classList.remove('isi995');try{if(od&&od!==b&&od.isConnected)od.focus({preventScroll:true});}catch(e){}}}
