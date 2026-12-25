@@ -15,8 +15,11 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
   return this.doku=new THREE.CanvasTexture(c);},
  /* görünen ağların dünya kutusu (parıltı ve iz sayılmaz) */
  kutu(o){const b=new THREE.Box3(),q=new THREE.Box3();o.traverse(x=>{if(!x.isMesh||!x.layers.mask||!x.visible)return;const g=x.geometry;if(!g.boundingBox)g.computeBoundingBox();q.copy(g.boundingBox).applyMatrix4(x.matrixWorld);b.union(q);});return b;},
+ /* mızrak ucu yukarı, dibi yerde tutulur; eller sapın ortasında kalır (menü 698 de çağırır) */
+ mizrak(o,olc){o.quaternion.premultiply(new THREE.Quaternion(1,0,0,0));o.position.y=.53*olc;},
  kademe(){let m=0;for(const k of['armor','helm','weapon','gloves','boots','belt']){const i=P.eq[k];if(i&&!i.unid)m=Math.max(m,i.rar|0);}return Math.min(6,m);},
  ciz(cv,aci){
+  if(typeof SILAH695!=='undefined')SILAH695.giy();
   const T=THREE,r=P.rig,K=r&&r.kg170,V=this.v&&this.v[P.cls],root=r&&r.root,par=root&&root.parent;if(!V||!par||!K||!K.s.parent)return null;
   const iz=V.n.map(n=>K.bones.find(e=>e.n===n)?.b);if(iz.some(b=>!b))return null;
   const t0=performance.now(),kat=2,W=300*kat,H=440*kat,s=new T.Scene(),sira=par.children.indexOf(root),gz=[],mt=[],rar=this.kademe();
@@ -48,11 +51,12 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
      if(p<.12){if(x.layers.mask){gz.push([x,x.layers.mask]);x.layers.mask=0;}return;}
      const c=new T.Color().copy(b.color);c.multiplyScalar(Math.min(1,1/Math.max(c.r,c.g,c.b)));const n=new T.MeshStandardMaterial({color:c.clone().multiplyScalar(.34),emissive:c,emissiveIntensity:.2,roughness:.22,metalness:.5,flatShading:!x.geometry.attributes.normal,transparent:b.transparent,opacity:b.opacity,blending:b.blending,depthWrite:b.depthWrite,side:b.side,map:b.map});
      x.material=n;mt.push([x,b]);dis.push(n);});}
+   const mz=!!(sil&&P.cls==='sovalye'&&P.eq.weapon&&P.eq.weapon.m==='spear');if(mz)this.mizrak(el,sil.o.scale.z);
    /* silah hangi boydaysa duruş ona uyar: şövalyede iki el silahın tepesine oturur, uç yere değer (kısa silah en çok %45 büyür, eller yerinden oynamaz) */
-   if(sil&&P.cls==='sovalye'){const olc=()=>{s.updateMatrixWorld(true);return this.kutu(sil.o);};let q=olc();if(!q.isEmpty()){const y0=el.position.y,en=Math.max(.001,y0-q.min.y);
+   if(sil&&P.cls==='sovalye'&&!mz){const olc=()=>{s.updateMatrixWorld(true);return this.kutu(sil.o);};let q=olc();if(!q.isEmpty()){const y0=el.position.y,en=Math.max(.001,y0-q.min.y);
     sil.o.scale.multiplyScalar(Math.max(1,Math.min(1.45,(y0-.015)/en)));q=olc();}sb=q;}else if(sil){s.updateMatrixWorld(true);sb=this.kutu(sil.o);
     /* uzun asa avucun içinden aşağı kayar: tepesi kadraja sığar, dibi yere yaklaşır */
-    const by=(P.cls==='cadi'?1.72:1.84)*Do,ek=new T.Vector3(0,0,1).applyQuaternion(el.quaternion),in_=sb.isEmpty()?0:Math.min(sb.max.y-by*1.1,sb.min.y-.02);if(in_>0&&Math.abs(ek.y)>.5){el.position.addScaledVector(ek,-in_/ek.y);s.updateMatrixWorld(true);sb=this.kutu(sil.o);}}
+    const by=(P.cls==='cadi'?1.72:1.84)*Do,ek=new T.Vector3(0,0,1).applyQuaternion(el.quaternion),in_=sb.isEmpty()?0:Math.min(sb.max.y-by*1.1,sb.min.y-.02);if(in_>0&&sb.max.y-sb.min.y>1.3&&!mz&&Math.abs(ek.y)>.5){el.position.addScaledVector(ek,-in_/ek.y);s.updateMatrixWorld(true);sb=this.kutu(sil.o);}}
    // 3) ışık: sıcak ana, soğuk dolgu, nadirlik renginde kenar
    const vurgu=new T.Color(rar?RCOL[rar]:0x9fb4bd),L=(c,g,x,y,z)=>{const l=new T.DirectionalLight(c,g);l.position.set(x*6,y*6+1,z*6);l.target.position.set(0,1,0);s.add(l,l.target);};
    s.environment=scene.environment;s.add(new T.HemisphereLight(0xdccfb8,0x33241c,.42));L(0xffd2a0,1.3,-.75,.85,1);L(0x7fb2c8,.45,1,.25,.7);L(vurgu,1.4,1,.65,-1);L(0xffe3bd,1.0,-1,.8,-.9);
