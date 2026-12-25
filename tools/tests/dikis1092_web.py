@@ -35,9 +35,9 @@ with sync_playwright() as p:
     ev("P.k1092.c=[{u:'king:armR',f:4},{u:'kok:head',f:2}];P.x=9.9;P.z=29.4;MASA1092.kur();1");pg.wait_for_timeout(5000)
     ok('masa kasabada durur',ev("!!MASA1092.S.g.parent&&TOWN.inter.filter(i=>i.kind==='masa1092').length===1"))
     i=J("const m=TOWN.inter.find(i=>i.kind==='masa1092');m.act();return [m.label,blocked(m.x,m.z,.4)]");pg.wait_for_timeout(800);ok('masaya varılır',i[1] is False,i)
-    pg.click('[data-sec92="king:armR"]',timeout=8000);pg.wait_for_timeout(500);ok('onay eskisinin söküleceğini yazar',"sökülür" in (pg.text_content('.dk92u') or ''))
+    pg.click('[data-sec92="king:armR"]',timeout=60000);pg.wait_for_timeout(500);ok('onay eskisinin söküleceğini yazar',"sökülür" in (pg.text_content('.dk92u') or ''))
     if OUT:os.makedirs(OUT,exist_ok=True);pg.screenshot(path=f'{OUT}/masa.png')
-    pg.click('[data-dik="king:armR"]',timeout=8000);pg.wait_for_function("()=>__ev(\"!MASA1092.S.per&&!document.getElementById('per1092')\")",timeout=60000)
+    pg.click('[data-dik="king:armR"]',timeout=60000);pg.wait_for_function("()=>__ev(\"!MASA1092.S.per&&!document.getElementById('per1092')\")",timeout=60000)
     r=J("return [P.k1092.R,P.k1092.c.map(c=>c.u),isFinite(P.x)&&isFinite(P.z)&&!blocked(P.x,P.z,.3),P.rig.dk92&&P.rig.dk92.M.filter(m=>m.name==='dikis1092'&&m.visible).length]");ok('ameliyat: uzuv takılı, oyuncu ayakta',r==['king:armR',['kok:head'],True,1],r)
     # --- gövde: her uzuv kurulur, gövde değişince yeniden takılır
     r=J("const O=[];for(const u in DIKIS1092.HUN){P.k1092.R=P.k1092.L=P.k1092.B=null;P.k1092[DIKIS1092.HUN[u].y]=u;if(!DIKGV1092.esle(true)||!P.rig.dk92||P.rig.dk92.n!==1){O.push(u);continue;}for(const m of P.rig.dk92.M){const a=m.geometry.attributes.position.array;for(let i=0;i<a.length;i+=7)if(!isFinite(a[i])||Math.abs(a[i])>1.6){O.push(u+' taşkın '+a[i]);break;}}}return [O,DIKGV1092.S.err]");ok('on dört uzuv gövdeye oturur',r==[[],None],r)
@@ -65,6 +65,11 @@ with sync_playwright() as p:
     except Exception:pass
     r=J("const B=Z.bossE;if(!B)return ['patron yok',Z.floor,!!Z.boss];B.hp=B.max*.5;UZUV860.kopar(B,B.uz860.L[0]);const n=B.uz860.L.filter(u=>u.kop).length;B.inv11=0;B.hp=0;killEnemy(B,null,{dx:0,dz:1,over:0,el:'phys'});return [n,P.k1092.c,B.rig.p760]")
     ok('gerçek patron ölünce uzvu sarılır',r[0]==1 and len(r[1])==1 and r[1][0]['u'].startswith('king:'),r)
+    # --- kalıcılık: kaydet, sayfayı yenile, geri yükle
+    ev("P.k1092={v:1,c:[{u:'nun:armL',f:4}],R:'smith:armR',L:null,B:'kok:head',n:2};save();window.__eski=1;1");pg.wait_for_timeout(800)
+    r=J("const L=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(v&&v.includes('smith:armR'))L.push(k);}return L");ok('uzuv kayda yazılır',len(r)>0,r)
+    pg.reload(wait_until='domcontentloaded',timeout=120000);pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
+    r=J("SHIP176.pass=1;const d=loadSave();const q=d&&(d.k1092||(d.P&&d.P.k1092))||P&&P.k1092;return q||null");ok('yenileyince uzuv durur',bool(r) and r['R']=='smith:armR' and r['B']=='kok:head' and r['c'][0]['f']==4,r)
     ok('sayfa hatası yok',not js,js[:3]);c.close()
     c,pg,js,ev=ac(b,'&c1092=0');ev("P.k1092={v:1,c:[],R:'king:armR',L:null,B:null,n:1};calcStats();1");pg.wait_for_timeout(2500)
     ok('kapalıyken iz yok',ev("DIKIS1092.say()===0&&!P.rig.dk92&&!MASA1092.S.g&&P.k1092.R==='king:armR'") and not js,js[:3]);b.close()

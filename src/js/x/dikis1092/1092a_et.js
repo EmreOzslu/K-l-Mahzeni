@@ -5,6 +5,7 @@
      Bedel    beden yabancı eti taşır (uzuv başına en yüksek can −%6) ve kale bunu görür: esnaf malına daha az verir, halk yolunu değiştirir, Konsey'de Sote soğur, müritler çoğalır.
      Sahibi   uzvun eski sahibi onu tanır: ona karşı daha sert vurursun, o da sana.
    Kayıt P.k1092={c:[{u,f}],R,L,B,n}. Görünüş 1092b, masa ve pencere 1092c. Kapatma: ?c1092=0 (kayıt durur, etki ve görüntü kalkar). */
+PERSIST.push('k1092');
 const DIKIS1092=(()=>{
  const AK=acik710(1092)&&UZUV860.on!==undefined,T2=(a,b)=>T16(a,b),S={err:null,say:{},icd:{},dolu:0,son:0},kl=(v,a,b)=>v<a?a:v>b?b:v,OMUR=6,YER=3;
  const on=()=>AK&&!!(P&&P.k1092);
