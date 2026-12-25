@@ -1,6 +1,8 @@
 /* 1092 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0).
    Klip yalnız temeldir; üstüne her karede ayak kilidi, denge, nefes, bakış, el hedefi ve kavrama kurulur.
    Oyuncu kendi üst grubunun (gemi ya da kasaba) içinde yaşar; oy.x/z/yon o grubun ölçüsündedir. Karede nesne üretmez. */
+/* telefon dik tutulurken (87_portrait) sahne durur, katmanlar gizlenir */
+function dik1092(){return typeof landscapeBlock87==='function'&&landscapeBlock87();}
 const OY1092=(()=>{
  const T=THREE,KISI=new Map(),H={p:null,k:null,kemik:null};
  const v1=new T.Vector3(),v2=new T.Vector3(),v3=new T.Vector3(),v4=new T.Vector3(),v5=new T.Vector3(),v6=new T.Vector3(),v7=new T.Vector3(),

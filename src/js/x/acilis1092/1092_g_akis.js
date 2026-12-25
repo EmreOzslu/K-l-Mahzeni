@@ -27,7 +27,7 @@ const AKIS1092=(()=>{
   finally{clearInterval(say);SHIP176.pass=false;}}
  function gemiOyna(sahne){A.sahne=sahne;const a={b1092:1,ui:document.createElement('div'),player:P,prev:performance.now(),t:0,voices:Object.create(null),mouth:0,hazir:0};SHIP176.active=a;MODE='ship176';document.body.classList.add('shipTake176');prepare176(a);UI1092.gec(true);
   try{sahne.kare(.016);sahne.ciz(renderer);}catch(e){console.warn('1092 gemi',e);gemiBitti(false);return;}UI1092.kart(0);setTimeout(()=>UI1092.kara(0,2.6),350);}
- function gemiKare(a){const n=performance.now(),dt=document.hidden?0:Math.min(.1,(n-a.prev)/1000);a.prev=n;let s=true;try{s=A.sahne.kare(dt);A.sahne.ciz(renderer);}catch(e){if(!a.h){a.h=1;console.warn('1092 gemi',e);}s=false;}if(!s&&!a.bit)gemiBitti(false);}
+ function gemiKare(a){const n=performance.now(),dt=document.hidden||dik1092()?0:Math.min(.1,(n-a.prev)/1000);a.prev=n;let s=true;try{s=A.sahne.kare(dt);A.sahne.ciz(renderer);}catch(e){if(!a.h){a.h=1;console.warn('1092 gemi',e);}s=false;}if(!s&&!a.bit)gemiBitti(false);}
  function gemiBitti(atla){const a=SHIP176.active;if(!a||a.bit)return;a.bit=1;UI1092.kara(1,atla?.35:1.3);UI1092.satir({});UI1092.gec(false);
   setTimeout(async()=>{SHIP176.active=null;silence176(a);A.yag=a;if(a.rain&&a.audio)a.rain.gain.linearRampToValueAtTime(.34,a.audio.currentTime+1.5);document.body.classList.remove('shipTake176');MODE='play';const s=A.sahne;A.sahne=null;try{s&&s.at();}catch(e){console.warn(e);}try{await limana(atla?'siradaki':'yanas');}catch(e){console.warn('1092 liman',e);kurtar();}},atla?380:1400);}
  async function limana(id){await LIMAN1092.basla();LIMAN1092.S.sonra=bitti;UI1092.kart(0);LIMAN1092.oynat(id);UI1092.gec(LIMAN1092.atlanir());}

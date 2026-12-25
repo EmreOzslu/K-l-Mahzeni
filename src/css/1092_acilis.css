@@ -80,3 +80,6 @@
 #senet1092.klavye :is(header,.giris,ol,.oneri){display:none}
 #senet1092.klavye .kagit{padding-block:10px}
 @media (prefers-reduced-motion:reduce){#senet1092 .masa,#senet1092.basili .muhur,#ac1092 .soz{transition-duration:.01s}#ac1092 .baslik.on{animation-duration:7s}}
+/* telefon dikken: açılış katmanları gizlenir, "yatay çevir" ekranı sinematikte de görünür */
+body.km-landscape-blocked :is(#ac1092,#senet1092){display:none!important}
+@layer km218{body.km-landscape-blocked #kmRotate87,body.km-landscape-blocked #kmRotate87 *{visibility:visible!important}}

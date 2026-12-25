@@ -34,7 +34,8 @@ def main():
         def ac():p.goto(f'http://127.0.0.1:{srv.server_port}/index.html');bek("typeof AKIS1092==='object'&&MODE==='title'")
         ac();ev("showCreate(),1");p.wait_for_timeout(900)
         assert ev("getComputedStyle(document.getElementById('cName')).opacity")=='0','ad alanı seçim ekranında görünüyor'
-        ev("document.getElementById('cGo').click(),1")
+        # 68_guard yeni açılan ekranda ilk dokunuşu yutar: oyuncu gibi geçene dek bas
+        bek("(MODE!=='create'||(document.getElementById('cGo').click(),MODE!=='create'))")
         bek("P&&P.s1092&&P.s1092.st==='gemi'&&MODE==='ship176'");assert ev("P.gold")==0 and not ev("!!P.eq.weapon"),'imzadan önce altın/silah var'
         bek("SHIP176.active&&!UI1092.d.querySelector('.gec').hidden");ev("AKIS1092.gec(),1")
         bek("LIMAN1092.S.on&&!!document.querySelector('#senet1092.on')")
