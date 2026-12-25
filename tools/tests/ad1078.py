@@ -106,6 +106,6 @@ if __name__ == '__main__':
         with ThreadPoolExecutor(3) as h: sys.exit(1 if any(list(h.map(tek, B))) else 0)
     bad = []
     for k in sys.argv[1:] or ['sim', 'ses']:
-        f, kw = B[k]; kw = dict({'q': '?lang=tr'}, **kw); print('·', k)
+        f, kw = B[k]; kw = dict({'q': '?lang=tr'}, **kw); kw['q'] += '&c1078=1&c1105=1'; print('·', k)
         bad += kos(f, cik=False, raf=60, **kw)
     sys.exit(1 if bad else 0)
