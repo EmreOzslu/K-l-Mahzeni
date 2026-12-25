@@ -105,7 +105,7 @@
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
 | `60_final.js` | v1.4 · ON YÖNERGE | 19 |
-| `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
+| `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 24 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 9 |
 | `64_anim.js` | v1.6 · 15 OYUNCU + 15 DÜŞMAN ANİMASYONU (anahtar kareli, ANIMS biçiminde) | 7 |
@@ -914,6 +914,7 @@
 | `x/1079_seckin_dayaniklilik.js` | 1079 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap"). | 4 |
 | `x/1083_guverte_vitrini.js` | 1083 · Güverte vitrini (Emre, 24 Ara: "şövalye ve cadı dediğin gibi olsun, yakında olacak olanların portresi kalsın"). | 8 |
 | `x/1086_renk_anayasasi.js` | 1086 · Renk anayasası (docs/plan/sunum_1083.md, karar 2) | 2 |
-| `x/1087_kamera_yonetmen.js` | 1087 · Kamera yönetmen (sunum_1083, 7. madde · Emre 24 Ara: "lan hepsini yap bitir"). Kural: kamera nedensiz kıpırdamaz, her çekim tek bilgi verir. | 5 |
+| `x/1087_kamera_yonetmen.js` | 1087 · Kamera yönetmen (sunum_1083, 7. madde · Emre 24 Ara: "lan hepsini yap bitir"). Kural: kamera nedensiz kıpırdamaz, her çekim tek bilgi verir. | 7 |
 | `x/1090_evrak.js` | 1090 · Lonca evrakı ve baskı defteri (sunum_1083, 3. ve 5. madde · Emre 24 Ara: "lan hepsini yap bitir"). | 4 |
 | `x/1091_anit.js` | 1091 · Kuyu anıt (sunum_1083, 6. madde). Dünyayı temsil eden tek nesne elle kurulur: well21 (kale21) taşlarını buradan alır. | 14 |
+| `x/1093_ilk_yarim.js` | 1093 · İlk yarım saat: "Önündeki" (sunum evresi). Ana hikâye 12. katta açılır (722); bu ip 1–5. katları ve ilk kale dönüşünü tek çizgide taşır. | 21 |

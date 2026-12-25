@@ -54,7 +54,7 @@ const IV80={n:0,t0:0,f:0};
 function vlt80(){P.vlt80=P.vlt80||{s:0,f:0};return P.vlt80;}
 {const _sz=switchZone;switchZone=function(z){const e9=Z,r=_sz.apply(this,arguments);try{kasa996(e9,z);if(z&&z.kind==='dungeon'&&z.floor&&z.floor%5===0&&!(NET&&NET.on)){const V=vlt80();
  if(V.s&&z.floor>=V.f&&!(V.y<3)){const w=V.s*2;P.gold+=w;V.s=0;V.f=0;setTimeout(()=>{banner(T76('won'),`+${w}`);try{sfx('coins');}catch(x){}},1500);}
- else if(!V.s&&P.gold>=200&&!z.vq80){z.vq80=1;setTimeout(()=>{if(Z!==z)return;const st=bahis996(.2,1,z.floor);modal(`<div class="sv80"><h3>${T76('vault')}</h3><p>${T76('vq')}</p>
+ else if(!V.s&&P.gold>=200&&!z.vq80&&!ilkGece1093()){z.vq80=1;setTimeout(()=>{if(Z!==z)return;const st=bahis996(.2,1,z.floor);modal(`<div class="sv80"><h3>${T76('vault')}</h3><p>${T76('vq')}</p>
    <button type="button" data-v80="l"><b>${T76('lock')}</b><small>${T76('lockd')}</small></button><button type="button" data-v80="r"><b>${T76('risk')} · ${st}</b><small>${T76('riskd')}</small></button></div>`,
    o=>{o.querySelectorAll('[data-v80]').forEach(b=>b.onclick=()=>{if(b.dataset.v80==='r'&&P.gold>=st){P.gold-=st;V.s=st;V.f=z.floor+5;V.y=0;V.l=z.floor;}try{sfx('ui_ok');save();}catch(x){}modalClose();});});},2400);}}}catch(e){}return r;};}
 ON.add('die',()=>{try{const V=vlt80();if(V.s){msg(`<b style="color:#A8382F">${T76('lost')}</b> · −${V.s}`);V.s=0;V.f=0;}}catch(e){}},0,'faz5die');

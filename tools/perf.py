@@ -27,7 +27,7 @@ async def one(FLOOR):
         ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,device_scale_factor=float(os.environ.get('KM_DPR','1')),has_touch=mob,user_agent='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36' if mob else None)
         pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');"+PRE)
-        await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(4000)
+        await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'+(os.environ.get('KM_Q') and '?'+os.environ['KM_Q'] or ''))  # KM_Q=c1091=0 → modül A/B; await pg.wait_for_timeout(4000)
         ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
         clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
         await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
@@ -35,7 +35,7 @@ async def one(FLOOR):
         await pg.evaluate("()=>document.querySelector('#cGo').click()")
         if FLOOR!='intro': await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
         await pg.wait_for_timeout(5000); await ev(clean)
-        if FLOOR!='intro': await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)  # kale = gerçek oynanış (giriş sinematiği ayrı senaryo: intro)
+        if FLOOR!='intro': await ev("(()=>{try{if(typeof KAM1087!=='undefined')KAM1087.S.bek=false;if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)  # kale = gerçek oynanış (giriş sinematiği ayrı senaryo: intro)
         if FLOOR not in('town','intro'):
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(1500)
             await pg.wait_for_function("()=>{const k=document.querySelector('#kmWellLoad297');return !k||k.hidden}",timeout=90000); await pg.wait_for_timeout(4500); await ev(clean)  # oyun ölçülür, yükleme kartı değil

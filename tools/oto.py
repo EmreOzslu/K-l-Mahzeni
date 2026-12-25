@@ -8,7 +8,7 @@ import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests'))
 from ad710_ortak import kos, ROOT
 ap = argparse.ArgumentParser(); ap.add_argument('--kat', default='1-50'); ap.add_argument('--sinif', default='sovalye,cadi')
-ap.add_argument('--sn', type=int, default=300); ap.add_argument('--temiz', action='store_true'); ap.add_argument('--dogal', action='store_true'); ap.add_argument('--rapor', default='docs/oto/OTO_OYUNCU.md'); ap.add_argument('--tekrar', type=int, default=0); ap.add_argument('--is', dest='isci', type=int, default=4)
+ap.add_argument('--sn', type=int, default=300); ap.add_argument('--temiz', action='store_true'); ap.add_argument('--dogal', action='store_true'); ap.add_argument('--rapor', default='docs/oto/OTO_OYUNCU.md'); ap.add_argument('--tekrar', type=int, default=0); ap.add_argument('--is', dest='isci', type=int, default=4); ap.add_argument('--q', default='')  # ek adres seçeneği, ör. --q c1093=0 (A/B ölçümü)
 A = ap.parse_args(); KAT = [k for g in A.kat.split(',') for k in (lambda u: range(int(u[0]), int(u[-1]) + 1))(g.split('-'))]; SINIF = A.sinif.split(',')
 # katın beklenen karakteri: seviye, eşya ve ağaç oyunun kendi üreticilerinden
 HAZIR = """(()=>{P.lvl=%d;P.xp=0;P.treePts=Math.max(0,P.lvl-1-P.tree.length);P.path=P.lvl>=5?'%s':null;P.yol710=1;
@@ -28,10 +28,11 @@ async def kat(t, f, ilk):
         await t.fn(f"SHIP176.pass=1;setSlot(0);startGame(newPlayer('{c}','Bot',0),true);return 1"); await t.bekle(300); await t.temiz()
         await t.ev(HAZIR % (max(1, round(f * .85)), 'ab'[f % 2], f))
     try:
-        await t.fn(f"BOT739.gir({f});return 1")
-        for _ in range(60):
+        await t.fn(f"SET.ara940=false;HAZIR297.kur(null);BOT739.gir({f});return 1")  # dokunma bekleyen kart açık kalırsa 297 bütün hasarı yutar, ölçüm yalan olur
+        for _ in range(480):
             await t.bekle(250)
-            if await t.ev(f"Z.floor==={f}&&Z.enemies.length>0&&MODE==='play'"): break
+            if await t.ev(f"Z.floor==={f}&&Z.enemies.length>0&&MODE==='play'&&!HAZIR297.is()"): break
+        else: raise RuntimeError('yükleme kartı kapanmadı')
         await t.temiz(); n = await t.fn(f"return BOT739.begin({f},{{temiz:{str(A.temiz).lower()}}})"); await t.bekle(250)
         gecen = 0
         while gecen < A.sn:
@@ -61,7 +62,7 @@ if A.isci > 1 and len(KAT) > 1:   # aynı anda birkaç tarayıcı; her biri kend
     for r in out: print(json.dumps(r, ensure_ascii=False), flush=True)
 else:
     if os.environ.get('OTO_KAT'): KAT = [int(x) for x in os.environ['OTO_KAT'].split(',')]
-    kos(oyna, cls=SINIF[0], q='?lang=tr', cik=False, raf=400)
+    kos(oyna, cls=SINIF[0], q='?lang=tr' + (A.q and '&' + A.q), cik=False, raf=400)
     if os.environ.get('OTO_CIK'): json.dump(out, open(os.environ['OTO_CIK'], 'w'), ensure_ascii=False); sys.exit(0)
 json.dump(out, open(f'{ROOT}/qa_out/oto.json', 'w'), ensure_ascii=False)
 say = lambda s: sum(r['sonuc'] == s for r in out)

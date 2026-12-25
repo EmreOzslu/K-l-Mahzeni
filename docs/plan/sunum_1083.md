@@ -30,4 +30,33 @@ Sıra: 1 → 8 → 2 → 7 → (3 + 5) → 6. Sonra sunum: sinematik, başlangı
 - Evrak görünüşü `css/1090_evrak.css` (yazı tipi ve yerleşim aynı). Harita `782_kasif.js` `terrain`: kırmızı kalem yalnız gerçek duvarın üstünden geçer, yanlış yer göstermez.
 - Kapatma `?c1090=0` baskı resimlerini ve ekleri kapatır; CSS açık kalır.
 - 1091 anıt: `1091_anit.js`. Taşlar elle dizili tablolar; yeni taş eklemek için açı/yarıçap satırı yaz. Mahzende yalnız duvar hücresine taş konur, yürünen yer değişmez. Kapatma `?c1091=0`. Test: `tools/tests/ad1090.py`.
-- Kare ölçümü (yazılım çizici, aynı makine, taban 65fce75c): kasaba 46 → 61 kare/12 sn, çizim çağrısı 283 → 234; mahzen 68 / 70 (bir ölçüm 45 çıktı, tekrarında 68). Telefonda ölçülmedi.
+- Kare ölçümü (yazılım çizici, aynı makine, taban 65fce75c): kasabada fark yok, 48–53 kare/12 sn; çizim çağrısı tabanda 332 / 321, bizde 318 / 319 / 249 (kalabalığın yerine göre oynar). Mahzen 66–69 kare. Önceki "283 → 234" satırı yanlıştı: `perf.py` 1087 sinematiğini ölçüyordu, araç düzeltildi. Mutlak kasaba kapısı bu makinede tabanda da kırmızı. Telefonda ölçülmedi.
+
+## 1093 · İlk yarım saatin doğrusal senaryosu: "Önündeki"
+Tek soru: dün inen halatçı Solveig nerede ve ipi kim kesti? Açılıştaki "Dün inen dönmedi" repliği buraya bağlanır. Modül `src/js/x/1093_ilk_yarim.js`, tek kapatma `?c1093=0`. Yalnız yeni karakterde, tek oyunculuda başlar; eski kayıtlar etkilenmez.
+
+| An | Oyuncu ne yapar | Ne öğrenir |
+|---|---|---|
+| 1. kat | Tek düğüm; istersen masadaki düğüm cetveli | Biri dün buradan geçmiş. Cetvel düğümleri okumayı öğretir. |
+| 2. kat | İki düğüm, çıkışta kesik kafes ipi | Cetveli okuyan düğümün "dur, bak" dediğini duyar; okumayan duymaz. |
+| 2 → kale | Aşağı inmek isterken yukarı çekilir | İpi kaleden kimse kesmez. Njal, Solveig'in adını verir. |
+| Kale | Aldrek'ten kanca, sonra kuyu | İlk kasaba dönüşünün tek işi var; hedef kartı ve istasyon ipucu susar. |
+| 3. kat | Ilık kamp, "Fazla" | Kampta biri daha var: "Beni yazmana gerek yok." |
+| 4. kat | Yarım düğüm | Solveig acele etmiş. |
+| 5. kat | Solveig ve karar: ipi kes / ipi bırak | İpi kendisi kesmiş; gece makara kendi dönüyor. |
+| Kapanış | Tek sayfalık iniş kaydı | Sıradaki durak: 12. kattaki kâtip masası (722). |
+
+- Kararın kalıcı sonucu: **kes** → Solveig kalede konuşur, 6. kattan sonra katların %16'sında bol keseli bir Fazla peşine düşer. **bırak** → her yeni katta bir düğümün altında erzak, kaleye dönüşlerin %40'ında kuyu başında kaybolan bir yabancı.
+- Durum `P.ip1093` (`a` aşama, `o` cetvel okundu, `k` karar, `son` kapanış). İlk gece kapanana kadar `ilkGece1093()` Bugünün hedefleri, istasyon ipucu, Kuyu Kasası, rastgele lanetli sunak ve ödüllü avı bekletir; 5. kat geçilirse kendiliğinden açılır.
+- Zindandaki satırlar kendi altyazısında (`#ip93c`, 18 px; telefonda 15 px), çünkü `#dlg.thin146` şeridi 13 px ve rehberin altında kalıyor. Seslendirme yok.
+- Test: `python3 tools/tests/ad1093.py kes` ve `birak`.
+
+### Denge
+- `tools/oto.py` yükleme kartı eklendiğinden beri **hasar 0** raporluyordu: kart dokunma beklerken oyuncu hasar almaz, bot kartı hiç kapatmıyordu. Düzeltildi. Kart geldikten sonraki eski `oto.py` hasar sayılarına güvenme.
+- Şövalye 3–6. katlarda kat başına ortalama 1,9 can havuzu, cadı 0,5 hasar yiyordu (3'er tur). Çoğu, dibine girene kadar aldığı ok ve alan hasarı. 1093 birinci bölgede şövalyeye **%18 azaltma** verir; 10–15. katlar arasında sıfıra iner. Tek vuruşta doğrulandı (4. kat 7,04, 15. kat 8,28). Bot turlarının dağılımı geniş: 6'şar turda 2,46'ya karşı 2,73, yani tek başına kanıt sayılmaz.
+- A/B için `oto.py --q c1093=0`. Bot uzaktaki gizlenmiş düşmanı yok sayıp "hedefsiz" takılıyordu (1. katta 20 turda 4); 739'da düzeltildi, 14 turda 0. Oyuncuyu kilitleyen bir yer yoktu.
+
+### Açılış çekimi (1087) onarımı
+- 1. çekimde kamera yön levhasının (220) arkasında kalıyor, 5 saniye bulanık bir "Ç" görünüyordu; 2. çekimin ortasında fener direği vardı. Kamera iki direğin arasına alındı, levha çekim boyunca gizli.
+- Sıradaki dört kişi artık bestiyar bedeninden kukuletalı figür (`IPL1093.kisi`), kare başına bir tane kurulur. Gerçek kasabalılar ve görev işaretleri çekim boyunca katman maskesiyle gizlenir (`visible` bayrağını uzaklık kesmesi geri açıyor). Test: `tools/tests/ad1087_bakis.py`.
+- `isik678.py` sinematiği ölçüyordu; önce sinematiği bitiriyor.
