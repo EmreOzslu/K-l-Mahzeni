@@ -1,6 +1,6 @@
 /* 1135b · Canlandırma: yürüyüş, saldırı ve isabet pozu oyunun animRig'inden gelir; burada modelin kendi duruşuna karıştırılır.
    Fazladan kollar, bacaklar, kuyruk, kanat, dokunaç, zincir, çene ve kök adından tanınır; hepsi ucuz salınım, kare başına yeni nesne yok. */
-{const K=KEM1135,Q=THREE.Quaternion,X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),ZE=new THREE.Vector3(0,0,1),A=new Q(),B=new Q(),E=new THREE.Euler(),mix=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>x<a?a:x>b?b:x;
+(()=>{const K=KEM1135,Q=THREE.Quaternion,X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),ZE=new THREE.Vector3(0,0,1),A=new Q(),B=new Q(),E=new THREE.Euler(),mix=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>x<a?a:x>b?b:x;
  /* ad kökü → [x genliği, y, z, hız, yürürken geriye savrulma, vuruşta oynama, saldırıda açılma, zincir gecikmesi] */
  const T0={etek:[.05,.02,.04,1.4,.22,.25,.1,.7],kuyruk:[.05,.20,.04,2.0,.05,.4,.25,.8],dokunac:[.16,.05,.14,1.5,.20,.5,.55,.9],zincir:[.10,.03,.10,1.7,.15,.7,.35,.8],fener:[.07,.04,.08,1.9,.12,.5,.25,.6],kok:[.05,.07,.05,1.6,0,.25,.35,.9],dil:[.14,.12,.05,2.6,.05,.4,-.8,.8],
   boyun:[.05,.05,.02,1.5,.08,.3,.35,.5],boynuz:[0,0,0,1,0,.06,0,0],kiris:[.02,.02,.05,1.3,0,.25,.2,0],kefe:[.06,.03,.10,1.6,.12,.6,.3,.5],karin:[.09,.03,.03,2.2,.10,.3,-.3,.6],baca:[0,0,.01,3,0,.05,0,0],org:[.01,0,.01,2.1,0,.06,.04,0],can:[.04,.03,.04,1.4,.06,.2,.1,.5],sapka:[.02,.02,.03,1.3,.04,.2,.08,0],pota:[.02,0,.02,1.7,.03,.15,.12,0],
@@ -28,4 +28,4 @@
   if(N.hips){const q=N.hips,z=r.hip0;q.position.x=z.x;q.position.z=z.z+(T.govdeSal?ak*T.govdeSal:0);if(D.bac.length&&Ly!=='yengec'&&Ly!=='asili')q.position.y-=.02*a;q.rotation.set(T.govdeSal?ak*.18-(S.actT/(S.actDur||1)<.35&&act?.16:0):0,0,Ly==='yengec'?Math.sin(ph*2)*.05*a:Math.sin(ph)*.035*a);if(T.zipla)q.position.y+=Math.abs(Math.sin(ph*1.2))*.10*a;}
   /* ekler */for(const o of D.L){const k=o.k,g=o.g;if(o.ad==='kanat'){const w=T.kanat||[7,.5],q=Math.sin(t*w[0]+(o.d?-.9:0)+(o.yan<0?0:0))*w[1]*(o.d?.55:1)*(1+ak*.4);on(g,o.q0,0,o.yan*q,o.yan*q*.35);continue;}
     const p=t*k[3]+f-o.d*k[7]*1.1+(o.yan<0?1.9:0)+o.f*.25,q=Math.sin(p),q2=Math.sin(p*.83+1.7);on(g,o.q0,k[0]*q+k[4]*h+k[6]*ak*(o.d?.8:1)-dx*k[5]*1.6,k[1]*q2,k[2]*Math.sin(p*1.13+.6)-dz*k[5]*1.6);}
- };}
+ };})();

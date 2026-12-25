@@ -11,7 +11,7 @@ def bul(k):
     if k[0]=='c':
         n=int(k[1:]);M=__import__('yaratik_'+'abc'[(n-1)//6]);return getattr(M,f'c{n:02d}'),n
     n=int(k[1:]);return __import__(f'b{n}').kur,n
-def cek_ao(bo):
+def cek_ao(bo,az=False):
     """Her malzeme: taban rengi × yumuşak AO, ışıma ayrı. İki pişirme için iki çıkış."""
     R=[]
     for m in bpy.data.materials:
@@ -19,8 +19,8 @@ def cek_ao(bo):
         nt=m.node_tree;L=nt.links;b=nt.nodes.get('Principled BSDF');out=[q for q in nt.nodes if q.type=='OUTPUT_MATERIAL']
         if not b or not out:continue
         for q in nt.nodes:
-            if q.type=='AMBIENT_OCCLUSION':q.samples=4
-        e=nt.nodes.new('ShaderNodeEmission');ao=nt.nodes.new('ShaderNodeAmbientOcclusion');ao.samples=10;ao.inputs['Distance'].default_value=bo*.10;mx=nt.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=.82
+            if q.type=='AMBIENT_OCCLUSION':q.samples=2 if az else 4
+        e=nt.nodes.new('ShaderNodeEmission');ao=nt.nodes.new('ShaderNodeAmbientOcclusion');ao.samples=5 if az else 10;ao.inputs['Distance'].default_value=bo*.10;mx=nt.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=.82
         s=b.inputs['Base Color']
         if s.is_linked:L.new(s.links[0].from_socket,mx.inputs[6])
         else:mx.inputs[6].default_value=s.default_value[:]
@@ -48,7 +48,7 @@ def kur(k):
         if o.modifiers:
             me=bpy.data.meshes.new_from_object(o.evaluated_get(dg));o.modifiers.clear();o.data=me
     Y.L=[o for o in Y.L if len(o.data.polygons)]
-    s.cycles.samples=1;s.render.bake.margin=0;R=cek_ao(bo)
+    s.cycles.samples=1;s.render.bake.margin=0;R=cek_ao(bo,k[0]=='b')
     for m,nt,out,e,e2,var in R:nt.links.new(e.outputs[0],out.inputs[0])
     pisir(s,Y.L,'C')
     isi=[o for o in Y.L if any(var and m in o.data.materials[:] for m,_,_,_,_,var in R)]

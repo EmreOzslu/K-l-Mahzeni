@@ -1,5 +1,5 @@
 /* 1135d · On sekiz yaratık. Her diyarın havuzuna üçer tane girer, son altısı Katedral'dedir. Yapay zekâ ve denge oyunun kendi alanlarıdır (ENEMY); gövde gelene kadar temel türün gövdesi durur. */
-{const K=KEM1135,T=(a,b)=>T16(a,b),
+(()=>{const K=KEM1135,T=(a,b)=>T16(a,b),
  /* tür: [dosya, diyar, temel, ad tr, ad en, gerçek boy (m), alanlar, canlandırma] */
  Y={
   mumana1135:['c01',0,'zombie','Mum Anası','Mother Tallow',1.79,{rig:'golem',col:0xc09a68,skin:0xc8a878,eye:0xffb050,hp:44,dmg:9,el:'fire',spd:1.25,xp:15,ai:'ranged',proj:'fire',res:{fire:35,cold:-15}},{yk:.75,kan:[.8,.62,.36],salin:{etek:[.03,.02,.03,1.1,.14,.2,.08,.7]}}],
@@ -26,4 +26,4 @@
   const diyar=a=>{for(const k in Y)if(Y[k][1]===a)K.yukle(Y[k][0]);};let z0=null;
   XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const a=Z.act;if(Z.kind==='dungeon'&&a!=null){diyar(a);if(floorFF(Z.ff||1)>42&&a<4)setTimeout(()=>diyar(a+1),9000);}else setTimeout(()=>{if(P&&Z&&Z.kind==='town')diyar(Math.min(4,floorAct(Math.max(1,P.maxFloor||1))));},4000);});
   {const _s=spawnEnemy;spawnEnemy=function(z,t){const q=K.TARIF.get(t);if(q&&!K.hazir(q.kod))K.yukle(q.kod);return _s.apply(this,arguments);};}}
-}
+})();

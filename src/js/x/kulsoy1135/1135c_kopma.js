@@ -1,7 +1,7 @@
 /* 1135c · Kopma ve ceset. Ölen gövde kukla gibi düşmez, dağılır: her kemik kendi kütlesiyle bir katı cisimdir, eklemler nokta bağıdır, dönmeleri sınırlıdır.
    Kesik yerleri modelde hazırdır (kapağı kapalı). Bağı kopan kemik aynı ağın içinde ayrı uçar: ek çizim yok. Yaşarken kopan uzuv için gövdenin dizini değişir, kopan parça ikinci bir küçük deridir.
    Aynı anda en çok beş ceset oynar (LOW 2), öbürleri uyur. Donan ve buzla ölen düşman eski yolundan gider. */
-{const K=KEM1135,V3=THREE.Vector3,Q=THREE.Quaternion,M4=THREE.Matrix4,L=[],S=K.S;S.ceset=0;S.kop=0;
+(()=>{const K=KEM1135,V3=THREE.Vector3,Q=THREE.Quaternion,M4=THREE.Matrix4,L=[],S=K.S;S.ceset=0;S.kop=0;
  const SERT=/^(baca|org|cati|sapka|pota|tabut|boynuz|bilezik|gogus|sagri|head2|tac|zirh|hale|kilic|kitap|balta|tekne|usturlap|yelpaze|gul)/,ana=a=>a.replace(/\++$/,'');
  const LIM=a=>/^(kne|elb)/.test(a)?1.25:/^(arm|leg)/.test(a)?1.15:/^head/.test(a)?.75:/^chest/.test(a)?.45:/^(kuyruk|dokunac|zincir|dil|fener|kok|etek|pelerin|duvak|boyun)/.test(a)?.62:/^(hand|foot)/.test(a)?.6:.35;
  const v=new V3(),w=new V3(),u=new V3(),q=new Q(),q2=new Q(),m=new M4(),m2=new M4(),BIR=new V3(1,1,1),SIF=new M4().makeScale(0,0,0);
@@ -64,4 +64,4 @@
      if(en<.05&&R.t>.5||R.t>3.4)R.uyu=1;}
     yaz(R,bat);}});
  }
- K.ceset=ceset;K.kopar=kopar;K.L=L;}
+ K.ceset=ceset;K.kopar=kopar;K.L=L;})();
