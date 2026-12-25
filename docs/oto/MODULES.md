@@ -865,7 +865,7 @@
 | `x/972_dev_sirti.js` | 972 · Derindekinin Sırtı: uçurumda dolaşan devin (693) sırtına atlar, o yüzerken üstünde dövüşürsün. | 26 |
 | `x/977_esya_islem_guvenligi.js` | 977 · Existing inventory transaction guards. | 8 |
 | `x/979_ozgun25_haber.js` | 979 · Yirmi beşlik paketin yenilikler notu: sürüm rozetinden açılan listeye en üste "Kuyunun Dibinden" bölümü eklenir. | 5 |
-| `x/980_hamle.js` | 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 20 |
+| `x/980_hamle.js` | 980 · Hamle: yedi yeni dövüş hamlesinin ortak çekirdeği (23 Ara 2026). | 21 |
 | `x/981_silah_cagir.js` | 981 · Silahını çağır: silahını yere saplar, yumrukla dövüşürsün. Çağırınca silah sana döner ve yolundaki herkesi keser. | 10 |
 | `x/982_canli_siper.js` | 982 · Canlı siper: zayıf bir düşmanı ensesinden yakalar, önünde tutarsın. Önden gelen ok ve vuruş ona saplanır; sonra sürünün üstüne fırlatırsın. | 7 |
 | `x/983_kul_savur.js` | 983 · Külü savur: öldürdüklerinin külü avcunda toplanır; savurunca önünde yuvarlanan bir kül dalgası olur, düşmanı kör eder. | 7 |
@@ -1010,3 +1010,5 @@
 | `x/1115_kale_etiket.js` | 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir. | 1 |
 | `x/1116_dil_kalinti.js` | 1116 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar). | 11 |
 | `x/1117_doku_butce.js` | 1117 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini | 1 |
+| `x/1118_saglam.js` | 1118 · Sağlam kayıt: save() yazamazsa (tarayıcı deposu dolu ya da kapalı, bozuk alan) hata yutuluyor, oyuncu ilerlemesinin gittiğini bilmiyordu. | 2 |
+| `x/1119_panel_olayi.js` | 1119 · 'panel' olayı: pencere çizildikten sonra tepki verenler için tek sarmalayıcı. 626 ve 1093–1102'nin on bir ayrı renderPanel halkası buraya bağlandı; | 0 |

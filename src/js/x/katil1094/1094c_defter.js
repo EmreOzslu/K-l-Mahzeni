@@ -22,6 +22,6 @@ const DEFTER1094=(()=>{
   q('[data-kt]',x=>{const k=x.dataset.kt,d=v();if(!d)return;if(k==='bak'){if(YER1094.yakin())V.incele();}else if(k==='isaret'){d.not[S.i]=((d.not[S.i]||0)+1)%3;save();}else if(k==='once')S.ver=S.i+1;else if(k==='vaz')S.ver=0;else if(k==='geri')V.geri();else if(k==='ver'&&S.ver===S.i+1){V.ver(S.i);S.ver=0;sfx('equip');R();return;}sfx('ui_tab');R();});}
  const ac=i=>{if(i>=0)S.i=i;S.ver=0;sfx('ui_open');openX('katil1094');};
  if(V.AK){XP.katil1094={get t(){return T2('Soruşturma Defteri','The Inquiry');},html,bind};try{MUHUR780.PAN['x:katil1094']='goz';}catch(e){}
-  /* Kuyu Defteri'nden de açılır */const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const K=$('#pTabs');if(K&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&(V.rec().d||V.rec().eski.length)&&!K.querySelector('[data-kt94t]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kt94t>${T2('Soruşturma','Inquiry')}</button>`);K.querySelector('[data-kt94t]').onclick=()=>openX('katil1094');}}catch(e){}return r;};}
+  /* Kuyu Defteri'nden de açılır */ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&(V.rec().d||V.rec().eski.length)&&!K.querySelector('[data-kt94t]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kt94t>${T2('Soruşturma','Inquiry')}</button>`);K.querySelector('[data-kt94t]').onclick=()=>openX('katil1094');}}catch(e){}},0,'panel1094');}
  return{S,ac,html};
 })();

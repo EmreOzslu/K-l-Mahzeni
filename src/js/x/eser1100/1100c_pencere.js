@@ -19,7 +19,7 @@ const PEN1100=(()=>{
  function bagla(b){b.querySelectorAll('[data-es]').forEach(x=>x.onclick=()=>{const v=hamle(x.dataset.es,+x.dataset.n);if(!v)sfx('ui_err');renderPanel();});}
  const ac=s=>{S.say=s==='def'?'def':'tas';S.soz='';S.t=-1;S.sut=-1;sfx('ui_open');openX('eser1100');};
  if(E0.AK){XP.eser1100={get t(){return T2('Deney Taşı','The Testing Stone');},html,bind:bagla};try{MUHUR780.PAN['x:eser1100']='goz';}catch(e){}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&E0.on()){if(XK==='eser1100'&&!K.querySelector('[data-est]')){K.insertAdjacentHTML('beforeend',[['tas',T2('Taş','Stone')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-est="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.say=b.dataset.est;S.sut=-1;sfx('ui_tick');renderPanel();});}
-   else if(XK==='kuyu1078'&&P.k1100&&P.k1100.no&&!K.querySelector('[data-esk]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-esk>${T2('Eserler','Relics')}</button>`);K.querySelector('[data-esk]').onclick=()=>ac('def');}}}catch(e){}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&E0.on()){if(XK==='eser1100'&&!K.querySelector('[data-est]')){K.insertAdjacentHTML('beforeend',[['tas',T2('Taş','Stone')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-est="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.say=b.dataset.est;S.sut=-1;sfx('ui_tick');renderPanel();});}
+   else if(XK==='kuyu1078'&&P.k1100&&P.k1100.no&&!K.querySelector('[data-esk]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-esk>${T2('Eserler','Relics')}</button>`);K.querySelector('[data-esk]').onclick=()=>ac('def');}}}catch(e){}},0,'panel1100');}
  return{S,ac,html,hamle};
 })();

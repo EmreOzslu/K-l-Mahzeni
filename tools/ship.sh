@@ -21,6 +21,7 @@ python3 tools/build.py --check 2>&1 | tail -3
 mkdir -p qa_out
 python3 tools/hooks.py >/dev/null 2>&1 || true
 python3 tools/kanca_gocu.py --kapi || { echo '✘ V8-02: sıcak fonksiyona yeni sarmalayıcı; ON.add kullan ya da göç sonrası --taban'; exit 1; }  # V8-02
+timeout 200 node --expose-gc tools/tests/eski_kayit1118.cjs > /tmp/km_eski_kayit.log 2>&1 && echo '✔ eski sürüm kayıtları açılıyor' || { tail -6 /tmp/km_eski_kayit.log; echo '✘ eski kayıt eksik ya da açılmıyor: commit yapılmadı'; exit 1; }  # 1118
 if awk '/Sarmalamadan üzerine yazma/{f=1;next} /^## /{f=0} f' docs/oto/HOOKS.md | grep -E '^\| `' | grep -vq '| — |$'; then  # V7-26: yalnız üzerine yazma tablosu (ON tablosu her ship'te yanlış uyarı veriyordu)
   echo '⚠ HOOKS: bir üzerine yazma önceki sarmalayıcıları siliyor (docs/oto/HOOKS.md)'; fi
 if [ $QA != no ]; then

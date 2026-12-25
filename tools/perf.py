@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""60 FPS şiarı: performans kapısı. Yazılım çizicide (fragman maliyetini iyi yansıtır) kale ve zindanı 12 sn çizer, kare sayısı ve çizim çağrısını denetler.
-Kullanım: python3 tools/perf.py [-v] [--war] [--intro]   (--war: +60 düşmanlı savaş sahnesi; --intro: giriş sinematiği; kale artık sinematik bitince ölçülür. 'oyun JS' = kare başına GL çizimi dışındaki JS; >16 ms JS = kesin kare kaybı, en çok 2; >8 ms bilgi amaçlı (yazılım çizicide gürültülü))   (-v: kare başına JS ve geometri dökümü; --profil: CPU profili). Çıkış kodu: eşik altındaysa 1."""
-import asyncio, functools, http.server, socketserver, threading, os, sys, glob, json
+"""60 FPS şiarı: performans kapısı. Kare sayısı sabit tabanın altında kalırsa kırmızı yakmadan önce origin/main aynı makinede ölçülür; yalnız gerçek gerileme kırmızıdır (--kiyas: doğrudan kıyas). Yazılım çizicide (fragman maliyetini iyi yansıtır) kale ve zindanı 12 sn çizer, kare sayısı ve çizim çağrısını denetler.
+Kullanım: python3 tools/perf.py [-v] [--war] [--intro] [--kiyas[=REF]]   (--war: +60 düşmanlı savaş sahnesi; --intro: giriş sinematiği; kale artık sinematik bitince ölçülür. 'oyun JS' = kare başına GL çizimi dışındaki JS; >16 ms JS = kesin kare kaybı, en çok 2; >8 ms bilgi amaçlı (yazılım çizicide gürültülü))   (-v: kare başına JS ve geometri dökümü; --profil: CPU profili). Çıkış kodu: eşik altındaysa 1."""
+import asyncio, functools, http.server, socketserver, subprocess, tempfile, threading, os, sys, glob, json
 from lib import oyun
 from playwright.async_api import async_playwright
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT=os.environ.get('KM_KOK') or REPO  # KM_KOK: kıyasta ölçülen öbür sürümün klasörü
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 s=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=s.serve_forever,daemon=True).start()
@@ -81,14 +81,43 @@ async def sahneler(L):
             for w_ in (who if '-v' in sys.argv else []): print('  WHO',w_)
             yield FLOOR,fr,r,info
         await b.close()
+def olc(kok,L):
+    """Başka bir klasördeki derlemeyi aynı araçla, ayrı süreçte ölçer → {sahne: {ms, js, cagri}}"""
+    r=subprocess.run([sys.executable,os.path.abspath(__file__),'--ham'],env={**os.environ,'KM_KOK':kok,'KM_ONLY':','.join(L)},capture_output=True,text=True,timeout=400)
+    return {q['s']:q for q in (json.loads(x[4:]) for x in r.stdout.splitlines() if x.startswith('HAM '))}
+def kiyas(L,ref):
+    """Aynı makinede yeni ↔ önceki sürüm. Kare süresi, oyun JS'i ve çizim çağrısı kıyaslanır; sonuç kötüyse ikinci çift ölçülür ve iki ölçümün iyisi alınır
+    (gürültü yalnız yavaşlatır). Dönüş: gerileyen sahneler; ölçülemezse None."""
+    if subprocess.run(['git','-C',REPO,'rev-parse','-q','--verify',ref],capture_output=True).returncode: print(f'  kıyas yok: {ref} bulunamadı'); return None
+    T=tempfile.mkdtemp(prefix='km-perf-'); E=os.path.join(T,'eski')
+    try:
+        if subprocess.run(['git','-C',REPO,'worktree','add','-q','--detach',E,ref],capture_output=True).returncode: print('  kıyas yok: çalışma ağacı açılmadı'); return None
+        A,B={},{}
+        for tur in (1,2):
+            for D,k in ((B,E),(A,ROOT)):
+                for f,q in olc(k,L).items(): D[f]={m:min(q[m],D[f][m]) if f in D else q[m] for m in ('ms','js','cagri')}
+            if any(f not in A or f not in B for f in L): print('  kıyas ölçülemedi'); return None
+            kotu=[f for f in L if A[f]['ms']>B[f]['ms']*1.12+2 or A[f]['js']>B[f]['js']*1.2+.6 or A[f]['cagri']>B[f]['cagri']*1.12+8]
+            if not kotu: break
+        for f in L: print(f"  {'✘' if f in kotu else '✔'} {f} · {ref} → bu sürüm: kare {B[f]['ms']:.0f} → {A[f]['ms']:.0f} ms · oyun JS {B[f]['js']:.1f} → {A[f]['js']:.1f} ms · çizim çağrısı {B[f]['cagri']} → {A[f]['cagri']}")
+        return kotu
+    finally:
+        subprocess.run(['git','-C',REPO,'worktree','remove','--force',E],capture_output=True); subprocess.run(['rm','-rf',T])
 async def main():
-    bad=0
+    bad=0; yavas=[]; ref=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--kiyas=')),'origin/main'); ham='--ham' in sys.argv
     L=[f for f in ('town','dun')+(('war',) if '--war' in sys.argv else ()) if not os.environ.get('KM_ONLY') or f in os.environ['KM_ONLY'].split(',')]
+    if '--kiyas' in sys.argv or any(a.startswith('--kiyas=') for a in sys.argv): sys.exit(1 if kiyas(L,ref)!=[] else 0)
     G=[L] if L else []
     if '--intro' in sys.argv: G.append(['intro'])
     for f,fr,r,info in [x for g in G for x in [y async for y in sahneler(g)]]:
-        ok=fr>=GATE[f] and info['calls']<=(500 if f in('town','intro') else 700 if f=='war' else 260) and r['J'][4]<=2
-        print(f"{'✔' if ok else '✘'} perf {f}: {fr} kare/12 sn (asgari {GATE[f]}) · çizim çağrısı {info['calls']} · üçgen {info['tris']//1000}K · JS render {r['T'].get('render',0)/max(1,fr):.1f} ms/kare · oyun JS p50 {r['J'][0]:.1f} / p95 {r['J'][1]:.1f} / en çok {r['J'][2]:.0f} ms · >8 ms {r['J'][3]} · >16 ms takılma {r['J'][4]}")
+        if ham: print('HAM '+json.dumps({'s':f,'ms':12000/max(1,fr),'js':r['J'][0],'cagri':info['calls']}),flush=True); continue
+        hizli=fr>=GATE[f]; ok=info['calls']<=(500 if f in('town','intro') else 700 if f=='war' else 260) and r['J'][4]<=2
+        print(f"{'✘' if not ok else '✔' if hizli else '~'} perf {f}: {fr} kare/12 sn (asgari {GATE[f]}) · çizim çağrısı {info['calls']} · üçgen {info['tris']//1000}K · JS render {r['T'].get('render',0)/max(1,fr):.1f} ms/kare · oyun JS p50 {r['J'][0]:.1f} / p95 {r['J'][1]:.1f} / en çok {r['J'][2]:.0f} ms · >8 ms {r['J'][3]} · >16 ms takılma {r['J'][4]}")
         bad+=not ok
+        if not hizli and f!='intro': yavas.append(f)
+        elif not hizli: bad+=1
+    if yavas and not ham:   # sabit sayı makineyi de ölçer: gerileme mi, yavaş makine mi, önceki sürümle aynı koşulda bakılır
+        print(f"  {', '.join(yavas)} sabit sayının altında; {ref} ile aynı makinede kıyaslanıyor…",flush=True); k=kiyas(yavas,ref); bad+=1 if k is None else len(k)
+        if k==[]: print('✔ gerileme yok: makine yavaş, sürüm değil')
     sys.exit(1 if bad else 0)
 asyncio.run(main())

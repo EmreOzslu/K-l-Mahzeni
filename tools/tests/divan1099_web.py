@@ -33,7 +33,7 @@ with sync_playwright() as p:
     if OUT:os.makedirs(OUT,exist_ok=True);pg.screenshot(path=f'{OUT}/durusma.png')
     # --- pencere ve hamleler
     ev("DIVAN1099.S.ds.i.act();1");r=J("return[PANEL,XK,document.querySelectorAll('.dvy li').length,document.querySelectorAll('.v9kn li').length,document.querySelectorAll('[data-dv]').length]");ok('duruşma penceresi: üç yargıç, üç kanıt',r[:4]==['x','divan1099',3,3],r)
-    pg.wait_for_timeout(500)
+    pg.wait_for_function("()=>!document.querySelector('#panel').getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect.getTiming().iterations!==Infinity)",timeout=60000)  # açılış animasyonu yavaş makinede 500 ms'de bitmiyor
     if OUT:pg.screenshot(path=f'{OUT}/yatay.png')
     KUT="const g=document.querySelector('.dv99').getBoundingClientRect(),K=[...document.querySelectorAll('.dv99 *')].map(e=>e.getBoundingClientRect()).filter(q=>q.width);if(K.some(q=>q.top<g.top-1))return[-1,0,0,0];return[Math.min(...K.map(q=>q.left)),Math.max(...K.map(q=>q.right)),innerWidth,Math.min(...[...document.querySelectorAll('.dv99 .btn')].map(e=>e.getBoundingClientRect().height))]"
     r=J(KUT);ok('yatay telefonda taşma yok, düğmeler dokunulur',r[0]>=0 and r[1]<=r[2] and r[3]>=40,r)

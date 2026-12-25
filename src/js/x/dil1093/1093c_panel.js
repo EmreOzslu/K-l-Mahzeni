@@ -22,6 +22,6 @@ if(DIL1093.AK){
   q('[data-dlyeni]',x=>{const r=D.rec();r.c.push(['oldururse','cevrem','yanar',null]);S.i=r.c.length-1;S.y=0;yaz(S.i);sfx('ui_open');R();});}
  XP.dil1093={get t(){return T2('Kuyunun Dili','The Tongue of the Well');},html,bind};
  try{MUHUR780.PAN['x:dil1093']='goz';}catch(e){}
- {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const K=$('#pTabs');if(K&&D.cadi()){if(PANEL==='skills'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dl93="1">${T2('Dil','Tongue')}</button>`);K.querySelector('[data-dl93]').onclick=()=>openX('dil1093');}
-   else if(PANEL==='x'&&XK==='dil1093'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-dl93="0">◂ ${T2('Beceriler','Skills')}</button>`);K.querySelector('[data-dl93]').onclick=()=>{XK=null;PTAB=null;openPanel('skills');};}}}catch(e){}return r;};}
+ ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&D.cadi()){if(PANEL==='skills'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dl93="1">${T2('Dil','Tongue')}</button>`);K.querySelector('[data-dl93]').onclick=()=>openX('dil1093');}
+   else if(PANEL==='x'&&XK==='dil1093'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-dl93="0">◂ ${T2('Beceriler','Skills')}</button>`);K.querySelector('[data-dl93]').onclick=()=>{XK=null;PTAB=null;openPanel('skills');};}}}catch(e){}},0,'panel1093');
 }
