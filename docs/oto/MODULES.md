@@ -1006,6 +1006,6 @@
 | `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
 | `x/1112_kalite.js` | 1112 · Görüntü tek elden: oyuncu 30 ya da 60 FPS seçer, görüntüyü oyun ayarlar. | 15 |
 | `x/1113_silah_ocagi2.js` | 1113 · Silah ocağı, ikinci tezgâh: 498'in getirdiği dokuz tür (savaş çekici, mızrak, çifte kılıç, zincirli topuz, uzun asa, çift değnek, | 13 |
-| `x/1114a_soy.js` | 1114 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı). | 14 |
-| `x/1114b_kale.js` | 1114b · Üç kuşak: kaledeki kapı pervazı, çırak, eski kahramanlar, yanında inen çırak ve atalarının katlarda bıraktığı işaret. | 12 |
-| `x/1114c_pencere.js` | 1114c · Üç kuşak penceresi: solda çentikli pervaz (soyun gerçek kaydı), sağda sen, çırağın, dersler ve devir. | 10 |
+| `x/1130a_soy.js` | 1130 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı). | 14 |
+| `x/1130b_kale.js` | 1130b · Üç kuşak: kaledeki kapı pervazı, çırak, eski kahramanlar, yanında inen çırak ve atalarının katlarda bıraktığı işaret. | 12 |
+| `x/1130c_pencere.js` | 1130c · Üç kuşak penceresi: solda çentikli pervaz (soyun gerçek kaydı), sağda sen, çırağın, dersler ve devir. | 10 |

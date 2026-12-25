@@ -1,14 +1,14 @@
-/* 1114 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı).
+/* 1130 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı).
    Zaman 1078'in günüdür: girilen her kat bir gün, iki gün bir yaş. Hiçbir şey kendiliğinden başlamaz: kaledeki kapı pervazına ilk çentiği oyuncu atar.
    Devirde seviye, beceriler, ağaç, katlar, altın, çanta, silah ve takılar kalır; ad, saç, boy ve huy değişir; giyilen zırh on gün eski kahramanda durur.
-   Kayıt: P.k1114. Kapatma: ?c1114=0. Ortak oyunda işlemez. */
-PERSIST.push('k1114');
-const SOY1114=(()=>{
- const T=(a,b)=>T16(a,b),AK=acik710(1114),C=CK1078,YIL=2,kl=(v,a,b)=>v<a?a:v>b?b:v;
- const on=()=>AK&&!NET.on&&KSF950.acik(1114)&&typeof P!=='undefined'&&!!P;
- const rec=()=>{const r=P&&P.k1114;return r&&typeof r==='object'&&r.v===1?r:null;};
+   Kayıt: P.k1130. Kapatma: ?c1130=0. Ortak oyunda işlemez. */
+PERSIST.push('k1130');
+const SOY1130=(()=>{
+ const T=(a,b)=>T16(a,b),AK=acik710(1130),C=CK1078,YIL=2,kl=(v,a,b)=>v<a?a:v>b?b:v;
+ const on=()=>AK&&!NET.on&&KSF950.acik(1130)&&typeof P!=='undefined'&&!!P;
+ const rec=()=>{const r=P&&P.k1130;return r&&typeof r==='object'&&r.v===1?r:null;};
  const IS=()=>({kil:0,olum:0,kat:P.maxFloor||1,pat:[],y:{}});
- function baslat(){if(rec())return rec();const g=C.rec().g;P.k1114={v:1,k:1,g0:g,y0:24+Math.min(16,Math.floor((P.maxFloor||1)/8)),huy:null,ad:P.name,sac:null,boy:1,h:IS(),ders:{},c:null,aday:null,a:[],s:(Math.random()*1e9)|0,yad:0};C.yaz('Kapı pervazına ilk çentik atıldı.','The first notch was cut in the door frame.','kale',1);save();return P.k1114;}
+ function baslat(){if(rec())return rec();const g=C.rec().g;P.k1130={v:1,k:1,g0:g,y0:24+Math.min(16,Math.floor((P.maxFloor||1)/8)),huy:null,ad:P.name,sac:null,boy:1,h:IS(),ders:{},c:null,aday:null,a:[],s:(Math.random()*1e9)|0,yad:0};C.yaz('Kapı pervazına ilk çentik atıldı.','The first notch was cut in the door frame.','kale',1);save();return P.k1130;}
  const gun=()=>C.rec().g,yas=r=>r.y0+Math.floor((gun()-r.g0)/YIL),cyas=c=>c.y0+Math.floor((gun()-c.g0)/YIL),ayas=a=>a.y+Math.floor((gun()-a.g)/YIL);
  /* dönem: hareket ve güç birbirini dengeler; son dönemde beden gider, göz kalır */
  const DON=[[36,['Genç','Young'],{move:4},['Hızlısın. Neye koştuğunu bilmiyorsun.','You are fast. You do not know what you are running at.']],[50,['Olgun','In your prime'],{allMore:4},['Dizlerin sağlam, elin tartılı.','Your knees are sound and your hand is measured.']],[63,['Kır saçlı','Greying'],{move:-3,crit:5},['Daha az vuruyorsun, daha çok yere geliyor.','You strike less often, and it lands more.']],[999,['Yaşlı','Old'],{move:-7,lifeP:-6,crit:7,cdr:6},['Merdiven uzadı. Gözün hâlâ onlardan önce davranıyor.','The stairs have grown longer. Your eye still moves before they do.']]];
@@ -43,7 +43,7 @@ const SOY1114=(()=>{
  const g1=()=>gun(),yarali=r=>!!(r.c&&r.c.yara&&r.c.yara>gun());
  function dersBitti(r){const c=r.c,k=c.q.k;c.ders.push(k);c.q=null;C.yaz(`${c.ad} öğrendi: ${DERS[k][2][0]}.`,`${c.ad} learned: ${DERS[k][2][1]}.`,'kale',2);}
  /* ---------- gün ---------- */
- C.gun('soy1114',88,(R,g,x)=>{const r=rec();if(!r||!on())return;const c=r.c;if(c){centik(r);if(c.q){if(c.yan&&!yarali(r))c.q.b--;if(g>=c.q.b)dersBitti(r);}}
+ C.gun('soy1130',88,(R,g,x)=>{const r=rec();if(!r||!on())return;const c=r.c;if(c){centik(r);if(c.q){if(c.yan&&!yarali(r))c.q.b--;if(g>=c.q.b)dersBitti(r);}}
   for(const a of r.a){if(a.eq&&g>=a.g+10&&!a.ol)iade(a,0);if(!a.ol&&ayas(a)>=a.son){a.ol=g;if(a.eq)iade(a,1);C.yaz(`${a.ad} uykusunda öldü. ${ayas(a)} yaşındaydı.`,`${a.ad} died asleep, aged ${ayas(a)}.`,'kale',2);}}});
  /* emanet zırh: sandıkta yer yoksa çantaya, o da yoksa bekler */
  function iade(a,ol){for(const k of Object.keys(a.eq)){const it=a.eq[k];if(P.stash.length<STASH_MAX)P.stash.push(it);else if(invCnt()<INV_MAX)P.inv.push(it);else continue;delete a.eq[k];}if(Object.keys(a.eq).length)return false;a.eq=null;if(!ol)C.yaz(`${a.ad} zırhını sandığına bıraktı.`,`${a.ad} left the armour in your chest.`,'kale',2);return true;}
@@ -53,7 +53,7 @@ const SOY1114=(()=>{
  function devri(r){if(!r||!r.c)return T('Önce bir çırak gerek.','You need an apprentice first.');if(r.k>=3)return T('Üçüncü kuşaksın. Pervazda yer kalmadı.','You are the third generation. The frame has no room left.');const y=yas(r),c=cyas(r.c);if(c<18)return T(`${r.c.ad} on sekizine gelmeli. Şimdi ${c}.`,`${r.c.ad} must reach eighteen. Now ${c}.`);if(y<42)return T(`Kırk ikiden önce kimse dinlenmez. Yaşın ${y}.`,`No one rests before forty-two. You are ${y}.`);if(yarali(r))return T(`${r.c.ad} yaralı.`,`${r.c.ad} is wounded.`);return'';}
  function devret(){const r=rec();if(!r||devri(r)||Z!==TOWN)return false;const g=gun(),c=r.c,h=r.h,look=JSON.parse(JSON.stringify(eqLook())),eq={};for(const k of GIY)if(P.eq[k]){eq[k]=P.eq[k];delete P.eq[k];}
   const y=yas(r),x=KSF950.RNG(r.s^(r.k*977));r.a.push({ad:P.name,cls:P.cls,y,g,son:Math.max(y+8,72+(x()*12|0)),look,eq:Object.keys(eq).length?eq:null,sac:r.sac,boy:r.boy,huy:r.huy,h:{kil:h.kil,olum:h.olum,kat:P.maxFloor,pat:h.pat.slice(-6)},ders:c.ders.slice(),k:r.k});
-  const w=P.eq.weapon;if(w){r.yad=w.id;r.yadA=r.k;if(!w.yad1114){w.yad1114=[];}w.yad1114.push(P.name);}
+  const w=P.eq.weapon;if(w){r.yad=w.id;r.yadA=r.k;if(!w.yad1130){w.yad1130=[];}w.yad1130.push(P.name);}
   for(const k of c.ders)r.ders[k]=Math.min(3,(r.ders[k]||0)+1);r.cn=(r.cn||[]);r.cn.push(c.n.slice());C.yaz(`${P.name} kaleyi ${c.ad} adına bıraktı.`,`${P.name} left the castle to ${c.ad}.`,'kale',2);
   P.name=c.ad;P.cloak=c.pel;r.k++;r.y0=cyas(c);r.g0=g;r.huy=c.huy;r.sac=c.sac;r.boy=c.boy;r.ad=c.ad;r.c=null;r.aday=null;r.h=IS();calcStats();P.hp=ST.maxHp;buildPlayerRig();save();return true;}
  /* ---------- etkiler ---------- */
@@ -61,13 +61,13 @@ const SOY1114=(()=>{
  let HS=1;const ekle=(add,o,n)=>{for(const k in o)add(k,o[k]*(n||1));};
  const hasar=()=>HS;
  if(AK){XSTAT.push(ad0=>{HS=1;const r=rec();if(!r||!on())return;const add=(k,v)=>{if(k==='allMore')HS*=1+v/100;else ad0(k,v);};ekle(add,DON[donem(yas(r))][2]);if(r.huy)ekle(add,HUY[r.huy][1]);for(const k in r.ders)if(DERS[k])ekle(add,DERS[k][3],r.ders[k]);if(r.yad&&P.eq.weapon&&P.eq.weapon.id===r.yad)add('allMore',2*r.a.length);if(r.og===gun()&&Z!==TOWN)add('allMore',5);if(F.iz&&F.iz===Z)add('allMore',8);});
-  ON.add('preHit',(e,s,C)=>{if(HS!==1&&e&&s&&C)C.m*=HS;},2,'soy1114');
-  ON.add('floor',()=>{katBitti();const r=rec();if(!r||!on()||!C.gercek(Z))return;F.z=Z;F.t0=T0();F.h=F.k=F.ik=0;F.kl.length=0;F.es=0;const f=Z.floor;if(f>r.h.kat){r.h.kat=f;is('derin');}if(r.h.oldu===f)r.h.don=f;},-430,'soy1114');
-  ON.add('bolge',(z,o)=>{if(o===F.z&&z!==o)katBitti();},5,'soy1114');
-  ON.add('kill',e=>{const r=rec();if(!r||!on()||!e)return;/* kendi kendine çöken, düşen, uzakta ölen sayılmaz */const t=T0();if(!e.boss&&(t-F.t0<1.5||Math.hypot(e.x-P.x,e.z-P.z)>13))return;r.h.kil++;if(Z!==F.z&&!Z.boss)return;F.k++;F.kl.push(t);while(F.kl.length&&t-F.kl[0]>9)F.kl.shift();if(F.kl.length>=12){F.kl.length=0;is('kalabalik');}if(F.es>0&&++F.es>4){F.es=-1;is('esik');}if(e.boss){is('patron');r.h.pat.push([Z.floor||0,e.name||'']);if(r.h.pat.length>12)r.h.pat.shift();}if(r.h.don===Z.floor&&F.k>=8){r.h.don=r.h.oldu=0;is('donus');}},-3,'soy1114');
-  ON.add('hurtSon',()=>{F.h++;if(F.es===0&&P.hp>0&&P.hp<ST.maxHp*.16)F.es=1;},-3,'soy1114');
+  ON.add('preHit',(e,s,C)=>{if(HS!==1&&e&&s&&C)C.m*=HS;},2,'soy1130');
+  ON.add('floor',()=>{katBitti();const r=rec();if(!r||!on()||!C.gercek(Z))return;F.z=Z;F.t0=T0();F.h=F.k=F.ik=0;F.kl.length=0;F.es=0;const f=Z.floor;if(f>r.h.kat){r.h.kat=f;is('derin');}if(r.h.oldu===f)r.h.don=f;},-430,'soy1130');
+  ON.add('bolge',(z,o)=>{if(o===F.z&&z!==o)katBitti();},5,'soy1130');
+  ON.add('kill',e=>{const r=rec();if(!r||!on()||!e)return;/* kendi kendine çöken, düşen, uzakta ölen sayılmaz */const t=T0();if(!e.boss&&(t-F.t0<1.5||Math.hypot(e.x-P.x,e.z-P.z)>13))return;r.h.kil++;if(Z!==F.z&&!Z.boss)return;F.k++;F.kl.push(t);while(F.kl.length&&t-F.kl[0]>9)F.kl.shift();if(F.kl.length>=12){F.kl.length=0;is('kalabalik');}if(F.es>0&&++F.es>4){F.es=-1;is('esik');}if(e.boss){is('patron');r.h.pat.push([Z.floor||0,e.name||'']);if(r.h.pat.length>12)r.h.pat.shift();}if(r.h.don===Z.floor&&F.k>=8){r.h.don=r.h.oldu=0;is('donus');}},-3,'soy1130');
+  ON.add('hurtSon',()=>{F.h++;if(F.es===0&&P.hp>0&&P.hp<ST.maxHp*.16)F.es=1;},-3,'soy1130');
   /* şişe, kıymetli ve bağışlama: saniyede iki kez farka bakılır, oyunun işlevleri sarılmaz */let t5=0;XTICK.push(dt=>{if((t5-=dt)>0)return;t5=.5;const r=rec();if(!r||!P||!on())return;const f=(P.fl[0]|0)+(P.fl[1]|0);if(F.fl>=0&&f<F.fl&&Z!==TOWN)F.ik++;F.fl=f;const g=P.inv.reduce((n,i)=>n+(i&&i.rar>=4?1:0),0);if(F.g4>=0&&g>F.g4&&Z!==TOWN)is('goz',g-F.g4);F.g4=g;const b=P.bag971&&P.bag971.n||'';if(F.bag!==null&&b&&b!==F.bag)is('birakmak');F.bag=b;});
-  ON.add('die',()=>{const r=rec();if(r&&on()&&C.gercek(Z)){r.h.olum++;r.h.oldu=Z.floor;}},-3,'soy1114');}
+  ON.add('die',()=>{const r=rec();if(r&&on()&&C.gercek(Z)){r.h.olum++;r.h.oldu=Z.floor;}},-3,'soy1130');}
  const T0=()=>performance.now()/1000;
  return{hasar,T,C,AK,on,rec,baslat,yas,cyas,ayas,DON,donem,HUY,DERS,KOK,adaylar,al,boyu,is,F,katBitti,ogretir,ogret,yansin,yarali,iade,iste,devri,devret,gun,YIL,kl,GIY};
 })();
