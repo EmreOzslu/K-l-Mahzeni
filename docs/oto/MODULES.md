@@ -989,6 +989,9 @@
 | `x/1105a_iz.js` | 1105a · Kalıcı mahzen. Her kat bir kez kazılır ve öyle kalır: aynı plan, aynı salonlar, gezdiğin yer haritada açık durur. | 6 |
 | `x/1105b_kiraci.js` | 1105b · Dönünce bulduğun: iz dekoru tek birleşik ağ (kemik, kırık, devrik sütun, boş sandık), boşalan salonların yeni kiracıları ve yuvaları. | 14 |
 | `x/1105c_katlar.js` | 1105c · Kuyu Defteri'nde "Katların": indiğin katların, gezdiğin yer kadar bilinen gerçek planı; kiracılar, kemiklerin, bıraktığın eşya. | 6 |
+| `x/1106a_akil.js` | 1106a · Öbür taraf: akıl. On bölüm boyunca kuyunun halkısın; yukarıdan inen zırhlı şey senin kendi kahramanındır, ona Demir derler. | 10 |
+| `x/1106b_sahne.js` | 1106b · Öbür taraf: sahne. Oyuncu bir yaratığın bedeninde yürür; inen Demir, oyuncunun kendi kahramanının birebir kopyasıdır (sınıf, zırh, silah). | 34 |
+| `x/1106c_son.js` | 1106c · Öbür taraf: sekizinci bölümün konuşması, onuncu bölümün dövüşü, sonuç penceresi, kaledeki maske ve asıl oyunda kalan izi. | 16 |
 | `x/1110_a_oyuncu.js` | 1110 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
 | `x/1110_b_gemi.js` | 1110 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
 | `x/1110_c_gemisahne.js` | 1110 · Gemi sahnesinin kurgusu. Süreler SURE1110'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |
