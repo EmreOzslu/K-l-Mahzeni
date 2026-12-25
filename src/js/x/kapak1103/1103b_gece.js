@@ -152,5 +152,5 @@ const GECE1103=(()=>{
  if(K.AK){ARA940.ekle('kapak1103',{ad:['O gece','That night'],alt:['Yıl 7','Year 7'],kur(){},tik(z,dt){try{tik(z,dt);}catch(e){S.err=String(e&&e.stack||e);throw e;}},sil},1103);
   ON.add('bolge',(z,o)=>{if(o&&o.ara940==='kapak1103'&&z!==o)sil();},1,'gece1103');}
  function gir(k){if(!K.on()||K.rec().y||S.wip||Z!==TOWN||P.dead||!K.A[k])return false;S.wip=1;const p=P;bossWipe(()=>{S.wip=0;if(Z!==TOWN||P!==p||P.dead)return;try{kur(k);}catch(e){S.err=String(e&&e.stack||e);console.warn('1103',e);if(Z!==TOWN)switchZone(TOWN,{x:30,z:32.8});}});return true;}
- return{S,G,gir,kur,cik,bit,C,TY};
+ return{S,G,gir,kur,cik,bit,C,TY,/* 1104 aynı bedenleri ve alevi kullanır */kisi,yuru,git,alevG,yan};
 })();

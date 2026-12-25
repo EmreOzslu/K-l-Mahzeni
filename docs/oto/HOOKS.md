@@ -64,7 +64,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 
 | Olay | Dinleyiciler (öncelik sırasıyla) |
 |---|---|
-| `bolge` | ortu1091 (50, 1091a_ortu) → tas1098 (30, 1098b_tas) → eser1100 (6, 1100b_eser) → divan1099 (5, 1099b_divan) → kacak1101 (4, 1101b_yol) → gece1103 (1, 1103b_gece) → ara940 (0, 940_ara_kat) → ck1078 (0, 1078a_cekirdek) → kal1078 (0, 1078c_kale) → ses1078 (0, 1078k_icses) → bag1097 (0, 1097b_yer) → kent1110 (0, 1110_d_sehir) |
+| `bolge` | ortu1091 (50, 1091a_ortu) → tas1098 (30, 1098b_tas) → eser1100 (6, 1100b_eser) → divan1099 (5, 1099b_divan) → kacak1101 (4, 1101b_yol) → gece1103 (1, 1103b_gece) → salon1104 (1, 1104b_salon) → ara940 (0, 940_ara_kat) → ck1078 (0, 1078a_cekirdek) → kal1078 (0, 1078c_kale) → ses1078 (0, 1078k_icses) → bag1097 (0, 1097b_yer) → kent1110 (0, 1110_d_sehir) |
 | `bolgeOnce` | ara940 (0, 940_ara_kat) → okunur67 (-100, 67_okunur) |
 | `cost` | rahip711 (20, 711_kan_rahibi) → n705c (2, 705_nisan) → yolk20 (0, 99zzzzzz_yolk20) |
 | `dibe` | dip839 (0, 839_dipteki) |
