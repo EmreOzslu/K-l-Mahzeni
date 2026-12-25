@@ -5,7 +5,7 @@
 const NEFES804=(()=>{
  const off=/[?&]c804=0\b/.test(location.search)||KG800.off,N=MOBILE?110:170;
  const S={z:null,t:20,ev:0,e:0,k:1,n:0,yol:null,tut:.9,L:0};
- const on=()=>!off&&!LOW&&KG800.on();if(!off)PERSIST.push('nef804');
+ const on=()=>!off&&!LOW&&KG800.on();if(!PERSIST.includes('nef804'))PERSIST.push('nef804');
  /* karanlık: yalnız kahramanın çevresindeki daire kalır; akıntı geçen yer bir an parlar */
  if(!off)KG800.ekle('son',`if(d800[1].z>.001){float q8=smoothstep(2.2,8.2,hd+n678(w6.xz*.7+d800[0].y*.4)*1.6);c6*=mix(1.,mix(.86,.10,q8),d800[1].z);}`);
  /* ---- akıntı: tek çizim, kül lifleri ve kor taneleri yol boyunca süzülür ---- */

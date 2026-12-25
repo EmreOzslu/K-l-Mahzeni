@@ -1,0 +1,947 @@
+{
+  "schema": "ashbelow.visual-concept-handoff.v1",
+  "base_commit": "15db748bcccbc177ee25ef47961849914737334c",
+  "priority_legend": {
+    "A": "İlk deneme için güçlü aday; ölçüm ve onay şart",
+    "B": "Sonraki aşama, ilgili sistemle birlikte",
+    "C": "Kanon doğrulamasından sonra"
+  },
+  "items": [
+    {
+      "id": 1,
+      "title": "24 Ustanın portre atlası",
+      "image": "images/01-yirmi-dort-usta.webp",
+      "tags": [
+        "NPC",
+        "PORTRE"
+      ],
+      "priority": "A",
+      "intended_use": "Usta talim kartı ve defter portresi",
+      "source_paths": [
+        "src/js/x/usta1134/1134a_defter.js",
+        "src/js/x/usta1134/1134d_yer.js"
+      ],
+      "preparation": "6×4 kırp; 24 kanon ID, 256×256 WebP; tam paftayı açılışta yükleme",
+      "acceptance": "Satır sırasını README ile karşılaştır; model silueti ve diyalog değişmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 2,
+      "title": "Kansız İniş: altı düşman ailesi",
+      "image": "images/02-kansiz-alti-aile.webp",
+      "tags": [
+        "BESTİYER",
+        "KART"
+      ],
+      "priority": "A",
+      "intended_use": "Kansız İniş ahit ve takas ekranı",
+      "source_paths": [
+        "src/js/x/kansiz1133/1133a_ahit.js",
+        "src/js/x/kansiz1133/1133c_yer.js"
+      ],
+      "preparation": "3×2 kırp; les, kemik, tas, hayal, cuppe, hayvan; 256×384 kart",
+      "acceptance": "MAL takas döngüsü/ahit/party davranışı değişmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 3,
+      "title": "Mitik ve ilahi eşya inceleme çizimleri",
+      "image": "images/03-mitik-ilahi-esya.webp",
+      "tags": [
+        "EŞYA",
+        "İNCELEME"
+      ],
+      "priority": "A",
+      "intended_use": "Mitik/ilahi ayrıntı kartı ve koleksiyon",
+      "source_paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/x/548_esya_portre.js",
+        "src/js/cekirdek/01d_gorsel744.js"
+      ],
+      "preparation": "3×2 kırp; gerçek item ID doğrula, 320–512px büyük görünüm; 64–96px ikon ayrı",
+      "acceptance": "Eşya gerçek GLB ile eşleşmeden mevcut ikonu değiştirme; nadirlik aura rengi korunur.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 4,
+      "title": "Beş diyarın atmosfer panoramaları",
+      "image": "images/04-diyar-panoramalari.webp",
+      "tags": [
+        "DİYAR",
+        "PANORAMA"
+      ],
+      "priority": "A",
+      "intended_use": "Diyar seçimi, atlas ve yükleme alternatifleri",
+      "source_paths": [
+        "src/js/oynanis/02b_data.js",
+        "src/js/x/514_mahzen_atlasi.js",
+        "src/js/x/755_yukleme_metni.js"
+      ],
+      "preparation": "5 yatay şerit; 960× genişlik, mobil 640 türev; yalnız gerektiğinde yükle",
+      "acceptance": "ACTS sırası ve renkleri eşleştir, yeni coğrafya/kat üretme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 5,
+      "title": "Brorest NPC portreleri",
+      "image": "images/05-brorest-npc-portreleri.webp",
+      "tags": [
+        "NPC",
+        "PORTRE"
+      ],
+      "priority": "A",
+      "intended_use": "Brorest konuşma kartı, lonca/kişiler defteri",
+      "source_paths": [
+        "src/js/x/halk1090/1090b_kadro.js",
+        "src/js/x/233_npc_diyalog.js",
+        "src/js/x/kart1096/1096b_portre.js"
+      ],
+      "preparation": "4×3 kırp; 12 portre. Her kimliği gerçek KADRO kaydıyla görsel doğrula; 256px",
+      "acceptance": "Portre yüzü/mesleği kanon değilse konsept olarak kalır; NPC 3B modeli değiştirme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 6,
+      "title": "Patron karşılaşma illüstrasyonları",
+      "image": "images/06-patron-karsilasma-hikayeleri.webp",
+      "tags": [
+        "PATRON",
+        "HİKÂYE"
+      ],
+      "priority": "A",
+      "intended_use": "Patron defteri, karşılaşma öncesi illüstrasyon",
+      "source_paths": [
+        "src/js/oynanis/02b_data.js",
+        "src/js/x/763_portre_patron.js",
+        "src/js/x/1025_patron_sahnesi.js",
+        "ops/cloudflare/account/bestiary-portfolio.mjs"
+      ],
+      "preparation": "5 ayrı kompozisyon kırp; king/nun/kok/smith/bishop eşleştir; 768px",
+      "acceptance": "Boss silüeti ve 3B model birebir değil; gerçek modeli koru, görseli anlatı olarak kullan.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 7,
+      "title": "Antik Ostrel dünya haritası",
+      "image": "images/07-antik-dunya-haritasi.webp",
+      "tags": [
+        "ATLAS",
+        "HARİTA"
+      ],
+      "priority": "B",
+      "intended_use": "Wiki atlası ve Haritacı lore paneli",
+      "source_paths": [
+        "src/js/x/514_mahzen_atlasi.js",
+        "src/js/x/854_kartografya.js",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "Harita/medalyonları ayrı kırp; 1024px sanat görseli",
+      "acceptance": "Tasarım coğrafyası navigasyon gerçeği değildir; oyuncu konumu/keşif üretme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 8,
+      "title": "Bestiyer yaratık portreleri",
+      "image": "images/08-bestiyer-portreleri.webp",
+      "tags": [
+        "BESTİYER",
+        "MODEL"
+      ],
+      "priority": "A",
+      "intended_use": "Bestiyer konsept ve modelleme referansı",
+      "source_paths": [
+        "src/js/x/761_portre_yaratik.js",
+        "src/js/x/762_portre_hayvan.js",
+        "ops/cloudflare/account/bestiary-portfolio.mjs"
+      ],
+      "preparation": "6 canavar: gravedog,crawler,knight,drowned,treant,golem; gerçek referans render ile yan yana koy",
+      "acceptance": "Külsoy aktif 1135'e dokunma; konseptler gerçek model yerine geçmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 9,
+      "title": "Şövalye ve Cadı zırh koleksiyonu",
+      "image": "images/09-sinif-zirh-koleksiyonu.webp",
+      "tags": [
+        "ZIRH",
+        "MODEL"
+      ],
+      "priority": "A",
+      "intended_use": "Demirci koleksiyonu, kuşanma inceleme görseli",
+      "source_paths": [
+        "src/js/x/529_ekipman_koleksiyonu.js",
+        "src/js/x/531_koleksiyon_kusan.js",
+        "src/js/x/548_esya_portre.js"
+      ],
+      "preparation": "3 Şövalye +3 Cadı kırp; Blender için ön/yan/arka teknik model ayrı; 512px kart",
+      "acceptance": "Mevcut GLB, rig, iki elli kılıç grip ve sınıf kilitleri korunur.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 10,
+      "title": "Görev başlangıç ve sonuç sahneleri",
+      "image": "images/10-gorev-baslangic-sonuc.webp",
+      "tags": [
+        "GÖREV",
+        "HİKÂYE"
+      ],
+      "priority": "B",
+      "intended_use": "Görev başlangıç ve sonuç kartları",
+      "source_paths": [
+        "src/js/x/96_rehber.js",
+        "src/js/x/sondaj1136/1136c_bolum.js",
+        "src/js/x/61_defter.js"
+      ],
+      "preparation": "2×4 kırp; eşleşen gerçekten mevcut görev olayına bağla; 640–768px",
+      "acceptance": "Spoiler ve uydurma görevlerden kaçın; hakiki olay tetikleyicisi dışında açma.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 11,
+      "title": "Silah envanter ikonları",
+      "image": "images/11-silah-ikonlari.webp",
+      "tags": [
+        "İKON",
+        "SİLAH"
+      ],
+      "priority": "A",
+      "intended_use": "Çanta/tezgâh silah ikonları",
+      "source_paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/x/541_esya_ikonlari.js",
+        "src/js/arayuz/09c_icons.js"
+      ],
+      "preparation": "4×4 hücre; gerçek taban silah kimliğine eşleştir; 96 veya 128px, tek atlas/UV",
+      "acceptance": "Mevcut ikon çözümleyicisi tek otorite; 4 ekran aynı eşya resmi.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 12,
+      "title": "Yüzük, kolye ve tılsımlar",
+      "image": "images/12-mucevherler.webp",
+      "tags": [
+        "İKON",
+        "TAKI"
+      ],
+      "priority": "A",
+      "intended_use": "Yüzük kolye tılsım çanta karşılaştırma",
+      "source_paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/oynanis/05_items.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "3×4 hücre; 96px, kategorileri doğrula; yüzük/kolye ayrı",
+      "acceptance": "İsim, stat, kalite ve satış fiyatı aynı; yanlış takı kategorisi yok.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 13,
+      "title": "Para, cevher ve üretim malzemeleri",
+      "image": "images/13-malzeme-ikonlari.webp",
+      "tags": [
+        "İKON",
+        "MALZEME"
+      ],
+      "priority": "A",
+      "intended_use": "Cevher, para ve zanaat envanteri",
+      "source_paths": [
+        "src/js/oynanis/05_items.js",
+        "src/js/oynanis/54_craft.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "4×4 atlas; 64–96px; her gerçek malzeme anahtarıyla eşleştir",
+      "acceptance": "Para/loot/mat sayılarına dokunma.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 14,
+      "title": "Beceri ağacı sembolleri",
+      "image": "images/14-beceri-agaci-sembolleri.webp",
+      "tags": [
+        "İKON",
+        "BECERİ"
+      ],
+      "priority": "A",
+      "intended_use": "Beceri ağacı ve beceri kartı",
+      "source_paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/arayuz/09c_icons.js",
+        "src/js/oynanis/07b_skills.js"
+      ],
+      "preparation": "4×4 64–96px; mevcut skill ID/TREE node eşleştirme, semboller küçük ekranda okunmalı",
+      "acceptance": "Sınıf, kilit, puan ve tooltip değişmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 15,
+      "title": "Pasif yetenek gravürleri",
+      "image": "images/15-pasif-gravurler.webp",
+      "tags": [
+        "İKON",
+        "PASİF"
+      ],
+      "priority": "A",
+      "intended_use": "Gelişim ağacı pasif düğümleri",
+      "source_paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/oynanis/02b_data.js"
+      ],
+      "preparation": "4×4 64px; TREE anahtarlarıyla eşleştir, düğüm boyutu aynı",
+      "acceptance": "Pasif puanları/bağlantıları, kilitleri ve hover aynı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 16,
+      "title": "Element büyü kitabı",
+      "image": "images/16-buyu-kitabi.webp",
+      "tags": [
+        "KİTAP",
+        "BÜYÜ"
+      ],
+      "priority": "B",
+      "intended_use": "Beceri detay folyosu ve wiki lore",
+      "source_paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/oynanis/07b_skills.js"
+      ],
+      "preparation": "5 yaprak ayrı 480–640px, element eşleştir; yalnız ayrıntı ekranında",
+      "acceptance": "Büyü formula ve tooltip gerçek değerini kullan.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 17,
+      "title": "Eşya ek özellik mikro ikonları",
+      "image": "images/17-esya-affix-mikro.webp",
+      "tags": [
+        "İKON",
+        "AFFİX"
+      ],
+      "priority": "A",
+      "intended_use": "Eşya ek özellikleri, karşılaştırma küçük ikonları",
+      "source_paths": [
+        "src/js/oynanis/05_items.js",
+        "src/js/oynanis/54_craft.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "5×5 48–64px; gerçek affix key listesiyle eşleştir, erişilebilir açıklama",
+      "acceptance": "Hasar, hesap, fiyat, ağırlık hiçbirini değiştirme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 18,
+      "title": "Durum etkisi sembolleri",
+      "image": "images/18-durum-etkileri.webp",
+      "tags": [
+        "İKON",
+        "DURUM"
+      ],
+      "priority": "A",
+      "intended_use": "Durum etkisi HUD ve tooltip",
+      "source_paths": [
+        "src/js/x/268_durum_silueti.js",
+        "src/js/oynanis/07_combat.js",
+        "src/js/arayuz/09b_hud.js"
+      ],
+      "preparation": "4×3 64px; gerçek effect enum; renk dışında biçim ayrımı",
+      "acceptance": "Aktif durum için göster, saldırı elementiyle karıştırma; süre/etki aynı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 19,
+      "title": "Ağıl: yumurta ve evcil hayvanlar",
+      "image": "images/19-agil-yumurta-evciller.webp",
+      "tags": [
+        "AĞIL",
+        "KOLEKSİYON"
+      ],
+      "priority": "B",
+      "intended_use": "Ağıl hayvan kartları ve yumurta kataloğu",
+      "source_paths": [
+        "src/js/x/agil1132/1132a_gen.js",
+        "src/js/x/agil1132/1132d_pencere.js"
+      ],
+      "preparation": "6 çift kırp, mevcut türleri doğrula; 256×384 kart; yeni tür ekleme",
+      "acceptance": "Gen/üreme/ölüm/slot davranışı aynı, öneri türleri ayrı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 20,
+      "title": "Zanaatkâr tarif eskizleri",
+      "image": "images/20-zanaat-tarifleri.webp",
+      "tags": [
+        "ZANAAT",
+        "REHBER"
+      ],
+      "priority": "B",
+      "intended_use": "Demirci ve üretim tarif açıklaması",
+      "source_paths": [
+        "src/js/oynanis/54_craft.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "6 sahne kırp, 480px; gerçek tarif varsa ilişkilendir",
+      "acceptance": "Tarif gereksinimi ve ödeme aynı, dekoratif açıklama.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 21,
+      "title": "Ostrel tarihi kronikleri",
+      "image": "images/21-ostrel-kronikleri.webp",
+      "tags": [
+        "LORE",
+        "KRONİK"
+      ],
+      "priority": "B",
+      "intended_use": "Ostrel wiki tarih bölümü ve artbook",
+      "source_paths": [
+        "src/js/x/453_ostrel_kronigi.js",
+        "src/js/x/514_mahzen_atlasi.js"
+      ],
+      "preparation": "4 görsel, 640–768px; doğrulanmış kanonla eşleştir",
+      "acceptance": "İlk bölüm spoiler yok; yeni tarihî olay uydurma.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 22,
+      "title": "Eski hükümdar portreleri",
+      "image": "images/22-eski-hukumdarlar.webp",
+      "tags": [
+        "LORE",
+        "PORTRE"
+      ],
+      "priority": "C",
+      "intended_use": "Eski hükümdar arşivi/kanon doğrulaması sonrası",
+      "source_paths": [
+        "src/js/x/453_ostrel_kronigi.js",
+        "src/js/x/514_mahzen_atlasi.js"
+      ],
+      "preparation": "6 adsız portre, 256–384px; yazar gerçek ad eşleştirmelidir",
+      "acceptance": "Gerçek lore onayı olmadan hükümdar adı veya tarih atama.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 23,
+      "title": "Soy ve tarikat armaları",
+      "image": "images/23-soy-tarikat-armalari.webp",
+      "tags": [
+        "ARMA",
+        "LORE"
+      ],
+      "priority": "B",
+      "intended_use": "Soy ve lonca kartları, törensel bezemeler",
+      "source_paths": [
+        "src/js/x/soy1130",
+        "src/js/x/1090_evrak.js",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "4×3 128px armalı ikon; gerçek soy/tarikat eşleşmesi",
+      "acceptance": "Aktif Külsoy 1135 ile çakışma; kanon armaları değiştirme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 24,
+      "title": "Kayıp mektuplar ve günlükler",
+      "image": "images/24-mektup-gunluk-cizimleri.webp",
+      "tags": [
+        "BELGE",
+        "HİKÂYE"
+      ],
+      "priority": "B",
+      "intended_use": "Lonca evrakı ve hatıra sayfaları",
+      "source_paths": [
+        "src/js/x/1090_evrak.js",
+        "src/js/x/hafiza1095",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "4 sayfa; 768px; dinamik yazı ayrı DOM, yapay okunaksız metin ekleme",
+      "acceptance": "Yerel dil, mühür, spoiler kuralları korunur.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 25,
+      "title": "Gizli oda ve keşif eskizleri",
+      "image": "images/25-gizli-oda-eskizleri.webp",
+      "tags": [
+        "KEŞİF",
+        "ESKİZ"
+      ],
+      "priority": "B",
+      "intended_use": "Keşif defteri ve haritacı bulguları",
+      "source_paths": [
+        "src/js/x/kesif950",
+        "src/js/x/854_kartografya.js"
+      ],
+      "preparation": "6 kesit, 512px; yalnız gerçekten keşfedilmiş mekânla eşleştir",
+      "acceptance": "Yeni oda oluşturma ve gizli oda spoilerı verme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 26,
+      "title": "Haftalık rekabet madalyonları",
+      "image": "images/26-haftalik-madalyonlar.webp",
+      "tags": [
+        "REKABET",
+        "MADALYA"
+      ],
+      "priority": "A",
+      "intended_use": "Haftalık rekabet ödül kartı",
+      "source_paths": [
+        "src/js/x/732_haftalik_yasa.js",
+        "src/js/x/61_defter.js"
+      ],
+      "preparation": "4×3 ayrı 96–128px madalyon; gerçek başarı kuralı ile eşleştir",
+      "acceptance": "Puan, ödül, deneme sınırı ve sıralama aynı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 27,
+      "title": "Oyuncu seçimlerinin sonuçları",
+      "image": "images/27-oyuncu-secim-sonuclari.webp",
+      "tags": [
+        "SEÇİM",
+        "HİKÂYE"
+      ],
+      "priority": "B",
+      "intended_use": "Sondaj ve gerçek son seçim sonuç illüstrasyonları",
+      "source_paths": [
+        "src/js/x/sondaj1136/1136c_bolum.js",
+        "src/js/x/son1140/1140a_defter.js",
+        "src/js/x/son1140/1140b_songun.js"
+      ],
+      "preparation": "3 çift 512–640px, gerçek seçime göre göster",
+      "acceptance": "Sonuç kayıtlarını ve dört son akışını değiştirme; spoiler yok.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 28,
+      "title": "Kül Kuyusu kronolojisi",
+      "image": "images/28-kul-kuyusu-kronolojisi.webp",
+      "tags": [
+        "KUYU",
+        "KRONOLOJİ"
+      ],
+      "priority": "B",
+      "intended_use": "Kuyunun tarihi, Hollis Sondaj defteri",
+      "source_paths": [
+        "src/js/x/sondaj1136/1136a_defter.js",
+        "src/js/x/kale961/961_kuyu_basi.js",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "4 aynı bakış sahnesi, 768px; kanon dönemi ve kuyu tasarımına göre",
+      "acceptance": "Sekiz payanda ve taş halka korunur; mevcut 3B kuyuyu değiştirme.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 29,
+      "title": "Kayıp kalıntı koleksiyonu",
+      "image": "images/29-kayip-kalinti-koleksiyonu.webp",
+      "tags": [
+        "KOLEKSİYON",
+        "KALINTI"
+      ],
+      "priority": "B",
+      "intended_use": "Kayıp eşya ve artbook arşivi",
+      "source_paths": [
+        "src/js/x/1090_evrak.js",
+        "src/js/x/514_mahzen_atlasi.js",
+        "src/js/x/600_kadim_ganimet.js"
+      ],
+      "preparation": "4×3 128px; isim ve item key gerçekse kullan",
+      "acceptance": "Yeni drop veya koleksiyon mekaniği ekleme, loot dengesine dokunma.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 30,
+      "title": "Sınıfa özel hatıra gravürleri",
+      "image": "images/30-sinif-hatira-gravurleri.webp",
+      "tags": [
+        "BAŞARI",
+        "GRAVÜR"
+      ],
+      "priority": "B",
+      "intended_use": "Sınıfa özel sefer sona erme hatırası",
+      "source_paths": [
+        "src/js/x/son1140/1140a_defter.js",
+        "src/js/x/son1140/1140b_songun.js",
+        "src/js/x/61_defter.js"
+      ],
+      "preparation": "2 ayrı tam portre 640px; metin ayrı DOM",
+      "acceptance": "Son ekran ve kayıt mühürleme değişmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 31,
+      "title": "Taş duvar doku paftası",
+      "image": "images/31-tas-duvar-dokulari.webp",
+      "tags": [
+        "PBR",
+        "DUVAR"
+      ],
+      "priority": "A",
+      "intended_use": "Diyar duvar materyali referansı",
+      "source_paths": [
+        "src/js/dunya/30_tex.js",
+        "src/js/dunya/99zzz_tex13.js",
+        "src/js/dunya/22_assets.js"
+      ],
+      "preparation": "3×2 kırp, gerçek seamless/padding ve albedo-normal-roughness üret; 512px tile",
+      "acceptance": "Tüm 6 tile'ı yükleme; diyar başına gereken, aynı ışık/draw ve mip testi.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 32,
+      "title": "Mahzen zemin mozaikleri",
+      "image": "images/32-zemin-mozaikleri.webp",
+      "tags": [
+        "PBR",
+        "ZEMİN"
+      ],
+      "priority": "A",
+      "intended_use": "Diyar zemin kaplaması ve mozaik",
+      "source_paths": [
+        "src/js/dunya/30_tex.js",
+        "src/js/dunya/99zzz_tex13.js",
+        "src/js/dunya/24_layouts.js"
+      ],
+      "preparation": "3×2 crop, orthogonal albedo ve seam test, 512px tile",
+      "acceptance": "Yürüme/collision/pathfinding ve tehlike okunurluğu değişmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 33,
+      "title": "Metal yüzey dokuları",
+      "image": "images/33-metal-yuzeyleri.webp",
+      "tags": [
+        "PBR",
+        "METAL"
+      ],
+      "priority": "B",
+      "intended_use": "Zırh ve prop için metal materyal swatch",
+      "source_paths": [
+        "src/js/dunya/99zzz_tex12.js",
+        "src/js/gorsel/04c_glb.js",
+        "src/js/x/1117_doku_butce.js"
+      ],
+      "preparation": "4×3 crop; 256–512px atlas; linear metalness/roughness ayrı, normal map gerek",
+      "acceptance": "Doku bileşenlerini paylaş, mip/aniso bütçesi ve GLB görünümü A/B.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 34,
+      "title": "Pelerin, deri ve kumaş dokuları",
+      "image": "images/34-kumas-deri-dokulari.webp",
+      "tags": [
+        "PBR",
+        "KUMAŞ"
+      ],
+      "priority": "B",
+      "intended_use": "Pelerin ve terzi materyal referansı",
+      "source_paths": [
+        "src/js/x/538_alt_takim_dokular.js",
+        "src/js/x/halk1090/1090a_terzi.js",
+        "src/js/x/1117_doku_butce.js"
+      ],
+      "preparation": "4×3 albedo tile, 256–512px; normal/roughness kalibre, düzgün UV",
+      "acceptance": "Fold/shadow baked görüntüler doğrudan texture olmaz; rig/fizik aynı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 35,
+      "title": "Gotik vitray tasarımları",
+      "image": "images/35-gotik-vitray.webp",
+      "tags": [
+        "DEKOR",
+        "VİTRAY"
+      ],
+      "priority": "A",
+      "intended_use": "Katedral ve kale vitrayı, ışık maskesi",
+      "source_paths": [
+        "src/js/x/kale961/964_vitray_gunlugu.js",
+        "src/js/dunya/99f_light10.js"
+      ],
+      "preparation": "6 pencere crop, 256–512px; opacity/emissive ayrı; tek material atlas",
+      "acceptance": "Aktif ajan kilidini kontrol et; yeni ışık ekleme, sabit ışık ve GL test.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 36,
+      "title": "Heykel ve anıt rölyefleri",
+      "image": "images/36-heykel-rolef.webp",
+      "tags": [
+        "PBR",
+        "RÖLYEF"
+      ],
+      "priority": "B",
+      "intended_use": "Heykel ve kutsal anıt sculpt referansı",
+      "source_paths": [
+        "src/js/dunya/41_props.js",
+        "src/js/dunya/22_assets.js"
+      ],
+      "preparation": "6 relief crop, gerçek bake normal/height; 256–512px",
+      "acceptance": "Kolay LOD ve geometri bütçesi, boyut/collider aynı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 37,
+      "title": "Kül, nem, yosun ve is maskeleri",
+      "image": "images/37-decal-kul-nem-yosun.webp",
+      "tags": [
+        "DECAL",
+        "MASKE"
+      ],
+      "priority": "A",
+      "intended_use": "Kül, is ve nem çevre decal atlası",
+      "source_paths": [
+        "src/js/veri/03b_vfxtex.js",
+        "src/js/gorsel/99zzz_fx13.js",
+        "src/js/dunya/41_props.js"
+      ],
+      "preparation": "4×4 alpha/luma extraction; 512–1024px atlas, padding/mips/threshold",
+      "acceptance": "Siyah alanda halo ve kenar bleed olmasın; ek draw sayısı bütçeli.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 38,
+      "title": "Kapı, kemer ve mühür oymaları",
+      "image": "images/38-kapi-kemer-muhur.webp",
+      "tags": [
+        "DEKOR",
+        "GEÇİT"
+      ],
+      "priority": "B",
+      "intended_use": "Kapı, kemer ve mühür taşı model referansı",
+      "source_paths": [
+        "src/js/dunya/41_props.js",
+        "src/js/dunya/24_layouts.js",
+        "src/js/dunya/22_assets.js"
+      ],
+      "preparation": "6 ortho panel, parçalı UV/texture atlas; Blender blockout ve LOD",
+      "acceptance": "Kapı açıklığı, hitbox ve navigasyon değişmez; shader sayısı artmaz.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 39,
+      "title": "Kasaba tabela ve flamaları",
+      "image": "images/39-kasaba-tabela-flama.webp",
+      "tags": [
+        "DEKOR",
+        "TABELA"
+      ],
+      "priority": "B",
+      "intended_use": "Kale dükkânı ve lonca tabelaları",
+      "source_paths": [
+        "src/js/x/halk1090/1090d_esnaf.js",
+        "src/js/dunya/98_town10.js"
+      ],
+      "preparation": "4×3 128–256px atlas, kavram odaklı; yazı ayrı yerel dilde",
+      "acceptance": "Esnaf etkileşim alanı aynı; yeni mesh/texture gereksiz değil.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 40,
+      "title": "Sunak, mezar ve tabut bezemeleri",
+      "image": "images/40-sunak-mezar-tabut-bezeme.webp",
+      "tags": [
+        "DEKOR",
+        "BEZEME"
+      ],
+      "priority": "B",
+      "intended_use": "Sunak, tabut, mezar props model rehberi",
+      "source_paths": [
+        "src/js/dunya/41_props.js",
+        "src/js/x/910_rituel.js"
+      ],
+      "preparation": "6 obje referansı, bake/LOD, 256px ayrı kaplama",
+      "acceptance": "Collision ve görev tetikleyicisi, nav ve gölgeler aynı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 41,
+      "title": "Element VFX sprite atlası",
+      "image": "images/41-element-vfx-sprite-atlasi.webp",
+      "tags": [
+        "VFX",
+        "SPRITE"
+      ],
+      "priority": "A",
+      "intended_use": "Element parçacık animasyonları",
+      "source_paths": [
+        "src/js/veri/03b_vfxtex.js",
+        "src/js/gorsel/07e_vfx.js",
+        "src/js/gorsel/99zzz_fx13.js"
+      ],
+      "preparation": "4×4 satır başına animasyon; 512–1024px additive atlas, premultiply ve gutter; tek texture",
+      "acceptance": "Eski efekt bağları ve vuruş zamanı aynı; GL0/JS0, şeffaf draw/mip bütçesi.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 42,
+      "title": "Mitik ve ilahi aura maskeleri",
+      "image": "images/42-mitik-ilahi-aura-maskeleri.webp",
+      "tags": [
+        "VFX",
+        "AURA"
+      ],
+      "priority": "A",
+      "intended_use": "Mitik ve ilahi aura animasyon kaynakları",
+      "source_paths": [
+        "src/js/gorsel/07e_vfx.js",
+        "src/js/x/273_esya_imzasi.js",
+        "src/js/x/744_gorsel_ikon.js"
+      ],
+      "preparation": "3×4 atlas: 6 mitik, 6 ilahi; siyahı maskele, 128–256px hücre; tek emitter",
+      "acceptance": "Mitik yeşilimsi, ilahi beyaz/kırmızı uç; auralar sadece doğru rarity ve kalite katmanı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 43,
+      "title": "Patron tehlike işaretleri",
+      "image": "images/43-boss-tehlike-isaretleri.webp",
+      "tags": [
+        "VFX",
+        "TEHLİKE"
+      ],
+      "priority": "A",
+      "intended_use": "Patron saldırı şekillerinin sanat referansı",
+      "source_paths": [
+        "src/js/x/217_tehlike_isareti.js",
+        "src/js/oynanis/07_combat.js",
+        "src/js/oynanis/57_bossroom.js"
+      ],
+      "preparation": "4×3 örnekler zeminli: yeniden temiz alfa/grafik maskesi hazırla; şekil+renk ayrı okunur",
+      "acceptance": "Gerçek tehlike hitbox/timer sınırı, ağ verisi birebir; direkt görseli taban kaplama yapma.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 44,
+      "title": "Darbe ve kıvılcım parçacıkları",
+      "image": "images/44-darbe-kivilcim-atlasi.webp",
+      "tags": [
+        "VFX",
+        "DARBE"
+      ],
+      "priority": "A",
+      "intended_use": "Darbe ve metal kıvılcım sprite atlası",
+      "source_paths": [
+        "src/js/veri/03b_vfxtex.js",
+        "src/js/gorsel/07e_vfx.js",
+        "src/js/gorsel/99zzz_fx13.js"
+      ],
+      "preparation": "4×4 atlas additive; 128px hücre, 512px–1024px atlas; eski emitter'ı yeniden kullan",
+      "acceptance": "Hit-stop ve hasar senkronu, parçacık sayısı ve draw çağrıları artmaz.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 45,
+      "title": "Sezon ana sanat görselleri",
+      "image": "images/45-sezon-ana-gorselleri.webp",
+      "tags": [
+        "SEZON",
+        "KEYART"
+      ],
+      "priority": "A",
+      "intended_use": "Sezon seçim ve banner görseli",
+      "source_paths": [
+        "src/js/veri/49z_s1img.js",
+        "src/js/arayuz/73_front.js",
+        "assets/season"
+      ],
+      "preparation": "3 panoyu ayır; mevcut Sezon 1 ilk, diğerleri konsept; 1280/768px WebP",
+      "acceptance": "Mevcut logo/cinzel ve sezon kilitleri korunur, her açılışta üçü de yüklenmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 46,
+      "title": "Ana menü diyar fonları",
+      "image": "images/46-ana-menu-fonlari.webp",
+      "tags": [
+        "MENÜ",
+        "FON"
+      ],
+      "priority": "A",
+      "intended_use": "Menü statik fallback / diyar kartı",
+      "source_paths": [
+        "src/js/x/698_canli_menu.js",
+        "src/js/x/996_vitrin.js",
+        "src/js/arayuz/73_front.js"
+      ],
+      "preparation": "5 yatay fonu ayrı optimize; 960px 120–180KB kaliteye göre; preload yalnız seçili",
+      "acceptance": "Canlı 3B menüyü ezme, statik düşük kalite/reduced-motion fallback; kaydırma ve giriş hızlı.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 47,
+      "title": "Karakter oluşturma illüstrasyonları",
+      "image": "images/47-karakter-olusturma.webp",
+      "tags": [
+        "SINIF",
+        "GİRİŞ"
+      ],
+      "priority": "A",
+      "intended_use": "Karakter oluşturma sınıf sanat kartı",
+      "source_paths": [
+        "src/js/x/174_secim_resim.js",
+        "src/js/arayuz/73_front.js"
+      ],
+      "preparation": "2 portre, 512–768px, mobil ayrı crop; doğru sınıf ID",
+      "acceptance": "Şövalye/Cadı ve kilitli sınıflar aynı; seçim formu, erişim ve kayıt kontrolü değişmez.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 48,
+      "title": "Resimli yeni oyuncu rehberi",
+      "image": "images/48-resimli-yeni-oyuncu-rehberi.webp",
+      "tags": [
+        "REHBER",
+        "İLK DAKİKA"
+      ],
+      "priority": "A",
+      "intended_use": "Thyra'nın mevcut öğretici aşamaları",
+      "source_paths": [
+        "src/js/x/96_rehber.js",
+        "src/js/x/1070_sefer.js",
+        "src/js/x/755_yukleme_metni.js"
+      ],
+      "preparation": "6 kart 320–480px; gerçek öğretici adımlarına göre, tek kart yükle",
+      "acceptance": "Kontrol kilitleme/otomatik input yok; Türkçe/İngilizce ve dokunma test.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 49,
+      "title": "Yükleme hikâye illüstrasyonları",
+      "image": "images/49-yukleme-hikaye-illust.webp",
+      "tags": [
+        "YÜKLEME",
+        "LORE"
+      ],
+      "priority": "A",
+      "intended_use": "Kat geçişinde spoiler içermeyen hikâye illüstrasyonu",
+      "source_paths": [
+        "src/js/x/755_yukleme_metni.js",
+        "src/js/x/810_inis.js",
+        "src/js/x/754_akici_yukleme.js"
+      ],
+      "preparation": "6 ayrı 768px, 100–170KB yaklaşık; tek görsel, geçiş boyunca yükle, sonra bırak",
+      "acceptance": "Önceki tek istek, loading hazır gate, reduced-motion ve fade korunur; gecikme artmaz.",
+      "status": "concept reference; not runtime asset"
+    },
+    {
+      "id": 50,
+      "title": "Koleksiyon nadirlik çerçeveleri",
+      "image": "images/50-koleksiyon-nadirlik-cerceveleri.webp",
+      "tags": [
+        "UI",
+        "ÇERÇEVE"
+      ],
+      "priority": "A",
+      "intended_use": "Koleksiyon nadirlik çerçeveleri",
+      "source_paths": [
+        "src/js/x/529_ekipman_koleksiyonu.js",
+        "src/js/x/1090_evrak.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "5 çerçeveyi temiz alpha ile ayır; nine-slice kenarlar, 128–256px; siyah içi şeffaflaştır",
+      "acceptance": "Nadirlik sırası, kontrast ve dokunma erişilebilirliği aynı; görüntü UI üstüne taşmaz.",
+      "status": "concept reference; not runtime asset"
+    }
+  ]
+}

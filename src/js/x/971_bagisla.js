@@ -5,7 +5,7 @@
  Kayıt: P.bag971={t,n,c}. Ortak oyunda kapalı. Yeni ışık yok. Kapatma: ?c971=0 */
 const BAG971=(()=>{
  const off=/[?&]c971=0\b/.test(location.search),S={d:null,v:null,a:null,hz:null,y:null,yut:0,yz:null,ar:0,gec:0,izin:0,n:0,err:0},T=(a,b)=>T16(a,b);
- const on=()=>!off&&!NET.on;if(!off)PERSIST.push('bag971');
+ const on=()=>!off&&!NET.on;if(!PERSIST.includes('bag971'))PERSIST.push('bag971');
  const SOZ={king:['Tacım ağır. Al, ya da beni bırak.','The crown is heavy. Take it, or let me go.'],nun:['Su çekiliyor. Bir nefes daha isterim.','The water draws back. I ask for one more breath.'],kok:['Köküm hâlâ derinde. Sana borçlanır.','My root still runs deep. It will owe you.'],smith:['Örs soğudu. Çekicim senin için de iner.','The anvil is cold. My hammer can fall for you too.'],bishop:['Duam bitti. İçine senin adını koyayım mı?','My prayer is over. Shall I put your name in it?']};
  const uygun=e=>on()&&Z&&Z.kind==='dungeon'&&typeof realFloor==='function'&&realFloor(Z)&&!Z.sir714&&!Z.sirt972&&!Z.train&&!Z.prolog10&&e.boss&&BOSS[e.t]&&!e.summon&&!e.mapBoss&&!e.wboss&&!e.practice10&&!e.dummy10&&!P.bag971&&!P.dead&&!S.d&&!S.v;
  const tr=c=>'#'+(c||0x7ff0dc).toString(16).padStart(6,'0');
