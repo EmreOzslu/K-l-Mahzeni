@@ -50,3 +50,15 @@ Tetik ve yetki davranışı: [GitHub Actions iş akışı sözdizimi](https://do
 5. Derleme kontrolü artık kaynak JS, CSS ve şablonda kalan Git birleştirme
    işaretini dosya/satırla reddeder. Ham işaretleri saklamak yerine çöz;
    istemeden geçerli bir kuralı silme.
+
+### Paralel modül numarası: merkezî rezervasyon
+
+Yeni iş için önce güncel `main` ile görev dalını eşitle, sonra `python3 tools/plan.py sonek modul_adi` kullan.
+Komut bütün görünür kaynak ve rezervasyon numaralarını tarar, `ops/sonek-rezervasyonlari` dalındaki
+`reservations.json` kaydına normal fast-forward ile ekler. İki eşzamanlı işlem aynı üst commit'ten
+numara alırsa yalnız biri kabul edilir; diğer işlem güncel kaydı tekrar okur ve yeni numara alır.
+Kayıt ağ hatasında kapalı kalır; yanıt kaybolursa kendi kimliğini merkezden doğrular.
+Atanan numara görev dalı yazılamasa bile tekrar dağıtılmaz. Bu ops dalını silme veya main'e birleştirme.
+Eski betiği kullanan oturumlar merkezî rezervasyonu atlayabilir; herkes betiği güncellemeli.
+Birleşmeden önce `tools/hybrid_guard.py` ve kaynak/kanca kontrolleri de uygulanmaya devam eder.
+Yerel doğrulama: `python3 tools/tests/test_suffix_reservation.py`.
