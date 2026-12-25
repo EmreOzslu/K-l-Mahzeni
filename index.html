@@ -81437,6 +81437,7 @@ function birlesT674(){if(!Z||!Z.enemies||typeof sk17!=='function')return;const t
   birles674(r);if(performance.now()-t0>(P674.yeni>0?8:2.5))break;}
  if(P674.yeni>0)P674.yeni--;}
 if(!P674.off){
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{P674.tut=0;P674.gor.clear();});
  XTICK.push(()=>{try{birlesT674();}catch(e){P674.err=String(e);}});
  XTICK.push(()=>{if(!Z||!Z.enemies)return;const t=performance.now();
   try{if(P674.z!==Z){P674.z=Z;P674.gor.clear();P674.bekle=3;P674.yeni=90;P674.t=t+500;return;}
@@ -86912,8 +86913,13 @@ const AKICI754=(()=>{
  /* --- derlenen program bir daha silinmez: efekt bitip malzemesi atılınca three.js programı da siliyor, aynı efekt sonraki vuruşta oyunun ortasında
     sıfırdan derleniyordu. Program sabitlenir; hazır yazılmış gölgelendiricilerde (ShaderMaterial) kimlik kaynak metne bağlı olduğu için her metinden bir malzeme de tutulur. --- */
  let FZ=0;const BOS={seq:[],map:{}},BK=[],GORT=new Set();
- if(AK&&!/[?&]c754p=0\b/.test(location.search)){const PR=renderer.info.programs,tut=new Set(),d0=THREE.Material.prototype.dispose;S.sabit=0;
-  PR.push=function(p){if(FZ&&p&&p.getUniforms){const f=p.getUniforms;p.getUniforms=function(){return FZ?BOS:f.call(this);};BK.push(p);}if(p&&p.usedTimes===1&&PR.length<700){p.usedTimes++;S.sabit++;if(!S.on&&MODE==='play')S.gec=(S.gec||0)+1;}return Array.prototype.push.call(this,p);};
+ const PIN754=AK&&!/[?&]c754p=0\b/.test(location.search),QUEUE754=PIN754&&/[?&]shaderqueue=1\b/.test(location.search),tut=new Set();let PR754=null;
+ /* r147 rebuilds info.programs/properties on context restore; pin only the
+    current generation. Reinstalling on the same list would double-retain. */
+ function bindProgram754(){const PR=renderer.info.programs;if(!PIN754||!PR||PR754===PR)return PR;
+  PR754=PR;tut.clear();S.sabit=0;
+  PR.push=function(p){if(FZ&&p&&p.getUniforms){const f=p.getUniforms;p.getUniforms=function(){return FZ?BOS:f.call(this);};BK.push(p);}if(p&&p.usedTimes===1&&PR.length<700){p.usedTimes++;S.sabit++;if(!S.on&&MODE==='play')S.gec=(S.gec||0)+1;}return Array.prototype.push.call(this,p);};return PR;}
+ if(PIN754){bindProgram754();const d0=THREE.Material.prototype.dispose;
   THREE.Material.prototype.dispose=function(){if(this.isShaderMaterial&&tut.size<160){const k=this.vertexShader+'\u0000'+this.fragmentShader;if(!tut.has(k)&&renderer.properties.get(this).programs){tut.add(k);return;}}return d0.apply(this,arguments);};}
  /* --- gölgelendiriciler iki aşamada: three.js (r147) her programı kurar kurmaz değişken listesini sorar, sürücü de o derleme bitene dek oyunu durdurur;
     yüzlerce program böylece SIRAYLA derlenirdi. 1) hepsi başlatılır, liste sorulmaz: sürücü çekirdeklerde yan yana derler, kart akar.
@@ -86925,22 +86931,23 @@ const AKICI754=(()=>{
  function derleListe754(){const L=[],g=new Map();scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine)||cizilmez(o))return;let ek=0;const bit=1<<((o.isSkinnedMesh?4:0)+(o.isInstancedMesh?2:0)+(o.receiveShadow?1:0));for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||m.isShaderMaterial)continue;const old=g.get(m)||0;if(!(old&bit)){g.set(m,old|bit);ek=1;}}if(ek)L.push(o);});return {L,MT:g.keys()};}
  function yeniProg754(q,yeni){if(!q.programs)return false;for(const p of q.programs.values())if(yeni.has(p))return true;return false;}
  async function derle(canli){const {L,MT}=derleListe754();
-  const PR=renderer.info.programs,PP=renderer.properties,isik=lights17(),Y=[],n0=PR.length;let faz=1;
+  const PR=bindProgram754(),PP=renderer.properties,isik=lights17(),Y=[],n0=PR.length;let faz=1;
+  const canliGL=()=>canli()&&renderer.info.programs===PR&&!renderer.getContext().isContextLost();
   const tek=o=>{const c=o.children;if(!o.parent)return;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=isik.concat([o]);FZ=faz===1?1:0;try{renderer.compile(TS,camera);}catch(e){S.hata=String(e);}finally{FZ=0;TS.children=[];o.children=c;for(const p of BK)Y.push(p);BK.length=0;}};
-  const tur=async(a,b)=>{let i=0;while(i<L.length&&canli()){const t=simdi(),n=PR.length;do tek(L[i++]);while(i<L.length&&simdi()-t<8&&PR.length-n<8);yaz(a+(b-a)*i/L.length);await kare();}return i>=L.length;};
+  const tur=async(a,b)=>{let i=0;while(i<L.length&&canliGL()){const t=simdi(),n=PR.length;do tek(L[i++]);while(i<L.length&&simdi()-t<8&&PR.length-n<8);yaz(a+(b-a)*i/L.length);await kare();}return i>=L.length;};
   let tam=false,ts=simdi();
-  try{await tur(84,86);const t0=simdi(),bek=Y.slice();if(PSC)while(canli()&&bek.length&&simdi()-t0<20000){for(let i=bek.length;i--;)if(bitti(bek[i]))bek.splice(i,1);yaz(86+3*(1-bek.length/Math.max(1,Y.length)));await kare();}
-  }finally{faz=2;const yeni=new Set(Y),kir=[];for(const m of MT){const q=PP.get(m);if(yeniProg754(q,yeni)){q.currentProgram=undefined;kir.push(m);}}
-   try{if(canli())tam=await tur(89,91);}finally{for(const m of kir)if(!PP.get(m).currentProgram)m.needsUpdate=true;S.derle={yeni:PR.length-n0,ms:Math.round(simdi()-ts),tam};}}}
- const PSC=(()=>{try{return renderer.getContext().getExtension('KHR_parallel_shader_compile');}catch(e){return null;}})(),bitti=p=>!p.program||renderer.getContext().getProgramParameter(p.program,PSC.COMPLETION_STATUS_KHR);
+  try{await tur(84,86);const t0=simdi(),bek=Y.slice();if(PSC)while(canliGL()&&bek.length&&simdi()-t0<20000){for(let i=bek.length;i--;)if(bitti(bek[i]))bek.splice(i,1);yaz(86+3*(1-bek.length/Math.max(1,Y.length)));await kare();}
+  }finally{faz=2;const yeni=new Set(Y),kir=[];if(renderer.info.programs===PR)for(const m of MT){const q=PP.get(m);if(yeniProg754(q,yeni)){q.currentProgram=undefined;kir.push(m);}}
+   try{if(canliGL())tam=await tur(89,91);}finally{if(renderer.info.programs===PR)for(const m of kir)if(!PP.get(m).currentProgram)m.needsUpdate=true;S.derle={yeni:PR.length-n0,ms:Math.round(simdi()-ts),tam};}}}
+ const shaderExt754=()=>{try{return renderer.getContext().getExtension('KHR_parallel_shader_compile');}catch(e){return null;}};let PSC=shaderExt754();const bitti=p=>!p.program||!PSC||renderer.getContext().getProgramParameter(p.program,PSC.COMPLETION_STATUS_KHR);
  /* --- oyun sırasında ilk kez beliren efekt türü: derlemesi arka planda başlar, bitene kadar o malzeme çizilmez (birkaç kare); eskiden oyun o derlemeyi beklerdi --- */
  const YENI=new Set(),BEKM=[];
  const imza=(o,m)=>m.type+(m.isShaderMaterial?m.fragmentShader.length+'.'+m.vertexShader.length+'.'+m.fragmentShader.slice(0,120)+m.fragmentShader.slice(-90)+(m.defines?JSON.stringify(m.defines):''):'')+[m.transparent,m.side,!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.alphaMap,!!m.roughnessMap,!!m.envMap,m.vertexColors,m.fog,m.flatShading,m.blending===0,m.alphaTest>0,m.toneMapped,!!o.isInstancedMesh,!!o.instanceColor,!!o.receiveShadow,o.type,m.onBeforeCompile.length?m.customProgramCacheKey().length:0];
- function turleriYaz(){scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))GORT.add(imza(o,m));});}
+ function turleriYaz(){if(!QUEUE754)return;scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))GORT.add(imza(o,m));});}
  /* kare başına en çok BİR yeni program başlar: aynı anda beliren efektler karelere yayılır; sırasını bekleyen malzeme çizilmez */
  const KUY=[],BKI=new Map(),birak=(m,a)=>{m.visible=true;const n=(BKI.get(a)||1)-1;if(n>0)BKI.set(a,n);else BKI.delete(a);};
  function sahnede(o){while(o.parent)o=o.parent;return o===scene;}
- function gecTik(){const PP=renderer.properties;
+ function gecTik(){const PR=bindProgram754(),PP=renderer.properties;if(!PR||renderer.getContext().isContextLost())return;
   if(YENI.size){const L=[...YENI];YENI.clear();const taranan=new Set();if(!S.on&&MODE==='play'&&PSC)for(const k of L){if(!sahnede(k))continue;
     k.traverse(o=>{if(taranan.has(o))return;taranan.add(o);const m=o.material;if(!m||Array.isArray(m)||o.isSkinnedMesh||m.visible===false||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;const a=imza(o,m);if(GORT.has(a)&&!BKI.has(a))return;
      GORT.add(a);if(PP.get(m).currentProgram)return;m.visible=false;BKI.set(a,(BKI.get(a)||0)+1);KUY.push({o,m,a});});}}
@@ -86951,8 +86958,13 @@ const AKICI754=(()=>{
    if(ps.length){BEKM.push({m,a,ps,t:simdi()});m.visible=false;S.arka=(S.arka||0)+1;}else birak(m,a);}
   for(let i=BEKM.length;i--;){const g=BEKM[i];if(simdi()-g.t<3000&&!g.ps.every(bitti))continue;BEKM.splice(i,1);const q=PP.get(g.m),p=q.currentProgram;
    if(p&&q.uniforms)q.uniformsList=p.getUniforms().seq.filter(u=>u.id in q.uniforms);birak(g.m,g.a);}}
- if(AK&&!/[?&]c754p=0\b/.test(location.search)){
-  if(PSC){const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.size<400)YENI.add(o);return a0.apply(this,arguments);};
+ if(PIN754){
+  const bosalt=()=>{FZ=0;BK.length=0;YENI.clear();for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);BKI.clear();GORT.clear();};
+  renderer.domElement.addEventListener('webglcontextlost',bosalt);
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{bosalt();bindProgram754();PSC=shaderExt754();S.sicak=new WeakMap();S.gor=new WeakSet();kuyTemiz754();});
+  /* Keep first-frame effects fully visible by default. The optional queue
+     is a QA-only path until real-device timing/telegraphs have been checked. */
+  if(QUEUE754&&PSC){const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(PSC&&o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.size<400)YENI.add(o);return a0.apply(this,arguments);};
    const _r=render;render=function(){if(YENI.size||KUY.length||BEKM.length)try{gecTik();}catch(e){YENI.clear();for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);S.hata=String(e);}return _r.apply(this,arguments);};}}
  /* --- ekran kartı gerçekten bitirdi mi --- */
  async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync||gl.isContextLost?.())return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);if(!f)return;const t0=simdi();
