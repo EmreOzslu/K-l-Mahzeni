@@ -39,6 +39,7 @@ with sync_playwright() as p:
     ev("document.querySelector('#sn1140 [data-sp=otuz]').click();1");pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'&&!document.querySelector('#bNew').disabled&&!!document.querySelector('#bOtuz1140')",timeout=120000)
     ESKI=pg.evaluate("()=>window.__ev('localStorage.getItem(slotKey(%d))')"%YUVA)
     ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};1");pg.evaluate("()=>document.querySelector('#bOtuz1140').click()");r=pg.evaluate("()=>[document.querySelector('#sn-c1140')?.textContent,document.querySelector('#createO').className]");ok('başlangıç ekranında otuz yıl sonra',bool(r[0]) and 'Yıl 60' in r[0] and 'hide' not in r[1],r)
+    pg.wait_for_function("()=>!document.querySelector('#createO').classList.contains('gwait')",timeout=60000)  # 68_guard: yeni açılan ekran ilk anda tıklama almaz
     pg.evaluate("()=>{const n=document.querySelector('#cName');n.value='Torun';n.dispatchEvent(new Event('input'));document.querySelector('#cGo').click();}")
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'&&P.name==='Torun'\")",timeout=240000);ev("P.prolog10=1;KAM1087.S.bek=false;FGOV.grace=Infinity;1")
     pg.wait_for_function("()=>__ev('!!(P.k1140&&P.k1140.m)&&!!OTUZ1140.S.L.length')",timeout=120000);ev("window.R0=window.R0||render;render=()=>{};1")
