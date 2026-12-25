@@ -64,7 +64,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 
 | Olay | Dinleyiciler (öncelik sırasıyla) |
 |---|---|
-| `bolge` | ara940 (0, 940_ara_kat) → ck1078 (0, 1078a_cekirdek) → kal1078 (0, 1078c_kale) → ses1078 (0, 1078k_icses) |
+| `bolge` | ortu1091 (50, 1091a_ortu) → ara940 (0, 940_ara_kat) → ck1078 (0, 1078a_cekirdek) → kal1078 (0, 1078c_kale) → ses1078 (0, 1078k_icses) |
 | `bolgeOnce` | ara940 (0, 940_ara_kat) → okunur67 (-100, 67_okunur) |
 | `cost` | rahip711 (20, 711_kan_rahibi) → n705c (2, 705_nisan) → yolk20 (0, 99zzzzzz_yolk20) |
 | `dibe` | dip839 (0, 839_dipteki) |
