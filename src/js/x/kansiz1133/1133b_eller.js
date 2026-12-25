@@ -83,13 +83,15 @@ const EL1133=(()=>{
   /* bağlıyken kimse senden ya da yanındakinden yara almaz */
   ON.add('preHit',(e,s,C)=>{if(calisir()&&!e.ba33){C.m=1e-9;C.add=0;C.crit=0;C.nocrit=1;}},-999,'kansiz1133');
   ON.add('hit',(e,s,d)=>{if(calisir()&&!e.dead&&!e.ba33){e.hp=Math.min(e.max,e.hp+d);if(e.s1133)e.aggro=false;}},999,'kansiz1133');
-  ON.add('hurt',(d,src)=>{if(src&&src.s1133)return 0;if(!calisir())return;if(S.D&&S.D.e===src){S.D.vr=.8;S.D.p=0;}return Math.max(d,ST.maxHp*(src&&src.boss?.07:.05));},30,'kansiz1133');
+  ON.add('hurt',(d,src)=>{if(!A.on())return;if(src&&src.s1133)return 0;if(!calisir())return;if(S.D&&S.D.e===src){S.D.vr=.8;S.D.p=0;}return Math.max(d,ST.maxHp*(src&&src.boss?.07:.05));},30,'kansiz1133');
   ON.add('kill',e=>{if(!e||e.ba33)return;const r=rec();if(!r||e.summon)return;const f=A.aile(e);if(A.bagli()&&zemin())r.ka++;else if(!e.boss&&Z&&Z.kind==='dungeon'&&A.boz(f)){for(const o of Z.enemies)if(o.s1133&&A.aile(o)===f){o.s1133=0;o.tm.al=0;}banner(T('Ahit bozuldu','Pact broken'),t2(F[f].n));}},4,'kansiz1133');
   ON.add('bolge',(z,o)=>{S.D=null;S.pz=null;S.h=null;S.soz=null;for(const t of S.tas)t.m.parent&&t.m.parent.remove(t.m);S.tas.length=0;S.mal.length=0;if(S.sin){S.sin=0;calcStats();}const r=rec();S.kf=0;if(!r||!A.on()||!z||z.kind!=='dungeon'||!realFloor(z))return;
    if(r.on&&o&&o.kind==='dungeon'&&realFloor(o)&&kat(z)===kat(o)+1&&A.gecti(kat(o))){if(P.lvl<kat(z)+4)gainXp(Math.round(xpNeed(P.lvl)*.45));msg(T(`Kansız ${r.kat}. kat.`,`Floor ${r.kat}, no blood.`));}
    if(z.lordArena)return;const g=A.vade(kat(z));for(const f of g)banner(T('Sözünü tutmadın','You broke your word'),T(`${t2(F[f].n)} izini sürüyor.`,`${t2(F[f].n)} are on your trail.`));S.kf=r.on?1:0;},2,'kansiz1133');
   XSTAT.push(add=>{const r=P&&rec();if(!r||!r.on||!A.on())return;if(S.sin)add('move',-42);if(r.bd)add('lifeP',-6*r.bd);});
-  XTICK.push(dt=>{if(!P||MODE!=='play'||S.err)return;dt=Math.min(dt,.1);try{const r=rec();if(!r){if(S.tk)tuslar();return;}for(let i=0;i<5;i++)if(S.cd[i]>0)S.cd[i]-=dt;
+  XTICK.push(dt=>{if(!P||MODE!=='play'||S.err)return;dt=Math.min(dt,.1);try{const r=rec();if(!r){if(S.tk)tuslar();if(S.la&&!S.la.hidden)S.la.hidden=true;
+    if(!A.on()&&!S.paused){S.paused=true;for(const L of [S.tas,S.mal])for(const o of L){o.v1133=o.m.visible;o.m.visible=false;}}return;}
+    if(S.paused){S.paused=false;for(const L of [S.tas,S.mal])for(const o of L)if(o.v1133!==undefined){o.m.visible=o.v1133;delete o.v1133;}}for(let i=0;i<5;i++)if(S.cd[i]>0)S.cd[i]-=dt;
     for(let i=S.tas.length-1;i>=0;i--){const o=S.tas[i];if(o.z!==Z){S.tas.splice(i,1);continue;}o.t+=dt/o.d;const k=Math.min(1,o.t);o.m.position.set(o.x0+(o.x-o.x0)*k,1.2*(1-k)+Math.sin(k*Math.PI)*1.1+.06,o.z0+(o.q-o.z0)*k);o.m.rotation.x+=dt*14;if(k>=1){if(!o.y){o.y=1;dustu(o);}if(o.t>6){Z.group.remove(o.m);S.tas.splice(i,1);}}}
     if(!zemin()||!A.on()){tuslar();if(S.la)S.la.hidden=true;return;}algi(dt);const c=calisir();tuslar();if(!c){if(S.la)S.la.hidden=true;return;}if(S.kf&&Z.enemies.length){S.kf=0;malKoy(Z);}
     malTik();let b=null;for(const e of Z.enemies)if(e.boss&&canli(e)&&!e.summon&&(!b||uz(e)<uz(b)))b=e;if(b&&uz(b)<26)dinle(b,dt);yazi(dt);
