@@ -965,3 +965,6 @@
 | `x/1096a_motor.js` | 1096a · Kuyu Başı: Han'ın kart oyunu (öneri 73). Burada yalnız kural var; ekran 1096c, portreler 1096b. | 11 |
 | `x/1096b_portre.js` | 1096b · Kart yüzleri. Yaratık oyundaki gerçek modeliyle kurulur, küçük bir hedefe bir kez çizilir ve bellekte tuval olarak kalır; model hemen sökülür. | 6 |
 | `x/1096c_masa.js` | 1096c · Kuyu Başı masası: Taverna'daki "Kuyu Başı" sekmesi ve oynayan sakinlerin konuşma kartındaki "Bir el oynayalım" düğmesi buraya açılır. | 19 |
+| `x/1097a_ag.js` | 1097a · İlişki ağı (öneri 38): kalenin yetişkinleri arasında dostluk, aşk, borç ve kin. Burada yalnız hesap var; kalede görünen yüzü 1097b, penceresi 1097c. | 10 |
+| `x/1097b_yer.js` | 1097b · İlişkiler kalede: evliler aynı eve taşınır ve akşamı birlikte geçirir, iflas eden çadırlara iner, dul kalan akşam anma yerinde durur. | 9 |
+| `x/1097c_pencere.js` | 1097c · "Kim kiminle" penceresi: ortada bir sakin, çevresinde oyuncunun bildiği bağları. Bilinmeyen bağ yazılmaz, yalnız sayısı sezdirilir. | 9 |
