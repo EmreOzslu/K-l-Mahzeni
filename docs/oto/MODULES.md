@@ -1031,3 +1031,6 @@
 | `x/1135b_sahne.js` | 1135b · Sahne: kuru tarla, delik, üç ayaklı kule, altı kollu çark, ateş, karakol, değirmen. Bir kez boyanır; yalnız çark ve ip döner. | 18 |
 | `x/1135c_bolum.js` | 1135c · Beş bölüm. Her bölüm sıralı adımlar: {k başlangıç, t(a,dt) biter mi, h ekran satırı}. Yanlış yapınca ölünmez; zincir atlar, asker gelir, ip kayar ve bölüm uzar. | 24 |
 | `x/1135d_tas.js` | 1135d · Kalede: Hollis'in konuşma kartında "Sondaj günü" ve anlatı bitince kuyu yanında altıncı tas. | 4 |
+| `x/1136a_defter.js` | 1136a · Gerçek son (öneri 48): hikâye kapanır, kayıt mühürlenir, yeni oyun aynı kalenin otuz yıl sonrasında başlar. | 13 |
+| `x/1136b_songun.js` | 1136b · Son gün: veda sözleri, kuyu başındaki son taş, dört akıbetin sahnesi, defterin son sayfası ve mühür. | 10 |
+| `x/1136c_otuz.js` | 1136c · Otuz yıl sonra: mirasla açılan yeni oyun. Eski kahramanın heykeli, yadigâr silahı, seçiminin kuyu başındaki izi ve kalenin onu hatırlayışı. | 14 |
