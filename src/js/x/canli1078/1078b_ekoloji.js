@@ -34,9 +34,9 @@ const EKO1078=(()=>{
    else if(v>.55&&r.yok[id]){delete r.yok[id];C.yaz(`${f}. katlara ${AD[k][0].toLocaleLowerCase('tr')} geri döndü.`,`The ${AD[k][1].toLowerCase()} have returned to floors ${f}.`,'kuyu');}}
   /* ağızdan taşma: üst katman tıka basa doluysa gece kaleye çıkarlar */
   const u=B[0],ks=C.yasa('kapak');if(u[0]+u[2]>3.0&&!ks&&!(r.tas>g)){r.tas=g+9;const z=2+Math.floor(x()*3);r.amb=kl((r.amb||0)-z*2,0,100);r.ofk=kl((r.ofk||0)+6,0,100);u[0]*=.72;u[2]*=.72;C.yaz(`Gece kuyunun ağzından çıktılar. ${z} ambar talan edildi, sabah kapağın iç yüzünde tırnak izi vardı.`,`They came out of the well at night. ${z} stores were raided, and by morning there were claw marks inside the lid.`,'kuyu',2);}}
- C.gun('ekoloji',10,adim);
+ C.dgun('ekoloji',10,adim);
  /* ---------- kat ---------- */
- const uygun=z=>C.on()&&C.gercek(z)&&!z.boss&&!z.hand557;
+ const uygun=z=>C.dy()&&C.gercek(z)&&!z.boss&&!z.hand557;
  /* havuz: aynı türler, nüfusa göre ağırlıklı tekrar */
  function havuz(z,L){if(!uygun(z)||!L||L.length<3)return undefined;const b=rec().b[C.band(z.floor)],R=[];for(const t of L){const n=Math.max(1,Math.round(b[takim(t)]*3));for(let i=0;i<n;i++)R.push(t);}return R;}
  const sirad=e=>!!e&&!e.dead&&tempoMob11(e)&&!e.guard&&!e.summon&&!e.k716&&!e.neutral&&!e.ally&&!e.mapBoss&&!e.champ&&!e.ev&&!e.breach&&!e.kal766&&!e.hab766;
@@ -58,7 +58,7 @@ const EKO1078=(()=>{
   S.n0=Math.max(14,z.enemies.length);
   /* ilk girişte katın hâli tek satır */
   if(r.soz!==C.band(f)){r.soz=C.band(f);const e=k<.8?T('Bu katlar seyrelmiş. Buradan geçen çok olmuş, belki sensin.','These floors have thinned. Many have passed through, perhaps all of them you.'):k>1.17?T('Bu katlar tıklım tıklım. Aşağıda onları iten bir şey var.','These floors are packed. Something below is pushing them up.'):b[1]>1.45?T('Avcılar çoğalmış. Sürünün başı bu katlarda.','The hunters have multiplied. The head of the pack walks these floors.'):b[2]>1.5?T('Leşçiller şişmanlamış. Onları sen besledin.','The scavengers have grown fat. You fed them.'):'';if(e)after(4.5,()=>{if(Z===z&&!P.dead)msg(`<i style="color:#b8a890">${e}</i>`);});}}
- function oldu(e){if(!C.on()||!C.gercek(Z)||e.owner||e.summon||e.ally||e.pvp||e.boss||e.dummy||e.dummy10)return;const r=rec(),i=C.band(Z.floor),k=takim(e.t),v=.34/S.n0;
+ function oldu(e){if(!C.dy()||!C.gercek(Z)||e.owner||e.summon||e.ally||e.pvp||e.boss||e.dummy||e.dummy10)return;const r=rec(),i=C.band(Z.floor),k=takim(e.t),v=.34/S.n0;
   r.b[i][k]=kl(r.b[i][k]-v*(e.alfa1078?14:1),.05,2.2);r.les[i]=Math.min(.6,(r.les[i]||0)+v*.5);
   const et=ET[String(e.t||'').replace(/^v_/,'')];if(et)r.amb=kl((r.amb||0)+et*.12,0,100);
   if(e.alfa1078){r.alf=r.alf||{};r.alf[i]=r.g+6;C.yaz(`${Z.floor}. katta alfayı indirdin. Sürüsü dağıldı.`,`You brought down the alpha on floor ${Z.floor}. Its pack has scattered.`,'kuyu');msg(`<b style="color:#d4ba8a">${T('Alfa düştü','The alpha falls')}</b> · ${T('bu katmanda avcı nüfusu kırıldı','the hunters of these floors are broken')}`);dropMat('ruh',2,e.x,e.z);}}

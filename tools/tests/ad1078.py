@@ -48,7 +48,7 @@ const d=r.rak[0];r.ili[d.i]=4;d.p='in';d.k=33;P.hp=1;Z.enemies.forEach(e=>e.aggr
     t.ok(r.get('var') and r['n'] >= 2 and r['al'] and r['acik'] is False, f'ölü inişçinin başında seçim {r}')
     t.ok(r.get('dost') == [False, True], f"dost inişçi ölümden çekiyor {r.get('dost')}")
     r = await J(t, HAZIR + """const r=C.rec(),o={};TOR1078.rec();r.tor[0].n=80;r.tor[0].s={fire:80};r.tor[0].uz=5;for(let i=0;i<14&&!r.tor[0].k;i++)C.tik();o.k=r.tor[0].k;o.gor=0;o.kor=0;for(const f of [31,32,33,34]){await git(f);o.gor=Math.max(o.gor,TOR1078.S.L.length);const it=yak('kork1078');if(it){o.kor++;const b=JSON.stringify(r.tor[0]);it.act();o.kir=b!==JSON.stringify(r.tor[0]);}}
-TAR1078.rec();r.yal=3;o.yal=0;for(const f of [35-1,36,37,38,39,41,42,43]){await git(f);const e=Z.enemies.find(e=>e.dir1078===1);if(e){o.yal++;killEnemy(e);break;}}return o""")
+SET.k1100=false;/* kat sırası ayrı sınanır: kat_sirasi950 */TAR1078.rec();r.yal=3;o.yal=0;for(const f of [35-1,36,37,38,39,41,42,43]){await git(f);const e=Z.enemies.find(e=>e.dir1078===1);if(e){o.yal++;killEnemy(e);break;}}return o""")
     t.ok(r['k'] == 'fire' and r['gor'] > 0, f'ateşle öldürünce ateş töresi doğuyor, bedenlerde görünüyor {r}')
     t.ok(r['yal'] > 0, 'Yalancı Dirilen katta çıkıyor')
     r = await J(t, HAZIR + "const g=C.rec().g;await git(29);const a=C.rec().g;await git(29);const b=C.rec().g;return [a-g,b-a,Object.keys(C.S.err)]")
@@ -106,6 +106,6 @@ if __name__ == '__main__':
         with ThreadPoolExecutor(3) as h: sys.exit(1 if any(list(h.map(tek, B))) else 0)
     bad = []
     for k in sys.argv[1:] or ['sim', 'ses']:
-        f, kw = B[k]; kw = dict({'q': '?lang=tr'}, **kw); print('·', k)
+        f, kw = B[k]; kw = dict({'q': '?lang=tr'}, **kw); kw['q'] += '&c1078=1&c1105=1'; print('·', k)
         bad += kos(f, cik=False, raf=60, **kw)
     sys.exit(1 if bad else 0)

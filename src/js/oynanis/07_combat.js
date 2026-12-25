@@ -128,7 +128,20 @@ function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW
   if(e.shieldT>0){e.shieldT-=dt;if(!e.shieldM){e.shieldM=new THREE.Mesh(FXG.sph,fadeMat(0xffe080,.25));e.shieldM.scale.setScalar(1.1*(e.d.sc||1));e.shieldM.position.y=.9*(e.d.sc||1);e.rig.root.add(e.shieldM);}e.shieldM.visible=true;}else if(e.shieldM)e.shieldM.visible=false;
  }}finally{unswap();}
 }
-function pickTarget(e,d){let t=P,td=d;for(const a of Z.allies){if(a.kind==='trap')continue;const ad=dist(a.x,a.z,e.x,e.z);if(ad<td-1.2&&ad<6){t=a;td=ad;}}return[t,td];}
+function pickTarget(e,d){
+ if(!Z.allies.length)return[P,d];
+ let t=P,td=d,range=Math.min(6,td-1.2);
+ if(range<=0)return[t,td];
+ const x=e.x,z=e.z;
+ for(const a of Z.allies){
+  if(a.kind==='trap')continue;
+  // A single axis beyond both legacy acceptance radii proves this ally cannot win.
+  if(Math.abs(a.x-x)>range||Math.abs(a.z-z)>range)continue;
+  const ad=dist(a.x,a.z,x,z);
+  if(ad<td-1.2&&ad<6){t=a;td=ad;range=Math.min(6,td-1.2);if(range<=0)break;}
+ }
+ return[t,td];
+}
 function hitTarget(e,t,dmg,el){if(t===P)enemyHitPlayer(e,dmg,el,'attack');else{t.hp-=dmg*(t.kind==='totem'?0:1);if(t.rig)t.rig.root.children[0]&&0;sparks(t.x,1,t.z,[[.9,.8,.7]],4,2,.3,.08);}}
 function basicAI(e,dt,d,dx,dz,slow){let[tg,td]=pickTarget(e,d);const tx=tg.x-e.x,tz=tg.z-e.z;const reach=e.d.reach*(e.d.sc||1)*(e.rar===2?1.1:1)+.3;let spd=0;const ai=e.d.ai;const hz=e.aff.includes('hiz')?1.35:1;
  if(e.act){e.actT+=dt*hz;if(e.onAct)e.onAct(dt,e.actT);
@@ -244,7 +257,7 @@ function ailTick(e,dt){const A=e.ail;
 }
 const LEECH07={t:0,u:0};
 function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||{};if(e.shieldT>0){if(!surface265.blocked(e,s,o,FOLEY281.block(s,o)))sparks(e.x,1,e.z,[[1,.9,.5]],4,2,.3,.08);return 0;}
- mult=mult||1;const p={};let crit=chance(s.crit/100)||!!P.buff.olum;let more=1;const A=e.ail;
+ mult=mult||1;const p={};let crit=typeof ON==='undefined'?(chance(s.crit/100)||!!P.buff.olum):ON.critRoll(s);let more=1;const A=e.ail;
  if(A.shock>0)more*=1.2;if(A.curse>0)more*=1.25;if(A.vuln>0)more*=1.2*(1+ST.vsVuln/100);if(A.stunned>0)more*=1.3*(1+ST.vsStun/100);if(A.frozen>0)more*=1+ST.vsFrozen/100;if(A.ign>0)more*=1+ST.vsIgnited/100;
  let tot=0,top='phys',tv=0;for(const el of ELS){const v0=s.pk[el]*mult;if(!v0){p[el]=0;continue;}let v=v0*(1-clamp(e.res[el],-100,90)/100)*more;if(crit)v*=ST.critM;p[el]=v;tot+=v;if(v>tv){tv=v;top=el;}}
  tot=Math.max(1,Math.round(tot*R(.93,1.07)));e.hp-=tot;if(NET.on&&!NET.host&&e.nid!=null)sendP(NET.peers[0],{k:'dm',z:zoneKey(),n:e.nid,v:tot});e.flash=.11;e.hurt=Math.min(1,e.hurt+.5);aggro(e);if(e.bar)e.bar.visible=true;

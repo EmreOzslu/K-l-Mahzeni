@@ -4,7 +4,7 @@
  Kayıt: P.guc970={k:blok, g:görülen, b:kırılan} (bit maskesi), yeni blokta sıfırlanır. Ortak oyunda kapalı. Çizim: kalp 1, pençe 1, damar 1; patronda sağlam kalp başına 1. Yeni ışık yok. Kapatma: ?c970=0 */
 const GUC970=(()=>{
  const off=/[?&]c970=0\b/.test(location.search),S={z:null,k:null,bs:null,ar:0,L:[],n:0,err:0},T=(a,b)=>T16(a,b);
- const on=()=>!off&&!NET.on;if(!off)PERSIST.push('guc970');
+ const on=()=>!off&&!NET.on;if(!PERSIST.includes('guc970'))PERSIST.push('guc970');
  const G=[{n:()=>T('Mühür Kalkanı','Seal Shield'),y:()=>T('kalkansız gelir','comes without its shield'),c:[.25,.95,1]},{n:()=>T('Yer Yaran','Groundbreaker'),y:()=>T('zemini yaramaz','cannot split the ground'),c:[1,.50,.12]},{n:()=>T('Son Öfke','Last Fury'),y:()=>T('sonunda çıldırmaz','never goes berserk'),c:[1,.13,.20]}];
  const hex=i=>new THREE.Color(...G[i].c).getHex(),css=i=>'#'+new THREE.Color(...G[i].c).getHexString();
  const ff=z=>z.ff||z.floor||0,gercek=z=>!!z&&z.kind==='dungeon'&&typeof realFloor==='function'&&realFloor(z)&&!z.train&&!z.prolog10&&!z.pvp;

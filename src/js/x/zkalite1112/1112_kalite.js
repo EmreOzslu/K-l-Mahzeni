@@ -78,7 +78,7 @@ const KALITE1112=(()=>{
   for(let n=2;n>0;n--){const t=SIRA[n],ust=n>SIRA.indexOf(ql);if(c+g*KAT[t]*W[ust?0:t==='high'?4:7]<=B*(ust?.88:1))return t;}return 'low';}
  function kademeYaz(){if(KARE03.oto||SET.q!=='auto'||TV10||renderSafe03)return;D.b=D.b||{};D.s=D.s||{};
   for(const t of[30,60]){let k=kademe(QL,S.olcI,S.m,S.c,butce(t)),n=SIRA.indexOf(k);const q=SIRA.indexOf(QL),u=D.b[t];
-   if(D.tavan==='mid')n=Math.min(n,1);if(MOBILE&&+navigator.deviceMemory<=4)n=Math.min(n,1);if(u!=null)n=Math.min(n,u);
+   if(D.tavan==='mid')n=Math.min(n,1);if(MOBILE&&+navigator.deviceMemory<=4)n=Math.min(n,1);if(u!=null)n=Math.min(n,u);n=Math.max(n,KARE03.alt|0);
    if(n<q){if((D.s[t]=(D.s[t]|0)+1)<2)continue;D.b[t]=n;}else D.s[t]=0;/* tek kötü ölçüm kademe düşürmez */
    D.t[t]=SIRA[n];}yaz();}
  function yaz(){if(KARE03.oto)return;D.r=D.r||{};if(S.m>0||S.sag>=40)D.r[hedef()]=S.i;/* yalnız ölçülmüş basamak öğrenilir */try{localStorage.setItem('km_kare1112',JSON.stringify(D));}catch(e){}}
@@ -128,7 +128,7 @@ const KALITE1112=(()=>{
   const once=S.i,lv=etki(S);if(karar(S,O)){uygula();if(S.i!==once||etki(S)!==lv){gpuSil();S.qAt=-1;}}
   /* öğren: 20 sn düzgün akınca basamağı sakla; bir dakika boyunca en altlarda kalan kademe sonraki açılışta bir iner */
   if(a<h*1.05){if(++S.sag===40)yaz();}else S.sag=0;
-  if(!KARE03.oto&&MODE==='play'&&S.i>=8&&SET.q==='auto'){if(++S.dusuk===120){const n=Math.max(0,SIRA.indexOf(QL)-1),t=hedef();D.b=D.b||{};D.b[t]=Math.min(D.b[t]??2,n);D.t[t]=SIRA[n];yaz();}}else if(S.i<6)S.dusuk=0;
+  if(!KARE03.oto&&MODE==='play'&&S.i>=8&&SET.q==='auto'){if(++S.dusuk===120){const n=Math.max(KARE03.alt|0,SIRA.indexOf(QL)-1),t=hedef();D.b=D.b||{};D.b[t]=Math.min(D.b[t]??2,n);D.t[t]=SIRA[n];yaz();}}else if(S.i<6)S.dusuk=0;
  }
  /* --- eski yöneticiler emekli --- */
  FGOV.sahip=1;TH10.ref=Infinity;for(const k of['bat','bat14'])SET[k]=false;

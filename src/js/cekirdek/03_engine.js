@@ -32,16 +32,20 @@ const KARE03=(()=>{
   if(tel)return /Adreno[^0-9]*(7[3-9]\d|8\d\d)|Immortalis|Mali-G(71[05]|72\d|9\d\d)|Xclipse 9[2-9]\d/i.test(g)?{60:'mid',30:'high'}:{60:'mid',30:'mid'};
   return /RTX|GTX (9[678]|1[0-9])|Radeon RX|Radeon Pro|Radeon.*(5[67]|6[6-9]|7[6-9]|90)\d\d|Apple M\d|Intel.*Arc.*[AB]\d\d\d/i.test(g)?{60:'high',30:'high'}:{60:'mid',30:'mid'};};
  const kartAdi=()=>{try{const c=document.createElement('canvas').getContext('webgl'),x=c.getExtension('WEBGL_debug_renderer_info'),n=String(c.getParameter(x?x.UNMASKED_RENDERER_WEBGL:c.RENDERER)||'');const l=c.getExtension('WEBGL_lose_context');if(l)l.loseContext();return n;}catch(e){return '';}};
+ /* Taban: LOW'da mahzenin vitraylı cephesi, uçurumu ve ateşi hiç kurulmaz. Otomatik karar oraya inemez; zorlanan cihazda çözünürlük ve efekt iner.
+    Yalnız 2 GB ve altı Android eskisi gibi LOW açılır. Elle seçilen "düşük" etkilenmez. */
+ const alt=/Android/i.test(navigator.userAgent)&&navigator.deviceMemory>0&&navigator.deviceMemory<=2?0:1;
  let karar=null;
  if(!oto){
   if(!d.t){d={kart:kartAdi(),t:null,b:{},tavan:null};d.t=tahmin(d.kart);}
   /* en üst kademede telefon belleği yetmeyip sayfa çökerse izi kalır: o cihazda bir daha denenmez */
   try{if(localStorage.getItem('km_kare_dene')){d.tavan='mid';localStorage.removeItem('km_kare_dene');}}catch(e){}
+  if(alt)for(const k of [30,60]){if(d.t[k]==='low')d.t[k]='mid';if(d.b&&d.b[k]===0)d.b[k]=1;}
   if(d.tavan==='mid')for(const k of [30,60])if(d.t[k]==='high')d.t[k]='mid';
   karar=d.t[SET.fps];if(!['low','mid','high'].includes(karar))karar=null;
   try{localStorage.setItem('km_kare1112',JSON.stringify(d));if(tel&&karar==='high')localStorage.setItem('km_kare_dene','1');}catch(e){}
  }
- return{oto,tel,d,karar,tahmin};
+ return{oto,tel,d,karar,tahmin,alt};
 })();
 function qualityBoot489(q,android,tv,mem,karar){
  if(q!=='auto')return q;
@@ -289,6 +293,18 @@ function updateLights(dt,T){
  for(let i=DL.length-1;i>=0;i--){DL[i].t-=dt;if(DL[i].t<=0)DL.splice(i,1);}
  rankLights277(dt,T);
 }
+// Static pool colors are often identical across consecutive frames. Only skip a
+// native setHex when the actual RGB, color-space mode and conversion still match.
+const LIGHT_COLORS277=[];
+function lightColor277(l,hex,i){
+ const c=l.color;
+ if(typeof THREE==='undefined'||typeof hex!=='number'||c.constructor!==THREE.Color){c.setHex(hex);return;}
+ const cm=THREE.ColorManagement,mode=cm?.legacyMode,fn=THREE.Color.prototype.setHex,cv=cm?.toWorkingColorSpace;
+ if(c.setHex!==fn){c.setHex(hex);return;}
+ let v=LIGHT_COLORS277[i];
+ if(v&&v.c===c&&v.h===hex&&v.mode===mode&&v.fn===fn&&v.cv===cv&&Object.is(c.r,v.r)&&Object.is(c.g,v.g)&&Object.is(c.b,v.b))return;
+ c.setHex(hex);v=LIGHT_COLORS277[i]||(LIGHT_COLORS277[i]={});v.c=c;v.h=hex;v.mode=mode;v.fn=fn;v.cv=cv;v.r=c.r;v.g=c.g;v.b=c.b;
+}
 function rankLights277(dt,T){
  lightSort-=dt;
  if(Z&&(lightSort<=0||lightZone277!==Z)){
@@ -319,7 +335,7 @@ function rankLights277(dt,T){
   const d=li?second:first;if(!d)break;
   const l=LP[li];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=li?next:top;l.distance=9;
  }
- for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);l.color.setHex(s.c);l.distance=s.r||8.5;
+ for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);lightColor277(l,s.c,li-1);l.distance=s.r||8.5;
   l.intensity=s.i*(s.fl?(.82+.12*Math.sin(T*9+s.x)+.08*Math.sin(T*23+s.z)):1);}
  for(;li<LP.length;li++)LP[li].intensity=0;
 }

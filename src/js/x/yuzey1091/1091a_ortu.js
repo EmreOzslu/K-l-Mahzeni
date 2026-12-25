@@ -28,9 +28,9 @@ const ORTU1091=(()=>{
  /* kasabanın durağan malzemeleri. Kişi, hayvan, saydam ve kendi ışıyan yüzey atlanır */
  function tara(){const z=typeof TOWN!=='undefined'&&TOWN;if(!z||!z.group||!on())return 0;if(S.plan!==z)plan(z);const n=S.n,R=new Set();for(const a of z.anim||[])if(a.r&&a.r.root)R.add(a.r.root);if(typeof TL10!=='undefined')for(const o of TL10.act)if(o.rig&&o.rig.root)R.add(o.rig.root);else if(o.g)R.add(o.g);if(typeof HK29!=='undefined')for(const o of HK29.list)if(o.root)R.add(o.root);
   (function gez(o){if(R.has(o))return;const m=o.material;if(m&&o.isMesh&&!o.isSkinnedMesh){for(const q of Array.isArray(m)?m:[m])if(!gor.has(q)&&(q.isMeshStandardMaterial||q.isMeshLambertMaterial||q.isMeshPhongMaterial)&&(!q.transparent||q.map&&q.userData.k1091!==0&&cati(o))&&!(q.emissive&&q.emissive.getHex()&&q.emissiveIntensity>.3))yama(q);}for(const c of o.children)gez(c);})(z.group);S.tur++;return S.n-n;}
- function deger(){const r=typeof P!=='undefined'&&P&&CK1078.on()&&P.k1078,k=r&&r.kul>=0?r.kul:0,o=r&&r.yz?r.yz.o:0;return[kl((k-9)/72,0,1)*.86+kl(o/190,0,1)*.14,kl((k-16)/84,0,1)*.62];}
+ function deger(){const r=typeof P!=='undefined'&&P&&CK1078.on()&&P.k1078,o=r&&r.yz?r.yz.o:0,k=CK1078.dy()?r&&r.kul>=0?r.kul:0:Math.min(70,o*.45);/* Canlı Kuyu kapalıyken örtüyü yalnız derinlik büyütür */return[kl((k-9)/72,0,1)*.86+kl(o/190,0,1)*.14,kl((k-16)/84,0,1)*.62];}
  /* kül mü yağıyor, yağmur mu: kasabaya her girişte ve günde bir bakılır */
- function yagis(){if(!on()||typeof CEHRE678==='undefined')return;const r=P&&CK1078.on()&&P.k1078,k=r&&r.kul||0;S.kis=!!r&&(r.mev===1&&k>18||k>58);CEHRE678.PR.kasaba.hv=S.kis?'kulkis':'yagmur';}
+ function yagis(){if(!on()||typeof CEHRE678==='undefined')return;const r=P&&CK1078.on()&&P.k1078,k=r&&r.kul||0;S.kis=!!r&&CK1078.dy()&&(r.mev===1&&k>18||k>58);CEHRE678.PR.kasaba.hv=S.kis?'kulkis':'yagmur';}
  if(AK){
   ON.add('bolge',(y,e)=>{if(y===TOWN||e===TOWN)yagis();},50,'ortu1091');
   /* değer yumuşak oturur; kasaba dışında sıfır */

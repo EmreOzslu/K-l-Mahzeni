@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(path.join(__dirname,'../../src/js',name),'utf8');
 const camera=read('paket/77_r2.js'),engine=read('cekirdek/03_engine.js');
-const p=camera.indexOf('const CAM7='),q=engine.indexOf('function rankLights277(');
+const p=camera.indexOf('const CAM7='),q=engine.indexOf('const LIGHT_COLORS277=');
 const ctx=vm.createContext({
  XTICK:[],P:{x:0,z:0},Z:{enemies:[{boss:true,aggro:true,x:9,z:0}],lights:[]},
  ok7:()=>true,SET:{},KOR182:{reduce:{matches:false}},innerWidth:390,innerHeight:844,
@@ -11,7 +11,7 @@ const ctx=vm.createContext({
  LP:Array.from({length:3},()=>({position:{set(x){this.x=x}},color:{copy(){},setHex(){}}}))
 });
 vm.runInContext(camera.slice(p,camera.indexOf('\n});',p)+4)+'\nthis.cam=CAM7;'+
- engine.slice(q,engine.indexOf('\n}',q)+2),ctx);
+ engine.slice(q,engine.indexOf('\n}',engine.indexOf('function rankLights277(',q))+2),ctx);
 const tick=ctx.XTICK[0];
 for(let i=0;i<120;i++)tick(1/60);
 assert(ctx.cam.m>1.1&&ctx.cam.m<1.17&&ctx.cam.x>0&&ctx.cam.x<=.65);

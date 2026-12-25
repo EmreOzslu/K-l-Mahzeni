@@ -62,12 +62,14 @@ function warm5(){try{if(!warmGroup5){const g=new THREE.Group();const mk=m=>{cons
  scene.add(g);try{renderer.compile(scene,camera);}finally{scene.remove(g);}}catch(e){}}
 {let w=0;const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);if(!w){w=1;setTimeout(warm5,400);}return r;};}
 /* 6) Kayıt yazımını savaştan ayır: anlık JSON+localStorage yerine boşta/2,5 sn'de bir tek yazım; arka plana geçince hemen yaz */
-const SV5={d:0,t:0,i:0};{
+const SV5={d:0,t:0,i:0,p:null};{
  const _sv=save,S=Storage.prototype,_g=S.getItem,_s=S.setItem,_r=S.removeItem;let own=0,seq=0;
  window.__saveNow=_sv;
  const cancel=()=>{seq++;if(SV5.t)clearTimeout(SV5.t);if(SV5.i&&window.cancelIdleCallback)cancelIdleCallback(SV5.i);SV5.t=SV5.i=0;};
- const flush=()=>{if(!SV5.d)return;cancel();SV5.d=0;own=1;try{window.__saveNow();}finally{own=0;}};
- save=function(){SV5.d=1;if(SV5.t||SV5.i)return;const tok=++seq;
+ const flush=()=>{if(!SV5.d)return;cancel();SV5.d=0;own=1;
+  /* oyundayken istenen kayıt, yazım sırası gelmeden menüye dönülse de yazılır (save yalnız MODE==='play' iken yazıyor, son kuşam kayboluyordu) */
+  const m=MODE;if(m==='title'&&SV5.p&&SV5.p===P)MODE='play';try{window.__saveNow();}finally{MODE=m;own=0;SV5.p=null;}};
+ save=function(){SV5.d=1;if(MODE==='play')SV5.p=P;if(SV5.t||SV5.i)return;const tok=++seq;
   SV5.t=setTimeout(()=>{if(tok!==seq)return;SV5.t=0;if(!SV5.d)return;
    const go=()=>{if(tok!==seq)return;SV5.i=0;flush();};
    if(window.requestIdleCallback){try{SV5.i=requestIdleCallback(go,{timeout:1500});}catch(e){go();}}else go();

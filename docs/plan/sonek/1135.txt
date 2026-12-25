@@ -1,0 +1,3 @@
+dal: claude/gallant-mccarthy-6zajuz
+tarih: 2026-12-25
+modül: src/js/x/1135_kulsoy.js

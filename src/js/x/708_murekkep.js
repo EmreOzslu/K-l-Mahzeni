@@ -51,7 +51,7 @@ gl_Position.xy+=n.xy/max(length(n.xy),1e-5)*k*gl_Position.w;gl_Position.z+=.0004
   if(Z&&Z.enemies&&!(typeof FPS486!=='undefined'&&FPS486.weak))for(const e of Z.enemies)if(!e.olDone&&!e.dead&&e.rig&&e.rig.y760&&e.rig.ol==null){outline(e.rig,0x0a0604,.07);}});
  rim10=function(){};
  /* 76'nın yaklaşınca yanan altın kabuğu kişiden kalktı (kişi başına 48 çizime kadar); adı ve konuş düğmesi zaten çıkıyor. Sandık, sunak gibi eşyada sürer */
- if(typeof glObj76==='function'){const g=glObj76;glObj76=function(it){if(it&&it.kind==='npc')return it._g76||(it._g76=[]);return g.apply(this,arguments);};}
+ if(typeof glObj76==='function'){const g=glObj76;glObj76=function(it){if(it&&/^npc/.test(it.kind||'')&&!/gir$|provası/.test(it.label||''))return it._g76||(it._g76=[]);return g.apply(this,arguments);};}
  const pr=()=>{S.u.value.z=1.7+.6*Math.min(3,renderer.getPixelRatio());};pr();setInterval(pr,1500);
  window.__km708=(a,b)=>{if(a!=null)S.u.value.x=a;if(b!=null)S.u.value.y=b;return{n:S.n,kah:S.kah,dus:S.dus,lib:S.lib,u:S.u.value.toArray()};};
  return S;

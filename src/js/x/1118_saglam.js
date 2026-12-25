@@ -11,7 +11,7 @@ const SAGLAM1118=(()=>{
  S.denetle=t0=>{let t=0;try{t=damga();}catch(e){}if(t>=t0){if(S.art){S.art=0;if(el)el.hidden=true;msg(T('Kayıt yeniden yazılıyor','Saving works again'));}return true;}
   S.hata++;S.art++;S.neden=neden();if(S.art===1||S.art%12===0)goster();return false;};
  if(off)return S;
- {const _sn=window.__saveNow;window.__saveNow=function(){const t0=Date.now(),r=_sn.apply(this,arguments);if(MODE==='play'&&!window.__noSave16)S.denetle(t0);return r;};}
+ {const _sn=window.__saveNow;window.__saveNow=function(){const t0=Date.now(),r=_sn.apply(this,arguments);if(MODE==='play'&&!window.__noSave16){/* Bulut kaydı yerel SAVEK'ye yazmaz; bekleyen/başarısız sunucu kaydını canonical hesap yöneticisi bildirir. */if(typeof protected145==='function'&&protected145()){S.art=0;if(el)el.hidden=true;}else S.denetle(t0);}return r;};}
  {const _er=errReport10;errReport10=function(){const L=(self.__hatalar?self.__hatalar():[]).filter(h=>/^(Type|Reference|Range|Syntax)Error/.test(h.ileti)).slice(0,20);
   return _er.apply(this,arguments)+(S.hata?`\nyazılamayan kayıt ×${S.hata} · ${S.neden}`:'')+(L.length?'\n'+L.map(h=>`[yutulan] ×${h.n} ${h.ileti} · ${h.yer}`).join('\n'):'');};}
  return S;})();

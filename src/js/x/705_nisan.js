@@ -34,13 +34,17 @@ const NISAN705=(()=>{
  let MT=null;let MU=null;/* 760'ın kendi malzemesi: aynı program, ek derleme yok */function mat(tul){if(tul){if(!MU){MU=YONTU760.malzeme(true);MU.emissive.setHex(0);MU.color.setRGB(.30,.36,.35);MU.opacity=.82;}return MU;}if(!MT){MT=YONTU760.malzeme(false);MT.emissive.setHex(0);}return MT;}
  /* ---- kahramana tak ---- */
  const KEM={bas:'head',omuz:'upperarm_l',bel:'pelvis'},E=new T.Euler(),Q=new T.Quaternion(),M=new T.Matrix4(),M2=new T.Matrix4();
+ /* parçaları verilen iskelete diker; ana menü ve çanta (698) kendi kopyası için de çağırır */
+ function dik(O,cls,sk){const L=[];
+  for(const y in KEM){const id=O[y],n=id&&N[id];if(!n)continue;const G=geom(id);if(!G)continue;const omuz=y==='omuz',i=sk.bones.findIndex(b=>b.name===(omuz&&id==='hask_fener'?'clavicle_l':KEM[y]));if(i<0)continue;
+   const c=(n.c&&cls==='cadi')?n.c:null,q=c?Object.assign({},n,c):n,cs=cls==='cadi'?(y==='bel'?.94:.935):1,s=q.b/G.b,m=new T.Mesh(G.g,mat(n.tul));
+   M.compose(new T.Vector3(q.p[0],q.p[1]*cs,q.p[2]),Q.setFromEuler(E.set(q.r[0],q.r[1],q.r[2])),new T.Vector3(s,s,s));
+   M2.copy(sk.boneInverses[i]).multiply(M).decompose(m.position,m.quaternion,m.scale);m.userData.ol=1;m.userData.h76=1;m.userData.noOl=1;m.castShadow=!LOW;m.receiveShadow=false;m.frustumCulled=false;m.name='nisan705';sk.bones[i].add(m);L.push(m);}
+  return L;}
  function tak(){
   const K=P&&P.rig&&P.rig.kg170,pt=K&&K.parts&&K.parts.kg_base,sk=pt&&pt.skeleton;if(!sk)return false;const d=P.ns705||{},O=on()?d.on||{}:{},key=P.cls+'|'+['bas','omuz','bel'].map(y=>O[y]||'').join();
   if(K.ns705&&K.ns705.k===key)return true;if(K.ns705)for(const m of K.ns705.m)m.parent&&m.parent.remove(m);const R=K.ns705={k:key,m:[]};
-  for(const y in KEM){const id=O[y],n=id&&N[id];if(!n)continue;const G=geom(id);if(!G)continue;const omuz=y==='omuz',i=sk.bones.findIndex(b=>b.name===(omuz&&id==='hask_fener'?'clavicle_l':KEM[y]));if(i<0)continue;
-   const c=(n.c&&P.cls==='cadi')?n.c:null,q=c?Object.assign({},n,c):n,cs=P.cls==='cadi'?(y==='bel'?.94:.935):1,s=q.b/G.b,m=new T.Mesh(G.g,mat(n.tul));
-   M.compose(new T.Vector3(q.p[0],q.p[1]*cs,q.p[2]),Q.setFromEuler(E.set(q.r[0],q.r[1],q.r[2])),new T.Vector3(s,s,s));
-   M2.copy(sk.boneInverses[i]).multiply(M).decompose(m.position,m.quaternion,m.scale);m.userData.ol=1;m.userData.h76=1;m.userData.noOl=1;m.castShadow=!LOW;m.receiveShadow=false;m.frustumCulled=false;m.name='nisan705';sk.bones[i].add(m);R.m.push(m);}
+  R.m=dik(O,P.cls,sk);
   if(typeof Y673!=='undefined')Y673.anahtar='';return true;}
  /* ---- küçük resim: parçanın kendisi ---- */
  function resim(id){
@@ -92,5 +96,5 @@ const NISAN705=(()=>{
   const q=b.firstChild;q.addEventListener('click',e=>{e.stopPropagation();sfx('ui_open');levha();});D.append(b);}
  if(!off){const b=document.querySelector('#pBody'),p=document.querySelector('#panel');new MutationObserver(()=>{if(PANEL==='inv')try{yuva();}catch(x){if(!S.err){S.err=String(x.stack||x);console.warn('705',x);}}}).observe(b,{childList:true});
   new MutationObserver(()=>{if(PANEL!=='inv')document.getElementById('ns705')?.remove();}).observe(p,{attributes:true,attributeFilter:['class']});}
- return{N,S,H,al,tak,geom,resim,levha,kd,on};
+ return{N,S,H,al,tak,dik,geom,resim,levha,kd,on};
 })();

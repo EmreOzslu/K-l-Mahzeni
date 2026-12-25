@@ -47,9 +47,9 @@ const VIT964=(()=>{
  const ton2=(c,k)=>{const n=parseInt(c.slice(1),16),f=v=>(v*k|0);return hx(f(n>>16&255)<<16|f(n>>8&255)<<8|f(n&255));};
  function lordCam(X,w,h,L,on){X.save();sol=!on;X.strokeStyle=KUR;X.lineJoin='round';const s=w/100,H=h/s;X.scale(s,s);X.lineWidth=2.6;const c=hx(L.c);let i=0;for(const[x,y]of[[0,0],[100,0],[100,H],[0,H]]){const n=[[100,0],[100,H],[0,H],[0,0]][i++];cam(X,[x,y,n[0],n[1],50,H/2],ton2(c,.24+.05*i));}X.translate(0,(H-100)/2);X.lineWidth=2.8;SIM[L.k](X,c);sol=null;X.restore();}
  function isilti(X,x,y,w,h){const g=X.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'rgba(255,250,230,.16)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.22)');X.fillStyle=g;X.fillRect(x,y,w,h);}
- /* bir kemerin tamamı: üstte patron, altta sekiz lord (beşinci kemer baştan sona patronun) */
- function kemer(X,w,h,a){const L=LD_LORDS.filter(l=>l.a===a),r=L.length?w*.43:0,sh=h-(L.length?r*4:0),on=patron(a);X.fillStyle=KUR;X.fillRect(0,0,w,h);X.save();X.beginPath();X.rect(0,0,w,sh);X.clip();sahne(X,w,sh,a,on);X.restore();if(on)isilti(X,0,0,w,sh);
-  L.forEach((l,i)=>{X.save();X.translate((i%2)*w/2,sh+(i/2|0)*r);X.beginPath();X.rect(0,0,w/2,r);X.clip();lordCam(X,w/2,r,l,lord(l));X.restore();});X.fillStyle=KUR;X.fillRect(0,sh-2,w,4);if(L.length){X.fillRect(w/2-1.5,sh,3,h-sh);for(let i=1;i<4;i++)X.fillRect(0,sh+i*r-1.5,w,3);}}
+ /* bir kemerin tamamı: üstte patron, altta sekiz lord (beşinci kemerde dört lord: sahne orada daha uzun) */
+ function kemer(X,w,h,a){const L=LD_LORDS.filter(l=>l.a===a),st=Math.ceil(L.length/2),r=L.length?w*.43:0,sh=h-r*st,on=patron(a);X.fillStyle=KUR;X.fillRect(0,0,w,h);X.save();X.beginPath();X.rect(0,0,w,sh);X.clip();sahne(X,w,sh,a,on);X.restore();if(on)isilti(X,0,0,w,sh);
+  L.forEach((l,i)=>{X.save();X.translate((i%2)*w/2,sh+(i/2|0)*r);X.beginPath();X.rect(0,0,w/2,r);X.clip();lordCam(X,w/2,r,l,lord(l));X.restore();});X.fillStyle=KUR;X.fillRect(0,sh-2,w,4);if(L.length){X.fillRect(w/2-1.5,sh,3,h-sh);for(let i=1;i<st;i++)X.fillRect(0,sh+i*r-1.5,w,3);}}
  /* ---------- duvar ---------- */
  const G={z:null,g:null,cam:null,yer:null,im:'',C:null,tx:null,par:0};
  const EN=1.62,AR=.42,BOY=4.7,TAB=.75,N5=5,TOP=EN*5+AR*4;const kx=i=>-TOP/2+EN/2+i*(EN+AR);

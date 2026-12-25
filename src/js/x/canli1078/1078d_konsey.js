@@ -39,7 +39,7 @@ const KON1078=(()=>{
  function kanit(id,yon){const r=C.rec(),u=BY[id],Y=YASA[rec().y],L=[];
   const G=[[0,(P.maxFloor||1)>=20&&(r.kaz||0)>0,['Ekiplerin çıkardığı yükü masaya döktün.','You emptied what the crews hauled up onto the table.']],[1,r.has>7||r.ofk>45||r.amb<32,['Onu barakalara götürdün. Konuşmadın.','You took them to the barracks. You did not speak.']],[2,(P.maxFloor||1)>=10,['Kendi satış defterini açtın.','You opened your own ledger of sales.']],[3,r.kul>28,['Avucundaki külü masaya bıraktın. Dün geceninki.','You set a handful of ash on the table. Last night’s.']]];
   for(const[i,var_,s]of G)if(var_&&Math.abs(u.e[i])>=.3&&u.e[i]*Y.e[i]*yon>.08)L.push([Math.abs(u.e[i]*Y.e[i]),s]);L.sort((a,b)=>b[0]-a[0]);return L[0]||null;}
- function soz(id,tur,yon){const k=rec(),u=BY[id];if(!u||k.s<=0||!C.on())return null;let d=0,s;
+ function soz(id,tur,yon){const k=rec(),u=BY[id];if(!u||k.s<=0||!C.dy())return null;let d=0,s;
   if(tur==='kese'){const c=keseBedel(id);if(P.gold<c){sfx('ui_err');msg(`${T('Yetersiz','Not enough')}: ${PARA728.yaz(c)}`);return null;}
    if(u.ah==='onurlu'){d=-.7*yon;huy(id,-2);s=T('Keseye bakmadı. Sana baktı. Bu daha kötüydü.','They did not look at the purse. They looked at you. That was worse.');}
    else{P.gold-=c;d=(u.ah==='satilik'?1:.6)*yon;huy(id,1);s=u.ah==='satilik'?T('Kese, cümle bitmeden cebe girmişti.','The purse was in the pocket before the sentence ended.'):T('“Bunu bir bağış sayıyorum,” dedi, ve saydı.','“I count this as a donation,” they said, and counted it.');}}
@@ -59,7 +59,7 @@ const KON1078=(()=>{
   for(const u of UYE){const h=k.h[u.id]||0;if(Math.abs(h)>0&&x()<.35)k.h[u.id]=h-Math.sign(h);}
   if(ok&&y==='murit'&&typeof TAR1078!=='undefined')TAR1078.yasak(r);
   r.kon={y:'kafes',n:r.g+ARA,s:3,e:{},gd:0,h:k.h,son:y};r.kon.y=gundem(r,x);}
- C.gun('konsey',40,(r,g,x)=>{const k=rec();for(const y in r.ys)if(r.ys[y]===g){delete r.ys[y];C.yaz(`Karar süresi doldu: ${YASA[y].n[0].toLocaleLowerCase('tr')}.`,`A ruling has lapsed: ${YASA[y].n[1].toLowerCase()}.`,'konsey');}
+ C.dgun('konsey',40,(r,g,x)=>{const k=rec();for(const y in r.ys)if(r.ys[y]===g){delete r.ys[y];C.yaz(`Karar süresi doldu: ${YASA[y].n[0].toLocaleLowerCase('tr')}.`,`A ruling has lapsed: ${YASA[y].n[1].toLowerCase()}.`,'konsey');}
   if(g>=k.n)oyla(r,x);});
  return{UYE,BY,YASA,ARA,rec,huy,egilim,durum,soz,koy,oyla,kanit,keseBedel,gundemBedel,gundem};
 })();

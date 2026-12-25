@@ -20,6 +20,8 @@ const suites = [
   game + 'settings_ux26.cjs',
   game + 'forge_appraisal786.cjs',
   game + 'build958.cjs',
+  game + 'kalite1112.cjs',
+  game + 'kat_sirasi950.cjs',
   game + 'hud950.cjs',
   game + 'ozellik964.cjs',
   game + 'ses965.cjs',
@@ -57,6 +59,7 @@ const suites = [
   game + 'pol48_iconperf.cjs',
   game + 'pol49_shader_scan.cjs',
   game + 'pol49_enemy.cjs',
+  game + 'fps_light_color0230.cjs',
   game + 'pol49_affixperf.cjs',
   game + 'v10_c1_device_report.cjs',
   game + 'v10_projectile1053.cjs',
@@ -66,10 +69,10 @@ const suites = [
   account + 'v10-c5-routes.test.mjs',
   account + 'character1056.test.mjs',
   account + 'generation_guard1057.test.mjs',
-  account + 'character1056.test.mjs',
-  account + 'generation_guard1057.test.mjs',
+  game + 'crit_nested_on.cjs',
   game + 'v10_c9_switches.cjs',
 ];
+if (new Set(suites).size !== suites.length) throw new Error('Duplicate critical regression suite');
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };
 for (const key of ['PATH','HOME','USERPROFILE','SystemRoot','TMP','TEMP','TMPDIR']) {

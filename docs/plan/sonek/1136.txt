@@ -1,0 +1,3 @@
+dal: dot/suffix1136-cap168-20261225
+tarih: 2026-12-25
+modül: src/js/x/sondaj1136/ (1136a_defter, 1136b_sahne, 1136c_bolum, 1136d_tas)

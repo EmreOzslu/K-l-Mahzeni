@@ -9,7 +9,7 @@ const TOR1078=(()=>{
  const AD={fire:['Köz Yiyen','Ember-Eater'],cold:['Kış Getiren','Winter-Bringer'],light:['Gök Çatlatan','Sky-Splitter'],phys:['Kemik Kıran','Bone-Breaker'],uzak:['Görünmeyen','The Unseen']};
  function rec(){const r=C.rec();if(!Array.isArray(r.tor)||r.tor.length!==5)r.tor=[0,1,2,3,4].map(()=>({s:{},n:0,uz:0,k:'',b:0,ad:''}));return r;}
  function baskin(t){if(t.n<ESIK)return '';if(t.uz/t.n>.72)return 'uzak';let k='',v=0,h=0;for(const e in t.s){h+=t.s[e];if(t.s[e]>v){v=t.s[e];k=e;}}return h&&v/h>.52?k:'';}
- C.gun('tore',70,(r,g)=>{rec();r.tor.forEach((t,a)=>{if(t.k&&t.b<=g){const e=t.k;t.k='';C.yaz(`${ACTS[a].n}: ${TR[e].n[0].toLocaleLowerCase('tr')} töresi unutuldu.`,`${ACTS[a].n}: the custom of ${TR[e].n[1].toLowerCase()} is forgotten.`,'tore');}
+ C.dgun('tore',70,(r,g)=>{rec();r.tor.forEach((t,a)=>{if(t.k&&t.b<=g){const e=t.k;t.k='';C.yaz(`${ACTS[a].n}: ${TR[e].n[0].toLocaleLowerCase('tr')} töresi unutuldu.`,`${ACTS[a].n}: the custom of ${TR[e].n[1].toLowerCase()} is forgotten.`,'tore');}
    const k=baskin(t);if(k&&k!==t.k){t.k=k;t.b=g+OMUR;t.ad=k;t.s={};t.n=0;t.uz=0;C.yaz(`${ACTS[a].n} halkı yeni bir töre edindi: ${TR[k].n[0].toLocaleLowerCase('tr')}. Sana artık “${AD[k][0]}” diyorlar.`,`The people of ${ACTS[a].n} have taken up a new custom: ${TR[k].n[1].toLowerCase()}. They call you “${AD[k][1]}” now.`,'tore',2);}
    else if(k){t.b=g+OMUR;t.s={};t.n=0;t.uz=0;}});});
  /* ---------- görünüş ---------- */
@@ -21,12 +21,12 @@ const TOR1078=(()=>{
   const n=Math.min(LOW||MOBILE?6:12,Math.ceil(L.length*.4));for(const e of L.slice(0,n)){e.tor1078=k;for(const w in q.r)e.res[w]=(e.res[w]||0)+q.r[w];if(q.sp)e.spd*=q.sp;if(q.hp){e.max*=q.hp;e.hp=Math.min(e.hp,e.max);}
    const s=(e.d.sc||1),m=new THREE.Mesh(geo(k),KIR718.mt()),by=e.d.rig==='beast'?.62:1.08;m.position.set(0,by*s,(e.d.rig==='beast'?-.05:-.27)*s);if(e.d.rig==='beast')m.rotation.x=-1.4;m.scale.setScalar(kl(s,.75,1.35));m.userData.keep12=1;e.rig.yaw.add(m);e.torM=m;S.L.push(e);}
   const ks=`${T(q.n[0],q.n[1])}: ${T(q.a[0],q.a[1])}`;if(r.torS!==z.act+k){r.torS=z.act+k;after(6.5,()=>{if(Z===z&&!P.dead)msg(`${T('Burada sana','Here they call you')} <b style="color:#d4ba8a">${T(AD[k][0],AD[k][1])}</b>${T(' diyorlar',' ')} · ${ks}`);});}
-  if(C.sade(z)&&(z.ff||0)>5&&rn()<.34){const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.w>=4&&o.h>=4&&o.k713!=='v'),o=O[Math.floor(rn()*O.length)],p=o&&C.yer(z,o.cx,o.cy,2.4);if(p){const g=new THREE.Group(),m=new THREE.Mesh(korkuluk(),KIR718.mt());m.userData.keep12=1;m.castShadow=true;g.position.set(p.x,0,p.z);const s0=z.start||p;g.rotation.y=Math.atan2(s0.x-p.x,s0.z-p.z);g.add(m);z.group.add(g);
+  if(C.sade(z)&&(z.ff||0)>5&&rn()<.34){const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.w>=4&&o.h>=4&&o.k713!=='v'),o=O[Math.floor(rn()*O.length)],p=o&&C.yer(z,o.cx,o.cy,2.4);if(p&&KSF950.yer(z,'korkuluk')){const g=new THREE.Group(),m=new THREE.Mesh(korkuluk(),KIR718.mt());m.userData.keep12=1;m.castShadow=true;g.position.set(p.x,0,p.z);const s0=z.start||p;g.rotation.y=Math.atan2(s0.x-p.x,s0.z-p.z);g.add(m);z.group.add(g);
     S.it={kind:'kork1078',x:p.x,z:p.z,r:1.8,g,label:T(`Senin korkuluğun · “${AD[k][0]}” · kır`,`Your effigy · “${AD[k][1]}” · break it`),act(){if(this.used)return;this.used=true;g.visible=false;kir(z,t,p);}};z.inter.push(S.it);}}}
  function kir(z,t,p){for(const e of S.L)if(!e.dead)coz(e);t.b=Math.max(C.rec().g+1,t.b-4);sfx('break');shake(.25);smoke(p.x,.8,p.z,LOW?4:10,[.3,.26,.2],.9,1.3);dropMat('ruh',2,p.x,p.z);let n=0;for(const e of z.enemies)if(!e.dead&&!e.boss&&!e.aggro&&Math.hypot(e.x-p.x,e.z-p.z)<22){e.aggro=true;n++;}msg(T('Korkuluk dağıldı. Töre bu katta çözüldü, ama sesi duyuldu.','The effigy falls apart. The custom is broken on this floor, but the noise carried.'));save();}
  if(C.AK){
   ON.add('floor',katta,-240,'tor1078');
-  ON.add('kill',e=>{if(!e||!C.on()||!C.gercek(Z)||e.owner||e.summon||e.ally||e.boss||e.pvp||e.dummy||e.dummy10)return;const t=rec().tor[Z.act];if(!t)return;const k=e.e865||'phys';t.s[k]=(t.s[k]||0)+1;t.n++;if(Math.hypot(e.x-P.x,e.z-P.z)>4.6)t.uz++;},0,'tor1078');
+  ON.add('kill',e=>{if(!e||!C.dy()||!C.gercek(Z)||e.owner||e.summon||e.ally||e.boss||e.pvp||e.dummy||e.dummy10)return;const t=rec().tor[Z.act];if(!t)return;const k=e.e865||'phys';t.s[k]=(t.s[k]||0)+1;t.n++;if(Math.hypot(e.x-P.x,e.z-P.z)>4.6)t.uz++;},0,'tor1078');
  }
  return{TR,AD,S,rec,baskin,katta,coz,kir,geo,korkuluk};
 })();

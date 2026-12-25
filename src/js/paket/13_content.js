@@ -135,7 +135,7 @@ function bossMech(dt){if(!inDungeon()||guestNet())return;for(const e of Z.enemie
 
 /* ===================== 6) RASTGELE OLAYLAR ===================== */
 ENEMY.goblin=Object.assign({},ENEMY.imp||ENEMY.zombie,{n:'Hazine Goblini',spd:0,dmg:0,xp:60,col:0xc8a020,eye:0xffe060,sc:.9});
-function evRoll(){if(!inDungeon()||guestNet()||Z.boss)return;const z=Z;after(1.5,()=>{if(Z!==z)return;const rooms=z.rooms.slice(1);if(!rooms.length)return;const n=chance(.55)?1:0;for(let i=0;i<n+(chance(.15)?1:0);i++){const r=pick(rooms);const p=randIn(z,r,1.5);if(!p)continue;const ev=pick(['goblin','cage','pact','goblin','cage','legion','storm','charon','chaos','legion']);EV[ev](z,p.x,p.z);}});}
+function evRoll(){if(!inDungeon()||guestNet()||Z.boss)return;const z=Z;after(1.5,()=>{if(Z!==z)return;const rooms=z.rooms.slice(1);if(!rooms.length)return;const n=chance(.55)?1:0;for(let i=0;i<n+(chance(.15)?1:0);i++){const r=pick(rooms);const p=randIn(z,r,1.5);if(!p)continue;const ev=pick(['goblin','cage','pact','goblin','cage','legion','storm','charon','chaos','legion']);if((ev==='charon'||ev==='legion')&&typeof KSF950!=='undefined'&&!KSF950.yer(z,ev))continue;EV[ev](z,p.x,p.z);}});}
 const EV={
  goblin(z,x,y){const e=spawnEnemy(z,'goblin',x,y,2,{});if(!e)return;e.max=e.hp=e.max*6;e.gob=22;e.gobLoot=1;msg('<b style="color:#ffd040">Hazine Goblini</b> bu katta! Kaçmadan yakala.');sfx('coin');},
  cage(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);for(let i=0;i<8;i++){const a=i/8*6.28;mesh(RG.cyl,propMats().metal,g,Math.cos(a)*.7,.9,Math.sin(a)*.7,.06,1.8,.06);}mesh(RG.cyl,propMats().metal,g,0,1.8,0,.8,.08,.8);

@@ -16,10 +16,10 @@ const EKP1078=(()=>{
  /* kaybolma olasılığı 0,03–0,8 */
  function risk(b,u){const r=C.rec(),B=EKO1078.rec().b[b],d=kl((orta(b)-P.lvl*1.1)/90,-.08,.35);return kl((.07+Math.max(0,B[1]-.35)*.2+d+(r.mev===2?.05:0))*HUY[u.h].r*(u.b?.65:1),.03,.8);}
  const kazanc=(b,u)=>Math.round(bedel(b,u)*(1.75+EKO1078.rec().b[b][2]*.12)*HUY[u.h].k*(C.yasa('derin')?1.4:1)*(C.yasa('kapak')?.6:1));
- function yolla(i,b){const r=rec(),u=r.ust[i];if(!u||!C.on()||b>enBand()||r.ekp.length>=tavan())return false;if(KAL1078.grev()){sfx('ui_err');msg(T('Grev var. Kafesin kolunda kimse yok.','There is a strike. No one is at the crank.'));return false;}
+ function yolla(i,b){const r=rec(),u=r.ust[i];if(!u||!C.dy()||b>enBand()||r.ekp.length>=tavan())return false;if(KAL1078.grev()){sfx('ui_err');msg(T('Grev var. Kafesin kolunda kimse yok.','There is a strike. No one is at the crank.'));return false;}
   const c=bedel(b,u);if(P.gold<c){sfx('ui_err');msg(`${T('Yetersiz','Not enough')}: ${PARA728.yaz(c)}`);return false;}
   P.gold-=c;r.ust.splice(i,1);r.ekp.push({u:u.u,h:u.h,can:u.can,bg:u.b,b,c,k:kazanc(b,u),s:4+(b>9?1:0)+HUY[u.h].g,d:'yol'});if(!r.ust.length)usta(r,C.x(57+r.ekp.length));sfx('gold');save();return true;}
- C.gun('ekip',30,(r,g,x)=>{rec();if(g>=(r.ustg||0))usta(r,x);const gv=KAL1078.grev();
+ C.dgun('ekip',30,(r,g,x)=>{rec();if(g>=(r.ustg||0))usta(r,x);const gv=KAL1078.grev();
   for(let i=r.ekp.length-1;i>=0;i--){const e=r.ekp[i];
    if(e.d==='yol'){if(gv&&e.s>1)continue;if(--e.s>0)continue;
     if(x()<risk(e.b,{h:e.h,b:e.bg,can:e.can})){e.d='kayip';e.f=e.b*10+2+Math.floor(x()*7);if(e.f%5===0)e.f++;e.f=Math.min(e.f,Math.max(2,(P.maxFloor||1)));e.s=9;C.yaz(`${e.u} ustanın ekibi çıkmadı. İp ${e.f}. katta kesilmiş. Dokuz günleri var.`,`${e.u}’s crew did not come up. The rope was cut at floor ${e.f}. They have nine days.`,'ekip',2);}
@@ -32,7 +32,7 @@ const EKP1078=(()=>{
  /* ---------- katta: kuşatılmış ekip ---------- */
  let GA=null;const adam=()=>GA||(GA=KIR718.paint([[RG.cyl,0,.34,0,.2,.5,.17,0x4a3a28],[RG.sph,0,.62,.03,.21,.26,.17,0x5d4630],[RG.sph,0,.93,.05,.125,.15,.135,0xb08a68],[RG.sph,0,1.0,.02,.15,.1,.16,0x3b3029],[RG.box,.2,.55,.16,.07,.08,.38,0x5d4630,.5],[RG.box,-.2,.55,.16,.07,.08,.38,0x5d4630,.5],[RG.box,.11,.14,.24,.13,.13,.46,0x3a2e22],[RG.box,-.11,.14,.24,.13,.13,.46,0x3a2e22],[RG.box,.32,.5,.3,.04,.9,.04,0x6a4a2c,.5,0,.3]]));
  const S={z:null,e:null,it:null,E:[],t:0,L:null};
- function katta(){S.it=null;S.e=null;S.E=[];const z=Z;S.z=z;if(!C.on()||!C.gercek(z)||z.boss||!P.k1078)return;const r=rec(),e=r.ekp.find(q=>q.d==='kayip'&&q.f===z.floor);if(!e)return;
+ function katta(){S.it=null;S.e=null;S.E=[];const z=Z;S.z=z;if(!C.dy()||!C.gercek(z)||z.boss||!P.k1078)return;const r=rec(),e=r.ekp.find(q=>q.d==='kayip'&&q.f===z.floor);if(!e)return;
   const O=z.rooms.filter(o=>o!==z.rooms[0]&&o!==z.exitRoom&&o.w>=5&&o.h>=5&&o.k713!=='v'),rn=KSF950.RNG((z.seed||1)^0x1e78),S0=O.splice(Math.floor(rn()*O.length),1).concat(O);let p=null;for(const o of S0)if((p=C.yer(z,o.cx,o.cy,3.6)))break;if(!p){const o=z.exitRoom||z.rooms[z.rooms.length-1];p=freeSpot(z,o.cx,o.cy);}if(!p)return;
   const g=new THREE.Group(),n=Math.min(4,e.can),im=new THREE.InstancedMesh(adam(),KIR718.mt(),n),m=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);g.position.set(p.x,0,p.z);for(let i=0;i<n;i++){const a=i/n*6.283+.4;q.setFromAxisAngle(Y,a);m.compose(new THREE.Vector3(Math.sin(a)*.62,0,Math.cos(a)*.62),q,new THREE.Vector3(1,1,1).multiplyScalar(.94+rn()*.12));im.setMatrixAt(i,m);}im.userData.keep12=1;im.castShadow=true;g.add(im);z.group.add(g);
   z.lights.push({x:p.x,y:1,z:p.z,c:0xffb060,i:1.2,r:4.5});lightSort=0;

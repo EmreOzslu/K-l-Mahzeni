@@ -10,3 +10,5 @@ Dosyalar `src/js/x/kalici1105/1105{a_iz,b_kiraci,c_katlar}.js`, `src/css/1105_ka
 - **Sınır:** patron katı, elle kurulan kat, yarış, deneme ve ortak oyun dışarıda. Ayrıntı son 40 kat için tutulur (kat başına yaklaşık 1 kB). Kapatma: Ayarlar ya da `?c1105=0`. Gün, 1078'in gün sayacıdır.
 
 Gün eşikleri ve kuşanan düşmanın gücü (can 1,25 kat) ilk tahmindir, insanla denenmedi. On altı katta üçer kurulumda plan on üçünde aynı çıktı, üçünde ilk kurulumda birkaç kare farklıydı; oda planı aynı kaldı. Duvara denk gelen iz atlanır.
+
+**2026-12-25 (Emre): açık başlar;** gün içinde kısa süre kapalıydı, geri açıldı. Ayarlar'dan kapatılabilir. Ayar düğmesi aynı (`SET.k1105`).

@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/usta1134/ (1134a_defter, 1134b_usul, 1134c_beden, 1134d_yer)

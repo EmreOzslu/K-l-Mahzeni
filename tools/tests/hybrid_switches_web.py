@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[2]
 Q="""[HALK1090.AK, ORTU1091.AK, DIL1093.AK, DEFTER1090.AK,
-acik1091(), IPL1093.AK, GORSEL744.yol('assets/ic12/sk1.webp').includes('baski1090')]"""
+acik1091(), IPL1093.AK, !GORSEL744.yol('assets/ic12/sk1.webp').includes('baski1090')]"""
 NUM=['c1090=0','c1091=0','c1093=0']
 NAMED=['c1090evrak=0','c1091anit=0','c1093ip=0']
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -38,9 +38,8 @@ def cases():
     out=[('',all_on)]
     for i,key in enumerate(NUM+NAMED):
         a=all_on.copy();a[i]=False
-        if i==3:a[6]=False
         out.append((key,a))
-    out.append(('&'.join(NUM+NAMED),[False]*7))
+    out.append(('&'.join(NUM+NAMED),[False]*6+[True]))  # 7: simgeler hep renkli asıl
     out.append(('c1090evrak=00&c1091anit=01&c1093ip=0x',[True]*7))
     return out
 with sync_playwright() as pw,pw.chromium.launch(executable_path=os.environ.get('KM_CHROMIUM'),args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as b:

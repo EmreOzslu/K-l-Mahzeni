@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/agil1132/ (1132a_gen, 1132b_beden, 1132c_yer, 1132d_pencere)

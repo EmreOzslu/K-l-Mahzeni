@@ -29,7 +29,7 @@ export function patchWitchWeapon6(s){
       "  if(!(dmg>0)||!foe(first)||(token.staff?(!weaponScope()||P.eq.weapon!==token.w||first.boss||first.guard||first.lord):!scope())||P!==token.p||Z!==token.z||");
  once("     e.boss||e.guard||e.lord||e.rig?.root?.visible===false)continue;",
       "     e.boss||e.guard||e.lord||e.rig?.root?.visible===false||(token.staff&&(e.twinOf||e.rar>=2||e.d?.tr12==='mirror'||(ST.stunExplode&&e.ail?.stunned>0))))continue;");
- once("let crit=chance(s.crit/100)||!!P.buff.olum;","let crit=!o.ashStaffEcho6&&(chance(s.crit/100)||!!P.buff.olum);");
+ once("let crit=typeof ON==='undefined'?(chance(s.crit/100)||!!P.buff.olum):ON.critRoll(s);","let crit=!o.ashStaffEcho6&&(typeof ON==='undefined'?(chance(s.crit/100)||!!P.buff.olum):ON.critRoll(s));");
  once("if(P.buff.hirs&&chance(.25))dropGold(","if(!o.ashStaffEcho6&&P.buff.hirs&&chance(.25))dropGold(");
  once("  const n=dealHit(picked,echo,.42*(p.mult||1),{fx:first.x,fz:first.z,kb:.7,noLuck:true});",
       "  const n=dealHit(picked,echo,(token.staff?.58:.42)*(p.mult||1),{fx:first.x,fz:first.z,kb:.7,noLuck:true,ashStaffEcho6:!!token.staff});");

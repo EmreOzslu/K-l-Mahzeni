@@ -12,11 +12,11 @@ const KAL1078=(()=>{
  const CAN=['Unn','Grima','Runa','Vem','Finna','Thora','Orm','Sander','Frode','Inga','Koll','Kaja'];
  const S={g:null,im:null,n:0,son:-1,t:1};
  function rec(){const r=C.rec();if(!(r.kul>=0))r.kul=14;if(!(r.amb>=0))r.amb=62;if(!(r.ofk>=0))r.ofk=18;if(!(r.has>=0))r.has=0;if(!(r.bag>=0))r.bag=0;if(!(r.mev>=0))r.mev=0;return r;}
- const grev=()=>{const r=P&&P.k1078;return !!(r&&r.grv);};
- const kitlik=()=>{const r=P&&P.k1078;return !!(r&&r.amb<20);};
+ const grev=()=>{const r=P&&P.k1078;return !!(r&&r.grv&&C.dy());};
+ const kitlik=()=>{const r=P&&P.k1078;return !!(r&&r.amb<20&&C.dy());};
  /* 728'e giden iki çarpan */
- function kafesCarp(){if(!C.on()||!P.k1078)return 1;const r=P.k1078;return (r.grv?1.8:1)*(r.amb<20?1.25:1)*(r.kul>60?1.15:1)*(C.yasa('kafes')?.5:1)*(typeof KAPAK1103!=='undefined'?KAPAK1103.kafes():1);}
- const pay=()=>!C.on()?.1:C.yasa('pay5')?.05:C.yasa('supur')?.13:C.yasa('pay15')?.15:.1;
+ function kafesCarp(){const kp=typeof KAPAK1103!=='undefined'?KAPAK1103.kafes():1;if(!C.dy()||!P.k1078)return C.on()?kp:1;const r=P.k1078;return (r.grv?1.8:1)*(r.amb<20?1.25:1)*(r.kul>60?1.15:1)*(C.yasa('kafes')?.5:1)*kp;}
+ const pay=()=>!C.dy()?.1:C.yasa('pay5')?.05:C.yasa('supur')?.13:C.yasa('pay15')?.15:.1;
  function adim(r,g,x){rec();const m=Math.floor(g/10)%4;
   if(m!==r.mev){r.mev=m;C.yaz(['Yağmur başladı. Oluklardan gri su akıyor.','Kül Kışı geldi. Gökten yağan kar değil.','Sis çöktü. Kafesin ipi üç adım ötede kayboluyor.','Hava kurudu. Kül yerinde durmuyor.'][m],['The rains have begun. Grey water runs in the gutters.','Ash Winter is here. What falls from the sky is not snow.','Fog has settled. The cage rope vanishes three steps away.','The air has dried out. The ash will not lie still.'][m],'kule',2);}
   /* kül */
@@ -38,7 +38,7 @@ const KAL1078=(()=>{
   r.ofk=kl(/* sakin dönemde 18'e oturur, dert üst üste binince tırmanır */r.ofk+(18-r.ofk)*.075+(r.amb<20?3.1:0)+(r.has>14?1.1:0)+(r.kul>60?.9:0)+(C.yasa('kafes')?1.3:0)+(C.yasa('karan')?.7:0)+(C.yasa('derin')?.8:0),0,100);
   if(!r.grv&&r.ofk>=65){r.grv=g;C.yaz('Kafesçiler kolu bıraktı. Grim çıkrığın önüne oturdu: “Adam başı iki gümüş ve ölenlerin adı deftere.”','The cage crews have let go of the crank. Grim sat down in front of it: “Two silver a head, and the names of the dead in the ledger.”','grev',2);}
   else if(r.grv&&(r.ofk<36||g-r.grv>14)){const s=r.ofk<36;r.grv=0;if(!s)r.ofk=48;C.yaz(s?'Grev bitti. Kafes yine gıcırdıyor.':'Grev kendi yorgunluğundan bitti. Kimse kazanmadı.',s?'The strike is over. The cage creaks again.':'The strike ended of its own exhaustion. Nobody won.','grev',2);}}
- C.gun('kale',20,adim);
+ C.dgun('kale',20,adim);
  /* ---------- oyuncunun eli ---------- */
  const E={
   supur:{f:()=>Math.round(C.olcu()*.22),ok:()=>!grev()&&rec().kul>4&&!(rec().kur>3),yap(){const r=rec();r.kur=(r.kur||0)+6;return T('Arne ve Gyda altı kişi daha buldu. Altı gün gece de süpürecekler.','Arne and Gyda found six more hands. For six days they will sweep at night too.');}},
@@ -46,7 +46,7 @@ const KAL1078=(()=>{
   ilac:{f:()=>Math.round(C.olcu()*.3),ok:()=>rec().has>0,yap(){const r=rec(),b=r.has*.55;r.has=r.has-b<.8?0:r.has-b;r.bag=kl(r.bag+b,0,71);r.ofk=kl(r.ofk-5,0,100);if(r.oks){r.oks=0;calcStats();}return T('Odni sabaha kadar şişe doldurdu. Yarısı ayağa kalktı bile.','Odni filled bottles until morning. Half of them are already up.');}},
   talep:{f:()=>Math.round(C.olcu()*.9),ok:()=>grev(),yap(){const r=rec();r.grv=0;r.ofk=12;C.yaz('Kafesçilerin taleplerini sen karşıladın. Grim kolu sana çevirtti.','You met the crews’ demands. Grim let you turn the crank yourself.','grev',1);if(typeof KON1078!=='undefined')KON1078.huy('torvek',2);return T('Grim avucuna tükürdü, elini uzattı. Kafes çalışıyor.','Grim spat in his palm and held it out. The cage is running.');}},
   kirici:{f:()=>Math.round(C.olcu()*.35),ok:()=>grev(),yap(){const r=rec();r.grv=0;r.ofk=56;r.krc=(r.krc||0)+1;C.yaz('Limandan grev kırıcı getirttin. Kafes dönüyor, kimse yüzüne bakmıyor.','You brought strikebreakers from the harbour. The cage turns. No one will look at you.','grev',1);if(typeof KON1078!=='undefined')KON1078.huy('torvek',-3);return T('Kafes dönüyor. Kolu çevirenlerin hiçbirini tanımıyorsun.','The cage turns. You know none of the men at the crank.');}}};
- function yap(k){const e=E[k];if(!e||!C.on()||!e.ok())return false;const c=e.f();if(P.gold<c){sfx('ui_err');msg(`${T('Yetersiz','Not enough')}: ${PARA728.yaz(c)}`);return false;}P.gold-=c;const s=e.yap();sfx('gold');msg(s);save();return true;}
+ function yap(k){const e=E[k];if(!e||!C.dy()||!e.ok())return false;const c=e.f();if(P.gold<c){sfx('ui_err');msg(`${T('Yetersiz','Not enough')}: ${PARA728.yaz(c)}`);return false;}P.gold-=c;const s=e.yap();sfx('gold');msg(s);save();return true;}
  /* ---------- sokaktaki kül ---------- */
  /* [x0,z0,x1,z1, bu mahallede yığın hangi külde başlar] */
  const MAH=[[4,44,20,58,8],[60,52,98,80,30],[60,13,98,33,48],[14,14,46,40,66]],YIG=[14,20,22,18];
@@ -55,14 +55,14 @@ const KAL1078=(()=>{
   /* 1091: savruntu; eteği yere sıfırda oturur (yarım küre siyah etekli kaya gibi duruyordu) */const g=new THREE.RingGeometry(.001,1,14,5);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.min(1,Math.hypot(x,z)),a=Math.atan2(z,x),k=1+Math.sin(a*3)*.14+Math.sin(a*5+1)*.09,h=1-r*r;p.setXYZ(i,x*k,h*h*.30*(1+.22*r*Math.sin(a*2+r*5))-.012*r,z*k);}g.computeVertexNormals();{const c=new Float32Array(p.count*3),k=new THREE.Color(0x6e6862);for(let i=0;i<p.count;i++)c.set([k.r,k.g,k.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));}
   S.im=new THREE.InstancedMesh(g,KIR718.mt(),L.length);S.im.name='kul1078';S.im.userData.keep12=1;S.im.frustumCulled=false;S.im.receiveShadow=true;S.L=L;S.son=-1;z.group.add(S.im);}
  const M4=new THREE.Matrix4(),V=new THREE.Vector3(),Q=new THREE.Quaternion(),SC=new THREE.Vector3(),YY=new THREE.Vector3(0,1,0);
- function yig(){const k=C.on()?rec().kul:0,q=Math.round(k*2);if(!S.im||S.son===q)return;S.son=q;S.n=0;S.L.forEach((o,i)=>{const b=kl((k-o[2])/22,0,1);if(b>0)S.n++;Q.setFromAxisAngle(YY,o[4]);const s=o[3]*b;M4.compose(V.set(o[0],b>0?.01:-9,o[1]),Q,SC.set(s+.001,Math.max(.001,s*(.6+k*.012)),s*.8+.001));S.im.setMatrixAt(i,M4);});S.im.instanceMatrix.needsUpdate=true;S.im.visible=S.n>0;}
+ function yig(){const k=C.dy()?rec().kul:0,q=Math.round(k*2);if(!S.im||S.son===q)return;S.son=q;S.n=0;S.L.forEach((o,i)=>{const b=kl((k-o[2])/22,0,1);if(b>0)S.n++;Q.setFromAxisAngle(YY,o[4]);const s=o[3]*b;M4.compose(V.set(o[0],b>0?.01:-9,o[1]),Q,SC.set(s+.001,Math.max(.001,s*(.6+k*.012)),s*.8+.001));S.im.setMatrixAt(i,M4);});S.im.instanceMatrix.needsUpdate=true;S.im.visible=S.n>0;}
  if(C.AK){
   PARA728.CR.kafes=kafesCarp;PARA728.CR.pay=pay;
-  XTICK.push(dt=>{if((S.t-=dt||.016)>0)return;S.t=1.4;if(!P||Z!==TOWN)return;try{if(!S.im&&!(C.on()&&P.k1078&&rec().kul>8))return;kur();yig();}catch(e){S.t=1e9;console.warn('1078 kül',e);}});
+  XTICK.push(dt=>{if((S.t-=dt||.016)>0)return;S.t=1.4;if(!P||Z!==TOWN)return;try{if(!S.im&&!(C.dy()&&P.k1078&&rec().kul>8))return;kur();yig();}catch(e){S.t=1e9;console.warn('1078 kül',e);}});
   /* öksürük sana da geçer: kaleden hasta hâlde inersin */
-  XSTAT.push(add=>{const r=P&&P.k1078;if(r&&r.oks>0&&C.on())add('lifeP',-8);});
-  ON.add('floor',()=>{if(!C.on()||!C.gercek(Z))return;const r=rec();if(r.oks>0&&r.okf!==Z.floor){r.okf=Z.floor;if(--r.oks<=0){calcStats();msg(`<i style="color:#b8a890">${T('Öksürüğün geçti.','Your cough has passed.')}</i>`);}}},-100,'kal1078');
-  ON.add('bolge',(y,e)=>{if(!C.on()||e!==TOWN||y===TOWN||!C.gercek(y))return;const r=rec();if(r.has<14||r.oks>0||r.okb===r.g)return;r.okb=r.g;if(Math.random()<r.has/90){r.oks=3;r.okf=y.floor;calcStats();after(3,()=>msg(`<b style="color:#c9b48a">${T('Kül öksürüğü','Ash cough')}</b> · ${T('kaleden kaptın: 3 kat canın %8 az. İlaç dağıtırsan seninki de geçer.','you caught it at the keep: 8% less life for 3 floors. Hand out medicine and yours clears too.')}`));}},0,'kal1078');
+  XSTAT.push(add=>{const r=P&&P.k1078;if(r&&r.oks>0&&C.dy())add('lifeP',-8);});
+  ON.add('floor',()=>{if(!C.dy()||!C.gercek(Z))return;const r=rec();if(r.oks>0&&r.okf!==Z.floor){r.okf=Z.floor;if(--r.oks<=0){calcStats();msg(`<i style="color:#b8a890">${T('Öksürüğün geçti.','Your cough has passed.')}</i>`);}}},-100,'kal1078');
+  ON.add('bolge',(y,e)=>{if(!C.dy()||e!==TOWN||y===TOWN||!C.gercek(y))return;const r=rec();if(r.has<14||r.oks>0||r.okb===r.g)return;r.okb=r.g;if(Math.random()<r.has/90){r.oks=3;r.okf=y.floor;calcStats();after(3,()=>msg(`<b style="color:#c9b48a">${T('Kül öksürüğü','Ash cough')}</b> · ${T('kaleden kaptın: 3 kat canın %8 az. İlaç dağıtırsan seninki de geçer.','you caught it at the keep: 8% less life for 3 floors. Hand out medicine and yours clears too.')}`));}},0,'kal1078');
  }
  return{MEV,E,S,CAN,rec,grev,kitlik,kafesCarp,pay,adim,yap,kur,yig};
 })();

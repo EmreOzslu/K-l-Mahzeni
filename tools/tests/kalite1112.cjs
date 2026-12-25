@@ -62,11 +62,15 @@ ok('kademe: zayıf cihaz 60’ta hafif doku',kademe('mid',9,14,5,B(60))==='low')
 ok('kademe: işlemciden yavaş ama kartı boş cihazda doku düşmez',kademe('mid',0,22,20,B(60))!=='low');
 /* açılış: eski ayar yığını bir kez temizlenir, tahmin ve kayıt okunur */
 const K=kes(mot,'const KARE03=','function qualityBoot489');
-function ac(set,{gpu='',ua='Windows',ls={},wd=false}={}){const L=new Map(Object.entries(ls)),SET={q:'auto',...set};const f=new Function('SET','localStorage','navigator','location','document','saveSet',K+'return KARE03;');
- const k=f(SET,{getItem:x=>L.has(x)?L.get(x):null,setItem:(x,v)=>L.set(x,String(v)),removeItem:x=>L.delete(x)},{userAgent:ua,maxTouchPoints:0,webdriver:wd},{search:''},{createElement:()=>({getContext:()=>({getExtension:()=>null,getParameter:()=>gpu,RENDERER:1})})},()=>{});return{k,SET,L};}
+function ac(set,{gpu='',ua='Windows',ls={},wd=false,mem}={}){const L=new Map(Object.entries(ls)),SET={q:'auto',...set};const f=new Function('SET','localStorage','navigator','location','document','saveSet',K+'return KARE03;');
+ const k=f(SET,{getItem:x=>L.has(x)?L.get(x):null,setItem:(x,v)=>L.set(x,String(v)),removeItem:x=>L.delete(x)},{userAgent:ua,maxTouchPoints:0,webdriver:wd,deviceMemory:mem},{search:''},{createElement:()=>({getContext:()=>({getExtension:()=>null,getParameter:()=>gpu,RENDERER:1})})},()=>{});return{k,SET,L};}
 c=ac({bat:true,netlik:'pil',q:'low',aa10:false,sound:false},{gpu:'ANGLE (NVIDIA GeForce RTX 3060)'});ok('eski pil modu 30 olur, elle kısılmış görüntü temizlenir, ses ayarı kalır',c.SET.fps===30&&c.SET.q==='auto'&&!('netlik'in c.SET)&&!('bat'in c.SET)&&!('aa10'in c.SET)&&c.SET.sound===false&&c.k.karar==='high',c.SET);
 c=ac({},{gpu:'Intel(R) UHD Graphics 620'});ok('ilk açılış: tümleşik kart ortadan başlar, hedef 60',c.SET.fps===60&&c.k.karar==='mid');
-c=ac({fps:30,kare:1},{ls:{km_kare1112:JSON.stringify({kart:'x',t:{30:'high',60:'low'},b:{}})}});ok('kayıtlı karar hedefe göre okunur',c.k.karar==='high'&&ac({fps:60,kare:1},{ls:{km_kare1112:JSON.stringify({kart:'x',t:{30:'high',60:'low'},b:{}})}}).k.karar==='low');
+c=ac({fps:30,kare:1},{ls:{km_kare1112:JSON.stringify({kart:'x',t:{30:'high',60:'low'},b:{}})}});ok('kayıtlı karar hedefe göre okunur',c.k.karar==='high'&&ac({fps:60,kare:1},{ls:{km_kare1112:JSON.stringify({kart:'x',t:{30:'high',60:'mid'},b:{}})}}).k.karar==='mid');
+{const D={km_kare1112:JSON.stringify({kart:'x',t:{30:'low',60:'low'},b:{30:0,60:0}})};
+ c=ac({fps:60,kare:1},{ls:D});ok('otomatik karar mahzen mimarisini silen LOW’a inemez, eski LOW kaydı onarılır',c.k.karar==='mid'&&c.k.alt===1&&c.k.d.b[60]===1&&JSON.parse(c.L.get('km_kare1112')).t[30]==='mid');
+ ok('4 GB Android de LOW’a inmez',ac({fps:60,kare:1},{ua:'Android',mem:4,ls:D}).k.karar==='mid');
+ ok('2 GB Android eskisi gibi LOW açılır',ac({fps:60,kare:1},{ua:'Android',mem:2,ls:D}).k.karar==='low');}
 c=ac({fps:30,kare:1},{ua:'Android',ls:{km_kare_dene:'1',km_kare1112:JSON.stringify({kart:'x',t:{30:'high',60:'mid'},b:{}})}});ok('telefonda çöken en üst doku bir daha kurulmaz',c.k.karar==='mid'&&!c.L.has('km_kare_dene'));
 c=ac({q:'low',bat:true},{wd:true});ok('sınama tarayıcısında elle seçim korunur',c.SET.q==='low'&&c.k.karar===null);
 console.log('kalite1112: '+n+' denetim geçti');

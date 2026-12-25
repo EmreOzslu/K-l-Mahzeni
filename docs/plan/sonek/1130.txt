@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/soy1130/ (1130a_soy, 1130b_kale, 1130c_pencere)

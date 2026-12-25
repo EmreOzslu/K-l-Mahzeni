@@ -42,7 +42,7 @@ const SURET696=(()=>{
  function bitir(pat){if(!S.st)return;S.st=0;S.t=0;for(const m of S.L)if(m.parent)m.parent.remove(m);S.L.length=0;for(const k of ['kan','hal','yer','sut'])if(S[k])S[k].visible=false;S.o=1;if(typeof PELERIN694!=='undefined')PELERIN694.S.ol=1;if(S.rig&&S.rig.yaw)S.rig.yaw.scale.setScalar(S.b);if(P)calcStats();dugme();
   if(pat&&P&&!P.dead&&Z&&Z.kind!=='town'){const s=uS();ringFx(P.x,P.z,HX[S.cls],.3,6,.5);if(s)hitArea(P.x,P.z,5,Object.assign({},s,{call:1}),1.8,{kb:6});}}
  XSTAT.push(add=>{if(S.st&&P&&P.cls===S.cls){add('allMore',45);add('aspd',20);add('cspd',20);add('move',15);}});
- const hazir=()=>on()&&CALL>=100&&!S.st&&inDungeon()&&!P.dead;
+ const hazir=()=>on()&&CALL>=100&&!S.st&&inDungeon()&&!P.dead&&!(typeof EL1133!=='undefined'&&EL1133.calisir());
  {const g=godCall;godCall=function(){if(!on())return g.apply(this,arguments);if(!hazir())return;/* 36'nın kendiliğinden çağrısı: oyuncuya basma payı bırakır */if(S.haz>12||P.hp<ST.maxHp*.35)basla();};}
  function bas(){if(hazir()&&MODE==='play'&&!PANEL)basla();}
  addEventListener('keydown',e=>{if(e.key.toLowerCase()==='y'&&!e.repeat&&hazir()&&!/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName))bas();},true);

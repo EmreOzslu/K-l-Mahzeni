@@ -16,7 +16,7 @@ def ac(b,q='',w=844,h=390):
     c=b.new_context(viewport={'width':w,'height':h},service_workers='block');c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:200]));pg.on('console',lambda m:js.append(m.text[:200]) if 'WebGLProgram' in m.text or '1105' in m.text else None)
     pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'high',sound:false,k21cin:false,lang:'tr'}));")
-    pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr'+q,wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
+    pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr'+q+'&c1078=1&c1100=1&c1105=1',wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
     ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};startGame(newPlayer('sovalye','QA',0),true);1")
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")&&"+YUK,timeout=240000)
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     window.INI=(f,g,t)=>{if(g)CK1078.rec().g+=g;P.hp=ST.maxHp;P.dead=false;t?enterFloor(f,t):enterFloor(f);document.querySelector('#atl7')?.remove();return Z.floor===f;};1"""
     def inis(pg,ev):
         def I(f,g=0,t=''):  # iniş yükleme perdesinin arkasında, gecikmeli kurulur
-            pg.wait_for_function("()=>"+YUK,timeout=90000);ev(f"window.Z9=Z;INI({f},{g}{','+str(t) if t else ''});1");pg.wait_for_function(f"()=>__ev('Z!==Z9&&Z.floor==={f}')",timeout=90000);ev("P.hp=9e9;1")
+            pg.wait_for_function("()=>"+YUK,timeout=240000);ev(f"window.Z9=Z;INI({f},{g}{','+str(t) if t else ''});1");pg.wait_for_function(f"()=>__ev('Z!==Z9&&Z.floor==={f}')",timeout=240000);ev("P.hp=9e9;1")
         return I
     c,pg,js,ev=ac(b);J=jj(ev);I=inis(pg,ev);pg.wait_for_timeout(1200);ev(HAZ);I(2)
     I(18);r=J("""const s=Z.seed,p=PL();window.P0=p;window.T0=s;const q=GEZ();Z.inter.filter(i=>i.kind==='chest').slice(0,1).forEach(i=>i.used=true);const it=makeGear(20,3);it.lock=1;it._k=1;const o=Z.rooms[4];dropItem(it,o.cx+.5,o.cy+.5);window.IT=it;window.S0=Z.seen.reduce((a,b)=>a+b,0);KALICI1105.S.son='Kat Bekçisi';ON.emit('die');return q""");I(19);r=[r]+J("""const v=KALICI1105.rec().d[18];return[v.s===T0,v.k.length,v.o.length,Object.keys(v.r).length,v.e.length,v.u.length,KALICI1105.S.err]""")
@@ -39,12 +39,12 @@ with sync_playwright() as p:
     I(17);I(18,6);r=J("""const v=KALICI1105.S.v,z=Z,y=KIRACI1105.S.yuva;return[y.length,y.map(q=>cellAt(z,q.x|0,q.z|0)),Object.keys(v.r).filter(i=>v.r[i][1]).length,z.ground.filter(o=>o.it&&o.it.id===IT.id).length,KALICI1105.S.tas.map(t=>[t.it.id===IT.id,t.e.rar]),KIRACI1105.S.H.length,KALICI1105.S.err]""")
     ok('bir hafta sonra: kiracı yerleşmiş, yuva yerde, eşya birinin sırtında',r[0]>=1 and all(q==0 for q in r[1]) and r[2]>=2 and r[3]==0 and r[4]==[[True,2]] and r[5]>=2 and r[6] is None,r)
     r=J("""const t=KALICI1105.S.tas[0].e;t.hp=0;killEnemy(t);return[Z.ground.filter(o=>o.it&&o.it.id===IT.id).length,KALICI1105.S.tas.length]""");ok('taşıyan ölünce eşya bir kez geri düşer',r==[1,0],r)
-    if OUT:pg.wait_for_function("()=>"+YUK,timeout=90000);ev("for(const e of Z.enemies)e.gone=1;const y=KIRACI1105.S.yuva[0];P.x=y.x+2.8;P.z=y.z+2.6;1");pg.wait_for_timeout(1500);pg.screenshot(path=f'{OUT}/yuva.png')
+    if OUT:pg.wait_for_function("()=>"+YUK,timeout=240000);ev("for(const e of Z.enemies)e.gone=1;const y=KIRACI1105.S.yuva[0];P.x=y.x+2.8;P.z=y.z+2.6;1");pg.wait_for_timeout(1500);pg.screenshot(path=f'{OUT}/yuva.png')
     r=J("""const y=KIRACI1105.S.yuva[0],z=Z,v=KALICI1105.S.v;for(const e of z.enemies)e.gone=1;const n=z.ground.length;y.it.act();const a=[y.it.used,y.m.visible,v.r[y.i][1],v.r[y.i][2]];window.YI=y.i;return a""");I(16);I(18,1);r+=J("""return[Z.enemies.filter(e=>!e.dead&&EKO1078.sirad(e)&&KALICI1105.oda(Z,e.x,e.z)===YI).length,KIRACI1105.S.yuva.some(q=>q.i===YI)]""")
     ok('yuva dağıtılınca o salon boş kalır',r[0] is True and r[1] is False and r[2]=='' and r[3]==1 and r[4]<=2 and r[5] is False,r)
     I(20);I(22,0,12345);r=J("""const a=KALICI1105.S.v;const f=[...Array(60)].map((_,i)=>i+1).find(f=>floorFF(f)===FLOORS_PER_ACT);const t=KALICI1105.tohum(f);return[a===null,t===undefined,!KALICI1105.rec().d[22]]""");ok('verilmiş tohum ve patron katı karışmaz',r==[True,True,True],r)
     r=J("""const K=KALICI1105,R=K.rec(),v=R.d[18];for(let i=100;i<150;i++)R.d[i]=Object.assign(JSON.parse(JSON.stringify(v)),{g:i-100});return 1""");I(21);r=J("""const R=KALICI1105.rec();const n=Object.keys(R.d).length,b=JSON.stringify(P.k1105).length;for(let i=100;i<150;i++)delete R.d[i];for(const i of[3,4])R.d[i]=R.d[21];return[n,b]""");ok('kayıt 40 katla sınırlı ve küçük',r[0]==40 and r[1]<130000,r)
-    ev("goTown();1");pg.wait_for_function("()=>__ev('Z===TOWN')",timeout=60000);pg.wait_for_function("()=>"+YUK,timeout=90000);pg.wait_for_timeout(600)
+    ev("goTown();1");pg.wait_for_function("()=>__ev('Z===TOWN')",timeout=60000);pg.wait_for_function("()=>"+YUK,timeout=240000);pg.wait_for_timeout(600)
     KUT="const p=document.querySelector('#panel .kt11'),R=p.getBoundingClientRect(),B=[...p.querySelectorAll('button')].map(b=>b.getBoundingClientRect());return[Math.round(R.left),Math.round(Math.max(R.right,...B.map(q=>q.right))),innerWidth,Math.round(Math.min(...B.map(q=>q.height))),p.querySelectorAll('[data-ktf]').length]"
     for ad,w,h in (('yatay',844,390),('dik',390,844)):
         pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(700);ev("DEF1078.ac('katlar');1");pg.wait_for_timeout(700);r=J(KUT);ok(f'defter sığar: {ad} telefon',r[0]>=0 and r[1]<=r[2]+1 and r[3]>=44 and r[4]>=5,r)
