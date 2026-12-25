@@ -39,11 +39,13 @@ const TIP={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript',
   await bek(()=>s.locator('#ac1110 .gec').isVisible(),'Geç düğmesi');if(resim){await s.waitForTimeout(4000);await cek('2_gemi');}
   await bek(async()=>{if(await s.locator('#senet1110.on').count())return true;const g=s.locator('#ac1110 .gec');if(await g.isVisible())await g.evaluate(e=>e.click());},'senet');
   await s.waitForTimeout(700);await cek('3_senet');await s.fill('#senetAd1110','Emre');await s.press('#senetAd1110','Enter');
-  await bek(()=>son()[1].name==='Emre','adın buluta yazılması',60);const [kod,k]=son();
+  await bek(()=>son()[1].name==='Emre','adın buluta yazılması',60);const [kod,k]=son(),imza=yaz.length;
   assert.deepEqual([kod,k.gold,k.s1110.st,!!k.eq.weapon],[200,5,'yol',true]);await cek('4_yol');
   await s.reload();await bek(()=>s.locator('#bCont').isEnabled(),'dönüş');
   await bek(async()=>{if(await s.evaluate(()=>!!document.querySelector('#ac1110')&&getComputedStyle(document.querySelector('#ac1110')).display!=='none'))return true;await s.locator('#bCont').click({timeout:2000});},'yürüyüşün sürmesi');
-  assert(!yaz.some(x=>x[0]!==200),'sunucu kayıt reddetti: '+yaz.map(x=>x[0]));
+  /* 409: yenileme, onay sayfaya varmadan geldiyse kapanış kopyası ikinci kez gider; sunucu bilerek almaz. Başka ret hatadır, kayıt sağlam kalmalıdır. */
+  assert(!yaz.some((x,i)=>x[0]!==200&&!(x[0]===409&&i>=imza)),'sunucu kayıt reddetti: '+yaz.map(x=>x[0]));
+  {const d=JSON.parse(satir.get(0).data);assert.deepEqual([d.name,d.gold,d.s1110.st],['Emre',5,'yol'],'buluttaki kayıt bozuldu');}
   assert.deepEqual([...yok].filter(p=>/kisi|\/tex\//.test(p)),[],'pakette olmayan açılış dosyası istendi');assert.deepEqual(hata,[]);
   console.log('1110 web betası: gemi, senet, buluta ad + 5 altın + silah, sürdürme tamam · '+yaz.length+' kayıt, 404: '+([...yok].join(', ')||'yok'));
  }finally{await b.close();srv.close();if(gecici)fs.rmSync(gecici,{recursive:true});}
