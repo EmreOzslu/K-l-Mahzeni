@@ -30,7 +30,7 @@ async def ana():
         ev = lambda c: g.evaluate('c=>window.__ev(c)', c)
         await g.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'", timeout=60000)
         yol = await ev("[GORSEL744.yol('assets/ic12/sk1.webp'),GORSEL744.yol('assets/equip547/gear-model-00.png'),GORSEL744.yol('assets/ic12/yok.webp')].join('|')")
-        A(('baski1090' in yol) == AC and 'yok.webp' in yol.split('|')[2], f'resim eşlemesi: {yol[:90]}')
+        A('baski1090' not in yol and 'yok.webp' in yol.split('|')[2], f'renkli asıllar (baskı varsayılan kapalı): {yol[:90]}')
         await ev("(()=>{SHIP176.pass=true;setSlot(0);const p=newPlayer('sovalye','Emin',0);p.intro27=1;p.prolog10=1;startGame(p,true);return 1})()")
         await g.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")", timeout=60000)
         A(await ev("typeof acik1091==='function'&&acik1091()") == AC, 'anıt anahtarı')
