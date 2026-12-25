@@ -2109,6 +2109,37 @@ html body.vit1089 #createO.cr5.folio178 .classArt174::after{display:none}
 @media(max-width:1000px),(max-height:560px){#panel .dl93s{font-size:18px}#panel .dl93s button{min-height:46px}#panel .dl93w button{min-height:50px}#panel .dl93{gap:16px}}
 @media(max-width:700px){#panel .dl93{grid-template-columns:1fr}}
 
+/* 1094 · Soruşturma defteri: solda bulgular, sağda altı kişi */
+#panel .kt94{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:28px;align-items:start;font:400 var(--fb76,15px)/1.5 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}
+#panel .kt94.tek{grid-template-columns:1fr}
+#panel .kt94 h3{margin:0;font-size:20px;line-height:1.25;color:#f0dfbd}
+#panel .kt94 h4{margin:22px 0 6px;font-size:14px;color:#b9a68a}
+#panel .kt94 p{margin:0}
+#panel .kt94 .kt94t{margin:4px 0 12px;color:#e0a888}
+#panel .kt94 .kt94n{margin-top:10px;color:#a0927c;font-size:14px}
+#panel .kt94b{list-style:none;margin:12px 0;padding:0}
+#panel .kt94b li{padding:9px 0;border-bottom:1px solid #2c2722}
+#panel .kt94b b{display:block;color:#b9a68a;font-weight:400;font-size:13.5px}#panel .kt94b span{color:#f0dfbd}#panel .kt94b .bos span{color:#8f826e}
+#panel .kt94l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#panel .kt94l button{display:flex;align-items:center;gap:9px;min-height:50px;padding:4px 10px 4px 5px;background:#171412;border:1px solid #3d3731;border-bottom-width:2px;color:#d8ccb8;font:inherit;text-align:left;cursor:pointer;min-width:0}
+#panel .kt94l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel .kt94l button.on{background:#2a2118;border-color:#8a7450;color:#fff6e0}
+#panel .kt94l button.m1{border-bottom-color:#c8583c}#panel .kt94l button.m2{border-bottom-color:#6f9a86}#panel .kt94l button.m2:not(.on){color:#93897a}
+#panel .kt94l button:hover,#panel .kt94l button:focus-visible{border-color:#8a7450;outline:none}
+#panel .kt94 .kt94y{flex:none;object-fit:cover;object-position:50% 15%;border-radius:0}
+#panel .kt94k{padding:16px 18px;background:#141210;border:1px solid #3d3731}
+#panel .kt94k header{display:flex;align-items:flex-start;gap:14px;margin:0;padding:0;border:0;background:none}#panel .kt94k header>div{flex:1;min-width:0}
+#panel .kt94m{min-height:40px;padding:0 12px;background:none;border:1px solid #5a4c3c;color:#a0927c;font:inherit;font-size:14px;cursor:pointer}
+#panel .kt94m.m1{border-color:#c8583c;color:#f0a088}#panel .kt94m.m2{border-color:#6f9a86;color:#a8cbb9}
+#panel .kt94k dl{margin:14px 0 0}#panel .kt94k dt{color:#a0927c;font-size:14px}#panel .kt94k dd{margin:0 0 11px;color:#f0dfbd}
+#panel .kt94s{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#panel .kt94o{min-height:40px;margin-top:12px;padding:0;background:none;border:0;color:#e0a888;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#panel .kt94v{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #6a3326}#panel .kt94v p{flex:1 1 100%;color:#f0a088}
+#panel .kt94 .kt94e{border-color:#a8492f;color:#ffd9c8}
+#panel .kt94c article{padding:8px 0;border-bottom:1px solid #2c2722}#panel .kt94c span{display:block;color:#a0927c;font-size:14px}#panel .kt94c b{font-weight:400;color:#f0dfbd}
+@media(max-width:1000px),(max-height:560px){#panel .kt94{gap:18px}#panel .kt94m,#panel .kt94o{min-height:46px}#panel .kt94s .btn{min-height:48px}}
+@media(max-width:700px){#panel .kt94{grid-template-columns:1fr}#panel .kt94l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
 /* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
@@ -84706,7 +84737,7 @@ const HALK721=(()=>{
  let gm=null;
  function grave(){if(!TOWN||!TOWN.group||typeof KIR718==='undefined')return;if(gm){TOWN.group.remove(gm);gm.geometry.dispose();gm=null;const i=TOWN.inter.findIndex(q=>q.kind==='anma721');if(i>=0)TOWN.inter.splice(i,1);}const L=R0().olu;if(!L.length)return;
   const b=new THREE.BoxGeometry(1,1,1),c=new THREE.CylinderGeometry(1,1,1,8),s=new THREE.SphereGeometry(1,7,5),A=[[b,0,.12,0,3.2,.24,.9,0x4a4640]];L.forEach((o,i)=>{const x=(i-(L.length-1)/2)*.56;A.push([c,x,.42,0,.08,.36+i%2*.12,.08,0xd8cba8],[s,x,.72+i%2*.06,0,.05,.09,.05,0xffb050],[b,x,.55,-.3,.36,.62,.1,0x6a645a]);});
-  const p=freeSpot(TOWN,36.5,33.5);gm=KIR718.ob(TOWN,KIR718.paint(A),p.x,0,p.z);TOWN.inter.push({kind:'anma721',x:p.x,z:p.z+.6,r:1.6,label:T('Dönmeyenler','Those who did not return'),g:null,act(){say(T('Dönmeyenler','Those who did not return'),L.map(o=>o.s?`${o.n}, ${T('kül öksürüğü','the ash cough')}`:`${o.n}, ${o.f}. ${T('kat','floor')}`),'#c8b898');}});}
+  const p=freeSpot(TOWN,36.5,33.5);gm=KIR718.ob(TOWN,KIR718.paint(A),p.x,0,p.z);TOWN.inter.push({kind:'anma721',x:p.x,z:p.z+.6,r:1.6,label:T('Dönmeyenler','Those who did not return'),g:null,act(){say(T('Dönmeyenler','Those who did not return'),L.map(o=>o.k94?`${o.n}, ${o.k94===1?T('öldürüldü','murdered'):T('asıldı','hanged')}`:o.s?`${o.n}, ${T('kül öksürüğü','the ash cough')}`:`${o.n}, ${o.f}. ${T('kat','floor')}`),'#c8b898');}});}
  /* ---------- selam ---------- */
  const boss=()=>P.kills721||0;
  const OZ={Bodil:[T('Tencereye bir tabak fazla koydum. Senin tabağın.','I put one more plate by the pot. It is yours.')],Gunna:[T('Masan boş. Kimseyi oturtmuyorum.','Your table is empty. I let no one sit there.')],Eirik:[T('Aşağıda benim adımı duyarsan inanma, borç meselesi.','If you hear my name below, do not believe it. It is about a debt.')],Hauk:[T('Eserleri değil, ayak izlerini say. Fazla çıkan sensindir.','Count footprints, not relics. The extra pair is yours.')],Torge:[T('Usta kılıcına baktı, bir şey demedi. Beğendi yani.','The master looked at your blade and said nothing. That means he likes it.')],Hrefna:[T('İksirin kokusu değişmiş. Ya da sen.','Your potion smells different. Or you do.')],Isolf:[T('Adını deftere üçüncü kez yazıyorum. İki kez silmiştim.','I am writing your name in the ledger a third time. I had crossed it out twice.')],Haldor:[T('Kapı senin için açık. Ama önce botlarını sil.','The gate is open to you. Wipe your boots first.')],Hollis:[T('Eskiden ben de inerdim. Dizim hâlâ orada.','I used to go down too. My knee is still there.')],Sabeth:[T('Senin için dua etmedim, sayı tuttum.','I did not pray for you. I kept count.')],Mira:[T('Çocuklar senin yürüyüşünü taklit ediyor. Topallamasan iyi olur.','The children copy your walk. Try not to limp.')],Elke:[T('Dün gece kuyudan sesin geldi. Sen buradaydın.','I heard your voice from the well last night. You were here.')],Rolf:[T('Kılıcını değil, uykunu bile.','Sharpen your sleep, not your sword.')],Sander:[T('Sana bir şarkı yazdım. Sonunu bekliyorum.','I wrote you a song. I am waiting for the ending.')],Hedda:[T('Yaran iyileşmiş. Öbürü duruyor.','Your wound has healed. The other one has not.')],Nils:[T('Kazmanın ucu kırıldı. Taş değil, dişmiş.','The tip of my pick broke. It was not stone, it was tooth.')],Nessa:[T('Bana bak. Tamam, hâlâ sensin.','Look at me. Good, it is still you.')],Tobin:[T('Nöbeti sana göre ayarlıyorum artık.','I set my watch by you now.')],Bram:[T('Senin sandığın en ağırı. İçinde ne var, sormuyorum.','Your chest is the heaviest. I do not ask what is in it.')],Corvin:[T('Kargalar sen inince susuyor.','The crows go quiet when you descend.')]};
@@ -102669,6 +102700,147 @@ if(DIL1093.AK){
  {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const K=$('#pTabs');if(K&&D.cadi()){if(PANEL==='skills'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dl93="1">${T2('Dil','Tongue')}</button>`);K.querySelector('[data-dl93]').onclick=()=>openX('dil1093');}
    else if(PANEL==='x'&&XK==='dil1093'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-dl93="0">◂ ${T2('Beceriler','Skills')}</button>`);K.querySelector('[data-dl93]').onclick=()=>{XK=null;PTAB=null;openPanel('skills');};}}}catch(e){self.KH&&KH(e)}return r;};}
 }
+
+/* 1094 · Kaledeki katil (öneri 39): her kayıtta başka kurulan bir soruşturma. Yanlış kişiyi astırabilirsin; oyun bunu söylemez.
+   Kuruluş   bir sakin öldürülür, altı kişi kalır. Katil ile bir masum daha o gece için yalan söyler. Dördü birbirini doğrular.
+   Kanıt     olay yerinde yaranın eli, yaranın boyu ve bir iz. Birini yağmur yıkamış olabilir. Kanıta en az iki kişi uyar, yalan söyleyen iki kişidir; ikisinin kesişimi tek kişidir (coz).
+   Karar     altı gün. Adını verdiğin ertesi gün asılır. Kimseyi vermezsen Konsey, katilin gösterdiği adamı asar.
+   Sonuç     doğru da olsa yanlış da olsa aynı cümle, aynı ödül. Yanlışsa katil kalede kalır ve günler sonra aynı elle bir daha vurur. Bunu fark etmek oyuncuya kalır.
+   Kayıt P.k1094={v,no,d:vaka|null,eski:[{kt,as}],son:gün,kac:serbest kalan katil}. Gün 1078'in günüdür. Sahne 1094b, defter 1094c. Kapatma: ?c1094=0 */
+PERSIST.push('k1094');
+const KATIL1094=(()=>{
+ const T2=(a,b)=>T16(a,b),AK=acik710(1094)&&typeof CK1078!=='undefined'&&typeof HALK721!=='undefined',S={err:null,degis:null},SURE=6,EN=5;
+ const on=()=>AK&&!!P&&CK1078.on();
+ const rec=()=>{let r=P.k1094;if(!r||typeof r!=='object'||!Array.isArray(r.eski))r=P.k1094={v:1,no:0,d:null,eski:[],son:0,kac:null};return r;};
+ const kisi=n=>HALK29.find(h=>h[0]===n);
+ /* ---------- Türkçe ad ekleri ---------- */
+ function ek(n,t){const u=[...n.toLocaleLowerCase('tr')].filter(c=>'aeıioöuü'.includes(c)).pop()||'e',s='aeıioöuü'.includes(n.slice(-1).toLocaleLowerCase('tr')),k='aıou'.includes(u),y='oöuü'.includes(u),i=k?(y?'u':'ı'):(y?'ü':'i'),a=k?'a':'e';return n+'’'+({i:(s?'y':'')+i,in:(s?'n':'')+i+'n',e:(s?'y':'')+a,le:(s?'y':'l').replace('l','')+'l'+a,den:('fstkçşhp'.includes(n.slice(-1))?'t':'d')+a+'n'}[t]);}
+ /* ---------- sözlükler ---------- */
+ const IZ=[['un','flour'],['balık pulu','fish scales'],['kömür isi','coal soot'],['mürekkep','ink'],['kurutulmuş ot','dried herbs'],['kuyu külü','ash from the well']],
+  IS={firin:0,asci:0,garson:0,cirakd:2,odun:2,yazman:3,katip:3,deger:3,otaci:4,ebe:4,ciraks:4,derin:5,avci:5,supur:5,kacak:1},
+  BOY=[['kısa','short'],['orta boylu','of middling height'],['uzun','tall']],EL=[['sağ elini kullanır','right-handed'],['solak','left-handed']],
+  YER=[['Han’ın ocağı','the inn hearth'],['çeşme başı','the fountain'],['şapelin sundurması','the chapel porch'],['çadırların ateşi','the tent fire'],['Talimhane’nin duvarı','the drill hall wall'],['fırının arkası','the back of the bakery']],
+  SAAT=['23.00','00.00','01.00','02.00','03.00'],SAATE=['23.00’te','00.00’da','01.00’de','02.00’de','03.00’te'];
+ const HUY={konuskan:['Anlatayım, iyi ki sordun.','I will tell you, I am glad you asked.'],yorgun:['Uykusuzum ama söyleyeyim.','I have not slept, but I will tell you.'],alayci:['Beni mi sorguluyorsun? Peki.','So I am being questioned? Fine.'],agzisiki:['Bir kez söylerim.','I will say it once.'],sarhos:['Dur, kafam dönüyor. Tamam.','Wait, my head is spinning. All right.'],dindar:['Mumun üstüne yemin ederim.','I swear it on the candle.'],umutlu:['Bulacaksın onu, biliyorum.','You will find them, I know it.']};
+ /* kurbanla ilişki: hepsinin bir nedeni olabilir. Neden kanıt değildir */
+ const ILGI=[[k=>`${ek(k,'e')} borcum vardı. Az değildi.`,k=>`I owed ${k} money. Not a little.`],[k=>`Bir zamanlar ${k} ile evlenecektim. Uzun hikâye.`,k=>`I was once going to marry ${k}. It is a long story.`],[k=>`${k} bana ait bir eseri sattı. Kapatmıştık o konuyu.`,k=>`${k} sold a relic that was mine. We had settled it.`],[k=>`${ek(k,'i')} severdim. Kavga da ederdik. Kim etmez?`,k=>`I was fond of ${k}. We quarrelled too. Who does not?`],[k=>`${k} hakkımda konuşuyordu. Durmasını söylemiştim.`,k=>`${k} had been talking about me. I had asked for it to stop.`],[k=>`Selamlaşırdık. Hepsi bu.`,k=>`We nodded to each other. That is all.`]];
+ const SIR=[['Çadırlara ekmek kaçırıyordum. Konsey duyarsa işimden olurum.','I was smuggling bread to the tents. If the Council hears of it I lose my work.'],['Birinin yanındaydım. Adını benden duymayacaksın.','I was with someone. You will not hear the name from me.'],['Kuyunun başında ağlıyordum. Oldu mu?','I was crying at the well. Is that enough?'],['Kafesçilerin gizli toplantısındaydım. Grev konuşuluyordu.','I was at the cage crews’ secret meeting. They were talking of a strike.']];
+ const SONSOZ=[['“Yanlış kişiyi asıyorsunuz.”','“You are hanging the wrong one.”'],['“Bir gün anlarsınız.”','“One day you will understand.”'],['Bir şey söylemedi. Kalabalığa baktı, birini arar gibi.','No last words. Only a look at the crowd, as if searching for someone.'],['“Kapıyı kapatın, soğuk giriyor.”','“Close the gate, the cold is getting in.”'],['“Hepinizi affediyorum. Birinizi hariç.”','“I forgive you all. All but one.”'],['“Ellerim temizdi. Bakın.”','“My hands were clean. Look.”']];
+ /* ---------- kuruluş ---------- */
+ const rnd=s=>{let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
+ const kar=(L,x)=>{const a=L.slice();for(let i=a.length-1;i>0;i--){const j=x()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const MUAF=['Dagny','Asger','Sig','Bodil'];
+ const havuz=()=>{const D=new Set((P.halk721&&P.halk721.olu||[]).map(o=>o.n));return HALK29.filter(h=>h[2]!=='kid'&&h[8]!==undefined&&HUY[h[8]]&&!MUAF.includes(h[0])&&!D.has(h[0]));};
+ const oz=(n,x)=>{const h=kisi(n);let i=IS[h[4]];if(h[0]==='Kaja')i=1;if(i===undefined)i=x()*6|0;return{n,el:x()<.38?1:0,boy:x()*3|0,iz:i};};
+ /* kanıta uyanlar ve yalancılar: kesişim tek kişi olmalı */
+ const uyan=(v)=>v.s.map((q,i)=>i).filter(i=>v.bul.every(b=>v.s[i][b]===v.s[v.k][b]));
+ function coz(v){const y=[];v.s.forEach((q,i)=>{const o=v.s[q.tan];if(!(o.yer===q.yer&&o.tan===i))y.push(i);});const u=uyan(v);return{yalan:y,uyan:u,tek:u.filter(i=>y.includes(i))};}
+ function kur(tohum,kacan){const x=rnd(tohum),H=havuz();if(H.length<16)return null;
+  for(let dene=0;dene<400;dene++){const L=kar(H.map(h=>h[0]),x);let kn=kacan&&L.includes(kacan.n)?kacan.n:L[0];const D=L.filter(n=>n!==kn),kt=D.pop(),w=D.pop();let ad=[kn];const K=kacan&&kacan.n===kn?Object.assign({},kacan):oz(kn,x);
+   /* biri katille aynı izi taşısın */const es=D.map(n=>oz(n,x)).filter(q=>q.iz===K.iz);const A=es.length?[es[0]]:[];for(const n of D){if(A.length>=5)break;if(A.some(q=>q.n===n))continue;A.push(oz(n,x));}if(A.length<5)continue;
+   /* s: 0 katil, 1 yalan söyleyen masum, 2-3 ve 4-5 birbirini doğrulayan çiftler */const B=kar(A,x),s=[K,...B].map(q=>Object.assign({},q)),ys=kar([0,1,2,3,4,5],x);
+   for(const[a,b,y]of[[2,3,ys[0]],[4,5,ys[1]]]){s[a].yer=s[b].yer=y;s[a].tan=b;s[b].tan=a;}
+   s[0].yer=ys[0];s[0].tan=2+(x()*2|0);const q1=x()<.5;s[1].yer=q1?ys[0]:ys[1];s[1].tan=q1?2+(x()*2|0):4+(x()*2|0);
+   const bul=kar(['el','boy','iz'],x).slice(0,x()<.55?2:3);const v={k:0,bul,s};const c=coz(v);if(c.yalan.length!==2||c.tek.length!==1||c.tek[0]!==0||c.uyan.length<2||c.uyan.length>3)continue;
+   /* katil kanıta uyan bir masumu gösterir; ötekiler rastgele birini */const hed=c.uyan.find(i=>i!==0);const il=kar([0,1,2,3,4,5],x);s.forEach((q,i)=>{q.il=il[i];let g;do g=x()*6|0;while(g===i);q.gos=i===0?hed:g;q.sir=x()*SIR.length|0;q.b=0;});
+   /* sırayı karıştır: dizin katili ele vermesin */const sr=kar([0,1,2,3,4,5],x),ters=[];sr.forEach((e,y)=>ters[e]=y);const S2=sr.map(e=>{const q=s[e];return Object.assign(q,{tan:ters[q.tan],gos:ters[q.gos]});});
+   return{kt,w,s:S2,k:ters[0],e:ters[1],bul,saat:x()*SAAT.length|0,yr:x()*4|0,gor:0,not:{},sor:{},as:null,t:SURE};}
+  return null;}
+ /* ---------- gün ---------- */
+ const haber=(tr,en,a)=>CK1078.yaz(tr,en,'konsey',a||2),degis=()=>{if(S.degis)S.degis();};
+ function oldur(n,k){const r=P.halk721||(P.halk721={});r.olu=r.olu||[];if(r.olu.some(o=>o.n===n))return;const a=kisi(n);r.olu.push({n,f:0,k94:k,d:a?HALK29.filter(h=>h[0]!==n&&h[2]!=='kid'&&(h[3]===a[3]||h[4]===a[4])).slice(0,5).map(h=>h[0]):[]});try{HALK721.hide();HALK721.grave();}catch(e){self.KH&&KH(e)}}
+ function basla(g,x){const r=rec(),v=kur((x()*4294967296)>>>0,r.kac);if(!v)return false;v.g=g;r.d=v;r.no++;oldur(v.kt,1);haber(`${v.kt} bu sabah ölü bulundu. Yarası düşmekle açılacak gibi değil. Konsey altı gün verdi.`,`${v.kt} was found dead this morning. No fall makes a wound like that. The Council gave it six days.`,3);
+  after(2.5,()=>msg(`<b style="color:#d89a84">${T2(`${v.kt} öldürülmüş.`,`${v.kt} has been murdered.`)}</b> ${T2('Olay yeri kapatıldı. Defterin açıldı.','The scene is roped off. A notebook is open.')}`));degis();return true;}
+ function as(i){const r=rec(),v=r.d;if(!v)return;const q=v.s[i],s=SONSOZ[(v.saat*7+i*3+r.no)%SONSOZ.length],hak=i===v.k;oldur(q.n,2);const od=Math.round(CK1078.olcu()*.6);P.gold+=od;const c=P.k1078;if(c&&c.ofk>=0)c.ofk=Math.max(0,c.ofk-5);
+  haber(`${q.n} asıldı. ${s[0]}`,`${q.n} was hanged. ${s[1]}`,3);r.eski.push({kt:v.kt,as:q.n,g:v.g,b:['yara','boy','iz'].slice(0,v.gor).map(k=>bulgu(v,k))});if(r.eski.length>8)r.eski.shift();const K=v.s[v.k];r.kac=hak?null:{n:K.n,el:K.el,boy:K.boy,iz:K.iz};r.bek=hak?16:7;r.son=P.k1078&&P.k1078.g||0;r.d=null;
+  after(2.5,()=>msg(`<b style="color:#c8b8a0">${T2(`${q.n} asıldı.`,`${q.n} was hanged.`)}</b> ${T2(s[0],s[1])} <i>${T2(`Konsey ${PARA728.yaz(od)} ödedi.`,`The Council paid ${PARA728.yaz(od)}.`)}</i>`));degis();}
+ const gunIsi=(r0,g,x)=>{const r=rec(),v=r.d;if(v){if(v.as!=null){as(v.as);return;}v.t--;if(P.k1078&&P.k1078.ofk>=0)P.k1078.ofk=Math.min(100,P.k1078.ofk+1.5);if(v.t<=0){const i=v.s[v.k].gos;haber(`Süre doldu. Konsey, dedikodunun gösterdiği ismi seçti: ${v.s[i].n}.`,`Time ran out. The Council chose the name the gossip gave it: ${v.s[i].n}.`,3);as(i);}else degis();return;}
+  if(r.no>=EN||(P.maxFloor||1)<8)return;if(r.no===0?x()<.35:g-r.son>=(r.bek||12)&&x()<.4)basla(g,x);};
+ /* ---------- soruşturma ---------- */
+ function incele(){const v=rec().d;if(!v)return null;const L=['yara','boy','iz'];if(v.gor>=3)return null;const k=L[v.gor++];save();degis();return bulgu(v,k);}
+ function bulgu(v,k){const K=v.s[v.k],var_=b=>v.bul.includes(b);
+  if(k==='yara')return var_('el')?(K.el?['Yara soldan sağa. Bıçağı sol el tutmuş.','The cut runs left to right. A left hand held the knife.']:['Yara sağdan sola. Bıçağı sağ el tutmuş.','The cut runs right to left. A right hand held the knife.']):['Yara tek ve derin. Hangi elin tuttuğu anlaşılmıyor.','The wound is single and deep. There is no telling which hand held it.'];
+  if(k==='boy')return var_('boy')?[['Yara aşağıdan yukarı girmiş. Vuran kısa biri.','The wound goes upward. Whoever struck was short.'],['Yara dümdüz girmiş. Vuran orta boylu.','The wound goes straight in. Whoever struck was of middling height.'],['Yara yukarıdan aşağı inmiş. Vuran uzun biri.','The wound goes downward. Whoever struck was tall.']][K.boy]:[`${v.kt} vurulduğunda oturuyormuş. Vuranın boyu anlaşılmıyor.`,`${v.kt} was sitting when it happened. There is no telling how tall the striker was.`];
+  return var_('iz')?[`Avucunda ${IZ[K.iz][0]} var. Kendi işiyle ilgisi yok.`,`There are traces of ${IZ[K.iz][1]} in the palm. They have nothing to do with the victim’s work.`]:['Yağmur ne kaldıysa yıkamış. Burada iz yok.','The rain washed away whatever was left. There are no traces here.'];}
+ const SORU={nerede:['O gece neredeydin?','Where were you that night?'],ilgi:['Aranız nasıldı?','How were things between you?'],kim:['Sence kim yaptı?','Who do you think did it?'],yuz:['Yalan söylüyorsun','You are lying']};
+ /* i'nci kişinin k sorusuna yanıtı; ilk soruluşta deftere geçer */
+ function sor(i,k){const v=rec().d;if(!v)return null;const q=v.s[i],b=v.sor[i]||(v.sor[i]=[]);if(q.b)return['Seninle konuşacak bir şeyim kalmadı.','I have nothing left to say to you.'];if(!b.includes(k)){b.push(k);if(k==='yuz'&&i!==v.k&&i!==v.e){q.b=1;if(P.k1078&&P.k1078.ofk>=0)P.k1078.ofk=Math.min(100,P.k1078.ofk+2);}save();}return yanit(v,i,k);}
+ function yanit(v,i,k){const q=v.s[i],h=kisi(q.n),y=YER[q.yer],o=v.s[q.tan].n,H=HUY[h[8]];
+  if(k==='nerede')return[`${H[0]} Saat ${SAATE[v.saat]} ${y[0]} tarafındaydım. ${o} da oradaydı, başka kimseyi görmedim.`,`${H[1]} At ${SAAT[v.saat]} I was by ${y[1]}. ${o} was there too, and I saw no one else.`];
+  if(k==='ilgi')return[ILGI[q.il][0](v.kt),ILGI[q.il][1](v.kt)];
+  if(k==='kim'){const g=v.s[q.gos],n=(i+v.saat)%3;return[[`${g.n}. Neden mi? O sabah gözüme bakamadı.`,`Bana sorarsan ${g.n}. ${ek(v.kt,'le')} geçen hafta bağrıştıklarını duydum.`,`İsim vermek istemem. Ama ${ek(g.n,'in')} kapısı o gece açıktı.`][n],[`${g.n}. Why? No one else failed to meet my eye that morning.`,`If you ask me, ${g.n}. I heard them shouting with ${v.kt} last week.`,`I do not like giving names. But ${g.n}’s door was open that night.`][n]];}
+  if(i===v.k)return[`${SIR[q.sir][0]} Beni gören olmadı. Kanıtlayamam.`,`${SIR[q.sir][1]} No one saw me. I cannot prove it.`];
+  if(i===v.e)return[`${SIR[q.sir][0]} ${v.w} beni gördü. Ona sor.`,`${SIR[q.sir][1]} ${v.w} saw me. Ask there.`];
+  return['Bunu bana sen mi söylüyorsun? Konuşma bitti.','You say that to me? We are done talking.'];}
+ const tanik=()=>{const v=rec().d;return v&&(v.sor[v.e]||[]).includes('yuz')?[`Evet, ${ek(v.s[v.e].n,'i')} gördüm. Saat ${SAAT[v.saat]} suları. Koşuyordu ama elinde bıçak yoktu.`,`Yes, I saw ${v.s[v.e].n}. Around ${SAAT[v.saat]}. Running, but with no knife in hand.`]:null;};
+ function tanikSor(){const v=rec().d,t=tanik();if(t){v.ts=1;save();}return t;}
+ const ver=i=>{const v=rec().d;if(!v||v.as!=null||!v.s[i])return false;v.as=i;save();haber(`Konsey’e bir isim verdin: ${v.s[i].n}. Sabaha asılacak.`,`You gave the Council a name: ${v.s[i].n}. The hanging is at dawn.`,2);degis();return true;},geri=()=>{const v=rec().d;if(!v||v.as==null)return false;v.as=null;save();degis();return true;};
+ if(AK)CK1078.gun('katil1094',72,gunIsi);
+ return{AK,S,EN,SURE,IZ,BOY,EL,YER,SAAT,SORU,on,rec,kur,coz,basla,as,gunIsi,incele,bulgu,sor,yanit,tanikSor,tanik,ver,geri,kisi,ek,havuz};
+})();
+
+/* 1094b · Olay yeri ve darağacı. Vaka açılınca kasabanın bir köşesinde üstü örtülü ceset, dört kazık ve ip durur; başında incelenir.
+   Konsey'e isim verilince meydanda darağacı kurulur, ertesi gün kalkar. İkisi de tek birleşik ağ, ortak malzeme (KIR718), yeni ışık yok.
+   Şüphelilerin konuşma kartına "O gece" düğmesi gelir; halk vaka sürerken kapı kilitler gibi konuşur. */
+const YER1094=(()=>{
+ const V=KATIL1094,T2=(a,b)=>T16(a,b),S={z:null,ceset:null,dar:null,im:null,p:null,lt:0,ls:0,err:null},NOK=[[21.5,30.5],[38.5,30.5],[17.5,17.5],[42.5,20.5],[24.5,14.5]];
+ /* örtü: tek yüzey. Boyun, göğüs, diz ve ayak kumaşın altından okunur; etek yere kıvrılarak iner */
+ function ortuG(){const N=26,M=12,p=[],ix=[],g=new THREE.BufferGeometry(),pr=[[0,.02],[.05,.17],[.10,.21],[.155,.20],[.20,.12],[.27,.22],[.36,.245],[.47,.20],[.55,.175],[.66,.185],[.73,.15],[.84,.10],[.90,.17],[.94,.19],[.97,.08],[1,.015]],gen=[[0,.12],[.1,.16],[.2,.20],[.28,.33],[.45,.28],[.6,.25],[.8,.18],[1,.13]],
+  al=(L,t)=>{for(let i=1;i<L.length;i++)if(t<=L[i][0]){let k=(t-L[i-1][0])/(L[i][0]-L[i-1][0]);k=k*k*(3-2*k);return L[i-1][1]+(L[i][1]-L[i-1][1])*k;}return L[L.length-1][1];};
+  for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){const u=i/N,w=j/M*2-1,h=al(pr,u),e=al(gen,u),z=w*(e+.17+.025*Math.sin(u*31+w*2)),q=Math.abs(z)/e,d=q<1?Math.pow(1-q*q,.42):0,kv=.010*Math.sin(u*43+w*5)+(q>=1?.016*Math.abs(Math.sin(u*27+(w>0?1:0))):0),bac=u>.56&&u<.93?.05*Math.exp(-Math.pow(z/.05,2)):0;p.push((u-.5)*2.06,Math.max(.018,.03+h*d*1.25-bac+kv),z);}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;ix.push(a,a+1,b,b,a+1,b+1);}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(p.length/3*2),2));g.setIndex(ix);g.computeVertexNormals();return g;}
+ function cesetM(){const k=0x9c907a,b=0x3a2a1c,i=0x8a7450,A=[[RG.box,0,.012,0,2.36,.02,1.10,0x241a14],[ortuG(),0,0,0,1,1,1,k],[RG.box,.36,.022,.60,.40,.012,.24,0x3e120e,0,.3],[RG.box,-.30,.05,.52,.34,.05,.09,0x8a6a54,0,.7,.15]];
+  for(const[x,z]of[[-1.55,-1],[1.55,-1],[-1.55,1],[1.55,1]])A.push([RG.cyl,x,.42,z,.05,.84,.05,b],[RG.sph,x,.85,z,.06,.05,.06,b]);
+  for(const z of[-1,1])A.push([RG.box,0,.66,z,3.06,.035,.035,i]);A.push([RG.box,-1.55,.66,0,.035,.035,1.98,i]);
+  /* sönük fener ve kanıt sepeti */A.push([RG.cyl,1.36,.10,.72,.11,.20,.11,0x2c2620],[RG.cyl,1.36,.24,.72,.07,.08,.07,0x5c5448],[RG.box,-1.26,.11,.72,.34,.22,.24,0x5a4128],[RG.box,-1.26,.23,.72,.26,.02,.17,0xc8bb9c]);const G=KIR718.paint(A),C=G.attributes.color,Q=G.attributes.position;/* örtünün rengi noktalı değil, kıvrıma göre: çukur koyu, sırt açık */for(let n=36;n<36+26*12*6;n++){const f=.62+Math.min(.42,Q.getY(n)*1.35);C.setXYZ(n,.50*f,.46*f,.385*f);}return G;}
+ function darM(){const a=0x3a2a1c,b=0x241811,i=0x9a835c,A=[[RG.box,0,.55,0,2.3,.10,1.9,a],[RG.box,-.95,.27,.75,.12,.54,.12,b],[RG.box,.95,.27,.75,.12,.54,.12,b],[RG.box,-.95,.27,-.75,.12,.54,.12,b],[RG.box,.95,.27,-.75,.12,.54,.12,b],[RG.box,-.85,1.95,-.6,.16,2.8,.16,b],[RG.box,-.15,3.28,-.6,1.6,.14,.14,b],[RG.box,-.55,2.98,-.6,.09,.72,.09,a,0,0,-.8],[RG.cyl,.42,2.92,-.6,.022,.62,.022,i]];
+  for(let q=0;q<8;q++){const t=q/8*6.283;A.push([RG.sph,.42+Math.sin(t)*.13,2.46+Math.cos(t)*.17,-.6,.035,.045,.035,i]);}for(let q=0;q<3;q++)A.push([RG.box,1.34+q*.24,.42-q*.15,0,.26,.07,.86,a]);return KIR718.paint(A);}
+ const sil=k=>{const m=S[k];if(!m)return;if(m.parent)m.parent.remove(m);m.geometry.dispose();S[k]=null;};
+ function koy(k,geo,p,ry){const m=new THREE.Mesh(geo,KIR718.mt());m.position.set(p.x,0,p.z);m.rotation.y=ry||0;m.name=k+'1094';m.castShadow=!LOW;m.receiveShadow=true;m.userData.k21=1;m.userData.keep12=1;S.z.group.add(m);S[k]=m;}
+ function imSil(){if(!S.im||!S.z)return;const i=S.z.inter.indexOf(S.im);if(i>=0)S.z.inter.splice(i,1);S.im=null;S.p=null;}
+ function kur(){const z=TOWN;if(!z||!z.group||typeof KIR718==='undefined')return;if(S.z!==z){if(S.z){sil('ceset');sil('dar');}S.z=z;S.im=S.p=null;S.no=0;}const r=V.on()?V.rec():null,v=r&&r.d,no=v?r.no*10+v.saat+1:0;
+  if(S.no!==no){sil('ceset');imSil();S.no=no;if(v){const n=NOK[(r.no+v.saat)%NOK.length],p=CK1078.yer(z,n[0],n[1],2.6);if(p){S.p=p;koy('ceset',cesetM(),p,(v.saat-2)*.5);S.im={kind:'olay1094',x:p.x,z:p.z,r:2.1,g:null,label:T2('Olay yeri','The scene'),get hidden(){return !V.on()||!V.rec().d;},act(){sfx('ui_open');openX('katil1094');}};z.inter.push(S.im);}}}
+  const d=!!(v&&v.as!=null);if(d!==!!S.dar){sil('dar');if(d){const p=CK1078.yer(z,36,28.5,2.6)||{x:36.5,z:29};koy('dar',darM(),p,.25);}}}
+ const yakin=()=>!!(S.p&&Z===TOWN&&P&&Math.hypot(P.x-S.p.x,P.z-S.p.z)<4.5);
+ const LAF=[['Kapını kilitle bu gece.','Lock your door tonight.'],['Aramızdan biri. Aramızdan biri yaptı.','One of us. One of us did it.'],['Ben bir şey görmedim. Görsem de söylemem.','I saw nothing. If I had, I would not say.'],['Konsey birini bulur. Hep bulur.','The Council will find someone. It always does.'],['Çocukları suya yollamıyoruz artık.','We no longer send the children for water.']];
+ function laf(){if(!HK29||HK29.talk)return;const o=HK29.list.find(o=>o.vis&&!o.talk&&!o.sz28&&o.kind!=='kid'&&Math.hypot(o.x-P.x,o.z-P.z)<4.5);if(!o)return;const l=LAF[S.ls++%LAF.length];bark29(o,T2(l[0],l[1]));S.lt=T+45;}
+ if(V.AK){
+  V.S.degis=()=>{try{kur();}catch(e){S.err=String(e);console.warn('1094 yer',e);}};
+  let t=1,own=null;XTICK.push(dt=>{if((t-=dt)>0)return;t=.8;if(!P||Z!==TOWN)return;if(own!==P){own=P;S.no=-1;}V.S.degis();if(V.on()&&V.rec().d&&T>S.lt)laf();});
+  /* konuşma kartı */
+  const _s=show29;show29=function(o){const r=_s.apply(this,arguments);try{const v=V.on()&&V.rec().d,i=v&&o?v.s.findIndex(q=>q.n===o.n):-1,tn=v&&o&&v.w===o.n&&V.tanik(),N=HK29.el&&HK29.el.querySelector('nav');if(N&&(i>=0||tn)&&!N.querySelector('[data-kt94]')){N.insertAdjacentHTML('afterbegin',`<button data-kt94="${i}">${i>=0?T2('O gece','That night'):T2(`${v.s[v.e].n} o gece`,`${v.s[v.e].n} that night`)}</button>`);N.querySelector('[data-kt94]').onclick=e=>{e.stopPropagation();if(i>=0){close29();DEFTER1094.ac(i);}else{const c=V.tanikSor();if(c)show29(o,T2(c[0],c[1]));}};}}catch(e){console.warn('1094 kart',e);}return r;};
+  try{MUHUR780.TUR.olay1094='goz';}catch(e){self.KH&&KH(e)}
+ }
+ return{S,kur,yakin,NOK};
+})();
+
+/* 1094c · Soruşturma defteri: solda kurban, süre ve bulgular; sağda altı kişi ve söyledikleri. Oyun çelişkiyi işaretlemez, işareti oyuncu koyar.
+   İsim iki adımda verilir, sabaha kadar geri alınabilir. Kapanan dosyada yalnız kimin öldüğü, kimin asıldığı ve o günkü bulgular yazar. */
+const DEFTER1094=(()=>{
+ const V=KATIL1094,T2=(a,b)=>T16(a,b),S={i:0,ver:0,son:null},ISR=[['işaret yok','no mark'],['şüpheli','suspect'],['temiz','clear']],AY=['yara','boy','iz'],AD={yara:['Yara','The wound'],boy:['Vuruş','The blow'],iz:['İz','Traces']};
+ const yuz=(n,k,b)=>{try{const q=npcPortrait233(n);return q?npcImg233(q,k,b,Math.round(b*1.25)):'';}catch(e){return '';}};
+ const tarif=q=>T2(`${V.EL[q.el][0]}, ${V.BOY[q.boy][0]}. Üstünde ${V.IZ[q.iz][0]} var.`,`${V.EL[q.el][1]}, ${V.BOY[q.boy][1]}. Traces of ${V.IZ[q.iz][1]} on the clothes.`).replace(/^./,c=>c.toLocaleUpperCase(T16('tr','en')));
+ function bulgular(v){const yk=YER1094.yakin();return `<ul class="kt94b">${AY.map((k,i)=>{const b=i<v.gor&&V.bulgu(v,k);return `<li class="${b?'':'bos'}"><b>${T2(AD[k][0],AD[k][1])}</b><span>${b?T2(b[0],b[1]):T2('Henüz bakmadın.','Not examined yet.')}</span></li>`;}).join('')}</ul>${v.gor<3?(yk?`<button type="button" class="btn" data-kt="bak">${T2('Örtünün altına bak','Look under the cloth')}</button>`:`<p class="kt94n">${T2('Bakmak için cesedin başında olman gerek.','You have to stand by the body to examine it.')}</p>`):''}`;}
+ function kisi(v,i){const q=v.s[i],h=V.kisi(q.n),so=v.sor[i]||[],m=v.not[i]||0,kal=Z===TOWN,ks=so.includes('nerede'),A=['nerede','ilgi','kim'].concat(ks?['yuz']:[]);
+  return `<section class="kt94k"><header>${yuz(q.n,'kt94y',64)}<div><h3>${esc(q.n)}</h3><p>${esc(ISAD(h))}. ${esc(tarif(q))}</p></div><button type="button" class="kt94m m${m}" data-kt="isaret">${T2(ISR[m][0],ISR[m][1])}</button></header>
+   <dl>${A.filter(k=>so.includes(k)).map(k=>{const y=V.yanit(v,i,k);return `<dt>${T2(k==='yuz'?'Yalan söylüyorsun.':V.SORU[k][0],k==='yuz'?'You are lying.':V.SORU[k][1])}</dt><dd>${esc(T2(y[0],y[1]))}</dd>`;}).join('')}${i===v.e&&v.ts?`<dt>${esc(v.w)}</dt><dd>${esc(T2(V.tanik()[0],V.tanik()[1]))}</dd>`:''}</dl>
+   ${q.b&&!so.includes('kim')?`<p class="kt94n">${T2(`${q.n} artık seninle konuşmuyor.`,`${q.n} no longer speaks to you.`)}</p>`:kal?`<div class="kt94s">${A.filter(k=>!so.includes(k)&&!q.b).map(k=>`<button type="button" class="btn" data-ktsor="${k}">${T2(V.SORU[k][0],V.SORU[k][1])}</button>`).join('')}</div>`:`<p class="kt94n">${T2('Soru sormak için kalede olman gerek.','You have to be in the keep to ask questions.')}</p>`}
+   ${ks&&!so.includes('yuz')&&!q.b?`<p class="kt94n">${T2('Boş yere yalancı dersen bir daha konuşmaz, kale de duyar.','Call someone a liar for nothing and they will not speak again, and the keep will hear of it.')}</p>`:''}
+   ${v.as==null?S.ver===i+1?`<div class="kt94v"><p>${T2(`${q.n} sabaha asılacak.`,`${q.n} will hang at dawn.`)}</p><button type="button" class="btn kt94e" data-kt="ver">${T2('Adını yaz','Write the name')}</button><button type="button" class="btn" data-kt="vaz">${T2('Vazgeç','Step back')}</button></div>`:`<button type="button" class="kt94o" data-kt="once">${T2('Konsey’e bu ismi ver','Give the Council this name')}</button>`:''}</section>`;}
+ const ISAD=h=>T2(h[1],ENG[h[4]]||h[1]),ENG={asci:'Cook',garson:'Server',avci:'Relic hunter',cirakd:'Smith’s apprentice',ciraks:'Alchemy apprentice',yazman:'Scribe',deger:'Appraiser',katip:'Council clerk',nobet:'Guard',derin:'Deep worker',tuccar:'Trader',firin:'Baker',odun:'Woodcutter',supur:'Ash sweeper',kumar:'Gambler',ebe:'Midwife',otaci:'Herbalist',kacak:'Boatman',multeci:'Refugee'};
+ const eski=r=>r.eski.length?`<section class="kt94c"><h4>${T2('Kapanan dosyalar','Closed files')}</h4>${r.eski.slice().reverse().map(o=>`<article><p><b>${esc(o.kt)}</b> ${T2('öldürüldü.','was murdered.')} <b>${esc(o.as)}</b> ${T2('asıldı.','was hanged.')}</p>${(o.b||[]).map(b=>`<span>${T2(b[0],b[1])}</span>`).join('')}</article>`).join('')}</section>`:'';
+ function html(){if(!P)return '';const r=V.rec(),v=r.d;if(!v)return `<div class="kt94 tek"><p class="xnote">${r.eski.length?T2('Şu an açık dosya yok.','No file is open.'):T2('Kalede henüz kimse öldürülmedi.','No one has been murdered in the keep yet.')}</p>${eski(r)}</div>`;if(!v.s[S.i])S.i=0;const g=v.t;
+  return `<div class="kt94"><aside><h3>${T2(`${esc(v.kt)} öldürüldü`,`${esc(v.kt)} was murdered`)}</h3><p class="kt94t">${v.as!=null?T2(`${esc(v.s[v.as].n)} sabaha asılacak.`,`${esc(v.s[v.as].n)} hangs at dawn.`):T2(`Konsey ${g} gün daha bekler. Sonra kendi seçer.`,`The Council waits ${g} more ${g===1?'day':'days'}. Then it chooses.`)}</p>${v.as!=null?`<button type="button" class="btn" data-kt="geri">${T2('İsmi geri al','Take the name back')}</button>`:''}${bulgular(v)}${eski(r)}</aside>
+   <div><nav class="kt94l" aria-label="${T2('Altı kişi','The six')}">${v.s.map((q,i)=>`<button type="button" data-kti="${i}" class="${S.i===i?'on ':''}m${v.not[i]||0}" aria-pressed="${S.i===i}">${yuz(q.n,'kt94y',34)}<span>${esc(q.n)}</span></button>`).join('')}</nav>${kisi(v,S.i)}</div></div>`;}
+ function bind(b){const R=()=>renderPanel(),q=(s,f)=>b.querySelectorAll(s).forEach(x=>x.onclick=()=>f(x)),v=()=>V.rec().d;
+  q('[data-kti]',x=>{S.i=+x.dataset.kti;S.ver=0;sfx('ui_tab');R();});
+  q('[data-ktsor]',x=>{const k=x.dataset.ktsor;V.sor(S.i,k);sfx(k==='yuz'?'ui_err':'ui_ok');R();});
+  q('[data-kt]',x=>{const k=x.dataset.kt,d=v();if(!d)return;if(k==='bak'){if(YER1094.yakin())V.incele();}else if(k==='isaret'){d.not[S.i]=((d.not[S.i]||0)+1)%3;save();}else if(k==='once')S.ver=S.i+1;else if(k==='vaz')S.ver=0;else if(k==='geri')V.geri();else if(k==='ver'&&S.ver===S.i+1){V.ver(S.i);S.ver=0;sfx('equip');R();return;}sfx('ui_tab');R();});}
+ const ac=i=>{if(i>=0)S.i=i;S.ver=0;sfx('ui_open');openX('katil1094');};
+ if(V.AK){XP.katil1094={get t(){return T2('Soruşturma Defteri','The Inquiry');},html,bind};try{MUHUR780.PAN['x:katil1094']='goz';}catch(e){self.KH&&KH(e)}
+  /* Kuyu Defteri'nden de açılır */const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const K=$('#pTabs');if(K&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&(V.rec().d||V.rec().eski.length)&&!K.querySelector('[data-kt94t]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kt94t>${T2('Soruşturma','Inquiry')}</button>`);K.querySelector('[data-kt94t]').onclick=()=>openX('katil1094');}}catch(e){self.KH&&KH(e)}return r;};}
+ return{S,ac,html};
+})();
 
 })();
 </script>

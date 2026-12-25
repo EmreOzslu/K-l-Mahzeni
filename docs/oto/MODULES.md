@@ -956,3 +956,6 @@
 | `x/1093a_dil.js` | 1093 · Kuyunun dili (öneri 18): Fırtına Cadısı büyüsünü seçmez, cümlesini kurar. "Vurulursam, vuran donar." | 16 |
 | `x/1093b_halka.js` | 1093b · Sözün halkası: söylenen cümle, söyleyenin ayağının dibinde kendi harfleriyle bir halka olur, döner ve söner. Bozuk cümlenin harfleri sıradan çıkmıştır. | 3 |
 | `x/1093c_panel.js` | 1093c · Dil penceresi: Beceriler'in yanındaki sekme. Cümle büyük yazılır, her kelimesi düğmedir; dokununca altında o yere gelebilecek kelimeler açılır. | 6 |
+| `x/1094a_vaka.js` | 1094 · Kaledeki katil (öneri 39): her kayıtta başka kurulan bir soruşturma. Yanlış kişiyi astırabilirsin; oyun bunu söylemez. | 13 |
+| `x/1094b_yer.js` | 1094b · Olay yeri ve darağacı. Vaka açılınca kasabanın bir köşesinde üstü örtülü ceset, dört kazık ve ip durur; başında incelenir. | 6 |
+| `x/1094c_defter.js` | 1094c · Soruşturma defteri: solda kurban, süre ve bulgular; sağda altı kişi ve söyledikleri. Oyun çelişkiyi işaretlemez, işareti oyuncu koyar. | 6 |
