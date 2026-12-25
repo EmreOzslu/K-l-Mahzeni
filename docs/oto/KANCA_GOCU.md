@@ -7,7 +7,7 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `killEnemy` | 54 | 39 | 10 | 5 | kill |
 | `dealHit` | 60 | 8 | 44 | 8 | hit |
 | `enterFloor` | 46 | 9 | 34 | 3 | floor |
-| `renderPanel` | 51 | 46 | 4 | 1 | — |
+| `renderPanel` | 61 | 56 | 4 | 1 | — |
 | `enemyHitPlayer` | 29 | 4 | 24 | 1 | hurt |
 | `useSkill` | 25 | 9 | 13 | 3 | skill |
 | `spawnProj` | 1 | 1 | 0 | 0 | — |
@@ -45,7 +45,7 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `killEnemy` | `src/js/paket/40_wave4.js:23` | 164 |
 | `killEnemy` | `src/js/paket/77_r2.js:99` | 166 |
 | `killEnemy` | `src/js/dunya/98_town10.js:50` | 201 |
-| `killEnemy` | `src/js/paket/77_r2.js:108` | 209 |
+| `killEnemy` | `src/js/paket/77_r2.js:120` | 209 |
 | `killEnemy` | `src/js/paket/13_content.js:59` | 222 |
 | `killEnemy` | `src/js/ses/99zzz_snd12.js:14` | 242 |
 | `killEnemy` | `src/js/gorsel/64_anim.js:51` | 264 |
@@ -71,11 +71,11 @@ Sınıf **sonra** = aslı çağrıldıktan sonra yalnız tepki: `ON.add(olay, �
 | `killEnemy` | `src/js/paket/18_km2.js:220` | 639 |
 | `killEnemy` | `src/js/dunya/39_wave3.js:57` | 681 |
 | `killEnemy` | `src/js/oynanis/54_craft.js:86` | 684 |
-| `killEnemy` | `src/js/dunya/99zzzzzzzzzzz_cnt25.js:78` | 734 |
+| `killEnemy` | `src/js/dunya/99zzzzzzzzzzz_cnt25.js:78` | 737 |
 | `killEnemy` | `src/js/oynanis/20_mid.js:21` | 841 |
 | `killEnemy` | `src/js/paket/21_fun2.js:114` | 1186 |
 | `killEnemy` | `src/js/oynanis/46_lords.js:101` | 1296 |
-| `killEnemy` | `src/js/paket/61_v15.js:40` | 1536 |
+| `killEnemy` | `src/js/paket/61_v15.js:40` | 1537 |
 | `killEnemy` | `src/js/paket/21_fun2.js:73` | 1658 |
 | `useSkill` | `src/js/paket/99zzzzzzzzzzzz_fix26.js:11` | 145 |
 | `useSkill` | `src/js/oynanis/54_craft.js:89` | 162 |

@@ -42,6 +42,6 @@ const PEN1097=(()=>{
  const git=n=>{S.n=n;S.laf='';S.son=null;S.ver=null;sfx('ui_tab');renderPanel();},ac=n=>{if(n)S.n=n;S.son=null;S.ver=null;sfx('ui_open');openX('bag1097');};
  if(Y.AK){XP.bag1097={get t(){return T2('Kim Kiminle','Who Is With Whom');},html,bind:bagla};try{MUHUR780.PAN['x:bag1097']='konus';}catch(e){}
   {const _s=show29;show29=function(o){const r=_s.apply(this,arguments);try{const N=HK29.el&&HK29.el.querySelector('nav');if(Y.on()&&o&&o.kind!=='kid'&&N&&!N.querySelector('[data-bg97]')&&h(o.n)){N.insertAdjacentHTML('beforeend',`<button data-bg97>${T2('Kiminle aran iyi?','Who are you close to?')}</button>`);N.querySelector('[data-bg97]').onclick=e=>{e.stopPropagation();close29();konus(o.n);ac(o.n);};}}catch(e){console.warn('1097 kart',e);}return r;};}
-  {const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K0=$('#pTabs');if(K0&&PANEL==='x'&&XK==='kuyu1078'&&Y.on()&&!K0.querySelector('[data-bg97]')){K0.insertAdjacentHTML('beforeend',`<button class="tab" data-bg97>${T2('Kim kiminle','Who is with whom')}</button>`);K0.querySelector('[data-bg97]').onclick=()=>ac();}}catch(e){}return r;};}}
+  ON.add('panel',()=>{try{const K0=$('#pTabs');if(K0&&PANEL==='x'&&XK==='kuyu1078'&&Y.on()&&!K0.querySelector('[data-bg97]')){K0.insertAdjacentHTML('beforeend',`<button class="tab" data-bg97>${T2('Kim kiminle','Who is with whom')}</button>`);K0.querySelector('[data-bg97]').onclick=()=>ac();}}catch(e){}},0,'panel1097');}
  return{S,ac,konus,html,el,bilinen,git};
 })();

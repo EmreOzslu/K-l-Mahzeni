@@ -48,9 +48,8 @@ with sync_playwright() as p:
     # kat
     ev("P.atl7={};for(let i=0;i<60;i++)P.atl7[i]='katedral';P.lvl=30;P.maxFloor=60;calcStats();P.hp=ST.maxHp;P.ifr=9e9;YER1132.S.zorla=1;P.k1132.Y.length=0;P.k1132.kc.length=0;window.KF=Z;enterFloor(8)")
     pg.wait_for_function("()=>__ev('Z!==KF')&&"+YUK,timeout=240000);pg.wait_for_timeout(1500);TEM="for(const e of Z.enemies)if(e.rig)e.rig.root.visible=false;Z.enemies.length=0;document.querySelectorAll('#atl7,.modal,#dly5').forEach(x=>x.remove());";ev(TEM+"1")
-    for _ in range(40):
-        if ev("!!YER1132.S.al"):break
-        pg.wait_for_timeout(700)
+    # Eski bölgenin yoldaş kaydı bir kare kalabilir: yalnız güncel katın canlı nesnesini sına.
+    pg.wait_for_function("()=>__ev(\"!!YER1132.S.al&&YER1132.S.al.z===Z&&Z.allies.includes(YER1132.S.al.a)\")",timeout=35000)
     r=J("const S=YER1132.S;return [S.err,!!S.al,!!S.yu,Z.allies.filter(a=>a.y1132).length]");ok('hayvan yanında, katta yuva var',r==[None,True,True,1],r)
     r=J(TEM+"""const a=YER1132.S.al.a,p=freeSpot(Z,P.x+3,P.z),e=spawnEnemy(Z,'zombie',p.x,p.z,0,{aggro:1});e.hp=e.max=1e7;e.dmg=0;const h0=e.hp;for(let i=0;i<260;i++){a.cd-=.03;a.tik(.03);}const v=h0-e.hp;hitTarget(e,a,10,'phys');const c=a.max-a.hp;Z.enemies.length=0;e.rig.root.visible=false;return [v>0,c>5,YER1132.S.err]""")
     ok('hayvan vurur ve yara alır',r==[True,True,None],r)
@@ -66,9 +65,8 @@ with sync_playwright() as p:
     ev("window.KF=Z;switchZone(TOWN,{x:30,z:33})");pg.wait_for_timeout(1500);r=J("const r=P.k1132;return [r.tas,r.Y.length,r.hey.length,P.stash.some(i=>i&&i.id==='t1132'),YER1132.S.err]");ok('dönünce yumurta samana, heybe sandığa',r==[None,1,0,True,None],r)
     # ölüm ve kaçış
     ev("window.KF=Z;enterFloor(9)");pg.wait_for_function("()=>__ev('Z!==KF')&&"+YUK,timeout=240000);ev(TEM+"1")
-    for _ in range(40):
-        if ev("!!YER1132.S.al"):break
-        pg.wait_for_timeout(700)
+    # Eski bölgenin yoldaş kaydı bir kare kalabilir: yalnız güncel katın canlı nesnesini sına.
+    pg.wait_for_function("()=>__ev(\"!!YER1132.S.al&&YER1132.S.al.z===Z&&Z.allies.includes(YER1132.S.al.a)\")",timeout=35000)
     r=J("const n=P.k1132.L.length,a=YER1132.S.al.a;a.h.g.huy=[0,0];a.gu=GEN1132.guc(a.h);a.hp=-1;updateAllies(.016);return [n,Z.allies.length]");pg.wait_for_timeout(3500);q=J("return [P.k1132.L.length,P.k1132.yol,YER1132.S.al,P.k1132.ol.slice(-1)[0].n,YER1132.S.err]");ok('ölen hayvan defterden düşer',q[0]==r[0]-1 and q[1:]==[0,None,'dustu',None],[r,q])
     r=J("const r=P.k1132,h=r.L.find(q=>GEN1132.yetiskin(q));h.g.huy=[1,1];h.yr=0;r.yol=h.i;const a=YER1132.indir();a.hp=a.max*.2;const n=r.L.length;for(let i=0;i<90;i++)if(Z.allies.includes(a))a.tik(.03);return [Z.allies.includes(a),r.L.length===n,h.yr>GEN1132.gun(),r.yol,YER1132.S.err]");ok('ürkek ölmez, eve kaçar',r==[False,True,True,0,None],r)
     ok('hata yok',not js,js[:3]);c.close()

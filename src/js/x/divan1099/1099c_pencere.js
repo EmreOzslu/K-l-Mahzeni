@@ -39,6 +39,6 @@ const PEN1099=(()=>{
  function bagla(b){b.querySelectorAll('[data-dv]').forEach(x=>x.onclick=()=>{const v=hamle(x.dataset.dv,+x.dataset.i,x.dataset.n);sfx(v?'ui_ok':'ui_err');renderPanel();});}
  const ac=(say,no)=>{S.say=say||'liste';if(say==='dava'){if(S.no!==no||S.sn||!S.ek){S.no=no;yenile();}}else S.log=[];sfx('ui_open');openX('divan1099');};
  if(V.AK){XP.divan1099={get t(){return S.say==='hucre'?T2('Demir Hücre','The Iron Cell'):T2('Divan','The Divan');},html,bind:bagla};try{MUHUR780.PAN['x:divan1099']='terazi';}catch(e){}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Divan','The Divan')}</button>`);K.querySelector('[data-dvt]').onclick=()=>ac('liste');}}catch(e){}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Divan','The Divan')}</button>`);K.querySelector('[data-dvt]').onclick=()=>ac('liste');}}catch(e){}},0,'panel1099');}
  return{S,ac,html,hamle,yenile};
 })();

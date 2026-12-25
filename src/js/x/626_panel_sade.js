@@ -66,7 +66,7 @@ queueMicrotask(()=>{
  }
  let q=0;
  function sonra(){if(q)return;q=requestAnimationFrame(()=>{q=0;/* önce yazılar, sonra ölçüm: tersi bütün paneli iki kez ölçtürüyordu (1014) */try{kilit();}catch(e){}try{okunur();}catch(e){}try{sekme();}catch(e){}});}
- {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set'){const d=document.getElementById('st20');if(d)d.classList.remove('on');}}catch(e){}sonra();return r;};}
+ ON.add('panel',()=>{try{if(PANEL!=='set'){const d=document.getElementById('st20');if(d)d.classList.remove('on');}}catch(e){}sonra();},0,'panel626');
  document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('.kt626');
   if(t){document.body.classList.toggle('kh626');kilit();return;}

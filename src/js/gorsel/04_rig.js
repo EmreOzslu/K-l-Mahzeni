@@ -10,7 +10,7 @@ const blobMat=(()=>{
  c.fillStyle=g;c.fillRect(0,0,64,64);
  return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,opacity:.71,depthWrite:false});
 })();
-function mkMat(col,o){o=o||{};if(!HIGH)return new THREE.MeshLambertMaterial({color:col,map:o.nomap?null:TEX.grime,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});return new THREE.MeshStandardMaterial({color:col,map:o.nomap?null:TEX.grime,roughness:o.r!=null?o.r:.82,metalness:o.m||0,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
+function mkMat(col,o){o=o||{};if(col==null)col=0xffffff;if(!HIGH)return new THREE.MeshLambertMaterial({color:col,map:o.nomap?null:TEX.grime,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});return new THREE.MeshStandardMaterial({color:col,map:o.nomap?null:TEX.grime,roughness:o.r!=null?o.r:.82,metalness:o.m||0,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
 function mesh(g,m,par,x,y,z,sx,sy,sz){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);if(sx!=null)o.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);par.add(o);return o;}
 function weaponMesh(m,col){
  const g=new THREE.Group(),metal=mkMat(col||0xa8a8b0,{m:.75,r:.32}),wood=mkMat(0x5a3a22),dark=mkMat(0x2a2420,{m:.4}),glow=new THREE.MeshBasicMaterial({color:col||0xff8a3c});

@@ -18,9 +18,10 @@ def ac(b,q='',w=844,h=390):
     pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'high',sound:false,k21cin:false,lang:'tr'}));")
     pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr'+q,wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
-    ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};startGame(newPlayer('sovalye','QA',0),true);1")
+    ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};(()=>{const p=newPlayer('sovalye','QA',0);p.intro27=1;p.prolog10=1;startGame(p,true);KAM1087.S.bek=false;})();1")
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")&&"+YUK,timeout=240000)
-    ev("FGOV.grace=Infinity;document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());1");return c,pg,js,ev
+    # Divan testi giriş sinemasını değil, oyuncunun açtığı pencereyi ölçer.
+    ev("KAM1087.S.bek=false;FGOV.grace=Infinity;document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());1");return c,pg,js,ev
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],executable_path=os.getenv('KM_CHROME') or None)
     c,pg,js,ev=ac(b);J=lambda s:json.loads(ev('JSON.stringify((()=>{'+s+'})())'));pg.wait_for_timeout(1500);ev("P.lvl=30;P.maxFloor=30;calcStats();P.gold=1e6;YER1097.S.bek=9999;1")
@@ -33,7 +34,7 @@ with sync_playwright() as p:
     if OUT:os.makedirs(OUT,exist_ok=True);pg.screenshot(path=f'{OUT}/durusma.png')
     # --- pencere ve hamleler
     ev("DIVAN1099.S.ds.i.act();1");r=J("return[PANEL,XK,document.querySelectorAll('.dvy li').length,document.querySelectorAll('.v9kn li').length,document.querySelectorAll('[data-dv]').length]");ok('duruşma penceresi: üç yargıç, üç kanıt',r[:4]==['x','divan1099',3,3],r)
-    pg.wait_for_timeout(500)
+    pg.wait_for_function("()=>!document.querySelector('#panel').getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect.getTiming().iterations!==Infinity)",timeout=60000)  # açılış animasyonu yavaş makinede 500 ms'de bitmiyor
     if OUT:pg.screenshot(path=f'{OUT}/yatay.png')
     KUT="const g=document.querySelector('.dv99').getBoundingClientRect(),K=[...document.querySelectorAll('.dv99 *')].map(e=>e.getBoundingClientRect()).filter(q=>q.width);if(K.some(q=>q.top<g.top-1))return[-1,0,0,0];return[Math.min(...K.map(q=>q.left)),Math.max(...K.map(q=>q.right)),innerWidth,Math.min(...[...document.querySelectorAll('.dv99 .btn')].map(e=>e.getBoundingClientRect().height))]"
     r=J(KUT);ok('yatay telefonda taşma yok, düğmeler dokunulur',r[0]>=0 and r[1]<=r[2] and r[3]>=40,r)

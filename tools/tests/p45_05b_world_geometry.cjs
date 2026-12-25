@@ -27,7 +27,8 @@ for(let y=0;y<W;y++)for(let x=0;x<W;x++){
  nSamples+=2;
 }
 const forestOnlyHash=[a.M.hashes,b.M.hashes];assert.ok(forestOnlyHash[1]<forestOnlyHash[0]/50);
-const snapshot=z=>JSON.stringify({...z,grid:Array.from(z.grid),road:Array.from(z.road),seen:Array.from(z.seen),pil:Array.from(z.pil)});
+/* yer adı geometri değildir: 1084'te 'Kül Krateri' → 'Cam Krateri' oldu */
+const snapshot=z=>JSON.stringify({...z,rooms:z.rooms.map(({poi:{n,...poi},...r})=>({...r,poi})),grid:Array.from(z.grid),road:Array.from(z.road),seen:Array.from(z.seen),pil:Array.from(z.pil)});
 const totals={hashes:[0,0],rounds:[0,0],rng:[0,0]},proof=[];
 for(const seed of [9091,1,7,19,101,333,983,2026,2048,99991]){
  const A={pil:new Set()},B={pil:new Set()};
