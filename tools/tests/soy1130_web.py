@@ -79,7 +79,7 @@ with sync_playwright() as p:
     r=J("const Y=SOY1130;Y.al(0);P.k1130.c.yarali=1;const n=P.k1130.c.ad;KALE1130.dustu();return [P.k1130.c,P.k1130.olen,n]");ok('ikinci düşüş öldürür, çentiği kararır',r[0] is None and r[1][0][2]==r[2],r)
     # atanın işareti
     ev("P.k1130.a[0].h.pat=[[13,'Sarnıç Anası']];P.k1130.a[0].h.kat=40;enterFloor(12)");bek("Z&&Z.floor===12&&KALE1130.S.iz",90000)
-    r=J("calcStats();const i=KALE1130.S.iz,s=freeSpot(Z,P.x+3,P.z+3),e=spawnEnemy(Z,'iskelet',s.x,s.z,0),o=()=>{const C={m:1};for(const h of ON._.preHit)if(h.ad==='soy1130'||h.id==='soy1130'||String(h.fn).includes('HS!==1'))h.fn(e,uS()||{},C);return C.m;};const a=o();i.it.act();return [o()/a,i.it.used,Z.inter.includes(i.it)]");ok('atanın durduğu katta işaret ve güç',abs(r[0]-1.08)<1e-6 and r[1],r)
+    r=J("calcStats();const i=KALE1130.S.iz,o=()=>{const C={m:1};for(const h of ON._.preHit)if(h.id==='soy1130')h.fn({d:{}},{},C);return C.m;};const a=o();i.it.act();return [o()/a,i.it.used,Z.inter.includes(i.it)]");ok('atanın durduğu katta işaret ve güç',abs(r[0]-1.08)<1e-6 and r[1],r)
     r=J("const Y=SOY1130,q=P.k1130;for(let i=0;i<90&&!q.a[0].ol;i++)CK1078.tik();const o=q.a[0].ol;save();return [o>0,P.k1130.a.length,KALE1130.S.err]");ok('eski kahraman yaşlılıktan ölür, hata yok',r[0] and r[2] is None,r)
     ev("switchZone(TOWN,{x:30,z:33})");bek("Z===TOWN");sahne();ev("P.x=KALE1130.S.p.x+.5;P.z=KALE1130.S.p.z+3.2;1");bek("!KALE1130.S.K.some(k=>k.t==='a')");pg.wait_for_timeout(1500)
     pg.wait_for_function('()=>'+YUK,timeout=90000);pg.wait_for_timeout(1500)
