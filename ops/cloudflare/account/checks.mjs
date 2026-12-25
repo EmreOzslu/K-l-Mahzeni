@@ -245,3 +245,5 @@ console.log('Native 100-level cap enforced; legacy >100 row can be repaired to 1
  for(const bad of [fresh.replace(deck,'BAD_SLOT'),fresh+deck,fresh+old])assert.throws(()=>patchAscensionArt(bad),/Ascension portrait/);
  console.log('Protected slot portrait: strict legacy/deck editions, class cache URL parity, missing/duplicate/mixed anchor rejection passed.');
 }
+// Opening 1110: published files and the one-time deed name.
+await import('./acilis1110.test.mjs');

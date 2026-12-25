@@ -45,7 +45,7 @@ export function sameReceipt(row,body){
 // Validate the persisted character envelope, not item values or game balance.
 // The opening (1110) creates the character before its name is known; the name
 // is written once, on the deed, in the same snapshot that closes the 'gemi' stage.
-export const signsDeed1110=(old,next)=>old?.s1110?.st==='gemi'&&['yol','bitti'].includes(next?.s1110?.st)&&
+const signsDeed1110=(old,next)=>old?.s1110?.st==='gemi'&&['yol','bitti'].includes(next?.s1110?.st)&&
  typeof next.name==='string'&&next.name.trim().length>=2&&next.name.length<=16;
 // Preserve older readable records without newer metadata. Never replace the
 // known identity or a structurally intact inventory with a damaged payload.
@@ -59,6 +59,8 @@ function validSnapshot(old,next){
  for(const k of ['inv','stash'])if((next[k]!==undefined||Array.isArray(old?.[k]))&&!Array.isArray(next[k]))return false;
  if((next.eq!==undefined||record(old?.eq))&&!record(next.eq))return false;
  if(old){
+  // A signed deed never reopens, so the name step above cannot be repeated.
+  if(next.s1110?.st==='gemi'&&old.s1110?.st!=='gemi')return false;
   for(const k of ['cls','name'])if(typeof old[k]==='string'&&old[k].trim()&&next[k]!==old[k]&&!(k==='name'&&signsDeed1110(old,next)))return false;
   if(Number.isSafeInteger(old.createdAt)&&old.createdAt>0&&next.createdAt!==old.createdAt)return false;
   if(Number.isSafeInteger(old.lvl)&&old.lvl<=100&&next.lvl<old.lvl)return false;
