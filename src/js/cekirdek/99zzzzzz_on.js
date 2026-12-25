@@ -29,17 +29,20 @@ const ON={_:{},err:{},cf:0,
  reduce(ev,v,a,b,c){const L=this._[ev];if(!L)return v;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(v,a,b,c);if(r!==undefined)v=r;}catch(x){this._e(ev,h,x);}if(!(v>0))return v;}return v;},
  first(ev,a,b){/* undefined dönmeyen ilk sonuç */const L=this._[ev];if(!L)return undefined;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(a,b);if(r!==undefined)return r;}catch(x){this._e(ev,h,x);}}return undefined;},
  list(){const o={};for(const k in this._)o[k]=this._[k].map(h=>(h.id||'?')+':'+h.p);return o;}};
-ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];
+ON.yd=0;ON.yE=[];ON.yS=[];ON.yM=[];ON.critFlag=0;
+/* Roll once per original hit; overrides never mutate the shared skill or player buff. */
+ON.critRoll=function(s){const f=ON.critFlag;return chance(f===-1?0:s.crit/100)||!!P.buff.olum||f===1;};
 /* ---------- tek sarmalayıcılı tetikleyiciler ---------- */
-{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))||!e||e.dead||!s)return _dh.apply(this,arguments);
+{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!e||e.dead||!s)return _dh.apply(this,arguments);
+  if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))&&!ON.critFlag)return _dh.apply(this,arguments);
   /* Nested chain/kill-nova hits and their listeners must not overwrite the parent critical flag. */
-  const parentCrit=ON.cf;try{
+  const parentCrit=ON.cf,parentFlag=ON.critFlag;ON.critFlag=0;try{
   const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
-  let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
+  let res;ON.critFlag=C.crit?1:C.nocrit?-1:0;
   let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
-  if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;
-  }finally{ON.cf=parentCrit;}};}
+  const y9=ON.yd++;ON.yE[y9]=e;ON.yS[y9]=s;ON.yM[y9]=mult==null?1:mult;/* 994: ilk çarpan, iç içe vuruşta karışmasın */ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{ON.yd=y9;ON.yE[y9]=null;ON.critFlag=0;}
+  if(res>0)ON.emit('hit',e,s,res,!!(ON.cf||(C.crit&&!(o&&o.ashStaffEcho6))),o);return res;
+  }finally{ON.cf=parentCrit;ON.critFlag=parentFlag;}};}
 /* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}const olc=P&&ON.has('hurtSon'),h=olc?P.hp+(P.es||0):0,r=_eh.call(this,src,dmg,el,kind);if(olc&&P)ON.emit('hurtSon',src,h-P.hp-(P.es||0));return r;};}
