@@ -18,7 +18,7 @@ const KIR718=(()=>{
   const tas=[];for(let i=0;i<11;i++)tas.push([d,Math.sin(i*2.4)*(.3+i*.09),.12,Math.cos(i*2.4)*(.3+i*.09),.18+(i%3)*.07,.14,.2,i%2?0x6a6358:0x554e45,i,i*2]);
   return G={avize:paint(av),makara:paint(mk),fici:paint(fc),duvar:paint(dv),heykel:paint(hk),tas:paint(tas)};};
  let MM=null;const mt=()=>MM||(MM=new THREE.MeshLambertMaterial({vertexColors:true}));
- const ob=(z,g,x,y,q)=>{const m=new THREE.Mesh(g,mt());m.position.set(x,y,q);m.userData.keep12=1;z.group.add(m);return m;};
+ const ob=(z,g,x,y,q)=>{const m=new THREE.Mesh(g,mt());m.position.set(x,y,q);m.userData.keep12=1;if(z.town||z===TOWN)m.userData.k21=1;/* kale21 temizliği işaretsiz nesneyi kaldırır */z.group.add(m);return m;};
  const sk=()=>Object.assign({},skillInst(P.load[0]||CLASSES[P.cls].load[0]),{call:1});
  const dmg=(x,z,r,m,st)=>{if(guestNet())return;const s=sk();for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,x,z)<r+e.r){dealHit(e,s,m*(typeof INS720!=='undefined'?INS720.tasMul():1),{fx:x,fz:z,kb:4,noLuck:1});if(st&&!e.dead&&!e.boss)e.ail.stunned=Math.max(e.ail.stunned||0,st);}after(.1,()=>breakAt(x,z,r*.8));};
  /* ---------- yerleştirme ---------- */

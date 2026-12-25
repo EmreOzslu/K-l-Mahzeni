@@ -735,7 +735,7 @@
 | `x/715_ikinci_perde.js` | 715 · V9-B06 · Bölge patronlarında ikinci perde: can yarıya inince meydan değişir. | 6 |
 | `x/716_uc_soy.js` | 716 · V9-B07 · Üç yeni düşman soyu, her biri üç üye. | 8 |
 | `x/717_dusman_kavgasi.js` | 717 · V9-B08 · Birbirine düşman iki grup. 11–50 arası her üç katta en az bir oda. | 5 |
-| `x/718_kirilan_mahzen.js` | 718 · V9-B09 · Kırılan mahzen: her odada silaha dönen en az bir parça. | 9 |
+| `x/718_kirilan_mahzen.js` | 718 · V9-B09 · Kırılan mahzen: her odada silaha dönen en az bir parça. | 10 |
 | `x/719_iki_kotu.js` | 719 · V9-B10 · İki kötü seçenek: 15 karşılaşma, sonucu üç kat sonra döner. | 20 |
 | `x/720_kale_insa.js` | 720 · V9-B11 · Kaleyi büyütme: mahzenden kurtardığın işçiler altı yapıyı üç katta yükseltir, kale gözle değişir. | 13 |
 | `x/721_yasayan_halk.js` | 721 · V9-B12 · Yaşayan halk: 29'un kadrosu (71 sakin, günlük program) hatırlamaya başlar. | 7 |
@@ -971,3 +971,6 @@
 | `x/1098a_dil.js` | 1098a · Taş Dili (öneri 45): çözülebilir ölü dil. Sözlük yoktur; oyun hiçbir kelimenin anlamını yazmaz, hiçbir tahmini de onaylamaz. | 7 |
 | `x/1098b_tas.js` | 1098b · Taş Dili zindanda. Anlam yalnız kullanımdan öğrenilir: | 27 |
 | `x/1098c_defter.js` | 1098c · Taş Defteri: görülen her söz, nerede görüldüğüyle durur. Kelimeye dokununca geçtiği bütün yerler yan yana gelir; anlamı oyuncu yazar. | 6 |
+| `x/1099a_dava.js` | 1099a · Divan (öneri 35): suç, dava ve hüküm. Yargıçlar uzman değildir: kaledeki yetişkinlerden kurayla çekilen üç kişi. Oyları kanıttan, huylarından ve 1097'deki dostluklarından çıkar. | 3 |
+| `x/1099b_divan.js` | 1099b · Divan'ın işleyişi ve kaledeki yüzü. | 14 |
+| `x/1099c_pencere.js` | 1099c · Divan'ın penceresi: kanıt, üç yargıç, iki hamle, oy taşları. Yargıcın sanıkla arası yalnız oyuncu biliyorsa yazılır (1097); bilmiyorsa yüzünden okuduğu kadarı. | 12 |

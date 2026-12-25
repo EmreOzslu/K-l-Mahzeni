@@ -16,7 +16,7 @@ def ac(b,q='',w=844,h=390):
     c=b.new_context(viewport={'width':w,'height':h},service_workers='block');c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     pg=c.new_page();js=[];pg.on('pageerror',lambda e:js.append(str(e)[:200]));pg.on('console',lambda m:js.append(m.text[:200]) if 'WebGLProgram' in m.text or '1097' in m.text else None)
     pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'high',sound:false,k21cin:false,lang:'tr'}));")
-    pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr'+q,wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
+    pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr&c1099=0'+q,wait_until='domcontentloaded',timeout=120000);ev=lambda s:pg.evaluate('s=>window.__ev(s)',s)
     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=120000)
     ev("SHIP176.pass=1;intro27Start=d=>{d&&d();return true};startGame(newPlayer('sovalye','QA',0),true);1")
     pg.wait_for_function("()=>__ev(\"!!P?.rig&&MODE==='play'\")&&"+YUK,timeout=240000)
@@ -29,6 +29,8 @@ with sync_playwright() as p:
     ok('120 günde düğün, ayrılık, iflas, kavga olur; ölüm seyrektir',3<=r[0]['dugun']<=9 and .5<=r[0]['ayri']<=6 and 1<=r[0]['iflas']<=9 and 2<=r[0]['kavga']<=15 and r[0].get('bicak',0)<1.2 and r[1]<=6,r[:2]);ok('çift evlilik yok, geçmişi olanlar ölmez, sayılar sınırda',r[4]==0,r[4]);ok('bir gün 2 ms altında, kayıt 12 KB altında',r[2]<2 and r[3]<12000,r[2:4])
     # --- gerçek kayıtta gün
     ev("P.k1097={s:4242};for(let i=0;i<30;i++)CK1078.tik();1");r=J("const r=YER1097.rec();return[Object.keys(r.b).length,CK1078.S.err,r.ol.length,CK1078.rec().ol.some(o=>/evlendi|ayrıldı|çadırlara|birbirine/.test(o[1]))]");ok('1078 günüyle işler ve Kuyu Defteri’ne yazar',r[0]>60 and not r[1] and r[2]>0 and r[3],r)
+    # rastgele günlerde ölen, kaçan geri alınır: sonraki adımlar belli kişileri sahnede ister
+    ev("{const H=P.halk721;if(H)H.olu=[];for(const o of HK29.kay721||[])if(!HK29.list.includes(o))HK29.list.push(o);HK29.kay721=[];P.k1094=undefined;const r=YER1097.rec();r.ifl={};r.yas={};r.dg=null;r.kv=null;}1")
     # --- borç
     r=J("""const r=YER1097.rec(),B=YER1097.B,g=CK1078.rec().g;r.bo=[['Bram','Lodin',20,g+5,0]];r.bil['$'+B.key('Bram','Lodin')]=1;PEN1097.S.n='Bram';const a=P.gold,v=r.v.Lodin||0,k=YER1097.kur(20);const e=PEN1097.el('ode','Lodin'),b=r.bo[0].slice();const s=PEN1097.el('sil','@');return[e,a-P.gold===k,b,+(r.v.Lodin-v).toFixed(1),s,r.bo.length,r.min.Bram===g];""");ok('borç üstlenilir, alacak sana geçer, silinirse unutmaz',r[0]==2 and r[1] and r[2][1]=='@' and r[3]>0 and r[4]==2 and r[5]==0 and r[6],r)
     r=J("""const r=YER1097.rec(),B=YER1097.B,g=CK1078.rec().g;r.bo=[['Bram','Lodin',60,g-20,2]];r.v.Bram=0;const q={s:1};for(let i=0;i<1;i++)B.gun(g,()=>.5);YER1097.evler();const a=[!!r.ifl.Bram,HK29.by.Bram.home];r.ifl.Bram=g-20;r.v.Bram=60;B.gun(g+1,()=>.5);YER1097.evler();return[a,!!r.ifl.Bram,HK29.by.Bram.home];""");ok('üçüncü vadede iflas eden çadıra iner, toparlayınca döner',r==[[True,'cadir'],False,'h11'],r)
