@@ -61,7 +61,10 @@ with sync_playwright() as p:
     r=dinle();q=J("const S=EL1133.S;return [S.D&&S.D.n,B1.dead,B1.hp>0,S.pz&&S.pz.bd,S.err&&S.err.stack,P.dead,P.bag971,Z.enemies.length]");ok('lord üç sözden sonra bedel ister, canı durur',r=='bedel1133' and q[0]==3 and q[1]==0 and q[2] and q[3] and q[3]['k']=='mal',[r,q]);pg.wait_for_timeout(900)
     if OUT:ev("document.querySelectorAll('.modal').forEach(x=>x.remove());1");pg.wait_for_timeout(1500);pg.screenshot(path=f'{OUT}/1_bedel.png')
     ev("render=()=>{};document.querySelector('#panel [data-bd=ver]').click();1");pg.wait_for_timeout(2500);r=J("return [B1.dead>0,PANEL,P.k1133.t.kor,P.k1133.ka,!!P.bag971,EL1133.S.err]");ok('bedel ödenince lord bağışlanır',r==[True,None,0,0,True,None],r)
-    pg.wait_for_timeout(2500);r=J("return Z.inter.filter(i=>/exit/.test(i.pk||'')).length");ok('çıkış açılır',r>=1,r)
+    # The actual exit timer starts only after unsealing; a slow test browser may not
+    # execute the unseal/portal frame during two fixed 2.5-second sleeps.
+    pg.wait_for_function("()=>__ev(\"Z.exitDone&&Z.inter.some(i=>/exit/.test(i.pk||''))\")",timeout=90000)
+    r=J("return Z.inter.filter(i=>/exit/.test(i.pk||'')).length");ok('çıkış açılır',r>=1,r)
     kata(6);r=J("return P.k1133.kat");ok('lord katı da sayılır',r==5,r)
     # 50
     ev("P.k1133.kat=49;window.AD0=P.name;1");kata(50);ev("if(Z.arena){P.x=Z.arena.x+2;P.z=Z.arena.z+3;}1");r=dinle();q=J("return [EL1133.S.pz&&EL1133.S.pz.bd.k,B1.t,!!document.querySelector('#panel [data-bd=can]')]");ok('ellinci katın bedeli addır',r=='bedel1133' and q[0]=='ad' and not q[2],[r,q]);pg.wait_for_timeout(900)

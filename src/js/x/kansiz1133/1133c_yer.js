@@ -37,6 +37,6 @@ const YER1133=(()=>{
  if(A.AK){XP.ahit1133={get t(){return T('Kansız iniş','No Blood');},html,bind};XP.bedel1133={get t(){return T('Bedel','The Price');},html:bHtml,bind:bBind};XP.son1133={get t(){return T('Ellinci kat','The Fiftieth Floor');},html:sHtml,bind(b){const x=b.querySelector('[data-sn]');if(x)x.onclick=()=>closePanel();}};
   try{for(const k of['ahit1133','bedel1133','son1133'])MUHUR780.PAN['x:'+k]='defter';}catch(e){}
   let y=0;XTICK.push(dt=>{if(!P||MODE!=='play'||S.err)return;try{if(Z===TOWN&&(y-=dt)<0){y=.5;direk();}
-    /* bedel penceresi kapatıldıysa patron beklemeye devam eder: yanındayken yeniden açılır */const D=E.S.pz;/* 971 on sekiz saniye bekleyip bitirir; pazarlık sürerken süre işlemez */if(D&&D.diz&&BAG971.S.d)BAG971.S.d.t=Math.min(BAG971.S.d.t,4);if(D&&!PANEL&&(S.bt=(S.bt||0)+dt)>2.5){S.bt=0;if(D.z===Z&&!D.e.dead)openX('bedel1133');else E.S.pz=null;}}catch(x){S.err=x;console.warn('1133c',x);}});}
+    /* bedel penceresi kapatıldıysa patron beklemeye devam eder: yanındayken yeniden açılır */if(!A.on())return;const D=E.S.pz;/* 971 on sekiz saniye bekleyip bitirir; pazarlık sürerken süre işlemez */if(D&&D.diz&&BAG971.S.d)BAG971.S.d.t=Math.min(BAG971.S.d.t,4);if(D&&!PANEL&&(S.bt=(S.bt||0)+dt)>2.5){S.bt=0;if(D.z===Z&&!D.e.dead)openX('bedel1133');else E.S.pz=null;}}catch(x){S.err=x;console.warn('1133c',x);}});}
  return{S,html,bHtml,sHtml,hamle,direk,bitti,FI};
 })();
