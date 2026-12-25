@@ -1,7 +1,7 @@
-/* 1135c · Beş bölüm. Her bölüm sıralı adımlar: {k başlangıç, t(a,dt) biter mi, h ekran satırı}. Yanlış yapınca ölünmez; zincir atlar, asker gelir, ip kayar ve bölüm uzar.
+/* 1136c · Beş bölüm. Her bölüm sıralı adımlar: {k başlangıç, t(a,dt) biter mi, h ekran satırı}. Yanlış yapınca ölünmez; zincir atlar, asker gelir, ip kayar ve bölüm uzar.
    1 altı tas, çark, sayım · 2 ılık su, ayakta uyuyanlar · 3 gece sessiz çark · 4 fren, çan, mavi fener, düğüm · 5 nefes alan ip, ak saç, altıncı tas */
-const BOLUM1135=(()=>{
- const K=SONDAJ1135,A=SAHNE1135,{C,RK,ATES,IPY,VINC,TEKNE,yer,mesh,soyle,sus,ortu,kisi,nokta,kaldir,git,yaslan,kisiS,cark,ipCiz,yuk,uz}=A,T2=K.T2,PI=Math.PI,kl=(v,a,b)=>v<a?a:v>b?b:v;
+const BOLUM1136=(()=>{
+ const K=SONDAJ1136,A=SAHNE1136,{C,RK,ATES,IPY,VINC,TEKNE,yer,mesh,soyle,sus,ortu,kisi,nokta,kaldir,git,yaslan,kisiS,cark,ipCiz,yuk,uz}=A,T2=K.T2,PI=Math.PI,kl=(v,a,b)=>v<a?a:v>b?b:v;
  const SIRA=['Eyvind','Bersi','Hild','Odd'],dis=(i,r)=>{const[x,y]=yer(i),d=Math.hypot(x-ATES[0],y-ATES[1]);return[ATES[0]+(x-ATES[0])/d*r,ATES[1]+(y-ATES[1])/d*r];};
  const konus=L=>({k(){for(const l of L)soyle(...l);},t:a=>sus(a)&&a.st>.5}),bekle=s=>({t:a=>a.st>s});
  const atesBasi=(z,a,hedef)=>SIRA.forEach((k,i)=>{const[x,y]=dis(i,3.05),q=a.E[k]||kisi(z,k,x,y,0);q.bak0=q.bak={x:C+ATES[0],z:C+ATES[1]};if(hedef&&uz(q,C+x,C+y)>.5){q.kol=-1;git(q,x,y,1.7);}});

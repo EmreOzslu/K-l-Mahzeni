@@ -1,3 +1,0 @@
-dal: claude/nifty-shannon-i6kb3b
-tarih: 2026-12-25
-modül: src/js/x/sondaj1135/ (1135a_defter, 1135b_sahne, 1135c_bolum, 1135d_tas)
