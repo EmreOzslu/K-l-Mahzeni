@@ -48,6 +48,16 @@ const AKICI754=(()=>{
   const ek=[];dene(()=>{for(let i=DN12.pool.length;i<24;i++){const s=dnSprite12('\u0000'+i,'#fff',0);ek.push(s);}});/* hasar sayılarının tuvalleri: ilk büyük dövüşte onlarcası birden kuruluyordu */
   for(const s of ek){s.position.set(x,y,z);s.visible=true;scene.add(s);}
   return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}/* eski efektler bu arada kendiliğinden bitmiş olabilir: uzunluğu geri yazmak listede boş yer açar, sonraki bölge değişimi çökerdi */for(let i=fxl.length-1;i>=0;i--){if(f0.has(fxl[i]))continue;const m=fxl[i].mesh;fxl.splice(i,1);scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
+ /* Late shield shaders are absent until the first actual shield. Use their
+    native factories only under the dungeon loading card; never create a game
+    shield, tick combat, or change materials on a live actor. Shared materials
+    remain owned by 690/841 and the existing program generation. */
+ function kalkanProva754(){const L=[];
+  if(S.kat&&PIN754&&!/[?&]shieldwarm754=0\b/.test(location.search))for(const fab of [
+   ()=>typeof NET690!=='undefined'&&NET690.kalkanHazir?.(),
+   ()=>typeof ET841!=='undefined'&&ET841.kalkanHazir?.()]){
+   try{const m=fab();if(!m||renderer.properties.get(m).currentProgram)continue;const h=new THREE.Mesh(FXG.sph,m);h.position.set(P.x,-40,P.z);h.frustumCulled=false;scene.add(h);L.push(h);}catch(e){S.hata=String(e);}}
+  return ()=>{for(const h of L)scene.remove(h);};}
  /* --- derlenen program bir daha silinmez: efekt bitip malzemesi atılınca three.js programı da siliyor, aynı efekt sonraki vuruşta oyunun ortasında
     sıfırdan derleniyordu. Program sabitlenir; hazır yazılmış gölgelendiricilerde (ShaderMaterial) kimlik kaynak metne bağlı olduğu için her metinden bir malzeme de tutulur. --- */
  let FZ=0;const BOS={seq:[],map:{}},BK=[],GORT=new Set();
@@ -165,7 +175,7 @@ const AKICI754=(()=>{
    {const L=dokular();await dilim(L.length,i=>{try{if(dokuIs754(L[i]))S.sayi++;}catch(e){}},canli,67,82);}
    say('doku',t);if(!canli()||Z!==z)return;
    /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
-   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();yamala();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();yamala();await derle(canli);if(!canli()||Z!==z)return;S.ben=1;const kalkanSil=kalkanProva754();try{warm17();}finally{kalkanSil();S.ben=0;}gordum();if(typeof tut674==='function')tut674();
   }finally{topla();}
   await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
   /* 6 deneme kareleri: üst üste üç kare düzgün ya da birbirine eşit akınca (en çok 1,8 sn) perde kalkar */
