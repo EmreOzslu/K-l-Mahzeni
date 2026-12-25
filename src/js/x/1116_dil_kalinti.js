@@ -8,7 +8,7 @@ if(typeof EN12D!=='undefined'){
   /* kale etiketleri: tek biçim, "Ad the Meslek" */
   'Kumarbaz Ziska':'Ziska the Gambler','Seyis Halvard':'Halvard the Stablemaster','Kâhya Velkren':'Velkren the Steward','Kâhya Velkren · buildini kur':'Velkren the Steward · plan your build',
   'Kozmetik · unvan':'Cosmetics · titles','✧ Efsun Masası':'✧ Enchanting Table','♁ Taverna':'♁ Tavern','Taverna':'Tavern','⚑ Sezon Panosu':'⚑ Season Board','Sezon Panosu':'Season Board',
-  '♣ Kül Ağacı':'♣ Ash Tree','Sezon 1 · tohum dik':'Season 1 · plant a seed','Gezgin Ozan Aric':'Aric the Wandering Bard','Sokak Ulağı Rillik':'Rillik the Street Runner',
+  '♣ Kül Ağacı':'♣ Ash Tree','♣ Avlu Ağacı':'♣ Courtyard Tree','Avlu Ağacı':'Courtyard Tree','Sezon 1 · tohum dik':'Season 1 · plant a seed','Gezgin Ozan Aric':'Aric the Wandering Bard','Sokak Ulağı Rillik':'Rillik the Street Runner',
   'Fener Bekçisi Mord':'Mord the Lantern Keeper','Emekli Muhafız Kell':'Kell the Retired Guard','Sur Komutanı Vardek':'Vardek the Wall Commander','Kör Ozan Edrun':'Edrun the Blind Bard',
   'Yaralı İzci Myrwen':'Myrwen the Wounded Scout','Kâhin Sigrun':'Sigrun the Seer','Okültist Morwen':'Morwen the Occultist',
   /* beceri paneli: ustalık ve ilah yolu */
