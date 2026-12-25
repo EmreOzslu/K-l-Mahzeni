@@ -38,7 +38,7 @@ def kopma(Y,s,mn,mx,ol):
         d=np.array(k['yon'])*1.;x=k['yer'][0]-me[0];d=d+V(np.sign(x)*(.75 if abs(x)>.04 else 0),0,0);d[1]*=.45;d=birim(d);o_=of[yol[k['z']]] if k['z'] in yol else 0
         if fizik.tur(Y.kem[k['z']][0])=='omurga' and k['z']==[q[0] for q in Y.kem].index([q[0] for q in Y.kem if fizik.tur(q[0])=='omurga'][0]):d=V(0,0,1) if d[2]>.2 else d
         of[i+1]=o_+d*.095*ol;yol[k['z']]=i+1
-    kum=lambda g:any(q in g for q in fizik.YUM)
+    kum=lambda g:any(q in g for q in fizik.YUM) or g in getattr(Y,'sabit',{})
     for o in list(Y.L):
         n=len(o.data.vertices);v=np.zeros(n*3,np.float32);o.data.vertices.foreach_get('co',v);v=v.reshape(-1,3);z,k,_,_=fizik.ata(Y,v,o.name.split('.')[0]);p=np.zeros(n,int) if kum(o.name.split('.')[0]) else fizik.parca(Y,z,k);nl=len(o.data.loops);lv=np.zeros(nl,np.int32);o.data.loops.foreach_get('vertex_index',lv);np_=len(o.data.polygons);ls=np.zeros(np_,np.int32);lt=np.zeros(np_,np.int32);o.data.polygons.foreach_get('loop_start',ls);o.data.polygons.foreach_get('loop_total',lt);fp=p[lv[ls]];lf=np.repeat(np.arange(np_),lt);u=np.unique(fp)
         if len(u)==1:o.location=V(*o.location)+of[u[0]];continue
