@@ -132,7 +132,7 @@ const LD_LCREST={ring:'<circle cx="12" cy="12" r="8" fill="none" stroke="current
  chain:'<rect x="3" y="9" width="8" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="8" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 11.5h6" stroke="currentColor" stroke-width="2"/>',
  mirror:'<ellipse cx="12" cy="11" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8l4-2M9 11l6-3" stroke="currentColor" stroke-width="1.3" opacity=".7"/><path d="M12 19v3" stroke="currentColor" stroke-width="2"/>',
  poison:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" fill="currentColor"/><circle cx="10" cy="14" r="1.4" fill="#120c08"/><circle cx="14" cy="16" r="1" fill="#120c08"/>'};
-function lordBook(){const R0=lordRec();const AN=['Kül Mahzeni','Boğuk Katakomblar','Kızıl Dökümhane','Kemik Katedrali'];const done=LD_LORDS.filter(L=>R0[L.id]).length;
+function lordBook(){const R0=lordRec();const AN=ACTS.map(a=>a.n);/* lordun diyarı ACTS sırasıdır; 1135 beşinciyi doldurur */const done=LD_LORDS.filter(L=>R0[L.id]).length;
  const h=`<div class="lbk"><div class="lbh"><h3>Kat Lordları</h3><span>${done} / ${LD_LORDS.length} yenildi · Şu anki kademe: ${TIERS[P.tier||0].n}</span><button data-lx>Kapat</button></div>
  <p class="lbn">Her lord, yenildiği en yüksek dünya kademesine göre kalıcı bir yetenek verir. Kademenin %70'ine kadar ölçülü (×1–1,7), üstünde bereket (×8'e kadar).</p>
  ${AN.map((an,a)=>`<div class="lba"><h4>${an}</h4><div class="lbg">${LD_LORDS.filter(L=>L.a===a).map(L=>{const r=R0[L.id],c='#'+L.c.toString(16).padStart(6,'0');const m=r?lordMag(r.t):lordMag(P.tier||0);

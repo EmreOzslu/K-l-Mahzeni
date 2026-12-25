@@ -3,7 +3,7 @@
    Güven beşe varınca aileyle ahit kurulur, bir daha saldırmaz. Aileler üç rakip çifttir: biriyle ahit kurarsan rakibi seni kokundan tanır ve mal almaz. En çok üç ahit olur.
    Kayıt P.k1133={v,on,kat(ardışık geçilen),en,t(torba),g(güven),a(ahit),bo(borç),av(kızgın aile),n(takas),ka(dokunmadan ölen),bd(ödenen can),bit}. Ortak inişte işlemez. Kapatma: ?c1133=0 */
 const AHIT1133=(()=>{
- const AK=!/[?&]c1133=0\b/.test(location.search),T=(a,b)=>T16(a,b),KAT=50,YER=12,GUV=5;if(AK)PERSIST.push('k1133');
+ const AK=!/[?&]c1133=0\b/.test(location.search),T=(a,b)=>T16(a,b),KAT=50,YER=12,GUV=5;if(!PERSIST.includes('k1133'))PERSIST.push('k1133');
  const on=()=>AK&&!NET.on;
  const MAL={tuz:['Tuz','Salt'],ip:['Kefen ipliği','Shroud thread'],demir:['Demir','Iron'],kor:['Köz','Live coal'],mum:['Mum','Candle'],et:['Et','Meat']},MK=Object.keys(MAL);
  const F={les:{n:['Leşler','The Rotten'],is:'tuz',ver:'ip',ra:'hayvan',s:['Tuz çürümeyi durduruyor. İpi parmağından söküp verdi.','Salt stops the rot. It pulled the thread out of its own finger.']},

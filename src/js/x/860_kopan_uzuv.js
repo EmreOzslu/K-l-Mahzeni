@@ -33,6 +33,7 @@ const UZUV860=(()=>{
  const kay=g=>{for(const K of YONTU760.GEO.values())if(K.G===g)return K;return null;};
  /* her uzuv için 1 işaretli üçgen listesi. Kol: ağırlığın yarısı uzuvda ve kesim çizgisinin altında. Boynuz: başa bağlı, tepeyi aşan parçalar */
  function secim(K,d){const id=K.G.uuid+d.k;if(KES.has(id))return KES.get(id);
+  if(K.kem){/* 1135: kesik modelde hazır, üçgenler parçaya göre sıralı */const T=new Uint8Array(K.G.index.count/3),M=K.D.M,p=M.par.findIndex(q=>q[0]===d.k);let say=0;if(p>0)for(const i of KEM1135.alt(M,p)){const[o,s]=K.par[i];T.fill(1,o/3,(o+s)/3);say+=s/3;}const o={T,say,K,d};KES.set(id,o);return o;}
   const G=K.G,ix=G.index.array,n=G.attributes.position.count,P0=G.attributes.position.array,si=G.attributes.skinIndex.array,sw=G.attributes.skinWeight.array,S0=new Set(d.kem.map(b=>K.B.indexOf(b)).filter(i=>i>=0)),J=K.J,iy=new Uint8Array(n),ust=K.B.indexOf(d.k),T=new Uint8Array(ix.length/3);
   for(let v=0;v<n;v++){let t=0,a=0;for(let k=0;k<4;k++)if(S0.has(si[v*4+k])){t+=sw[v*4+k];if(si[v*4+k]!==ust)a+=sw[v*4+k];}iy[v]=a>.5?2:t>.5?1:0;}/* 2: dirsekten aşağısı ya da eldeki; asanın kesim çizgisini aşan ucu da kolla gider */
   if(d.tac){/* bağlı parçalar: tepe noktası yüksek olan boynuzdur, saç ve yüz kalır */
@@ -58,13 +59,15 @@ const UZUV860=(()=>{
  function silah(K,d){const q=secim(K,d);if(q.G)return q;const G=K.G,J=K.J,A=J[d.k],ix=G.index.array,at=G.attributes,si=at.skinIndex.array,sw=at.skinWeight.array,MB=K.B.map(()=>new THREE.Matrix4());let F;
   if(d.tac){F=new THREE.Matrix4().makeRotationX(H2).multiply(new THREE.Matrix4().makeRotationZ(-.82)).multiply(new THREE.Matrix4().makeTranslation(-A[0]+.07,-A[1]-.20,-A[2]+.07));}
   else if(d.k==='agir')F=new THREE.Matrix4().makeRotationX(-H2).multiply(new THREE.Matrix4().makeTranslation(-A[0],-A[1]+.10,-A[2]-.14));
+  else if(K.kem){/* 1135: kol modelde bükük durur; önce kendi çerçevesine alınır (aşağı sarkan kol), dirsek ve bilek silah duruşuna döner */const y=d.k.slice(3),L=n=>new THREE.Matrix4().multiplyMatrices(new THREE.Matrix4().makeTranslation(...J[n]),K.dn[n]).invert(),bo=(a,b)=>Math.hypot(J[a][0]-J[b][0],J[a][1]-J[b][1],J[a][2]-J[b][2]),ua=bo(d.k,'elb'+y),fa=bo('elb'+y,'hand'+y),tr=(l,a)=>new THREE.Matrix4().makeTranslation(0,-l,0).multiply(M1.makeRotationX(a)),e0=tr(ua,d.don[0]),h0=e0.clone().multiply(tr(fa,d.don[1])),a1=L(d.k),e1=e0.multiply(L('elb'+y)),h1=h0.multiply(L('hand'+y));
+   K.B.forEach((b,i)=>{b=b.replace(/\++$/,'');MB[i].copy(b===d.k?a1:b==='elb'+y?e1:h1);});F=new THREE.Matrix4().makeRotationX(-H2).multiply(new THREE.Matrix4().makeTranslation(0,ua*d.kes+.10,0));}
   else{const y=d.k.slice(3),E=J['elb'+y],H=J['hand'+y],e1=don(E,d.don[0]),h1=e1.clone().multiply(don(H,d.don[1])),kes=(A[1]-E[1])*d.kes;
    K.B.forEach((b,i)=>{if(b==='elb'+y||b==='yenA'||b==='fener')MB[i].copy(e1);else if(b==='hand'+y||b==='buh')MB[i].copy(h1);});F=new THREE.Matrix4().makeRotationX(-H2).multiply(new THREE.Matrix4().makeTranslation(-A[0],-A[1]+kes+.10,-A[2]));}
   const MF=MB.map(m=>new THREE.Matrix4().multiplyMatrices(F,m).elements),m=new Map(),ve=[],I=[],al=d.tac?1:0;for(let t=0;t<q.T.length;t++){if(!q.T[t]||al&&q.T[t]!==1)continue;for(let k=0;k<3;k++){const v=ix[t*3+k];if(!m.has(v)){m.set(v,ve.length);ve.push(v);}I.push(m.get(v));}}
   const g=new THREE.BufferGeometry(),n=ve.length,P1=new Float32Array(n*3),N1=new Float32Array(n*3);let uz=0;
   for(let i=0;i<n;i++){const v=ve[i],x=at.position.array[v*3],y=at.position.array[v*3+1],z=at.position.array[v*3+2],a=at.normal.array[v*3],b=at.normal.array[v*3+1],c=at.normal.array[v*3+2];
    for(let k=0;k<4;k++){const w=sw[v*4+k];if(!w)continue;const e=MF[si[v*4+k]];for(let r=0;r<3;r++){P1[i*3+r]+=w*(e[r]*x+e[4+r]*y+e[8+r]*z+e[12+r]);N1[i*3+r]+=w*(e[r]*a+e[4+r]*b+e[8+r]*c);}}uz=Math.max(uz,P1[i*3+2]);}
-  g.setAttribute('position',new THREE.BufferAttribute(P1,3));g.setAttribute('normal',new THREE.BufferAttribute(N1,3));for(const[a,w]of[['uv',2],['color',4],['aG',1]]){const A0=at[a].array,B=new Float32Array(n*w);for(let i=0;i<n;i++)for(let c=0;c<w;c++)B[i*w+c]=A0[ve[i]*w+c];g.setAttribute(a,new THREE.BufferAttribute(B,w));}
+  g.setAttribute('position',new THREE.BufferAttribute(P1,3));g.setAttribute('normal',new THREE.BufferAttribute(N1,3));for(const[a,w]of[['uv',2],['color',4],['aG',1],['aM',1]]){if(!at[a])continue;const A0=at[a].array,B=new Float32Array(n*w);for(let i=0;i<n;i++)for(let c=0;c<w;c++)B[i*w+c]=A0[ve[i]*w+c];g.setAttribute(a,new THREE.BufferAttribute(B,w));}
   g.setIndex(I);g.computeBoundingSphere();g.dispose=function(){};q.G=g;q.uz=Math.max(.2,uz);q.tri=I.length/3;return q;}
 
  /* ---------- kopuk yüz ve çatlak bandı: ortak iki geometri, birim yarıçap, -y yönü dışarı ---------- */
@@ -85,8 +88,9 @@ const UZUV860=(()=>{
  function etkin(e){const U=e.uz860;if(!U)return null;if(U.a&&!U.a.kop)return U.a;const L=U.L.filter(u=>!u.kop);if(!L.length)return U.a=null;const w=e.rig.yaw?e.rig.yaw.rotation.y:e.face||0,x=(P.x-e.x)*Math.cos(w)-(P.z-e.z)*Math.sin(w);return U.a=L.find(u=>yan(u.d)===(x<0?'L':'R'))||L[0];}
  const N=(e,n)=>e.rig.B760&&e.rig.B760.N[n];
  /* uzvun dünyadaki yeri: işaret, patlama ve damlama burayı kullanır. k: 0 kopma yeri, 1 uzvun ortası */
- function yer(e,d,k,out){const o=N(e,d.k);if(!o)return out.set(e.x,1.4*(e.d.sc||1),e.z);const K=e.uz860.K;if(d.tac)out.set(-.05-.25*k,.24+.20*k,-.08);else if(d.k==='agir')out.set(0,-.12-.75*k,.14);else if(k)return N(e,'elb'+d.k.slice(3)).getWorldPosition(out);else out.set(0,-(K.J[d.k][1]-K.J['elb'+d.k.slice(3)][1])*d.kes,0);return o.localToWorld(out);}
- function bant(e,u){const o=N(e,u.d.k);if(!o)return;if(!u.b){u.b=kor(bantGeo(),u.d.kor,1.8);const K=e.uz860.K,d=u.d;if(d.tac)u.b.position.set(0,.205,-.06);else if(d.k==='agir')u.b.position.set(0,-.10,.14);else u.b.position.set(0,-(K.J[d.k][1]-K.J['elb'+d.k.slice(3)][1])*d.kes,0);o.add(u.b);}const q=u.d.tac?.165:u.d.ka*1.18;u.b.scale.set(q,(u.st>1?.13:.075)*(u.d.ka>.1?1.4:1),q);}
+ const ust=(K,d)=>{const a=K.J[d.k],b=K.J['elb'+d.k.slice(3)];return K.kem?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):a[1]-b[1];};
+ function yer(e,d,k,out){const o=N(e,d.k);if(!o)return out.set(e.x,1.4*(e.d.sc||1),e.z);const K=e.uz860.K;if(d.tac)out.set(-.05-.25*k,.24+.20*k,-.08);else if(d.k==='agir')out.set(0,-.12-.75*k,.14);else if(k)return N(e,'elb'+d.k.slice(3)).getWorldPosition(out);else out.set(0,-ust(K,d)*d.kes,0);return o.localToWorld(out);}
+ function bant(e,u){const o=N(e,u.d.k);if(!o)return;if(!u.b){u.b=kor(bantGeo(),u.d.kor,1.8);const K=e.uz860.K,d=u.d;if(d.tac)u.b.position.set(0,.205,-.06);else if(d.k==='agir')u.b.position.set(0,-.10,.14);else u.b.position.set(0,-ust(K,d)*d.kes,0);o.add(u.b);}const q=u.d.tac?.165:u.d.ka*1.18;u.b.scale.set(q,(u.st>1?.13:.075)*(u.d.ka>.1?1.4:1),q);}
  const KIP=()=>{S.ip++;msg(`<b style="color:#ffd9a0">${T6('Parlayan uzva vur.','Strike the glowing limb.')}</b> ${T6('Üç çatlakta kopar, o saldırısı biter, uzvu eline alırsın.','Three cracks tear it off: that attack ends and the limb is yours.')}`);};
 
  /* ---------- hasar uzva işler ---------- */
@@ -106,7 +110,7 @@ const UZUV860=(()=>{
   }catch(x){S.err=String(x&&x.stack||x);console.warn('860 kopar',x);return;}
   if(u.b){if(u.b.parent)u.b.parent.remove(u.b);u.b=null;}
   /* güdük */const o=N(e,d.k),K=U.K;const gd=(x,y,z,rx,ry,rz,b)=>{const m=kor(kopukGeo(),d.kor);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.setScalar(b);m.name='guduk860';o.add(m);};
-  if(d.tac)for(const s of[-1,1])gd(s*.075,.20,-.06,PI,0,s*.35,d.ka);else if(d.k!=='agir')gd(0,-(K.J[d.k][1]-K.J['elb'+d.k.slice(3)][1])*d.kes+.01,0,0,0,0,d.ka);
+  if(d.tac)for(const s of[-1,1])gd(s*.075,.20,-.06,PI,0,s*.35,d.ka);else if(d.k!=='agir')gd(0,-ust(K,d)*d.kes+.01,0,0,0,0,d.ka);
   /* o hamle havuzdan çıkar; tablo ortak olduğu için kopya */
   e.bit860=(e.bit860||[]).concat(d.pat);havuz(e);
   temizle(e);e.act=null;e.onAct=null;e.hitAt=null;e.charging=0;e.cd=Math.max(e.cd||0,1);if(e.rig.root.position.y>0)e.rig.root.position.y=0;e.ail.stunned=Math.max(e.ail.stunned||0,1.9);if(e.tm)e.tm.pat=1.1;e.wpT=R(7,10);

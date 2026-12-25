@@ -5,7 +5,7 @@
    Ortak oyunda kapalı. Kapatma: ?c1141=0 */
 const ASAGI1141=(()=>{
  const AK=!/[?&]c1141=0\b/.test(location.search)&&typeof GECE1103!=='undefined'&&typeof ARA940!=='undefined'&&typeof CK1078!=='undefined',T2=(a,b)=>T16(a,b),KAT=20;
- if(AK&&!PERSIST.includes('k1141'))PERSIST.push('k1141');
+ if(!PERSIST.includes('k1141'))PERSIST.push('k1141');
  const on=()=>AK&&!NET.on&&!!P;
  function rec(){let r=P.k1141;if(!r||typeof r!=='object'||Array.isArray(r))r=P.k1141={v:1,g:0,gor:0,ol:[],k:'',sm:0,as:0,et:0};if(!Array.isArray(r.ol))r.ol=[];return r;}
  const oku=()=>{const r=P&&P.k1141;return r&&typeof r==='object'?r:null;},karar=()=>{const r=on()&&oku();return r?r.k||'':'';},hak=()=>on()&&(P.maxFloor||1)>=KAT;

@@ -97,7 +97,7 @@ const HAN1104=(()=>{
   if(g.yok[g.tanik]&&!(k===X))r.l.push([`${ad(g.tanik)} ahırdan sağ çıktı ama o geceyi hatırlamıyor.`,`${ad(g.tanik)} came out of the stable alive and remembers nothing of that night.`]);return r;}
  /* ---------- kayıt ve gün ---------- */
  const rec=()=>{const r=P.k1104||(P.k1104={});if(!Array.isArray(r.d))r.d=[];r.n|=0;return r;},kalan=()=>{const r=rec(),g=C.rec().g;return Math.max(0,(r.g!=null?r.g+3:0)-g,(r.kap||0)-g);};
- if(AK)PERSIST.push('k1104');
+ if(!PERSIST.includes('k1104'))PERSIST.push('k1104');
  function bitti(g,k,e){const r=rec(),s=karar(g,k,e),o=C.rec(),kl=C.kl;r.n++;r.g=o.g;r.d.push([o.g,ad(g.X),s.ok?1:0,g.doga,k<0?'yok':e,k<0?'':ad(k)]);if(r.d.length>8)r.d.shift();if(s.kap)r.kap=o.g+6;if(s.dost)r.dost=(r.dost||0)+1;for(const a in s.o)if(o[a]>=0)o[a]=kl(o[a]+s.o[a],0,100);
   s.gold=s.p?YER1097.kur(s.p):0;if(s.gold)P.gold+=s.gold;const son=k===g.X?['Kuyudan geleni buldun.','You found the one from the well.']:k<0?['Kimseyi göstermedin.','You named no one.']:['Yanlış kişiyi gösterdin.','You named the wrong one.'];C.yaz(`Yol Hanı’nda kar gecesi. ${son[0]}`,`A night of snow at the Road Inn. ${son[1]}`,'kale',2);return s;}
  return{AK,S,T2,KI,gec,N,YOL,SDE,CAM,on,gece,dene,saglam,celis,ilgi,nys,nk,yazi,not,sor,bak,yuz,sonSoz,susar,karar,bitti,rec,kalan,ad,DK,rnd};

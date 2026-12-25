@@ -1,0 +1,69 @@
+{
+ "c03": {
+  "bag": {
+   "Tabut": "tabut!",
+   "Demir": "tabut!",
+   "Askı": "omurga"
+  },
+  "onem": {
+   "Tabuttaki eller": 1.2
+  }
+ },
+ "c13": {
+  "bag": {
+   "Klavye": "omurga"
+  }
+ },
+ "c16": {
+  "kok": {
+   "Hüküm iğnesi": "handL"
+  }
+ },
+ "c08": {
+  "kok": {
+   "Asa ve beşik": "handL"
+  }
+ },
+ "c01": {
+  "atla": [
+   "Mum pelerini"
+  ]
+ },
+ "c02": {
+  "bag": {
+   "Urna": "omurga"
+  }
+ },
+ "c10": {
+  "bag": {
+   "Körük karın": "omurga"
+  }
+ },
+ "c15": {
+  "bag": {
+   "Maske pelerin": "omurga"
+  }
+ },
+ "c17": {
+  "bag": {
+   "Göz kapakları": "omurga"
+  }
+ },
+ "c09": {
+  "bag": {
+   "Ağız": "omurga",
+   "Kütük gövde": "omurga"
+  }
+ },
+ "b6": {
+  "onem": {
+   "Hale": 4.5,
+   "Baş": 3.2,
+   "Saç": 1.3,
+   "Kanat": 0.85,
+   "Etek": 0.6,
+   "Kırıklar": 0.4,
+   "Omuzluk": 0.8
+  }
+ }
+}

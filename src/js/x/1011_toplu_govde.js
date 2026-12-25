@@ -17,12 +17,12 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
  const kemik=s=>{s.uniforms.u1011=U;s.vertexShader=s.vertexShader.replace('#include <skinning_pars_vertex>',KEMIK);};
  /* --- malzemeler --- */
  const MAL=new Map();/* asıl program anahtarı → toplu malzeme */
- function govdeMal(m,ad){let b=MAL.get(ad);if(b)return b;if(MAL.size>5)return null;
+ function govdeMal(m,ad,dk){const an=ad+(dk?dk.id:'');/* 1135: aynı program, ayrı doku */let b=MAL.get(an);if(b)return b;if(MAL.size>40)return null;
   const asil=m.onBeforeCompile;b=THREE.Material.prototype.clone.call(m);b.name='toplu1011';b.color.setHex(0xffffff);b.emissive.setHex(0);
   b.onBeforeCompile=function(s,r){asil.call(this,s,r);kemik(s);
    s.vertexShader='attribute vec3 iE;attribute vec3 iC;varying vec3 vE11;varying vec3 vC11;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvE11=iE;vC11=iC;');
    s.fragmentShader=s.fragmentShader.replace('uniform vec3 emissive;','varying vec3 vE11;varying vec3 vC11;\n#define emissive vE11').replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( vC11, opacity );');};
-  b.customProgramCacheKey=()=>ad+'|t1011';MAL.set(ad,b);return b;}
+  b.customProgramCacheKey=()=>ad+'|t1011';MAL.set(an,b);return b;}
  let HAT=null;function hatMal(){const H=typeof MUREKKEP708!=='undefined'&&MUREKKEP708.HM;if(!H)return null;if(!HAT){HAT=new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.BackSide,toneMapped:false,fog:false,uniforms:{k:H.uniforms.k,a:H.uniforms.a,u1011:U},vertexShader:H.vertexShader.replace('#include <skinning_pars_vertex>',KEMIK),fragmentShader:H.fragmentShader});HAT.name='hat1011';}return HAT;}
  const golge=C=>{const m=new C(C===THREE.MeshDepthMaterial?{depthPacking:THREE.RGBADepthPacking}:{});m.onBeforeCompile=kemik;m.customProgramCacheKey=()=>'golge1011';return m;};let GD=null,GM=null;
  /* --- gruplar --- */
@@ -46,7 +46,7 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
    const m=y.material,g=y.geometry;if(e.boss||y.layers.mask!==1||m.transparent||m.opacity!==1||!m.isMeshStandardMaterial||m.emissiveMap||m.alphaTest||m.wireframe||!bilinen(g)){S.tek++;continue;}
    const cs=gol&&y.castShadow;if(!cs){if(!g.boundingSphere)g.computeBoundingSphere();K.copy(g.boundingSphere).applyMatrix4(y.matrixWorld);if(!FR.intersectsSphere(K))continue;/* three da çizmezdi; asıl ağ yerinde kalır, o da eler */}
    const B=y.skeleton.bones,V=y.skeleton.boneInverses;if(bas+B.length>KAP){S.tek++;continue;}
-   const ad=anah(m),b=govdeMal(m,ad);if(!b||m.roughness!==b.roughness||m.metalness!==b.metalness||m.map!==b.map||m.side!==b.side){S.tek++;continue;}
+   const ad=anah(m),b=govdeMal(m,ad,m.map);if(!b||m.roughness!==b.roughness||m.metalness!==b.metalness||m.map!==b.map||m.side!==b.side){S.tek++;continue;}
    for(let i=0;i<B.length;i++){M.multiplyMatrices(B[i].matrixWorld,V[i]);M.toArray(VERI,(bas+i)*16);}
    const G=grup(g,b,ad,cs),h=r.yo760,hv=h&&G.hat&&h.visible&&h.parent===R&&h.material===HM&&h.geometry===g&&h.layers.mask===1;
    G.L.push(y,m,bas,hv?h:null);if(hv)G.nh++;bas+=B.length;S.n++;}
