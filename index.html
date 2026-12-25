@@ -2725,6 +2725,12 @@ html body #panel#panel #pBody .kareBek1112{display:flex;flex-wrap:wrap;align-ite
  html:root body:not(.mob) #pBody .st5 .sb5>:nth-child(2){display:none!important}
 }
 
+/* 1118 · kayıt yazılamadı şeridi: yalnız hata varken görünür, dokununca kapanır */
+#kayit1118{position:fixed;z-index:96;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);max-width:min(92vw,520px);min-height:44px;padding:7px 14px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;background:#2a0f0cf2;border:1px solid #c0563a;border-radius:4px;color:#f3e3d2;font:14px/1.3 inherit;font-family:inherit;text-align:center;pointer-events:auto;cursor:pointer}
+#kayit1118[hidden]{display:none}
+#kayit1118 b{color:#ff9a72;font-size:14px}
+#kayit1118 span{font-size:13px}
+
 /* x111 · N18: İngilizce sekme adları daha uzun → masaüstünde sekme satırı taşmak yerine ikinci satıra iner (mobilde kaydırma kalır) */
 body:not(.mob) #panel #pTabs{flex-wrap:wrap!important;row-gap:4px;overflow-x:visible!important;max-width:100%}
 
@@ -16533,7 +16539,7 @@ const blobMat=(()=>{
  c.fillStyle=g;c.fillRect(0,0,64,64);
  return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,opacity:.71,depthWrite:false});
 })();
-function mkMat(col,o){o=o||{};if(!HIGH)return new THREE.MeshLambertMaterial({color:col,map:o.nomap?null:TEX.grime,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});return new THREE.MeshStandardMaterial({color:col,map:o.nomap?null:TEX.grime,roughness:o.r!=null?o.r:.82,metalness:o.m||0,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
+function mkMat(col,o){o=o||{};if(col==null)col=0xffffff;if(!HIGH)return new THREE.MeshLambertMaterial({color:col,map:o.nomap?null:TEX.grime,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});return new THREE.MeshStandardMaterial({color:col,map:o.nomap?null:TEX.grime,roughness:o.r!=null?o.r:.82,metalness:o.m||0,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
 function mesh(g,m,par,x,y,z,sx,sy,sz){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);if(sx!=null)o.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);par.add(o);return o;}
 function weaponMesh(m,col){
  const g=new THREE.Group(),metal=mkMat(col||0xa8a8b0,{m:.75,r:.32}),wood=mkMat(0x5a3a22),dark=mkMat(0x2a2420,{m:.4}),glow=new THREE.MeshBasicMaterial({color:col||0xff8a3c});
@@ -30444,6 +30450,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(e){se
    katYerine(f,tohum)     enterFloor'dan önce; undefined dışı dönerse kata bu çağrıyla inilmez (628)
    bolgeOnce(yeni,eski) / bolge(yeni,eski)  switchZone öncesi ve sonrası (690)
    enemies(dt)            updateEnemies sonrası (oyun modunda)
+   panel()                renderPanel bitince (1119); hangi pencere olduğunu PANEL / PTAB / XK / NPCK söyler
  Hata yalıtımı: dinleyici hatası yutulur, konsola bir kez yazılır; diğerleri çalışmaya devam eder. */
 const ON={_:{},err:{},cf:0,
  add(ev,fn,prio,id){const L=this._[ev]||(this._[ev]=[]);if(id&&L.some(h=>h.id===id))return fn;L.push({fn,p:prio||0,id:id||null});L.sort((a,b)=>b.p-a.p);return fn;},
@@ -76540,7 +76547,7 @@ const BTN606=(()=>{
  const overlap=(a,b)=>a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;
  const box=(r,x=0,y=0)=>({l:r.left+x,r:r.right+x,t:r.top+y,b:r.bottom+y});
  const bounded=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
- let req=0;
+ let req=0,tekrar=0;
  function solve(all,fixed,bounds){
   const placed=[...fixed],moves=new Map();
   for(const p of all){
@@ -76619,6 +76626,8 @@ const BTN606=(()=>{
    if(landscape)arc(all);
    moves=solve(all,fixed,bounds);if(moves)break;
   }
+  /* açılışta mini harita ya da kart henüz son yerinde değilse çözüm çıkmıyor, düğmeler ham yerinde (iki yuva üst üste) kalıyordu: çıkana dek kısa aralıkla yine dene */
+  if(moves)tekrar=0;else if(++tekrar<=20)setTimeout(later,300);
   if(moves){
    const neighbors=fixed.slice(0,fixed.length-nodes.filter(e=>isManual(e.id)&&get(e)).length);
    for(const e of nodes){
@@ -76655,6 +76664,7 @@ const BTN606=(()=>{
  btApply77=function(){const r=beforeLayout.apply(this,arguments);later();return r;};
  addEventListener('resize',later,{passive:true});
  addEventListener('orientationchange',later,{passive:true});
+ ON.add('bolge',()=>{tekrar=0;later();setTimeout(later,1200);},0,'btn606');
  later();
  return {solve,apply,parentScale};
 })();
@@ -78807,7 +78817,7 @@ queueMicrotask(()=>{
  }
  let q=0;
  function sonra(){if(q)return;q=requestAnimationFrame(()=>{q=0;/* önce yazılar, sonra ölçüm: tersi bütün paneli iki kez ölçtürüyordu (1014) */try{kilit();}catch(e){self.KH&&KH(e)}try{okunur();}catch(e){self.KH&&KH(e)}try{sekme();}catch(e){self.KH&&KH(e)}});}
- {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set'){const d=document.getElementById('st20');if(d)d.classList.remove('on');}}catch(e){self.KH&&KH(e)}sonra();return r;};}
+ ON.add('panel',()=>{try{if(PANEL!=='set'){const d=document.getElementById('st20');if(d)d.classList.remove('on');}}catch(e){self.KH&&KH(e)}sonra();},0,'panel626');
  document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('.kt626');
   if(t){document.body.classList.toggle('kh626');kilit();return;}
@@ -78833,8 +78843,8 @@ const DEG627={n:0};/* bu oturumda kaç yerel matris değişti (993 uyku denetimi
 {const O=THREE.Object3D.prototype,_um=O.updateMatrix,_add=O.add;
  O.updateMatrix=function(){const p=this.position,q=this.quaternion,s=this.scale;let c=this._t627;
   if(c&&c[0]===p.x&&c[1]===p.y&&c[2]===p.z&&c[3]===q._x&&c[4]===q._y&&c[5]===q._z&&c[6]===q._w&&c[7]===s.x&&c[8]===s.y&&c[9]===s.z&&!(typeof SET!=='undefined'&&SET.fk627===false))return;
-  DEG627.n++;if(!c)c=this._t627=new Float64Array(10);/* nesne başına bir kez */
-  c[0]=p.x;c[1]=p.y;c[2]=p.z;c[3]=q._x;c[4]=q._y;c[5]=q._z;c[6]=q._w;c[7]=s.x;c[8]=s.y;c[9]=s.z;
+  DEG627.n++;if(!c)c=this._t627=[0,0,0,0,0,0,0,0,0,0];/* sabit boyutlu sayısal dizi, nesne başına bir kez */
+  c[0]=+p.x;c[1]=+p.y;c[2]=+p.z;c[3]=+q._x;c[4]=+q._y;c[5]=+q._z;c[6]=+q._w;c[7]=+s.x;c[8]=+s.y;c[9]=+s.z;
   return _um.call(this);};
  O.add=function(){const r=_add.apply(this,arguments);for(let i=0;i<arguments.length;i++){const o=arguments[i];if(o&&o._t627)o._t627[0]=NaN;}return r;};}
 /* Çözünürlük varsayılanı (Emre'nin kararı, 2026-12-16): Android dışında (bilgisayar, iPhone, iPad) elle seçim yoksa Ultra kilidi yerine Dengeli:
@@ -97626,7 +97636,7 @@ const HAMLE980=(()=>{
   b.addEventListener('contextmenu',e=>e.preventDefault());
   const c=S.cark=document.createElement('div');c.id='hmc980';c.innerHTML='<div class="orta"><b></b><small></small></div>';document.body.appendChild(c);}
  function ciz(){if(!S.btn)return;const g=yer()&&M.length>0&&!P.dead,a=g&&aktif(),m=a||(g&&secili());const k=g?m.k+(a?'!':'')+(m.b>0?'~':'')+(m.hazir&&!m.hazir()&&!a?'-':'')+(MOBILE?1:0):'';if(S.k===k)return;S.k=k;const b=S.btn;
-  b.className=g?'ac'+(a?' ikinci':'')+(m.b>0&&!a?' bek':'')+(!a&&m.hazir&&!m.hazir()?' bos':''):'';if(!g)return;b.querySelector('.ic').innerHTML=svg(a&&m.ikon2?{ikon:m.ikon2}:m);b.querySelector('kbd').textContent=MOBILE?'':tus();
+  b.className=g?'ac'+(a?' ikinci':'')+(m.b>0&&!a?' bek':'')+(!a&&m.hazir&&!m.hazir()?' bos':''):'';if(g!==S.gv){S.gv=g;if(g)kac();}if(!g)return;b.querySelector('.ic').innerHTML=svg(a&&m.ikon2?{ikon:m.ikon2}:m);b.querySelector('kbd').textContent=MOBILE?'':tus();
   const cd=b.querySelector('.cd');cd.style.visibility=m.b>0&&!a?'':'hidden';if(m.b>0&&!a){cd.style.animation='none';void cd.getBoundingClientRect();cd.style.animation=`hm980cd ${m.cb}s linear forwards`;cd.style.animationDelay=`-${(m.cb-m.b).toFixed(2)}s`;}
   b.setAttribute('aria-label',T16(...(a&&m.ad2||m.ad)));}
  /* telefonda yer, beceri yayının dışındaki boşluktur: 2. ve 3. beceri düğmesinin arasından dışarı. Ölçü yalnız kat açılışında ve boyut değişince */
@@ -97634,7 +97644,9 @@ const HAMLE980=(()=>{
   const a=f('s2'),c=f('s3'),o=f('s0');if(!document.body.classList.contains('hud-mob')||!a||!c||!o){b.style.left=b.style.top=b.style.bottom='';return;}
   const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=mx-o[0],dy=my-o[1],l=Math.hypot(dx,dy)||1,u=a[2]+27+9,h=Math.hypot(a[0]-c[0],a[1]-c[1])/2; let k=Math.max(20,Math.sqrt(Math.max(0,u*u-h*h)));
   while(k<150&&[a,c].some(q=>Math.hypot(mx+dx/l*k-q[0],my+dy/l*k-q[1])<q[2]+31))k+=3;/* büyük ekranda komşu düğmeye binmez */
-  b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';}
+  b.style.left=Math.round(mx+dx/l*k-26)+'px';b.style.top=Math.round(Math.max(30,my+dy/l*k-26))+'px';b.style.bottom='auto';kac();}
+ /* bu düğme belirince ya da yer değiştirince etkileşim düğmesi (146) yeniden yer seçer; yoksa telefon dönünce eski yerine göre kaçmış kalıyordu */
+ function kac(){try{if(typeof KUY146!=='undefined'&&KUY146.shown)placeCtx146();}catch(e){self.KH&&KH(e)}}
  addEventListener('resize',()=>setTimeout(yerles,300));if(typeof KUY146!=='undefined'&&KUY146.obs)KUY146.obs.push('hm980');/* yakındaki sandık/kişi düğmesi bu düğmeden kaçar */
  /* çark: telefonda düğmenin çevresinde yelpaze, klavye ve kumandada ekranın ortasında tam halka */
  function acCark(){if(S.ac)return;S.ac=1;S.sec=-1;kur();const c=S.cark,f=S.p&&S.p.tip==='dok',n=M.length;c.querySelectorAll('.h').forEach(x=>x.remove());let cx=innerWidth/2,cy=innerHeight/2,R=Math.min(150,innerHeight*.30);
@@ -99173,7 +99185,7 @@ const SILUET1017=(()=>{
  const EN=34,PX=MOBILE?448:704,KAP=48,YOK=new THREE.Vector4();
  const on=()=>!LOW&&SET.siluet1017!==false&&MODE==='play'&&!!Z&&!!P&&!!P.rig&&!!Z.group;
  const RT=new THREE.WebGLRenderTarget(PX,PX,{depthBuffer:false,stencilBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter});RT.texture.name='siluet1017';
- const SG=new THREE.Scene(),KAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1);SG.matrixWorldAutoUpdate=SG.autoUpdate=false;KAM.matrixAutoUpdate=false;
+ const SG=new THREE.Scene(),KAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1);SG.matrixWorldAutoUpdate=false;KAM.matrixAutoUpdate=false;
  const U={C:{value:new THREE.Vector4(0,0,2/EN,1)}};
  /* iL: ışık x, etkin yükseklik, z, koyuluk · iG: zemin y, boy, gölge tavanı (m), kanal (0,1 ışık · 2 temas) */
  const GOV=`uniform vec4 C;attribute vec4 iL;attribute vec4 iG;varying vec4 vK;
@@ -103078,8 +103090,8 @@ if(DIL1093.AK){
   q('[data-dlyeni]',x=>{const r=D.rec();r.c.push(['oldururse','cevrem','yanar',null]);S.i=r.c.length-1;S.y=0;yaz(S.i);sfx('ui_open');R();});}
  XP.dil1093={get t(){return T2('Kuyunun Dili','The Tongue of the Well');},html,bind};
  try{MUHUR780.PAN['x:dil1093']='goz';}catch(e){self.KH&&KH(e)}
- {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const K=$('#pTabs');if(K&&D.cadi()){if(PANEL==='skills'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dl93="1">${T2('Dil','Tongue')}</button>`);K.querySelector('[data-dl93]').onclick=()=>openX('dil1093');}
-   else if(PANEL==='x'&&XK==='dil1093'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-dl93="0">◂ ${T2('Beceriler','Skills')}</button>`);K.querySelector('[data-dl93]').onclick=()=>{XK=null;PTAB=null;openPanel('skills');};}}}catch(e){self.KH&&KH(e)}return r;};}
+ ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&D.cadi()){if(PANEL==='skills'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dl93="1">${T2('Dil','Tongue')}</button>`);K.querySelector('[data-dl93]').onclick=()=>openX('dil1093');}
+   else if(PANEL==='x'&&XK==='dil1093'&&!K.querySelector('[data-dl93]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-dl93="0">◂ ${T2('Beceriler','Skills')}</button>`);K.querySelector('[data-dl93]').onclick=()=>{XK=null;PTAB=null;openPanel('skills');};}}}catch(e){self.KH&&KH(e)}},0,'panel1093');
 }
 
 /* 1094 · Kaledeki katil (öneri 39): her kayıtta başka kurulan bir soruşturma. Yanlış kişiyi astırabilirsin; oyun bunu söylemez.
@@ -103219,7 +103231,7 @@ const DEFTER1094=(()=>{
   q('[data-kt]',x=>{const k=x.dataset.kt,d=v();if(!d)return;if(k==='bak'){if(YER1094.yakin())V.incele();}else if(k==='isaret'){d.not[S.i]=((d.not[S.i]||0)+1)%3;save();}else if(k==='once')S.ver=S.i+1;else if(k==='vaz')S.ver=0;else if(k==='geri')V.geri();else if(k==='ver'&&S.ver===S.i+1){V.ver(S.i);S.ver=0;sfx('equip');R();return;}sfx('ui_tab');R();});}
  const ac=i=>{if(i>=0)S.i=i;S.ver=0;sfx('ui_open');openX('katil1094');};
  if(V.AK){XP.katil1094={get t(){return T2('Soruşturma Defteri','The Inquiry');},html,bind};try{MUHUR780.PAN['x:katil1094']='goz';}catch(e){self.KH&&KH(e)}
-  /* Kuyu Defteri'nden de açılır */const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const K=$('#pTabs');if(K&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&(V.rec().d||V.rec().eski.length)&&!K.querySelector('[data-kt94t]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kt94t>${T2('Soruşturma','Inquiry')}</button>`);K.querySelector('[data-kt94t]').onclick=()=>openX('katil1094');}}catch(e){self.KH&&KH(e)}return r;};}
+  /* Kuyu Defteri'nden de açılır */ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&(V.rec().d||V.rec().eski.length)&&!K.querySelector('[data-kt94t]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kt94t>${T2('Soruşturma','Inquiry')}</button>`);K.querySelector('[data-kt94t]').onclick=()=>openX('katil1094');}}catch(e){self.KH&&KH(e)}},0,'panel1094');}
  return{S,ac,html};
 })();
 
@@ -103325,8 +103337,8 @@ if(IZ1095.AK){
  function bind(b){const q=(s,f)=>b.querySelectorAll(s).forEach(x=>x.onclick=()=>f(x));q('[data-hf]',x=>{S.a+=+x.dataset.hf*Math.PI/3;sfx('ui_tab');ciz(b);});q('[data-hfy]',x=>{const[k,i]=x.dataset.hfy.split(',');if(Z===TOWN&&I.yamala(P.eq[k],+i))sfx('equip');else sfx('ui_err');renderPanel();});q('[data-hft]',()=>{if(Z===TOWN&&I.parlat())sfx('equip');else sfx('ui_err');renderPanel();});ciz(b);}
  XP.hafiza1095={get t(){return T2('Zırhın Hafızası','What the Armour Remembers');},html,bind};try{MUHUR780.PAN['x:hafiza1095']='zirh';}catch(e){self.KH&&KH(e)}
  {const _t=tipHTML;tipHTML=function(it){let h=_t.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.iz95&&it.iz95.length&&I.YUV.includes(it.slot)){const z=it.iz95[it.iz95.length-1],s=satir(it.slot,z);h+=`<div class="hf95p">${T2(`${it.iz95.length} iz taşıyor. Sonuncusu: ${s[1]}.`,`Carries ${it.iz95.length} ${it.iz95.length===1?'mark':'marks'}. The last: ${s[1]}.`)}</div>`;}}catch(e){self.KH&&KH(e)}return h;};}
- {const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(P&&!NET.on){if(PANEL==='inv'){const d=document.querySelector('#pBody .dollw');if(d&&!d.querySelector('[data-hf95]')){(d.querySelector('.invHead615')||d).insertAdjacentHTML('beforeend',`<button type="button" class="hf95a" data-hf95 aria-label="${T2('Zırhın hafızası','What the armour remembers')}">${T2('İzler','Marks')}</button>`);d.querySelector('[data-hf95]').onclick=()=>{S.a=0;openX('hafiza1095');};}}
-   else if(PANEL==='x'&&XK==='hafiza1095'&&K&&!K.querySelector('[data-hf95]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-hf95>◂ ${T2('Çanta','Bag')}</button>`);K.querySelector('[data-hf95]').onclick=()=>{XK=null;PTAB=null;openPanel('inv');};}}}catch(e){self.KH&&KH(e)}return r;};}
+ ON.add('panel',()=>{try{const K=$('#pTabs');if(P&&!NET.on){if(PANEL==='inv'){const d=document.querySelector('#pBody .dollw');if(d&&!d.querySelector('[data-hf95]')){(d.querySelector('.invHead615')||d).insertAdjacentHTML('beforeend',`<button type="button" class="hf95a" data-hf95 aria-label="${T2('Zırhın hafızası','What the armour remembers')}">${T2('İzler','Marks')}</button>`);d.querySelector('[data-hf95]').onclick=()=>{S.a=0;openX('hafiza1095');};}}
+   else if(PANEL==='x'&&XK==='hafiza1095'&&K&&!K.querySelector('[data-hf95]')){K.insertAdjacentHTML('afterbegin',`<button class="tab" data-hf95>◂ ${T2('Çanta','Bag')}</button>`);K.querySelector('[data-hf95]').onclick=()=>{XK=null;PTAB=null;openPanel('inv');};}}}catch(e){self.KH&&KH(e)}},0,'panel1095');
 }
 
 /* 1096a · Kuyu Başı: Han'ın kart oyunu (öneri 73). Burada yalnız kural var; ekran 1096c, portreler 1096b.
@@ -103498,8 +103510,8 @@ const MASA1096=(()=>{
  const ac=(n)=>{S.ac=n==null?(rec().m?2:0):n;S.sec=null;sfx('ui_open');openX('kart1096');const m=rec().m;if(S.ac===2&&m&&m.s.sira&&!S.oy&&m.s.bit==null)sira(m);};
  if(AK){XP.kart1096={get t(){return T2('Kuyu Başı','Wellhead');},html,bind:bagla};try{MUHUR780.PAN['x:kart1096']='zar';}catch(e){self.KH&&KH(e)}
   CK1078.gun('kart1096',90,()=>{if(P.k1096)P.k1096.bg={};});
-  {const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(P&&K&&PANEL==='x'){if(XK==='tav'&&!K.querySelector('[data-kmt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kmt="a">${T2('Kuyu Başı','Wellhead')}</button>`);K.querySelector('[data-kmt]').onclick=()=>ac();}
-   else if(XK==='kart1096'&&!K.querySelector('[data-kmt]')){K.insertAdjacentHTML('beforeend',[[0,'Rakipler','Opponents'],[1,'Deste','Deck']].concat(rec().m?[[2,'Oyun','Game']]:[]).map(t=>`<button class="tab${S.ac===t[0]?' on':''}" data-kmt="${t[0]}">${T2(t[1],t[2])}</button>`).join(''));K.querySelectorAll('[data-kmt]').forEach(x=>x.onclick=()=>ac(+x.dataset.kmt));}}}catch(e){console.warn('1096',e);}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(P&&K&&PANEL==='x'){if(XK==='tav'&&!K.querySelector('[data-kmt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-kmt="a">${T2('Kuyu Başı','Wellhead')}</button>`);K.querySelector('[data-kmt]').onclick=()=>ac();}
+   else if(XK==='kart1096'&&!K.querySelector('[data-kmt]')){K.insertAdjacentHTML('beforeend',[[0,'Rakipler','Opponents'],[1,'Deste','Deck']].concat(rec().m?[[2,'Oyun','Game']]:[]).map(t=>`<button class="tab${S.ac===t[0]?' on':''}" data-kmt="${t[0]}">${T2(t[1],t[2])}</button>`).join(''));K.querySelectorAll('[data-kmt]').forEach(x=>x.onclick=()=>ac(+x.dataset.kmt));}}}catch(e){console.warn('1096',e);}},0,'panel1096');
   {const _s=show29;show29=function(o){const r=_s.apply(this,arguments);try{const i=P&&o?R.findIndex(q=>q.n===o.n):-1,N=HK29.el&&HK29.el.querySelector('nav');if(i>=0&&N&&!N.querySelector('[data-km96]')){N.insertAdjacentHTML('beforeend',`<button data-km96="${i}">${T2('Bir el oynayalım','Play a hand')}</button>`);N.querySelector('[data-km96]').onclick=e=>{e.stopPropagation();close29();ac();};}}catch(e){console.warn('1096 kart',e);}return r;};}}
  return{S,R,rec,ac,html,basla,koy,sira,acik,bahis,doldur,oturur,AK,ad};
 })();
@@ -103672,7 +103684,7 @@ const PEN1097=(()=>{
  const git=n=>{S.n=n;S.laf='';S.son=null;S.ver=null;sfx('ui_tab');renderPanel();},ac=n=>{if(n)S.n=n;S.son=null;S.ver=null;sfx('ui_open');openX('bag1097');};
  if(Y.AK){XP.bag1097={get t(){return T2('Kim Kiminle','Who Is With Whom');},html,bind:bagla};try{MUHUR780.PAN['x:bag1097']='konus';}catch(e){self.KH&&KH(e)}
   {const _s=show29;show29=function(o){const r=_s.apply(this,arguments);try{const N=HK29.el&&HK29.el.querySelector('nav');if(Y.on()&&o&&o.kind!=='kid'&&N&&!N.querySelector('[data-bg97]')&&h(o.n)){N.insertAdjacentHTML('beforeend',`<button data-bg97>${T2('Kiminle aran iyi?','Who are you close to?')}</button>`);N.querySelector('[data-bg97]').onclick=e=>{e.stopPropagation();close29();konus(o.n);ac(o.n);};}}catch(e){console.warn('1097 kart',e);}return r;};}
-  {const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K0=$('#pTabs');if(K0&&PANEL==='x'&&XK==='kuyu1078'&&Y.on()&&!K0.querySelector('[data-bg97]')){K0.insertAdjacentHTML('beforeend',`<button class="tab" data-bg97>${T2('Kim kiminle','Who is with whom')}</button>`);K0.querySelector('[data-bg97]').onclick=()=>ac();}}catch(e){self.KH&&KH(e)}return r;};}}
+  ON.add('panel',()=>{try{const K0=$('#pTabs');if(K0&&PANEL==='x'&&XK==='kuyu1078'&&Y.on()&&!K0.querySelector('[data-bg97]')){K0.insertAdjacentHTML('beforeend',`<button class="tab" data-bg97>${T2('Kim kiminle','Who is with whom')}</button>`);K0.querySelector('[data-bg97]').onclick=()=>ac();}}catch(e){self.KH&&KH(e)}},0,'panel1097');}
  return{S,ac,konus,html,el,bilinen,git};
 })();
 
@@ -103872,8 +103884,8 @@ const PEN1098=(()=>{
  /* mod: 0 okunan söz, 1 kelime listesiyle, 2 söz taşı */
  const ac=m=>{S.mod=m===2?2:0;S.i=T.S.son;S.g=null;S.y=null;if(m!==2)S.L=[];openX('tas1098');};
  if(T.AK){XP.tas1098={get t(){return T2('Taş Defteri','Stone Notebook');},html,bind:bagla};try{MUHUR780.PAN['x:tas1098']='yemin';}catch(e){self.KH&&KH(e)}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&T.on()){if(XK==='kuyu1078'&&!K.querySelector('[data-td98]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-td98>${T2('Taş Defteri','Stone Notebook')}</button>`);K.querySelector('[data-td98]').onclick=()=>{T.S.son=Math.max(0,T.rec().m.length-1);ac();};}
-   else if(XK==='tas1098'&&T.S.st&&T.S.st.z===Z&&T.S.st.n>0&&!K.querySelector('[data-td98]')){K.insertAdjacentHTML('beforeend',`<button class="tab${S.mod!==2?' on':''}" data-td98="0">${T2('Defter','Notebook')}</button><button class="tab${S.mod===2?' on':''}" data-td98="2">${T2('Konuş','Speak')}</button>`);K.querySelectorAll('[data-td98]').forEach(x=>x.onclick=()=>{S.mod=+x.dataset.td98;S.y=null;sfx('ui_tab');renderPanel();});}}}catch(e){self.KH&&KH(e)}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&T.on()){if(XK==='kuyu1078'&&!K.querySelector('[data-td98]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-td98>${T2('Taş Defteri','Stone Notebook')}</button>`);K.querySelector('[data-td98]').onclick=()=>{T.S.son=Math.max(0,T.rec().m.length-1);ac();};}
+   else if(XK==='tas1098'&&T.S.st&&T.S.st.z===Z&&T.S.st.n>0&&!K.querySelector('[data-td98]')){K.insertAdjacentHTML('beforeend',`<button class="tab${S.mod!==2?' on':''}" data-td98="0">${T2('Defter','Notebook')}</button><button class="tab${S.mod===2?' on':''}" data-td98="2">${T2('Konuş','Speak')}</button>`);K.querySelectorAll('[data-td98]').forEach(x=>x.onclick=()=>{S.mod=+x.dataset.td98;S.y=null;sfx('ui_tab');renderPanel();});}}}catch(e){self.KH&&KH(e)}},0,'panel1098');}
  return{S,ac,html};
 })();
 
@@ -104018,7 +104030,7 @@ const PEN1099=(()=>{
  function bagla(b){b.querySelectorAll('[data-dv]').forEach(x=>x.onclick=()=>{const v=hamle(x.dataset.dv,+x.dataset.i,x.dataset.n);sfx(v?'ui_ok':'ui_err');renderPanel();});}
  const ac=(say,no)=>{S.say=say||'liste';if(say==='dava'){if(S.no!==no||S.sn||!S.ek){S.no=no;yenile();}}else S.log=[];sfx('ui_open');openX('divan1099');};
  if(V.AK){XP.divan1099={get t(){return S.say==='hucre'?T2('Demir Hücre','The Iron Cell'):T2('Divan','The Divan');},html,bind:bagla};try{MUHUR780.PAN['x:divan1099']='terazi';}catch(e){self.KH&&KH(e)}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Divan','The Divan')}</button>`);K.querySelector('[data-dvt]').onclick=()=>ac('liste');}}catch(e){self.KH&&KH(e)}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&XK==='kuyu1078'&&V.on()&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Divan','The Divan')}</button>`);K.querySelector('[data-dvt]').onclick=()=>ac('liste');}}catch(e){self.KH&&KH(e)}},0,'panel1099');}
  return{S,ac,html,hamle,yenile};
 })();
 
@@ -104150,8 +104162,8 @@ const PEN1100=(()=>{
  function bagla(b){b.querySelectorAll('[data-es]').forEach(x=>x.onclick=()=>{const v=hamle(x.dataset.es,+x.dataset.n);if(!v)sfx('ui_err');renderPanel();});}
  const ac=s=>{S.say=s==='def'?'def':'tas';S.soz='';S.t=-1;S.sut=-1;sfx('ui_open');openX('eser1100');};
  if(E0.AK){XP.eser1100={get t(){return T2('Deney Taşı','The Testing Stone');},html,bind:bagla};try{MUHUR780.PAN['x:eser1100']='goz';}catch(e){self.KH&&KH(e)}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&E0.on()){if(XK==='eser1100'&&!K.querySelector('[data-est]')){K.insertAdjacentHTML('beforeend',[['tas',T2('Taş','Stone')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-est="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.say=b.dataset.est;S.sut=-1;sfx('ui_tick');renderPanel();});}
-   else if(XK==='kuyu1078'&&P.k1100&&P.k1100.no&&!K.querySelector('[data-esk]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-esk>${T2('Eserler','Relics')}</button>`);K.querySelector('[data-esk]').onclick=()=>ac('def');}}}catch(e){self.KH&&KH(e)}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P&&PANEL==='x'&&E0.on()){if(XK==='eser1100'&&!K.querySelector('[data-est]')){K.insertAdjacentHTML('beforeend',[['tas',T2('Taş','Stone')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-est="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.say=b.dataset.est;S.sut=-1;sfx('ui_tick');renderPanel();});}
+   else if(XK==='kuyu1078'&&P.k1100&&P.k1100.no&&!K.querySelector('[data-esk]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-esk>${T2('Eserler','Relics')}</button>`);K.querySelector('[data-esk]').onclick=()=>ac('def');}}}catch(e){self.KH&&KH(e)}},0,'panel1100');}
  return{S,ac,html,hamle};
 })();
 
@@ -104255,8 +104267,8 @@ const PEN1101=(()=>{
  function bagla(b){b.querySelectorAll('[data-kc]').forEach(x=>x.onclick=()=>{const v=hamle(x.dataset.kc,+x.dataset.n,x.dataset.a);sfx(v?'ui_ok':'ui_err');if(PANEL==='x'&&XK==='kacak1101')renderPanel();});}
  const ac=no=>{S.sec=no?[no]:[];S.soz='';sfx('ui_open');openX('kacak1101');};
  if(K.AK){XP.kacak1101={get t(){return T2('Liman Yolu','The Port Road');},html,bind:bagla};try{MUHUR780.PAN['x:kacak1101']='yol';}catch(e){self.KH&&KH(e)}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{if(P&&PANEL==='x'&&XK==='eser1100'&&K.on()){const a=document.querySelector('#panel .es-a');if(a&&!a.querySelector('[data-kca]')){a.querySelector('small').insertAdjacentHTML('beforebegin',`<button type="button" class="btn" data-kca>${T2('Limana kaçır','Smuggle to the port')}</button>`);a.querySelector('[data-kca]').onclick=()=>ac(PEN1100.S.no);}
-    if(!a){const q=document.querySelector('#panel .es-bos');if(q&&(K.rec().is.length||K.rec().sn.length)&&!q.parentNode.querySelector('[data-kca]')){q.insertAdjacentHTML('afterend',`<button type="button" class="btn" data-kca>${T2('Liman yolu','The port road')}</button>`);q.parentNode.querySelector('[data-kca]').onclick=()=>ac(0);}}}}catch(e){self.KH&&KH(e)}return r;};}
+  ON.add('panel',()=>{try{if(P&&PANEL==='x'&&XK==='eser1100'&&K.on()){const a=document.querySelector('#panel .es-a');if(a&&!a.querySelector('[data-kca]')){a.querySelector('small').insertAdjacentHTML('beforebegin',`<button type="button" class="btn" data-kca>${T2('Limana kaçır','Smuggle to the port')}</button>`);a.querySelector('[data-kca]').onclick=()=>ac(PEN1100.S.no);}
+    if(!a){const q=document.querySelector('#panel .es-bos');if(q&&(K.rec().is.length||K.rec().sn.length)&&!q.parentNode.querySelector('[data-kca]')){q.insertAdjacentHTML('afterend',`<button type="button" class="btn" data-kca>${T2('Liman yolu','The port road')}</button>`);q.parentNode.querySelector('[data-kca]').onclick=()=>ac(0);}}}}catch(e){self.KH&&KH(e)}},0,'panel1101');}
  return{S,ac,html,hamle};
 })();
 
@@ -104424,8 +104436,8 @@ const PEN1102=(()=>{
   b.querySelectorAll('[data-dvd]').forEach(q=>{const e=D0.rec().df[+q.dataset.dvd];if(e){const px=Math.min(420/(e.d.L+.32),1500);D0.ciz(q.getContext('2d'),Object.assign({c:C.celik(e.d).cat?1:0},e.d),.29*px,55,Math.min(px,650));}});}
  const ac=()=>{S.say='is';S.soz='';S.tut=null;sfx('ui_open');openX('dovme1102');};
  if(D0.AK){XP.dovme1102={get t(){return T2('Dövme Tezgâhı','The Forge');},html,bind:bagla};try{MUHUR780.PAN['x:dovme1102']='kor';}catch(e){self.KH&&KH(e)}
-  const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const K=$('#pTabs');if(K&&P){if(PANEL==='npc'&&NPCK==='smith'&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Namlu döv','Forge a blade')}</button>`);K.querySelector('[data-dvt]').onclick=ac;}
-   else if(PANEL==='x'&&XK==='dovme1102'&&!K.querySelector('[data-dvs]')){K.insertAdjacentHTML('beforeend',[['is',T2('Tezgâh','Bench')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-dvs="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-dvs]').forEach(b=>b.onclick=()=>{S.say=b.dataset.dvs;S.soz='';sfx('ui_tick');renderPanel();});}}}catch(e){self.KH&&KH(e)}return r;};}
+  ON.add('panel',()=>{try{const K=$('#pTabs');if(K&&P){if(PANEL==='npc'&&NPCK==='smith'&&!K.querySelector('[data-dvt]')){K.insertAdjacentHTML('beforeend',`<button class="tab" data-dvt>${T2('Namlu döv','Forge a blade')}</button>`);K.querySelector('[data-dvt]').onclick=ac;}
+   else if(PANEL==='x'&&XK==='dovme1102'&&!K.querySelector('[data-dvs]')){K.insertAdjacentHTML('beforeend',[['is',T2('Tezgâh','Bench')],['def',T2('Defter','Notes')]].map(a=>`<button class="tab${S.say===a[0]?' on':''}" data-dvs="${a[0]}">${a[1]}</button>`).join(''));K.querySelectorAll('[data-dvs]').forEach(b=>b.onclick=()=>{S.say=b.dataset.dvs;S.soz='';sfx('ui_tick');renderPanel();});}}}catch(e){self.KH&&KH(e)}},0,'panel1102');}
  return{S,ac,html,hamle,boya,tasi};
 })();
 
@@ -106848,6 +106860,28 @@ XTICK.push(dt=>{const D=DOKU1117;
  if(D.z!==Z){D.z=Z;D.saat=6;return;}
  if(D.saat>0&&(D.saat-=dt)<=0)dokuBudaj1117();
 });
+
+/* 1118 · Sağlam kayıt: save() yazamazsa (tarayıcı deposu dolu ya da kapalı, bozuk alan) hata yutuluyor, oyuncu ilerlemesinin gittiğini bilmiyordu.
+   Her gerçek yazımdan sonra kaydın zaman damgası geri okunur. Yazılmadıysa ekranda kalan bir şerit çıkar; ilk başarılı yazımda kendiliğinden kalkar.
+   Hiçbir kayıt ya da yedek silinmez. Boş catch'lerde yakalanan kod hataları da (1016 defteri) Ayarlar'daki "Hata kaydı → Kopyala" çıktısına eklenir.
+   Kapatma: ?c1118=0 */
+const SAGLAM1118=(()=>{
+ const off=/[?&]c1118=0\b/.test(location.search),S={off,hata:0,art:0,neden:''},T=(a,b)=>T16(a,b);let el=null;
+ const damga=()=>{const r=localStorage.getItem(SAVEK)||'',i=r.lastIndexOf('"_t":');return i<0?0:parseInt(r.slice(i+5,i+20),10)||0;};
+ function neden(){try{localStorage.setItem('km_dene1118','1');const ok=localStorage.getItem('km_dene1118')==='1';localStorage.removeItem('km_dene1118');return ok?'buyuk':'kapali';}catch(e){return'kapali';}}
+ function goster(){if(!el){el=document.createElement('button');el.id='kayit1118';el.type='button';el.onclick=()=>{el.hidden=true;};document.body.appendChild(el);}
+  el.innerHTML=`<b>${T('Kayıt yazılamadı','Save failed')}</b><span>${S.neden==='kapali'?T('Tarayıcı kayda izin vermiyor. Gizli sekmedeysen normal sekmede aç.','The browser is blocking saves. If this is a private tab, use a normal one.'):T('Tarayıcının deposu dolu. Cihazda yer aç, oyunu kapatma.','Browser storage is full. Free up space and keep the game open.')}</span>`;el.hidden=false;}
+ S.denetle=t0=>{let t=0;try{t=damga();}catch(e){self.KH&&KH(e)}if(t>=t0){if(S.art){S.art=0;if(el)el.hidden=true;msg(T('Kayıt yeniden yazılıyor','Saving works again'));}return true;}
+  S.hata++;S.art++;S.neden=neden();if(S.art===1||S.art%12===0)goster();return false;};
+ if(off)return S;
+ {const _sn=window.__saveNow;window.__saveNow=function(){const t0=Date.now(),r=_sn.apply(this,arguments);if(MODE==='play'&&!window.__noSave16){/* Bulut kaydı yerel SAVEK'ye yazmaz; bekleyen/başarısız sunucu kaydını canonical hesap yöneticisi bildirir. */if(typeof protected145==='function'&&protected145()){S.art=0;if(el)el.hidden=true;}else S.denetle(t0);}return r;};}
+ {const _er=errReport10;errReport10=function(){const L=(self.__hatalar?self.__hatalar():[]).filter(h=>/^(Type|Reference|Range|Syntax)Error/.test(h.ileti)).slice(0,20);
+  return _er.apply(this,arguments)+(S.hata?`\nyazılamayan kayıt ×${S.hata} · ${S.neden}`:'')+(L.length?'\n'+L.map(h=>`[yutulan] ×${h.n} ${h.ileti} · ${h.yer}`).join('\n'):'');};}
+ return S;})();
+
+/* 1119 · 'panel' olayı: pencere çizildikten sonra tepki verenler için tek sarmalayıcı. 626 ve 1093–1102'nin on bir ayrı renderPanel halkası buraya bağlandı;
+   sıraları eski zincirdeki gibidir (kayıt sırası). Yeni sekme ya da düğme ekleyecek modül: ON.add('panel',()=>{…},0,'kimlik') */
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);ON.emit('panel');return r;};}
 
 /* 1130 · Üç kuşak: kahraman yaşlanır, çırak yetiştirir, kaleyi devreder. Çırak yalnız senin gerçekten yaptığın şeyi öğrenir: iş (oyunda olan) → ders (kalıcı).
    Zaman 1078'in günüdür: girilen her kat bir gün, iki gün bir yaş. Hiçbir şey kendiliğinden başlamaz: kaledeki kapı pervazına ilk çentiği oyuncu atar.
