@@ -723,7 +723,7 @@
 | `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
 | `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
 | `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 16 |
-| `x/708_murekkep.js` | 708 · Mürekkep çizgisi ve karakter önceliği. Karakterin dışındaki renkli kenar parıltısının yerini, çizgi film dış hattının hafif hali aldı: | 6 |
+| `x/708_murekkep.js` | 708 · Mürekkep çizgisi ve karakter önceliği. Karakterin dışındaki renkli kenar parıltısının yerini, çizgi film dış hattının hafif hali aldı: | 7 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi. Büyüyü canıyla öder: | 4 |
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
@@ -946,7 +946,7 @@
 | `x/1090_evrak.js` | 1090 · Lonca evrakı ve baskı defteri (sunum_1083, 3. ve 5. madde · Emre 24 Ara: "lan hepsini yap bitir"). | 4 |
 | `x/1090a_terzi.js` | 1090a · Terzi: kale halkının bedeni baştan (öneri 83). Eski sakin: yüzü iki nokta, eli tahta, giysisi düz kapsül; eşyası kutu ve silindir. | 19 |
 | `x/1090b_kadro.js` | 1090b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. | 31 |
-| `x/1090c_giydir.js` | 1090c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1090a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır. | 8 |
+| `x/1090c_giydir.js` | 1090c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1090a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır. | 9 |
 | `x/1090d_esnaf.js` | 1090d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu. | 12 |
 | `x/1091_anit.js` | 1091 · Kuyu anıt (sunum_1083, 6. madde). Dünyayı temsil eden tek nesne elle kurulur: well21 (kale21) taşlarını buradan alır. | 14 |
 | `x/1091a_ortu.js` | 1091a · Kül örtüsü: kalenin külü (1078c, 0–100) ve gömülen köyler (1091b) kasabanın yüzeyinde görünür. Yukarı bakan her yüz (çatı, tente, varil, duvar başı) lekeler hâlinde kül tutar, | 5 |

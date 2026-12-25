@@ -62,7 +62,7 @@ const ESNAF1090=(()=>{
  if(HALK1090.AK){const kur=()=>{const L=liste();if(!L.length)return;let q=L[0],m=1e9;for(const x of L){const d=Math.hypot(x.x-P.x,x.z-P.z);if(d>14&&d<m||m>1e8){if(d<=14&&m<1e9)continue;m=d;q=x;}}try{giy(q);}catch(e){S.err=String(e.stack||e);console.warn('1090 esnaf',e);}};
   let t=0;XTICK.push(dt=>{if((t-=dt)>0)return;t=.7;if(kasaba1090()&&!(typeof AKICI754!=='undefined'&&AKICI754.S.on))kur();});}
  /* yakındaki sakinin vurgusu (76): eski dış hat ince kumaşın içini dolduruyordu; artık kendi kenar ışığı parlar, ek çizim yok */
- if(HALK1090.AK&&typeof glObj76==='function'){const g0=glObj76;glObj76=function(it){if(it&&it._g76===undefined&&it.g){let m=null;it.g.traverse(o=>{if(!m&&o.name==='yontu760'&&o.material.k79)m=o;});if(m){let a=false;const K9=()=>m.material.k79&&m.material.k79.value;return it._g76=[{get visible(){return a;},set visible(v){a=v;const k=K9();if(k)k.w=v?.95:.10;}}];}}return g0.apply(this,arguments);};}
+ if(HALK1090.AK&&typeof glObj76==='function'){const g0=glObj76;glObj76=function(it){if(it&&it._g76===undefined&&it.g){let m=null;it.g.traverse(o=>{if(!m&&o.name==='yontu760'&&o.material.k79)m=o;});if(m){let a=false;const K9=()=>m.material.k79&&m.material.k79.value;return it._g76=[{get visible(){return a;},set visible(v){a=v;const k=K9();if(k)k.w=it.kind==='selvi'?(v?6:2):1e-4;/* aura yalnız ana görev verende (Sigrun) */}}];}}return g0.apply(this,arguments);};}
  return{E,S,liste,giy,adim};
 })();
 /* yukarıda Z terzinin kısa adı: bölge dışarıdan sorulur */

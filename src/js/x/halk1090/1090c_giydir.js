@@ -5,7 +5,7 @@ const HALK1090=(()=>{
  const AK=acik710(1090),{cl,mix,sm}=TERZI1090,S={n:0,hata:0,err:null},PI=Math.PI,TAR=YONTU760.TAR;
  const ol=(o,v)=>{const q=v<.02?.0001:v;if(o.scale.x!==q)o.scale.setScalar(q);};
  function giy(o){const r=o.rig;if(!AK||!YONTU760.ac()||!r||r.p760)return;const id='halk1090:'+o.n;
-  if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,.10)};T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
+  if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,1e-4)};/* aura yok; 0 olursa gölge kaldırma da kapanır */T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
   if(!YONTU760.tak({rig:r,d:{},h29:1},id)){S.hata++;S.err=YONTU760.S.err;return;}
   const N=r.B760.N;r.h1090={o,N,T:TAR.get(id),q:null,kp:1+Math.random()*4,k:-1,cn:0,ara:0,sol:0,bar:0};
   /* 29 kucaktakini o.box ile açar ve boyunu verir: o.box artık bedenin kendi kemiği. Eski kutu ve silindir gövdeyle birlikte kalktı */if(o.box){o.box=N.kutu;N.kutu.visible=false;}N.kutu.scale.setScalar(.0001);o.tool=null;for(const n of['dik','ara','sol','bar','kapak'])N[n].scale.setScalar(.0001);
