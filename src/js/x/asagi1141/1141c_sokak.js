@@ -34,7 +34,7 @@ const SOKAK1141=(()=>{
   const g=!!a&&!a.cik&&!P.dead&&!PANEL&&MODE==='play';if(S.bt.hidden===g)S.bt.hidden=!g;if(g){const t=a.indi?T2('Silahını kaldır','Raise your weapon'):T2('Silahını indir','Lower your weapon');if(S.bt._t!==t){S.bt._t=t;S.bt.innerHTML=`${t}${MOBILE?'':'<kbd>H</kbd>'}`;}S.bt.classList.toggle('pri',!a.indi);}}
  /* ---------- korku, çan, nöbet ---------- */
  const ev=(a,x,y)=>{let r=null,m=9;for(const q of a.G.R)if(!q.f&&!q.kt){const d=Math.hypot(q.x-x,q.z-y);if(d<m){m=d;r=q;}}return r;};
- const NAD=['Bodvar','Steinar','Hjordis','Kolbein'],NT=['knight','archer','caster','golem'];
+ const NAD=['Bodvar','Steinar','Hjordis','Asgrim'],NT=['knight','archer','caster','golem'];
  function can(){const a=S.z.an,z=S.z;if(a.can||a.cik)return;a.can=1;a.cn++;a.kr=1;a.cs=4;sfx('bell');shake(.2);const g=P.z<24?[30,40]:[30,15];
   for(let i=0;i<4;i++){const x=g[0]+(i%2?1.4:-1.4),y=g[1]+(i>1?1.6:0),q={nb:1,i,d:{n:NAD[(i+a.cn-1)%4],m:['nöbetçi','watchman'],is:'nobet',g:i===2?'f':'m',t:NT[i]},x,z:y,ol:0,dur:'nob'};canavar(z,q,{rar:1,hpMul:.9});a.N.push(q);if(a.indi){const e=q.e,j=z.enemies.indexOf(e);if(j>=0)z.enemies.splice(j,1);e.rig.root.visible=false;yasak(e);insan(z,q).g.visible=true;}else if(q.e){q.e.tm.al=0;aggro(q.e);}}
   soyle('',a.indi?['Çan çalıyor. Dört kişi geliyor.','A bell. Four people are coming.']:['Çan çalıyor. Senin için.','A bell. It is for you.'],2.6);}

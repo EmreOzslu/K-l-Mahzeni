@@ -1038,3 +1038,6 @@
 | `x/1141b_sehir.js` | 1141b · Şehrin kendisi: ip sahanlığı, köprü, çarşı, sokak, iki çıkmaz, duvar meydanı. Bir kez kurulur, taş tek ağ, ışıklar tek ağ. | 10 |
 | `x/1141c_sokak.js` | 1141c · Sokak: aynı kişi iki bedenle durur. Silah eldeyken yaratık (gerçek düşman, vurulur ve ölür), inince insan (konuşulur). | 17 |
 | `x/1141d_iz.js` | 1141d · Kuyu ağzındaki ip, saymanın penceresi (duvardaki liste, üç karar), Asger'e giden sayfa ve kararın mahzendeki izi. | 10 |
+| `x/1142a_defter.js` | 1142a · Sigvald'ın kırk günü (öneri 42): yıl 14, üç kişi. Kimin döneceği baştan belli; nasıl dönemeyecekleri oynanışından çıkar. | 14 |
+| `x/1142b_inis.js` | 1142b · İniş. Tek kural: yalnız fenerin aydınlattığı yere vurulur. Feneri Kolbein taşır, nerede duracağını sen söylersin; Brenna yalnız ışıktakine ok atar. | 28 |
+| `x/1142c_son.js` | 1142c · Eksilenler, kapı ve dönüş. Kolbein yirmi beşte, Brenna otuzda kalır: nasıl olacağını kaç yara aldıkları, onlarla konuşup konuşmadığın belirler. | 13 |

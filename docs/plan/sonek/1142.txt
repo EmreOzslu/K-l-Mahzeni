@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/kirk1142/ (1142a_defter, 1142b_inis, 1142c_son)
