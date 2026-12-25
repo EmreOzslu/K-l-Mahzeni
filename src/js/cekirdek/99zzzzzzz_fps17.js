@@ -145,13 +145,25 @@ function warm17(){try{if(!renderer||!scene||!camera)return;lights17();const hid=
    her kare görünür çubukların dünya matrisi geometri+malzeme başına bir InstancedMesh'e kopyalanır (kare başına new yok) ---- */
 const BAR17={P:new Map(),A:[]};
 function barPool17(g,m,ro,need){/* ro: mutlak renderOrder */const k=g.uuid+'|'+m.uuid;let im=BAR17.P.get(k);if(im&&im.instanceMatrix.count>=need)return im;const cap=Math.max(64,need*2);
- if(im){scene.remove(im);im.dispose();BAR17.A.splice(BAR17.A.indexOf(im),1);}
- im=new THREE.InstancedMesh(g,m,cap);im.count=0;im.frustumCulled=false;im.renderOrder=ro;im.userData.bar17=1;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);BAR17.P.set(k,im);BAR17.A.push(im);scene.add(im);return im;}
+ const old=im,used=old?old.count:0;
+ if(old){scene.remove(old);old.dispose();BAR17.A.splice(BAR17.A.indexOf(old),1);}
+ im=new THREE.InstancedMesh(g,m,cap);im.count=used;im.frustumCulled=false;im.renderOrder=ro;im.userData.bar17=1;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ // Growing a pool during a crowded frame must retain the already-written instances.
+ if(used)im.instanceMatrix.array.set(old.instanceMatrix.array.subarray(0,used*16));
+ BAR17.P.set(k,im);BAR17.A.push(im);scene.add(im);return im;}
 function bars17(){const A=BAR17.A;for(let i=0;i<A.length;i++)A[i].count=0;if(!Z||!Z.enemies)return;
+ const O=THREE.Object3D.prototype,IM=THREE.InstancedMesh.prototype;
  for(const e of Z.enemies){const rg=e.rig;if(!rg)continue;let bl=rg.blob17;if(bl===undefined){bl=rg.blob17=rg.root.children.find(c=>c.isMesh&&c.material===blobMat)||null;if(bl){bl.layers.set(FPS17.L);barPool17(bl.geometry,bl.material,bl.renderOrder,1);}}
-  if(bl&&bl.visible&&rg.root.visible&&rg.root.parent===Z.group&&!e.dead){rg.root.updateWorldMatrix(true,false);bl.updateMatrixWorld();let im=BAR17.P.get(bl.geometry.uuid+'|'+bl.material.uuid);if(im.count>=im.instanceMatrix.count)im=barPool17(bl.geometry,bl.material,bl.renderOrder,im.count+1);im.setMatrixAt(im.count++,bl.matrixWorld);}
-  const b=e.bar;if(!b)continue;if(!b.userData.b17){b.userData.b17=1;let j=0;for(const c of b.children){j++;if(c.isMesh&&!BAR17.P.get(c.geometry.uuid+'|'+c.material.uuid))barPool17(c.geometry,c.material,900+j,1);}b.traverse(o=>{if(o.isMesh)o.layers.set(FPS17.L);});}
-  const R=e.rig.root;if(!b.visible||!R.visible||R.parent!==Z.group)continue;b.updateWorldMatrix(true,true);let j=0;
+  let rootFresh=false;
+  if(bl&&bl.visible&&rg.root.visible&&rg.root.parent===Z.group&&!e.dead){const R=rg.root;R.updateWorldMatrix(true,false);bl.updateMatrixWorld();let im=BAR17.P.get(bl.geometry.uuid+'|'+bl.material.uuid);
+   if(!im||im.count>=im.instanceMatrix.count)im=barPool17(bl.geometry,bl.material,bl.renderOrder,im?im.count+1:1);
+   else rootFresh=bl.parent===R&&!bl.children.length&&bl.updateMatrixWorld===O.updateMatrixWorld&&R.updateWorldMatrix===O.updateWorldMatrix&&im.setMatrixAt===IM.setMatrixAt;
+   im.setMatrixAt(im.count++,bl.matrixWorld);}
+  const b=e.bar;if(!b)continue;if(!b.userData.b17){rootFresh=false;b.userData.b17=1;let j=0;for(const c of b.children){j++;if(c.isMesh&&!BAR17.P.get(c.geometry.uuid+'|'+c.material.uuid))barPool17(c.geometry,c.material,900+j,1);}b.traverse(o=>{if(o.isMesh)o.layers.set(FPS17.L);});}
+  const R=e.rig.root;if(!b.visible||!R.visible||R.parent!==Z.group)continue;
+  // A native, direct sibling blob has just updated this root and its ancestors.
+  // Custom methods, reparented groups and pool growth keep the full native path.
+  b.updateWorldMatrix(!(rootFresh&&b.parent===R&&b.updateWorldMatrix===O.updateWorldMatrix),true);let j=0;
   for(const c of b.children){j++;if(!c.isMesh||!c.visible)continue;let im=BAR17.P.get(c.geometry.uuid+'|'+c.material.uuid);if(!im||im.count>=im.instanceMatrix.count)im=barPool17(c.geometry,c.material,900+j,im?im.count+1:1);im.setMatrixAt(im.count++,c.matrixWorld);}}
  for(let i=0;i<A.length;i++){const im=A[i];im.visible=im.count>0;if(im.count)im.instanceMatrix.needsUpdate=true;}}
 {const _rn=render;render=function(){try{bars17();}catch(e){}return _rn.apply(this,arguments);};}
