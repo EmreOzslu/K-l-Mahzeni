@@ -22,7 +22,7 @@ const DECO657=(()=>{
   const list=FX13.dec;
   const eligible=!!(P&&!P.dead&&Z?.kind==='dungeon'&&MODE==='play'&&(!SET.q||SET.q==='auto')&&
    document.body.classList.contains('hud-mob')&&FGOV.lv>=2);
-  const active=pressure=eligible&&(pressure?FGOV.ema>=17.8:FGOV.ema>20);
+  const active=pressure=eligible&&FGOV.ema*Math.min(60,FGOV.hz||60)/60>(pressure?17.8:20);
   if(!active&&!masked)return;
   let keep=12,next=false;
   for(let i=list.length-1;i>=0;i--){

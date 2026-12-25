@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const R=path.resolve(__dirname,'../..'),src=fs.readFileSync(path.join(R,'src/js/x/zkalite1112/1112_kalite.js'),'utf8'),mot=fs.readFileSync(path.join(R,'src/js/cekirdek/03_engine.js'),'utf8');
 const kes=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i,a);return s.slice(i,j);};
-const {M,W,SON,karar,hizSec,kademe}=new Function(kes(src,' const M=[[',' const S={')+kes(src,' const hizSec=',' /* --- karar:')+kes(src,' function karar(',' /* --- hangi doku')+kes(src,' function kademe(',' function kademeYaz')+'return{M,W,SON,karar,hizSec,kademe};')();
+const {M,W,SON,karar,hizSec,kademe}=new Function(kes(src,' const M=[[',' const S={')+kes(src,' const hizSec=',' /* --- karar:')+kes(src,' function karar(',' /* --- hangi doku')+kes(src,' const yuk=(m,c',' function kademeYaz')+'return{M,W,SON,karar,hizSec,kademe};')();
 let n=0;const ok=(ad,v,ek)=>{n++;console.log(v?'✔':'✗',ad,ek===undefined?'':JSON.stringify(ek));assert(v,ad);};
 /* kare hedefi */
 ok('hedef ekranın tam bölenine oturur',[[60,60],[120,60],[144,60],[90,60],[165,60],[60,30],[90,30],[120,30],[144,30],[240,60]].map(([e,t])=>hizSec(e,t)).join()==='60,60,72,60,82.5,30,30,30,36,60',null);
@@ -31,6 +31,7 @@ const B=t=>1000/t*.68;
 ok('kademe: güçlü cihaz iki hedefte de en üst doku',kademe('mid',0,7,3,B(60))==='high'&&kademe('mid',0,7,3,B(30))==='high');
 ok('kademe: orta cihaz 30’da üst, 60’ta orta',kademe('mid',2,11,4,B(60))==='mid'&&kademe('mid',0,14,4,B(30))==='high');
 ok('kademe: zayıf cihaz 60’ta hafif doku',kademe('mid',9,14,5,B(60))==='low');
+ok('kademe: işlemciden yavaş ama kartı boş cihazda doku düşmez',kademe('mid',0,22,20,B(60))!=='low');
 /* açılış: eski ayar yığını bir kez temizlenir, tahmin ve kayıt okunur */
 const K=kes(mot,'const KARE03=','function qualityBoot489');
 function ac(set,{gpu='',ua='Windows',ls={},wd=false}={}){const L=new Map(Object.entries(ls)),SET={q:'auto',...set};const f=new Function('SET','localStorage','navigator','location','document','saveSet',K+'return KARE03;');

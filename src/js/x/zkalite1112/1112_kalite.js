@@ -57,8 +57,10 @@ const KALITE1112=(()=>{
   s.iyi=0;s.cik=now;s.tut=now+1500;if(yuk)s.y--;else{s.i--;if(s.y<=M[s.i][0])s.y=0;}return 1;}
  /* --- hangi doku kademesi: ölçülen maliyetten iki hedef için --- */
  const butce=t=>1000/hizSec(HZ64.disp||60,t)*.68;
- function kademe(ql,i,m,c,B){const g=Math.max(.3,m-c)/W[i]/KAT[ql];
-  for(let n=2;n>0;n--){const t=SIRA[n],ust=n>SIRA.indexOf(ql);if(c+g*KAT[t]*(ust?W[0]:W[4])<=B*(ust?.88:1))return t;}return 'low';}
+ /* işlemci payı bütçenin yarısından çok sayılmaz: işlemciden yavaş cihazda çözünürlük ve doku düşürmek yalnız görüntüyü bozar */
+ const yuk=(m,c,i,j,B)=>Math.min(c,B*.5)+Math.max(.3,m-c)*W[j]/W[i];
+ function kademe(ql,i,m,c,B){const g=Math.max(.3,m-c)/W[i]/KAT[ql];c=Math.min(c,B*.5);
+  for(let n=2;n>0;n--){const t=SIRA[n],ust=n>SIRA.indexOf(ql);if(c+g*KAT[t]*W[ust?0:t==='high'?4:7]<=B*(ust?.88:1))return t;}return 'low';}
  function kademeYaz(){if(KARE03.oto||SET.q!=='auto'||TV10||renderSafe03)return;D.b=D.b||{};D.s=D.s||{};
   for(const t of[30,60]){let k=kademe(QL,S.olcI,S.m,S.c,butce(t)),n=SIRA.indexOf(k);const q=SIRA.indexOf(QL),u=D.b[t];
    if(D.tavan==='mid')n=Math.min(n,1);if(MOBILE&&+navigator.deviceMemory<=4)n=Math.min(n,1);if(u!=null)n=Math.min(n,u);
@@ -74,11 +76,10 @@ const KALITE1112=(()=>{
  async function olc(canli){
   if(/[?&]c995(kal)?=0\b/.test(location.search)||MODE!=='play'||GFX69.lost)return;
   const t0=performance.now(),B=butce(hedef()),dene=async i=>{S.i=i;S.y=0;uygula();await kare();return olcum(B);};S.log=[];FGOV.grace=Math.max(FGOV.grace||0,t0+3000);
-  let m=await dene(S.i),alt=-1;/* alt: hedefi tutamadığı görülen en iyi basamak */
+  await dene(S.i);let alt=-1;const tah=j=>yuk(S.m,S.c,S.i,j,B);/* alt: hedefi tutamadığı görülen en iyi basamak */
   for(let n=0;n<6&&canli()&&performance.now()-t0<3000;n++){
-   const g=Math.max(.3,m-S.c)/W[S.i],tah=j=>S.c+g*W[j];
-   if(m>B){alt=S.i;if(S.i>=SON)break;let j=S.i+1;while(j<SON&&tah(j)>B)j++;m=await dene(j);if(m<=B)break;}
-   else{let j=0;while(j<S.i&&(j<=alt||tah(j)>B*.88))j++;if(j>=S.i)break;const eski=S.i;m=await dene(j);if(m>B){alt=j;m=await dene(eski);break;}}}
+   if(tah(S.i)>B){alt=S.i;if(S.i>=SON)break;let j=S.i+1;while(j<SON&&tah(j)>B)j++;await dene(j);if(tah(j)<=B)break;}
+   else{let j=0;while(j<S.i&&(j<=alt||tah(j)>B*.88))j++;if(j>=S.i)break;const eski=S.i;await dene(j);if(tah(j)>B){await dene(eski);break;}}}
   S.sure=Math.round(performance.now()-t0);sifir(performance.now()+2500);kademeYaz();}
  function sifir(tut){S.kotu=S.iyi=S.n=S.top=S.gec=S.ct=S.dusuk=S.sag=0;S.dn=null;S.cik=0;S.bek=8000;S.bosa=0;S.gpu=0;S.tut=tut||0;FGOV.ema=H();S.son=0;}
  /* --- kart süresi: altı karede bir, sonucu beklemeden. Başka ölçüm sürüyorsa karışmaz --- */
@@ -90,7 +91,7 @@ const KALITE1112=(()=>{
   S.q=gl.createQuery();S.bos=0;gl.beginQuery(x.TIME_ELAPSED_EXT,S.q);return true;}
  const temiz=()=>{S.q=null;S.ex=undefined;S.gpu=0;};renderer.domElement.addEventListener('webglcontextlost',temiz);renderer.domElement.addEventListener('webglcontextrestored',temiz);
  {const _r=render;render=function(){S.kare++;AKICI706.S.ex=null;const a=sorBas();try{return _r.apply(this,arguments);}finally{if(a)try{const gl=renderer.getContext();if(!gl.isContextLost())gl.endQuery(S.ex.TIME_ELAPSED_EXT);}catch(e){}}};}
- const aktif=()=>(MODE==='play'||MODE==='ship176')&&!document.hidden&&!PANEL&&!GFX69.lost&&!GFX69.recover&&!wake10.native&&!(typeof LOADCARD297!=='undefined'&&LOADCARD297.paused());
+ const aktif=()=>(MODE==='play'||MODE==='ship176')&&!document.hidden&&!PANEL&&!GFX69.lost&&!GFX69.recover&&!wake10.native&&!(typeof LOADCARD297!=='undefined'&&LOADCARD297.paused?.());
  const sakin=()=>{if(MODE!=='play'||!Z||!Z.enemies||!P)return true;let n=0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&e.aggro&&Math.abs(e.x-P.x)+Math.abs(e.z-P.z)<16&&(e.boss||++n>=4))return false;return true;};
  const O={now:0,H:0,a:0,g:0,c:0,k:0,tk:0,sakin:true};
  {const _l=loop;loop=function(now){const k=S.kare,t=performance.now(),r=_l.apply(this,arguments);if(S.kare!==k)kareSay(now,performance.now()-t);return r;};}
@@ -121,7 +122,7 @@ const KALITE1112=(()=>{
  if(!KARE03.oto){const sil=()=>{try{localStorage.removeItem('km_kare_dene');}catch(e){}};let sn=0;addEventListener('pagehide',sil);document.addEventListener('visibilitychange',()=>{if(document.hidden)sil();});const z=setInterval(()=>{if(MODE==='play'&&++sn>=9){sil();clearInterval(z);}},10000);}
  /* --- hedef değişince: hız hemen, görüntü eldeki ölçümden hesaplanıp hemen --- */
  function sec(v){v=v===30?30:60;if(SET.fps===v)return;yaz();SET.fps=v;saveSet();hzPick64();
-  const B=butce(v);if(S.m>0){const g=Math.max(.3,S.m-S.c)/W[S.olcI??S.i];let j=0;while(j<SON&&S.c+g*W[j]>B)j++;S.i=j;}else S.i=bas();
+  const B=butce(v);if(S.m>0){let j=0;while(j<SON&&yuk(S.m,S.c,S.olcI,j,B)>B)j++;S.i=j;}else S.i=bas();
   S.y=0;sifir(performance.now()+1500);uygula();yaz();}
  const ad=()=>{const n=S.i;return HIGH?(n<=2?0:n<=5?1:n<=7?2:3):MID?(n<=2?1:n<=7?2:3):3;};
  const adlar=[['Ultra','Ultra'],['Yüksek','High'],['Orta','Medium'],['Düşük','Low']],kalite=()=>T16(...adlar[ad()]);
