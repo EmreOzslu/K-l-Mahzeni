@@ -25299,10 +25299,22 @@ function evSpawn7(){if(!Z||Z.kind!=='dungeon'||!Z.rooms||Z.ev7)return;Z.ev7=1;if
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.duel7){dropItem(makeGear(Z.alvl+2,chance(.5)?3:2),e.x,e.z);banner('Düello kazanıldı','Ödül düştü');}}catch(x){self.KH&&KH(x)}return r;};}
 {const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);setTimeout(()=>{try{evSpawn7();}catch(e){self.KH&&KH(e)}},1200);return r;};}
 /* ---- 9) AKICILIK: animasyon geçişi (80–120 ms) · kor gibi yanarak ölüm · dinamik kamera · sis perdeli harita · adım sesi · sayı biçimi ---- */
+/* Three r147's own Object3D Euler callback only recomputes its quaternion.
+   Blend all three axes at once for that exact callback. Preserve sequential
+   callbacks for custom rotations (e.g. the animal tail's side effects). */
+const ROT7={code:Function.prototype.toString.call(scene.rotation._onChangeCallback),set:THREE.Euler.prototype.set};
+function blendRot7(r,L,pv,k){
+ const ok=r.bc7||(r.bc7=L.map(n=>{const o=n.rotation,cb=o._onChangeCallback;
+  return Object.getPrototypeOf(o)===THREE.Euler.prototype&&typeof cb==='function'&&Function.prototype.toString.call(cb)===ROT7.code?cb:null;}));
+ for(let i=0;i<L.length;i++){const n=L[i],o=n.rotation,p=pv[i];
+  if(ok[i]&&ok[i]===o._onChangeCallback&&o.set===ROT7.set&&n.quaternion.setFromEuler===THREE.Quaternion.prototype.setFromEuler)
+   o.set(p[0]+(o.x-p[0])*k,p[1]+(o.y-p[1])*k,p[2]+(o.z-p[2])*k);
+  else{o.x=p[0]+(o.x-p[0])*k;o.y=p[1]+(o.y-p[1])*k;o.z=p[2]+(o.z-p[2])*k;}}
+}
 function bones7(r){if(r.bn7)return r.bn7;const L=[];r.root.traverse(o=>{if(o.isGroup||o.type==='Object3D'){if(o!==r.root)L.push(o);}});r.bn7=L;r.pv7=L.map(o=>[o.rotation.x,o.rotation.y,o.rotation.z]);r.bt7=0;return L;}
 {const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);try{if(!r||r.off5||(r.lodC5&&r!==(P&&P.rig)))return res;const L=bones7(r),pv=r.pv7;let big=false;
   for(let i=0;i<L.length;i++){const o=L[i].rotation,p=pv[i];if(Math.abs(o.x-p[0])>.45||Math.abs(o.y-p[1])>.45||Math.abs(o.z-p[2])>.45){big=true;break;}}if(big)r.bt7=.1;
-  if(r.bt7>0){r.bt7-=dt;const k=1-Math.exp(-(dt||.016)/.03);for(let i=0;i<L.length;i++){const o=L[i].rotation,p=pv[i];o.x=p[0]+(o.x-p[0])*k;o.y=p[1]+(o.y-p[1])*k;o.z=p[2]+(o.z-p[2])*k;}}
+  if(r.bt7>0){r.bt7-=dt;const k=1-Math.exp(-(dt||.016)/.03);blendRot7(r,L,pv,k);}
   for(let i=0;i<L.length;i++){const o=L[i].rotation,p=pv[i];p[0]=o.x;p[1]=o.y;p[2]=o.z;}}catch(e){self.KH&&KH(e)}return res;};}
 const BURN7=[];
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.rig&&e.rig.mats&&!e.boss&&BURN7.length<40&&!(typeof FGOV!=='undefined'&&FGOV.lv>=3))BURN7.push({e,t:0,ms:e.rig.mats.filter(m=>m&&m.emissive)});}catch(x){self.KH&&KH(x)}return r;};}
