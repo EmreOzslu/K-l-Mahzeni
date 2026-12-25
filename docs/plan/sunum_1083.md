@@ -6,7 +6,7 @@ Onay: "4 hariç diğerlerine tamamım. 1. için sadece şövalye ve cadı dediğ
 | No | Karar | Kural | Durum |
 |---|---|---|---|
 | 8 | Büyük ayıklama | "Kül/Ash" yalnız gerçekten külle ilgili 2–3 yerde kalır; ötekiler yer, usta ya da kusurdan ad alır. Ekranda dil karışmaz. Menüde hazır süs işareti (✦ ❖ ☁) yok. Her NPC'nin tek konuşma huyu olur. "Yakında" sınıfları kalır. | bitti (1084); adların tamamı `tools/ad_ayikla.py` tablosunda, `--geri` ile döner |
-| 1 | Tek el | Şövalye ve cadı her yerde oyundaki modelle görünür; boyalı resim yok. "Yakında" sınıfları boyalı portrede kalır. | bitti: yaratma ekranı ve portreler (1083), patron ve yükleme görselleri ağaç baskı, canavar defteri oyundaki modelden (1090) |
+| 1 | Tek el | **25 Ara'da Emre geri aldı:** sınıf seçimi, karakter kartları ve ana menü listesi boyalı portre (sekiz sınıfın hepsi). Oyun içi, ana menü sahnesi ve çanta oyundaki modeli gösterir. | bitti (1083 vitrini kapalı, `?c1083=1` ile açılır); patron ve yükleme görselleri ağaç baskı, canavar defteri oyundaki modelden (1090) |
 | 2 | Renk anayasası | Yukarı dünya soğuk kurşun ve ıslak taş; sıcak ışık yalnız insan elinin değdiği yerde. Turkuaz yalnız kuyunun dokunduğu şeyde; menüde, süste yok. İlk yarım saatte iki kez, ikisi de bir şey ters giderken. Derinde turkuaz artar, sıcak azalır. | bitti (1086) |
 | 7 | Kamera yönetmen | Kamera nedensiz oynamaz; planda tek bilgi; kilit anda müzik susar. Vuruşta ekran sakin, büyük vuruşta tek net tepki. | bitti (1087) |
 | 3 | Arayüz bir eşya | Arayüz kafesçi loncasının evrakı: çanta döküm fişi, görev iş emri, harita elle düzeltilmiş kesit. Köşe yaldızları kalkar, yerleşim değişmez. | bitti (1090) |
@@ -17,8 +17,8 @@ Sıra: 1 → 8 → 2 → 7 → (3 + 5) → 6. Sonra sunum: sinematik, başlangı
 
 ## 1083 notu
 - Sahne: `shipScene175({oyuncusuz:true})` + `vitrin` geri çağrısı. Açılış gemisinin aynısı; ışık ve kadraj `1083_guverte_vitrini.js`.
-- Portre dosyaları (`assets/intro/class-sovalye.webp`, `class-cadi.webp`) boyanmaz, oyundan çekilir: `python3 tools/build.py && python3 tools/guverte_foto.py`. Model, zırh ya da ışık değişince yeniden koş; `guverte1` sürüm etiketini artır.
-- 3B kurulamazsa 174 aynı portreyi gösterir. Kapatma `?c1083=0`. Test: `tools/tests/ad1083.py acik|kapali|bozuk`.
+- Portre dosyaları (`assets/intro/class-*.webp`, etiket `folio1`) boyalıdır; `tools/guverte_foto.py` üstlerine yazmaz. Vitrin yalnız `?c1083=1` ile. Test: `tools/tests/ad1083.py acik|kapali|bozuk`.
+- Çanta (1111): duruş ve bakış ana menüyle aynı veridir (`POZ688`); silahın boyu ölçülür, şövalyede uç yere değer, cadının uzun asası avuçtan aşağı kayar. Geniş ekran düzeni `css/1111_canta_sahne.css`.
 
 ## 1084, 1086, 1087 notu
 - 1084: seslendirilen adlar (Kül Kalesi, Denizi, Kuyusu, Mahzeni), kayıtlardaki eşya adları ve gerçekten külle ilgili yerler (Kül Yağmurları, Fırtınası, Kristali) kaldı.

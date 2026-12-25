@@ -13,6 +13,8 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
  parlak(){if(this.doku)return this.doku;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,2,64,64,64);g.addColorStop(0,'#ffffff');g.addColorStop(.16,'#ffffffcc');g.addColorStop(.42,'#ffffff40');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(0,0,128,128);
   x.strokeStyle='#ffffffd0';x.lineWidth=1.6;for(let i=0;i<7;i++){let a=i*.9+.3,r=9,px=64+Math.cos(a)*r,py=64+Math.sin(a)*r;x.beginPath();x.moveTo(px,py);for(let k=1;k<6;k++){r=9+k*8;a+=((i*7+k*5)%5-2)*.13;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r);}x.stroke();}
   return this.doku=new THREE.CanvasTexture(c);},
+ /* görünen ağların dünya kutusu (parıltı ve iz sayılmaz) */
+ kutu(o){const b=new THREE.Box3(),q=new THREE.Box3();o.traverse(x=>{if(!x.isMesh||!x.layers.mask||!x.visible)return;const g=x.geometry;if(!g.boundingBox)g.computeBoundingBox();q.copy(g.boundingBox).applyMatrix4(x.matrixWorld);b.union(q);});return b;},
  kademe(){let m=0;for(const k of['armor','helm','weapon','gloves','boots','belt']){const i=P.eq[k];if(i&&!i.unid)m=Math.max(m,i.rar|0);}return Math.min(6,m);},
  ciz(cv,aci){
   const T=THREE,r=P.rig,K=r&&r.kg170,V=this.v&&this.v[P.cls],root=r&&r.root,par=root&&root.parent;if(!V||!par||!K||!K.s.parent)return null;
@@ -39,24 +41,29 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
    root.traverse(x=>{if((x.isMesh||x.isSprite||x.isPoints||x.isLine)&&x.layers.mask&&(!icinde(x)||x.isSprite||x.isPoints||x.isLine||x.name==='parca672')){gz.push([x,x.layers.mask]);x.layers.mask=0;}});
    // 2) silah ele
    s.add(root);root.visible=true;root.updateMatrixWorld(true);const D=K.s.matrixWorld.clone(),Do=D.getMaxScaleOnAxis();D.setPosition(new T.Vector3().setFromMatrixPosition(D).sub(new T.Vector3(...V.p).multiplyScalar(Do)));
-   const el=new T.Group();s.add(el);el.position.set(...V.s).applyMatrix4(D);el.quaternion.fromArray(V.e);
+   let sb=null;const el=new T.Group();s.add(el);el.position.set(...V.s).applyMatrix4(D);el.quaternion.fromArray(V.e);
    if(sil){const w=sil.o,ws=sil.o.getWorldScale(new T.Vector3());el.add(w);w.position.set(0,0,0);w.quaternion.identity();w.scale.copy(ws);w.visible=true;w.traverse(x=>{for(const g of gz)if(g[0]===x&&!x.isSprite)x.layers.mask=g[1];});
     // ışıksız düz parlayan parça yakın planda beyaz leke olur: gölgelenen, içten ışıyan kristale çevrilir; kontur kabuğu gizlenir
     w.traverse(x=>{const b=x.isMesh&&x.material;if(!b||!b.isMeshBasicMaterial)return;const p=b.color.r+b.color.g+b.color.b;
      if(p<.12){if(x.layers.mask){gz.push([x,x.layers.mask]);x.layers.mask=0;}return;}
      const c=new T.Color().copy(b.color);c.multiplyScalar(Math.min(1,1/Math.max(c.r,c.g,c.b)));const n=new T.MeshStandardMaterial({color:c.clone().multiplyScalar(.34),emissive:c,emissiveIntensity:.2,roughness:.22,metalness:.5,flatShading:!x.geometry.attributes.normal,transparent:b.transparent,opacity:b.opacity,blending:b.blending,depthWrite:b.depthWrite,side:b.side,map:b.map});
      x.material=n;mt.push([x,b]);dis.push(n);});}
+   /* silah hangi boydaysa duruş ona uyar: şövalyede iki el silahın tepesine oturur, uç yere değer (kısa silah en çok %45 büyür, eller yerinden oynamaz) */
+   if(sil&&P.cls==='sovalye'){const olc=()=>{s.updateMatrixWorld(true);return this.kutu(sil.o);};let q=olc();if(!q.isEmpty()){const y0=el.position.y,en=Math.max(.001,y0-q.min.y);
+    sil.o.scale.multiplyScalar(Math.max(1,Math.min(1.45,(y0-.015)/en)));q=olc();}sb=q;}else if(sil){s.updateMatrixWorld(true);sb=this.kutu(sil.o);
+    /* uzun asa avucun içinden aşağı kayar: tepesi kadraja sığar, dibi yere yaklaşır */
+    const by=(P.cls==='cadi'?1.72:1.84)*Do,ek=new T.Vector3(0,0,1).applyQuaternion(el.quaternion),in_=sb.isEmpty()?0:Math.min(sb.max.y-by*1.1,sb.min.y-.02);if(in_>0&&Math.abs(ek.y)>.5){el.position.addScaledVector(ek,-in_/ek.y);s.updateMatrixWorld(true);sb=this.kutu(sil.o);}}
    // 3) ışık: sıcak ana, soğuk dolgu, nadirlik renginde kenar
    const vurgu=new T.Color(rar?RCOL[rar]:0x9fb4bd),L=(c,g,x,y,z)=>{const l=new T.DirectionalLight(c,g);l.position.set(x*6,y*6+1,z*6);l.target.position.set(0,1,0);s.add(l,l.target);};
    s.environment=scene.environment;s.add(new T.HemisphereLight(0xdccfb8,0x33241c,.42));L(0xffd2a0,1.3,-.75,.85,1);L(0x7fb2c8,.45,1,.25,.7);L(vurgu,1.4,1,.65,-1);L(0xffe3bd,1.0,-1,.8,-.9);
-   const boy=(P.cls==='cadi'?1.72:1.84)*Do,m=new T.Vector3(0,boy*.53,0),a=(aci||0)+(P.cls==='cadi'?.10:.20),uz=boy*3.5,cam=new T.PerspectiveCamera(20.5,W/H,.1,40);
+   const boy=(P.cls==='cadi'?1.72:1.84)*Do,m=new T.Vector3(0,0,0),a=(aci||0)+(P.cls==='cadi'?.42:.62)/* ana menüdeki bakış (698) */,ust=Math.max(boy*1.06,Math.min(boy*1.3,sb&&!sb.isEmpty()?sb.max.y+.04:0)),alt=-.07*boy,uz=(ust-alt)*1.03/(2*Math.tan(20.5*Math.PI/360)),cam=new T.PerspectiveCamera(20.5,W/H,.1,40);
    // 4) avuçtaki fırtına
    if(P.cls==='cadi'){const q=new T.Vector3(...V.k).applyMatrix4(D);for(const[b,c,op]of[[.36,vurgu,.55],[.21,new T.Color(0x9fe4ff),.95]]){const g=new T.Sprite(new T.SpriteMaterial({map:this.parlak(),color:c,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:op}));g.position.copy(q);g.scale.setScalar(b);s.add(g);dis.push(g.material);}
     const l=new T.PointLight(0x9fe4ff,1.1,1.3,1.6);l.position.copy(q);s.add(l);}
    {const g=new T.Mesh(new T.PlaneGeometry(1.25,.95),new T.MeshBasicMaterial({map:this.parlak2||(this.parlak2=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000000d8');q.addColorStop(.5,'#00000080');q.addColorStop(1,'#00000000');x.fillStyle=q;x.fillRect(0,0,64,64);return new T.CanvasTexture(c);})()),transparent:true,depthWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=.004;s.add(g);dis.push(g.material,g.geometry);}
    // uzun silah zemine saplanır: görünmeyen zemin altını örter
    {const g=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshBasicMaterial({colorWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.renderOrder=-99;s.add(g);dis.push(g.material,g.geometry);}
-   cam.position.set(Math.sin(a)*uz,boy*.44,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
+   m.y=(ust+alt)/2;cam.position.set(Math.sin(a)*uz,m.y-boy*.09,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
    renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(s,cam);
    /* 995: ekran kartı beklenmeden okunur, görüntü birkaç kare sonra yerine geçer; eski görüntü o ana dek durur */
    const no=cv.no995=(cv.no995||0)+1;PANEL995.oku(rt,W,H,im=>{if(cv.no995-no>2&&cv.son995>no)return;cv.son995=no;POZ688.bas(cv,im,W,H);});

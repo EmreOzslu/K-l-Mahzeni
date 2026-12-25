@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1083 · güverte vitrini: karakter yaratmada şövalye ve cadı oyundaki modelle, ötekiler portreyle.
+"""1083 · güverte vitrini: varsayılan (kapali) boyalı portre; ?c1083=1 (acik) şövalye ve cadı oyundaki modelle.
 python3 tools/tests/ad1083.py acik|kapali|bozuk [GENİŞLİK YÜKSEKLİK MOBİL] [GÖRÜNTÜ_KLASÖRÜ]   Çıkış 1: hata."""
 import asyncio, functools, http.server, sys, threading
 from pathlib import Path
@@ -25,7 +25,7 @@ async def ana():
         g = await (await b.new_context(viewport={'width': W, 'height': H}, has_touch=MOB, is_mobile=MOB)).new_page()
         hata = []; g.on('pageerror', lambda e: hata.append(str(e)[:200]))
         await g.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-        await g.goto(f"http://127.0.0.1:{s.server_address[1]}/index.html{'?c1083=0' if M == 'kapali' else ''}", wait_until='commit')
+        await g.goto(f"http://127.0.0.1:{s.server_address[1]}/index.html{'' if M == 'kapali' else '?c1083=1'}", wait_until='commit')
         await g.wait_for_function("()=>window.__ev&&document.querySelector('#bNew')", timeout=60000)
         await g.wait_for_timeout(1000)
         ev = lambda c: g.evaluate('c=>window.__ev(c)', c)

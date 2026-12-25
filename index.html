@@ -2010,6 +2010,23 @@ body.ok109 #xhud2 .xs small{font-size:10px}
 /* 56_flow'un eski sarsıntı düğmeleri: tek kontrol kalsın */
 #pBody .row:has(>[data-flw^="shk:"]){display:none!important}
 
+/* 1111 · Çanta sahnesi (Emre, 25 Ara: "envanter bozulmuş"): geniş ekranda kahraman kendi alanını alır, yuvalar üstüne binmez,
+   nitelikler kesilmez, ayrıntı sütunu boyunca iner. Telefon düzeni 673'te, dokunulmaz. */
+@media (min-width:1000px) and (min-height:541px){
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody{--c1:clamp(300px,29%,430px)!important;--c3:clamp(250px,25%,360px)!important;
+ grid-template-columns:var(--c1) minmax(0,1fr) var(--c3)!important;column-gap:calc(16*var(--q))!important;align-items:stretch!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw{display:flex!important;flex-direction:column;gap:calc(6*var(--q));height:100%;overflow:hidden!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw>*{flex:none;margin:0!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.dollw>.doll5{flex:1 1 0!important;width:100%!important;max-width:none!important;height:auto!important;min-height:calc(300*var(--q))!important;aspect-ratio:auto!important;max-height:calc(640*var(--q))!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .doll5>.hero673{height:100%;-webkit-mask-image:none;mask-image:none}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .dollw>.st5{display:grid!important;grid-template-columns:1fr 1fr;gap:calc(2*var(--q)) calc(16*var(--q));padding:calc(4*var(--q)) 0!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .dollw>.st5>:not(.sb5){grid-column:1/-1}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .bag5{grid-template-columns:repeat(auto-fill,minmax(calc(52*var(--q)),1fr))!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.tipw{height:100%;box-sizing:border-box}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .inv5>.bagw{position:relative!important}
+html:root body.duz593:not(.hud-mob) #panel#panel[data-k02="inv"] #pBody .bagw .bt5>.cap5{position:absolute!important;right:0;top:calc(3*var(--q));margin:0!important}
+}
+
 /* x111 · N18: İngilizce sekme adları daha uzun → masaüstünde sekme satırı taşmak yerine ikinci satıra iner (mobilde kaydırma kalır) */
 body:not(.mob) #panel #pTabs{flex-wrap:wrap!important;row-gap:4px;overflow-x:visible!important;max-width:100%}
 
@@ -18698,7 +18715,7 @@ function showSlots(note){
    <span class="mark" aria-hidden="true">${num}</span>
    ${rank?`<span class="rank">${tr('İlah','Divine')} ${rank}</span>`:specialization?`<span class="rank">${tr('Yükseliş','Ascended')}</span>`:''}
    <button type="button" class="slp" data-sl="s${i}" aria-pressed="${selected===i}"${ok?'':' disabled'}>
-    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':/^(sovalye|cadi)$/.test(m.cls)?'guverte1':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
+    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
     <b class="slotName">${specialization?esc(specialization):title}</b>
     <small class="slotClass">${specialization?title+' · ':''}${esc(C.n)}${path&&asc&&path!==asc?' · '+esc(asc):''}</small>
     <span class="record"><b>${tr('Seviye','Level')} ${level??'—'} · ${tr('Mahzen','Crypt')} ${floor??'—'}</b>
@@ -18805,7 +18822,7 @@ function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const
  go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
  $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':k==='sovalye'||k==='cadi'?'guverte1':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
  root.querySelectorAll('.kaPortrait').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail();});
  const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
  $('#clsInfo').innerHTML=`<h3 id="classTitle178" style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
@@ -44646,7 +44663,7 @@ function applyCreator173(r,K){
    // Clear the old portrait immediately; pending or failed loads use the same matte.
    visible174(true);
    folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
-   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':(id==='sovalye'||id==='cadi')?'guverte1':'folio1'),first=!pending.has(id);
+   const u='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':'folio1'),first=!pending.has(id);
    if(first)pending.add(id);
    GORSEL744.resim(u,first?im=>{pending.delete(id);if(!im.naturalWidth)return;im.alt='';im.decoding='async';store.set(id,im);show174(id,im);}:undefined);
   }
@@ -46273,7 +46290,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false,seats=[]}={}){
    plate.querySelector('div').textContent=idx+' / '+String(items.length).padStart(2,'0');
    rail.setAttribute('role','group');rail.setAttribute('aria-label',title('Sekiz sınıf','Eight classes'));
    for(const item of items){
-    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':slug==='sovalye'||slug==='cadi'?'guverte1'/* 1083: oyundan çekilmiş kare */:'folio1';
+    const slug=item.dataset.cls,alt=slug==='arbalet'||slug==='dansci',version=alt?'folio2':'folio1';
     item.style.setProperty('--folioThumb','url("assets/intro/class-'+slug+'.webp?v='+version+'")');
    }
    const old=info.querySelector(':scope > .folioDetail178');
@@ -82168,6 +82185,8 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
  parlak(){if(this.doku)return this.doku;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,2,64,64,64);g.addColorStop(0,'#ffffff');g.addColorStop(.16,'#ffffffcc');g.addColorStop(.42,'#ffffff40');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(0,0,128,128);
   x.strokeStyle='#ffffffd0';x.lineWidth=1.6;for(let i=0;i<7;i++){let a=i*.9+.3,r=9,px=64+Math.cos(a)*r,py=64+Math.sin(a)*r;x.beginPath();x.moveTo(px,py);for(let k=1;k<6;k++){r=9+k*8;a+=((i*7+k*5)%5-2)*.13;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r);}x.stroke();}
   return this.doku=new THREE.CanvasTexture(c);},
+ /* görünen ağların dünya kutusu (parıltı ve iz sayılmaz) */
+ kutu(o){const b=new THREE.Box3(),q=new THREE.Box3();o.traverse(x=>{if(!x.isMesh||!x.layers.mask||!x.visible)return;const g=x.geometry;if(!g.boundingBox)g.computeBoundingBox();q.copy(g.boundingBox).applyMatrix4(x.matrixWorld);b.union(q);});return b;},
  kademe(){let m=0;for(const k of['armor','helm','weapon','gloves','boots','belt']){const i=P.eq[k];if(i&&!i.unid)m=Math.max(m,i.rar|0);}return Math.min(6,m);},
  ciz(cv,aci){
   const T=THREE,r=P.rig,K=r&&r.kg170,V=this.v&&this.v[P.cls],root=r&&r.root,par=root&&root.parent;if(!V||!par||!K||!K.s.parent)return null;
@@ -82194,24 +82213,29 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
    root.traverse(x=>{if((x.isMesh||x.isSprite||x.isPoints||x.isLine)&&x.layers.mask&&(!icinde(x)||x.isSprite||x.isPoints||x.isLine||x.name==='parca672')){gz.push([x,x.layers.mask]);x.layers.mask=0;}});
    // 2) silah ele
    s.add(root);root.visible=true;root.updateMatrixWorld(true);const D=K.s.matrixWorld.clone(),Do=D.getMaxScaleOnAxis();D.setPosition(new T.Vector3().setFromMatrixPosition(D).sub(new T.Vector3(...V.p).multiplyScalar(Do)));
-   const el=new T.Group();s.add(el);el.position.set(...V.s).applyMatrix4(D);el.quaternion.fromArray(V.e);
+   let sb=null;const el=new T.Group();s.add(el);el.position.set(...V.s).applyMatrix4(D);el.quaternion.fromArray(V.e);
    if(sil){const w=sil.o,ws=sil.o.getWorldScale(new T.Vector3());el.add(w);w.position.set(0,0,0);w.quaternion.identity();w.scale.copy(ws);w.visible=true;w.traverse(x=>{for(const g of gz)if(g[0]===x&&!x.isSprite)x.layers.mask=g[1];});
     // ışıksız düz parlayan parça yakın planda beyaz leke olur: gölgelenen, içten ışıyan kristale çevrilir; kontur kabuğu gizlenir
     w.traverse(x=>{const b=x.isMesh&&x.material;if(!b||!b.isMeshBasicMaterial)return;const p=b.color.r+b.color.g+b.color.b;
      if(p<.12){if(x.layers.mask){gz.push([x,x.layers.mask]);x.layers.mask=0;}return;}
      const c=new T.Color().copy(b.color);c.multiplyScalar(Math.min(1,1/Math.max(c.r,c.g,c.b)));const n=new T.MeshStandardMaterial({color:c.clone().multiplyScalar(.34),emissive:c,emissiveIntensity:.2,roughness:.22,metalness:.5,flatShading:!x.geometry.attributes.normal,transparent:b.transparent,opacity:b.opacity,blending:b.blending,depthWrite:b.depthWrite,side:b.side,map:b.map});
      x.material=n;mt.push([x,b]);dis.push(n);});}
+   /* silah hangi boydaysa duruş ona uyar: şövalyede iki el silahın tepesine oturur, uç yere değer (kısa silah en çok %45 büyür, eller yerinden oynamaz) */
+   if(sil&&P.cls==='sovalye'){const olc=()=>{s.updateMatrixWorld(true);return this.kutu(sil.o);};let q=olc();if(!q.isEmpty()){const y0=el.position.y,en=Math.max(.001,y0-q.min.y);
+    sil.o.scale.multiplyScalar(Math.max(1,Math.min(1.45,(y0-.015)/en)));q=olc();}sb=q;}else if(sil){s.updateMatrixWorld(true);sb=this.kutu(sil.o);
+    /* uzun asa avucun içinden aşağı kayar: tepesi kadraja sığar, dibi yere yaklaşır */
+    const by=(P.cls==='cadi'?1.72:1.84)*Do,ek=new T.Vector3(0,0,1).applyQuaternion(el.quaternion),in_=sb.isEmpty()?0:Math.min(sb.max.y-by*1.1,sb.min.y-.02);if(in_>0&&Math.abs(ek.y)>.5){el.position.addScaledVector(ek,-in_/ek.y);s.updateMatrixWorld(true);sb=this.kutu(sil.o);}}
    // 3) ışık: sıcak ana, soğuk dolgu, nadirlik renginde kenar
    const vurgu=new T.Color(rar?RCOL[rar]:0x9fb4bd),L=(c,g,x,y,z)=>{const l=new T.DirectionalLight(c,g);l.position.set(x*6,y*6+1,z*6);l.target.position.set(0,1,0);s.add(l,l.target);};
    s.environment=scene.environment;s.add(new T.HemisphereLight(0xdccfb8,0x33241c,.42));L(0xffd2a0,1.3,-.75,.85,1);L(0x7fb2c8,.45,1,.25,.7);L(vurgu,1.4,1,.65,-1);L(0xffe3bd,1.0,-1,.8,-.9);
-   const boy=(P.cls==='cadi'?1.72:1.84)*Do,m=new T.Vector3(0,boy*.53,0),a=(aci||0)+(P.cls==='cadi'?.10:.20),uz=boy*3.5,cam=new T.PerspectiveCamera(20.5,W/H,.1,40);
+   const boy=(P.cls==='cadi'?1.72:1.84)*Do,m=new T.Vector3(0,0,0),a=(aci||0)+(P.cls==='cadi'?.42:.62)/* ana menüdeki bakış (698) */,ust=Math.max(boy*1.06,Math.min(boy*1.3,sb&&!sb.isEmpty()?sb.max.y+.04:0)),alt=-.07*boy,uz=(ust-alt)*1.03/(2*Math.tan(20.5*Math.PI/360)),cam=new T.PerspectiveCamera(20.5,W/H,.1,40);
    // 4) avuçtaki fırtına
    if(P.cls==='cadi'){const q=new T.Vector3(...V.k).applyMatrix4(D);for(const[b,c,op]of[[.36,vurgu,.55],[.21,new T.Color(0x9fe4ff),.95]]){const g=new T.Sprite(new T.SpriteMaterial({map:this.parlak(),color:c,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:op}));g.position.copy(q);g.scale.setScalar(b);s.add(g);dis.push(g.material);}
     const l=new T.PointLight(0x9fe4ff,1.1,1.3,1.6);l.position.copy(q);s.add(l);}
    {const g=new T.Mesh(new T.PlaneGeometry(1.25,.95),new T.MeshBasicMaterial({map:this.parlak2||(this.parlak2=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000000d8');q.addColorStop(.5,'#00000080');q.addColorStop(1,'#00000000');x.fillStyle=q;x.fillRect(0,0,64,64);return new T.CanvasTexture(c);})()),transparent:true,depthWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=.004;s.add(g);dis.push(g.material,g.geometry);}
    // uzun silah zemine saplanır: görünmeyen zemin altını örter
    {const g=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshBasicMaterial({colorWrite:false}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.renderOrder=-99;s.add(g);dis.push(g.material,g.geometry);}
-   cam.position.set(Math.sin(a)*uz,boy*.44,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
+   m.y=(ust+alt)/2;cam.position.set(Math.sin(a)*uz,m.y-boy*.09,Math.cos(a)*uz);cam.lookAt(m);s.updateMatrixWorld(true);
    renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(rt);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0,0);renderer.render(s,cam);
    /* 995: ekran kartı beklenmeden okunur, görüntü birkaç kare sonra yerine geçer; eski görüntü o ana dek durur */
    const no=cv.no995=(cv.no995||0)+1;PANEL995.oku(rt,W,H,im=>{if(cv.no995-no>2&&cv.son995>no)return;cv.son995=no;POZ688.bas(cv,im,W,H);});
@@ -98367,7 +98391,7 @@ function kesif996(f){const q=P&&P.tq10&&P.tq10.mira;if(!q||q.s!==1)return true;i
    73_front'un showTitle'ı her açılışta çizer; kare başına iş yok. Kapatma: ?c996=0 */
 const VITRIN996=(()=>{
  const AK=acik710(996),T=(a,b)=>T16(a,b),S={ac:false,n:0},st=document.getElementById('startO');let el=null,imza='';
- const POR={sovalye:'assets/intro/class-sovalye.webp?v=guverte1',cadi:'assets/intro/class-cadi.webp?v=guverte1'};
+ const POR={sovalye:'assets/intro/class-sovalye.webp?v=folio1',cadi:'assets/intro/class-cadi.webp?v=folio1'};
  const ad=c=>typeof semanticLabel473==='function'?semanticLabel473(CLASSES[c].n):CLASSES[c].n;
  const ne=t=>{if(!t)return'';const d=Math.max(0,Date.now()-t)/6e4,h=d/60,g=h/24;return d<2?T('Az önce','Just now'):h<1?T((d|0)+' dk önce',(d|0)+'m ago'):h<24?T((h|0)+' saat önce',(h|0)+'h ago'):g<2?T('Dün','Yesterday'):g<60?T((g|0)+' gün önce',(g|0)+'d ago'):T((g/30|0)+' ay önce',(g/30|0)+'mo ago');};
  function liste(){const L=[];for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m&&classPlayable406(m.cls))L.push(Object.assign({i},m));}return L.sort((a,b)=>b.t-a.t||a.i-b.i);}
@@ -100030,9 +100054,10 @@ const DAY1079=(()=>{
    Karakter yaratmada oynanabilir iki sınıf boyalı portreyle değil, oyuna gireceğin modelle görünür: açılıştaki geminin güvertesinde,
    başlangıç zırhı ve silahıyla. Sınıf değişince yolcu değişir; ışık, kamera ve deniz aynı kalır. Sürükleyince yolcu döner.
    Yalnız yaratma ekranı açıkken çizer, ekran kapanınca sahneyi ve iskeletleri siler. Oyundaki P'ye dokunmaz: vitrin kendi kişisini
-   yalnız kendi işi süresince P yerine koyar. Sahne kurulamazsa 174 eski portreyi gösterir. Kapatma: ?c1083=0 */
+   yalnız kendi işi süresince P yerine koyar. Sahne kurulamazsa 174 eski portreyi gösterir. 
+   25 Ara (Emre): seçim ekranı eski boyalı portrelere döndü; vitrin kapalı gelir, yalnız ?c1083=1 ile açılır. */
 const VIT1083=(()=>{
- const off=/[?&]c1083=0\b/.test(location.search),L=new Set(['sovalye','cadi']);
+ const off=!/[?&]c1083=1\b/.test(location.search),L=new Set(['sovalye','cadi']);
  const S={sahne:null,kisi:new Map(),sec:null,t:0,son:0,don:0,tut:null,hata:off,ac:0,ilk:0,kare:0,durus:0,y:0,l:1.9,foto:0,az:.85,bak:-.36};
  const kok=()=>document.getElementById('createO');
  const sinif=id=>!S.hata&&L.has(id)&&typeof shipScene175==='function'&&typeof KG170!=='undefined'&&!GFX69.lost;
