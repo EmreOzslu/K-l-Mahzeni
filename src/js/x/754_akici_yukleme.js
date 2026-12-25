@@ -148,7 +148,7 @@ const AKICI754=(()=>{
     await dilim(L.length,i=>{if(simdi()-t0>1500)return;try{rig29(L[i]);if(!L[i].wantVis){L[i].root.visible=false;if(L[i].inter)L[i].inter.hidden=true;}}catch(e){}},canli,67,72);
     /* 1090: isimli esnaf ve devriye */if(typeof ESNAF1090!=='undefined'&&HALK1090.AK){const E=ESNAF1090.liste();await dilim(E.length,i=>ESNAF1090.giy(E[i]),canli,72,74);}}catch(e){console.warn('754 halk',e);}
    say('halk',t0);if(!canli()||Z!==z)return;}
-  if(Z===TOWN&&typeof ORTU1091!=='undefined')ORTU1091.tara();/* kül örtüsü ilk derlemeden önce malzemede olsun */
+  if(Z===TOWN&&typeof ORTU1091!=='undefined')ORTU1091.tara();if(typeof DIKGV1092!=='undefined'){DIKGV1092.hazirla();DIKGV1092.esle();}/* kül örtüsü ilk derlemeden önce malzemede olsun */
   topla=prova();
   try{
    {const L=dokular();await dilim(L.length,i=>{try{if(dokuIs754(L[i]))S.sayi++;}catch(e){}},canli,67,82);}

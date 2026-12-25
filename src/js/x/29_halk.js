@@ -190,6 +190,7 @@ function step29(o,dt){const c=HK29.c;if(!c)return;
  pose29(o,dt);}
 function walkTo29(o,x,z,dt,free){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||1;let vx=dx/d,vz=dz/d;const dP=Math.hypot(P.x-o.x,P.z-o.z);
  if(dP<1.3&&dP>.12&&(P.x-o.x)*vx+(P.z-o.z)*vz>0){const sx=-vz,sz=vx,sd=(P.x-o.x)*sx+(P.z-o.z)*sz>0?-1:1;vx+=sx*sd*1.1;vz+=sz*sd*1.1;const l=Math.hypot(vx,vz)||1;vx/=l;vz/=l;}
+ /* 1092: dikili uzuv taşıyanın çevresinden dolanırlar */{const u=typeof DIKIS1092!=='undefined'?DIKIS1092.uzak():0;if(u&&dP<u&&dP>.12){const g=(u-dP)/u*1.6;vx+=(o.x-P.x)/dP*g;vz+=(o.z-P.z)/dP*g;const l=Math.hypot(vx,vz)||1;vx/=l;vz/=l;}}
  const sp=o.spd*(o.spec&&o.spec.t==='play'?1.7:1)*(o.carry?.85:1),x0=o.x,z0=o.z;const st=Math.min(d,sp*dt);
  moveEnt(o,vx*st,vz*st,.28);
  const mx=o.x-x0,mz=o.z-z0,mv=Math.hypot(mx,mz);
