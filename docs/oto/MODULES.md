@@ -1023,3 +1023,7 @@
 | `x/1133a_ahit.js` | 1133 · Kansız iniş (öneri 23): kuyunun ağzında kılıcını bağlarsın, elli katı kimseyi öldürmeden inersin. | 4 |
 | `x/1133b_eller.js` | 1133b · Eller: kılıç bağlıyken beş tuş başka iş görür. Taş at, uzat, sin, kül serp, söz ver. Patron öldürülmez, dinlenir: her hamlesinden sonra soluklanır, yanında durursan konuşur. | 20 |
 | `x/1133c_yer.js` | 1133c · Kuyunun ağzındaki düğüm direği, torba ve ahit penceresi, patronun bedeli, ellinci kattan sonraki son. | 11 |
+| `x/1134a_defter.js` | 1134 · Ustalar (öneri 53): kuyuya dağılmış yirmi dört usta. Her biri bir işin adamı, her biri tek bir usul bilir. Usul menüden açılmaz: | 17 |
+| `x/1134b_usul.js` | 1134b · Usullerin dövüşteki karşılığı ve ders. Takılı usul ya da o an öğretilen usul çalışır; koşul her gerçekleştiğinde olur(u) sayar. | 9 |
+| `x/1134c_beden.js` | 1134c · Ustaların bedeni: 1090 terzisi diker (yüz, el, meslek giysisi). Her ustanın kendi aleti vardır; vuruşu 1090'ın talim pozudur ama dövüşün saatine bağlıdır. | 2 |
+| `x/1134d_yer.js` | 1134d · Kattaki usta, geç kalınan ustanın işareti, kaledeki talim yeri ve pencere. | 9 |
