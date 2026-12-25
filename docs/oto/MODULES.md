@@ -977,3 +977,6 @@
 | `x/1100a_yasa.js` | 1100a · Eser bilimi (öneri 31), yasalar. Kuyunun eserleri rastgele değildir ama kuralı yazılı da değildir; her kayıtta kural başkadır ve hepsi aynı kurala uyar. | 2 |
 | `x/1100b_eser.js` | 1100b · Eserler: zindanda bulunur, kaledeki deney taşında sınanır, kemere takılıp kuyuda çalışır. | 18 |
 | `x/1100c_pencere.js` | 1100c · Deney taşının penceresi. Taş: eser, gerilim, sekiz uyaran. Defter: bütün denemeler tek çizelgede; sütunları oyuncu dizer. Doğru dizilişte lekeler her satırda bir tepe çizer, yanlışta dağılır; oyun söylemez. | 6 |
+| `x/1101a_ortak.js` | 1101a · Kaçakçılık (öneri 30), ortağın hesabı. Kimin satacağı zar değildir: kişinin huyundan, geçmişinden, verdiğin paydan, yükün büyüklüğünden ve aranızda geçenden çıkar. | 1 |
+| `x/1101b_yol.js` | 1101b · Kaçak yük. Dürüst satışta Konsey beşte birini alır; liman almaz ve o hafta aradığına fazla verir. Yük oraya iki yoldan gider: | 11 |
+| `x/1101c_pencere.js` | 1101c · Liman yolu penceresi: solda yük ve limanın aradığı, sağda yol. Ortağın yüzü yazıyla verilir, sayı verilmez. | 8 |
