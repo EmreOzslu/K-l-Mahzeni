@@ -37,7 +37,7 @@ const PARCA704=(()=>{
   g.setIndex(J);g.computeBoundingSphere();g.dispose=()=>{};return B.par[p.id]={p,I,kok,k,g,o,b:b.map((x,i)=>x-a[i])};}
  /* aynı köşeler, başka dizin */
  const pay=(G,I)=>{const g=new T.BufferGeometry();for(const n in G.attributes)g.setAttribute(n,G.attributes[n]);g.setIndex(G.attributes.position.count>65535?new T.Uint32BufferAttribute(I,1):new T.Uint16BufferAttribute(I,1));g.boundingSphere=G.boundingSphere;g.boundingBox=G.boundingBox;g.dispose=()=>{};return g;};
- const coz=e=>{const sm=e.rig&&e.rig.y760;if(!sm)return null;for(const K of YONTU760.GEO.values())if(K.G===sm.geometry)return K;return null;};
+ const coz=e=>{const sm=e.rig&&e.rig.y760;if(!sm)return null;for(const K of YONTU760.GEO.values())if(K.G===sm.geometry)return K.kem?null:K;/* 1135 gövdesinin kopması kendi defterinde */return null;};
  /* ---- kor çatlağı: parçanın üstünde büyüyen damarlar ---- */
  function catlakMat(){const m=new T.MeshBasicMaterial({color:0xffffff,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});m.userData.c={value:new T.Vector2(0,0)};
   m.onBeforeCompile=s=>{s.uniforms.c704=m.userData.c;s.vertexShader='varying vec3 q704;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nq704=position;');

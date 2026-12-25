@@ -54,5 +54,16 @@
    "Ağız": "omurga",
    "Kütük gövde": "omurga"
   }
+ },
+ "b6": {
+  "onem": {
+   "Hale": 4.5,
+   "Baş": 3.2,
+   "Saç": 1.3,
+   "Kanat": 0.85,
+   "Etek": 0.6,
+   "Kırıklar": 0.4,
+   "Omuzluk": 0.8
+  }
  }
 }

@@ -37,6 +37,7 @@ Zırh takımları (assets/hero/sovalye_zirh.glb, cadi_zirh.glb, zirh_doku.webp, 
 - `hero/kutsal/*.glb` · Proje içi üretim (tools/blender/kutsal, Blender/NumPy); biçim örneği Emre'nin mitik/ilahi konsept paftaları
 - `hero/kutsal/*.webp` · Proje içi üretim: oyma dokusu ve eşya simgeleri (tools/blender/kutsal)
 - `hero/zirh_doku.webp` · Proje içi prosedürel işleme dokusu (tools/blender/taban/zirh/doku.py)
+- `kulsoy1135/*.bin`, `kulsoy1135/*.webp` · Proje içi üretim: on sekiz yaratık ve dokuz patron gövdesi (tools/blender/canavar, boss, oyun; Blender/NumPy, meshoptimizer ile sıkıştırma); dış model ya da doku yok
 - `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
 - `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
 - `muzik/han457.mp3` · Proje için özgün, tools/han_muzik457.py ile prosedürel; dış örnek yok

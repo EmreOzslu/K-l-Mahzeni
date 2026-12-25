@@ -1,6 +1,6 @@
 # Dokuz boss: konsept tabloları ve paftaları
 
-Oyuna girmediler. Her biri Blender'da (bpy) yontulmuş taslak modelden çekilip boyandı; taslak ağlar milyonlarca üçgendir, oyuna konacak hâl değildir.
+25 Aralık 2026'da Kat Lordu olarak oyuna girdiler (`src/js/x/kulsoy1135/1135e_patronlar.js`): Hadran 20, Selmeth 40, Nauthar 90, Ismere 140, Vargrim 190, Serafel 220, Rothgar 230, Ovidar 240, Azmerith 245. katta. Tablolar Blender'da (bpy) yontulmuş, milyonlarca üçgenlik taslaklardan çekilip boyandı; oyundaki ağ `tools/blender/oyun` ile 13–15 bin üçgene indirildi, tek malzeme, tek çizim.
 
 - `00_levha.webp`: dokuzu bir arada.
 - `NN_ad.webp`: tam boy tablo, 3840 × 5376. Canavar tablolarının (1040 × 1400) 14 katı piksel.
