@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/kart1096/ (1096a_motor, 1096b_portre, 1096c_masa)

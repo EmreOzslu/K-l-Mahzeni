@@ -962,3 +962,6 @@
 | `x/1095a_iz.js` | 1095 · Zırhın hafızası (öneri 95): her göçük, kesik, delik, is, pas ve kan eşyanın kendisinde kalır; kimin açtığı ve hangi katta açıldığı yazar. | 5 |
 | `x/1095b_yuzey.js` | 1095b · İzlerin yüzeyi. Kahramanın deri ağlarının (kg_, yg_) malzemesine tek eklenti: iz listesi gövdenin dinlenme duruşundaki yere göre okunur, bu yüzden her pozda aynı yerde kalır ve doku dikişinde bölünmez. | 6 |
 | `x/1095c_pencere.js` | 1095c · Zırhın hafızası penceresi: solda kahramanın kendi bedeni (688 portresi, çevrilebilir), sağda kuşanılan her parçanın izleri ve kimden kaldığı. | 5 |
+| `x/1096a_motor.js` | 1096a · Kuyu Başı: Han'ın kart oyunu (öneri 73). Burada yalnız kural var; ekran 1096c, portreler 1096b. | 11 |
+| `x/1096b_portre.js` | 1096b · Kart yüzleri. Yaratık oyundaki gerçek modeliyle kurulur, küçük bir hedefe bir kez çizilir ve bellekte tuval olarak kalır; model hemen sökülür. | 6 |
+| `x/1096c_masa.js` | 1096c · Kuyu Başı masası: Taverna'daki "Kuyu Başı" sekmesi ve oynayan sakinlerin konuşma kartındaki "Bir el oynayalım" düğmesi buraya açılır. | 19 |
