@@ -1021,5 +1021,5 @@
 | `x/1132c_yer.js` | 1132c · Ağıl: kaledeki açık ağıl, katlardaki yuva ve anne, sırttaki yumurta, yanında inen hayvan, heybe ve kaçaklar. | 17 |
 | `x/1132d_pencere.js` | 1132d · Ağıl penceresi: solda hayvanlar ve yumurtalar, sağda seçili hayvan. Yalnız gerçekten görülen ya da soy ağacından bilinen yazılır. | 8 |
 | `x/1133a_ahit.js` | 1133 · Kansız iniş (öneri 23): kuyunun ağzında kılıcını bağlarsın, elli katı kimseyi öldürmeden inersin. | 4 |
-| `x/1133b_eller.js` | 1133b · Eller: kılıç bağlıyken beş tuş başka iş görür. Taş at, uzat, sin, kül serp, söz ver. Patron öldürülmez, dinlenir: her hamlesinden sonra soluklanır, yanında durursan konuşur. | 20 |
+| `x/1133b_eller.js` | 1133b · Eller: kılıç bağlıyken beş tuş başka iş görür. Taş at, uzat, sin, kül serp, söz ver. Patron öldürülmez, dinlenir: her hamlesinden sonra soluklanır, yanında durursan konuşur. | 21 |
 | `x/1133c_yer.js` | 1133c · Kuyunun ağzındaki düğüm direği, torba ve ahit penceresi, patronun bedeli, ellinci kattan sonraki son. | 11 |

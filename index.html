@@ -99124,7 +99124,7 @@ const SAGLIK1015=(()=>{
  kapi();
  /* --- kemik --- */
  const DUG=['hips','body','chest','head','yaw','armL','armR','legL','legR','kneeL','kneeR','handL','handR'],N=10;
- const dinlen=r=>{const L=[];for(const k of DUG){const o=r[k];if(!o||!o.isObject3D||L.includes(o))continue;const p=o.position,s=o.scale;L.push(o,p.x,p.y,p.z,s.x,s.y,s.z,k,o.parent,0);}return r.b1015=L;};
+ const dinlen=r=>{const L=[];for(const k of DUG){const o=r[k];if(!o||!o.isObject3D||L.includes(o))continue;const p=o.position,s=o.scale;L.push(o,p.x,p.y,p.z,s.x,s.y,s.z,k,o.parent,4*(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.z))+.5);}return r.b1015=L;};
  const sayi=v=>v-v===0;
  /* 760 kemiği bilmediğimiz bir yoldan sahneye kaçmışsa: geri takılır, kapalı kalır, uçan parça listesinden çıkar */
  function tak(e,o,L,i){L[i+8].add(o);o.position.set(L[i+1],L[i+2],L[i+3]);o.scale.setScalar(.0001);o.visible=false;for(const d of DEB)if(d.m===o)d.m=new THREE.Group();yaz(e,L[i+7]+' kopuk');}
@@ -99133,7 +99133,7 @@ const SAGLIK1015=(()=>{
   if(!sayi(R.scale.x+R.scale.y+R.scale.z))R.scale.setScalar(1);
   const L=r.b1015||dinlen(r);for(let i=0;i<L.length;i+=N){const o=L[i];if(o.parent!==L[i+8]){if(r.B760&&(!o.parent||o.parent===scene))tak(e,o,L,i);continue;}const p=o.position,s=o.scale,t=o.rotation,dx=p.x-L[i+1],dy=p.y-L[i+2],dz=p.z-L[i+3];
    if(!(dx*dx+dy*dy+dz*dz<9)){p.set(L[i+1],L[i+2],L[i+3]);yaz(e,L[i+7]);}
-   if(!(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.z)<=4*(Math.abs(L[i+4])+Math.abs(L[i+5])+Math.abs(L[i+6]))+.5)){s.set(L[i+4],L[i+5],L[i+6]);yaz(e,L[i+7]+' boy');}
+   if(!(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.z)<=L[i+9])){s.set(L[i+4],L[i+5],L[i+6]);yaz(e,L[i+7]+' boy');}
    if(!sayi(t.x+t.y+t.z)){t.set(0,0,0);yaz(e,L[i+7]+' açı');}}
   /* kopan uzuv: 760 bunu animasyonda kapatır, ölüde animasyon çalışmaz */if(e.dead&&r.B760&&!e.gone){const n=r.B760.N;for(const k of KOP){const o=n[k];if(o&&!o.visible&&o.scale.x>.01)o.scale.setScalar(.0001);}}}
  /* --- kopan kafa --- */
@@ -107381,7 +107381,7 @@ const AHIT1133=(()=>{
   hayvan:{n:['Hayvanlar','The Beasts'],is:'et',ver:'tuz',ra:'les',s:['Eti aldı, yaladığı tuz taşını önüne bıraktı.','It took the meat and dropped the salt stone it had been licking.']}},FK=Object.keys(F);
  const RIG={hum:'les',skel:'kemik',golem:'tas',wraith:'hayal',robe:'cuppe',beast:'hayvan'},aile=e=>RIG[e&&e.d&&e.d.rig]||'les';
  const bos=()=>({v:1,on:0,kat:0,en:0,t:{},g:{},a:[],bo:[],av:{},n:0,ka:0,bd:0,bit:0});
- function rec(){if(!P||!AK)return null;let r=P.k1133;if(!r||r.v!==1||typeof r!=='object')return null;for(const k of['t','g','av'])if(!r[k]||typeof r[k]!=='object')r[k]={};for(const k of['a','bo'])if(!Array.isArray(r[k]))r[k]=[];return r;}
+ function rec(){if(!P||!on())return null;/* ortak inişte kişisel ahit kaydı okunmaz ve değiştirilmez */let r=P.k1133;if(!r||r.v!==1||typeof r!=='object')return null;for(const k of['t','g','av'])if(!r[k]||typeof r[k]!=='object')r[k]={};for(const k of['a','bo'])if(!Array.isArray(r[k]))r[k]=[];return r;}
  const bagli=()=>{const r=rec();return !!(r&&r.on&&on());},say=(r,k)=>r.t[k]|0,yuk=r=>MK.reduce((a,k)=>a+say(r,k),0);
  function bagla(){if(!on())return 0;let r=rec();if(!r)r=P.k1133=bos();if(r.on)return 0;r.on=1;if(!yuk(r)&&!r.kat)for(const k of MK)r.t[k]=1;return 1;}
  /* çözülen düğüm: yol son sağlam ona geri iner, ahitler durur */
@@ -107488,13 +107488,15 @@ const EL1133=(()=>{
   /* bağlıyken kimse senden ya da yanındakinden yara almaz */
   ON.add('preHit',(e,s,C)=>{if(calisir()&&!e.ba33){C.m=1e-9;C.add=0;C.crit=0;C.nocrit=1;}},-999,'kansiz1133');
   ON.add('hit',(e,s,d)=>{if(calisir()&&!e.dead&&!e.ba33){e.hp=Math.min(e.max,e.hp+d);if(e.s1133)e.aggro=false;}},999,'kansiz1133');
-  ON.add('hurt',(d,src)=>{if(src&&src.s1133)return 0;if(!calisir())return;if(S.D&&S.D.e===src){S.D.vr=.8;S.D.p=0;}return Math.max(d,ST.maxHp*(src&&src.boss?.07:.05));},30,'kansiz1133');
+  ON.add('hurt',(d,src)=>{if(!A.on())return;if(src&&src.s1133)return 0;if(!calisir())return;if(S.D&&S.D.e===src){S.D.vr=.8;S.D.p=0;}return Math.max(d,ST.maxHp*(src&&src.boss?.07:.05));},30,'kansiz1133');
   ON.add('kill',e=>{if(!e||e.ba33)return;const r=rec();if(!r||e.summon)return;const f=A.aile(e);if(A.bagli()&&zemin())r.ka++;else if(!e.boss&&Z&&Z.kind==='dungeon'&&A.boz(f)){for(const o of Z.enemies)if(o.s1133&&A.aile(o)===f){o.s1133=0;o.tm.al=0;}banner(T('Ahit bozuldu','Pact broken'),t2(F[f].n));}},4,'kansiz1133');
   ON.add('bolge',(z,o)=>{S.D=null;S.pz=null;S.h=null;S.soz=null;for(const t of S.tas)t.m.parent&&t.m.parent.remove(t.m);S.tas.length=0;S.mal.length=0;if(S.sin){S.sin=0;calcStats();}const r=rec();S.kf=0;if(!r||!A.on()||!z||z.kind!=='dungeon'||!realFloor(z))return;
    if(r.on&&o&&o.kind==='dungeon'&&realFloor(o)&&kat(z)===kat(o)+1&&A.gecti(kat(o))){if(P.lvl<kat(z)+4)gainXp(Math.round(xpNeed(P.lvl)*.45));msg(T(`Kansız ${r.kat}. kat.`,`Floor ${r.kat}, no blood.`));}
    if(z.lordArena)return;const g=A.vade(kat(z));for(const f of g)banner(T('Sözünü tutmadın','You broke your word'),T(`${t2(F[f].n)} izini sürüyor.`,`${t2(F[f].n)} are on your trail.`));S.kf=r.on?1:0;},2,'kansiz1133');
   XSTAT.push(add=>{const r=P&&rec();if(!r||!r.on||!A.on())return;if(S.sin)add('move',-42);if(r.bd)add('lifeP',-6*r.bd);});
-  XTICK.push(dt=>{if(!P||MODE!=='play'||S.err)return;dt=Math.min(dt,.1);try{const r=rec();if(!r){if(S.tk)tuslar();return;}for(let i=0;i<5;i++)if(S.cd[i]>0)S.cd[i]-=dt;
+  XTICK.push(dt=>{if(!P||MODE!=='play'||S.err)return;dt=Math.min(dt,.1);try{const r=rec();if(!r){if(S.tk)tuslar();if(S.la&&!S.la.hidden)S.la.hidden=true;
+    if(!A.on()&&!S.paused){S.paused=true;for(const L of [S.tas,S.mal])for(const o of L){o.v1133=o.m.visible;o.m.visible=false;}}return;}
+    if(S.paused){S.paused=false;for(const L of [S.tas,S.mal])for(const o of L)if(o.v1133!==undefined){o.m.visible=o.v1133;delete o.v1133;}}for(let i=0;i<5;i++)if(S.cd[i]>0)S.cd[i]-=dt;
     for(let i=S.tas.length-1;i>=0;i--){const o=S.tas[i];if(o.z!==Z){S.tas.splice(i,1);continue;}o.t+=dt/o.d;const k=Math.min(1,o.t);o.m.position.set(o.x0+(o.x-o.x0)*k,1.2*(1-k)+Math.sin(k*Math.PI)*1.1+.06,o.z0+(o.q-o.z0)*k);o.m.rotation.x+=dt*14;if(k>=1){if(!o.y){o.y=1;dustu(o);}if(o.t>6){Z.group.remove(o.m);S.tas.splice(i,1);}}}
     if(!zemin()||!A.on()){tuslar();if(S.la)S.la.hidden=true;return;}algi(dt);const c=calisir();tuslar();if(!c){if(S.la)S.la.hidden=true;return;}if(S.kf&&Z.enemies.length){S.kf=0;malKoy(Z);}
     malTik();let b=null;for(const e of Z.enemies)if(e.boss&&canli(e)&&!e.summon&&(!b||uz(e)<uz(b)))b=e;if(b&&uz(b)<26)dinle(b,dt);yazi(dt);
@@ -107545,7 +107547,7 @@ const YER1133=(()=>{
  if(A.AK){XP.ahit1133={get t(){return T('Kansız iniş','No Blood');},html,bind};XP.bedel1133={get t(){return T('Bedel','The Price');},html:bHtml,bind:bBind};XP.son1133={get t(){return T('Ellinci kat','The Fiftieth Floor');},html:sHtml,bind(b){const x=b.querySelector('[data-sn]');if(x)x.onclick=()=>closePanel();}};
   try{for(const k of['ahit1133','bedel1133','son1133'])MUHUR780.PAN['x:'+k]='defter';}catch(e){self.KH&&KH(e)}
   let y=0;XTICK.push(dt=>{if(!P||MODE!=='play'||S.err)return;try{if(Z===TOWN&&(y-=dt)<0){y=.5;direk();}
-    /* bedel penceresi kapatıldıysa patron beklemeye devam eder: yanındayken yeniden açılır */const D=E.S.pz;/* 971 on sekiz saniye bekleyip bitirir; pazarlık sürerken süre işlemez */if(D&&D.diz&&BAG971.S.d)BAG971.S.d.t=Math.min(BAG971.S.d.t,4);if(D&&!PANEL&&(S.bt=(S.bt||0)+dt)>2.5){S.bt=0;if(D.z===Z&&!D.e.dead)openX('bedel1133');else E.S.pz=null;}}catch(x){S.err=x;console.warn('1133c',x);}});}
+    /* bedel penceresi kapatıldıysa patron beklemeye devam eder: yanındayken yeniden açılır */if(!A.on())return;const D=E.S.pz;/* 971 on sekiz saniye bekleyip bitirir; pazarlık sürerken süre işlemez */if(D&&D.diz&&BAG971.S.d)BAG971.S.d.t=Math.min(BAG971.S.d.t,4);if(D&&!PANEL&&(S.bt=(S.bt||0)+dt)>2.5){S.bt=0;if(D.z===Z&&!D.e.dead)openX('bedel1133');else E.S.pz=null;}}catch(x){S.err=x;console.warn('1133c',x);}});}
  return{S,html,bHtml,sHtml,hamle,direk,bitti,FI};
 })();
 
