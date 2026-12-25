@@ -75,9 +75,8 @@ with sync_playwright() as p:
     if not KAPALI:
         s = J("JSON.stringify(__km1015())"); ok('bekçi çalıştı, onarıma iş düşmedi', s['kapi'] > 100 and s['onarim'] == 0 and not s['err'], s)
         # 4) kalite: dövüş bitince
-        ev("closePanel();for(const e of Z.enemies)e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root);Z.enemies.length=0;for(const[o,k,v]of[[AKICI706.S,'cpu',5],[AKICI706.S,'gpu',0],[AKICI706.S,'ema',16.7],[FGOV,'ema',16.7]])Object.defineProperty(o,k,{configurable:true,get:()=>v,set(){}});FGOV.lv=5;FGOV.lockUp=0;FGOV.need=45;FGOV.good=0;SAGLIK1015.ceza=0;window.T9=performance.now();window.G9=0;setInterval(()=>{if(!G9&&FGOV.lv===0)G9=performance.now()-T9},100);1")
-        pg.wait_for_timeout(9000); g = ev("G9"); ok('kalite dövüşten sonra 9 sn içinde en alttan en üste döner', 0 < g < 9000, round(g)); ev("FGOV.lv=3;FGOV.lockUp=0;FGOV.good=0;SAGLIK1015.dustu(performance.now());1"); pg.wait_for_timeout(4000)
-        ok('yükselince hemen düştüyse acele etmez', ev("FGOV.lv") == 3, ev("FGOV.lv"))
+        ev("closePanel();for(const e of Z.enemies)e.rig.root.parent&&e.rig.root.parent.remove(e.rig.root);Z.enemies.length=0;1");r=J("(()=>{const K=KALITE1112,s={i:9,y:0,kotu:0,iyi:0,tut:0,cik:0,bek:8000,dn:null,on:[0,0]};let t=0;const o=()=>({now:t,H:16.7,a:16.7,g:0,c:5,k:9*K.W[s.i],tk:0,sakin:true});while(s.i&&t<20000){t+=500;K.karar(s,o());}const s2={i:6,y:0,kotu:0,iyi:0,tut:0,cik:1000,bek:8000,dn:null,on:null};K.karar(s2,{now:2000,H:16.7,a:30,g:.6,c:5,k:20,tk:0,sakin:false});return[t,s.i,s2.bek]})()")
+        ok('kalite dövüşten sonra 9 sn içinde en üste döner (1112)', r[1] == 0 and r[0] < 9000, r); ok('yükselince hemen düştüyse acele etmez', r[2] > 8000, r)
         # 5) panel arkası
         f0 = ev("SAGLIK1015.foto"); ev("openPanel('inv');1"); 
         try: pg.wait_for_function("()=>__ev(\"document.querySelector('#foto1015')?.style.display==='block'\")", timeout=20000)

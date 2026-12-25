@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""995: kalite kart altında ölçülüp seçilir, oyuncuya sorulmaz; 60 tutmuyorsa 45'e sabitlenir; gemi açılışından sonra da kart açılır. Kullanım: kalibrasyon995_web.py [mob|pc]"""
+"""995/1112: kalite kart altında ölçülüp seçilir, oyuncuya sorulmaz; gemi açılışından sonra da kart açılır. Basamak ve hedef sınaması: kalite1112_web.py. Kullanım: kalibrasyon995_web.py [mob|pc]"""
 import functools,http.server,json,os,sys,threading
 from playwright.sync_api import sync_playwright
 mob=(sys.argv[1] if len(sys.argv)>1 else 'mob')=='mob';kok=os.environ.get('KM_KOK') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));kal=[]
@@ -22,19 +22,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>document.querySelector('#shipIntro176 .shipSkip176').click()");pg.wait_for_function("()=>__ev(\"MODE==='play'&&AKICI754.S.toplam>0\")",timeout=60000);pg.wait_for_function(KART,timeout=30000)
     r=J("{kart:__kart,gemi:!!SHIP176.active,in27:!!IN27.on,rig:HK29.list.filter(o=>o.rig).length,asama:AKICI754.S.asama.map(a=>a[0])}")
     ok('gemi açılışından sonra kart açılır, hazırlık tamam, açılış ikinci kez oynamaz',r['kart']>0 and not r['gemi'] and not r['in27'] and 'ayar' in r['asama'] and r['rig']>=20,r)
-    ok('kart altında ölçüldü',J("__km995()")['sure']>0,J("__km995()"))
-    # yük benzetimi: her çizim, kademe ve ölçeğe bağlı bir kart süresi tutar (readPixels beklemesinde ödenir)
-    ev("window.__n=0;{const r=render;render=function(){__n++;return r.apply(this,arguments)}};window.__yuk=()=>0;{const g=WebGL2RenderingContext.prototype,o=g.readPixels;g.readPixels=function(){const t=performance.now()+__n*__yuk();__n=0;while(performance.now()<t);return o.apply(this,arguments)}};loop=()=>{};1")
-    def dene(ad,f,i=-1):
-        ev("KAL995.S.i=%d;KAL995.S.hz=60;localStorage.removeItem('km_kal995');window.__yuk=%s;1"%(i,f));pg.evaluate("async()=>{window.__b=0;await window.__ev('KAL995.olc(()=>true)');window.__b=1}");return J("__km995()")
-    alan="AKICI706.S.s*AKICI706.S.s"
-    r=dene('hafif',"()=>.2");ok('güçlü cihaz: en yüksek görüntü, 60 ve üstü',r['basamak']==0 and r['hedef']>=60 and r['kademe']==0 and r['olcek']==1,r)
-    r=dene('orta',"()=>FGOV.lv>=1?1:26*%s"%alan);ok('orta cihaz: yalnız gereken kısılır, 60 tutulur',1<=r['basamak']<=3 and r['hedef']>=60,r)
-    r2=J("(()=>{const o=JSON.parse(localStorage.getItem('km_kal995'));return o})()");ok('sonuç cihaz için saklanır',r2['i']==r['basamak'],r2)
-    r=dene('sabit',"()=>10.5");ok('60 tutmayan cihaz: 45 sabit, görüntü yine en yüksek',43<=r['hedef']<=50 and r['basamak']<=3,r)
-    ev("FGOV.grace=0;AKICI706.S.cpu=AKICI706.S.gpu=14;FGOV.ema=1000/FGOV.hz;FGOV.lockUp=1e12;1");l0=ev("FGOV.lv");pg.wait_for_timeout(2600);ok("45'te yönetici kaliteyi düşürmez",ev("FGOV.lv")==l0 and ev("T63.i")==0,[l0,ev("FGOV.lv")])
-    r=dene('agir',"()=>45");ok('çok ağır yük: en alt basamak ve 45, ölçüm kısa sürer',r['basamak']>=8 and 43<=r['hedef']<=50 and r['sure']<6500,r)
-    r=dene('dönüş',"()=>.2",4);ok('pay bollaşınca görüntü geri yükselir',r['basamak']==0 and r['hedef']>=60,r)
-    ev("KAL995.uygula(6);FGOV.grace=0;1");pg.wait_for_timeout(1500);ok('kalite sorusu hiç çıkmaz',not pg.evaluate("()=>!!document.getElementById('hi64')") and 'hi64' not in ev("String(hzNote64)"))
+    ok('kart altında ölçüldü',J("__km1112()")['sure']>0,J("__km1112()"))
+    ok('kalite sorusu hiç çıkmaz',not pg.evaluate("()=>!!document.getElementById('hi64')") and 'hi64' not in ev("String(hzNote64)"))
     ok('sayfa hatası yok',not js,js[:3]);b.close()
 print('SONUÇ:','GEÇTİ' if not kal else 'KALDI '+', '.join(kal));sys.exit(bool(kal))

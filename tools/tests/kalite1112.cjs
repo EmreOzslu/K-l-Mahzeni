@@ -26,6 +26,8 @@ c=oyna({kart:6,isl:19,hedef:60});ok('işlemci dolu: çözünürlük düşmez, y�
 c=oyna({kart:14.3,isl:6,ekran:144,hedef:60});ok('144 Hz ekranda da hedef korunur',c.fps>=70,c);
 /* dövüş dalgası: 20 sn dövüş, 20 sn sakin; dövüşte iner, sakinde çıkar, sürekli gidip gelmez */
 c=oyna({kart:14,isl:6,hedef:60,sn:300,dovus:t=>t%40<20?1.5:1});ok('dövüş dalgası: kare korunur, basamak titremez',c.fps>=58&&c.deg<=16,c);
+{const s={i:0,y:0,kotu:0,iyi:0,tut:0,cik:0,bek:8000,dn:null},H=16.67,w=(now,a,k,sakin)=>karar(s,{now,H,a,g:a>H*1.1?.6:0,c:5,k,tk:0,sakin});let t=0;for(;t<9000;t+=500)w(t,30,24*W[s.i],false);const dip=s.i;let t0=t;for(;s.i&&t<t0+20000;t+=500)w(t,H,9*W[s.i],true);
+ ok('dövüş bitince görüntü 5 sn içinde tek adımda eski yerine döner',dip>=3&&s.i===0&&t-t0<=5000,{dip,ms:t-t0});}
 /* doku kademesi */
 const B=t=>1000/t*.68;
 ok('kademe: güçlü cihaz iki hedefte de en üst doku',kademe('mid',0,7,3,B(60))==='high'&&kademe('mid',0,7,3,B(30))==='high');

@@ -31,7 +31,7 @@ with sync_playwright() as w,w.chromium.launch(**opt) as b:
    if phone:g.tap()
    else:g.click()
    assert g.get_attribute('aria-pressed')=='true'
-   assert panel.locator('[data-set="q:auto"]').count()==1
+   assert panel.locator('[data-fps1112]').count()==2 and panel.locator('[data-set^="q:"],[data-hz],[data-net132]').count()==0
    g.focus();p.keyboard.press('ArrowRight')
    assert ev("document.activeElement.dataset.st==='ses'&&ST15.tab==='ses'")
    search=panel.locator('.sq26 input')

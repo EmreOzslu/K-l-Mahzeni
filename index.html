@@ -105516,7 +105516,8 @@ const KALITE1112=(()=>{
   const{now,H,a,g,c,k}=o,kk=k>0?k:o.tk||0;if(now<s.tut)return 0;
   if(a>H*1.07||g>.14||k>H*.94&&g>.05){
    s.iyi=0;if(++s.kotu<(a>H*1.35?1:2))return 0;s.kotu=0;
-   if(s.cik&&now-s.cik<20000){s.bek=Math.min(300000,s.bek*3);s.cik=0;}
+   if(s.cik&&now-s.cik<20000){s.bek=Math.min(300000,s.bek*3);s.cik=0;s.on=null;}
+   if(!o.sakin&&!s.on)s.on=[s.i,s.y];/* dövüşten önceki yer: bitince tek adımda dönülür */
    const isl=c>H*.8&&!(k>H*.75);
    if(!isl&&k>0&&k<H*.62)return 0;/* kart da işlemci de boş: sebep görüntü değil */
    if(isl||s.i>=SON){if(s.y>=5)return 0;s.y=Math.max(s.y,M[s.i][0])+1;s.tut=now+2500;return 1;}
@@ -105526,10 +105527,15 @@ const KALITE1112=(()=>{
    s.i=j;s.tut=now+1500;return 1;}
   s.kotu=0;if(!s.i&&!s.y){s.iyi=0;return 0;}
   /* geri çıkış: önce kısılan yük, sonra basamak; dövüşün ortasında tuval değişmez */
-  const yuk=s.y>M[s.i][0],bol=c<H*.62&&g<.04&&a<H*1.035&&(yuk||!(kk>0)||kk*W[s.i-1]/W[s.i]<H*.74);
+  const ust=j=>!(kk>0)||kk*W[j]/W[s.i]<H*.74,yuk=s.y>M[s.i][0],bol=c<H*.62&&g<.04&&a<H*1.035&&(yuk||ust(s.i-1));
   if(!bol||!o.sakin){s.iyi=0;return 0;}
-  if(!s.iyi)s.iyi=now;if(now-s.iyi<(k>0?Math.min(s.bek,3000*s.bek/8000):s.bek))return 0;
-  s.iyi=0;s.cik=now;s.tut=now+1500;if(yuk)s.y--;else{s.i--;if(s.y<=M[s.i][0])s.y=0;}return 1;}
+  const don=s.on&&s.bek<=8000&&s.on[0]<=s.i&&ust(s.on[0]);
+  if(!s.iyi)s.iyi=now;if(now-s.iyi<(don?2000:kk>0?3000*s.bek/8000:s.bek))return 0;
+  s.iyi=0;s.cik=now;s.tut=now+1500;
+  if(don){s.i=s.on[0];s.y=s.on[1];s.on=null;}
+  else if(yuk)s.y=Math.max(M[s.i][0],s.y-2);
+  else{let j=s.i-1;if(kk>0)while(j>0&&ust(j-1))j--;s.i=j;}
+  if(s.y<=M[s.i][0])s.y=0;return 1;}
  /* --- hangi doku kademesi: ölçülen maliyetten iki hedef için --- */
  const butce=t=>1000/hizSec(HZ64.disp||60,t)*.68;
  /* işlemci payı bütçenin yarısından çok sayılmaz: işlemciden yavaş cihazda çözünürlük ve doku düşürmek yalnız görüntüyü bozar */
@@ -105556,7 +105562,7 @@ const KALITE1112=(()=>{
    if(tah(S.i)>B){alt=S.i;if(S.i>=SON)break;let j=S.i+1;while(j<SON&&tah(j)>B)j++;await dene(j);if(tah(j)<=B)break;}
    else{let j=0;while(j<S.i&&(j<=alt||tah(j)>B*.88))j++;if(j>=S.i)break;const eski=S.i;await dene(j);if(tah(j)>B){await dene(eski);break;}}}
   S.sure=Math.round(performance.now()-t0);sifir(performance.now()+2500);kademeYaz();}
- function sifir(tut){S.kotu=S.iyi=S.n=S.top=S.gec=S.ct=S.dusuk=S.sag=0;S.dn=null;S.cik=0;S.bek=8000;S.bosa=0;S.gpu=0;S.tut=tut||0;FGOV.ema=H();S.son=0;}
+ function sifir(tut){S.kotu=S.iyi=S.n=S.top=S.gec=S.ct=S.dusuk=S.sag=0;S.dn=null;S.cik=0;S.bek=8000;S.bosa=0;S.on=null;S.gpu=0;S.tut=tut||0;FGOV.ema=H();S.son=0;}
  /* --- kart süresi: altı karede bir, sonucu beklemeden. Başka ölçüm sürüyorsa karışmaz --- */
  function sorBas(){const gl=renderer.getContext();if(gl.isContextLost())return false;if(S.ex===undefined){S.ex=null;try{if(gl.createQuery)S.ex=gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(e){self.KH&&KH(e)}}
   const x=S.ex;if(!x)return false;
@@ -105591,7 +105597,7 @@ const KALITE1112=(()=>{
  KAL995.olc=olc;
  /* --- başlangıç: öğrenilen basamak; yoksa kademeye göre (açılış sahnesi ölçümden önce oynar) --- */
  if(D.kart&&HZ64.gpu&&D.kart!==HZ64.gpu&&!KARE03.oto){D.kart=HZ64.gpu;D.t=KARE03.tahmin(HZ64.gpu);D.b={};D.s={};D.r={};D.tavan=null;yaz();}
- const bas=()=>{const r=D.r&&D.r[hedef()];return r>=0&&r<=SON?r|0:typeof FPS486!=='undefined'&&FPS486.weak?5:HIGH?0:MOBILE?3:LOW?4:1;};
+ const bas=()=>{const r=D.r&&D.r[hedef()];return r>=0&&r<=SON?r|0:typeof FPS486!=='undefined'&&FPS486.weak?7:HIGH?0:MOBILE?5:LOW?4:1;};
  S.i=bas();hzPick64();uygula();
  /* çökme izi: en üst kademede 90 sn oynandıysa ya da sayfa düzgün kapandıysa silinir */
  if(!KARE03.oto){const sil=()=>{try{localStorage.removeItem('km_kare_dene');}catch(e){self.KH&&KH(e)}};let sn=0;addEventListener('pagehide',sil);document.addEventListener('visibilitychange',()=>{if(document.hidden)sil();});const z=setInterval(()=>{if(MODE==='play'&&++sn>=9){sil();clearInterval(z);}},10000);}
@@ -105613,7 +105619,7 @@ const KALITE1112=(()=>{
   if(q.dataset.uygula1112){if(NET.on)return;try{if(MODE==='play')save();}catch(_){self.KH&&KH(_)}location.reload();return;}
   sec(+q.dataset.fps1112);renderPanel();document.querySelector('#pBody [data-fps1112="'+hedef()+'"]')?.focus({preventScroll:true});});
  window.__km1112=()=>({hedef:hedef(),hiz:FGOV.hz,basamak:S.i,yuk:S.y,kademe:QL,kalite:adlar[ad()][0],oran:+renderer.getPixelRatio().toFixed(2),fps:+S.fps.toFixed(1),islemci:+S.cpu.toFixed(1),kart:+S.gpu.toFixed(1),olcum:S.log,sure:S.sure,kayit:D,hata:S.hata||null});
- return{S,M,W,karar,kademe,hizSec,olc,uygula,sec,durum,kalite,oran,bekleyen};
+ return{S,M,W,O,karar,kademe,hizSec,olc,uygula,sec,durum,kalite,oran,bekleyen};
 })();
 
 })();
