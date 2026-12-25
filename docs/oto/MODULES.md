@@ -378,7 +378,7 @@
 | `x/163_secerek.js` | V2-09 Seçerek yeniden at: tek özelliği yeniler, sıra ve kilitliler korunur | 1 |
 | `x/164_set6.js` | V2-13 Set bonusları 2/4/6: yeni 6 parçalı setler, sayım önbelleği (SC164), ipucu ve ekipman silueti | 3 |
 | `x/165_glif.js` | V2-15 · Glif yuvaları: 6 glif türü, seviye glife ait (P.par25.gl165={tür:{gx}}), panoya takılır, tek panoda. | 2 |
-| `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 15 |
+| `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 16 |
 | `x/169_ceviri3.js` | 169 · İngilizce modda kalan metinler: NPC panelleri ve sekmeleri (demirci, simyacı, okültist, geçit, harita cihazı), Yükseliş özeti, savunma dökümü. Kaynak: tools/i18n_audit.py (NPC + sekme taraması) | 13 |
 | `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 24 |
 | `x/171_yuruyus.js` | 171 · Sınıfa özel yürüyüş: aynı adım fazı (r.ph) üstüne sınıfın beden diliyle omuz-kalça burulması, kol açıklığı, salınım ölçeği, öne eğilme, baş sallanması, ağır basış. | 5 |
@@ -1021,7 +1021,7 @@
 | `x/1132c_yer.js` | 1132c · Ağıl: kaledeki açık ağıl, katlardaki yuva ve anne, sırttaki yumurta, yanında inen hayvan, heybe ve kaçaklar. | 17 |
 | `x/1132d_pencere.js` | 1132d · Ağıl penceresi: solda hayvanlar ve yumurtalar, sağda seçili hayvan. Yalnız gerçekten görülen ya da soy ağacından bilinen yazılır. | 8 |
 | `x/1133a_ahit.js` | 1133 · Kansız iniş (öneri 23): kuyunun ağzında kılıcını bağlarsın, elli katı kimseyi öldürmeden inersin. | 4 |
-| `x/1133b_eller.js` | 1133b · Eller: kılıç bağlıyken beş tuş başka iş görür. Taş at, uzat, sin, kül serp, söz ver. Patron öldürülmez, dinlenir: her hamlesinden sonra soluklanır, yanında durursan konuşur. | 20 |
+| `x/1133b_eller.js` | 1133b · Eller: kılıç bağlıyken beş tuş başka iş görür. Taş at, uzat, sin, kül serp, söz ver. Patron öldürülmez, dinlenir: her hamlesinden sonra soluklanır, yanında durursan konuşur. | 21 |
 | `x/1133c_yer.js` | 1133c · Kuyunun ağzındaki düğüm direği, torba ve ahit penceresi, patronun bedeli, ellinci kattan sonraki son. | 11 |
 | `x/1134a_defter.js` | 1134 · Ustalar (öneri 53): kuyuya dağılmış yirmi dört usta. Her biri bir işin adamı, her biri tek bir usul bilir. Usul menüden açılmaz: | 17 |
 | `x/1134b_usul.js` | 1134b · Usullerin dövüşteki karşılığı ve ders. Takılı usul ya da o an öğretilen usul çalışır; koşul her gerçekleştiğinde olur(u) sayar. | 9 |
@@ -1032,3 +1032,7 @@
 | `x/1135c_kopma.js` | 1135c · Kopma ve ceset. Ölen gövde kukla gibi düşmez, dağılır: her kemik kendi kütlesiyle bir katı cisimdir, eklemler nokta bağıdır, dönmeleri sınırlıdır. | 12 |
 | `x/1135d_yaratiklar.js` | 1135d · On sekiz yaratık. Her diyarın havuzuna üçer tane girer, son altısı Katedral'dedir. Yapay zekâ ve denge oyunun kendi alanlarıdır (ENEMY); gövde gelene kadar temel türün gövdesi durur. | 5 |
 | `x/1135e_patronlar.js` | 1135e · Dokuz patron, dokuz Kat Lordu. Her biri kendi katında bekler; hamleleri BOSS havuzundan, kopan kolları 860'ın defterinden gelir. | 9 |
+| `x/1136a_defter.js` | 1136a · Yıl 0: Sondaj. Hollis Dede'nin on beş yaşı: su arayan ekibin ip çocuğu. Beş bölüm, dövüş ve ölüm yok. | 7 |
+| `x/1136b_sahne.js` | 1136b · Sahne: kuru tarla, delik, üç ayaklı kule, altı kollu çark, ateş, karakol, değirmen. Bir kez boyanır; yalnız çark ve ip döner. | 18 |
+| `x/1136c_bolum.js` | 1136c · Beş bölüm. Her bölüm sıralı adımlar: {k başlangıç, t(a,dt) biter mi, h ekran satırı}. Yanlış yapınca ölünmez; zincir atlar, asker gelir, ip kayar ve bölüm uzar. | 24 |
+| `x/1136d_tas.js` | 1136d · Kalede: Hollis'in konuşma kartında "Sondaj günü" ve anlatı bitince kuyu yanında altıncı tas. | 4 |
