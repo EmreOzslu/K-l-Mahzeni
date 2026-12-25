@@ -13,14 +13,14 @@ def kur():
     A.el(ck+V(0,0,.05),(.40,.34,.30),k=.12)
     for Q in TT:A.boru(Q,k=.05)
     kg=lambda v,n:.005*np.clip(1-np.abs(gur(v,7,3))*3.2,0,1)+.005*gur(v,34,3)-.003*(gur(v,18,2)>.35)
-    Y.ekle(A.ag(0,.004,7,kg),ET,'Dokunaç')
+    mD=A.ag(0,.004,7,kg);Y.ekle(mD,ET,'Dokunaç');from scipy.spatial import cKDTree;kD=cKDTree(mD[0])
     # vantuzlar: dokunacın alt-iç yüzünde iki sıra
     vz=torna([(1.,-.35),(1.02,.10),(.92,.36),(.70,.40),(.55,.22),(.30,.02),(.0005,-.04)],18,n=3);pp,nn,oo=[],[],[]
     for Q in TT:
         P=Q[:,:3];T=birim(np.gradient(P,axis=0));m=P[len(P)*2//3:].mean(0);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];s=.35
         while s<d[-1]*.985:
             j=np.searchsorted(d,s).clip(1,len(P)-1);r=Q[j,3];t=T[j];e=birim(m+V(0,0,.12)-P[j]) if j>len(P)*.42 else birim(V(-P[j][0]*.4,-1.,.1));e=birim(e*.55+V(-.35,-1.,.05));e=birim(e-t*(e@t)+1e-6);w=np.cross(t,e)
-            for q in(-1,1):k=birim(e+w*q*.52);pp.append(P[j]+k*r*1.03);nn.append(k);oo.append(max(r*.40,.004))
+            for q in(-1,1):k=birim(e+w*q*.52);o_=max(r*.40,.004);w_=mD[0][kD.query_ball_point(P[j],r*2.2+.06)]-P[j];n_=np.linalg.norm(w_,axis=1);u_=n_[(w_@k)>n_*.965];pp.append(P[j]+k*((np.median(u_) if len(u_) else r)+o_*.16));nn.append(k);oo.append(max(r*.40,.004))
             s+=max(r*.62,.012)
     Y.ekle(cogalt(vz,np.array(pp),np.array(nn),np.array(oo)),VT,'Vantuz')
     # ---- üst gövde: zayıf, solungaçlı; öne eğik

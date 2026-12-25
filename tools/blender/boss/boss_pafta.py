@@ -39,7 +39,7 @@ def pafta(n):
     for z in np.arange(0,mx[2]+.3,1.):D.line([(S(x0+46),S(yer(z))),(S(X1),S(yer(z)))],fill=(184,155,106,60 if z else 130),width=max(1,S(1.4)));T(x0,yer(z),f'{z:.0f} m','Regular',19,SON,anchor='lm')
     sv=sovalye(S(1.8/ol*gen));im.paste(Image.new('RGB',sv.size,'#5b5349'),(S(x0+46),S(yer(0))-sv.size[1]),sv)
     for i,(a,yz) in enumerate((('on','Ön'),('yan','Yan'),('arka','Arka'))):
-        x=x0+128+i*504;p=Image.open(CAN/f'{n:02d}_{a}.png').convert('RGBA').resize((S(gen),S(gen)),Image.LANCZOS);im.paste(p,(S(x),S(zt)),p);T(x+gen/2,yer(0)+20,yz,'Medium',23,ORT,anchor='mt')
+        x=x0+128+i*504;p=Image.open(CAN/f'{n:02d}_{a}.png').convert('RGBA').resize((S(gen),S(gen)),Image.LANCZOS);im.paste(p,(S(x),S(zt)),p);T(x+gen/2,yer(0)+42,yz,'Medium',23,ORT,anchor='ms')
     # kopma · iskelet · yakın planlar
     y1=1000;kut=470;p=Image.open(CAN/f'{n:02d}_kopma.png').convert('RGBA');p=p.crop(p.getbbox());k=min(S(kut)/p.width,S(540)/p.height);p=p.resize((int(p.width*k),int(p.height*k)),Image.LANCZOS);im.paste(p,(int(S(x0+kut/2)-p.width/2),int(S(y1+48+270)-p.height/2)),p);cz(x0,y1+26,'Koparılabilir parçalar',32,PRC)
     x2=x0+kut+30;ia=90 if n in YAN else 0;N=1500;p=Image.open(CAN/f"{n:02d}_{'yan' if ia else 'on'}.png").convert('RGBA').resize((N,N),Image.LANCZOS);al=p.split()[3].point(lambda v:int(v*.55));p=p.convert('L').convert('RGB').point(lambda v:int(v*.5+8)).convert('RGBA');p.putalpha(al);O=ImageDraw.Draw(p,'RGBA');ov=Image.new('RGBA',(N,N));O=ImageDraw.Draw(ov);sc=N/ol;pj=lambda q:np.array(tuple(izd(b2(q),J,ia,0,ol,N)))
@@ -61,7 +61,7 @@ def pafta(n):
     for i,(b,s) in enumerate(zip(('Birinci evre','İkinci evre','Son evre'),M[n][1:4])):x=x0+i*366;T(x,y2,b,'SemiBold',24,PRC);sar(x,y2+36,s,'Regular',23,ACK,336,33)
     for i,(b,s) in enumerate((('Kopunca',M[n][4]),('Zayıf nokta',F['zayif'][0]))):x=x0+i*550;T(x,y2+186,b,'SemiBold',24,PRC);sar(x,y2+222,s,'Regular',23,ACK,510,33)
     x=x0+1130;T(x,y2,'Üretim','SemiBold',24,PRC);boy=f'{mx[2]:.1f}'.replace('.',',')
-    for i,(a,b) in enumerate((('Boy',boy+' m'),('Taslak ağ',f"{J['uc']/1e6:.1f}".replace('.',',')+' milyon üçgen'),('Oyun hedefi','12.000 üçgen, en çok 2 malzeme'),('Kemik',f"{len(F['kemik'])}, her birinde bir kapsül"),('Kesik yeri',f"{len(F['kesik'])} (kırmızı çizgi)"),('Kütle',f"{sum(b['kutle'] for b in F['kemik'])/1000:.1f}".replace('.',',')+' ton'))):T(x,y2+36+i*34,a,'Regular',23,ORT);T(x+150,y2+36+i*34,b,'Regular',23,ACK)
+    for i,(a,b) in enumerate((('Boy',boy+' m'),('Taslak ağ',f"{J['uc']/1e6:.1f}".replace('.',',')+' milyon üçgen'),('Oyun hedefi','12.000 üçgen, 2 malzeme'),('Kemik',f"{len(F['kemik'])}, her birinde bir kapsül"),('Kesik yeri',f"{len(F['kesik'])} (kırmızı çizgi)"),('Kütle',f"{sum(b['kutle'] for b in F['kemik'])/1000:.1f}".replace('.',',')+' ton'))):T(x,y2+36+i*34,a,'Regular',23,ORT);T(x+150,y2+36+i*34,b,'Regular',23,ACK)
     for i,c in enumerate(palet(CAN/f'{n:02d}_on.png')):D.rectangle([S(x+i*84),S(y2+254),S(x+i*84+76),S(y2+292)],fill=tuple(c));T(x+i*84,y2+296,'%02X%02X%02X'%tuple(c),'Regular',15,SON)
     im.save(CAN/f'{n:02d}_pafta.png');im.resize((1920,1200),Image.LANCZOS).save(CAN/f'{n:02d}_pafta_k.png');print(n,'pafta',im.size)
     if U<2:return

@@ -2,7 +2,7 @@
 from arac import *
 def kur():
     Y=Boss();g=rs(505)
-    ET=mlz('et','et',0x3A2E2A,0x130E0D,0x7A6050,ol=6,bump=.5,ruf=.5,cat=.5,kor=0xFF5A14,korg=5,korol=2.6);PL=mlz('pl','demir',0x3E3632,0x151110,0x8A7668,ol=7,bump=.35,ruf=.40,met=.55);PL2=mlz('pl2','pas',0x5A3426,0x24120D,0xA8684A,ol=7,bump=.4,ruf=.5,met=.4);BY=mlz('by','kemik',0x8A7458,0x33261C,0xD4BE98,ol=8,ruf=.42,esn=.3);ZR=mlz('zr','deri',0x3E1A12,0x140706,0x7A3A24,ol=5,bump=.5,ruf=.6,sss=.12,cat=.7);DM=mlz('dm','demir',0x44403E,0x1A1716,0x8C8278,ol=6);PS=mlz('ps','pas',0x5E4030,0x2A1A13,0x9A7050);PR=mlz('pr','pirinc',0x8C6E44,0x46300F,0xC89E62);KR=mlz('kr','',0,parla=0xFF6A1C,guc=11,lav=1);GZ=mlz('gz','',0,parla=0xFFA030,guc=22);TR=mlz('tr','kemik',0x231B17,0x0C0908,0x66523E,ruf=.35);DS=mlz('ds','kemik',0xC8B288,0x6E5634,0xEEDCB4,ruf=.35);DL=mlz('dl','et',0x7A2A1C,0x34100A,0xC05A3A,ruf=.25,sss=.2);TS=mlz('ts','tas',0x35302C,0x14110F,0x6A6058)
+    ET=mlz('et','et',0x3A2E2A,0x130E0D,0x7A6050,ol=6,bump=.5,ruf=.5,cat=.5,kor=0xFF5A14,korg=5,korol=2.6);PL=mlz('pl','demir',0x2A2422,0x0E0B0A,0x5E4E44,ol=7,bump=.35,ruf=.40,met=.55);PL2=mlz('pl2','pas',0x4A2418,0x1A0C08,0x8A4A30,ol=7,bump=.4,ruf=.5,met=.4);BY=mlz('by','kemik',0x8A7458,0x33261C,0xD4BE98,ol=8,ruf=.42,esn=.3);ZR=mlz('zr','deri',0x3E1A12,0x140706,0x7A3A24,ol=5,bump=.5,ruf=.6,sss=.12,cat=.7);DM=mlz('dm','demir',0x44403E,0x1A1716,0x8C8278,ol=6);PS=mlz('ps','pas',0x5E4030,0x2A1A13,0x9A7050);PR=mlz('pr','pirinc',0x8C6E44,0x46300F,0xC89E62);KR=mlz('kr','',0,parla=0xFF6A1C,guc=11,lav=1);GZ=mlz('gz','',0,parla=0xFFA030,guc=22);TR=mlz('tr','kemik',0x231B17,0x0C0908,0x66523E,ruf=.35);DS=mlz('ds','kemik',0xC8B288,0x6E5634,0xEEDCB4,ruf=.35);DL=mlz('dl','et',0x7A2A1C,0x34100A,0xC05A3A,ruf=.25,sss=.2);TS=mlz('ts','tas',0x35302C,0x14110F,0x6A6058)
     A=Alan((-1.65,-1.75,-.02),(1.65,1.75,4.25),.0118)
     # gövde ekseni: kuyruk → kalça → göğüs → boyun
     GV=egri([[.02,.62,1.18,.37],[0,.46,1.60,.34],[0,.20,2.02,.42],[0,.06,2.40,.375],[0,.14,2.74,.245],[0,.32,3.06,.190],[0,.36,3.36,.165],[.01,.20,3.66,.150],[.02,-.08,3.84,.142],[.03,-.34,3.86,.138]],12);A.boru(GV,k=.10)
@@ -63,7 +63,7 @@ def kur():
     # ---- kanatlar
     KN=[]
     for s in(-1,1):
-        X=lambda *p:V(p[0]*s,p[1],p[2]);o,e,w=X(.30,.34,2.40),X(.96,.82,2.92),X(1.02,.52,4.02);uc=[X(2.06,.78,4.16),X(2.34,.98,3.26),X(2.10,1.06,2.30),X(1.52,1.05,1.52)]
+        X=lambda *p:V(p[0]*s,p[1],p[2]);o,e,w=X(.30,.34,2.40),X(.98,.82,3.12),X(1.06,.52,4.48);uc=[X(1.92,.74,5.10),X(2.36,.98,4.12),X(2.22,1.06,2.98),X(1.60,1.05,1.90)]
         W=Alan(np.minimum(np.minimum(o,e),w)-.3,np.maximum(np.maximum(o,e),w)+.3,.0085);W.boru([[*o,.150],[*((o+e)/2+V(0,.03,.03)),.120],[*e,.085]],k=.06,n=5);W.boru([[*e,.085],[*((w+e)/2+V(.03*s,0,0)),.088],[*w,.062]],k=.05,n=5);W.boru([[*o,.07],[*((o+e)/2+V(0,-.06,.09)),.05],[*e,.03]],k=.04,n=5);mw=W.ag(.002,.007,8,kg);Y.ekle(mw,ET,'Kanat');d=birim(w-e);p,M,b=dose(mw,20000,int(11+s),lambda q:-d,lambda q:.052+0*q[:,0],lambda c,n:n[:,1]<.35,.8);Y.ekle(cogalt(PU,p,M,b*1.1),PL,'Kanat',kal=.004);F=[]
         for i,u in enumerate(uc):
             m1=w+(u-w)*.34+V(.10*s*(1-i*.3),.02,.13-.02*i);m2=w+(u-w)*.70+V(.07*s,.0,.09-.02*i);P=egri([[*w,.046],[*m1,.036],[*m2,.026],[*u,.006]],20);F.append(P);Y.ekle(tup(P,None,16,1,lambda a,t:1+.30*np.exp(-((t-.34)/.018)**2)+.30*np.exp(-((t-.68)/.018)**2)+.06*np.sin(a*3+t*50)),BY if i%2==9 else ET,'Kanat');Y.ekle(koni(u-birim(u-m2)*.03,u+birim(u-m2)*.13,.012,10,(0,0,-.012)),TR,'Kanat')
@@ -73,7 +73,7 @@ def kur():
         hl=[];kk=[]
         for i,t in((0,.52),(1,.50),(2,.46)):
             a=F[i][int(len(F[i])*t),:3]*.5+F[i+1][int(len(F[i+1])*t),:3]*.5;hl.append(a);kk.append(halka(a,.075,.014,(80,0,30*i),34,10))
-        Y.ekle(birles(kk),PR,'Zincir');Y.ekle(birles([agir_zincir([hl[k],(hl[k]+hl[k+1])/2+V(0,-.10,-.16),hl[k+1]],.030,.0090) for k in(0,1)]+[agir_zincir([hl[2],hl[2]+V(-.1*s,-.12,-.5),hl[2]+V(-.05*s,-.05,-1.0)],.036,.011),agir_zincir([w+V(0,-.05,-.10),w+V(-.30*s,-.18,-.62),e*.4+o*.6+V(0,-.30,.30)],.036,.011)]),PS,'Zincir');KN.append((o,e,w,uc))
+        Y.ekle(birles(kk),PR,'Zincir');Y.ekle(birles([agir_zincir([hl[k],(hl[k]+hl[k+1])/2+V(0,-.10,-.16),hl[k+1]],.030,.0090) for k in(0,1)]+[agir_zincir([hl[2],hl[2]+V(-.1*s,-.12,-.5),hl[2]+V(-.05*s,-.05,-1.0)],.036,.011),agir_zincir([w+V(0,-.05,-.10),w+V(-.30*s,-.18,-.62),e*.4+o*.6+V(0,-.30,.40)],.036,.011)]),PS,'Zincir');KN.append((o,e,w,uc))
     # ---- prangalar, tasma, örs
     L1,S1,B1=[],[],[]
     def pranga(c,d,r,b):
@@ -87,4 +87,4 @@ def kur():
     Y.ekle(birles([tas((g.normal()*1.0,-.6+g.normal()*.6,.04),(g.uniform(.03,.09),)*3,i) for i in range(26)]),TS,'Örs',False)
     Y.kem=[('omurga',[tuple(GV[0,:3]),tuple(GV[14,:3]),tuple(GV[28,:3]),tuple(GV[46,:3]),tuple(GV[72,:3]),tuple(GV[len(GV)-6,:3]),tuple(Pp(0,-.30,0))])]+[('kol',[o,e,h,tuple(V(*h)+V(.0,-.28,-.02))]) for s,o,e,h in KL]+[('bacak',[k0,k1,k2,k3]) for s,k0,k1,k2,k3 in LB]+[('kuyruk',[tuple(KY_[int(k),:3]) for k in np.linspace(8,len(KY_)-1,8)])]+[('kanat',[tuple(o),tuple(e),tuple(w),tuple((uc[0]+uc[1])/2)]) for o,e,w,uc in KN]
     Y.kes={'kanat':[(0,.35),(2,.0)],'kuyruk':[(1,.0),(3,.0),(5,.0)]};Y.ic='kor';Y.oz=900;Y.yogun={'kanat':.30};Y.eklem={'kanat':('koni',45,20),'kuyruk':('koni',28,12)};Y.sonum=[.2,2.5]
-    Y.zayif=['Açık kaburga ocağı: alev üflemeden önce körüklenir, o an iki kat hasar alır'];Y.kam=dict(aci=-24,lens=50,alcak=.24,mekan=.45,dolu=1.02);Y.ayr=[(tuple(Pp(0,-.2,0)),4.4,-26,-4),((0,-.2,2.10),3.4,-20,0),((-1.4,.7,3.5),5.0,-22,-2),((-.3,-.9,.45),4.6,-20,14)];return Y
+    Y.zayif=['Açık kaburga ocağı: alev üflemeden önce körüklenir, o an iki kat hasar alır'];Y.kam=dict(aci=-24,lens=50,alcak=.24,mekan=.45,dolu=1.02);Y.ayr=[(tuple(Pp(0,-.2,0)),4.4,-26,-4),((0,-.2,2.10),3.4,-20,0),((-1.4,.7,3.9),5.0,-22,-2),((-.3,-.9,.45),4.6,-20,14)];return Y

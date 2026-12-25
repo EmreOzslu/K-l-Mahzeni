@@ -45,7 +45,7 @@ def is_(n,bak,yalniz):
             if var('ayr'):r,q=math.radians(a),math.radians(y);k=300 if bak else BOY['ayr'];cekexr(s,f'{n:02d}_ayr{i}.png',V(*h)+V(math.sin(r)*math.cos(q),-math.cos(r)*math.cos(q),math.sin(q))*uz,h,75,k,k,10 if bak else 6,None,True,.05)
         if var('kopma'):
             import cekim_k as K
-            ko=getattr(Y,'kopaci',-28);of=K.kopma(Y,s,mn,mx,ol);r=math.radians(ko);q=math.radians(6);k=ol*1.36;cekexr(s,f'{n:02d}_kopma.png',hd+V(math.sin(r)*math.cos(q),-math.cos(r)*math.cos(q),math.sin(q))*12,hd,50,N,N,8 if bak else 5,k,True,.06);json.dump(dict(aci=ko,yuk=6,orto=k,of=of.tolist()),open(f'{p}_kopma.json','w'))
+            ko=getattr(Y,'kopaci',-28);of=K.kopma(Y,s,mn,mx,ol);f_=bpy.data.collections['figur'];[f_.objects.link(o) for o in s.objects if o.type=='MESH' and not o.hide_render and o.name not in f_.objects];r=math.radians(ko);q=math.radians(6);k=ol*1.36;cekexr(s,f'{n:02d}_kopma.png',hd+V(math.sin(r)*math.cos(q),-math.cos(r)*math.cos(q),math.sin(q))*12,hd,50,N,N,8 if bak else 5,k,True,.06);json.dump(dict(aci=ko,yuk=6,orto=k,of=of.tolist()),open(f'{p}_kopma.json','w'))
     print(n,'bitti %.0f sn'%(time.time()-t),flush=True)
 if __name__=='__main__':
     a=sys.argv[1:];TH=next((int(x[4:]) for x in a if x.startswith('--t=')),2);y=[x[2:] for x in a if x.startswith('--') and x!='--bak' and '=' not in x]
