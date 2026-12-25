@@ -29355,6 +29355,11 @@ if(uQ12<.75)return texture2D(t,uv).xyz*2.-1.;vec2 ip=floor(uv),w=smoothstep(.27,
   vec3 n=TS12(t,R*(uv*fl)+h.zw,R*(GX12*fl),R*(GY12*fl)).xyz*2.-1.;n.xy=(n.xy*R)*fl;o+=n*ww;}return normalize(o+vec3(0.,0.,.001));}`;
 function wuv12(m,sc,m2,tone,ao){if(!m)return;const ud=m.userData;ud.m2u12=ud.m2u12||{value:null};ud.m2u12.value=m2||m.map;ud.t12=ud.t12||{value:new THREE.Vector3(1,1,1)};if(tone)ud.t12.value.set(tone[0],tone[1],tone[2]);ud.ao12=ud.ao12||{value:0};ud.ao12.value=ao||0;ud.r12=ud.r12||{value:0};ud.c12=ud.c12||{value:new THREE.Vector2(23,19)};ud.m3=ud.m3||{value:m.map};ud.n2=ud.n2||{value:m.normalMap||m.map};ud.n3=ud.n3||{value:m.normalMap||m.map};
  if(WUV12.has(m))return;WUV12.add(m);const prev=m.onBeforeCompile;const U2=ud.m2u12,UT=ud.t12,UA=ud.ao12;
+ /* r147: sc/uAO12/uFl12 malzeme uniform değeridir. Standart kancada ilk
+    ao modu için ortak GLSL programı. uFl12 derleme anında kurulur:
+    aynı malzeme ao modunu değiştirirse eski ayrı anahtar kullanılır.
+    LITE12 gerçek kaynak ayrımı, özel önceki kanca eski yol. */
+ const stock=String(THREE.REVISION)==='147'&&prev===THREE.Material.prototype.onBeforeCompile&&m.customProgramCacheKey===THREE.Material.prototype.customProgramCacheKey,ilkAO=UA.value>0;
  m.onBeforeCompile=function(sh,r){if(prev&&prev!==THREE.Material.prototype.onBeforeCompile)try{prev.call(this,sh,r);}catch(e){self.KH&&KH(e)}
   sh.uniforms.uS12={value:sc};sh.uniforms.uQ12=TX12.q;sh.uniforms.map2_12=U2;sh.uniforms.uM2_12={value:1};sh.uniforms.uT12=UT;sh.uniforms.uAO12=UA;sh.uniforms.uGAO12=TX12.gao;sh.uniforms.uGS12=TX12.gsz;sh.uniforms.uFl12={value:UA.value>0?0:1};sh.uniforms.uShade613=TX12.shade613;sh.uniforms.uR12=ud.r12;sh.uniforms.uC12=ud.c12;sh.uniforms.map3_12=ud.m3;sh.uniforms.nor2_12=ud.n2;sh.uniforms.nor3_12=ud.n3;
   sh.vertexShader=sh.vertexShader.replace('#include <uv_pars_vertex>','#include <uv_pars_vertex>\nuniform float uS12;varying vec2 vW12;varying float vY12;').replace('#include <uv_vertex>',`#include <uv_vertex>
@@ -29411,7 +29416,7 @@ if(uQ12>.75){float lm0=dot(sampledDiffuseColor.rgb,vec3(.3,.59,.11));float dl=do
   f=f.replace('vec3 mapN = texture2D( normalMap, vUv ).xyz * 2.0 - 1.0;','vec3 mapN=vec3(0.,0.,.001);if(uR12>.5){if(WA12>.002)mapN+=st12N(normalMap,vUv)*WA12;if(WB12>.002)mapN+=st12N(nor2_12,vUv*.85+vec2(.21,.63))*WB12;if(WC12>.002)mapN+=st12N(nor3_12,vUv*.9+vec2(.57,.11))*WC12;mapN=normalize(mapN);}else mapN=st12N(normalMap,vUv);');
   f=f.replace('#include <color_fragment>','#include <color_fragment>\n if(uAO12>0.){float lw=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(lw),diffuseColor.rgb,.5);}');
   sh.fragmentShader=f;};
- m.customProgramCacheKey=function(){return'wuv18_'+sc+(UA.value>0?'w':'f')+(TX12.qb<.75?'L':'');};if(m.normalScale)m.normalScale.set(m.userData.ns13?2:1.3,m.userData.ns13?2:1.3);m.needsUpdate=true;}
+ m.customProgramCacheKey=function(){return(stock&&(UA.value>0)===ilkAO?'wuv18_shared':'wuv18_'+sc+(UA.value>0?'w':'f'))+(TX12.qb<.75?'L':'');};if(m.normalScale)m.normalScale.set(m.userData.ns13?2:1.3,m.userData.ns13?2:1.3);m.needsUpdate=true;}
 {const _tz=txZone12;txZone12=function(z){const r=_tz.apply(this,arguments);try{if(!TX12.on||!z)return r;const M=actMats(z.kind==='town'?'town':z.act);
   const key=z.kind==='town'?'town':z.act;let L=TX12.dun[key];if(z.world)L=TX12.world[z.dir10||'bozkir']||L;try{const g=gao13(z);if(g){TX12.gao.value=g;TX12.gsz.value.set(g.userData.W,g.userData.H);}}catch(e){self.KH&&KH(e)}if(!L)return r;const f2=pbr(L[1],'diff'),w2=L[3]?pbr(L[3],'diff'):null;
   const ft=tone13(L[0],L[1]);wuv12(M.floor[0],.42,f2,ft,0);wuv12(M.floor[1],.42,f2,ft,0);
