@@ -28,9 +28,9 @@ def kur():
     w=np.arange(72)*2*PI/72;L.append(cogalt(kure((0,0,0),.0125,12),np.column_stack([hc[0]+np.sin(w)*.58,0*w+hc[1]-.012,hc[2]+np.cos(w)*.58])));fn=lambda u,v:np.stack([hc[0]+np.sin(u*2*PI)*(.545+.070*v),hc[1]+.004-.010*oyma(u*60,v*4+u*3),hc[2]+np.cos(u*2*PI)*(.545+.070*v)],-1);Y.ekle(yuz(fn,900,20),A2,'Hale',kal=.008);Y.ekle(birles(L+L2),AL,'Hale');Y.ekle(halka(hc+V(0,.02,0),.70,.006,(90,0,0),160,8),IS,'Hale');Y.isikla(hc+V(0,-.02,0),0xFFB850,5,.3)
     # ---- altı kanat: üst, orta, alt çiftler; her biri dört kat tüy
     TU=tuyler();KN_=[];rk=[(TY,T2,TY),(TY,TY,T2),(T2,T3,T2)];zi=[]
-    for i,(e,w,u,b1) in enumerate((((.72,.50,3.30),(1.02,.46,4.28),(1.30,.52,4.72),1.45),((1.02,.56,2.86),(1.72,.46,3.36),(2.12,.50,3.52),1.35),((.70,.48,2.10),(1.18,.42,1.86),(1.52,.46,1.52),1.18))):
+    for i,(e,w,u,b1) in enumerate((((.62,.50,3.34),(.84,.46,4.22),(1.02,.52,4.66),1.12),((.92,.56,2.92),(1.44,.46,3.46),(1.76,.50,3.72),1.00),((.62,.48,2.12),(.98,.42,1.86),(1.22,.46,1.50),.92))):
         for s in(-1,1):
-            X=lambda p:V(p[0]*s,p[1],p[2]);o=X((.14,.18,2.62-.20*i));KM_=[o,X(e),X(w),X(u)];d0,d1,d2=[((.15,-.0,-1),(.55,.0,-.9),(.55,.05,.75)),((.05,.0,-1),(.55,.0,-.95),(1.,.0,.12)),((-.05,.0,-1),(.18,.0,-1),(.75,.0,-.85))][i]
+            X=lambda p:V(p[0]*s,p[1],p[2]);o=X((.14,.18,2.62-.20*i));KM_=[o,X(e),X(w),X(u)];d0,d1,d2=[((.15,-.0,-1),(.55,.0,-.9),(.42,.05,.85)),((.05,.0,-1),(.55,.0,-.95),(.95,.0,.35)),((-.05,.0,-1),(.18,.0,-1),(.75,.0,-.85))][i]
             def yon(t,d0=d0,d1=d1,d2=d2,s=s):v=V(*d0)*(1-t*2)+V(*d1)*t*2 if t<.5 else V(*d1)*(2-2*t)+V(*d2)*(2*t-1);return V(v[0]*s,v[1],v[2])
             ms=(rk[i] if s>0 else (rk[i][1],rk[i][2],rk[i][0]))
             for k,(n,b,kt,m) in enumerate(((44,lambda t:b1*(.55+.75*t**.8)*(1-.18*(t>.96)),.05,ms[0]),(46,lambda t:b1*(.42+.42*t),.0,ms[1]),(52,lambda t:b1*(.28+.20*t),-.030,ms[2]),(60,lambda t:b1*(.17+.09*t),-.055,ms[0]))):
@@ -62,4 +62,4 @@ def kur():
     Y.ekle(cogalt(TU,P_,np.array(M_),g.uniform(.16,.42,38)),TY,'Kırıklar',kal=.002)
     Y.kem=[('omurga',[(0,.04,1.82),(0,.03,2.06),(0,.0,2.36),(0,.02,2.74),(0,-.01,2.96),(0,-.06,3.34)])]+[('kol',[o,e,h,tuple(kc if s<0 else V(*h)+V(.10,-.14,.17))]) for _,s,o,e,h in KL]+[('bacak',[k,q,a,(a[0],a[1]-.13,a[2]-.26)]) for s,k,q,a in LB]+[('kanat',[tuple(q) for q in K]) for K in KN_]+[('kılıç',[tuple(kc),tuple(kc-ek*.9),tuple(kc-ek*2.0)]),('hale',[tuple(hc),tuple(hc+V(0,0,.75))])]
     Y.baba={'kılıç':'kol'};Y.kes={'kanat':[(0,.25),(1,.4)],'kılıç':[(0,.0)],'hale':[(0,.1)]};Y.ic='tas';Y.oz=1100;Y.yogun={'kanat':.14,'hale':.15,'kılıç':.8};Y.eklem={'kanat':('koni',50,25)};Y.sonum=[.3,3.]
-    Y.zayif=['Alnındaki bant: koparsa ışığını denetleyemez, kendi saldırısından yanar'];Y.kam=dict(aci=-18,lens=56,alcak=.22);Y.ayr=[((0,-.05,3.18),2.8,-14,0),((0,-.1,2.40),3.2,-20,0),((-1.3,.5,3.7),4.8,-12,-4),((0,-.1,1.55),3.6,-24,0)];return Y
+    Y.zayif=['Alnındaki bant: koparsa ışığını denetleyemez, kendi saldırısından yanar'];Y.kam=dict(aci=-18,lens=56,alcak=.22,dolu=1.20);Y.ayr=[((0,-.05,3.18),2.8,-14,0),((0,-.1,2.40),3.2,-20,0),((-1.0,.5,3.7),4.6,-12,-4),((0,-.1,1.55),3.6,-24,0)];return Y

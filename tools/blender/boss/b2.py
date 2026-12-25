@@ -41,9 +41,9 @@ def kur():
     # ---- duvak: iki kat tül, yüzü açık bırakır
     def duvak(r,uz,a0,a1,t,m):
         def fn(u,v):
-            a=np.radians(a0+(a1-a0)*u);k=1+.10*np.sin(a*13+t)*np.minimum(1,v*2);z0=C[2]+.045;f=np.minimum(v*3.2,1);x=np.cos(a)*(r*np.sin(f*PI/2)+.30*np.maximum(v-.3,0)**1.2)*k;y=.03+np.sin(a)*(r*1.1*np.sin(f*PI/2)+.52*np.maximum(v-.3,0)**1.1)*k;return np.stack([x,y,z0+.03*np.cos(f*PI/2)-(uz)*np.maximum(v-.16,0)**1.05],-1)
+            a=np.radians(a0+(a1-a0)*u);k=1+.10*np.sin(a*13+t)*np.minimum(1,v*2);z0=C[2]+.045;f=np.minimum(v*3.2,1);x=np.cos(a)*(r*np.sin(f*PI/2)+.78*np.maximum(v-.22,0)**1.15)*k;y=.03+np.sin(a)*(r*1.1*np.sin(f*PI/2)+.52*np.maximum(v-.3,0)**1.1)*k;return np.stack([x,y,z0+.03*np.cos(f*PI/2)-(uz)*np.maximum(v-.16,0)**1.05],-1)
         Y.ekle(kumas(fn,420,260,t,taban=.88,oy=.14,sik=13,delik=.10,burus=.007),m,'Duvak',kal=.003)
-    duvak(.155,1.75,-22,202,2,TL);duvak(.170,1.25,-8,188,5,TL)
+    duvak(.180,2.05,-14,194,2,TL);duvak(.200,1.45,-4,184,5,TL)
     # ---- kaburga korse
     L=[]
     for i in range(9):
