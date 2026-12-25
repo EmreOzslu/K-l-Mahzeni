@@ -34,3 +34,23 @@ jobs:
       - name: Bot
         env: { KM_TOHUM: '${{ inputs.tohum }}' }
         run: timeout 400 python3 -u tools/tests/saglik1015_web.py ${{ matrix.kip }}
+  yutulan:   # 1118: boş catch'lerde saklanan kod hatası (1016 defteri) varsa kırmızı
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tarayıcı
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Korunan kayıt uyarısı
+        run: timeout 200 node tools/tests/protected1118.cjs
+      - name: Yutulan hatalar
+        run: timeout 500 python3 -u tools/yutulan.py --kapi

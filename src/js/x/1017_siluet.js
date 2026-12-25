@@ -10,7 +10,7 @@ const SILUET1017=(()=>{
  const EN=34,PX=MOBILE?448:704,KAP=48,YOK=new THREE.Vector4();
  const on=()=>!LOW&&SET.siluet1017!==false&&MODE==='play'&&!!Z&&!!P&&!!P.rig&&!!Z.group;
  const RT=new THREE.WebGLRenderTarget(PX,PX,{depthBuffer:false,stencilBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter});RT.texture.name='siluet1017';
- const SG=new THREE.Scene(),KAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1);SG.matrixWorldAutoUpdate=SG.autoUpdate=false;KAM.matrixAutoUpdate=false;
+ const SG=new THREE.Scene(),KAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1);SG.matrixWorldAutoUpdate=false;KAM.matrixAutoUpdate=false;
  const U={C:{value:new THREE.Vector4(0,0,2/EN,1)}};
  /* iL: ışık x, etkin yükseklik, z, koyuluk · iG: zemin y, boy, gölge tavanı (m), kanal (0,1 ışık · 2 temas) */
  const GOV=`uniform vec4 C;attribute vec4 iL;attribute vec4 iG;varying vec4 vK;

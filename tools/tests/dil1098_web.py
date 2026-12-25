@@ -54,6 +54,7 @@ with sync_playwright() as p:
     # --- defter
     ev("(()=>{const r=P.k1098,L=DIL1098,D=TAS1098.D();for(const k in TAS1098.TAN)TAS1098.TAN[k].forEach((c,i)=>{if(i<2)TAS1098.ekle(L.yaz(D,c),k,4)});L.LEVHA.forEach((c,i)=>TAS1098.ekle(L.yaz(D,c),'levha',5+i));r.t[D.no.su]='su';r.t[D.no.insan]='insan?';r.t[D.no.degil]='yok';r.t[D.no.sonra]='sonra';PEN1098.ac();})();1");pg.wait_for_timeout(700)
     TAS="const p=document.querySelector('.td98').getBoundingClientRect();return[Math.round(p.left),Math.round(p.right),innerWidth,[...document.querySelectorAll('.td98 button[data-tg],.td98 .btn')].filter(b=>{const q=b.getBoundingClientRect();return q.left<0||q.right>innerWidth+1}).length,document.querySelectorAll('.d8tg button').length,Math.round((document.querySelector('.d8bu')||document.body).getBoundingClientRect().height)]"
+    pg.wait_for_function("()=>!document.querySelector('#panel').getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect.getTiming().iterations!==Infinity)",timeout=60000)  # kitap673: pencere soldan açılırken geniş ölçülür
     r=J(TAS);ok('yatay telefonda taşma yok, bütün kelimeler dizili',r[0]>=0 and r[1]<=r[2] and r[3]==0 and r[4]>=24 and r[5]<230,r)
     if OUT:pg.wait_for_timeout(9000);pg.screenshot(path=f'{OUT}/yatay.png')
     pg.locator('.d8tg [data-tg]').nth(2).click();pg.wait_for_timeout(300);r=J("const g=PEN1098.S.g;return[document.querySelectorAll('.d8tk li').length,P.k1098.m.filter(m=>m[0].includes(g)).length]");ok('kelimeye dokununca geçtiği bütün yerler gelir',r[0]==r[1]>0,r)

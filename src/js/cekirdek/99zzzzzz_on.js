@@ -18,6 +18,7 @@
    katYerine(f,tohum)     enterFloor'dan önce; undefined dışı dönerse kata bu çağrıyla inilmez (628)
    bolgeOnce(yeni,eski) / bolge(yeni,eski)  switchZone öncesi ve sonrası (690)
    enemies(dt)            updateEnemies sonrası (oyun modunda)
+   panel()                renderPanel bitince (1119); hangi pencere olduğunu PANEL / PTAB / XK / NPCK söyler
  Hata yalıtımı: dinleyici hatası yutulur, konsola bir kez yazılır; diğerleri çalışmaya devam eder. */
 const ON={_:{},err:{},cf:0,
  add(ev,fn,prio,id){const L=this._[ev]||(this._[ev]=[]);if(id&&L.some(h=>h.id===id))return fn;L.push({fn,p:prio||0,id:id||null});L.sort((a,b)=>b.p-a.p);return fn;},
