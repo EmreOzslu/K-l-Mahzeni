@@ -84,7 +84,7 @@ def mlz(ad,tur,c,c2=None,c3=None,kor=None,korg=6.,korol=3.2,parla=None,guc=8.,**
     if o['gec']:b.inputs['Transmission Weight'].default_value=o['gec'];b.inputs['IOR'].default_value=1.2
     if kor is not None:
         vk=D('ShaderNodeTexVoronoi',_feature='DISTANCE_TO_EDGE',Scale=korol);n4=D('ShaderNodeTexNoise',Scale=korol*1.4,Detail=6.);L.new(tc.outputs['Object'],n4.inputs['Vector']);d2=D('ShaderNodeVectorMath',_operation='SCALE');d2.inputs[3].default_value=.35;L.new(n4.outputs[1],d2.inputs[0]);d3=D('ShaderNodeVectorMath',_operation='ADD');L.new(tc.outputs['Object'],d3.inputs[0]);L.new(d2.outputs[0],d3.inputs[1]);L.new(d3.outputs[0],vk.inputs['Vector'])
-        e1=rmp(vk.outputs[0],(0.,G(1)),(.05,G(0)));e2=rmp(a1,(.42,G(0)),(.6,G(1)));e=mix('MULTIPLY',1.,e1,e2);L.new(mix('MULTIPLY',1.,e,lin(kor)),b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=korg
+        e1=rmp(vk.outputs[0],(0.,G(1)),(kw.get('kork',.05),G(0)));e2=rmp(a1,(.42,G(0)),(.6,G(1)));e=mix('MULTIPLY',1.,e1,e2);L.new(mix('MULTIPLY',1.,e,lin(kor)),b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=korg
     if 'isi' in kw:b.inputs['Emission Color'].default_value=lin(kw['isi'][0]);b.inputs['Emission Strength'].default_value=kw['isi'][1]
     m['renk']=lin(c);return m
 # parça grupları: Blender'da ayrı nesne/malzeme önerisi
