@@ -118,7 +118,7 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 9 |
+| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 12 |
 | `70_perf.js` | v1.8.4 Performans çekirdeği: shader ısınması, efekt havuzu, düşman LOD, ekran dışı dondurma | 7 |
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
@@ -218,7 +218,7 @@
 | `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
 | `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 19 |
 | `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
-| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 29 |
+| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 30 |
 | `99zzzzzzz_hud16.js` | V7-35: HUD16 yerleşim iticisi (hudLay16, inline translate) kaldırıldı; HUD tek sabit düzen. Aşağıda yalnız Hata 9 (odak işareti). | 1 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Tek atlas: Hud, kasaba etiketleri ve mini haritada yazı tipinden bağımsız çizgi simgeleri. | 4 |
 | `99zzzzzzzz_en21.js` | EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) | 4 |
@@ -378,7 +378,7 @@
 | `x/163_secerek.js` | V2-09 Seçerek yeniden at: tek özelliği yeniler, sıra ve kilitliler korunur | 1 |
 | `x/164_set6.js` | V2-13 Set bonusları 2/4/6: yeni 6 parçalı setler, sayım önbelleği (SC164), ipucu ve ekipman silueti | 3 |
 | `x/165_glif.js` | V2-15 · Glif yuvaları: 6 glif türü, seviye glife ait (P.par25.gl165={tür:{gx}}), panoya takılır, tek panoda. | 2 |
-| `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 13 |
+| `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 15 |
 | `x/169_ceviri3.js` | 169 · İngilizce modda kalan metinler: NPC panelleri ve sekmeleri (demirci, simyacı, okültist, geçit, harita cihazı), Yükseliş özeti, savunma dökümü. Kaynak: tools/i18n_audit.py (NPC + sekme taraması) | 13 |
 | `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 24 |
 | `x/171_yuruyus.js` | 171 · Sınıfa özel yürüyüş: aynı adım fazı (r.ph) üstüne sınıfın beden diliyle omuz-kalça burulması, kol açıklığı, salınım ölçeği, öne eğilme, baş sallanması, ağır basış. | 5 |
@@ -725,7 +725,7 @@
 | `x/702_tarama.js` | 702 · Birleştirme taraması: 17'nin 2,5 saniyede bir yaptığı tam sahne taraması (kasabada ~13 ms) yalnız sahneye yeni kök parça | 4 |
 | `x/704_parca.js` | 704 · Parça kır: patronların ve seçkin düşmanların gövdesi parça parça kırılır. | 14 |
 | `x/705_nisan.js` | 705 · Patronu giy: kırıp kopardığın patron parçası nişan olur, zırhının üstüne dikilir ve huyunu taşır. | 15 |
-| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 11 |
+| `x/706_akicilik.js` | 706 · Akıcı çözünürlük: ekran kartı yetişemeyince 3B sahne aynı hedefin daha küçük bir köşesine çizilir, son geçişte keskin süzgeçle | 16 |
 | `x/708_murekkep.js` | 708 · Mürekkep çizgisi ve karakter önceliği. Karakterin dışındaki renkli kenar parıltısının yerini, çizgi film dış hattının hafif hali aldı: | 6 |
 | `x/710_golge_avcisi.js` | 710 · V9-B01 · Gölge Avcısı. Yay + tuzak: 5 çekirdek beceri (Hızlı Ok, Çoklu Atış, Diken Tuzağı, Geri Takla, Ok Yağmuru) ilk 4 seviyede açılır. | 5 |
 | `x/711_kan_rahibi.js` | 711 · V9-B02 · Kan Rahibi. Büyüyü canıyla öder: | 4 |
@@ -905,6 +905,8 @@
 | `x/1022_malzeme_isik.js` | 1022 · Malzeme farkı (V10-GORSEL2 8): metal, deri, kumaş, ıslak et ateşe aynı cevabı veriyordu, hepsi tek kilden gibiydi. | 3 |
 | `x/1023_patron_golge.js` | 1023 · Patronun gölgesi önce gelir (V10-GORSEL2 4): mühürlü mahzende patron doğmadan 1,6 sn boyunca gölgesi karşı duvardan sana doğru uzanıp arenayı kaplar; patron belirince gölge ayağına çekilir. | 9 |
 | `x/1024_muhur_sutunu.js` | 1024 · Mühür Sütunu gerçekten sütun: patronu koruyan "kulsutun" eski kutu golem gövdesiyle, neredeyse siyah (#2a2a34) çiziliyordu; ekranda biçimsiz kara leke gibiydi. | 3 |
+| `x/1025_patron_sahnesi.js` | 1025 · Patron sahnesi: dövüşte aynı anda tek söz. Öncelik: içinde durduğun tehlike alanı (850) > görev ve faz (142 kuyruğu) > kritik haber (ntc10) > patronun lafı (602). | 5 |
+| `x/1026_ses_bekcisi.js` | 1026 · Ses bekçisi: ses motoru oyuncunun ilk dokunuşuyla açılır. Ondan önce istenen ton ve gürültü 'currentTime' hatası yazıyor, hata defterini | 0 |
 | `x/1030_deger.js` | 1030 · V10-B1 · Ganimetin değeri: efsanevi ve üstü eşya, düştüğü katın gelirine göre para eder ve sıradan nadirden belirgin güçlü düşer. | 2 |
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
@@ -941,7 +943,8 @@
 | `x/1081_seckin_dayaniklilik.js` | 1081 · Seçkin dayanıklılığı ve seçkine özel çarpan tavanı (Emre, 24 Ara: "çarpanlara tavan koy ve seçkinleri dayanıklı yap"). | 4 |
 | `x/1083_soguk_gece.js` | 1083 · Soğuk gece: Kül Kalesi'nin ikinci renk dili (öneri 86). Süzgeç değildir, ekranın tamamını boyamaz: gölge, ıslak taş ve uzaklık lacivert-turkuaza iner, | 2 |
 | `x/1084_nobet.js` | 1084 · Tarama nöbeti: sahneyi baştan sona gezen dönemsel işler (fix16 görünürlük, kale21 yerleşim, 671 malzeme, 674 ısıtma, 678 geç sis) kendi saatleriyle | 0 |
-| `x/1085a_terzi.js` | 1085a · Terzi: kale halkının bedeni baştan (öneri 83). Eski sakin: yüzü iki nokta, eli tahta, giysisi düz kapsül; eşyası kutu ve silindir. | 19 |
-| `x/1085b_kadro.js` | 1085b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. | 31 |
-| `x/1085c_giydir.js` | 1085c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1085a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır. | 8 |
-| `x/1085d_esnaf.js` | 1085d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu. | 12 |
+| `x/1089_guverte_vitrini.js` | 1089 · Güverte vitrini (Emre, 24 Ara: "şövalye ve cadı dediğin gibi olsun, yakında olacak olanların portresi kalsın"). | 8 |
+| `x/1090a_terzi.js` | 1090a · Terzi: kale halkının bedeni baştan (öneri 83). Eski sakin: yüzü iki nokta, eli tahta, giysisi düz kapsül; eşyası kutu ve silindir. | 19 |
+| `x/1090b_kadro.js` | 1090b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. | 31 |
+| `x/1090c_giydir.js` | 1090c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1090a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır. | 8 |
+| `x/1090d_esnaf.js` | 1090d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu. | 12 |

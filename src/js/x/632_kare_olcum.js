@@ -73,7 +73,7 @@ function koFrame632(now,a,b){const K=KO632;if(!K.on)return;const o0=koNow632();
  if(!K.cur.r){K.skip=(K.skip||0)+1;K.own+=koNow632()-o0;return;}const i=K.i;
  if(i<K.N){K.dt[i]=K.last?now-K.last:0;K.cpu[i]=b-a;K.lg[i]=K.cur.lg;K.pr[i]=K.cur.pr;K.dm[i]=K.cur.dm;K.rd[i]=K.cur.rd;K.st[i]=K.stages.length;
   /* İzlenen çözünürlük: gerçek tampon DPR ve 706 iç ölçeği ayrı, çözünürlük tabanı bir hedef. */
-  let ratio=0,scale=1,floor=0,hz=0;try{ratio=renderer.getPixelRatio();if(typeof AKICI706!=='undefined'&&AKICI706.on()){scale=AKICI706.S.s;floor=AKICI706.taban();}if(typeof FGOV!=='undefined')hz=FGOV.hz||0;}catch(e){}
+  let ratio=0,scale=1,floor=0,hz=0;try{ratio=renderer.getPixelRatio();if(typeof AKICI706!=='undefined'&&AKICI706.on()){scale=AKICI706.S.s;floor=typeof AKICI706.floor==='function'?AKICI706.floor():AKICI706.taban();}if(typeof FGOV!=='undefined')hz=FGOV.hz||0;}catch(e){}
   K.dpr632[i]=Number.isFinite(ratio)&&ratio>0?ratio:0;K.s632[i]=Number.isFinite(scale)&&scale>0?scale:1;K.floor632[i]=Number.isFinite(floor)&&floor>0?floor:0;K.hz632[i]=Number.isFinite(hz)&&hz>0?hz:0;
  }
  const gap=K.last?now-K.last:0;K.cur.lg=K.cur.pr=K.cur.dm=K.cur.rd=K.cur.r=0;K.last=now;K.i++;
@@ -106,7 +106,7 @@ function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?
  const sec=(arr,a,b)=>Array.from(arr.subarray(Math.min(a+1,b),b));
  const stages=bounds.map(B=>{const dpr=sec(K.dpr632,B.a,B.b).filter(v=>v>0),eff=[],floors=[],hz=sec(K.hz632,B.a,B.b).filter(v=>v>0);let floorBelow=0;
   for(let i=Math.min(B.a+1,B.b);i<B.b;i++)if(K.dpr632[i]>0){const v=K.dpr632[i]*K.s632[i],f=K.floor632[i];eff.push(v);if(f>0){floors.push(f);if(v<f*.94-.005)floorBelow++;}}
-  const quality={tamponDpr:koStats632(dpr),sahneYaklasikDpr:koStats632(eff),sahneEnAzDpr:eff.length?+Math.min(...eff).toFixed(3):null,sahneTaban:koStats632(floors),tabanAltiKare:floorBelow,hedefHz:koStats632(hz),not:'Sahne DPR yaklaşık: tuval piksel oranı × 706 ölçeği; taban eşiği 706 %94 toleransı.'};const dt=sec(K.dt,B.a,B.b).filter(v=>v>0),gp=sec(K.gp,B.a,B.b).filter(v=>v>0);
+  const quality={tamponDpr:koStats632(dpr),sahneYaklasikDpr:koStats632(eff),sahneEnAzDpr:eff.length?+Math.min(...eff).toFixed(3):null,sahneTaban:koStats632(floors),tabanAltiKare:floorBelow,hedefHz:koStats632(hz),not:'Sahne DPR yaklaşık: tuval piksel oranı × 706 ölçeği; taban eşiği 706 gerçek sahne bütçesi veya eski DPR tabanı (%94 tolerans).'};const dt=sec(K.dt,B.a,B.b).filter(v=>v>0),gp=sec(K.gp,B.a,B.b).filter(v=>v>0);
   return{asama:B.name,kare:dt.length,aralik:koStats632(dt),islemci:koStats632(sec(K.cpu,B.a,B.b)),mantik:koStats632(sec(K.lg,B.a,B.b)),hazirlik:koStats632(sec(K.pr,B.a,B.b)),
    dom:koStats632(sec(K.dm,B.a,B.b)),kalite:quality,cizim:koStats632(sec(K.rd,B.a,B.b)),gpu:gp.length?koStats632(gp):null,
    ust16:dt.filter(v=>v>16.67).length,ust33:dt.filter(v=>v>33.3).length,ust50:dt.filter(v=>v>50).length,kacan:koMiss632(dt,K.refresh),hedef60Kacan:koMiss632(dt,1000/60),gecisKaresi:B.a<B.b?+(K.dt[B.a]||0).toFixed(2):null};});

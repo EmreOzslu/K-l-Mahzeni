@@ -1,16 +1,16 @@
-/* 1085c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1085a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır.
+/* 1090c · Giydirme ve duruş. 29'un sakini aynı kalır (program, yol, konuşma, etkileşim); yalnız bedeni 1090a/b'den gelir ve bütün hareketler dirseği, bileği, eşyasıyla yeniden pozlanır.
    Poz pose29 zincirinin sonunda yazılır: her hareketin hedef açısı vardır, beden oraya yumuşak geçer (eskiden bir karede atlardı). Göz kırpma ve konuşurken çene: aynı derinin kemikleri.
-   Kapatma: ?c1085=0 */
-const HALK1085=(()=>{
- const AK=acik710(1085),{cl,mix,sm}=TERZI1085,S={n:0,hata:0,err:null},PI=Math.PI,TAR=YONTU760.TAR;
+   Kapatma: ?c1090=0 */
+const HALK1090=(()=>{
+ const AK=acik710(1090),{cl,mix,sm}=TERZI1090,S={n:0,hata:0,err:null},PI=Math.PI,TAR=YONTU760.TAR;
  const ol=(o,v)=>{const q=v<.02?.0001:v;if(o.scale.x!==q)o.scale.setScalar(q);};
- function giy(o){const r=o.rig;if(!AK||!YONTU760.ac()||!r||r.p760)return;const id='halk1085:'+o.n;
-  if(!TAR.has(id)){const T=KADRO1085.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,.10)};T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1085;if(h&&h.o)ESNAF1085.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
+ function giy(o){const r=o.rig;if(!AK||!YONTU760.ac()||!r||r.p760)return;const id='halk1090:'+o.n;
+  if(!TAR.has(id)){const T=KADRO1090.dik(o);T.kenar={value:new THREE.Vector4(1,.74,.46,.10)};T.oz={value:new THREE.Vector3(.09,1.12,2.2)};if(o.sabit)T.anim=(r,N,q)=>{const h=r.h1090;if(h&&h.o)ESNAF1090.adim(h.o,r,q.dt,q.s);};YONTU760.tarif(id,T);}
   if(!YONTU760.tak({rig:r,d:{},h29:1},id)){S.hata++;S.err=YONTU760.S.err;return;}
-  const N=r.B760.N;r.h1085={o,N,T:TAR.get(id),q:null,kp:1+Math.random()*4,k:-1,cn:0,ara:0,sol:0,bar:0};
+  const N=r.B760.N;r.h1090={o,N,T:TAR.get(id),q:null,kp:1+Math.random()*4,k:-1,cn:0,ara:0,sol:0,bar:0};
   /* 29 kucaktakini o.box ile açar ve boyunu verir: o.box artık bedenin kendi kemiği. Eski kutu ve silindir gövdeyle birlikte kalktı */if(o.box){o.box=N.kutu;N.kutu.visible=false;}N.kutu.scale.setScalar(.0001);o.tool=null;for(const n of['dik','ara','sol','bar','kapak'])N[n].scale.setScalar(.0001);
   r.eyes99=null;r.fp99=0;S.n++;}
- if(AK){const _r=rig29;rig29=function(o){const y=!o.rig,v=_r.apply(this,arguments);if(y&&o.rig)try{giy(o);}catch(e){S.hata++;S.err=String(e.stack||e);console.warn('1085',e);}return v;};}
+ if(AK){const _r=rig29;rig29=function(o){const y=!o.rig,v=_r.apply(this,arguments);if(y&&o.rig)try{giy(o);}catch(e){S.hata++;S.err=String(e.stack||e);console.warn('1090',e);}return v;};}
  /* ---------- pozlar: [solKol xyz, solDirsek xz, sağKol xyz, sağDirsek xz, gövde x y, baş x z] ---------- */
  const D0=new Float32Array(14);
  const yaz=(a,...v)=>{for(let i=0;i<14;i++)a[i]=v[i]||0;return a;};
@@ -53,7 +53,7 @@ const HALK1085=(()=>{
  /* yürürken elinde bir şey taşıyanın kolu eşyayı tutar, öbür kol salınır */
  const YURU={mizrak:1,fener:1,baston:1,asa:1,canta:1,supurge:1};
  const Q=new THREE.Quaternion();
- function poz(o,r,dt){const H=r.h1085,N=H.N,T=H.T,yur=(o.m==='walk'&&!o.sz28&&!o.talk||o.st==='go'&&o.m28),t=(o.tp||0)+o.ph;let a=o.talk||o.sz28&&(o.a==='idle'||o.a==='work')?'talk':o.a;if(a==='dwell'||a==='sit'||a==='sitg'||a==='rim'||a==='beg'||!IS[a])a='idle';if(o.carry&&o.box&&o.box.visible)a='tasi';
+ function poz(o,r,dt){const H=r.h1090,N=H.N,T=H.T,yur=(o.m==='walk'&&!o.sz28&&!o.talk||o.st==='go'&&o.m28),t=(o.tp||0)+o.ph;let a=o.talk||o.sz28&&(o.a==='idle'||o.a==='work')?'talk':o.a;if(a==='dwell'||a==='sit'||a==='sitg'||a==='rim'||a==='beg'||!IS[a])a='idle';if(o.carry&&o.box&&o.box.visible)a='tasi';
   const D=D0,ar=T.aracAd||(T.arb?'cocuk':null);let w=1,ws=1;
   if(a==='tasi')IS.tasi(D,t,o);else if(yur){(BOS[ar&&YURU[ar]?(ar==='mizrak'||ar==='asa'?'mizrak':ar==='baston'?'baston':ar==='supurge'?'supur':ar==='canta'?'canta':'fener'):'rahat'])(D,t,o);w=0;ws=ar&&YURU[ar]?.92:0;}else if(a==='idle')(BOS[T.dur]||BOS.rahat)(D,t,o);else IS[a](D,t,o);
   const E=[N.armL,N.elbL,N.armR,N.elbR],k=H.q?1-Math.exp(-(dt||0)*9):1;let q=H.q;if(!q){q=H.q=new Float32Array(16);q.set(D);q[14]=w;q[15]=ws;}else{for(let i=0;i<14;i++)q[i]+=(D[i]-q[i])*k;q[14]+=(w-q[14])*k;q[15]+=(ws-q[15])*k;}
@@ -66,6 +66,6 @@ const HALK1085=(()=>{
   /* dik tutulan eşya kol ne yaparsa yapsın bedene göre dik kalır */for(const n of['dik','sol','bar']){const x=N[n];if(x.scale.x<.01)continue;Q.identity();for(let p=x.parent;p&&p!==r.body;p=p.parent)Q.premultiply(p.quaternion);x.quaternion.copy(Q.invert());if(n==='bar'&&q[12]<-.05)x.rotateX(q[12]*4.2);else if(n==='sol')x.rotateX(.42);else if(T.aracAd==='fener'||T.aracAd==='canta'||T.aracAd==='terazi')x.rotateX(.10*Math.sin(t*2.1)*(yur?1.6:.5));}
   /* göz kırpma ve konuşma */if((H.kp-=dt||0)<=0){H.k=0;H.kp=Math.random()<.18?.32:2.4+Math.random()*3.6;}if(H.k>=0){H.k+=dt||0;const s=H.k/.15;if(s>=1){H.k=-1;ol(N.kapak,0);}else{N.kapak.scale.set(1,Math.max(.02,Math.sin(s*PI)),1);}}
   const ko=(o.talk||o.sz28)?.10+.10*Math.sin(t*9.7)*Math.sin(t*3.1+o.k):a==='eat'?.05+.05*Math.sin(t*7):0;H.cn+=(Math.max(0,ko)-H.cn)*(dt?Math.min(1,dt*18):1);N.cene.rotation.x=H.cn;}
- if(AK){const _p=pose29;pose29=function(o,dt){const v=_p.apply(this,arguments);const r=o&&o.rig;if(r&&r.h1085&&o.vis&&r.B760)try{poz(o,r,dt);}catch(e){if(!S.err){S.err='poz '+(e.stack||e);console.warn('1085 poz',e);}}return v;};}
+ if(AK){const _p=pose29;pose29=function(o,dt){const v=_p.apply(this,arguments);const r=o&&o.rig;if(r&&r.h1090&&o.vis&&r.B760)try{poz(o,r,dt);}catch(e){if(!S.err){S.err='poz '+(e.stack||e);console.warn('1090 poz',e);}}return v;};}
  return{AK,S,giy,poz,BOS,IS};
 })();

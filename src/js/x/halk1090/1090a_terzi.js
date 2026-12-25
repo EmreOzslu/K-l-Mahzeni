@@ -1,7 +1,7 @@
-/* 1085a · Terzi: kale halkının bedeni baştan (öneri 83). Eski sakin: yüzü iki nokta, eli tahta, giysisi düz kapsül; eşyası kutu ve silindir.
+/* 1090a · Terzi: kale halkının bedeni baştan (öneri 83). Eski sakin: yüzü iki nokta, eli tahta, giysisi düz kapsül; eşyası kutu ve silindir.
    Yeni sakin 760 yontusuyla tek deridir (bütün beden, giysi ve eşya tek çizim): kapağı, irisi, dudağı olan yüz; beş parmaklı el; kıvrımlı kumaş; yaşa göre çökmüş avurt ve ağarmış saç.
-   Bu dosya yalnız parça diker. Kim ne giyer: 1085b. Duruş, göz kırpma, eşya: 1085c. Kapatma: ?c1085=0 (eski gövdeler geri gelir). */
-const TERZI1085=(()=>{
+   Bu dosya yalnız parça diker. Kim ne giyer: 1090b. Duruş, göz kırpma, eşya: 1090c. Kapatma: ?c1090=0 (eski gövdeler geri gelir). */
+const TERZI1090=(()=>{
  const{LIB:L,sm,mix,cl,hs,ga,PI}=YONTU760,LR=['L','R'],yon=k=>k==='L'?-1:1;
  const lin=(Y,h)=>{const a=Y.a,b=Y.b;Y.m('et',h);const c=Y.a;Y.a=a;Y.b=b;return c;},kar=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
  /* ---------- yüz ---------- */

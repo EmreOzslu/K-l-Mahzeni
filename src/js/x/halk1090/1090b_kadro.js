@@ -1,6 +1,6 @@
-/* 1085b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. */
-const KADRO1085=(()=>{
- const Z=TERZI1085,{mix,cl,hs,PI,LR,yon,sm,L}=Z;
+/* 1090b · Kadro: kim ne giyer, elinde ne taşır, nasıl durur. Aynı işten iki kişi aynı kılıkta değildir (renk, saç, boy, kilo, yaş kişiden gelir); aynı işin insanı uzaktan aynı meslekten okunur. */
+const KADRO1090=(()=>{
+ const Z=TERZI1090,{mix,cl,hs,PI,LR,yon,sm,L}=Z;
  /* giysi boyaları: [ana, soluk uç]. Kale boyahanesi: kök boya kırmızısı, muhabbet çiçeği sarısı, çivit, ceviz kabuğu, ham keten */
  const R={kiremit:[0x74382a,0xb07054],hardal:[0x8a6428,0xc8a260],zeytin:[0x4c5232,0x8c9062],civit:[0x2a405a,0x6a86a0],petrol:[0x28504e,0x64918a],sarap:[0x5a2632,0x9a5e62],toprak:[0x5e4229,0xa07c56],keten:[0x9a8a6c,0xd2c4a4],ham:[0xb0a284,0xe0d6ba],kul:[0x56524a,0x928c80],ceviz:[0x3e2a1c,0x7c5c40],kopuk:[0x6a7a72,0xa8b4a6],erik:[0x46324c,0x86708a],pas:[0x8a4a20,0xc88850],katran:[0x25211e,0x5c544a],hardalk:[0x6e5226,0xa88850]};
  const DR={koyu:[0x2a1a10,0x6e4c30],orta:[0x4a2e1a,0x94683e],acik:[0x6e4a2a,0xb48a5a],kara:[0x1c1512,0x54443a]};

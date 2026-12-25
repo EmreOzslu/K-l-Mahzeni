@@ -1,7 +1,7 @@
-/* 1085d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu.
+/* 1090d · İsimli kale sakinleri: beden, konuşma penceresinde görülen portredeki kişidir (assets/ui/npc-dialog-arc1). Saçı, sakalı, yaşı, başlığı, şalının rengi oradan okundu.
    Kurulum yükleme kartının altında (754); kart yoksa oyuncudan uzaktayken birer birer. Meydandaki eski devriyeler de nöbetçi zırhını giyer. */
-const ESNAF1085=(()=>{
- const Z=TERZI1085,{LR,yon,mix,PI,hs,L}=Z,K=KADRO1085,{R,DR}=K,S={n:0,err:null,ad:[]};
+const ESNAF1090=(()=>{
+ const Z=TERZI1090,{LR,yon,mix,PI,hs,L}=Z,K=KADRO1090,{R,DR}=K,S={n:0,err:null,ad:[]};
  const SIYAH=[0x1c1410,0x54443a],KOYU=[0x34200f,0x74502e],KIZIL=[0x7a2e10,0xc06a30],SARI=[0x8a6234,0xd0a868],KIR=[0x5e574e,0xa8a094],AK=[0x9c968a,0xdcd6ca],BAKIR=[0x744018,0xb87c40];
  const E={
   vardek:{yas:.62,ten:0x9a6a48,sac:KIR,s:'kel',sakal:'tam',en:1.10,kilo:.3,dur:'kemer',zirh:R.zeytin,pel:[R.zeytin,1.05]},
@@ -54,16 +54,16 @@ const ESNAF1085=(()=>{
  const kim=(l,k0)=>{if(k0==='xs_tav')return'brann';const k=l&&npcPortrait233(l);return k&&E[k]?k:/rhovan/i.test(l||'')?'rhovan':'';};
  /* kasabadaki kurulu bedenler: hareketli listeden rig, en yakın etkileşimden isim */
  function liste(){const z=typeof TOWN!=='undefined'&&TOWN,O=[];if(!z||!z.anim)return O;const I=z.inter.filter(i=>i.kind==='npc'||i.kind==='npc2'||i.kind==='npc3'||i.kind==='selvi'||i.kind==='xs_tav');
-  for(const a of z.anim){const r=a.t==='npc'&&a.r;if(!r||!r.root||!r.armL||r.p760||r.y1085)continue;const p=r.root.position,q=r.root.parent&&r.root.parent!==z.group?r.root.parent.position:null,x=p.x+(q?q.x:0),y=p.z+(q?q.z:0);let k='',m=5.5;for(const i of I){const n=kim(i.label,i.kind);if(!n)continue;const d=Math.hypot(i.x-x,i.z-y);if(d<m&&(i.kind==='npc'||i.kind==='xs_tav'||d<1.6)){m=d;k=n;}}if(k&&!O.some(o=>o.n===k))O.push({n:k,job:'e_'+k,rig:r,x,z:y});else if(!k)r.y1085=1;}
-  if(typeof TL10!=='undefined')for(const o of TL10.act)if(!o.h29&&o.kind==='guard'&&o.rig&&o.rig.armL&&!o.rig.p760&&!o.rig.y1085)O.push({n:'Muhafız '+o.i,job:'nobet',dev:o,rig:o.rig,x:o.x,z:o.z});return O;}
- function giy(q){const e=E[q.n],o={n:q.n,job:q.job,kind:e?e.cocuk?'kid':'work':'guard',g:e&&e.g||'m',trait:'',k:q.n.length+q.n.charCodeAt(q.n.length-1),rig:q.rig,m:'act',a:'idle',ph:q.x*1.7%6,tp:0,vis:true,sabit:1,dev:q.dev||null,x:q.x,z:q.z,is:e&&e.a||''};q.rig.y1085=1;HALK1085.giy(o);if(q.rig.h1085){S.n++;S.ad.push(o.n);}}
+  for(const a of z.anim){const r=a.t==='npc'&&a.r;if(!r||!r.root||!r.armL||r.p760||r.y1090)continue;const p=r.root.position,q=r.root.parent&&r.root.parent!==z.group?r.root.parent.position:null,x=p.x+(q?q.x:0),y=p.z+(q?q.z:0);let k='',m=5.5;for(const i of I){const n=kim(i.label,i.kind);if(!n)continue;const d=Math.hypot(i.x-x,i.z-y);if(d<m&&(i.kind==='npc'||i.kind==='xs_tav'||d<1.6)){m=d;k=n;}}if(k&&!O.some(o=>o.n===k))O.push({n:k,job:'e_'+k,rig:r,x,z:y});else if(!k)r.y1090=1;}
+  if(typeof TL10!=='undefined')for(const o of TL10.act)if(!o.h29&&o.kind==='guard'&&o.rig&&o.rig.armL&&!o.rig.p760&&!o.rig.y1090)O.push({n:'Muhafız '+o.i,job:'nobet',dev:o,rig:o.rig,x:o.x,z:o.z});return O;}
+ function giy(q){const e=E[q.n],o={n:q.n,job:q.job,kind:e?e.cocuk?'kid':'work':'guard',g:e&&e.g||'m',trait:'',k:q.n.length+q.n.charCodeAt(q.n.length-1),rig:q.rig,m:'act',a:'idle',ph:q.x*1.7%6,tp:0,vis:true,sabit:1,dev:q.dev||null,x:q.x,z:q.z,is:e&&e.a||''};q.rig.y1090=1;HALK1090.giy(o);if(q.rig.h1090){S.n++;S.ad.push(o.n);}}
  /* sabit duran esnaf: işini yapar, arada durur; oyuncu konuşunca ona döner ve konuşur. 760 zincirinin sonundan çağrılır */
- function adim(o,r,dt,s){if(!dt)return;o.tp+=dt;const sp=s&&s.spd||0;if(o.dev){o.m=sp>.12?'walk':'act';o.a='idle';}else{const k=(o.tp*.05+o.k*.31)%1;o.a=o.is&&k<.62?o.is:'idle';const d=typeof P!=='undefined'&&P?Math.hypot(P.x-o.x,P.z-o.z):99;o.talk=!!(typeof DLG!=='undefined'&&DLG.on&&d<4.2)||null;}HALK1085.poz(o,r,dt);}
- if(HALK1085.AK){const kur=()=>{const L=liste();if(!L.length)return;let q=L[0],m=1e9;for(const x of L){const d=Math.hypot(x.x-P.x,x.z-P.z);if(d>14&&d<m||m>1e8){if(d<=14&&m<1e9)continue;m=d;q=x;}}try{giy(q);}catch(e){S.err=String(e.stack||e);console.warn('1085 esnaf',e);}};
-  let t=0;XTICK.push(dt=>{if((t-=dt)>0)return;t=.7;if(kasaba1085()&&!(typeof AKICI754!=='undefined'&&AKICI754.S.on))kur();});}
+ function adim(o,r,dt,s){if(!dt)return;o.tp+=dt;const sp=s&&s.spd||0;if(o.dev){o.m=sp>.12?'walk':'act';o.a='idle';}else{const k=(o.tp*.05+o.k*.31)%1;o.a=o.is&&k<.62?o.is:'idle';const d=typeof P!=='undefined'&&P?Math.hypot(P.x-o.x,P.z-o.z):99;o.talk=!!(typeof DLG!=='undefined'&&DLG.on&&d<4.2)||null;}HALK1090.poz(o,r,dt);}
+ if(HALK1090.AK){const kur=()=>{const L=liste();if(!L.length)return;let q=L[0],m=1e9;for(const x of L){const d=Math.hypot(x.x-P.x,x.z-P.z);if(d>14&&d<m||m>1e8){if(d<=14&&m<1e9)continue;m=d;q=x;}}try{giy(q);}catch(e){S.err=String(e.stack||e);console.warn('1090 esnaf',e);}};
+  let t=0;XTICK.push(dt=>{if((t-=dt)>0)return;t=.7;if(kasaba1090()&&!(typeof AKICI754!=='undefined'&&AKICI754.S.on))kur();});}
  /* yakındaki sakinin vurgusu (76): eski dış hat ince kumaşın içini dolduruyordu; artık kendi kenar ışığı parlar, ek çizim yok */
- if(HALK1085.AK&&typeof glObj76==='function'){const g0=glObj76;glObj76=function(it){if(it&&it._g76===undefined&&it.g){let m=null;it.g.traverse(o=>{if(!m&&o.name==='yontu760'&&o.material.k79)m=o;});if(m){let a=false;const K9=()=>m.material.k79&&m.material.k79.value;return it._g76=[{get visible(){return a;},set visible(v){a=v;const k=K9();if(k)k.w=v?.95:.10;}}];}}return g0.apply(this,arguments);};}
+ if(HALK1090.AK&&typeof glObj76==='function'){const g0=glObj76;glObj76=function(it){if(it&&it._g76===undefined&&it.g){let m=null;it.g.traverse(o=>{if(!m&&o.name==='yontu760'&&o.material.k79)m=o;});if(m){let a=false;const K9=()=>m.material.k79&&m.material.k79.value;return it._g76=[{get visible(){return a;},set visible(v){a=v;const k=K9();if(k)k.w=v?.95:.10;}}];}}return g0.apply(this,arguments);};}
  return{E,S,liste,giy,adim};
 })();
 /* yukarıda Z terzinin kısa adı: bölge dışarıdan sorulur */
-function kasaba1085(){return typeof Z!=='undefined'&&Z===TOWN;}
+function kasaba1090(){return typeof Z!=='undefined'&&Z===TOWN;}

@@ -31,7 +31,7 @@ const DEC=new Set(['hL','hR','hC','alfa']);const top=all.filter(e=>!all.some(o=>
 for(const e of top){const r=e.getBoundingClientRect();out.push({n:e.id||('.'+[...e.classList].join('.'))||e.tagName,l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),b:Math.round(r.bottom),pe:getComputedStyle(e).pointerEvents,z:getComputedStyle(e).zIndex,tx:(e.textContent||'').trim().slice(0,24),cl:(e.id==='xqt'&&e.classList.contains('closed'))?1:0})}
 return {W,H,out}}"""
 # Bilerek üst üste duran çiftler: ml17 bölge satırı minimap çerçevesinin üst kenarına yerleşir (99zzz_rk17).
-OK = {frozenset(('mmw', 'ml17')), frozenset(('mmw', 'mnb135'))}  # mnb135: simge sütunu hep mini harita çerçevesine oturdu; 44 px menü düğmesi aynı yerde
+OK = {frozenset(('mmw', 'ml17')), frozenset(('social609', 'ml17')), frozenset(('mmw', 'mnb135'))}  # social609: rozet üst şeridin içinde kendine ayrılan boşlukta (609); mnb135: simge sütunu hep mini harita çerçevesine oturdu; 44 px menü düğmesi aynı yerde
 from lib import oyun
 RESIM='--resim' in sys.argv   # görüntülerde 3B sahne de olsun (yazılım çizicide çok yavaş; yerleşim ölçümü için gerekmez)
 def serve():

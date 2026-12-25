@@ -59,6 +59,8 @@
 | Patron | 13 / 5K / 2,8 | 24 / 12K | aksesuarlar birleştirilmiş | |
 | Hayvan | 6,5 / 0,3K / 9,5 | 6 / 1,5K | kutu parça 0 | köpek/at bugün tamamen kutu (V6-12) |
 
+**Yeni ölçüm (24 Ara 2026):** 760 (yontma düşman/patron) ve 686 (deri kahraman) gövdelerinden sonra düşman ~2 çç / 6,2K, patron 2 çç / 25K, kahraman 14 çç / 46K üçgen (dış hat dahil). Çizim çağrısı düştü, üçgen arttı; düşman ve patron üçgeni yukarıdaki tavanın üstündedir. Tavan bilerek değiştirilmedi: karar Emre'nin.
+
 **Kapı:** `python3 tools/beden.py --kapi` tabana (`tools/beden_taban.json`) göre kategori ortalamasında gerileme arar (çç +%8, üçgen +%12, kutu parça +0,6, ayak kusuru). Taban, bilinçli bir iyileştirmeden sonra `--taban` ile yenilenir. Yakın çekim: `--foto [ad…]`, kara siluet: `--foto --siluet`.
 
 ## Varlık kontrol listesi (her yeni/düzenlenen varlık için)

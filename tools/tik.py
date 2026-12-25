@@ -18,7 +18,7 @@ VIEWS=[('android-yatay',851,393,True,UA),('ipad-yatay',1180,820,True,UAI),('masa
 ONLY=sys.argv[1] if len(sys.argv)>1 else ''
 PROBE=r"""(scope)=>{
 const W=innerWidth,H=innerHeight;
-const vis=e=>{for(let p=e;p&&p!==document.body;p=p.parentElement){const q=getComputedStyle(p);if(q.display==='none'||q.visibility==='hidden'||+q.opacity<0.05||q.pointerEvents==='none'&&p===e)return false}return true};
+const vis=e=>{if(e.checkVisibility&&!e.checkVisibility())return false;/* kapalı <details> içi çizilmez ama kutusu vardır */for(let p=e;p&&p!==document.body;p=p.parentElement){const q=getComputedStyle(p);if(q.display==='none'||q.visibility==='hidden'||+q.opacity<0.05||q.pointerEvents==='none'&&p===e)return false}return true};
 const name=e=>{if(!e)return '∅';let s=e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'');const t=(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,22);return s+(t?' «'+t+'»':'')};
 const root=scope?document.querySelector(scope):document.body;if(!root)return [];
 const C=[...root.querySelectorAll('button,.btn,[data-act],[data-set],[data-door],[role=button],.hs,a[href]')];
@@ -50,6 +50,10 @@ async def main():
             await probe('kasaba')
             for k in ('inv','set','skills','pas'):
                 await ev(f"(()=>{{try{{openPanel('{k}')}}catch(e){{}}return 1}})()"); await probe('panel:'+k,'#panel'); await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
+            # Çantanın açılır menüsü (1085): açıkken yalnız kendi düğmeleri denetlenir; alttaki ızgarayı örtmesi doğaldır.
+            await ev("(()=>{openPanel('inv');return 1})()"); await pg.wait_for_timeout(500)
+            await pg.evaluate("()=>{const d=document.querySelector('#panel .more615');if(d)d.open=true}")
+            await probe('inv:menü','#panel .more615'); await ev("(()=>{try{closePanel()}catch(e){}return 1})()")
             await oyun.kat(pg,1,11)
             await probe('zindan')
             n=sum(len(v) for v in res.values()); bad+=n

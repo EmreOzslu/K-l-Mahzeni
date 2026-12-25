@@ -210,3 +210,38 @@ const repaired=JSON.stringify({...hero,lvl:100});
 assert.equal((await put(p,4,repaired,{},undefined,14)).status,200);
 assert.deepEqual(await load(p,14),{rev:5,data:repaired});
 console.log('Native 100-level cap enforced; legacy >100 row can be repaired to 100.');
+
+// Both reviewed slot portrait editions must patch exactly once. Never fall
+// back to a broad replacement that could silently drop private-slot artwork.
+{
+ const {runInNewContext}=await import('node:vm');
+ const {patchAscensionArt}=await import('./ascension-art-portfolio.mjs');
+ const old='src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?\'folio2\':\'folio1\'}" alt=""';
+ const deck=old.replace("'folio2':'folio1'","'folio2':/^(sovalye|cadi)$/.test(m.cls)?'guverte1':'folio1'");
+ // Other anchors here include those introduced earlier by the private
+ // pipeline; the release's actual full assembler separately checks all of them.
+ const fixture=[
+ "function yolS18(){","img:YOL18.img+cls+'_'+(i+1)+'.webp'}",
+ "cards.push({m,C,asc,path,ok,reached:","const {m,C,asc,path,ok,reached,createdAt,createdSeason}=entry;",
+ "const specialization=path||asc;",
+ "const fallback=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};\n  img.addEventListener('error',fallback,{once:true});",
+ "hudHTML09b(ic,EMBLEM[P.cls]||'');","setT('#lvC',CLASSES[P.cls]?CLASSES[P.cls].n:'');",
+ "const want=CLASSES[P.cls].n+' · «'+P.cos.title+'»';","label.textContent=CLASSES[P.cls].n+'  ·  '+T16('Sv. ','Lv. ')+P.lvl;",
+ "name.append(el('small','',CLASSES[P.cls].n));",
+ '<div class="y18root"><b>${esc(YOL18.cn[cls])}</b>',"${YOL18.cn[c]}${c===P.cls?' ★':''}","</head>"
+ ].join('\n');
+ const legacy=fixture+'\n'+old,fresh=fixture+'\n'+deck;
+ for(const [source,version] of [[legacy,'folio1'],[fresh,'guverte1']]){
+  const patched=patchAscensionArt(source);
+  const helper=patched.match(/const ASCART631_CLASSES=new Set\([^\n]+\);\n[^\n]+\nfunction ascArt631Base\(cls\)\{[^\n]+\}/)?.[0];
+  assert.ok(helper);
+  const urls=runInNewContext(helper+"\n['sovalye','cadi','arbalet','dansci','avci','invalid'].map(ascArt631Base)");
+  assert.deepEqual(Array.from(urls),[
+   'assets/intro/class-sovalye.webp?v='+version,'assets/intro/class-cadi.webp?v='+version,
+   'assets/intro/class-arbalet.webp?v=folio2','assets/intro/class-dansci.webp?v=folio2','assets/intro/class-avci.webp?v=folio1',''
+  ]);
+  assert.equal(patched.split('data-slot-base="${ascArt631Base(m.cls)}"').length,2);
+ }
+ for(const bad of [fresh.replace(deck,'BAD_SLOT'),fresh+deck,fresh+old])assert.throws(()=>patchAscensionArt(bad),/Ascension portrait/);
+ console.log('Protected slot portrait: strict legacy/deck editions, class cache URL parity, missing/duplicate/mixed anchor rejection passed.');
+}
