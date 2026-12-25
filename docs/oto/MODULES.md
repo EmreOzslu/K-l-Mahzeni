@@ -968,3 +968,6 @@
 | `x/1097a_ag.js` | 1097a · İlişki ağı (öneri 38): kalenin yetişkinleri arasında dostluk, aşk, borç ve kin. Burada yalnız hesap var; kalede görünen yüzü 1097b, penceresi 1097c. | 10 |
 | `x/1097b_yer.js` | 1097b · İlişkiler kalede: evliler aynı eve taşınır ve akşamı birlikte geçirir, iflas eden çadırlara iner, dul kalan akşam anma yerinde durur. | 9 |
 | `x/1097c_pencere.js` | 1097c · "Kim kiminle" penceresi: ortada bir sakin, çevresinde oyuncunun bildiği bağları. Bilinmeyen bağ yazılmaz, yalnız sayısı sezdirilir. | 9 |
+| `x/1098a_dil.js` | 1098a · Taş Dili (öneri 45): çözülebilir ölü dil. Sözlük yoktur; oyun hiçbir kelimenin anlamını yazmaz, hiçbir tahmini de onaylamaz. | 7 |
+| `x/1098b_tas.js` | 1098b · Taş Dili zindanda. Anlam yalnız kullanımdan öğrenilir: | 27 |
+| `x/1098c_defter.js` | 1098c · Taş Defteri: görülen her söz, nerede görüldüğüyle durur. Kelimeye dokununca geçtiği bütün yerler yan yana gelir; anlamı oyuncu yazar. | 6 |
