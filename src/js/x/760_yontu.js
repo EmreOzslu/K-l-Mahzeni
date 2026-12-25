@@ -145,8 +145,9 @@ const YONTU760=(()=>{
    if(T.isk==='dort'&&!r.q12&&r.kind==='beast'&&typeof apply12==='function'){apply12(r,{t:null,antlers:false,tusks:false,long:false,mane:null,hi:false});if(r.q12)r.e12=e;}/* 545 ayna yavrusunu ham iskeletle kurar */
    if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=KADEME(e,t),B=T.iskelet(r,T);
    const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};if(T.isk!=='dort'&&!T.tul&&!T.vekilsiz)K.V=vekil(K);GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
+   if(K.kem){/* 1135: ağ dosyadan, mafsal yerleri ve çerçeveleri iskeletten */K.J=B.J;K.dn=B.dn;}
    r.body.traverse(o=>{if(o.isMesh&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
-   const M=malzeme(T.tul);if(T.kenar){M.k79={value:T.kenar.value.clone()};M.o79=T.oz||O0;}if(T.yumusak)M.d85={value:T.yumusak};sm=new THREE.SkinnedMesh(K.G,M);const bones=K.B.map(n=>B.N[n]),inv=K.B.map(n=>{const j=K.J[n],d=K.dn[n];V0.makeTranslation(j[0],j[1],j[2]);if(d)V0.multiply(d);return V0.clone().invert();});
+   const M=T.mal?T.mal():malzeme(T.tul);if(T.kenar){M.k79={value:T.kenar.value.clone()};M.o79=T.oz||O0;}if(T.yumusak)M.d85={value:T.yumusak};sm=new THREE.SkinnedMesh(K.G,M);const bones=K.B.map(n=>B.N[n]),inv=K.B.map(n=>{const j=K.J[n],d=K.dn[n];V0.makeTranslation(j[0],j[1],j[2]);if(d)V0.multiply(d);return V0.clone().invert();});
    sm.userData.p760=1;sm.userData.ol=1;sm.name='yontu760';sm.castShadow=!!(typeof HIGH!=='undefined'&&HIGH)&&!T.tul;sm.receiveShadow=false;if(T.tul)sm.renderOrder=2;
    if(K.V&&!e.boss)for(const n in K.V){const v=new THREE.Mesh(K.V[n],M);v.layers.set(31);v.userData.noOl=1;v.name='vekil760';v.frustumCulled=false;v.castShadow=false;B.N[n].add(v);eski.push([v,false]);}
    r.root.add(sm);r.root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(bones,inv),V1);sm.updateMatrixWorld(true);
