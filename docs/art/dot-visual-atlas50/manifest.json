@@ -1,0 +1,1193 @@
+{
+  "count": 50,
+  "total_bytes": 28117988,
+  "source_commit": "15db748bcccbc177ee25ef47961849914737334c",
+  "images": [
+    {
+      "id": 1,
+      "title": "24 Ustanın portre atlası",
+      "path": "images/01-yirmi-dort-usta.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 478216,
+      "sha256": "0f3a037a8fbc15bcd0084ad4fcb2fbb8cbc0a6b817bb660ca4f1962d88d1491d",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "NPC",
+        "PORTRE"
+      ],
+      "priority": "A",
+      "intended_use": "Usta talim kartı ve defter portresi",
+      "source_paths": [
+        "src/js/x/usta1134/1134a_defter.js",
+        "src/js/x/usta1134/1134d_yer.js"
+      ],
+      "preparation": "6×4 kırp; 24 kanon ID, 256×256 WebP; tam paftayı açılışta yükleme",
+      "acceptance": "Satır sırasını README ile karşılaştır; model silueti ve diyalog değişmez."
+    },
+    {
+      "id": 2,
+      "title": "Kansız İniş: altı düşman ailesi",
+      "path": "images/02-kansiz-alti-aile.webp",
+      "width": 1230,
+      "height": 1278,
+      "bytes": 603568,
+      "sha256": "2a838e6a568e41ac15cc935161c53e8506deb13b5112e6b8f8dada0c630c4117",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "BESTİYER",
+        "KART"
+      ],
+      "priority": "A",
+      "intended_use": "Kansız İniş ahit ve takas ekranı",
+      "source_paths": [
+        "src/js/x/kansiz1133/1133a_ahit.js",
+        "src/js/x/kansiz1133/1133c_yer.js"
+      ],
+      "preparation": "3×2 kırp; les, kemik, tas, hayal, cuppe, hayvan; 256×384 kart",
+      "acceptance": "MAL takas döngüsü/ahit/party davranışı değişmez."
+    },
+    {
+      "id": 3,
+      "title": "Mitik ve ilahi eşya inceleme çizimleri",
+      "path": "images/03-mitik-ilahi-esya.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 435290,
+      "sha256": "3c1397ffc36999f5f644e311e768da27f2de071292e35c870f298922a81b84d2",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "EŞYA",
+        "İNCELEME"
+      ],
+      "priority": "A",
+      "intended_use": "Mitik/ilahi ayrıntı kartı ve koleksiyon",
+      "source_paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/x/548_esya_portre.js",
+        "src/js/cekirdek/01d_gorsel744.js"
+      ],
+      "preparation": "3×2 kırp; gerçek item ID doğrula, 320–512px büyük görünüm; 64–96px ikon ayrı",
+      "acceptance": "Eşya gerçek GLB ile eşleşmeden mevcut ikonu değiştirme; nadirlik aura rengi korunur."
+    },
+    {
+      "id": 4,
+      "title": "Beş diyarın atmosfer panoramaları",
+      "path": "images/04-diyar-panoramalari.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 634012,
+      "sha256": "9ca7518470e0cdf3439847846cab64dadb4b41d04869531eb3ecd58887950e93",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "DİYAR",
+        "PANORAMA"
+      ],
+      "priority": "A",
+      "intended_use": "Diyar seçimi, atlas ve yükleme alternatifleri",
+      "source_paths": [
+        "src/js/oynanis/02b_data.js",
+        "src/js/x/514_mahzen_atlasi.js",
+        "src/js/x/755_yukleme_metni.js"
+      ],
+      "preparation": "5 yatay şerit; 960× genişlik, mobil 640 türev; yalnız gerektiğinde yükle",
+      "acceptance": "ACTS sırası ve renkleri eşleştir, yeni coğrafya/kat üretme."
+    },
+    {
+      "id": 5,
+      "title": "Brorest NPC portreleri",
+      "path": "images/05-brorest-npc-portreleri.webp",
+      "width": 1219,
+      "height": 1290,
+      "bytes": 525650,
+      "sha256": "02d8fe1be17674920b91b5a753de6d15d41ce17a10115ff3ccb924922660232c",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "NPC",
+        "PORTRE"
+      ],
+      "priority": "A",
+      "intended_use": "Brorest konuşma kartı, lonca/kişiler defteri",
+      "source_paths": [
+        "src/js/x/halk1090/1090b_kadro.js",
+        "src/js/x/233_npc_diyalog.js",
+        "src/js/x/kart1096/1096b_portre.js"
+      ],
+      "preparation": "4×3 kırp; 12 portre. Her kimliği gerçek KADRO kaydıyla görsel doğrula; 256px",
+      "acceptance": "Portre yüzü/mesleği kanon değilse konsept olarak kalır; NPC 3B modeli değiştirme."
+    },
+    {
+      "id": 6,
+      "title": "Patron karşılaşma illüstrasyonları",
+      "path": "images/06-patron-karsilasma-hikayeleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 624506,
+      "sha256": "943a5f993f2e62bcea041b9135fe0a1b54614fe2e0603377cd5e2c7c9e543a9b",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "PATRON",
+        "HİKÂYE"
+      ],
+      "priority": "A",
+      "intended_use": "Patron defteri, karşılaşma öncesi illüstrasyon",
+      "source_paths": [
+        "src/js/oynanis/02b_data.js",
+        "src/js/x/763_portre_patron.js",
+        "src/js/x/1025_patron_sahnesi.js",
+        "ops/cloudflare/account/bestiary-portfolio.mjs"
+      ],
+      "preparation": "5 ayrı kompozisyon kırp; king/nun/kok/smith/bishop eşleştir; 768px",
+      "acceptance": "Boss silüeti ve 3B model birebir değil; gerçek modeli koru, görseli anlatı olarak kullan."
+    },
+    {
+      "id": 7,
+      "title": "Antik Ostrel dünya haritası",
+      "path": "images/07-antik-dunya-haritasi.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 925128,
+      "sha256": "36554a1704ba0897ab5ccca0f1e60993e846a945bd85679e9131723e09aea2a4",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "ATLAS",
+        "HARİTA"
+      ],
+      "priority": "B",
+      "intended_use": "Wiki atlası ve Haritacı lore paneli",
+      "source_paths": [
+        "src/js/x/514_mahzen_atlasi.js",
+        "src/js/x/854_kartografya.js",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "Harita/medalyonları ayrı kırp; 1024px sanat görseli",
+      "acceptance": "Tasarım coğrafyası navigasyon gerçeği değildir; oyuncu konumu/keşif üretme."
+    },
+    {
+      "id": 8,
+      "title": "Bestiyer yaratık portreleri",
+      "path": "images/08-bestiyer-portreleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 664678,
+      "sha256": "05128cb267da075fa94d969b77b4c7c6825e2b045a47e49b7a119511b4dc9b49",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "BESTİYER",
+        "MODEL"
+      ],
+      "priority": "A",
+      "intended_use": "Bestiyer konsept ve modelleme referansı",
+      "source_paths": [
+        "src/js/x/761_portre_yaratik.js",
+        "src/js/x/762_portre_hayvan.js",
+        "ops/cloudflare/account/bestiary-portfolio.mjs"
+      ],
+      "preparation": "6 canavar: gravedog,crawler,knight,drowned,treant,golem; gerçek referans render ile yan yana koy",
+      "acceptance": "Külsoy aktif 1135'e dokunma; konseptler gerçek model yerine geçmez."
+    },
+    {
+      "id": 9,
+      "title": "Şövalye ve Cadı zırh koleksiyonu",
+      "path": "images/09-sinif-zirh-koleksiyonu.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 507578,
+      "sha256": "f8fbd9142dbba4c1332bec10ff1abf50fb396456077d4951e2a9b0f10773995d",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "ZIRH",
+        "MODEL"
+      ],
+      "priority": "A",
+      "intended_use": "Demirci koleksiyonu, kuşanma inceleme görseli",
+      "source_paths": [
+        "src/js/x/529_ekipman_koleksiyonu.js",
+        "src/js/x/531_koleksiyon_kusan.js",
+        "src/js/x/548_esya_portre.js"
+      ],
+      "preparation": "3 Şövalye +3 Cadı kırp; Blender için ön/yan/arka teknik model ayrı; 512px kart",
+      "acceptance": "Mevcut GLB, rig, iki elli kılıç grip ve sınıf kilitleri korunur."
+    },
+    {
+      "id": 10,
+      "title": "Görev başlangıç ve sonuç sahneleri",
+      "path": "images/10-gorev-baslangic-sonuc.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 530408,
+      "sha256": "78e35f2c4b7dcf47f4f9a89a3a4040a48242ebd2ded0d1ea65facef6db278a35",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "GÖREV",
+        "HİKÂYE"
+      ],
+      "priority": "B",
+      "intended_use": "Görev başlangıç ve sonuç kartları",
+      "source_paths": [
+        "src/js/x/96_rehber.js",
+        "src/js/x/sondaj1136/1136c_bolum.js",
+        "src/js/x/61_defter.js"
+      ],
+      "preparation": "2×4 kırp; eşleşen gerçekten mevcut görev olayına bağla; 640–768px",
+      "acceptance": "Spoiler ve uydurma görevlerden kaçın; hakiki olay tetikleyicisi dışında açma."
+    },
+    {
+      "id": 11,
+      "title": "Silah envanter ikonları",
+      "path": "images/11-silah-ikonlari.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 198272,
+      "sha256": "756d183b921973f8c7ae46a811d3b8e752ea54084f1465eda4ddefc5296d3e56",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "SİLAH"
+      ],
+      "priority": "A",
+      "intended_use": "Çanta/tezgâh silah ikonları",
+      "source_paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/x/541_esya_ikonlari.js",
+        "src/js/arayuz/09c_icons.js"
+      ],
+      "preparation": "4×4 hücre; gerçek taban silah kimliğine eşleştir; 96 veya 128px, tek atlas/UV",
+      "acceptance": "Mevcut ikon çözümleyicisi tek otorite; 4 ekran aynı eşya resmi."
+    },
+    {
+      "id": 12,
+      "title": "Yüzük, kolye ve tılsımlar",
+      "path": "images/12-mucevherler.webp",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 352054,
+      "sha256": "993dfd0998cb18bb05bcb5d5e430a2245d6fd4cef6d6a320ae751ffd16705af4",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "TAKI"
+      ],
+      "priority": "A",
+      "intended_use": "Yüzük kolye tılsım çanta karşılaştırma",
+      "source_paths": [
+        "src/js/x/744_gorsel_ikon.js",
+        "src/js/oynanis/05_items.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "3×4 hücre; 96px, kategorileri doğrula; yüzük/kolye ayrı",
+      "acceptance": "İsim, stat, kalite ve satış fiyatı aynı; yanlış takı kategorisi yok."
+    },
+    {
+      "id": 13,
+      "title": "Para, cevher ve üretim malzemeleri",
+      "path": "images/13-malzeme-ikonlari.webp",
+      "width": 1247,
+      "height": 1261,
+      "bytes": 518428,
+      "sha256": "f4b7064f0568e13ded009bfd4fd61fcd2655263ee0bc80f94814bf0235ee1566",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "MALZEME"
+      ],
+      "priority": "A",
+      "intended_use": "Cevher, para ve zanaat envanteri",
+      "source_paths": [
+        "src/js/oynanis/05_items.js",
+        "src/js/oynanis/54_craft.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "4×4 atlas; 64–96px; her gerçek malzeme anahtarıyla eşleştir",
+      "acceptance": "Para/loot/mat sayılarına dokunma."
+    },
+    {
+      "id": 14,
+      "title": "Beceri ağacı sembolleri",
+      "path": "images/14-beceri-agaci-sembolleri.webp",
+      "width": 1263,
+      "height": 1246,
+      "bytes": 703666,
+      "sha256": "c3b2e2cc1ef9637140320165139c6253602e1c9c320e3df481062c8ae5a5c4c1",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "BECERİ"
+      ],
+      "priority": "A",
+      "intended_use": "Beceri ağacı ve beceri kartı",
+      "source_paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/arayuz/09c_icons.js",
+        "src/js/oynanis/07b_skills.js"
+      ],
+      "preparation": "4×4 64–96px; mevcut skill ID/TREE node eşleştirme, semboller küçük ekranda okunmalı",
+      "acceptance": "Sınıf, kilit, puan ve tooltip değişmez."
+    },
+    {
+      "id": 15,
+      "title": "Pasif yetenek gravürleri",
+      "path": "images/15-pasif-gravurler.webp",
+      "width": 1261,
+      "height": 1247,
+      "bytes": 848834,
+      "sha256": "d09af1401d998cf83b0e48be8172e52ecfbe823551b6f0c8df020d68b66cb71b",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "PASİF"
+      ],
+      "priority": "A",
+      "intended_use": "Gelişim ağacı pasif düğümleri",
+      "source_paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/oynanis/02b_data.js"
+      ],
+      "preparation": "4×4 64px; TREE anahtarlarıyla eşleştir, düğüm boyutu aynı",
+      "acceptance": "Pasif puanları/bağlantıları, kilitleri ve hover aynı."
+    },
+    {
+      "id": 16,
+      "title": "Element büyü kitabı",
+      "path": "images/16-buyu-kitabi.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 815150,
+      "sha256": "cd21dc0f12166f51e2f552523fb2731bc0f05263d301fe6348c049c2edb9ff13",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "KİTAP",
+        "BÜYÜ"
+      ],
+      "priority": "B",
+      "intended_use": "Beceri detay folyosu ve wiki lore",
+      "source_paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/oynanis/07b_skills.js"
+      ],
+      "preparation": "5 yaprak ayrı 480–640px, element eşleştir; yalnız ayrıntı ekranında",
+      "acceptance": "Büyü formula ve tooltip gerçek değerini kullan."
+    },
+    {
+      "id": 17,
+      "title": "Eşya ek özellik mikro ikonları",
+      "path": "images/17-esya-affix-mikro.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 535968,
+      "sha256": "fc2c6913596bce85d230f2400c10eda3bff473dcefec320f175f997cd388c3f2",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "AFFİX"
+      ],
+      "priority": "A",
+      "intended_use": "Eşya ek özellikleri, karşılaştırma küçük ikonları",
+      "source_paths": [
+        "src/js/oynanis/05_items.js",
+        "src/js/oynanis/54_craft.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "5×5 48–64px; gerçek affix key listesiyle eşleştir, erişilebilir açıklama",
+      "acceptance": "Hasar, hesap, fiyat, ağırlık hiçbirini değiştirme."
+    },
+    {
+      "id": 18,
+      "title": "Durum etkisi sembolleri",
+      "path": "images/18-durum-etkileri.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 417610,
+      "sha256": "ba84931ce60905989bd58a20755ddacc9c056bb39c37607bf3341d8dc8d391f3",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "İKON",
+        "DURUM"
+      ],
+      "priority": "A",
+      "intended_use": "Durum etkisi HUD ve tooltip",
+      "source_paths": [
+        "src/js/x/268_durum_silueti.js",
+        "src/js/oynanis/07_combat.js",
+        "src/js/arayuz/09b_hud.js"
+      ],
+      "preparation": "4×3 64px; gerçek effect enum; renk dışında biçim ayrımı",
+      "acceptance": "Aktif durum için göster, saldırı elementiyle karıştırma; süre/etki aynı."
+    },
+    {
+      "id": 19,
+      "title": "Ağıl: yumurta ve evcil hayvanlar",
+      "path": "images/19-agil-yumurta-evciller.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 730222,
+      "sha256": "fe70fb1edfae4a1167cfa28c667d646129bef5a30bc72e24af9764fe1e060ecc",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "AĞIL",
+        "KOLEKSİYON"
+      ],
+      "priority": "B",
+      "intended_use": "Ağıl hayvan kartları ve yumurta kataloğu",
+      "source_paths": [
+        "src/js/x/agil1132/1132a_gen.js",
+        "src/js/x/agil1132/1132d_pencere.js"
+      ],
+      "preparation": "6 çift kırp, mevcut türleri doğrula; 256×384 kart; yeni tür ekleme",
+      "acceptance": "Gen/üreme/ölüm/slot davranışı aynı, öneri türleri ayrı."
+    },
+    {
+      "id": 20,
+      "title": "Zanaatkâr tarif eskizleri",
+      "path": "images/20-zanaat-tarifleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 644872,
+      "sha256": "6d1a0f2a6d12e12ba1a4169f94307b83345aab71c0e3076f5d081f263335efd2",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "ZANAAT",
+        "REHBER"
+      ],
+      "priority": "B",
+      "intended_use": "Demirci ve üretim tarif açıklaması",
+      "source_paths": [
+        "src/js/oynanis/54_craft.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "6 sahne kırp, 480px; gerçek tarif varsa ilişkilendir",
+      "acceptance": "Tarif gereksinimi ve ödeme aynı, dekoratif açıklama."
+    },
+    {
+      "id": 21,
+      "title": "Ostrel tarihi kronikleri",
+      "path": "images/21-ostrel-kronikleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 745182,
+      "sha256": "aaf9345fd4e9ac002a4ccea81455c0168796d208708c58287ec1d5b7718910c7",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "LORE",
+        "KRONİK"
+      ],
+      "priority": "B",
+      "intended_use": "Ostrel wiki tarih bölümü ve artbook",
+      "source_paths": [
+        "src/js/x/453_ostrel_kronigi.js",
+        "src/js/x/514_mahzen_atlasi.js"
+      ],
+      "preparation": "4 görsel, 640–768px; doğrulanmış kanonla eşleştir",
+      "acceptance": "İlk bölüm spoiler yok; yeni tarihî olay uydurma."
+    },
+    {
+      "id": 22,
+      "title": "Eski hükümdar portreleri",
+      "path": "images/22-eski-hukumdarlar.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 451792,
+      "sha256": "d6fbb574557e72e0b6dfa76b879bbb91beede1ca976bd9f45e5ce91117067932",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "LORE",
+        "PORTRE"
+      ],
+      "priority": "C",
+      "intended_use": "Eski hükümdar arşivi/kanon doğrulaması sonrası",
+      "source_paths": [
+        "src/js/x/453_ostrel_kronigi.js",
+        "src/js/x/514_mahzen_atlasi.js"
+      ],
+      "preparation": "6 adsız portre, 256–384px; yazar gerçek ad eşleştirmelidir",
+      "acceptance": "Gerçek lore onayı olmadan hükümdar adı veya tarih atama."
+    },
+    {
+      "id": 23,
+      "title": "Soy ve tarikat armaları",
+      "path": "images/23-soy-tarikat-armalari.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 491578,
+      "sha256": "5bb812d49d1bd0d7368ead97af85d08283daa3470378bb80bf41bcb2ba3d3cfc",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "ARMA",
+        "LORE"
+      ],
+      "priority": "B",
+      "intended_use": "Soy ve lonca kartları, törensel bezemeler",
+      "source_paths": [
+        "src/js/x/soy1130",
+        "src/js/x/1090_evrak.js",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "4×3 128px armalı ikon; gerçek soy/tarikat eşleşmesi",
+      "acceptance": "Aktif Külsoy 1135 ile çakışma; kanon armaları değiştirme."
+    },
+    {
+      "id": 24,
+      "title": "Kayıp mektuplar ve günlükler",
+      "path": "images/24-mektup-gunluk-cizimleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 687552,
+      "sha256": "9efa9c716afd88f071351be24fdc9163571171a472b010a333c106afdb35629e",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "BELGE",
+        "HİKÂYE"
+      ],
+      "priority": "B",
+      "intended_use": "Lonca evrakı ve hatıra sayfaları",
+      "source_paths": [
+        "src/js/x/1090_evrak.js",
+        "src/js/x/hafiza1095",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "4 sayfa; 768px; dinamik yazı ayrı DOM, yapay okunaksız metin ekleme",
+      "acceptance": "Yerel dil, mühür, spoiler kuralları korunur."
+    },
+    {
+      "id": 25,
+      "title": "Gizli oda ve keşif eskizleri",
+      "path": "images/25-gizli-oda-eskizleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 747074,
+      "sha256": "c1dd27e5fa001ffe000069200b2258370e9bd4ccb9da02eafb8a8e62b4165219",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "KEŞİF",
+        "ESKİZ"
+      ],
+      "priority": "B",
+      "intended_use": "Keşif defteri ve haritacı bulguları",
+      "source_paths": [
+        "src/js/x/kesif950",
+        "src/js/x/854_kartografya.js"
+      ],
+      "preparation": "6 kesit, 512px; yalnız gerçekten keşfedilmiş mekânla eşleştir",
+      "acceptance": "Yeni oda oluşturma ve gizli oda spoilerı verme."
+    },
+    {
+      "id": 26,
+      "title": "Haftalık rekabet madalyonları",
+      "path": "images/26-haftalik-madalyonlar.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 631390,
+      "sha256": "28311472fa8455d5109c95fabe706163f8d45b00838becd6aa390c12256ba842",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "REKABET",
+        "MADALYA"
+      ],
+      "priority": "A",
+      "intended_use": "Haftalık rekabet ödül kartı",
+      "source_paths": [
+        "src/js/x/732_haftalik_yasa.js",
+        "src/js/x/61_defter.js"
+      ],
+      "preparation": "4×3 ayrı 96–128px madalyon; gerçek başarı kuralı ile eşleştir",
+      "acceptance": "Puan, ödül, deneme sınırı ve sıralama aynı."
+    },
+    {
+      "id": 27,
+      "title": "Oyuncu seçimlerinin sonuçları",
+      "path": "images/27-oyuncu-secim-sonuclari.webp",
+      "width": 1247,
+      "height": 1261,
+      "bytes": 443188,
+      "sha256": "b127000fda1e77f6a9b66785e0df87deaa62487e319a106ac0d5c5e5fedcf495",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "SEÇİM",
+        "HİKÂYE"
+      ],
+      "priority": "B",
+      "intended_use": "Sondaj ve gerçek son seçim sonuç illüstrasyonları",
+      "source_paths": [
+        "src/js/x/sondaj1136/1136c_bolum.js",
+        "src/js/x/son1140/1140a_defter.js",
+        "src/js/x/son1140/1140b_songun.js"
+      ],
+      "preparation": "3 çift 512–640px, gerçek seçime göre göster",
+      "acceptance": "Sonuç kayıtlarını ve dört son akışını değiştirme; spoiler yok."
+    },
+    {
+      "id": 28,
+      "title": "Kül Kuyusu kronolojisi",
+      "path": "images/28-kul-kuyusu-kronolojisi.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 570592,
+      "sha256": "4b718724496e675c3dfe3965e991d105c54a1ffe72d1b34a86f310ea835b9852",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "KUYU",
+        "KRONOLOJİ"
+      ],
+      "priority": "B",
+      "intended_use": "Kuyunun tarihi, Hollis Sondaj defteri",
+      "source_paths": [
+        "src/js/x/sondaj1136/1136a_defter.js",
+        "src/js/x/kale961/961_kuyu_basi.js",
+        "src/js/x/453_ostrel_kronigi.js"
+      ],
+      "preparation": "4 aynı bakış sahnesi, 768px; kanon dönemi ve kuyu tasarımına göre",
+      "acceptance": "Sekiz payanda ve taş halka korunur; mevcut 3B kuyuyu değiştirme."
+    },
+    {
+      "id": 29,
+      "title": "Kayıp kalıntı koleksiyonu",
+      "path": "images/29-kayip-kalinti-koleksiyonu.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 554634,
+      "sha256": "ff36fb55a81dfdf670193c31a8f5a8e4695d8947baf594637cfa107ee9a3a41f",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "KOLEKSİYON",
+        "KALINTI"
+      ],
+      "priority": "B",
+      "intended_use": "Kayıp eşya ve artbook arşivi",
+      "source_paths": [
+        "src/js/x/1090_evrak.js",
+        "src/js/x/514_mahzen_atlasi.js",
+        "src/js/x/600_kadim_ganimet.js"
+      ],
+      "preparation": "4×3 128px; isim ve item key gerçekse kullan",
+      "acceptance": "Yeni drop veya koleksiyon mekaniği ekleme, loot dengesine dokunma."
+    },
+    {
+      "id": 30,
+      "title": "Sınıfa özel hatıra gravürleri",
+      "path": "images/30-sinif-hatira-gravurleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 738490,
+      "sha256": "be84a20ec727c3b746bb2ba749460684b9e4e3d1b2dfba33e0b55b2c3fe272e6",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "BAŞARI",
+        "GRAVÜR"
+      ],
+      "priority": "B",
+      "intended_use": "Sınıfa özel sefer sona erme hatırası",
+      "source_paths": [
+        "src/js/x/son1140/1140a_defter.js",
+        "src/js/x/son1140/1140b_songun.js",
+        "src/js/x/61_defter.js"
+      ],
+      "preparation": "2 ayrı tam portre 640px; metin ayrı DOM",
+      "acceptance": "Son ekran ve kayıt mühürleme değişmez."
+    },
+    {
+      "id": 31,
+      "title": "Taş duvar doku paftası",
+      "path": "images/31-tas-duvar-dokulari.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 728336,
+      "sha256": "05a9fbe9ed92932971ddc5888cc7a5572f4a24afe065feadb5c93e63da56cc48",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "PBR",
+        "DUVAR"
+      ],
+      "priority": "A",
+      "intended_use": "Diyar duvar materyali referansı",
+      "source_paths": [
+        "src/js/dunya/30_tex.js",
+        "src/js/dunya/99zzz_tex13.js",
+        "src/js/dunya/22_assets.js"
+      ],
+      "preparation": "3×2 kırp, gerçek seamless/padding ve albedo-normal-roughness üret; 512px tile",
+      "acceptance": "Tüm 6 tile'ı yükleme; diyar başına gereken, aynı ışık/draw ve mip testi."
+    },
+    {
+      "id": 32,
+      "title": "Mahzen zemin mozaikleri",
+      "path": "images/32-zemin-mozaikleri.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 743864,
+      "sha256": "d346a3cd73489f92275f751067b0bf26d85f9188016478b11c64a5b5eacde0a5",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "PBR",
+        "ZEMİN"
+      ],
+      "priority": "A",
+      "intended_use": "Diyar zemin kaplaması ve mozaik",
+      "source_paths": [
+        "src/js/dunya/30_tex.js",
+        "src/js/dunya/99zzz_tex13.js",
+        "src/js/dunya/24_layouts.js"
+      ],
+      "preparation": "3×2 crop, orthogonal albedo ve seam test, 512px tile",
+      "acceptance": "Yürüme/collision/pathfinding ve tehlike okunurluğu değişmez."
+    },
+    {
+      "id": 33,
+      "title": "Metal yüzey dokuları",
+      "path": "images/33-metal-yuzeyleri.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 785600,
+      "sha256": "5c4037cfc2e5b2146b686c101fd9d3fba17908174781cb5ecfc64a4b88ecbfdf",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "PBR",
+        "METAL"
+      ],
+      "priority": "B",
+      "intended_use": "Zırh ve prop için metal materyal swatch",
+      "source_paths": [
+        "src/js/dunya/99zzz_tex12.js",
+        "src/js/gorsel/04c_glb.js",
+        "src/js/x/1117_doku_butce.js"
+      ],
+      "preparation": "4×3 crop; 256–512px atlas; linear metalness/roughness ayrı, normal map gerek",
+      "acceptance": "Doku bileşenlerini paylaş, mip/aniso bütçesi ve GLB görünümü A/B."
+    },
+    {
+      "id": 34,
+      "title": "Pelerin, deri ve kumaş dokuları",
+      "path": "images/34-kumas-deri-dokulari.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 756714,
+      "sha256": "5ad824415ba71c439253487a845d85c55e7236011c94629f798bcc02be172fd8",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "PBR",
+        "KUMAŞ"
+      ],
+      "priority": "B",
+      "intended_use": "Pelerin ve terzi materyal referansı",
+      "source_paths": [
+        "src/js/x/538_alt_takim_dokular.js",
+        "src/js/x/halk1090/1090a_terzi.js",
+        "src/js/x/1117_doku_butce.js"
+      ],
+      "preparation": "4×3 albedo tile, 256–512px; normal/roughness kalibre, düzgün UV",
+      "acceptance": "Fold/shadow baked görüntüler doğrudan texture olmaz; rig/fizik aynı."
+    },
+    {
+      "id": 35,
+      "title": "Gotik vitray tasarımları",
+      "path": "images/35-gotik-vitray.webp",
+      "width": 1199,
+      "height": 1312,
+      "bytes": 588130,
+      "sha256": "d7fae9ce345c0fad17f6f6e66de7090d9dadcdc96b281e997cdb92705530ea5b",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "DEKOR",
+        "VİTRAY"
+      ],
+      "priority": "A",
+      "intended_use": "Katedral ve kale vitrayı, ışık maskesi",
+      "source_paths": [
+        "src/js/x/kale961/964_vitray_gunlugu.js",
+        "src/js/dunya/99f_light10.js"
+      ],
+      "preparation": "6 pencere crop, 256–512px; opacity/emissive ayrı; tek material atlas",
+      "acceptance": "Aktif ajan kilidini kontrol et; yeni ışık ekleme, sabit ışık ve GL test."
+    },
+    {
+      "id": 36,
+      "title": "Heykel ve anıt rölyefleri",
+      "path": "images/36-heykel-rolef.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 675310,
+      "sha256": "2893046e2fe7bb92b21fa23e9d84ac8cfef72b20656de45ed25d37bd1a734ade",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "PBR",
+        "RÖLYEF"
+      ],
+      "priority": "B",
+      "intended_use": "Heykel ve kutsal anıt sculpt referansı",
+      "source_paths": [
+        "src/js/dunya/41_props.js",
+        "src/js/dunya/22_assets.js"
+      ],
+      "preparation": "6 relief crop, gerçek bake normal/height; 256–512px",
+      "acceptance": "Kolay LOD ve geometri bütçesi, boyut/collider aynı."
+    },
+    {
+      "id": 37,
+      "title": "Kül, nem, yosun ve is maskeleri",
+      "path": "images/37-decal-kul-nem-yosun.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 369540,
+      "sha256": "efe6e1d0376a0ef6de791be57bcfcfb31bd2679850c26120ecf4606b9b8e22be",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "DECAL",
+        "MASKE"
+      ],
+      "priority": "A",
+      "intended_use": "Kül, is ve nem çevre decal atlası",
+      "source_paths": [
+        "src/js/veri/03b_vfxtex.js",
+        "src/js/gorsel/99zzz_fx13.js",
+        "src/js/dunya/41_props.js"
+      ],
+      "preparation": "4×4 alpha/luma extraction; 512–1024px atlas, padding/mips/threshold",
+      "acceptance": "Siyah alanda halo ve kenar bleed olmasın; ek draw sayısı bütçeli."
+    },
+    {
+      "id": 38,
+      "title": "Kapı, kemer ve mühür oymaları",
+      "path": "images/38-kapi-kemer-muhur.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 696582,
+      "sha256": "0c3c317a380b42054ba64d8109c01a67b4bbc36e63cdd8496475b485f3d0d243",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "DEKOR",
+        "GEÇİT"
+      ],
+      "priority": "B",
+      "intended_use": "Kapı, kemer ve mühür taşı model referansı",
+      "source_paths": [
+        "src/js/dunya/41_props.js",
+        "src/js/dunya/24_layouts.js",
+        "src/js/dunya/22_assets.js"
+      ],
+      "preparation": "6 ortho panel, parçalı UV/texture atlas; Blender blockout ve LOD",
+      "acceptance": "Kapı açıklığı, hitbox ve navigasyon değişmez; shader sayısı artmaz."
+    },
+    {
+      "id": 39,
+      "title": "Kasaba tabela ve flamaları",
+      "path": "images/39-kasaba-tabela-flama.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 450660,
+      "sha256": "f22369445cb584429aaee834a4f9df1e7ce1a385540d6654854ca5dfc1848866",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "DEKOR",
+        "TABELA"
+      ],
+      "priority": "B",
+      "intended_use": "Kale dükkânı ve lonca tabelaları",
+      "source_paths": [
+        "src/js/x/halk1090/1090d_esnaf.js",
+        "src/js/dunya/98_town10.js"
+      ],
+      "preparation": "4×3 128–256px atlas, kavram odaklı; yazı ayrı yerel dilde",
+      "acceptance": "Esnaf etkileşim alanı aynı; yeni mesh/texture gereksiz değil."
+    },
+    {
+      "id": 40,
+      "title": "Sunak, mezar ve tabut bezemeleri",
+      "path": "images/40-sunak-mezar-tabut-bezeme.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 448948,
+      "sha256": "34d57c2e0febd0a420f19bba1e391c14199f5c5fcd4bfcdf52e7258a66b4b657",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "DEKOR",
+        "BEZEME"
+      ],
+      "priority": "B",
+      "intended_use": "Sunak, tabut, mezar props model rehberi",
+      "source_paths": [
+        "src/js/dunya/41_props.js",
+        "src/js/x/910_rituel.js"
+      ],
+      "preparation": "6 obje referansı, bake/LOD, 256px ayrı kaplama",
+      "acceptance": "Collision ve görev tetikleyicisi, nav ve gölgeler aynı."
+    },
+    {
+      "id": 41,
+      "title": "Element VFX sprite atlası",
+      "path": "images/41-element-vfx-sprite-atlasi.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 205206,
+      "sha256": "fe9f3107ff6a8e31910a4f84ba592f8c6691153459fc34421a3088db64df9c8a",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "VFX",
+        "SPRITE"
+      ],
+      "priority": "A",
+      "intended_use": "Element parçacık animasyonları",
+      "source_paths": [
+        "src/js/veri/03b_vfxtex.js",
+        "src/js/gorsel/07e_vfx.js",
+        "src/js/gorsel/99zzz_fx13.js"
+      ],
+      "preparation": "4×4 satır başına animasyon; 512–1024px additive atlas, premultiply ve gutter; tek texture",
+      "acceptance": "Eski efekt bağları ve vuruş zamanı aynı; GL0/JS0, şeffaf draw/mip bütçesi."
+    },
+    {
+      "id": 42,
+      "title": "Mitik ve ilahi aura maskeleri",
+      "path": "images/42-mitik-ilahi-aura-maskeleri.webp",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 254926,
+      "sha256": "0ef3378bc05761ce2322a6007c8f3b9e83d05fb5198aa302a6a859b5f9d2d8d7",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "VFX",
+        "AURA"
+      ],
+      "priority": "A",
+      "intended_use": "Mitik ve ilahi aura animasyon kaynakları",
+      "source_paths": [
+        "src/js/gorsel/07e_vfx.js",
+        "src/js/x/273_esya_imzasi.js",
+        "src/js/x/744_gorsel_ikon.js"
+      ],
+      "preparation": "3×4 atlas: 6 mitik, 6 ilahi; siyahı maskele, 128–256px hücre; tek emitter",
+      "acceptance": "Mitik yeşilimsi, ilahi beyaz/kırmızı uç; auralar sadece doğru rarity ve kalite katmanı."
+    },
+    {
+      "id": 43,
+      "title": "Patron tehlike işaretleri",
+      "path": "images/43-boss-tehlike-isaretleri.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 498168,
+      "sha256": "81f21493399262688a3abe073530437accc8df6f0f9003b97f277ec88ba19737",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "VFX",
+        "TEHLİKE"
+      ],
+      "priority": "A",
+      "intended_use": "Patron saldırı şekillerinin sanat referansı",
+      "source_paths": [
+        "src/js/x/217_tehlike_isareti.js",
+        "src/js/oynanis/07_combat.js",
+        "src/js/oynanis/57_bossroom.js"
+      ],
+      "preparation": "4×3 örnekler zeminli: yeniden temiz alfa/grafik maskesi hazırla; şekil+renk ayrı okunur",
+      "acceptance": "Gerçek tehlike hitbox/timer sınırı, ağ verisi birebir; direkt görseli taban kaplama yapma."
+    },
+    {
+      "id": 44,
+      "title": "Darbe ve kıvılcım parçacıkları",
+      "path": "images/44-darbe-kivilcim-atlasi.webp",
+      "width": 1263,
+      "height": 1246,
+      "bytes": 260850,
+      "sha256": "01d93e3c478511c60688021ca3162c1957f942787f9f842e9962d2e3aa171e4b",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "VFX",
+        "DARBE"
+      ],
+      "priority": "A",
+      "intended_use": "Darbe ve metal kıvılcım sprite atlası",
+      "source_paths": [
+        "src/js/veri/03b_vfxtex.js",
+        "src/js/gorsel/07e_vfx.js",
+        "src/js/gorsel/99zzz_fx13.js"
+      ],
+      "preparation": "4×4 atlas additive; 128px hücre, 512px–1024px atlas; eski emitter'ı yeniden kullan",
+      "acceptance": "Hit-stop ve hasar senkronu, parçacık sayısı ve draw çağrıları artmaz."
+    },
+    {
+      "id": 45,
+      "title": "Sezon ana sanat görselleri",
+      "path": "images/45-sezon-ana-gorselleri.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 467940,
+      "sha256": "ac80922685994fafa22893c1401fb975a4622b22dc131472466ca96a70166551",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "SEZON",
+        "KEYART"
+      ],
+      "priority": "A",
+      "intended_use": "Sezon seçim ve banner görseli",
+      "source_paths": [
+        "src/js/veri/49z_s1img.js",
+        "src/js/arayuz/73_front.js",
+        "assets/season"
+      ],
+      "preparation": "3 panoyu ayır; mevcut Sezon 1 ilk, diğerleri konsept; 1280/768px WebP",
+      "acceptance": "Mevcut logo/cinzel ve sezon kilitleri korunur, her açılışta üçü de yüklenmez."
+    },
+    {
+      "id": 46,
+      "title": "Ana menü diyar fonları",
+      "path": "images/46-ana-menu-fonlari.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 453544,
+      "sha256": "825fbab8cf27a9a1c21804ecccf50c7d8e03d98f8c5fa7d4f7dc56bd5813d955",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "MENÜ",
+        "FON"
+      ],
+      "priority": "A",
+      "intended_use": "Menü statik fallback / diyar kartı",
+      "source_paths": [
+        "src/js/x/698_canli_menu.js",
+        "src/js/x/996_vitrin.js",
+        "src/js/arayuz/73_front.js"
+      ],
+      "preparation": "5 yatay fonu ayrı optimize; 960px 120–180KB kaliteye göre; preload yalnız seçili",
+      "acceptance": "Canlı 3B menüyü ezme, statik düşük kalite/reduced-motion fallback; kaydırma ve giriş hızlı."
+    },
+    {
+      "id": 47,
+      "title": "Karakter oluşturma illüstrasyonları",
+      "path": "images/47-karakter-olusturma.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 384580,
+      "sha256": "84bbe232dc411ea8288089f932ac437ed90420d767c8c06ec681e5759ffbf58b",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "SINIF",
+        "GİRİŞ"
+      ],
+      "priority": "A",
+      "intended_use": "Karakter oluşturma sınıf sanat kartı",
+      "source_paths": [
+        "src/js/x/174_secim_resim.js",
+        "src/js/arayuz/73_front.js"
+      ],
+      "preparation": "2 portre, 512–768px, mobil ayrı crop; doğru sınıf ID",
+      "acceptance": "Şövalye/Cadı ve kilitli sınıflar aynı; seçim formu, erişim ve kayıt kontrolü değişmez."
+    },
+    {
+      "id": 48,
+      "title": "Resimli yeni oyuncu rehberi",
+      "path": "images/48-resimli-yeni-oyuncu-rehberi.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 669198,
+      "sha256": "88d4c4fdc927a9edcaa871f8c5800bf0e8448fd2e1dcd763386a1136ef8b4f1f",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "REHBER",
+        "İLK DAKİKA"
+      ],
+      "priority": "A",
+      "intended_use": "Thyra'nın mevcut öğretici aşamaları",
+      "source_paths": [
+        "src/js/x/96_rehber.js",
+        "src/js/x/1070_sefer.js",
+        "src/js/x/755_yukleme_metni.js"
+      ],
+      "preparation": "6 kart 320–480px; gerçek öğretici adımlarına göre, tek kart yükle",
+      "acceptance": "Kontrol kilitleme/otomatik input yok; Türkçe/İngilizce ve dokunma test."
+    },
+    {
+      "id": 49,
+      "title": "Yükleme hikâye illüstrasyonları",
+      "path": "images/49-yukleme-hikaye-illust.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 602964,
+      "sha256": "676e96433e5e733bf1d223b70bdc80b6908a7f6070ba4e2152f47f09cefcca9b",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "YÜKLEME",
+        "LORE"
+      ],
+      "priority": "A",
+      "intended_use": "Kat geçişinde spoiler içermeyen hikâye illüstrasyonu",
+      "source_paths": [
+        "src/js/x/755_yukleme_metni.js",
+        "src/js/x/810_inis.js",
+        "src/js/x/754_akici_yukleme.js"
+      ],
+      "preparation": "6 ayrı 768px, 100–170KB yaklaşık; tek görsel, geçiş boyunca yükle, sonra bırak",
+      "acceptance": "Önceki tek istek, loading hazır gate, reduced-motion ve fade korunur; gecikme artmaz."
+    },
+    {
+      "id": 50,
+      "title": "Koleksiyon nadirlik çerçeveleri",
+      "path": "images/50-koleksiyon-nadirlik-cerceveleri.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 321346,
+      "sha256": "79ccd845b721b96e27ddf20edac81182db63c37b4712f02b4348e0234c983a7c",
+      "generation": "OpenAI ImageGen",
+      "state": "concept/reference, not integrated",
+      "tags": [
+        "UI",
+        "ÇERÇEVE"
+      ],
+      "priority": "A",
+      "intended_use": "Koleksiyon nadirlik çerçeveleri",
+      "source_paths": [
+        "src/js/x/529_ekipman_koleksiyonu.js",
+        "src/js/x/1090_evrak.js",
+        "src/js/arayuz/09_ui.js"
+      ],
+      "preparation": "5 çerçeveyi temiz alpha ile ayır; nine-slice kenarlar, 128–256px; siyah içi şeffaflaştır",
+      "acceptance": "Nadirlik sırası, kontrast ve dokunma erişilebilirliği aynı; görüntü UI üstüne taşmaz."
+    }
+  ]
+}
