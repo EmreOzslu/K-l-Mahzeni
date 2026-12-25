@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/hafiza1095/ (1095a_iz, 1095b_yuzey, 1095c_pencere)

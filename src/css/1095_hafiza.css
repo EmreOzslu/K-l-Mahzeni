@@ -1,0 +1,16 @@
+/* 1095 · Zırhın hafızası */
+#panel .hf95{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.3fr);gap:30px;align-items:start;font:400 var(--fb76,15px)/1.5 'Alegreya Sans',system-ui,sans-serif;color:#d8ccb8}
+#panel .hf95 aside{position:sticky;top:0;text-align:center}#panel .hf95 aside[hidden]{display:none}
+#panel .hf95 canvas{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:300/440;margin:0 auto}
+#panel .hf95 aside div{display:flex;justify-content:center;gap:10px;margin-top:4px}#panel .hf95 aside .btn{min-width:52px;min-height:44px;font-size:20px}
+#panel .hf95 p{margin:0}#panel .hf95u{padding-bottom:12px;border-bottom:1px solid #3d3731;color:#f0dfbd}#panel .hf95u span{display:block;color:#a0927c}
+#panel .hf95 section{padding:14px 0 10px;border-bottom:1px solid #2c2722}#panel .hf95 h3{margin:0;font-size:18px;line-height:1.3}#panel .hf95 section>small{font-size:14px;color:#a0927c}#panel .hf95 section>p{margin-top:6px;color:#8f826e}
+#panel .hf95 ul{list-style:none;margin:8px 0 0;padding:0}
+#panel .hf95 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;min-height:46px;padding:4px 0 4px 12px;border-left:2px solid #7a4a34}#panel .hf95 li+li{margin-top:6px}#panel .hf95 li.ya{border-left-color:#8a8478}
+#panel .hf95 li b{font-weight:400;color:#f0dfbd}#panel .hf95 li span{grid-column:1;color:#a0927c;font-size:14px}#panel .hf95 li .btn{grid-column:2;grid-row:1/3;min-height:42px}
+#panel .hf95t{margin-top:16px}#panel .hf95n{margin-top:14px;color:#a0927c}
+#panel .hf95.tek{grid-template-columns:1fr}
+#panel .hf95a{float:right;min-height:44px;margin:-14px 0 -14px 8px;padding:0 4px;background:none;border:0;color:#d8a860;font:inherit;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#panel .hf95a:hover,#panel .hf95a:focus-visible{color:#fff0c8}
+.hf95p{margin-top:8px;color:#b9a68a;font-size:.94em}
+@media(max-width:1000px),(max-height:560px){#panel .hf95{gap:16px}#panel .hf95 li .btn{min-height:48px}}
+@media(max-width:700px){#panel .hf95{grid-template-columns:1fr}#panel .hf95 aside{position:static}#panel .hf95 canvas{max-width:240px}}

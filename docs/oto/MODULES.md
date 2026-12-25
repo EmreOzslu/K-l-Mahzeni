@@ -959,3 +959,6 @@
 | `x/1094a_vaka.js` | 1094 · Kaledeki katil (öneri 39): her kayıtta başka kurulan bir soruşturma. Yanlış kişiyi astırabilirsin; oyun bunu söylemez. | 13 |
 | `x/1094b_yer.js` | 1094b · Olay yeri ve darağacı. Vaka açılınca kasabanın bir köşesinde üstü örtülü ceset, dört kazık ve ip durur; başında incelenir. | 6 |
 | `x/1094c_defter.js` | 1094c · Soruşturma defteri: solda kurban, süre ve bulgular; sağda altı kişi ve söyledikleri. Oyun çelişkiyi işaretlemez, işareti oyuncu koyar. | 6 |
+| `x/1095a_iz.js` | 1095 · Zırhın hafızası (öneri 95): her göçük, kesik, delik, is, pas ve kan eşyanın kendisinde kalır; kimin açtığı ve hangi katta açıldığı yazar. | 5 |
+| `x/1095b_yuzey.js` | 1095b · İzlerin yüzeyi. Kahramanın deri ağlarının (kg_, yg_) malzemesine tek eklenti: iz listesi gövdenin dinlenme duruşundaki yere göre okunur, bu yüzden her pozda aynı yerde kalır ve doku dikişinde bölünmez. | 6 |
+| `x/1095c_pencere.js` | 1095c · Zırhın hafızası penceresi: solda kahramanın kendi bedeni (688 portresi, çevrilebilir), sağda kuşanılan her parçanın izleri ve kimden kaldığı. | 5 |
