@@ -22398,14 +22398,20 @@ function godVisuals(){const r=P.rig;if(!r)return;const d=GOD.dv;
  const wantW=d>=2;if(wantW&&!GOD.wings){const W=new THREE.Group();W.position.set(0,.5,-.24);const m=new THREE.MeshBasicMaterial({map:wingTex(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
   W.userData.sides=[-1,1].map(sd=>{const s=new THREE.Group();W.add(s);for(let i=0;i<6;i++){const f=new THREE.Mesh(new THREE.PlaneGeometry(.22,1.1+i*.12),m);f.geometry.translate(0,(1.1+i*.12)/2,0);f.rotation.z=sd*(-.35-i*.26);f.position.x=sd*.05;s.add(f);}return s;});r.chest.add(W);GOD.wings=W;}
  if(!wantW&&GOD.wings){GOD.wings.parent&&GOD.wings.parent.remove(GOD.wings);GOD.wings=null;}
- if(d>=1&&!GOD.light){GOD.light=new THREE.PointLight(0xffc890,0,7,1.5);scene.add(GOD.light);}
+ if(d>=1)godIsik();
  /* mitik ruh küreleri */const want=Math.min(4,GOD.my+GOD.dv);while(GOD.orbs.length<want){const o=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:GOD.dv?0xfff0d0:MYCOL}));scene.add(o);GOD.orbs.push({m:o,a:GOD.orbs.length/4*6.283,cd:R(0,1)});}
  while(GOD.orbs.length>want){const o=GOD.orbs.pop();scene.remove(o.m);}
  GOD.orbs.forEach(o=>o.m.material.color.setHex(GOD.dv?0xfff0d0:MYCOL));}
+/* Işık sayısı değişince three.js sahnedeki bütün ışıklı malzemeleri yeniden derletir: ilahi parça oyunun ortasında giyilince oyun donuyordu.
+   Işık yükleme kartının altında eklenir (kuşanılı, çantada ya da sandıkta ilahi eşya varsa) ve sönük bekler; oyun sırasında düşen ilk ilahi eşyada
+   bir sonraki kartı bekler. Kart yoksa (?c754=0) eskisi gibi hemen eklenir. */
+function godIsik(){if(GOD.light)return;const kartli=typeof AKICI754!=='undefined'&&AKICI754.AK;if(kartli&&!AKICI754.S.on&&MODE==='play'&&Z&&AKICI754.S.sicak.get(Z))return;
+ GOD.light=new THREE.PointLight(0xffc890,0,7,1.5);scene.add(GOD.light);}
+function godVar(){const q=it=>!!it&&it.rar===6;return !!P&&(gCount(6)>0||(P.inv||[]).some(q)||(P.stash||[]).some(q));}
 function godAscend(){hitstop(.8);shake(1.3);sfx('myth');sfx('vo_boss');const f=document.createElement('div');f.className='godflash';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);
  bigMsg(GOD.dv>=3?'TANRI FORMU':GOD.dv>=2?'YARI TANRI':'TANRISAL KIVILCIM','#fff4d0');for(let i=0;i<10;i++)after(i*.08,()=>{ringFx(P.x,P.z,i%2?0xffffff:0xff3a1a,.3,2+i*1.2,.6);sparks(P.x,1.2,P.z,[[1,.95,.8],[1,.4,.1]],18,8,.7,.2,0);});
  after(.3,()=>{const s=uS();if(s&&Z&&Z.kind!=='town')hitArea(P.x,P.z,9,s,8,{kb:12});});}
-XTICK.push(dt=>{if(!P||!P.rig)return;/* fps25: imza denetimi 4/sn (her karede dize üretmez) */GOD._t=(GOD._t||0)-dt;if(GOD._t<=0||GOD._rig!==P.rig){GOD._t=.25;GOD._rig=P.rig;const m=gCount(5),d=gCount(6);const sig=m+'|'+d+'|'+(P.rig&&P.rig.root.uuid);if(sig!==GOD.sig){const up=d>GOD.dv;GOD.my=m;GOD.dv=d;GOD.sig=sig;godVisuals();if(up&&GOD.inited)godAscend();GOD.inited=1;}}
+XTICK.push(dt=>{if(!P||!P.rig)return;if(!GOD.light&&typeof AKICI754!=='undefined'&&AKICI754.S.on&&godVar())godIsik();/* fps25: imza denetimi 4/sn (her karede dize üretmez) */GOD._t=(GOD._t||0)-dt;if(GOD._t<=0||GOD._rig!==P.rig){GOD._t=.25;GOD._rig=P.rig;const m=gCount(5),d=gCount(6);const sig=m+'|'+d+'|'+(P.rig&&P.rig.root.uuid);if(sig!==GOD.sig){const up=d>GOD.dv;GOD.my=m;GOD.dv=d;GOD.sig=sig;godVisuals();if(up&&GOD.inited)godAscend();GOD.inited=1;}}
  const T=performance.now()/1000,d2=GOD.dv;
  /* yükselme + kanat çırpışı + hale dönüşü */
  if(d2>=3&&!P.riding&&P.rig){P.rig.root.position.y=.28+Math.sin(T*2)*.08;}
@@ -31865,7 +31871,7 @@ function mesh35(g,m,par,x,y,z,sx,sy,sz){if(g===RG.box){const yy=sy==null?sx:sy;i
     Her yeni iskelet (doğan düşman, kahraman yeniden kurulumu) kendi programını ve dokusunu yükleme anında hazırlar.
  Kapatma: SET.sk17=false (yeni kurulan modellerde). Kare başına new yok; tarama yalnız sayı karşılaştırması. */
 const FPS17={L:31,EXC:/^(weap|wpn|shield|shld|cape|cloak|hair|bow|quiv|sheath|blade|flail|spear|book|tome|lamp|lant|orb|wing|tail|whip|staff|stave|off)/i,
- rigs:[],ri:0,G:new Map(),OG:new Map(),Gn:0,lights:null,ts:null,olm:{},st:{rigs:0,parts:0,meshes:0,heal:0},M:null,N:null};
+ rigs:[],ri:0,bos:0,G:new Map(),OG:new Map(),Gn:0,lights:null,ts:null,olm:{},st:{rigs:0,parts:0,meshes:0,heal:0},M:null,N:null};
 function okPart17(m){const t=m.material;if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||!t||Array.isArray(t))return false;
  const u=m.userData;if(u.sk17||u.dyn17||u.base||u.own||m.morphTargetInfluences)return false;
  if(t.transparent||t.side===THREE.BackSide||t.aoMap||t.lightMap||t===blobMat)return false;
@@ -31924,14 +31930,16 @@ function sk17(r){
   const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();const R=(FPS17.N||(FPS17.N=new THREE.Matrix4()));
   const jobs=[];for(const L of by.values()){if(L.length<2)continue;const bi=L.map(m=>bone(m.parent));
    const sig=L.map((m,k)=>{R.multiplyMatrices(inv,m.matrixWorld);return m.geometry.uuid+'@'+bi[k]+':'+R.elements.map(v=>Math.round(v*400)).join(',');}).join('|');jobs.push({L,bi,sig});}
-  const skel=new THREE.Skeleton(B.slice());const sms=[],src=[];
-  for(const j of jobs){let G=FPS17.G.get(j.sig);if(G){FPS17.G.delete(j.sig);FPS17.G.set(j.sig,G);}/* LRU: isabet sona taşınır */
+  /* bos17: hazır beden (170/686) takılan kahramanın kodla kurulan gövdesi hiç çizilmez. Parçalar yine katman 31'e iner (hayalet izi onları kopyalar),
+     ama görünmeyecek birleşik geometri üretilmez: tam mitik takımda her kuşanmada iki kez, ~370 ms sürüyordu */
+  if(FPS17.bos)r.bos17=1;const bos=!!r.bos17,skel=bos?null:new THREE.Skeleton(B.slice());const sms=[],src=[];
+  for(const j of jobs){if(!bos){let G=FPS17.G.get(j.sig);if(G){FPS17.G.delete(j.sig);FPS17.G.set(j.sig,G);}/* LRU: isabet sona taşınır */
    else{G=geo17(j.L,j.bi,inv);/* önbellek doluysa en eski çıkar (kasaba 400'ü dolduruyordu, zindanda hiç isabet yoktu); çıkan geometri sahibine döner:
      onu kullanan son iskelet söküldüğünde bırakılır (paylaşan başka iskelet varsa three yeniden yükler) */
     if(FPS17.G.size>=400){const k0=FPS17.G.keys().next().value,G0=FPS17.G.get(k0);FPS17.G.delete(k0);delete G0.dispose;G0.userData.own17=1;}
     FPS17.G.set(j.sig,G);FPS17.Gn++;G.dispose=function(){};}
    const m0=j.L[0];const sm=new THREE.SkinnedMesh(G,bad.has(m0.material)?px17(m0.material):m0.material);sm.userData.sk17=1;sm.userData.ol=1;sm.castShadow=m0.castShadow;sm.receiveShadow=m0.receiveShadow;sm.renderOrder=m0.renderOrder;sm.name='sk17';
-   root.add(sm);sm.updateMatrixWorld(true);sm.bind(skel,sm.matrixWorld);sms.push(sm);
+   root.add(sm);sm.updateMatrixWorld(true);sm.bind(skel,sm.matrixWorld);sms.push(sm);}
    j.L.forEach((m,q)=>{m.layers.set(FPS17.L);R.multiplyMatrices(inv,m.matrixWorld);src.push({m,p:m.parent,g:m.geometry,v:m.geometry.attributes.position.version,e:Float32Array.from(m.matrix.elements),ol0:!!m.userData.ol,bi:j.bi[q],rel:R.clone()});});}
   r.sk17=sms;r.s17=src;r.skel17=skel;FPS17.rigs.push(r);FPS17.st.rigs++;FPS17.st.parts+=src.length;FPS17.st.meshes+=sms.length;
  }catch(e){console.warn('sk17',e);}
@@ -31958,7 +31966,7 @@ function olSk17(c,th){const k=c+'|'+th;let m=FPS17.olm[k];if(m)return m;m=new TH
  const sms=rig.sk17;for(const sm of sms)sm.parent.remove(sm);/* birleşmeyen parçalar eski yolla; gizli asıllar bayraklı */
  const hid=[];for(const s of rig.s17)if(!s.m.userData.ol){hid.push(s.m);s.m.userData.ol=1;}
  try{_ol.apply(this,arguments);}finally{for(const m of hid)m.userData.ol=0;for(const sm of sms)rig.root.add(sm);}
- if(rig.ol17)for(const h of rig.ol17)if(h.parent)h.parent.remove(h);rig.ol17=[];rig.ol17c=[col,th];
+ if(rig.ol17)for(const h of rig.ol17)if(h.parent)h.parent.remove(h);rig.ol17=[];rig.ol17c=[col,th];if(!sms.length)return;
  const t=Math.min(.03,Math.max(.012,(th||.07)*.25));
  const P0=rig.s17.filter(s=>!s.ol0&&!s.m.userData.noOl&&!s.m.material.transparent&&!s.m.material.isMeshBasicMaterial);/* noOl: ince aksesuar (zincir, şerit) kabuğa girmez (V6-11) */if(!P0.length)return;
  const k=P0.map(s=>s.g.uuid+'@'+s.bi+':'+s.rel.elements.map(v=>Math.round(v*400)).join(',')).join('|');let G=FPS17.OG.get(k);if(!G){G=rel17(P0);if(FPS17.OG.size<200){FPS17.OG.set(k,G);G.dispose=function(){};}}
@@ -87242,7 +87250,7 @@ const AKICI754=(()=>{
    const L=[];scene.traverse(o=>{if(o.material&&cizilmez(o))L.push(o,o.material);});for(let i=0;i<L.length;i+=2)L[i].material=undefined;try{return _rc.apply(this,arguments);}finally{for(let i=0;i<L.length;i+=2)L[i].material=L[i+1];}}return _rc.apply(this,arguments);};
   let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum||kah&&!S.sicak.get(Z))return;return _wr.apply(this,arguments);};
   /* kodla kurulan kahraman gövdesi, hazır beden (170/686) inecekse görünmeden değişir: kart açılmadan ısıtılmaz; inmezse kartın kendi derlemesi zaten görür */
-  let kah=0;const _bp=buildPlayerRig;buildPlayerRig=function(){const c=P&&P.cls,E=typeof KG170!=='undefined'&&KG170.URL[c]&&KG170.C[c],n=E&&(E.st===1||E.st===2)?1:0;kah+=n;try{return _bp.apply(this,arguments);}finally{kah-=n;}};
+  let kah=0;const _bp=buildPlayerRig;buildPlayerRig=function(){const c=P&&P.cls,E=typeof KG170!=='undefined'&&KG170.URL[c]&&KG170.C[c],n=E&&(E.st===1||E.st===2)?1:0,b=n&&on170()?1:0;kah+=n;FPS17.bos+=b;/* görünmeyecek gövde birleştirilmez */try{return _bp.apply(this,arguments);}finally{kah-=n;FPS17.bos-=b;}};
   const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
   /* gemi girişiyle başlayan yeni oyunda kart yoktur: kalan kasabalılar panel açıkken, ekran dururken birer birer kurulur */
   setInterval(()=>{if(!PANEL||S.on||document.hidden||MODE!=='play'||Z!==TOWN||!P||LOW||HK29.list.filter(o=>o.rig).length>=(HIGH?48:32))return;let k=null,m=1e9;for(const o of HK29.list)if(o.root&&!o.rig&&!o.hid){const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<m){m=d;k=o;}}
