@@ -319,7 +319,7 @@
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
 | `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 24 |
-| `x/99_canli.js` | V6-04/05 · Canlı duruş ve yüz: kontrapost, nefes, bakış, göz kırpma | 11 |
+| `x/99_canli.js` | V6-04/05 · Canlı duruş ve yüz: kontrapost, nefes, bakış, göz kırpma | 13 |
 | `x/99_donat.js` | V6-07 · Aksesuar bağlantı noktaları (soket) ve donatı | 7 |
 | `x/99_patron.js` | V6-11 · Patron aksesuar sistemi | 16 |
 | `x/100_deri.js` | DR100 · Emre'nin deri atlaslarından türetilen döşenebilir deri (tools/deri.py, assets/tex/nc_skin_e0..e3) | 3 |
