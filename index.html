@@ -104723,7 +104723,7 @@ const TARAF1106=(()=>{
    if(!S.arma||S.arma.parent!==scene)S.arma=scene.getObjectByName('arma931')||{parent:scene};S.arma.visible=false;
    if(D.rig.root.visible){p.set(D.x+Math.sin(D.f)*.5,2.1,D.z+Math.cos(D.f)*.5);torch.intensity=2.2;}else torch.intensity=0;LANT.color.copy(SOG);LANT.intensity=a.o.kr?.38:.8;hemi.intensity=Math.max(h*1.3,.9)*(a.o.kr?.55:1);dirL.intensity=Math.max(d*.9,.3)*(a.o.kr?.5:1);
    try{return _r.apply(this,arguments);}finally{p.set(x,y,q);torch.intensity=i;hemi.intensity=h;dirL.intensity=d;LANT.intensity=l;LANT.color.copy(K0);}};
-  /* temel saldırı tuşu hedef yokken beceri çağırmıyor: burada doğrudan ısırır */addEventListener('keydown',e=>{const z=S.z;if(!z||Z!==z||PANEL||e.repeat||e.code!==(SET.kb12&&SET.kb12.Space||'Space')||e.target&&e.target.matches&&e.target.matches('input,textarea,button'))return;fiil(0);});
+  /* üç tuş açık pencere sayılmasın: yoksa klavye ve kumanda yönü ona gider */try{OV_SKIP.add('ob6b');}catch(e){self.KH&&KH(e)}
   ON.add('skillYerine',i=>{const z=S.z;if(!z||Z!==z)return;const n=i===0?0:i===1?1:i===2?2:-1;return n<0?true:fiil(n);},4,'obur1106');}
  /* ---------- bitiş ---------- */
  function bitir(z,k){const a=z.an;if(a.bitti)return;a.bitti=k;const r=O.rec(),q=a.ben;if(k==='in'){if(q&&!q.ol)a.kur.push(q.i);}if(a.o.dip)for(const x of a.K)if(!x.ol&&x.can>0)a.kur.push(x.i);
