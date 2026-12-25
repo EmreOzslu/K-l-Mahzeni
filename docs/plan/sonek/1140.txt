@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/son1140/ (1140a_defter, 1140b_songun, 1140c_otuz)
