@@ -10,6 +10,8 @@ function esyaSiluet744(it){
  return KMI541.siluet(it,cls,slot);
 }
 function esyaIkon744(it){
+ /* 1102: oyuncunun dövdüğü namlunun resmi çizdiği biçimdir */
+ if(it?.n1102&&!it.unid&&typeof DOVME1102!=='undefined'){const s=DOVME1102.simge(it);if(s)return s;}
  const sil=esyaSiluet744(it);
  if(it?.kind==='gear'&&!it.unid){
   // A single synchronous icon resolution: no cross-item/cache lifetime.

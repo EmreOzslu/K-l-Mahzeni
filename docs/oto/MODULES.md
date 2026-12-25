@@ -980,3 +980,6 @@
 | `x/1101a_ortak.js` | 1101a · Kaçakçılık (öneri 30), ortağın hesabı. Kimin satacağı zar değildir: kişinin huyundan, geçmişinden, verdiğin paydan, yükün büyüklüğünden ve aranızda geçenden çıkar. | 1 |
 | `x/1101b_yol.js` | 1101b · Kaçak yük. Dürüst satışta Konsey beşte birini alır; liman almaz ve o hafta aradığına fazla verir. Yük oraya iki yoldan gider: | 11 |
 | `x/1101c_pencere.js` | 1101c · Liman yolu penceresi: solda yük ve limanın aradığı, sağda yol. Ortağın yüzü yazıyla verilir, sayı verilmez. | 8 |
+| `x/1102a_celik.js` | 1102a · Gerçek dövme (öneri 51), çelik ve biçim hesabı. Zar yoktur: aynı maden, aynı ısı, aynı çizim hep aynı namluyu verir; oyuncu öğrenir. | 4 |
+| `x/1102b_namlu.js` | 1102b · Dövülen namlu: taslak, eşya, desen dokusu, eldeki model, çanta resmi. | 12 |
+| `x/1102c_tezgah.js` | 1102c · Dövme tezgâhı. Dört durak: biçim (namlu elle çizilir), ocak (ısı renginden okunur), meneviş (renk koşar, sen çekersin), iş. | 14 |

@@ -42,7 +42,7 @@ const CR14={col:new THREE.Color(),base:null};
   else if(CR14.base){torch.color.copy(CR14.base);CR14.base=null;}}catch(e){}return r;};}
 
 /* ---------- Y11 · Panel açıkken HUD gizli (tek otorite body.pan14) + P1 · tek tip kapatma ---------- */
-document.addEventListener('pointerdown',e=>{try{if(!PANEL||PANEL==='npc')return;if(e.target&&e.target.tagName==='CANVAS'&&!document.querySelector('.modal')){closePanel();e.stopPropagation();}}catch(x){}},true);
+document.addEventListener('pointerdown',e=>{try{if(!PANEL||PANEL==='npc')return;if(e.target&&e.target.tagName==='CANVAS'&&!e.target.closest('#panel')/* panelin kendi tuvali oyun alanı değil (1102) */&&!document.querySelector('.modal')){closePanel();e.stopPropagation();}}catch(x){}},true);
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const b=$('#pBody');if(b)b.querySelectorAll('button').forEach(x=>{const t=(x.textContent||'').trim();if(/^(Kapat|Close)$/i.test(t)&&!x.dataset.keep)x.style.display='none';});}catch(e){}return r;};}
 
 /* ---------- F12 · Pasif ağaç: dal renkleri ve keystone çerçevesi ---------- */
