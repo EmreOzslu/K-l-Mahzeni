@@ -953,3 +953,6 @@
 | `x/1092a_et.js` | 1092a · Dikiş (öneri 50): patrondan kopardığın uzuv (860) artık yalnız sekiz vuruşluk silah değildir. Patron ölürse uzvu sarıp yukarı çıkarırsın; Mühürhane'deki masada Morwen onu sana diker. | 13 |
 | `x/1092b_govde.js` | 1092b · Dikilen uzvun bedeni. Patronun 760 derisinden kopan kol (860'ın seçtiği üçgenler) kahramanın iskeletine yeniden bağlanır: üst kol, dirsek ve bilek ayrı ayrı kahramanın ölçüsüne oturur, | 13 |
 | `x/1092c_masa.js` | 1092c · Morwen'in masası: Mühürhane'nin güney duvarında kayışlı bir masa. Sarılı uzuvların, dikilenlerin ve bedelin göründüğü pencere; iki adımlı onay ve ameliyat perdesi. | 10 |
+| `x/1093a_dil.js` | 1093 · Kuyunun dili (öneri 18): Fırtına Cadısı büyüsünü seçmez, cümlesini kurar. "Vurulursam, vuran donar." | 16 |
+| `x/1093b_halka.js` | 1093b · Sözün halkası: söylenen cümle, söyleyenin ayağının dibinde kendi harfleriyle bir halka olur, döner ve söner. Bozuk cümlenin harfleri sıradan çıkmıştır. | 3 |
+| `x/1093c_panel.js` | 1093c · Dil penceresi: Beceriler'in yanındaki sekme. Cümle büyük yazılır, her kelimesi düğmedir; dokununca altında o yere gelebilecek kelimeler açılır. | 6 |
