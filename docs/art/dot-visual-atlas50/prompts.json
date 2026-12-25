@@ -1,0 +1,352 @@
+[
+  {
+    "n": 1,
+    "slug": "yirmi-dort-usta",
+    "prompt": "24 canon masters; 6x4 portrait atlas with original occupation-specific costumes and tool gestures, refer to code docs. Correction Aldis female horse doctor.",
+    "title_tr": "24 Ustanın portre atlası",
+    "image": "images/01-yirmi-dort-usta.webp"
+  },
+  {
+    "n": 2,
+    "slug": "kansiz-alti-aile",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six dark-fantasy BESTIARY pact cards in exact 3x2 grid: Leşler (rotting humanoid gray moss, offering shroud thread for salt), Kemikler (skeletal guardian binding knee with shroud thread for iron), Taşlar (stone-bodied giant with chest crack holding iron for ember), Soluklar (pale translucent wraith holding glowing coal for candle), Cüppeliler (mysterious robed penitent offering meat for lit candle), Hayvanlar (grave beast offering salt-stone for meat). Compassionate ritual encounter, formidable but non-graphic, original silhouette, material and relic on each card. Distinct six cards, no text.",
+    "title_tr": "Kansız İniş: altı düşman ailesi",
+    "image": "images/02-kansiz-alti-aile.webp"
+  },
+  {
+    "n": 3,
+    "slug": "mitik-ilahi-esya",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six luxurious relic inspection illustrations as a precise 3x2 grid: knight mythic greatsword, mythic plate cuirass, mythic witch staff, divine knight helm, divine witch crown, divine pendant. Mythic delicate emerald filigree/motes and restrained auras; divine white flames with red-burning tips, monumental intricate engraving, cathedral gold and alabaster, no excessive neon. Each centered on almost black suede, distinct borders, readable at thumbnail size. Jewelry macro craftsmanship, no text.",
+    "title_tr": "Mitik ve ilahi eşya inceleme çizimleri",
+    "image": "images/03-mitik-ilahi-esya.webp"
+  },
+  {
+    "n": 4,
+    "slug": "diyar-panoramalari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Five panoramic cinematic environment concept strips stacked in a landscape board, each realm individually legible: Kül Mahzeni ancient basalt crypt with ember torches, Boğuk Katakomblar flooded teal ossuary, Solgun Orman pale leaves and reflective river, Kızıl Dökümhane red molten foundry, Kemik Katedrali violet-gray cathedral with bone ornament. Huge depth, moody restrained colors and readable navigable architecture, no labels or figures dominating.",
+    "title_tr": "Beş diyarın atmosfer panoramaları",
+    "image": "images/04-diyar-panoramalari.webp"
+  },
+  {
+    "n": 5,
+    "slug": "brorest-npc-portreleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Twelve portrait cards in 4x3 grid, grounded medieval Brorest townspeople: Aslak, Birger, Einar, Hroald, Ingrid, Jorunn, Kandilci lamp tender, Oddvar, Skarde, Stig, Sunniva, Thyra. Different adult faces and ages, wool, rough leather, smith, clerk, fisher, guard, lampkeeper, scholar, healer and artisan attire as concept possibilities not confirmed role; no royal armor. Each intimate portrait, dignified gritty individuality, no text.",
+    "title_tr": "Brorest NPC portreleri",
+    "image": "images/05-brorest-npc-portreleri.webp"
+  },
+  {
+    "n": 6,
+    "slug": "patron-karsilasma-hikayeleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Five illustrated encounter vignettes for canonical realms: crypt's ruined skeletal king on broken throne; submerged convent's drowned nun in vaulted water; ancient woodland root sovereign; foundry smith colossus with glowing anvil; skeletal cathedral bishop beneath violet stained glass. Cinematic framed compositions with very small armored knight silhouette for scale, visual story tension, no explicit violence, no text.",
+    "title_tr": "Patron karşılaşma illüstrasyonları",
+    "image": "images/06-patron-karsilasma-hikayeleri.webp"
+  },
+  {
+    "n": 7,
+    "slug": "antik-dunya-haritasi",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. One wide antiquarian navigational map of fictional Ostrel and Brorest in original medieval ink, copperplate etching, burnt umber paper; central fortress and well, coastline, rugged uplands, woods, mountain passes, cavern descent schematic and five tiny matching realm medallions. Unlabelled landforms deliberately conceptual, not a real geography or canon map. Delicately hand-engraved, elegant restrained cartography, no fake readable text.",
+    "title_tr": "Antik Ostrel dünya haritası",
+    "image": "images/07-antik-dunya-haritasi.webp"
+  },
+  {
+    "n": 8,
+    "slug": "bestiyer-portreleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six production bestiary concept paintings, 3x2 separated cells: gravedog feral grave hound, crawler low arthropod, knight corrupted armored sentinel, drowned waterlogged revenant, treant ancient moss wood beast, golem forged stone-metal construct. Same scale rules and material families as Ashbelow, bold readable full silhouettes, inset face details, neutral subdued stone background, no text. Not exact 3D reconstruction; concept proposals.",
+    "title_tr": "Bestiyer yaratık portreleri",
+    "image": "images/08-bestiyer-portreleri.webp"
+  },
+  {
+    "n": 9,
+    "slug": "sinif-zirh-koleksiyonu",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Premium visual collection atlas, 2x3 panels, three strong muscular male Ash Knight two-handed sword armor variants (blackened chain, forged steel plate, epic dragonbone), three elegant mature Storm Witch flowing practical robes and staff variants (wool/leather, stormsilver, celestial lacquer). Front three-quarter full body on neutral smoke backdrop, fine silhouettes, realistic fabric and metal, distinctive classes, no labels.",
+    "title_tr": "Şövalye ve Cadı zırh koleksiyonu",
+    "image": "images/09-sinif-zirh-koleksiyonu.webp"
+  },
+  {
+    "n": 10,
+    "slug": "gorev-baslangic-sonuc",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Four paired cinematic quest-story vignettes, 2x4 grid: Hollis drilling team at dry barren wheel and aftermath by sixth bowl; a merchant petition and delivered parcel; rescued master found in dungeon and safely returned to castle; well oath knot post and an unbloodied descent aftermath. Each pair shares characters and visual motif. Restrained narrative, no text.",
+    "title_tr": "Görev başlangıç ve sonuç sahneleri",
+    "image": "images/10-gorev-baslangic-sonuc.webp"
+  },
+  {
+    "n": 11,
+    "slug": "silah-ikonlari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 atlas of sixteen isolated unique weapon inventory icons: greatswords, axes, warhammers, polearms, crossbows, daggers, bows, ritual staffs. Each in square separated cell, uniform three-quarter angle, readable silhouette, hand-painted detailed metal, wood, leather; nearly black background, no UI frame or text.",
+    "title_tr": "Silah envanter ikonları",
+    "image": "images/11-silah-ikonlari.webp"
+  },
+  {
+    "n": 12,
+    "slug": "mucevherler",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 3x4 atlas of twelve unique rings, necklaces and amulets; hammered silver rings, oxidized bronze signets, dark emerald rune pendant, moonstone collar, cursed black glass, ivory relic. Macro jewelry, precisely rendered materials, subtle emerald glow on rare examples, centered isolated black velvet cells, no words.",
+    "title_tr": "Yüzük, kolye ve tılsımlar",
+    "image": "images/12-mucevherler.webp"
+  },
+  {
+    "n": 13,
+    "slug": "malzeme-ikonlari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 grid resource inventory atlas: stamped bronze coin, silver coin, gold coin, iron ore, copper ore, bright crystal, ash, ember, bone, leather, cloth, shroud thread, resin, salt, wax candle, rough gemstone. Realistic painterly still-life, crisp silhouette, no duplicate, centered dark cells, no lettering.",
+    "title_tr": "Para, cevher ve üretim malzemeleri",
+    "image": "images/13-malzeme-ikonlari.webp"
+  },
+  {
+    "n": 14,
+    "slug": "beceri-agaci-sembolleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 atlas of sixteen intricate dark medieval skill tree emblems, distinct concepts for melee, shield, heavy attack, movement, ice, lightning, fire, ward, blood, magic, healing, stamina, critical, evasion, summon, momentum; balanced etched gold and oxidized silver, original non-copying visual language, flat readable small-size circular symbols, no lettering.",
+    "title_tr": "Beceri ağacı sembolleri",
+    "image": "images/14-beceri-agaci-sembolleri.webp"
+  },
+  {
+    "n": 15,
+    "slug": "pasif-gravurler",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 atlas of sixteen passive talent miniature engravings, fine antique burin print style: anchored feet, clenched fist, open hand, breathing lungs motif, thorn, locked door, flame, shield, wolf track, crown, rope knot, scales, compass, eye, hammer, drop. Monochrome antique copper and black, individually separated, no text.",
+    "title_tr": "Pasif yetenek gravürleri",
+    "image": "images/15-pasif-gravurler.webp"
+  },
+  {
+    "n": 16,
+    "slug": "buyu-kitabi",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Open ancient spellbook with five exquisitely drawn illustrated leaves laid out as a 5-panel specimen board: pyromancy, frost, lightning, shadow curse and protective ward. Each has central element sigil, arc diagrams, botanical/physical analogies and fine gold leaf, no fake legible runic paragraphs; original hand drawn ink on vellum.",
+    "title_tr": "Element büyü kitabı",
+    "image": "images/16-buyu-kitabi.webp"
+  },
+  {
+    "n": 17,
+    "slug": "esya-affix-mikro",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 5x5 atlas of 25 small glyphs for item affixes: health, mana, physical damage, cold, fire, lightning, poison, resistances, armor, accuracy, crit, attack speed, cooldown, resource efficiency, movement, dodge, life regen, mana regen, block, loot, rarity, gold, socket, durability, elemental penetration. One simple disciplined shape each, ivory/bronze foreground black, consistent stroke, no letters.",
+    "title_tr": "Eşya ek özellik mikro ikonları",
+    "image": "images/17-esya-affix-mikro.webp"
+  },
+  {
+    "n": 18,
+    "slug": "durum-etkileri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 atlas of twelve status effect symbols: burn, freeze, chill, shock, poison, bleed, stun, slow, curse, shield, blindness, vulnerability. Strong silhouettes, shape readability separate from color, dark matte ground, minimal painterly ornament, no text or UI panels.",
+    "title_tr": "Durum etkisi sembolleri",
+    "image": "images/18-durum-etkileri.webp"
+  },
+  {
+    "n": 19,
+    "slug": "agil-yumurta-evciller",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six paired creature collection cards (3x2): ash hound pup with soot-marked egg, small stag spirit with moss egg, catlike cave guardian with mineral egg, crow familiar with charcoal egg, salamander with ember egg, pale forest fox with frosted egg. Naturalistic cute but not cartoonish, age-appropriate nonviolent, medieval bestiary aesthetics, no text.",
+    "title_tr": "Ağıl: yumurta ve evcil hayvanlar",
+    "image": "images/19-agil-yumurta-evciller.webp"
+  },
+  {
+    "n": 20,
+    "slug": "zanaat-tarifleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six old workshop illustration plates in 3x2 grid: forge blade, fit plate armor, cut gemstone, bind leather, brew herbal vial, carve rune. Actual tools and staged process shown as small instructional visual studies, hand-painted etching on dark vellum, visually plausible prop layout, no lettering.",
+    "title_tr": "Zanaatkâr tarif eskizleri",
+    "image": "images/20-zanaat-tarifleri.webp"
+  },
+  {
+    "n": 21,
+    "slug": "ostrel-kronikleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Four sweeping illustrated historical chronicle scenes in ornate but restrained manuscript panels: founding fortified coastal settlement, digging the great well, ash rain across homes, people surviving by candlelit masonry. Fictional Ostrel lore proposals, sober historic oil painting, recurring well and ember motifs, no captions.",
+    "title_tr": "Ostrel tarihi kronikleri",
+    "image": "images/21-ostrel-kronikleri.webp"
+  },
+  {
+    "n": 22,
+    "slug": "eski-hukumdarlar",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six high-end old ruler portrait proposals in 3x2 columns: austere medieval king, widowed regent queen, scarred fortress ruler, thin scholar monarch, weathered naval sovereign, mysterious veiled last ruler. No invented canon names, no recognizable real people. Authentic northern-inspired costumes, engraved crown variations, subdued painterly dark fantasy, no text.",
+    "title_tr": "Eski hükümdar portreleri",
+    "image": "images/22-eski-hukumdarlar.webp"
+  },
+  {
+    "n": 23,
+    "slug": "soy-tarikat-armalari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 set of twelve original heraldic crest designs on antique cloth or metal: well-ring, lantern, chain, ash tree, black crow, anvil, broken crown, bone arch, river, shield knot, candle, ember star. Strong simple heraldry and tasteful worn colors, no religious extremist symbols, original nonverbal designs, no text.",
+    "title_tr": "Soy ve tarikat armaları",
+    "image": "images/23-soy-tarikat-armalari.webp"
+  },
+  {
+    "n": 24,
+    "slug": "mektup-gunluk-cizimleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Four separate illustrated found-document pages: miner's diary with rope and well sketches; traveler letter with coastline silhouette; healer notebook with plants and vial studies; worried town record with lantern and ash incident. Worn parchment, folded corners, ink texture and blank writing space for actual game text; absolutely no fake gibberish.",
+    "title_tr": "Kayıp mektuplar ve günlükler",
+    "image": "images/24-mektup-gunluk-cizimleri.webp"
+  },
+  {
+    "n": 25,
+    "slug": "gizli-oda-eskizleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six charcoal archaeological discovery sketches in 3x2 board: sealed ossuary, flooded side chapel, concealed library niche, broken wall cache, underground ritual circle, secret well access. Cutaway perspective and floorplan inset, plausible navigable spaces, simple architectural reconstruction, no labels.",
+    "title_tr": "Gizli oda ve keşif eskizleri",
+    "image": "images/25-gizli-oda-eskizleri.webp"
+  },
+  {
+    "n": 26,
+    "slug": "haftalik-madalyonlar",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 grid of twelve extraordinary cast-bronze, silver and dark gold achievement medals with original emblem silhouettes: duel, boss victory, descent, exploration, endurance, mastery, time trial, party, trade, craft, rescue, season. One neat medal per cell, no text; tactile relief and patina, attractive and collectible.",
+    "title_tr": "Haftalık rekabet madalyonları",
+    "image": "images/26-haftalik-madalyonlar.webp"
+  },
+  {
+    "n": 27,
+    "slug": "oyuncu-secim-sonuclari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six narrative choice outcome cards paired in three rows: spare versus confront a mysterious enemy, save a stranded master versus abandon him, hold the rope versus pass it to another. Same characters and scene in each pair, meaningful expressions and different mood, solemn painterly cinematic framing, no words, no explicit violence.",
+    "title_tr": "Oyuncu seçimlerinin sonuçları",
+    "image": "images/27-oyuncu-secim-sonuclari.webp"
+  },
+  {
+    "n": 28,
+    "slug": "kul-kuyusu-kronolojisi",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Four illustrated chronological panoramas of same stone-ring well from identical viewpoint: initial hand dug opening, finished basalt ring with eight buttresses and braziers, exhausted ash-covered old fortress, distant future weathered quiet well. Keep geographic silhouette and well recognizable, historical realism with subtle magic, no captions.",
+    "title_tr": "Kül Kuyusu kronolojisi",
+    "image": "images/28-kul-kuyusu-kronolojisi.webp"
+  },
+  {
+    "n": 29,
+    "slug": "kayip-kalinti-koleksiyonu",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 atlas of 12 lost artifacts collected from five realms: bent silver key, drowned bell, worn pilgrim badge, fossil leaf, forge stamp, cracked cathedral reliquary, sailor compass, ash vial, pottery shard, rune tablet, carved ivory fragment, tarnished locket. Display as archaeological specimens, no text.",
+    "title_tr": "Kayıp kalıntı koleksiyonu",
+    "image": "images/29-kayip-kalinti-koleksiyonu.webp"
+  },
+  {
+    "n": 30,
+    "slug": "sinif-hatira-gravurleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Two deluxe large commemorative art prints side by side: Ash Knight victorious with grounded two-handed sword and battlefield ashes; Storm Witch with staff and glowing storm ring over stone cathedral threshold. Original old-master engraving paired with subtle gold leaf, reserved blank nameplate for dynamic achievement text, no text. Mature epic but understated.",
+    "title_tr": "Sınıfa özel hatıra gravürleri",
+    "image": "images/30-sinif-hatira-gravurleri.webp"
+  },
+  {
+    "n": 31,
+    "slug": "tas-duvar-dokulari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Material reference atlas 3x2 grid of six square orthographic flat stone wall textures: ash-black rough blocks, chipped brown basalt, teal damp crypt limestone, pale forest ruin stones, soot-covered foundry brick, violet-gray cathedral stone relief. Neutral diffuse lighting, no shadows cast by objects, no perspective, distinct micro detail, edges designed for tileable production reference. No text.",
+    "title_tr": "Taş duvar doku paftası",
+    "image": "images/31-tas-duvar-dokulari.webp"
+  },
+  {
+    "n": 32,
+    "slug": "zemin-mozaikleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six orthographic top-down square floor material maps in 3x2 grid: crypt worn flagstone, flooded mosaic, mossy forest ruin pavement, burnt forge geometric tiles, bone cathedral radial mosaic, castle slate with delicate border. Flat diffuse albedo-like material concept, no baked dramatic light, no perspective or text.",
+    "title_tr": "Mahzen zemin mozaikleri",
+    "image": "images/32-zemin-mozaikleri.webp"
+  },
+  {
+    "n": 33,
+    "slug": "metal-yuzeyleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 precise grid of 12 real-looking flat material swatches: black iron, rusted wrought iron, forged steel, cold hammered steel, weathered bronze, verdigris bronze, tarnished silver, hammered bright silver, blackened gold, ancient leaf gold, gilt engraving, smoked brass. Orthographic even lighting, no perspective, text or gradients except material micro texture.",
+    "title_tr": "Metal yüzey dokuları",
+    "image": "images/33-metal-yuzeyleri.webp"
+  },
+  {
+    "n": 34,
+    "slug": "kumas-deri-dokulari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 grid of twelve realistic cloth/leather tile reference swatches: coarse ash-gray linen, wool, heavy black velvet, faded red brocade, stitched storm-blue cloth, embroidered dark green silk, distressed brown leather, blackened leather, suede, reinforced canvas, fine chainmail textile, gold thread hem pattern. Orthographic, flat material texture lighting, no text.",
+    "title_tr": "Pelerin, deri ve kumaş dokuları",
+    "image": "images/34-kumas-deri-dokulari.webp"
+  },
+  {
+    "n": 35,
+    "slug": "gotik-vitray",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six separate full gothic stained-glass window designs, 3x2: ember sun, drowned teal moon, pale forest stag, foundry fire/anvil, violet bone cathedral rose, ash well ring. Tall pointed arches, hand-mapped glass segments and dark lead cames, gorgeous crystalline restrained light, isolated on black for projection masks, no letters.",
+    "title_tr": "Gotik vitray tasarımları",
+    "image": "images/35-gotik-vitray.webp"
+  },
+  {
+    "n": 36,
+    "slug": "heykel-rolef",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 3x2 atlas of six low-relief carvings: worn hooded penitent, guardian knight, grieving figure, serpent with rope knot, well workers holding wheel, skeletal cathedral archivist. Orthographic stone relief patches neutral light, practical sculpt-reference detail, no text, no explicit gore.",
+    "title_tr": "Heykel ve anıt rölyefleri",
+    "image": "images/36-heykel-rolef.webp"
+  },
+  {
+    "n": 37,
+    "slug": "decal-kul-nem-yosun",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 decal atlas, isolated markings on pure black background for later mask extraction: ash powder, wet damp stain, moss flecks, soot streaks, chipped plaster, cracks, ancient water lines, ember scorch, drip rust, mineral deposits, footworn patches, fine dust, charcoal strokes, cobweb strands, faded scratches, dark mildew. Individual square cells, feathered edges, monochrome masks with measured tones, no labels.",
+    "title_tr": "Kül, nem, yosun ve is maskeleri",
+    "image": "images/37-decal-kul-nem-yosun.webp"
+  },
+  {
+    "n": 38,
+    "slug": "kapi-kemer-muhur",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 3x2 orthographic modeling reference board: carved crypt door, flooded arch, pale forest portal, forge gate, bone cathedral bronze relief door, seal stone. Front views, fine sculpted ornament, natural materials, open shape clarity, small material closeups inside cell. No writing or copyrighted motifs.",
+    "title_tr": "Kapı, kemer ve mühür oymaları",
+    "image": "images/38-kapi-kemer-muhur.webp"
+  },
+  {
+    "n": 39,
+    "slug": "kasaba-tabela-flama",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 original medieval shop signs and hanging banners: smith anvil, alchemist flask, inn cup, trader scale, stable horseshoe, shrine candle, healer herb, record keeper scroll, fisherman hook, armourer shield, tailor spool and well keeper ring. Painted timber, iron fixtures, fabric, no readable lettering, full isolated silhouettes on neutral dark stone.",
+    "title_tr": "Kasaba tabela ve flamaları",
+    "image": "images/39-kasaba-tabela-flama.webp"
+  },
+  {
+    "n": 40,
+    "slug": "sunak-mezar-tabut-bezeme",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six detailed carved ornament references in 3x2 grid: basalt altar, engraved sarcophagus lid, wooden coffin with iron straps, candle pedestal, memorial slab, small reliquary box. View orthographic front or top and material inset, restrained decorative patterns and sculptable shapes, non-graphic, no text.",
+    "title_tr": "Sunak, mezar ve tabut bezemeleri",
+    "image": "images/40-sunak-mezar-tabut-bezeme.webp"
+  },
+  {
+    "n": 41,
+    "slug": "element-vfx-sprite-atlasi",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 original luminous particle texture atlas on pure BLACK, 4 rows of four related frames: fire burst curling from ignition to dissipating, ice shard ring crystallize-break-fade, toxic vapor expand-fade, branching lightning strike spark-fade. Each sprite isolated within its exact square cell, large clean margins, centered, no characters, no words, designed as VFX source atlas (black additive source).",
+    "title_tr": "Element VFX sprite atlası",
+    "image": "images/41-element-vfx-sprite-atlasi.webp"
+  },
+  {
+    "n": 42,
+    "slug": "mitik-ilahi-aura-maskeleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 3x4 sprite mask atlas on pure black for game item aura textures: first six elegant mythic green rim, wispy emerald, ember filaments, cyan frost, violet haze, sparkling jewel halo; last six divine brilliant white plasma with red-burning flame tips, white radial ring, white flame crown red edge, white comet trails red ember tips, divine starburst and holy white spiral with red tips. Precise isolated individual square, no text, clean black backgrounds for additive blending.",
+    "title_tr": "Mitik ve ilahi aura maskeleri",
+    "image": "images/42-mitik-ilahi-aura-maskeleri.webp"
+  },
+  {
+    "n": 43,
+    "slug": "boss-tehlike-isaretleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x3 top-down game telegraph design atlas: circle, ring, line, cone, sweeping arc, cross, branching lightning, segmented ring, ground cracks, pulsing rune, impact point, expanding shockwave. Gold/amber red with contrasting outline patterns, readability for colorblind, thin crisp shapes and no opaque fill blocking scene. Black source background, no text.",
+    "title_tr": "Patron tehlike işaretleri",
+    "image": "images/43-boss-tehlike-isaretleri.webp"
+  },
+  {
+    "n": 44,
+    "slug": "darbe-kivilcim-atlasi",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. 4x4 isolated additive particle texture atlas on black: metal spark fan, heavy impact star, ember burst, dust puff, ash swirl, fine bloodless red magical sparks, ice impact crystals, electric crackle, chipped stone particles, fabric dust, shockwave ring, weapon glint, steel scrape, falling embers, smoke wisp, soft glow mote. Consistent separated square cells, no text.",
+    "title_tr": "Darbe ve kıvılcım parçacıkları",
+    "image": "images/44-darbe-kivilcim-atlasi.webp"
+  },
+  {
+    "n": 45,
+    "slug": "sezon-ana-gorselleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Three premium seasonal key-art panoramic panels stacked: Season 1 Ash Rain, ominous quiet fortress under embers; potential drowned season flooded catacombs with teal light; potential pale forest season white trees and still river. Small knight and witch silhouettes, ambitious original dark fantasy cinematography, negative space for season text, no lettering.",
+    "title_tr": "Sezon ana sanat görselleri",
+    "image": "images/45-sezon-ana-gorselleri.webp"
+  },
+  {
+    "n": 46,
+    "slug": "ana-menu-fonlari",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Five landscape menu backdrop concepts in a stacked panoramic board, matching five realms of Ashbelow with strong central or left quiet negative space for menu; crypt amber lanterns, flooded teal arches, pale woodland, red forge, violet cathedral. No characters dominating, no typography, subdued contrast, optimized derivatives possible; dark atmospheric natural realistic concept painting.",
+    "title_tr": "Ana menü diyar fonları",
+    "image": "images/46-ana-menu-fonlari.webp"
+  },
+  {
+    "n": 47,
+    "slug": "karakter-olusturma",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Two cinematic full body class-creation hero artwork panels, male powerful Ash Knight with broad shoulders, blackened practical plate and one huge two-handed sword; adult Storm Witch with layered elegant robes, practical leather armor details, tall staff and subtle lightning, both original archetypes. Natural anatomy, facing camera three-quarter, utmost detail, blank space around figures, no text.",
+    "title_tr": "Karakter oluşturma illüstrasyonları",
+    "image": "images/47-karakter-olusturma.webp"
+  },
+  {
+    "n": 48,
+    "slug": "resimli-yeni-oyuncu-rehberi",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six instructional visual cards in 3x2 grid with realistic Ash Knight on a simple isometric floor: move to open path, evade amber ground telegraph, basic attack with greatsword, cast witch staff spell, heal with flask, collect a dropped glowing item. Readable hand-painted diagrams with minimal arrows in parchment style, no lettering, no graphic injury.",
+    "title_tr": "Resimli yeni oyuncu rehberi",
+    "image": "images/48-resimli-yeni-oyuncu-rehberi.webp"
+  },
+  {
+    "n": 49,
+    "slug": "yukleme-hikaye-illust",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Six loading illustration proposals 3x2 panels: buried passage, lone lantern in silent vault, distant flooded chapel, pale stag in forest, furnace workers before great forge, cathedral stair rising into violet stained glass. Quiet environmental storytelling, artistic painterly detail and wide framing, no text, not recycled art.",
+    "title_tr": "Yükleme hikâye illüstrasyonları",
+    "image": "images/49-yukleme-hikaye-illust.webp"
+  },
+  {
+    "n": 50,
+    "slug": "koleksiyon-nadirlik-cerceveleri",
+    "prompt": "Use case: stylized-concept. Original fictional Ashbelow / Kül Mahzeni ARPG production concept sheet. Cohesive art direction: mature late-medieval northern fantasy, dark grounded material realism, meticulous hand-painted and old-master texture, muted ash, charcoal, aged copper and restrained localized glow. High-end studio visual development, no imitation of proprietary designs, no watermark. Use highest detail, precise panel separation and clean safe margins. Five exquisite empty vertical card frames aligned in row, each with same dimensions and transparent-look black interiors for later masking: common iron, magic cool silver/blue, rare gilded amber, mythic emerald glints and fine ornament, divine ornate white-gold with small white flames red tips. No images inside, no labels or words, strict symmetric geometry and consistent safe margins, production UI frame reference.",
+    "title_tr": "Koleksiyon nadirlik çerçeveleri",
+    "image": "images/50-koleksiyon-nadirlik-cerceveleri.webp"
+  }
+]
