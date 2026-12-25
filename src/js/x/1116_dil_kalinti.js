@@ -1,4 +1,4 @@
-/* 1112 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar).
+/* 1116 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar).
    Yalnız sözlük: oyun metnine, veriye ve Türkçe ekrana dokunmaz. */
 if(typeof EN12D!=='undefined'){
  const D=EN12D;

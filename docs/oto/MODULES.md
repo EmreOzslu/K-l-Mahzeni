@@ -996,7 +996,7 @@
 | `x/1110_e_liman.js` | 1110 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
 | `x/1110_f_senet.js` | 1110 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
 | `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
-| `x/1112_dil_kalinti.js` | 1112 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar). | 11 |
-| `x/1113_doku_butce.js` | 1113 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini | 1 |
 | `x/1114_tus_ac_kapa.js` | 1114 · Pencere tuşları. (1) Açan tuş kapatır: M L N'de eksikti; I K C P O U B zaten böyleydi, Esc değişmez. | 1 |
 | `x/1115_kale_etiket.js` | 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir. | 1 |
+| `x/1116_dil_kalinti.js` | 1116 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar). | 11 |
+| `x/1117_doku_butce.js` | 1117 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini | 1 |

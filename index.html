@@ -2535,7 +2535,7 @@ body.ok109 #xhud2 .xs small{font-size:10px}
 body.km-landscape-blocked :is(#ac1110,#senet1110){display:none!important}
 @layer km218{body.km-landscape-blocked #kmRotate87,body.km-landscape-blocked #kmRotate87 *{visibility:visible!important}}
 
-/* 1112 · Okunurluk: ganimet günlüğü, kesilen adlar, kilit seviyesi, kale etiketleri. Yazı tipi KMCinzel kalır. */
+/* 1115 · Okunurluk: ganimet günlüğü, kesilen adlar, kilit seviyesi, kale etiketleri. Yazı tipi KMCinzel kalır. */
 #labels .gizli1115{visibility:hidden!important}
 @layer km218{
  /* kalede artık en çok iki yazılı ad var: dinlenme modunda .24'e inip okunmaz olmasın */
@@ -105471,7 +105471,44 @@ const AKIS1110=(()=>{
 /* 175 artık yalnız güverte vitrininin (1089, oyuncusuz) sahnesi. 176'nın kısa yolu ad önceden verilince çalışır (testler): sahne beklemez, çizmez. */
 if(typeof shipScene175==='function'){const _g=shipScene175;shipScene175=function(o){if(o&&o.oyuncusuz)return _g.apply(this,arguments);return{ready:Promise.resolve({hero:1,thyra:1}),render(){},dispose(){}};};}
 
-/* 1112 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar).
+/* 1114 · Pencere tuşları. (1) Açan tuş kapatır: M L N'de eksikti; I K C P O U B zaten böyleydi, Esc değişmez.
+   (2) Çanta, harita ya da kitap açıkken savaş ve yolculuk tuşları oyuna geçmez: Shift takla attırıyor,
+   T kitabı okurken kaleye ışınlıyordu. Yürüme tuşları ve pencerelerin kendi tuşları serbest. */
+const TUS1114={kod:null,savas:/^(Space|Digit\d|Shift(Left|Right)|Key[QEFRTHVX])$/};
+function pencere1114(){const o=document.getElementById('rcO');return !!PANEL||MAP114.on||!!o&&!o.classList.contains('hide');}
+addEventListener('keydown',e=>{
+ if(MODE!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(TUS1114.savas.test(e.code)){
+  if(!pencere1114())return;
+  if(e.code==='Space')e.preventDefault();/* odaktaki düğmeye yanlışlıkla ikinci kez basılmasın */
+  e.stopImmediatePropagation();return;
+ }
+ if(e.repeat||!/^Key[MLN]$/.test(e.code))return;
+ const o=document.getElementById('rcO'),acik=!!o&&!o.classList.contains('hide');
+ if(e.code==='KeyM'){if(!MAP114.on)return;mapClose114();}
+ else if(acik&&TUS1114.kod===e.code){TUS1114.kod=null;modalClose();}
+ else{TUS1114.kod=e.code;return;}
+ e.preventDefault();e.stopImmediatePropagation();
+},true);
+
+/* 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir.
+   Ölçüm turu 126'nın 300 ms'lik turu; ek zamanlayıcı ve ek kutu okuması yok. L satırı: [etiket, öğe, kutu, uzaklık]. */
+function kaleEtiket1115(L,dim){
+ /* kişi adı istasyon simgesine yenilmesin (126'daki kural): simgeyle başlayan ad 2,5 m uzaktaymış gibi sıralanır */
+ const S=L.map(x=>[x,x[3]+(/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(x[0].t||'')?0:2.5)-(x[1]===C126.hl?99:0)]).sort((a,b)=>a[1]-b[1]);
+ const kal=[];let yazi=0;
+ for(const[x]of S){
+  if(!x[1]._far&&yazi>=2||kal.some(k=>ov126(k[2],x[2],3))){dim.add(x[1]);continue;}
+  kal.push(x);if(!x[1]._far)yazi++;
+ }
+}
+/* rehber iğnesi için: hedefin üstünde görünen bir etiket var mı (hedef başına bir kez aranır) */
+function hedefEtiketi1115(g){
+ if(g.et1115z!==Z||!g.et1115){g.et1115z=Z;g.et1115=(Z&&Z.labels||[]).find(l=>Math.hypot(l.x-g.x,l.z-g.z)<1.6)||{};}
+ const el=g.et1115.el;return !!el&&el.style.display!=='none'&&!el._far&&!el.classList.contains('covered162')&&!el.classList.contains('gizli1115');
+}
+
+/* 1116 · İngilizce ekranda kalan Türkçe metinler (tools/i18n_audit.py --kapi bunları sıfırda tutar).
    Yalnız sözlük: oyun metnine, veriye ve Türkçe ekrana dokunmaz. */
 if(typeof EN12D!=='undefined'){
  const D=EN12D;
@@ -105557,77 +105594,40 @@ if(typeof EN12D!=='undefined'){
  if(LANG12==='en')try{trNode12(document.body);}catch(e){self.KH&&KH(e)}
 }
 
-/* 1113 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini
+/* 1117 · Eşya modellerinin doku bütçesi. Gezilen her kat yeni modeller getirir; kütüphane (GLBW) hiçbirini
    ekran kartından bırakmıyordu (14 farklı katta ~130 MB boşta doku). Bölge değişince, sahnede kullanılmayan
    model dokuları bütçeyi aşarsa en uzun süredir kullanılmayanlar ekran kartından indirilir. Resim bellekte kalır:
    model yeniden gerekirse three.js aynı resmi kendisi geri yükler, ağdan bir şey inmez. */
-const DOKU1113={butce:(MOBILE?32:64)*1048576,tur:0,z:null,son:new WeakMap(),birakilan:0,saat:0};
-function dokuBoy1113(t){const g=t.image;return g&&g.width&&g.height?g.width*g.height*4*(t.generateMipmaps?4/3:1):0;}
-function dokuYuklu1113(t){return !!renderer.properties.get(t).__webglTexture;}
-function dokuTopla1113(kok,s){
+const DOKU1117={butce:(MOBILE?32:64)*1048576,tur:0,z:null,son:new WeakMap(),birakilan:0,saat:0};
+function dokuBoy1117(t){const g=t.image;return g&&g.width&&g.height?g.width*g.height*4*(t.generateMipmaps?4/3:1):0;}
+function dokuYuklu1117(t){return !!renderer.properties.get(t).__webglTexture;}
+function dokuTopla1117(kok,s){
  const mat=new Set();
  kok.traverse(o=>{if(o.material)for(const m of [].concat(o.material))if(m&&!mat.has(m)){mat.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture)s.add(v);}}});
  return s;
 }
-function dokuBudaj1113(){
- const D=DOKU1113,s=new Set(),tur=++D.tur;
- dokuTopla1113(scene,s);if(TOWN&&TOWN.group)dokuTopla1113(TOWN.group,s);if(P&&P.rig&&P.rig.root)dokuTopla1113(P.rig.root,s);
+function dokuBudaj1117(){
+ const D=DOKU1117,s=new Set(),tur=++D.tur;
+ dokuTopla1117(scene,s);if(TOWN&&TOWN.group)dokuTopla1117(TOWN.group,s);if(P&&P.rig&&P.rig.root)dokuTopla1117(P.rig.root,s);
  const bos=new Set();let top=0;
- for(const ad in GLBW)for(const t of dokuTopla1113(GLBW[ad].scene,new Set())){
+ for(const ad in GLBW)for(const t of dokuTopla1117(GLBW[ad].scene,new Set())){
   if(s.has(t)){D.son.set(t,tur);continue;}
-  if(bos.has(t)||!dokuYuklu1113(t))continue;
-  bos.add(t);top+=dokuBoy1113(t);
+  if(bos.has(t)||!dokuYuklu1117(t))continue;
+  bos.add(t);top+=dokuBoy1117(t);
  }
  if(top<=D.butce)return 0;
  let n=0;
  for(const t of [...bos].sort((a,b)=>(D.son.get(a)||0)-(D.son.get(b)||0))){
   if(top<=D.butce*.75)break;
-  top-=dokuBoy1113(t);t.dispose();n++;
+  top-=dokuBoy1117(t);t.dispose();n++;
  }
  D.birakilan+=n;return n;
 }
 /* yeni bölge oturduktan ~6 sn sonra bir kez; kare başına yalnız bir karşılaştırma */
-XTICK.push(dt=>{const D=DOKU1113;
+XTICK.push(dt=>{const D=DOKU1117;
  if(D.z!==Z){D.z=Z;D.saat=6;return;}
- if(D.saat>0&&(D.saat-=dt)<=0)dokuBudaj1113();
+ if(D.saat>0&&(D.saat-=dt)<=0)dokuBudaj1117();
 });
-
-/* 1114 · Pencere tuşları. (1) Açan tuş kapatır: M L N'de eksikti; I K C P O U B zaten böyleydi, Esc değişmez.
-   (2) Çanta, harita ya da kitap açıkken savaş ve yolculuk tuşları oyuna geçmez: Shift takla attırıyor,
-   T kitabı okurken kaleye ışınlıyordu. Yürüme tuşları ve pencerelerin kendi tuşları serbest. */
-const TUS1114={kod:null,savas:/^(Space|Digit\d|Shift(Left|Right)|Key[QEFRTHVX])$/};
-function pencere1114(){const o=document.getElementById('rcO');return !!PANEL||MAP114.on||!!o&&!o.classList.contains('hide');}
-addEventListener('keydown',e=>{
- if(MODE!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;
- if(TUS1114.savas.test(e.code)){
-  if(!pencere1114())return;
-  if(e.code==='Space')e.preventDefault();/* odaktaki düğmeye yanlışlıkla ikinci kez basılmasın */
-  e.stopImmediatePropagation();return;
- }
- if(e.repeat||!/^Key[MLN]$/.test(e.code))return;
- const o=document.getElementById('rcO'),acik=!!o&&!o.classList.contains('hide');
- if(e.code==='KeyM'){if(!MAP114.on)return;mapClose114();}
- else if(acik&&TUS1114.kod===e.code){TUS1114.kod=null;modalClose();}
- else{TUS1114.kod=e.code;return;}
- e.preventDefault();e.stopImmediatePropagation();
-},true);
-
-/* 1115 · Kale etiketleri: en çok 2 yazılı ad görünür (en yakınlar), çakışan çiftte uzaktaki gizlenir.
-   Ölçüm turu 126'nın 300 ms'lik turu; ek zamanlayıcı ve ek kutu okuması yok. L satırı: [etiket, öğe, kutu, uzaklık]. */
-function kaleEtiket1115(L,dim){
- /* kişi adı istasyon simgesine yenilmesin (126'daki kural): simgeyle başlayan ad 2,5 m uzaktaymış gibi sıralanır */
- const S=L.map(x=>[x,x[3]+(/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(x[0].t||'')?0:2.5)-(x[1]===C126.hl?99:0)]).sort((a,b)=>a[1]-b[1]);
- const kal=[];let yazi=0;
- for(const[x]of S){
-  if(!x[1]._far&&yazi>=2||kal.some(k=>ov126(k[2],x[2],3))){dim.add(x[1]);continue;}
-  kal.push(x);if(!x[1]._far)yazi++;
- }
-}
-/* rehber iğnesi için: hedefin üstünde görünen bir etiket var mı (hedef başına bir kez aranır) */
-function hedefEtiketi1115(g){
- if(g.et1115z!==Z||!g.et1115){g.et1115z=Z;g.et1115=(Z&&Z.labels||[]).find(l=>Math.hypot(l.x-g.x,l.z-g.z)<1.6)||{};}
- const el=g.et1115.el;return !!el&&el.style.display!=='none'&&!el._far&&!el.classList.contains('covered162')&&!el.classList.contains('gizli1115');
-}
 
 })();
 </script>

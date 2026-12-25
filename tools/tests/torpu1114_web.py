@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""1112-1115 · Törpü paketi: pencere tuşları, kale etiketleri, ganimet günlüğü okunurluğu, kesik yazı, doku bütçesi, elit unvan çevirisi.
-Kullanım: python3 tools/tests/torpu1112_web.py"""
+"""1114-1117 · Törpü paketi: pencere tuşları, kale etiketleri, ganimet günlüğü okunurluğu, kesik yazı, doku bütçesi, elit unvan çevirisi.
+Kullanım: python3 tools/tests/torpu1114_web.py"""
 import asyncio, functools, http.server, os, sys, threading
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.join(KOK, 'tools'))
 from lib import oyun
@@ -61,7 +61,7 @@ for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++)if(ov126(k[i],k[j],-2))c
         ok(f'{k} açar, kapatır; Esc kapatır', r == [True, False, True, False], r)
         await ev(oyun.TEMIZ)
     await oyun.kat(pg, 6, 2)
-    await ev("(()=>{P.lvl=30;self.__o=[];ON.add('skill',i=>__o.push('beceri'+i),0,'t1112');ON.add('roll',()=>__o.push('takla'),0,'t1112');return 1})()")
+    await ev("(()=>{P.lvl=30;self.__o=[];ON.add('skill',i=>__o.push('beceri'+i),0,'t1114');ON.add('roll',()=>__o.push('takla'),0,'t1114');return 1})()")
     for ad, k in [('çanta', 'KeyI'), ('harita', 'KeyM'), ('kitap', 'KeyL')]:
         await ev('(()=>{__o.length=0;P.rollCd=0;return 1})()'); await bas(k)
         for t in ('ShiftLeft', 'Digit1', 'KeyT', 'KeyH'): await bas(t)
@@ -69,7 +69,7 @@ for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++)if(ov126(k[i],k[j],-2))c
     await ev('(()=>{P.rollCd=0;return 1})()'); await bas('ShiftLeft'); r = await ev('__o.join()'); ok('pencere kapanınca takla çalışır', 'takla' in r, r)
     # doku bütçesi: boşta doku bütçeye iner, sahnedekine dokunulmaz, aynı kat yeniden kurulur
     for k in (20, 30, 13): await oyun.kat(pg, k, k); await asyncio.sleep(.8)
-    r = await ev("""(()=>{const s=dokuTopla1113(scene,new Set()),on=[...s].filter(dokuYuklu1113).length,h=DOKU1113.butce;DOKU1113.butce=4*1048576;const n=dokuBudaj1113();DOKU1113.butce=h;return[n,on===[...s].filter(dokuYuklu1113).length,DOKU1113.butce/1048576]})()""")
+    r = await ev("""(()=>{const s=dokuTopla1117(scene,new Set()),on=[...s].filter(dokuYuklu1117).length,h=DOKU1117.butce;DOKU1117.butce=4*1048576;const n=dokuBudaj1117();DOKU1117.butce=h;return[n,on===[...s].filter(dokuYuklu1117).length,DOKU1117.butce/1048576]})()""")
     ok('boştaki model dokusu bırakılır, sahnedekiler durur', r[0] > 0 and r[1] and r[2] <= 64, r)
     # çeviri: elit unvanı ve birleşik metin
     r = await ev("[trStr12('· Vorgar, Gölge Dilencisi ödüllü · 90 sn içinde tam ödül'),trStr12('hedef ~15.5 sa'),trStr12('Kemik Kıran Sılık bu katta dolaşıyor')]")
