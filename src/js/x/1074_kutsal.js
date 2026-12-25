@@ -72,11 +72,14 @@ else if(ma7==4)totalEmissiveRadiance+=ren7*c74*(.35+.65*yan7)*guc74;
 else{float fr7=1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=dol7*(.07+.5*fr7*fr7*fr7)*(1.-.75*smoothstep(.15,.5,dol7.g));}`;
  const FN=`#include <normal_fragment_maps>
 {vec3 sx7=dFdx(-vViewPosition),sy7=dFdy(-vViewPosition);float hx7=dFdx(yu7),hy7=dFdy(yu7);vec3 r17=cross(sy7,normal),r27=cross(normal,sx7);float dt7=dot(sx7,r17);normal=normalize(abs(dt7)*normal-sign(dt7)*(hx7*r17+hy7*r27)*.0011);}`;
- function malzeme(e){
-  if(e.mat)return e.mat;const p=e.P,v=(a,b)=>a==null?b:a,low=!!LOW,m=e.mat=new T.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:1,side:T.DoubleSide});m.name='kutsal1074 '+e.k;m.envMapIntensity=1.5;
-  const u={pal74:{value:['plaka','kenar','kumas','deri','tas','kor','kumas2','plaka2'].map(a=>boya(p[a]))},oymaR74:{value:lin(p.oyma||p.kenar)},desen74:{value:new T.Vector3(p.desen===0|0,p.desen===1|0,p.desen===2|0)},
+ /* suretin boya kutusu: oyun malzemesi de menü (698) de buradan okur */
+ function uni(e){const p=e.P,v=(a,b)=>a==null?b:a;
+  return {pal74:{value:['plaka','kenar','kumas','deri','tas','kor','kumas2','plaka2'].map(a=>boya(p[a]))},oymaR74:{value:lin(p.oyma||p.kenar)},desen74:{value:new T.Vector3(p.desen===0|0,p.desen===1|0,p.desen===2|0)},
    a74:{value:new T.Vector4(v(p.oy,3.4),v(p.kir,1),v(p.pur,.34),v(p.met,1))},b74:{value:new T.Vector4(v(p.met2,1),v(p.pur2,.3),v(p.kisi,2.5)*.62,p.opal?1:0)},c74:{value:v(p.tisi,.5)*1.6},
    doku74:ZIRH689.doku,oyma74:oyma,t74:t,lag74:ZIRH689.sal,guc74:guc};
+ }
+ function malzeme(e){
+  if(e.mat)return e.mat;const low=!!LOW,m=e.mat=new T.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:1,side:T.DoubleSide});m.name='kutsal1074 '+e.k;m.envMapIntensity=1.5;const u=uni(e);
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);const y='varying vec4 vRenk74;varying vec2 vUv74;varying vec3 vYer74;uniform float t74;\n';
    s.vertexShader='attribute vec4 color;uniform vec3 lag74;\n'+y+s.vertexShader.replace('#include <begin_vertex>',VS);
    s.fragmentShader='uniform sampler2D doku74,oyma74;uniform vec3 pal74[8],oymaR74,desen74;uniform vec4 a74,b74;uniform float c74,guc74;\n'+y+s.fragmentShader.replace('#include <map_fragment>','int ma7=0;float iz7=0.,yu7=0.,pr7=.5,mt7=0.,yan7=0.;vec3 dol7=vec3(0.);\n'+FC)
@@ -165,7 +168,8 @@ void main(){
  const ag=(K,b,g,m,ad_)=>{const o=new T.SkinnedMesh(g,m);o.name=ad_;o.userData.ol=1;o.userData.h76=1;o.frustumCulled=false;o.position.copy(b.position);o.quaternion.copy(b.quaternion);o.scale.copy(b.scale);o.bind(b.skeleton,b.bindMatrix);b.parent.add(o);return o;};
  function kur(r,K){
   const cls=r.kgc,Z=K.zirh689,pt=K.yb686,b=pt&&pt.yg_base;if(!Z||!b||!SINIF[cls])return;const U=K.kutsal1074||(K.kutsal1074={m:{},a:{},k:{}});
-  const E=on()&&!r.net429&&MODE!=='create'&&P&&P.rig===r&&P.eq||{},tekrar=()=>{if(r.kg170===K&&K.s.parent)eq170(r,K);};
+  const E=on()&&!r.net429&&MODE!=='create'&&P&&P.rig===r&&P.eq||{},tekrar=()=>{if(r.kg170!==K||!K.s.parent)return;eq170(r,K);
+   /* suret sonradan indi: çantadaki portre eski plakayla kalmasın */if(typeof Y673!=='undefined'&&Y673.cv&&P&&P.rig===r){Y673.anahtar='';clearTimeout(Y673.t);Y673.t=setTimeout(()=>{if(PANEL==='inv'&&P)try{hero673(Y673.cv);}catch(x){Y673.err=String(x);}},150);}};
   for(const y of['armor','helm']){
    const k=Z.acik[y]?kod(E[y],cls):null,e=k&&yukle(k,tekrar);U.k[y]=e?k:null;
    if(e){const g=geo(e,LOW),m=malzeme(e);if(!U.m[y]){U.m[y]=ag(K,b,g,m,'kutsal1074_'+y);U.m[y].castShadow=U.m[y].receiveShadow=true;}U.m[y].geometry=g;U.m[y].userData.k708=e.h;U.m[y].material=m;U.m[y].visible=true;
@@ -201,7 +205,7 @@ void main(){
  {const once=tipHTML;tipHTML=function(it){let h=once.apply(this,arguments);const k=goster(it);if(k&&!String(it.name).includes(ad(k)))h+='<div class="bs" data-k1074="'+k+'">Suret · '+esc(ad(k))+'</div>';return h;};}
  function simge(it,sil){const k=goster(it),i=k?SIRA.indexOf(k):-1;if(i<0)return null;
   return GORSEL744.kare(GORSEL744.sayfa('assets/hero/kutsal/simge.webp',768,768),{x:i%6*128,y:(i/6|0)*128,w:128,h:128},sil,{cls:'gear541',ad:'kutsal:'+k,css:'filter:drop-shadow(0 0 3px '+(k[0]==='D'?'rgba(255,90,70,.55)':'rgba(60,230,160,.45)')+')'});}
- return {AD,SIRA,C,kod,ad,simge,on,yukle,AK};
+ return {AD,SIRA,C,kod,ad,simge,on,yukle,AK,secilmis,uni,aura,FC:FC.replace('#include <map_fragment>','')};
 })();
 /* 744 bunu çizim anında çağırır */
 function kutsalSimge1074(it,sil){return KUTSAL1074?KUTSAL1074.simge(it,sil):null;}
