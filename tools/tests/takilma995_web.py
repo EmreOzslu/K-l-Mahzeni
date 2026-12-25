@@ -40,18 +40,9 @@ with sync_playwright() as p:
     ok('bütün ses imzaları önceden hazır',ev("Object.keys(SX2.P).every(k=>SX2.buf[k])"),ev("Object.keys(SX2.buf).length"))
     u=sorted(json.loads(ev("JSON.stringify(__u)")));ok('ses üretimi kareyi doldurmaz',bool(u) and u[int(len(u)*.8)]<4,('aktif üretim p80 %.1f · en çok %.1f ms · %d kare'%(u[int(len(u)*.8)],u[-1],len(u))) if u else 'ölçülebilen aktif üretim yok')
     z=ev("(()=>{const b=SX2.gen?0:SX2.buf.crit.getChannelData(0);let m=0;for(const x of b)m=Math.max(m,Math.abs(x));return m})()");ok('ses dolu',z>.05,z)
-    # Inject the same pressure from a known top rung even if wall-clock startup
-    # already reached the bottom governor rung on this host. Restore test state.
-    r=json.loads(ev("""(()=>{const n=performance.now()+1e7,S=AKICI706.S,k={...S},t={...T63},g={...FGOV},comp=composer,and=AND474.step,stored=localStorage.getItem('km_t63'),fixed=!!(window.sabit706&&sabit706());
-       try{Object.assign(T63,{i:0,s:1,bad:0,good:0,hold:0});FGOV.lv=0;AND474.step=AND474.budget.length-1;fgApply();
-        const i=T63.i,l=FGOV.lv,w=renderer.domElement.width;Object.assign(S,{gpu:40,cpu:4,ema:40,h:1,uyku:0});
-        for(let q=0;q<(fixed?6:1);q++)T63.tik(n+q*2000,25);
-        const a=T63.i,b=FGOV.lv;S.h=.1;for(let q=0;q<6;q++)T63.tik(n+20000+q*2000,25);
-        const c=FGOV.lv;fgApply();return JSON.stringify([i,a,l,b,c,w,renderer.domElement.width,fixed]);
-       }finally{Object.assign(T63,t);Object.assign(FGOV,g);composer=comp;AND474.step=and;fgApply();Object.assign(S,k);if(stored===null)localStorage.removeItem('km_t63');else localStorage.setItem('km_t63',stored);}
-    })()"""))
-    if r[7]:ok('kart yetişmeyince önce 706 küçülür, sonra efektler; tuval aynı',r[1]==r[0]==0 and r[3]==r[2] and r[4]>r[3] and r[5]==r[6],r)
-    else:ok('706 sabit tabanı yok: eski kalite ve tuval basamağı işler',r[1]>r[0] and r[3]==r[2] and r[4]>r[3] and 0<r[6]<r[5],r)
+    # 1112: tek yönetici. Basamak inince etki azalır ve tuval gerçekten küçülür; eski T63/706 yöneticileri dokunmaz.
+    r=json.loads(ev("""(()=>{const K=KALITE1112,e=K.S.i,y=K.S.y;try{K.S.i=K.S.y=0;fgApply();const a=[FGOV.lv,renderer.domElement.width],n=performance.now()+1e7;for(let q=0;q<6;q++)T63.tik(n+q*2000,40);const b=[FGOV.lv,renderer.domElement.width];K.S.i=8;fgApply();return JSON.stringify([a,b,[FGOV.lv,renderer.domElement.width]])}finally{K.S.i=e;K.S.y=y;fgApply()}})()"""))
+    ok('basamak inince etki ve tuval küçülür, eski yöneticiler karışmaz',r[0]==r[1] and r[2][0]>r[0][0] and r[2][1]<r[0][1],r)
     r=json.loads(ev("(()=>{const o=[],l=FGOV.lv;for(const v of[0,1,2]){FGOV.lv=v;fgApply();o.push(renderer.domElement.width)}FGOV.lv=l;fgApply();return JSON.stringify([o,!!(window.sabit706&&sabit706())])})()"))
     if r[1]:ok('kalite kademesi tuvali yeniden kurmaz',len(set(r[0]))==1,r)
     else:ok('eski kalite kademesi tuval bütçesini artırmaz',all(x>0 for x in r[0]) and all(a>=b for a,b in zip(r[0],r[0][1:])),r)
