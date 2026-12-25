@@ -139,6 +139,7 @@ function birlesT674(){if(!Z||!Z.enemies||typeof sk17!=='function')return;const t
   birles674(r);if(performance.now()-t0>(P674.yeni>0?8:2.5))break;}
  if(P674.yeni>0)P674.yeni--;}
 if(!P674.off){
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{P674.tut=0;P674.gor.clear();});
  XTICK.push(()=>{try{birlesT674();}catch(e){P674.err=String(e);}});
  XTICK.push(()=>{if(!Z||!Z.enemies)return;const t=performance.now();
   try{if(P674.z!==Z){P674.z=Z;P674.gor.clear();P674.bekle=3;P674.yeni=90;P674.t=t+500;return;}
