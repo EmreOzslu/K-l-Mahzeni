@@ -84792,7 +84792,7 @@ const INS720=(()=>{
    Program saatten hesaplanır; ölü, kurtarılan ve son selam kayıttadır: P.halk721. Kapatma: ?c721=0 */
 const HALK721=(()=>{
  const T=(a,b)=>T16(a,b),AK=acik710(721);
- PERSIST.push('halk721');
+ PERSIST.push('halk721','kills721');
  const R0=()=>{const r=P.halk721||(P.halk721={});r.olu=r.olu||[];r.kur=r.kur||[];r.sel=r.sel||{};return r;};
  const risk=()=>HALK29.filter(h=>(h[4]==='derin'||h[4]==='avci')&&!R0().olu.some(o=>o.n===h[0]));
  function pickLost(h){if(!AK)return null;const r=R0(),L=risk().filter(x=>!r.kur.includes(x[0]));if(!L.length||r.olu.filter(o=>!o.s).length>=5||(h>>>13)%100>=45)return null;const x=L[(h>>>5)%L.length];return{n:x[0],t:x[1]};}
@@ -84823,7 +84823,7 @@ const HALK721=(()=>{
   if((P.deaths||0)>2&&k%5===3)A.push(T('Kaç kez öldün? Yok, söyleme.','How many times have you died? No, do not tell me.'));
   return A[0]||null;}
  if(AK){if(typeof talk29==='function'){const _t=talk29;let g=null;talk29=function(o){g=o&&o.kind!=='kid'?greet(o.n):null;try{return _t.apply(this,arguments);}finally{g=null;}};const _s=show29;show29=function(o,t){return g?_s.call(this,o,g):_s.apply(this,arguments);};}
-  ON.add('kill',e=>{if(e&&e.boss&&!e.lord)P.kills721=(P.kills721||0)+1;},0,'halk721');PERSIST.push('kills721');}
+  ON.add('kill',e=>{if(e&&e.boss&&!e.lord)P.kills721=(P.kills721||0)+1;},0,'halk721');}
  let last=null,t=0;XTICK.push(dt=>{if(!AK||Z!==TOWN||(t-=dt)>0)return;t=1;if(last!==P||HK29.n721!==HK29.list.length){last=P;hide();HK29.n721=HK29.list.length;grave();}});
  return{pickLost,saved,die,greet,friends,rec:R0,OZ,hide,grave};
 })();
@@ -90537,7 +90537,7 @@ ${P8.renk.join('\n')}
 const NEFES804=(()=>{
  const off=/[?&]c804=0\b/.test(location.search)||KG800.off,N=MOBILE?110:170;
  const S={z:null,t:20,ev:0,e:0,k:1,n:0,yol:null,tut:.9,L:0};
- const on=()=>!off&&!LOW&&KG800.on();if(!off)PERSIST.push('nef804');
+ const on=()=>!off&&!LOW&&KG800.on();if(!PERSIST.includes('nef804'))PERSIST.push('nef804');
  /* karanlık: yalnız kahramanın çevresindeki daire kalır; akıntı geçen yer bir an parlar */
  if(!off)KG800.ekle('son',`if(d800[1].z>.001){float q8=smoothstep(2.2,8.2,hd+n678(w6.xz*.7+d800[0].y*.4)*1.6);c6*=mix(1.,mix(.86,.10,q8),d800[1].z);}`);
  /* ---- akıntı: tek çizim, kül lifleri ve kor taneleri yol boyunca süzülür ---- */
@@ -91041,7 +91041,7 @@ const BOCEK812=(()=>{
  Oyuncuya hasar vermez. Çizim: yalnız devrilirken 4–9, sonra küle karışır. Kapatma: ?c813=0 */
 const SUTUN813=(()=>{
  const off=/[?&]c813=0\b/.test(location.search),S={z:null,L:[],D:[],n:0,ey:0},m4=new THREE.Matrix4(),mw=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),X=new THREE.Vector3(),c0=new THREE.Color(),SIF=new THREE.Matrix4().makeScale(0,0,0);
- const on=()=>!off&&!LOW&&!NET.on;const KB=.52;if(!off)PERSIST.push('sut813');
+ const on=()=>!off&&!LOW&&!NET.on;const KB=.52;if(!PERSIST.includes('sut813'))PERSIST.push('sut813');
  /* serbest sütunlar: sekiz komşusu açık, süs değil sütun olarak işaretli taş hücre */
  function bul(z){const W=z.W,g=z.grid,O=[];for(let y=2;y<z.H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;if(g[i]!==1||!z.pil||!z.pil.has(i))continue;let k=1;for(let a=-1;a<=1&&k;a++)for(let b=-1;b<=1;b++)if((a||b)&&g[i+a*W+b]!==0){k=0;break;}if(k)O.push([x+.5,y+.5]);}return O;}
  function kur(z){S.L.length=0;S.D.length=0;if(!on()||!z||z.kind!=='dungeon'||!KG800.mahzen(z)||!z.brk)return;
@@ -97185,7 +97185,7 @@ const TEZ968=(()=>{
  Kayıt: P.guc970={k:blok, g:görülen, b:kırılan} (bit maskesi), yeni blokta sıfırlanır. Ortak oyunda kapalı. Çizim: kalp 1, pençe 1, damar 1; patronda sağlam kalp başına 1. Yeni ışık yok. Kapatma: ?c970=0 */
 const GUC970=(()=>{
  const off=/[?&]c970=0\b/.test(location.search),S={z:null,k:null,bs:null,ar:0,L:[],n:0,err:0},T=(a,b)=>T16(a,b);
- const on=()=>!off&&!NET.on;if(!off)PERSIST.push('guc970');
+ const on=()=>!off&&!NET.on;if(!PERSIST.includes('guc970'))PERSIST.push('guc970');
  const G=[{n:()=>T('Mühür Kalkanı','Seal Shield'),y:()=>T('kalkansız gelir','comes without its shield'),c:[.25,.95,1]},{n:()=>T('Yer Yaran','Groundbreaker'),y:()=>T('zemini yaramaz','cannot split the ground'),c:[1,.50,.12]},{n:()=>T('Son Öfke','Last Fury'),y:()=>T('sonunda çıldırmaz','never goes berserk'),c:[1,.13,.20]}];
  const hex=i=>new THREE.Color(...G[i].c).getHex(),css=i=>'#'+new THREE.Color(...G[i].c).getHexString();
  const ff=z=>z.ff||z.floor||0,gercek=z=>!!z&&z.kind==='dungeon'&&typeof realFloor==='function'&&realFloor(z)&&!z.train&&!z.prolog10&&!z.pvp;
@@ -97286,7 +97286,7 @@ const GUC970=(()=>{
  Kayıt: P.bag971={t,n,c}. Ortak oyunda kapalı. Yeni ışık yok. Kapatma: ?c971=0 */
 const BAG971=(()=>{
  const off=/[?&]c971=0\b/.test(location.search),S={d:null,v:null,a:null,hz:null,y:null,yut:0,yz:null,ar:0,gec:0,izin:0,n:0,err:0},T=(a,b)=>T16(a,b);
- const on=()=>!off&&!NET.on;if(!off)PERSIST.push('bag971');
+ const on=()=>!off&&!NET.on;if(!PERSIST.includes('bag971'))PERSIST.push('bag971');
  const SOZ={king:['Tacım ağır. Al, ya da beni bırak.','The crown is heavy. Take it, or let me go.'],nun:['Su çekiliyor. Bir nefes daha isterim.','The water draws back. I ask for one more breath.'],kok:['Köküm hâlâ derinde. Sana borçlanır.','My root still runs deep. It will owe you.'],smith:['Örs soğudu. Çekicim senin için de iner.','The anvil is cold. My hammer can fall for you too.'],bishop:['Duam bitti. İçine senin adını koyayım mı?','My prayer is over. Shall I put your name in it?']};
  const uygun=e=>on()&&Z&&Z.kind==='dungeon'&&typeof realFloor==='function'&&realFloor(Z)&&!Z.sir714&&!Z.sirt972&&!Z.train&&!Z.prolog10&&e.boss&&BOSS[e.t]&&!e.summon&&!e.mapBoss&&!e.wboss&&!e.practice10&&!e.dummy10&&!P.bag971&&!P.dead&&!S.d&&!S.v;
  const tr=c=>'#'+(c||0x7ff0dc).toString(16).padStart(6,'0');
@@ -98742,7 +98742,7 @@ const PANEL995=(()=>{
 const TEMPO995=(()=>{
  const AK=acik710(995)&&acik710('995tempo'),MEY=['w1altar','altar25','rit910','arena499','breach','skull'],PAZ=['bet5','dice','sac','statue25','relic25','totem','bard','w3seal','camp25'],
   /* borcu geri koyabilen kurucular */KUR={rit910:'rituel910',skull:'lanetliKafatasi',dice:'zar',sac:'kurban',totem:'totem',bard:'ozan'};
- if(AK)PERSIST.push('tempo995');
+ if(!PERSIST.includes('tempo995'))PERSIST.push('tempo995');
  const buyuk=z=>!!(z.kapi955||z.donum268||(z.inter||[]).some(i=>i.kind==='iz954'||i.kind==='sirt972'));
  const hash=(a,k)=>{let h=a|0;for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),0x01000193);h^=h>>>15;return(Math.imul(h,0x85ebca6b)>>>0)/4294967296;};
  function kaldir(z,it){const i=z.inter.indexOf(it);if(i<0)return;z.inter.splice(i,1);it.used=true;it.hidden=true;if(it.g&&it.g.parent)it.g.parent.remove(it.g);
@@ -104878,7 +104878,7 @@ const HAN1104=(()=>{
   if(g.yok[g.tanik]&&!(k===X))r.l.push([`${ad(g.tanik)} ahırdan sağ çıktı ama o geceyi hatırlamıyor.`,`${ad(g.tanik)} came out of the stable alive and remembers nothing of that night.`]);return r;}
  /* ---------- kayıt ve gün ---------- */
  const rec=()=>{const r=P.k1104||(P.k1104={});if(!Array.isArray(r.d))r.d=[];r.n|=0;return r;},kalan=()=>{const r=rec(),g=C.rec().g;return Math.max(0,(r.g!=null?r.g+3:0)-g,(r.kap||0)-g);};
- if(AK)PERSIST.push('k1104');
+ if(!PERSIST.includes('k1104'))PERSIST.push('k1104');
  function bitti(g,k,e){const r=rec(),s=karar(g,k,e),o=C.rec(),kl=C.kl;r.n++;r.g=o.g;r.d.push([o.g,ad(g.X),s.ok?1:0,g.doga,k<0?'yok':e,k<0?'':ad(k)]);if(r.d.length>8)r.d.shift();if(s.kap)r.kap=o.g+6;if(s.dost)r.dost=(r.dost||0)+1;for(const a in s.o)if(o[a]>=0)o[a]=kl(o[a]+s.o[a],0,100);
   s.gold=s.p?YER1097.kur(s.p):0;if(s.gold)P.gold+=s.gold;const son=k===g.X?['Kuyudan geleni buldun.','You found the one from the well.']:k<0?['Kimseyi göstermedin.','You named no one.']:['Yanlış kişiyi gösterdin.','You named the wrong one.'];C.yaz(`Yol Hanı’nda kar gecesi. ${son[0]}`,`A night of snow at the Road Inn. ${son[1]}`,'kale',2);return s;}
  return{AK,S,T2,KI,gec,N,YOL,SDE,CAM,on,gece,dene,saglam,celis,ilgi,nys,nk,yazi,not,sor,bak,yuz,sonSoz,susar,karar,bitti,rec,kalan,ad,DK,rnd};
@@ -107448,7 +107448,7 @@ const PEN1132=(()=>{
    Güven beşe varınca aileyle ahit kurulur, bir daha saldırmaz. Aileler üç rakip çifttir: biriyle ahit kurarsan rakibi seni kokundan tanır ve mal almaz. En çok üç ahit olur.
    Kayıt P.k1133={v,on,kat(ardışık geçilen),en,t(torba),g(güven),a(ahit),bo(borç),av(kızgın aile),n(takas),ka(dokunmadan ölen),bd(ödenen can),bit}. Ortak inişte işlemez. Kapatma: ?c1133=0 */
 const AHIT1133=(()=>{
- const AK=!/[?&]c1133=0\b/.test(location.search),T=(a,b)=>T16(a,b),KAT=50,YER=12,GUV=5;if(AK)PERSIST.push('k1133');
+ const AK=!/[?&]c1133=0\b/.test(location.search),T=(a,b)=>T16(a,b),KAT=50,YER=12,GUV=5;if(!PERSIST.includes('k1133'))PERSIST.push('k1133');
  const on=()=>AK&&!NET.on;
  const MAL={tuz:['Tuz','Salt'],ip:['Kefen ipliği','Shroud thread'],demir:['Demir','Iron'],kor:['Köz','Live coal'],mum:['Mum','Candle'],et:['Et','Meat']},MK=Object.keys(MAL);
  const F={les:{n:['Leşler','The Rotten'],is:'tuz',ver:'ip',ra:'hayvan',s:['Tuz çürümeyi durduruyor. İpi parmağından söküp verdi.','Salt stops the rot. It pulled the thread out of its own finger.']},
@@ -108252,7 +108252,7 @@ const OTUZ1140=(()=>{
    Ortak oyunda kapalı. Kapatma: ?c1141=0 */
 const ASAGI1141=(()=>{
  const AK=!/[?&]c1141=0\b/.test(location.search)&&typeof GECE1103!=='undefined'&&typeof ARA940!=='undefined'&&typeof CK1078!=='undefined',T2=(a,b)=>T16(a,b),KAT=20;
- if(AK&&!PERSIST.includes('k1141'))PERSIST.push('k1141');
+ if(!PERSIST.includes('k1141'))PERSIST.push('k1141');
  const on=()=>AK&&!NET.on&&!!P;
  function rec(){let r=P.k1141;if(!r||typeof r!=='object'||Array.isArray(r))r=P.k1141={v:1,g:0,gor:0,ol:[],k:'',sm:0,as:0,et:0};if(!Array.isArray(r.ol))r.ol=[];return r;}
  const oku=()=>{const r=P&&P.k1141;return r&&typeof r==='object'?r:null;},karar=()=>{const r=on()&&oku();return r?r.k||'':'';},hak=()=>on()&&(P.maxFloor||1)>=KAT;
