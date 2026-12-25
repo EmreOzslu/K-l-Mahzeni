@@ -24,7 +24,7 @@ const SAGLIK1015=(()=>{
  kapi();
  /* --- kemik --- */
  const DUG=['hips','body','chest','head','yaw','armL','armR','legL','legR','kneeL','kneeR','handL','handR'],N=10;
- const dinlen=r=>{const L=[];for(const k of DUG){const o=r[k];if(!o||!o.isObject3D||L.includes(o))continue;const p=o.position,s=o.scale;L.push(o,p.x,p.y,p.z,s.x,s.y,s.z,k,o.parent,0);}return r.b1015=L;};
+ const dinlen=r=>{const L=[];for(const k of DUG){const o=r[k];if(!o||!o.isObject3D||L.includes(o))continue;const p=o.position,s=o.scale;L.push(o,p.x,p.y,p.z,s.x,s.y,s.z,k,o.parent,4*(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.z))+.5);}return r.b1015=L;};
  const sayi=v=>v-v===0;
  /* 760 kemiği bilmediğimiz bir yoldan sahneye kaçmışsa: geri takılır, kapalı kalır, uçan parça listesinden çıkar */
  function tak(e,o,L,i){L[i+8].add(o);o.position.set(L[i+1],L[i+2],L[i+3]);o.scale.setScalar(.0001);o.visible=false;for(const d of DEB)if(d.m===o)d.m=new THREE.Group();yaz(e,L[i+7]+' kopuk');}
@@ -33,7 +33,7 @@ const SAGLIK1015=(()=>{
   if(!sayi(R.scale.x+R.scale.y+R.scale.z))R.scale.setScalar(1);
   const L=r.b1015||dinlen(r);for(let i=0;i<L.length;i+=N){const o=L[i];if(o.parent!==L[i+8]){if(r.B760&&(!o.parent||o.parent===scene))tak(e,o,L,i);continue;}const p=o.position,s=o.scale,t=o.rotation,dx=p.x-L[i+1],dy=p.y-L[i+2],dz=p.z-L[i+3];
    if(!(dx*dx+dy*dy+dz*dz<9)){p.set(L[i+1],L[i+2],L[i+3]);yaz(e,L[i+7]);}
-   if(!(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.z)<=4*(Math.abs(L[i+4])+Math.abs(L[i+5])+Math.abs(L[i+6]))+.5)){s.set(L[i+4],L[i+5],L[i+6]);yaz(e,L[i+7]+' boy');}
+   if(!(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.z)<=L[i+9])){s.set(L[i+4],L[i+5],L[i+6]);yaz(e,L[i+7]+' boy');}
    if(!sayi(t.x+t.y+t.z)){t.set(0,0,0);yaz(e,L[i+7]+' açı');}}
   /* kopan uzuv: 760 bunu animasyonda kapatır, ölüde animasyon çalışmaz */if(e.dead&&r.B760&&!e.gone){const n=r.B760.N;for(const k of KOP){const o=n[k];if(o&&!o.visible&&o.scale.x>.01)o.scale.setScalar(.0001);}}}
  /* --- kopan kafa --- */
