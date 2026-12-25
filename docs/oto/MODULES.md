@@ -194,7 +194,7 @@
 | `99zzz_perf12.js` | Alfa 1.2 · Performans | 19 |
 | `99zzz_rk17.js` | RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi | 9 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
-| `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 22 |
+| `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 23 |
 | `99zzz_tex13.js` | Alfa 1.2+ · Doku yayılımı (Emre'nin son 10 sayfası: assets/tex/n*_*, fx_*) | 4 |
 | `99zzz_v12.js` | Alfa 1.2 · His ve arayüz düzeltmeleri | 11 |
 | `99zzzz_set14.js` | K2 · Ayarlar düzeni: "Görsel" alt başlığı (A7), tek ekran sarsıntısı kontrolü (E5), Kasaba turu + Profiller Ayarlar'da (P5), yeni satırların İngilizcesi (A8). | 5 |
@@ -977,10 +977,13 @@
 | `x/1101a_ortak.js` | 1101a · Kaçakçılık (öneri 30), ortağın hesabı. Kimin satacağı zar değildir: kişinin huyundan, geçmişinden, verdiğin paydan, yükün büyüklüğünden ve aranızda geçenden çıkar. | 1 |
 | `x/1101b_yol.js` | 1101b · Kaçak yük. Dürüst satışta Konsey beşte birini alır; liman almaz ve o hafta aradığına fazla verir. Yük oraya iki yoldan gider: | 11 |
 | `x/1101c_pencere.js` | 1101c · Liman yolu penceresi: solda yük ve limanın aradığı, sağda yol. Ortağın yüzü yazıyla verilir, sayı verilmez. | 8 |
-| `x/1102_a_oyuncu.js` | 1102 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
-| `x/1102_b_gemi.js` | 1102 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
-| `x/1102_c_gemisahne.js` | 1102 · Gemi sahnesinin kurgusu. Süreler SURE1102'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |
-| `x/1102_d_sehir.js` | 1102 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 27 |
-| `x/1102_e_liman.js` | 1102 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
-| `x/1102_f_senet.js` | 1102 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
-| `x/1102_g_akis.js` | 1102 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
+| `x/1102a_celik.js` | 1102a · Gerçek dövme (öneri 51), çelik ve biçim hesabı. Zar yoktur: aynı maden, aynı ısı, aynı çizim hep aynı namluyu verir; oyuncu öğrenir. | 4 |
+| `x/1102b_namlu.js` | 1102b · Dövülen namlu: taslak, eşya, desen dokusu, eldeki model, çanta resmi. | 12 |
+| `x/1102c_tezgah.js` | 1102c · Dövme tezgâhı. Dört durak: biçim (namlu elle çizilir), ocak (ısı renginden okunur), meneviş (renk koşar, sen çekersin), iş. | 14 |
+| `x/1110_a_oyuncu.js` | 1110 · Açılış oyuncuları: assets/kisi/*.glb (MakeHuman CC0 bedenler) + ACCAD yürüyüşleri (CC BY 3.0). | 21 |
+| `x/1110_b_gemi.js` | 1110 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır. | 14 |
+| `x/1110_c_gemisahne.js` | 1110 · Gemi sahnesinin kurgusu. Süreler SURE1110'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. | 31 |
+| `x/1110_d_sehir.js` | 1110 · Kül Kalesi'nin yeni omurgası: Liman → Şehir Kapısı → Ana Yokuş → Kuyu Meydanı → kuzey tepede Konsey sarayı. | 27 |
+| `x/1110_e_liman.js` | 1110 · Liman, senet ve şehre yürüyüş. Kasaba sahnesinin içinde oynar: kesme ve yükleme olmadan oyuna bağlanır. | 63 |
+| `x/1110_f_senet.js` | 1110 · Açılış arayüzü (altyazı, başlık, perde) ve iniş senedi | 11 |
+| `x/1110_g_akis.js` | 1110 · Akış: karakter seçimi → kasaba perde altında hazırlanır → gemi → liman → senet → yürüyüş → oyun. | 6 |
