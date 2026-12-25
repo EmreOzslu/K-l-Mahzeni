@@ -53,5 +53,5 @@ with sync_playwright() as p:
     # elde kalan eser satılır, kemerdeki uyanmaz
     r=J("""const E=ESER1100,x=YASA1100.rast(9),r=E.rec();r.e=[];const e=YASA1100.eser(E.yasa(),x);E.al(e,12);E.tak(e.no);E.S.bk={};for(let u=0;u<8;u++)E.uyan(u);const b=Object.keys(E.S.bk).length,g=P.gold,f=E.sat(e.no);return[b,P.gold-g===f&&f>0,r.e.length,KACAK1101.on()]""");ok('elde kalan eser satılır, kemerde uyanmaz',r==[0,True,0,True],r)
     ok('hata yok',not js,js[:3]);c.close()
-    c,pg,js,ev=ac(b,'&c1078=0&c1105=0');r=json.loads(ev("JSON.stringify([CK1078.dy(),ESER1100.dy(),KALICI1105.on()])"));ok('?c1078=0 ile kapanır',r==[False,True,False],r);c.close();b.close()
+    c,pg,js,ev=ac(b,'&c1078=0&c1105=0');r=json.loads(ev("JSON.stringify([CK1078.dy(),ESER1100.dy(),KALICI1105.on()])"));ok('?c1078=0 ile kapanır',r==[False]*3,r)  # eserler günü 1078'in saatinden okur, saatle birlikte durur;c.close();b.close()
 srv.shutdown();print('TEMİZ' if not hata else 'HATA: '+', '.join(hata));sys.exit(bool(hata))
