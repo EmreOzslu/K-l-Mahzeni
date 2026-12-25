@@ -90808,11 +90808,20 @@ const SB830=(()=>{
  /* döşenebilir gürültü: r yumuşak bulut · g ince bulut · b sırt (çatlak) · a tek başına benek. Bir kez üretilir. */
  let nz=null;
  function gurultu(){if(nz)return nz;const n=128,d=new Uint8Array(n*n*4);let s=9173;const r=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296;};
-  const kat=(f)=>{const g=new Float32Array(f*f);for(let i=0;i<f*f;i++)g[i]=r();return(x,y)=>{const u=x*f,v=y*f,i=Math.floor(u),j=Math.floor(v);let a=u-i,b=v-j;a=a*a*(3-2*a);b=b*b*(3-2*b);const G=(p,q)=>g[((q%f+f)%f)*f+((p%f+f)%f)];return(G(i,j)*(1-a)+G(i+1,j)*a)*(1-b)+(G(i,j+1)*(1-a)+G(i+1,j+1)*a)*b;};};
-  const fb=(f0,o)=>{const L=[];for(let i=0;i<o;i++)L.push(kat(f0<<i));return(x,y)=>{let v=0,a=.5,t=0;for(const l of L){v+=l(x,y)*a;t+=a;a*=.5;}return v/t;};};
+  /* Native 128² grid: precompute the periodic lattice indices and smoothstep
+     weights once per frequency, not four modular lookups per sample/pixel.
+     Keep interpolation arithmetic and local RNG iteration exactly as before. */
+  const eksen=new Map();
+  function axis(f){let X=eksen.get(f);if(X)return X;const a=new Float64Array(n),lo=new Int32Array(n),hi=new Int32Array(n),row=new Int32Array(n),next=new Int32Array(n);
+   for(let x=0;x<n;x++){const u=x/n*f,i=Math.floor(u),v=u-i;a[x]=v*v*(3-2*v);lo[x]=((i%f+f)%f);hi[x]=(((i+1)%f+f)%f);row[x]=lo[x]*f;next[x]=hi[x]*f;}
+   X={a,lo,hi,row,next};eksen.set(f,X);return X;}
+  const kat=f=>{const g=new Float32Array(f*f);for(let i=0;i<g.length;i++)g[i]=r();const X=axis(f);
+   return(x,y)=>{const a=X.a[x],b=X.a[y],i=X.lo[x],j=X.hi[x],row=X.row[y],next=X.next[y];return(g[row+i]*(1-a)+g[row+j]*a)*(1-b)+(g[next+i]*(1-a)+g[next+j]*a)*b;};};
+  const fb=(f0,o)=>{const L=[];let t=0,a=.5;for(let i=0;i<o;i++){L.push(kat(f0<<i));t+=a;a*=.5;}return(x,y)=>{let v=0,a=.5;for(const l of L){v+=l(x,y)*a;a*=.5;}return v/t;};};
   const A=fb(4,4),B=fb(16,3),R=[kat(5),kat(10),kat(20)];
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n,o=(y*n+x)*4;const c=(z,a,b)=>Math.max(0,Math.min(255,((z-a)/(b-a))*255));
-   d[o]=c(A(u,v),.18,.82);d[o+1]=c(B(u,v),.2,.8);let rg=0,am=.6;for(const l of R){rg+=(1-Math.abs(l(u,v)*2-1))*am;am*=.45;}d[o+2]=c(rg,.35,1.02);d[o+3]=r()*255;}
+  const c=(z,a,b)=>Math.max(0,Math.min(255,((z-a)/(b-a))*255));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const o=(y*n+x)*4;
+   d[o]=c(A(x,y),.18,.82);d[o+1]=c(B(x,y),.2,.8);let rg=0,am=.6;for(const l of R){rg+=(1-Math.abs(l(x,y)*2-1))*am;am*=.45;}d[o+2]=c(rg,.35,1.02);d[o+3]=r()*255;}
   nz=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);nz.wrapS=nz.wrapT=THREE.RepeatWrapping;nz.magFilter=THREE.LinearFilter;nz.minFilter=THREE.LinearMipmapLinearFilter;nz.generateMipmaps=true;nz.needsUpdate=true;nz.userData={cache12:1};return nz;}
  /* bölge paleti: uçurumun dibi, sisi, kıvılcımı */
  const PAL=[{dip:0xff5a14,koyu:0x1a0a06,sis:0x2a1a14,kiv:0xff8a3a},{dip:0x18b8a4,koyu:0x04110f,sis:0x0c2624,kiv:0x7cf2e6},{dip:0x86c050,koyu:0x0a1008,sis:0x1a2414,kiv:0xc8ff7a},{dip:0xff3c08,koyu:0x1c0603,sis:0x341008,kiv:0xffa040},{dip:0xa050ff,koyu:0x0c0614,sis:0x1e122c,kiv:0xd8a0ff},{dip:0x2a94e0,koyu:0x04101c,sis:0x0e2030,kiv:0xbfeaff}],DK={mahzen:0,bahce:2,buz:5,kor:3,bosluk:4};/* 767 diyarları: her beş katta uçurumun rengi değişir */
