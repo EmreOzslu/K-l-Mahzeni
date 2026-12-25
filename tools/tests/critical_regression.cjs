@@ -66,10 +66,10 @@ const suites = [
   account + 'v10-c5-routes.test.mjs',
   account + 'character1056.test.mjs',
   account + 'generation_guard1057.test.mjs',
-  account + 'character1056.test.mjs',
-  account + 'generation_guard1057.test.mjs',
+  game + 'crit_nested_on.cjs',
   game + 'v10_c9_switches.cjs',
 ];
+if (new Set(suites).size !== suites.length) throw new Error('Duplicate critical regression suite');
 // Do not forward tokens, authentication variables, or arbitrary NODE_OPTIONS.
 const safeEnv = { TZ: 'UTC', NODE_ENV: 'test' };
 for (const key of ['PATH','HOME','USERPROFILE','SystemRoot','TMP','TEMP','TMPDIR']) {
