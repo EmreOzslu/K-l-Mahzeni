@@ -16282,16 +16282,20 @@ const KARE03=(()=>{
   if(tel)return /Adreno[^0-9]*(7[3-9]\d|8\d\d)|Immortalis|Mali-G(71[05]|72\d|9\d\d)|Xclipse 9[2-9]\d/i.test(g)?{60:'mid',30:'high'}:{60:'mid',30:'mid'};
   return /RTX|GTX (9[678]|1[0-9])|Radeon RX|Radeon Pro|Radeon.*(5[67]|6[6-9]|7[6-9]|90)\d\d|Apple M\d|Intel.*Arc.*[AB]\d\d\d/i.test(g)?{60:'high',30:'high'}:{60:'mid',30:'mid'};};
  const kartAdi=()=>{try{const c=document.createElement('canvas').getContext('webgl'),x=c.getExtension('WEBGL_debug_renderer_info'),n=String(c.getParameter(x?x.UNMASKED_RENDERER_WEBGL:c.RENDERER)||'');const l=c.getExtension('WEBGL_lose_context');if(l)l.loseContext();return n;}catch(e){return '';}};
+ /* Taban: LOW'da mahzenin vitraylı cephesi, uçurumu ve ateşi hiç kurulmaz. Otomatik karar oraya inemez; zorlanan cihazda çözünürlük ve efekt iner.
+    Yalnız 2 GB ve altı Android eskisi gibi LOW açılır. Elle seçilen "düşük" etkilenmez. */
+ const alt=/Android/i.test(navigator.userAgent)&&navigator.deviceMemory>0&&navigator.deviceMemory<=2?0:1;
  let karar=null;
  if(!oto){
   if(!d.t){d={kart:kartAdi(),t:null,b:{},tavan:null};d.t=tahmin(d.kart);}
   /* en üst kademede telefon belleği yetmeyip sayfa çökerse izi kalır: o cihazda bir daha denenmez */
   try{if(localStorage.getItem('km_kare_dene')){d.tavan='mid';localStorage.removeItem('km_kare_dene');}}catch(e){self.KH&&KH(e)}
+  if(alt)for(const k of [30,60]){if(d.t[k]==='low')d.t[k]='mid';if(d.b&&d.b[k]===0)d.b[k]=1;}
   if(d.tavan==='mid')for(const k of [30,60])if(d.t[k]==='high')d.t[k]='mid';
   karar=d.t[SET.fps];if(!['low','mid','high'].includes(karar))karar=null;
   try{localStorage.setItem('km_kare1112',JSON.stringify(d));if(tel&&karar==='high')localStorage.setItem('km_kare_dene','1');}catch(e){self.KH&&KH(e)}
  }
- return{oto,tel,d,karar,tahmin};
+ return{oto,tel,d,karar,tahmin,alt};
 })();
 function qualityBoot489(q,android,tv,mem,karar){
  if(q!=='auto')return q;
@@ -106641,7 +106645,7 @@ const KALITE1112=(()=>{
   for(let n=2;n>0;n--){const t=SIRA[n],ust=n>SIRA.indexOf(ql);if(c+g*KAT[t]*W[ust?0:t==='high'?4:7]<=B*(ust?.88:1))return t;}return 'low';}
  function kademeYaz(){if(KARE03.oto||SET.q!=='auto'||TV10||renderSafe03)return;D.b=D.b||{};D.s=D.s||{};
   for(const t of[30,60]){let k=kademe(QL,S.olcI,S.m,S.c,butce(t)),n=SIRA.indexOf(k);const q=SIRA.indexOf(QL),u=D.b[t];
-   if(D.tavan==='mid')n=Math.min(n,1);if(MOBILE&&+navigator.deviceMemory<=4)n=Math.min(n,1);if(u!=null)n=Math.min(n,u);
+   if(D.tavan==='mid')n=Math.min(n,1);if(MOBILE&&+navigator.deviceMemory<=4)n=Math.min(n,1);if(u!=null)n=Math.min(n,u);n=Math.max(n,KARE03.alt|0);
    if(n<q){if((D.s[t]=(D.s[t]|0)+1)<2)continue;D.b[t]=n;}else D.s[t]=0;/* tek kötü ölçüm kademe düşürmez */
    D.t[t]=SIRA[n];}yaz();}
  function yaz(){if(KARE03.oto)return;D.r=D.r||{};if(S.m>0||S.sag>=40)D.r[hedef()]=S.i;/* yalnız ölçülmüş basamak öğrenilir */try{localStorage.setItem('km_kare1112',JSON.stringify(D));}catch(e){self.KH&&KH(e)}}
@@ -106691,7 +106695,7 @@ const KALITE1112=(()=>{
   const once=S.i,lv=etki(S);if(karar(S,O)){uygula();if(S.i!==once||etki(S)!==lv){gpuSil();S.qAt=-1;}}
   /* öğren: 20 sn düzgün akınca basamağı sakla; bir dakika boyunca en altlarda kalan kademe sonraki açılışta bir iner */
   if(a<h*1.05){if(++S.sag===40)yaz();}else S.sag=0;
-  if(!KARE03.oto&&MODE==='play'&&S.i>=8&&SET.q==='auto'){if(++S.dusuk===120){const n=Math.max(0,SIRA.indexOf(QL)-1),t=hedef();D.b=D.b||{};D.b[t]=Math.min(D.b[t]??2,n);D.t[t]=SIRA[n];yaz();}}else if(S.i<6)S.dusuk=0;
+  if(!KARE03.oto&&MODE==='play'&&S.i>=8&&SET.q==='auto'){if(++S.dusuk===120){const n=Math.max(KARE03.alt|0,SIRA.indexOf(QL)-1),t=hedef();D.b=D.b||{};D.b[t]=Math.min(D.b[t]??2,n);D.t[t]=SIRA[n];yaz();}}else if(S.i<6)S.dusuk=0;
  }
  /* --- eski yöneticiler emekli --- */
  FGOV.sahip=1;TH10.ref=Infinity;for(const k of['bat','bat14'])SET[k]=false;
