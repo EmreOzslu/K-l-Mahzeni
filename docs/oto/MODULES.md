@@ -974,3 +974,6 @@
 | `x/1099a_dava.js` | 1099a · Divan (öneri 35): suç, dava ve hüküm. Yargıçlar uzman değildir: kaledeki yetişkinlerden kurayla çekilen üç kişi. Oyları kanıttan, huylarından ve 1097'deki dostluklarından çıkar. | 3 |
 | `x/1099b_divan.js` | 1099b · Divan'ın işleyişi ve kaledeki yüzü. | 14 |
 | `x/1099c_pencere.js` | 1099c · Divan'ın penceresi: kanıt, üç yargıç, iki hamle, oy taşları. Yargıcın sanıkla arası yalnız oyuncu biliyorsa yazılır (1097); bilmiyorsa yüzünden okuduğu kadarı. | 12 |
+| `x/1100a_yasa.js` | 1100a · Eser bilimi (öneri 31), yasalar. Kuyunun eserleri rastgele değildir ama kuralı yazılı da değildir; her kayıtta kural başkadır ve hepsi aynı kurala uyar. | 2 |
+| `x/1100b_eser.js` | 1100b · Eserler: zindanda bulunur, kaledeki deney taşında sınanır, kemere takılıp kuyuda çalışır. | 18 |
+| `x/1100c_pencere.js` | 1100c · Deney taşının penceresi. Taş: eser, gerilim, sekiz uyaran. Defter: bütün denemeler tek çizelgede; sütunları oyuncu dizer. Doğru dizilişte lekeler her satırda bir tepe çizer, yanlışta dağılır; oyun söylemez. | 6 |

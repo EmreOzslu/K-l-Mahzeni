@@ -1,0 +1,3 @@
+dal: claude/nifty-shannon-i6kb3b
+tarih: 2026-12-25
+modül: src/js/x/eser1100/ (1100a_yasa, 1100b_eser, 1100c_pencere)
