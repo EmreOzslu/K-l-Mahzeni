@@ -1,11 +1,11 @@
 /* 1134 · Ustalar (öneri 53): kuyuya dağılmış yirmi dört usta. Her biri bir işin adamı, her biri tek bir usul bilir. Usul menüden açılmaz:
    ustanın katına inersin, yanında dövüşürsün, gösterdiğini yeterince yaparsan öğrenirsin. Usta o sırada ölürse usul de ölür; öğrenen yoksa kimse bir daha öğrenemez.
-   Beklemenin de sonu var: geçtiğin kattaki ustayı kırk iniş aramazsan orada ölür. Dersten sonra seninle kattan sağ çıkarsa kaleye yerleşir, usulü güçlenir.
+   Aranmayan usta ölmez, katında bekler (2026-12-25, Emre). Dersten sonra seninle kattan sağ çıkarsa kaleye yerleşir, usulü güçlenir.
    Üç yer: el, ayak, nefes. Her birine tek usul. Yerler karaktere göre değişir (tohumlu).
-   Kayıt P.us1134={v,t:tohum,n:iniş,l:{usul:1},o:{usul:kat},k:{usul:1 kalede},p:{usul:sayaç},w:{el,ayak,nefes},s:{usul:başlangıç}}. Dövüş 1134b, beden 1134c, yerler 1134d. Kapatma ?c1134=0 */
+   Kayıt P.us1134={v,t:tohum,l:{usul:1},o:{usul:kat},k:{usul:1 kalede},p:{usul:sayaç},w:{el,ayak,nefes},b2}. Dövüş 1134b, beden 1134c, yerler 1134d. Kapatma ?c1134=0 */
 PERSIST.push('us1134');
 const USTA1134=(()=>{
- const AK=acik710(1134),T=(a,b)=>T16(a,b),t2=q=>T16(q[0],q[1]),VAKIT=40,GR=['el','ayak','nefes'],GAD={el:['El','Hand'],ayak:['Ayak','Foot'],nefes:['Nefes','Breath']};
+ const AK=acik710(1134),T=(a,b)=>T16(a,b),t2=q=>T16(q[0],q[1]),GR=['el','ayak','nefes'],GAD={el:['El','Hand'],ayak:['Ayak','Foot'],nefes:['Nefes','Breath']};
  /* g yer · ad · iş · u usul adı · e etkisi · n kaç kez · d derste istenen · s ilk söz · b bitiş sözü · r görünüş */
  const U={
   ters:{g:'el',ad:'Hrolf',is:['Kasap','Butcher'],u:['Tersten','From behind'],e:['Arkası sana dönük düşmana %60 fazla vurursun.','60% more damage to an enemy facing away.'],n:12,d:['Arkadan 12 kez vur','Strike 12 times from behind'],s:['Hayvan yüzüne bakarken kesilmez. İkinize de ayıp.','You do not cut an animal while it looks at you. It shames you both.'],b:['Tamam. Bıçağı da al diyeceğim, bıçağım yok.','Good. I would give you the knife too, if I still had one.'],r:['cirakd','satir','m',{yas:.55,kilo:1,s:'kel',sakal:'biyik',en:1.12}]},
@@ -34,17 +34,15 @@ const USTA1134=(()=>{
   ipten:{g:'nefes',ad:'Toke',is:['İpten dönen','The hanged man'],u:['Son söz','Last words'],e:['Canın üçte birin altındayken %35 fazla vurur, %15 az hasar alırsın.','Below a third of your life you hit 35% harder and take 15% less damage.'],n:12,d:['Canın üçte birin altındayken 12 kez vur','Strike 12 times while below a third of your life'],s:['İp koptu. Yargıç “bir daha” dedi, ben kalmadım.','The rope broke. The judge said “again”. I did not stay.'],b:['Gördün mü, en sonda bir şey daha varmış.','You see, there was something more at the very end.'],r:['dilenci','kilic','m',{yas:.5,kilo:-.6,sakal:'yok',kir:.8,s:'uzun'}]}};
  const UK=Object.keys(U);
  let YR=null,YT=-1;
- function rec(){if(!P)return null;let r=P.us1134;if(!r||typeof r!=='object'||!r.t){r=P.us1134={v:1,t:1+Math.floor(Math.random()*2e9),n:0,l:{},o:{},k:{},p:{},w:{},s:{}};sayac(r,1);}for(const k of['l','o','k','p','w','s'])if(!r[k]||typeof r[k]!=='object')r[k]={};return r;}
+ function rec(){if(!P)return null;let r=P.us1134;if(!r||typeof r!=='object'||!r.t){r=P.us1134={v:1,t:1+Math.floor(Math.random()*2e9),l:{},o:{},k:{},p:{},w:{}};}for(const k of['l','o','k','p','w'])if(!r[k]||typeof r[k]!=='object')r[k]={};
+  /* 2026-12-25 (Emre): ustalar artık süresiz bekler. Eskiden kimse uğramadığı için ölenler bir kez geri gelir */
+  if(!r.b2){r.b2=1;delete r.s;for(const u of UK)if(r.o[u]&&!r.l[u])delete r.o[u];}return r;}
  /* yerler: 2. ile 98. kat arası, dörder katlık yirmi dört aralık; patron katlarına düşmez */
  function yerler(r){if(YT===r.t)return YR;const R=KSF950.RNG(r.t),L=UK.slice(),dol=new Set(),o={};for(let i=L.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[L[i],L[j]]=[L[j],L[i]];}L.forEach((u,i)=>{let f=2+i*4+Math.floor(R()*4);while(f%5===0||dol.has(f))f++;dol.add(f);o[u]=f;});YR=o;YT=r.t;return o;}
  const kat=(r,u)=>yerler(r)[u],olu=(r,u)=>r.o[u]|0,bilir=(r,u)=>!!r.l[u],on=()=>AK&&!guestNet()&&!(NET&&NET.on);
- const burada=(r,f)=>UK.find(u=>kat(r,u)===f)||null,vakit=(r,u)=>r.s[u]==null?null:Math.max(0,VAKIT-(r.n-r.s[u]));
- /* geçilen kattaki ustaların süresi işlemeye başlar; eski kayıtta hepsi birden başlamaz */
- function sayac(r,ilk){let i=0;const Y=yerler(r);UK.slice().sort((a,b)=>Y[b]-Y[a]).forEach(u=>{if(r.s[u]==null&&!r.l[u]&&!r.o[u]&&Y[u]<=(P.maxFloor||0))r.s[u]=r.n+(ilk?6*i++:0);});}
- /* her inişte bir: süresi dolan ustalardan yalnız biri ölür */
- function indi(f){const r=rec();if(!r)return null;r.n++;sayac(r);for(const u of UK)if(!r.l[u]&&!r.o[u]&&kat(r,u)!==f&&r.s[u]!=null&&r.n-r.s[u]>=VAKIT){r.o[u]=kat(r,u);return u;}return null;}
+ const burada=(r,f)=>UK.find(u=>kat(r,u)===f)||null;
  function tak(r,u){if(!r.l[u])return false;r.w[U[u].g]=r.w[U[u].g]===u?null:u;return true;}
- function ogren(r,u){if(r.l[u])return false;r.l[u]=1;delete r.s[u];delete r.p[u];const g=U[u].g;if(!r.w[g])r.w[g]=u;return true;}
+ function ogren(r,u){if(r.l[u])return false;r.l[u]=1;delete r.p[u];const g=U[u].g;if(!r.w[g])r.w[g]=u;return true;}
  const guc=(r,u)=>r.k[u]&&!r.o[u]?1.25:1,ad=u=>T(`${t2(U[u].is)} ${U[u].ad}`,`${U[u].ad}, ${t2(U[u].is).toLowerCase()}`);
- return{AK,T,t2,U,UK,GR,GAD,VAKIT,rec,on,kat,olu,bilir,burada,vakit,sayac,indi,tak,ogren,guc,ad,yerler};
+ return{AK,T,t2,U,UK,GR,GAD,rec,on,kat,olu,bilir,burada,tak,ogren,guc,ad,yerler};
 })();

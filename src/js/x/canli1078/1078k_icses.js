@@ -10,7 +10,7 @@ const SES1078=(()=>{
  const A=[1,3,8,18,36];/* düzey eşikleri */
  function rec(){const r=C.rec();if(!r.ses||typeof r.ses!=='object')r.ses={p:{},k:{},g:-9};const s=r.ses;if(!s.p||typeof s.p!=='object')s.p={};if(!s.k||typeof s.k!=='object')s.k={};return s;}
  const duz=k=>{const v=rec().p[k]||0;let d=0;while(d<5&&v>=A[d])d++;return d;};
- function art(k,m){if(!C.on()||!V[k])return;const s=rec(),a=duz(k);s.p[k]=Math.min(60,(s.p[k]||0)+m);const b=duz(k);if(b>a&&b>=2)C.yaz(`İçindeki bir ses yükseldi: ${V[k].n[0]}.`,`A voice in you has grown louder: ${V[k].n[1]}.`,'murit',1);}
+ function art(k,m){if(!C.dy()||!V[k])return;const s=rec(),a=duz(k);s.p[k]=Math.min(60,(s.p[k]||0)+m);const b=duz(k);if(b>a&&b>=2)C.yaz(`İçindeki bir ses yükseldi: ${V[k].n[0]}.`,`A voice in you has grown louder: ${V[k].n[1]}.`,'murit',1);}
  /* olay → [ses, satırlar[tr,en], cevap veren ses, cevaplar] */
  const L={
   inis:['suskun',[['Burada biri daha nefes alıyor. Ağzını kapatmış.','Someone else is breathing here. They have covered their mouth.'],['Küçük bir ateş. Küçük ateşi insan yakar.','A small fire. Only people light small fires.'],['Ayak izi taze. Topuğu içe basıyor, yorgun.','A fresh footprint. The heel turns in. Tired.']],'el',[['Arkası dönük olsa iyi olurdu.','It would be better if their back were turned.'],['İyi bıçağı var mıdır?','Do you think they have a good knife?']]],
@@ -34,7 +34,7 @@ const SES1078=(()=>{
  function soyle(v,s){msg(`<b style="color:${V[v].c}">${T(V[v].n[0],V[v].n[1])}</b> · <i style="color:#cbbfa8">${T(s[0],s[1])}</i>`);}
  /* olayı konuş; aynı satır sırası gelmeden tekrar edilmez */
  function de(id,zor){const s=rec(),o=L[id];if(!o||s.sus||!zor&&saat-son<45)return false;const v=o[0],n=s.k[id]=(s.k[id]|0)+1;son=saat;soyle(v,o[1][(n-1)%o[1].length]);if(o[2]&&o[3].length&&(id==='kulyalan'?duz('suskun')>=1:duz(o[2])>=2))sonra={t:3.4,v:o[2],s:o[3][(n-1)%o[3].length]};return true;}
- function katta(){if(!C.on()||!C.gercek(Z)||Z.boss)return '';const b=EKO1078.rec().b[C.band(Z.floor)],K=[];if(EKP1078.S.z===Z&&EKP1078.S.e)K.push('ekip');if(RAK1078.S.z===Z&&RAK1078.S.o)K.push('inis');if(Z.inter.some(i=>i.kind==='ceset1078'))K.push('ceset');if(EKO1078.S.z===Z&&EKO1078.S.alfa)K.push('alfa');if(EKO1078.S.z===Z&&EKO1078.S.sofra.length)K.push('sofra');
+ function katta(){if(!C.dy()||!C.gercek(Z)||Z.boss)return '';const b=EKO1078.rec().b[C.band(Z.floor)],K=[];if(EKP1078.S.z===Z&&EKP1078.S.e)K.push('ekip');if(RAK1078.S.z===Z&&RAK1078.S.o)K.push('inis');if(Z.inter.some(i=>i.kind==='ceset1078'))K.push('ceset');if(EKO1078.S.z===Z&&EKO1078.S.alfa)K.push('alfa');if(EKO1078.S.z===Z&&EKO1078.S.sofra.length)K.push('sofra');
   /* Kül yalnız ortada saklanacak bir şey varsa yalan söyler */
   if(K.length&&duz('kul')>=2&&Math.random()<.1+.05*duz('kul'))return 'kulyalan';if(K.length)return K[0]==='ekip'?'ekip':K[Math.floor(Math.random()*K.length)];
   if(TOR1078.S.z===Z&&TOR1078.S.L.length&&Math.random()<.35)return 'tore';if(Math.random()<.3){if(b[0]+b[1]>2.9)return 'bol';if(b[0]+b[1]<.7)return 'az';}return '';}
@@ -43,10 +43,10 @@ const SES1078=(()=>{
   ON.add('kill',e=>{if(e&&!e.dummy&&!e.dummy10&&!e.owner)art('el',e.boss?.6:.012);if(e&&e.rak1078!==undefined)art('utanc',3);},0,'ses1078');
   ON.add('die',()=>{art('ikinci',2);return undefined;},-500,'ses1078');
   ON.add('bolge',y=>{bek=y===TOWN?9:6.5;sonra=null;kap=y===TOWN?'kale':'kat';},0,'ses1078');
-  C.gun('ses',90,(r,g)=>{const s=rec(),p=P.gold||0;if(p>(s.p0||0))art('tarti',.35);s.p0=p;art('kul',P.floor>(s.d0||0)?.3:.08);s.d0=Math.max(s.d0||0,P.floor||0);if(r.has>14||r.amb<20)art('utanc',.12);if(r.ekp&&r.ekp.some(e=>e.d==='kayip'))art('utanc',.25);if(EKO1078.S.sofra.length)art('suskun',.15);art('suskun',.06);});
+  C.dgun('ses',90,(r,g)=>{const s=rec(),p=P.gold||0;if(p>(s.p0||0))art('tarti',.35);s.p0=p;art('kul',P.floor>(s.d0||0)?.3:.08);s.d0=Math.max(s.d0||0,P.floor||0);if(r.has>14||r.amb<20)art('utanc',.12);if(r.ekp&&r.ekp.some(e=>e.d==='kayip'))art('utanc',.25);if(EKO1078.S.sofra.length)art('suskun',.15);art('suskun',.06);});
   XTICK.push(dt=>{dt=dt||.016;saat+=dt;if(sonra&&(sonra.t-=dt)<=0){const q=sonra;sonra=null;if(!rec().sus)soyle(q.v,q.s);}
-   if(bek>0&&MODE==='play'&&!PANEL&&!BOON_OPEN&&(bek-=dt)<=0&&C.on()&&P.k1078){const id=kap==='kale'?(Z===TOWN?kalede():''):katta();if(id)de(id);}});
-  ON.add('hurtSon',()=>{if(!P||P.dead||saat-canT<120||!C.on()||!P.k1078||P.hp>ST.maxHp*.22||P.hp<=0)return;canT=saat;de(duz('ikinci')>=1?'can':'canel',1);},0,'ses1078');
+   if(bek>0&&MODE==='play'&&!PANEL&&!BOON_OPEN&&(bek-=dt)<=0&&C.dy()&&P.k1078){const id=kap==='kale'?(Z===TOWN?kalede():''):katta();if(id)de(id);}});
+  ON.add('hurtSon',()=>{if(!P||P.dead||saat-canT<120||!C.dy()||!P.k1078||P.hp>ST.maxHp*.22||P.hp<=0)return;canT=saat;de(duz('ikinci')>=1?'can':'canel',1);},0,'ses1078');
  }
  const html=()=>{const s=rec();return `<aside class="ck8v"><h5>${T('İçindekiler','Those inside you')}</h5>${Object.keys(V).sort((a,b)=>(s.p[b]||0)-(s.p[a]||0)).map(k=>{const d=duz(k);return `<div class="${d?'':'yok'}"><b style="color:${V[k].c}">${T(V[k].n[0],V[k].n[1])}</b><span class="ck8vd" role="img" aria-label="${d}/5">${[0,1,2,3,4].map(i=>`<i class="${i<d?'d':''}" ${i<d?`style="background:${V[k].c}"`:''}></i>`).join('')}</span><small>${d?T(V[k].d[0],V[k].d[1]):T('Henüz konuşmadı.','It has not spoken yet.')}</small></div>`;}).join('')}<button type="button" class="btn" data-ses8 aria-pressed="${!!s.sus}">${s.sus?T('Sesleri dinle','Listen to them'):T('Sesleri sustur','Silence them')}</button></aside>`;};
  return{V,L,rec,duz,art,de,katta,kalede,html,sustur(){const s=rec();s.sus=s.sus?0:1;sonra=null;save();}};

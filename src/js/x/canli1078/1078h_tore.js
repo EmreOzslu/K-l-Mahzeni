@@ -9,7 +9,7 @@ const TOR1078=(()=>{
  const AD={fire:['Köz Yiyen','Ember-Eater'],cold:['Kış Getiren','Winter-Bringer'],light:['Gök Çatlatan','Sky-Splitter'],phys:['Kemik Kıran','Bone-Breaker'],uzak:['Görünmeyen','The Unseen']};
  function rec(){const r=C.rec();if(!Array.isArray(r.tor)||r.tor.length!==5)r.tor=[0,1,2,3,4].map(()=>({s:{},n:0,uz:0,k:'',b:0,ad:''}));return r;}
  function baskin(t){if(t.n<ESIK)return '';if(t.uz/t.n>.72)return 'uzak';let k='',v=0,h=0;for(const e in t.s){h+=t.s[e];if(t.s[e]>v){v=t.s[e];k=e;}}return h&&v/h>.52?k:'';}
- C.gun('tore',70,(r,g)=>{rec();r.tor.forEach((t,a)=>{if(t.k&&t.b<=g){const e=t.k;t.k='';C.yaz(`${ACTS[a].n}: ${TR[e].n[0].toLocaleLowerCase('tr')} töresi unutuldu.`,`${ACTS[a].n}: the custom of ${TR[e].n[1].toLowerCase()} is forgotten.`,'tore');}
+ C.dgun('tore',70,(r,g)=>{rec();r.tor.forEach((t,a)=>{if(t.k&&t.b<=g){const e=t.k;t.k='';C.yaz(`${ACTS[a].n}: ${TR[e].n[0].toLocaleLowerCase('tr')} töresi unutuldu.`,`${ACTS[a].n}: the custom of ${TR[e].n[1].toLowerCase()} is forgotten.`,'tore');}
    const k=baskin(t);if(k&&k!==t.k){t.k=k;t.b=g+OMUR;t.ad=k;t.s={};t.n=0;t.uz=0;C.yaz(`${ACTS[a].n} halkı yeni bir töre edindi: ${TR[k].n[0].toLocaleLowerCase('tr')}. Sana artık “${AD[k][0]}” diyorlar.`,`The people of ${ACTS[a].n} have taken up a new custom: ${TR[k].n[1].toLowerCase()}. They call you “${AD[k][1]}” now.`,'tore',2);}
    else if(k){t.b=g+OMUR;t.s={};t.n=0;t.uz=0;}});});
  /* ---------- görünüş ---------- */
@@ -26,7 +26,7 @@ const TOR1078=(()=>{
  function kir(z,t,p){for(const e of S.L)if(!e.dead)coz(e);t.b=Math.max(C.rec().g+1,t.b-4);sfx('break');shake(.25);smoke(p.x,.8,p.z,LOW?4:10,[.3,.26,.2],.9,1.3);dropMat('ruh',2,p.x,p.z);let n=0;for(const e of z.enemies)if(!e.dead&&!e.boss&&!e.aggro&&Math.hypot(e.x-p.x,e.z-p.z)<22){e.aggro=true;n++;}msg(T('Korkuluk dağıldı. Töre bu katta çözüldü, ama sesi duyuldu.','The effigy falls apart. The custom is broken on this floor, but the noise carried.'));save();}
  if(C.AK){
   ON.add('floor',katta,-240,'tor1078');
-  ON.add('kill',e=>{if(!e||!C.on()||!C.gercek(Z)||e.owner||e.summon||e.ally||e.boss||e.pvp||e.dummy||e.dummy10)return;const t=rec().tor[Z.act];if(!t)return;const k=e.e865||'phys';t.s[k]=(t.s[k]||0)+1;t.n++;if(Math.hypot(e.x-P.x,e.z-P.z)>4.6)t.uz++;},0,'tor1078');
+  ON.add('kill',e=>{if(!e||!C.dy()||!C.gercek(Z)||e.owner||e.summon||e.ally||e.boss||e.pvp||e.dummy||e.dummy10)return;const t=rec().tor[Z.act];if(!t)return;const k=e.e865||'phys';t.s[k]=(t.s[k]||0)+1;t.n++;if(Math.hypot(e.x-P.x,e.z-P.z)>4.6)t.uz++;},0,'tor1078');
  }
  return{TR,AD,S,rec,baskin,katta,coz,kir,geo,korkuluk};
 })();

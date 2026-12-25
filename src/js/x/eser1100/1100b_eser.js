@@ -6,6 +6,9 @@
 PERSIST.push('k1100');
 const ESER1100=(()=>{
  const T2=(a,b)=>T16(a,b),C=CK1078,Q=YASA1100,Y=YER1097,AK=acik710(1100)&&C.AK,S={ys:null,y:null,mz:null,ib:null,t:0,sus:0,bk:{},ic:0,of:0,rs:{},son:null,ku:null};
+ KSF950.ayar(1100,['Kuyunun eserleri','Relics of the well'],['Katlarda gizli kuralı olan eserler çıkar, deney taşında çözülür, kemerde uyanır. Kapalıyken yenisi çıkmaz; elindekini satabilirsin.','Relics with hidden rules appear on the floors, are solved on the testing stone and wake on your belt. While off no new ones appear; you can still sell what you hold.']);
+ /* dy(): yeni eser çıkar ve kemerdeki uyanır. on(): elde kalanın satışı ve limanı */
+ const dy=()=>on()&&KSF950.acik(1100);
  const on=()=>AK&&C.on(),rec=()=>{const r=P.k1100||(P.k1100={});if(r.s==null)r.s=(Math.random()*2147483647)|0;for(const k of['e','ku','n','ky'])if(!Array.isArray(r[k]))r[k]=[];if(!Array.isArray(r.cr)||r.cr.length!==8)r.cr=[0,1,2,3,4,5,6,7];r.no=r.no|0;r.bs=r.bs|0;return r;};
  const yasa=()=>{const r=rec();if(S.ys!==r.s){S.ys=r.s;S.y=Q.yasa(r.s);}return S.y;},bul=n=>rec().e.find(e=>e.no===n);
  const UY=[['Ateş','Fire'],['Buz','Ice'],['Şimşek','Lightning'],['Kan','Blood'],['Çan','Bell'],['Kül','Ash'],['Sarsıntı','Jolt'],['Sessizlik','Silence']],OL=[['ateşle vurunca','when you strike with fire'],['buzla vurunca','when you strike with ice'],['şimşekle vurunca','when you strike with lightning'],['ağır yara alınca','when you are badly hurt'],['kritik vurunca','on a critical hit'],['bir şey ölünce','when something dies'],['yuvarlanınca','when you roll'],['üç saniye vurmadan durunca','after three seconds without striking']];
@@ -62,7 +65,7 @@ const ESER1100=(()=>{
  function tak(no){const r=rec();if(!bul(no))return 0;if(r.ku.includes(no))r.ku=r.ku.filter(n=>n!==no);else{if(r.ku.length>=2)r.ku.shift();r.ku.push(no);}save();return 1;}
  /* ---------- dövüş ---------- */
  const SK=el=>{const s=Object.assign({},skillInst(P.load[0]||CLASSES[P.cls].load[0]),{call:1});if(el)s.el=el;return s;},cev=(R0,f)=>{for(const e of Z.enemies.slice())if(!e.dead&&!e.ally&&Math.hypot(e.x-P.x,e.z-P.z)<R0+(e.r||.4))f(e,Math.hypot(e.x-P.x,e.z-P.z)||1);};
- function uyan(u){if(S.ic||!on()||!P.k1100||!C.gercek(Z)||P.dead)return;const r=P.k1100;for(const no of r.ku.slice()){const e=bul(no);if(!e||Q.uy(yasa(),e)!==u||(S.bk[no]||0)>0)continue;S.bk[no]=10;S.ic=1;try{calis(e,e.be&&e.bt?1:.6);}finally{S.ic=0;}if(!(e.be&&e.bt)){if(!e.be){e.be=1;msg(`<b style="color:#d4ba8a">${ad(e)}</b> · ${T2('uyandı. ','woke. ')}${T2(...ET[Q.etki(yasa(),e)])}. ${T2('Neyin uyandırdığını sen gördün.','You saw what woke it.')}`);not(e);}e.g++;if(e.g>=Q.SON)parca(e);}}}
+ function uyan(u){if(S.ic||!dy()||!P.k1100||!C.gercek(Z)||P.dead)return;const r=P.k1100;for(const no of r.ku.slice()){const e=bul(no);if(!e||Q.uy(yasa(),e)!==u||(S.bk[no]||0)>0)continue;S.bk[no]=10;S.ic=1;try{calis(e,e.be&&e.bt?1:.6);}finally{S.ic=0;}if(!(e.be&&e.bt)){if(!e.be){e.be=1;msg(`<b style="color:#d4ba8a">${ad(e)}</b> · ${T2('uyandı. ','woke. ')}${T2(...ET[Q.etki(yasa(),e)])}. ${T2('Neyin uyandırdığını sen gördün.','You saw what woke it.')}`);not(e);}e.g++;if(e.g>=Q.SON)parca(e);}}}
  function parca(e){const r=rec();r.e.splice(r.e.indexOf(e),1);r.ku=r.ku.filter(n=>n!==e.no);P.hp=Math.max(1,P.hp-ST.maxHp*.35);sfx('boom');shake(.6);sparks(P.x,1,P.z,[[1,.7,.3]],40,6,.8,.2);msg(T2(`${ad(e)} kemerinde patladı.`,`${ad(e)} burst on your belt.`));save();}
  function calis(e,k){const t=Q.etki(yasa(),e),R1=[[1,.55,.2],[.6,.9,.6],[.5,.6,.8],[.7,.6,.9],[.9,.85,.7],[.8,.75,.6],[1,.8,.3],[.7,.6,.9],[.6,.85,1],[.6,.75,.3],[1,.35,.2],[.85,.8,.7]][t];sparks(P.x,1.1,P.z,[R1],16,3.4,.6,.12);
   if(t===0)cev(4,q=>dealHit(q,SK(),2.2*k,{fx:P.x,fz:P.z,kb:3,noLuck:1}));else if(t===1)P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.09*k);else if(t===2)cev(6.5,q=>{q.ail.chill=Math.max(q.ail.chill||0,3.5*k);});
@@ -74,13 +77,13 @@ const ESER1100=(()=>{
   sfx('ui_ok');}
  /* ---------- deney taşı ---------- */
  function tezgah(){const b=RG.box,c=RG.cyl,A=[[c,0,.12,0,1.25,.24,1.05,0x4c463c],[c,0,.5,0,.75,.62,.62,0x5a5347],[c,0,.86,0,1.15,.16,.95,0x6b6355],[c,0,.95,0,.4,.04,.4,0x2e2a25]];for(let i=0;i<8;i++){const w=i*.785;A.push([c,Math.cos(w)*.92,.96,Math.sin(w)*.74,.1,.07,.1,[0x8a3a1c,0x8aa4ac,0x9a6a34,0x5a1a18,0x9a8450,0x77716a,0x4e463c,0x1c1a1a][i]]);}for(const e of[-1,1])A.push([c,e*1.5,1.05,-.5,.05,2.1,.05,0x3b2c20],[b,e*1.5,.05,-.5,.4,.1,.4,0x3b2c20]);A.push([b,0,2.12,-.5,3.2,.08,.08,0x3b2c20],[b,-.8,1.72,-.5,.9,.7,.03,0x4a5a56],[b,.95,1.86,-.5,.02,.4,.02,0x2a2622],[c,.95,1.6,-.5,.12,.2,.12,0x8a7040]);return KIR718.paint(A);}
- function kale(){if(S.ib&&TOWN.inter.includes(S.ib.i))return;const p=C.yer(TOWN,45,20,2.6)||C.yer(TOWN,24,40,2.4);if(!p)return;const m=KIR718.ob(TOWN,tezgah(),p.x,0,p.z),i={kind:'eser1100',x:p.x,z:p.z+1.3,r:1.9,get label(){return T2('Deney taşı','The testing stone');},get hidden(){return !on()||!(P.k1100&&P.k1100.no);},act(){PEN1100.ac('tas');}};S.ib={m,i,p,e:null};TOWN.inter.push(i);}
+ function kale(){if(S.ib&&TOWN.inter.includes(S.ib.i))return;const p=C.yer(TOWN,45,20,2.6)||C.yer(TOWN,24,40,2.4);if(!p)return;const m=KIR718.ob(TOWN,tezgah(),p.x,0,p.z),i={kind:'eser1100',x:p.x,z:p.z+1.3,r:1.9,get label(){return T2('Deney taşı','The testing stone');},get hidden(){return !on()||!(P.k1100&&P.k1100.no)||!dy()&&!P.k1100.e.length;},act(){PEN1100.ac('tas');}};S.ib={m,i,p,e:null};TOWN.inter.push(i);}
  function ustu(){const b=S.ib;if(!b)return;const e=on()&&P.k1100&&PEN1100.S.no?bul(PEN1100.S.no):null,k=e?[e.m,e.b,e.i].join():'';if(b.k===k)return;b.k=k;if(b.e){TOWN.group.remove(b.e);b.e.geometry.dispose();b.e=null;}if(e){b.e=ag(e,.9);b.e.position.set(b.p.x,.96,b.p.z);TOWN.group.add(b.e);}}
  if(AK){
-  ON.add('bolge',y=>{if(y===TOWN){kale();return;}if(on()&&C.sade(y)&&y.floor>0)try{kur(y);}catch(e){console.warn('1100',e);}},6,'eser1100');
+  ON.add('bolge',y=>{if(y===TOWN){kale();return;}if(dy()&&C.sade(y)&&y.floor>0)try{kur(y);}catch(e){console.warn('1100',e);}},6,'eser1100');
   ON.add('hit',(e,s,d,cr)=>{if(S.ic||!P||!P.k1100||!P.k1100.ku.length||!s||s.call)return;S.son=s.el;S.sus=0;const u=s.el==='fire'?0:s.el==='cold'?1:s.el==='light'?2:-1;if(u>=0)uyan(u);if(cr)uyan(4);},0,'eser1100');
   ON.add('hurtSon',(q,k)=>{if(P&&P.k1100&&k>=ST.maxHp*.08)uyan(3);},0,'eser1100');ON.add('kill',e=>{if(P&&P.k1100&&!S.ic)uyan(5);},0,'eser1100');ON.add('roll',()=>{if(P&&P.k1100)uyan(6);},0,'eser1100');
   ON.add('preHit',(e,s,q)=>{if(S.of>0&&s&&!s.cosm)q.m*=1.22;},0,'eser1100');
   XTICK.push(dt=>{if(!P||!(dt>0))return;if(Z===TOWN){if((S.t-=dt)<=0){S.t=.5;kale();ustu();}return;}if(S.of>0)S.of-=dt;const r=P.k1100;if(!r||!r.ku||!r.ku.length||MODE!=='play')return;for(const k in S.bk)if(S.bk[k]>0)S.bk[k]-=dt;S.sus+=dt;if(S.sus>3&&S.sus<90){if(Z.enemies.some(e=>!e.dead&&!e.ally&&Math.hypot(e.x-P.x,e.z-P.z)<9)){S.sus=0;uyan(7);}}});}
- return{KON,AK,S,on,rec,yasa,bul,ad,etk,uyn,fiyat,UY,OL,MAL,BIC,IZ,ET,ag,resim,kur,koy,al,deney,kaza,kapali,sat,tak,uyan,calis,kale,ustu,not};
+ return{KON,AK,S,on,dy,rec,yasa,bul,ad,etk,uyn,fiyat,UY,OL,MAL,BIC,IZ,ET,ag,resim,kur,koy,al,deney,kaza,kapali,sat,tak,uyan,calis,kale,ustu,not};
 })();
