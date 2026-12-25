@@ -96,6 +96,7 @@ def kur():
         for i in range(5):CZ.el((a[0]*(1+.02*i),a[1]+.06-.105*i,.10-.006*i),(.155-.008*i,.10,.115-.012*i),(12,0,0),.006)
         CZ.kutu((a[0]*1.04,a[1]-.15,.022),(.140,.29,.022),yu=.02,k=.01)
     Y.ekle(CZ.ag(0,.002,20,lambda v,n:cizik(v,n,1.4,.002)),DM,'Çizme')
+    Y.bag={'Omuzluk':'kol','Kolluk':'kol','Anahtar halesi':'hale!','Anahtar topuz':'topuz!','Kafes fener':'fener!','Baş':'omurga!','Kafes':'omurga!','Mahzen kapısı':'omurga','Kemer':'omurga','Anahtar destesi':'omurga'}
     Y.kem=[('omurga',[(0,.06,1.38),(0,-.02,1.70),(0,.0,2.08),(0,.0,2.48),(0,-.16,2.66),(0,-.26,2.98)])]+[('kol',[(om[0]*s,.02,2.42),e,h,tuple(V(*h)+(V(-1.02,-.84,1.80)-V(*KL[0][2]) if s<0 else V(.0,-.20,-.14)))]) for s,e,h in KL]+[('bacak',[(.22*s,.04,1.40),k_,a,(a[0]*1.04,a[1]-.34,.05)]) for s,k_,a in LB]+[('topuz',[tuple(sb+ek*.9),tuple(sb+ek*2.0),tuple(sb+ek*3.3)]),('fener',[tuple(zz+V(0,0,-.05)),tuple(zt+V(0,0,.22)),tuple(zt+V(0,0,-.30))]),('hale',[tuple(hb),(0,.52,3.3)])]
     Y.baba={'topuz':'kol','fener':'kol'};Y.kes={'topuz':[(0,.0)],'fener':[(0,.1)],'hale':[(0,.08)]};Y.ic='et';Y.oz=900;Y.yogun={'hale':.25,'topuz':.8,'fener':1.3};Y.sonum=[.2,2.2]
     Y.zayif=['Göğsündeki mahzen kapısı: üç kilidi kırılınca açılır, içindeki kor savunmasız kalır'];Y.kam=dict(aci=-24,lens=55);Y.ayr=[((0,-.3,2.80),2.6,-18,2),((0,-.4,1.95),3.4,-22,0),((.0,.2,3.30),4.6,-14,-6),((.5,-.6,1.20),3.6,24,4)];return Y

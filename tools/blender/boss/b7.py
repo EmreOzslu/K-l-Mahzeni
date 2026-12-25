@@ -68,6 +68,7 @@ def kur():
     for i in range(18):
         a=g.uniform(-2.6,-.4);r=g.uniform(.8,1.35);p=V(np.cos(a)*r,np.sin(a)*r*.7,g.uniform(.3,2.0));R=don(*g.uniform(-70,70,3));k=g.uniform(.5,1.4);v_,f_=yuz(lambda u,v:np.stack([(u-.5)*.15,(v-.5)*.21,.03*np.sin(u*3+k*3)+.03*np.cos(v*4*k)],-1),12,16);L.append((v_@R.T+p,f_))
     Y.ekle(birles(L),KT,'Sayfa',kal=.0015)
+    Y.bag={'Omuzluk':'kol','Kolluk':'kol','Baş':'omurga!','Usturlap':'usturlap!','Gezegen':'usturlap!','Düzenek':'omurga','Asa':'asa!','Kemer':'omurga','Kum saati':'omurga','Yaka':'omurga'}
     Y.kem=[('omurga',[(0,.05,1.62),(0,.04,1.92),(0,.02,2.26),(0,.02,2.66),(0,-.03,2.92),(0,-.06,3.52)])]+[('kol',[o,e,h,tuple(V(*h)+d)]) for (_,s,o,e,h),d in zip(KL,(V(-.06,-.12,.21),V(.13,-.17,.06),V(0,-.20,.03),V(-.09,-.18,.04)))]+[('etek',[(0,.04,1.58),(0,.04,.9),(0,.05,.10)]),('asa',[tuple(sb+ek*1.2),tuple(sb+ek*2.1),tuple(sb+ek*3.6)]),('usturlap',[(0,.34,2.62),(0,.34,4.2)])]
     Y.baba={'asa':'kol'};Y.kes={'asa':[(0,.0)],'etek':[],'usturlap':[(0,.08)]};Y.ic='tas';Y.oz=850;Y.yogun={'usturlap':.10,'etek':.5,'asa':.7};Y.eklem={'etek':('koni',15,8)};Y.sonum=[.25,2.5]
     Y.zayif=['Göğsündeki saat düzeneği: camı kırılınca zamanı yavaşlatamaz'];Y.kam=dict(aci=-20,lens=58,alcak=.28);Y.ayr=[((0,-.06,3.30),3.4,-16,2),((0,-.2,2.36),2.8,-18,2),((-.3,.3,4.0),4.4,-10,-4),((.1,-.6,1.95),3.2,18,8)];return Y

@@ -70,6 +70,7 @@ def kur():
     Y.ekle(birles(L),YS,'Yosun');P_,M_,o_=[],[],[]
     for i in range(34):P=BC[i%8];Q=egri(P,6);j=g.integers(6,26);d=birim(g.normal(size=3)+V(0,-.5,.8));P_.append(Q[j,:3]+d*Q[j,3]*.10);M_.append(cer(d));o_.append(g.uniform(.045,.10))
     Y.ekle(cogalt(kg,P_,np.array(M_),np.array(o_)),G2,'Yosun')
+    Y.bag={'Baş':'omurga!','Taç':'omurga!','Saç':'omurga!','Tırpan':'tırpan!','Gül karın':'gül','Korse':'omurga','Yaka':'omurga'}
     Y.kem=[('omurga',[(0,.20,1.55),(0,.08,1.80),(0,.01,2.08),(0,.0,2.50),(0,-.04,2.74),(0,-.08,3.08)])]+[(t,[o,e,h,tuple(V(*h)+d)]) for (t,_,o,e,h),d in zip(KL,(V(-.04,-.18,.08),V(-.01,-.22,.12),V(.07,-.18,-.13),V(.09,-.16,-.12)))]+[('bacak',[P[1][:3],P[3][:3],P[4][:3],P[6][:3]]) for P in BC]+[('gül',[(0,.40,1.60),(0,1.05,1.95)]),('tırpan',[tuple(sb+ek*.7),tuple(sb+ek*1.7),tuple(tp)])]+[(f'koza {i+1}',[tuple(p),tuple(b),tuple(b+V(0,0,-.6))]) for i,(p,b) in enumerate(kz)]
     Y.kem=[(('kol' if a=='alt' else a),b) for a,b in Y.kem]
     Y.baba={'tırpan':'kol'};Y.kes={'tırpan':[(0,.0)],'gül':[(0,.1)],'koza 1':[(0,.1)],'koza 2':[(0,.1)],'bacak':[(0,.45),(1,.6)]};Y.ic='odun';Y.oz=600;Y.yogun={'gül':.25,'tırpan':1.};Y.sonum=[.25,2.5]

@@ -85,6 +85,7 @@ def kur():
     # kırık külçe / örs: önünde
     ox=V(.52,-1.02,0);v,f=cubuk((0,0,0),(1,1,1));bl=[cubuk((ox[0],ox[1],.09),(.22,.17,.09),(0,0,14)),cubuk((ox[0],ox[1],.24),(.13,.11,.08),(0,0,14)),cubuk((ox[0],ox[1],.38),(.27,.15,.075),(0,0,14))];Y.ekle(birles(bl),DM,'Örs',False,pah=.018);Y.ekle(koni(ox+V(-.24,-.06,.40),ox+V(-.56,-.14,.44),.075,20,(0,0,.0)),DM,'Örs')
     Y.ekle(birles([tas((g.normal()*1.0,-.6+g.normal()*.6,.04),(g.uniform(.03,.09),)*3,i) for i in range(26)]),TS,'Örs',False)
+    Y.bag={'Baş':'omurga!','Boynuz':'omurga!','Kaburga':'omurga','Ocak':'omurga','Kanat':'kanat','Kanat zarı':'kanat'}
     Y.kem=[('omurga',[tuple(GV[0,:3]),tuple(GV[14,:3]),tuple(GV[28,:3]),tuple(GV[46,:3]),tuple(GV[72,:3]),tuple(GV[len(GV)-6,:3]),tuple(Pp(0,-.30,0))])]+[('kol',[o,e,h,tuple(V(*h)+V(.0,-.28,-.02))]) for s,o,e,h in KL]+[('bacak',[k0,k1,k2,k3]) for s,k0,k1,k2,k3 in LB]+[('kuyruk',[tuple(KY_[int(k),:3]) for k in np.linspace(8,len(KY_)-1,8)])]+[('kanat',[tuple(o),tuple(e),tuple(w),tuple((uc[0]+uc[1])/2)]) for o,e,w,uc in KN]
     Y.kes={'kanat':[(0,.35),(2,.0)],'kuyruk':[(1,.0),(3,.0),(5,.0)]};Y.ic='kor';Y.oz=900;Y.yogun={'kanat':.30};Y.eklem={'kanat':('koni',45,20),'kuyruk':('koni',28,12)};Y.sonum=[.2,2.5]
     Y.zayif=['Açık kaburga ocağı: alev üflemeden önce körüklenir, o an iki kat hasar alır'];Y.kam=dict(aci=-24,lens=50,alcak=.24,mekan=.45,dolu=1.02);Y.ayr=[(tuple(Pp(0,-.2,0)),4.4,-26,-4),((0,-.2,2.10),3.4,-20,0),((-1.4,.7,3.9),5.0,-22,-2),((-.3,-.9,.45),4.6,-20,14)];return Y

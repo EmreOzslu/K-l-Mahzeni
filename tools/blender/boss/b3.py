@@ -94,6 +94,7 @@ def kur():
     yy=[]
     for i in range(44):a=g.uniform(-.1,PI+.1);p=V(np.cos(a)*.42,.06+np.sin(a)*.34,2.36-.1*g.random());l=g.uniform(.3,.9);yy.append(tup([[*p,.006],[*(p+V(np.cos(a)*.10,np.sin(a)*.10,-l*.4)),.011],[*(p+V(np.cos(a)*.16+.03*np.sin(i),np.sin(a)*.18,-l)),.002]],None,6,6,lambda a,t:1+.5*np.sin(t*60)))
     Y.ekle(birles(yy),mlz('ys','sac',0x3A4A2E,0x141C10,0x6E8250),'Yosun')
+    Y.bag={'Çapa asa':'asa!','Baş':'omurga!','Tekne kaburgası':'tekne!','Yelken':'tekne!','Halat':'tekne!','Kese':'omurga','Ağ':'omurga','Dokunaç':'dokunaç','Vantuz':'dokunaç'}
     Y.kem=[('omurga',[(0,.05,1.30),(0,.03,1.62),(0,.0,2.02),(0,-.04,2.42),(0,-.14,2.60),(0,-.10,3.0)])]+[('kol',[o,e,h,tuple(V(*h)+(V(0,-.20,.05) if s<0 else V(.03,-.24,.08)))]) for _,s,o,e,h in KL]
     for i,Q in enumerate(TT):k=np.linspace(0,len(Q)-1,6).astype(int);Y.kem.append(('dokunaç',[tuple(Q[j,:3]) for j in k]))
     Y.kem+=[('asa',[tuple(sb+ek*1.2),tuple(sb+ek*2.1),tuple(sb+ek*3.2)]),('manto',[(0,.10,3.02),(0,.42,3.12),(0,.70,3.0)]),('tekne',[(0,.26,2.10),(0,.60,3.1)])]

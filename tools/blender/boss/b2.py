@@ -85,6 +85,7 @@ def kur():
     L=[]
     for _,s,o,e,h in KL:e,h=V(*e),V(*h);d=birim(h-e);M=cer(d);L+=[(lambda m:(m[0]@M.T+h-d*t,m[1]))(halka((0,0,0),.040+.02*t,.006,(0,0,0),40,9)) for t in(.03,.055,.14)]
     Y.ekle(birles(L),PR,'Bilezik')
+    Y.bag={'Hale':'hale!','Baş':'omurga!','Taç':'omurga!','Saç':'omurga!','Duvak':'omurga!','Kaburga korse':'omurga','Korse':'omurga'}
     Y.kem=[('omurga',[(0,.04,1.50),(0,.03,1.74),(0,.0,2.02),(0,.02,2.36),(0,-.02,2.58),(0,-.05,2.92)])]+[(f'{t} kol',[o,e,h,tuple(V(*h)+birim(V(*yon[i]))*.22)]) for i,(t,s,o,e,h) in enumerate(KL)]+[('etek',[(0,.04,1.46),(0,.06,.85),(0,.12,.10)]),('hale',[(0,.22,2.50),(0,.22,3.6)])]
-    Y.kes={'hale':[(0,.05)],'etek':[]};Y.baba={'hale':'omurga'};Y.ic='mum';Y.oz=800;Y.yogun={'hale':.12,'etek':.5};Y.eklem={'etek':('koni',18,8)};Y.sonum=[.2,2.]
+    Y.kes={'hale':[(0,.05)],'etek':[]};Y.baba={'hale':'omurga'};Y.ic='mum';Y.oz=800;Y.yogun={'hale':.12,'etek':.5};Y.eklem={'etek':('koni',18,8)};Y.sonum=[.3,3.5]
     Y.zayif=['Kucağındaki urna: kırılınca külü biter, altı elinden ikisi boş kalır'];Y.kam=dict(aci=-20,lens=58,alcak=.30);Y.ayr=[((0,-.05,2.80),2.7,-16,2),((0,-.4,1.85),3.0,-22,2),((0,.1,3.35),4.4,-10,-4),((-.3,-1.1,.35),4.0,-20,14)];return Y

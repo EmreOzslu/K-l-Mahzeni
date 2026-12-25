@@ -41,11 +41,14 @@ def kur(Y,V_=None):
         else:L=[(0,.10)]
         for s,o in L:K.append(dict(z=ci,s=s,o=o,kemik=N[s],yer=P[s]+(P[s+1]-P[s])*o,yon=birim(P[s+1]-P[s])))
     Y.B,Y.K,Y.C=B,sorted(K,key=lambda k:(k['z'],k['s']+k['o'])),C;return Y
-def ata(Y,v):
-    """Köşe → (zincir, zincir konumu, uzaklık)."""
+def ata(Y,v,grup=None):
+    """Köşe → (zincir, zincir konumu, uzaklık). Y.bag {grup: zincir adı}: süs yalnız o zincire bağlanır; ad "!" ile biterse bölünmez, zincirin son parçasıyla gider."""
+    bg=getattr(Y,"bag",{}).get(grup);tek=bool(bg) and bg.endswith("!");bg=bg.rstrip("!") if bg else None
     v=np.asarray(v,float);en=np.full(len(v),9e9);zi=np.zeros(len(v),int);ko=np.zeros(len(v));kb=np.zeros(len(v),int)
     for i,b in enumerate(Y.B):
+        if bg and Y.kem[b['z']][0]!=bg:continue
         d=b['b']-b['a'];t=np.clip((v-b['a'])@d/max(d@d,1e-9),0,1);u=np.linalg.norm(v-b['a']-t[:,None]*d,axis=1);r=getattr(Y,'agirlik',{}).get(Y.kem[b['z']][0],1. if tur(Y.kem[b['z']][0])!='omurga' else .72);u=u*r;k=u<en;en[k]=u[k];zi[k]=b['z'];ko[k]=b['s']+t[k];kb[k]=i
+    if tek:ko[:]=99.
     return zi,ko,en,kb
 def parca(Y,zi,ko):
     """Kopan parça numarası: 0 gövde, i+1 = Y.K[i]'den sonrası."""
@@ -58,7 +61,7 @@ def bol(Y,noktalar):
     tum=[];kk=[]
     for g,v in noktalar:
         if any(q in g for q in YUM) or g in getattr(Y,'sabit',{}):continue
-        z,k,d,b=ata(Y,v);tum.append(v);kk.append(b)
+        z,k,d,b=ata(Y,v,g);tum.append(v);kk.append(b)
     v=np.vstack(tum);b=np.concatenate(kk)
     for i,q in enumerate(Y.B):
         w=v[b==i];d=q['b']-q['a'];L=max(q['boy'],1e-6);r=.03
