@@ -35,6 +35,7 @@ function doll673(d){
  const ds=d.querySelectorAll('.ds');DOLL.forEach((k,i)=>{const y=YUVA673[k];if(y&&ds[i]){ds[i].style.left=y[0]?'87%':'13%';ds[i].style.top=y[1]*20+'%';}});
  const sil=d.querySelector('.sil');if(!Y673.cv){Y673.cv=document.createElement('canvas');Y673.cv.className='hero673';Y673.cv.setAttribute('aria-hidden','true');}cevir673(d,Y673.cv);
  const k=heroKey673();d.prepend(Y673.cv);if(sil)sil.style.display=Y673.cizim?'none':'';
+ if(P&&typeof MENU698!=='undefined'&&MENU698.canta(Y673.cv)){Y673.anahtar=k;return;}
  if(k===Y673.anahtar)return;clearTimeout(Y673.t);
  /* kuşanınca modelin değişmesi birkaç kare sürer; panel açılışını da bekletmez */
  let n=0;const ciz=()=>{if(PANEL!=='inv'||!P)return;try{if(!hero673(Y673.cv)){/* model hâlâ iniyor: gelene dek yeniden dene */if(++n<80)Y673.t=setTimeout(ciz,400);}else{Y673.anahtar=k;const q=document.querySelector('#pBody .doll5 .sil');if(q)q.style.display='none';}}catch(e){Y673.err=String(e);console.warn('673',e);}};Y673.t=setTimeout(ciz,Y673.cizim?260:140);}

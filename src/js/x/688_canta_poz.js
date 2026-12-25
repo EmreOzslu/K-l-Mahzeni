@@ -86,6 +86,8 @@ const POZ688={v:/*POZ688*/{"sovalye":{"p":[0.0006,-0.0168,0.0],"q":[[0.5708,0.01
   Y673.cizim++;Y673.ms=performance.now()-t0;return true;
  }};
 {const oyundan=hero673;hero673=function(cv){
+ /* çantadaki kahramanı ana menünün sistemi çizer (698): tek kahraman, tek ışık, tek duruş. Aşağısı yalnız çizemeyen cihaz için yedek */
+ if(P&&typeof MENU698!=='undefined'&&MENU698.canta(cv))return true;
  // plaka takımı ya da model hâlâ iniyorsa bekle: yarım giyinmiş portre çizilmez
  if(P&&P.rig&&P.rig.kg170&&POZ688.v&&POZ688.v[P.cls]){const E=ZIRH689.C[P.cls];if(E&&E.st===1)return false;const o=POZ688.ciz(cv,Y673.aci);if(o!==null)return o;}
  return oyundan(cv);};}
