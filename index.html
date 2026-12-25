@@ -88732,7 +88732,7 @@ const OKU772=(()=>{
   const p=G671.pr===P.rig?G671.ps:null;let y=!p;if(p)e.rig.root.traverse(o=>{if(y||!o.isMesh||!o.material)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(!KR628.set.has(m)&&!p.has(m)&&(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial)){y=true;break;}});if(y)kenarE628(e);}
  let gv=-1;function govde(){const v=on('govde772')?1:0;if(v===gv)return;gv=v;U.dol.value=v?.62:0;U.rim.value.copy(v?RIM:KR628.u.value);}
  /* --- ayak izi --- */
- const N=64,o4=new THREE.Matrix4(),RENK={gor:[.93,.27,.13],uyku:[.62,.56,.47],secki:[1,.74,.2],buz:[.2,.7,1],ates:[1,.42,.06],simsek:[.66,.38,1],sersem:[.95,.86,.42]};
+ const N=64,RENK={gor:[.93,.27,.13],uyku:[.62,.56,.47],secki:[1,.74,.2],buz:[.2,.7,1],ates:[1,.42,.06],simsek:[.66,.38,1],sersem:[.95,.86,.42]};
  let im,aR,aP;
  function kur(){const g=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);aR=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);aP=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);aR.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);aP.setUsage(THREE.DynamicDrawUsage).onUpload(PSys.uploaded);g.setAttribute('aR',aR);g.setAttribute('aP',aP);
   const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{t:{value:0}},
@@ -88758,12 +88758,16 @@ const OKU772=(()=>{
   if(Object.is(b[i],Math.fround(x))&&Object.is(b[i+1],Math.fround(y))&&Object.is(b[i+2],Math.fround(z))&&Object.is(b[i+3],Math.fround(w)))return;
   a.setXYZW(n,x,y,z,w);PSys.dirty(a,i,i+4);}
  function iz(dt){
-  const ac=on('iz772')&&Z.kind!=='town';if(!ac){if(im)im.visible=false;S.iz=0;return;}if(!im)kur();if(im.parent!==scene)scene.add(im);im.material.uniforms.t.value=T;let n=0;
+  const ac=on('iz772')&&Z.kind!=='town';if(!ac){if(im)im.visible=false;S.iz=0;return;}if(!im)kur();if(im.parent!==scene)scene.add(im);im.material.uniforms.t.value=T;let n=0,lo=N,hi=0;const b=im.instanceMatrix.array;
   for(const e of Z.enemies){if(n>=N)break;if(e.dead||e.gone||e.ally||e.pvp!=null||!e.rig?.root.visible||e.rise>0||e.rise35>0)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz>300)continue;
    const A=e.ail||{},des=A.frozen>0?1:A.stunned>0?4:A.shock>0?3:A.ign>0?2:0,C=des?RENK[['','buz','ates','simsek','sersem'][des]]:e.rar>=2||e.boss?RENK.secki:e.aggro?RENK.gor:RENK.uyku;
    const vurus=!e.boss&&e.aggro&&e.act&&!e.hitDone&&e.actDur>0?clamp(e.actT/(e.actDur*(e.hitAt||.55)),.05,1):0,r=(e.r||.35)*(e.boss?1.5:1.75)+.12,y=typeof gY10==='function'?gY10(e.x,e.z):0;
-   o4.makeScale(r,1,r);o4.setPosition(e.x,(y||0)+.055,e.z);im.setMatrixAt(n,o4);iz4(aR,n,C[0],C[1],C[2],des||e.aggro||e.rar>=2?1:.55);iz4(aP,n,vurus,des,e.rar>=2||e.boss?.11:.055,(e.x*7+e.z*3)%6);n++;}
-  im.count=S.iz=n;im.visible=n>0;if(n)PSys.dirty(im.instanceMatrix,0,n*16);}
+   // InstancedMesh starts with identity matrices; only scale and position components ever vary.
+   const i=n*16,fr=Math.fround(r),fx=Math.fround(e.x),fy=Math.fround((y||0)+.055),fz=Math.fround(e.z);
+   if(!Object.is(b[i],fr)||!Object.is(b[i+10],fr)||!Object.is(b[i+12],fx)||!Object.is(b[i+13],fy)||!Object.is(b[i+14],fz)){
+    b[i]=b[i+10]=fr;b[i+12]=fx;b[i+13]=fy;b[i+14]=fz;lo=Math.min(lo,n);hi=n+1;}
+   iz4(aR,n,C[0],C[1],C[2],des||e.aggro||e.rar>=2?1:.55);iz4(aP,n,vurus,des,e.rar>=2||e.boss?.11:.055,(e.x*7+e.z*3)%6);n++;}
+  im.count=S.iz=n;im.visible=n>0;if(hi>lo)PSys.dirty(im.instanceMatrix,lo*16,hi*16);}
  /* --- söz --- */
  const DURUM=/^(dondu|çarpıldı|sersemledi|iletim|buhar|plazma|plazma zinciri|aşırı yük|kristal kırılma|kibir cezası|çarpma|çarpışma!?|zırh yarıldı|kırılgan!?|frozen|shocked|stunned|steam burst|plasma arc|overload|collision!?|pride punished|conducted)/i;
  let son=-9,sonK='';
