@@ -1,29 +1,29 @@
-/* 1102 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır.
+/* 1110 · Gemi sahnesi: ambar → güverte → kıyı. Kendi THREE.Scene'i, ışıkları ve kaynakları vardır; bitince hepsi atılır.
    Gemi yereli: +x pruva, +z sancak, güverte y=1,5, kıç üstü y=3,62 (tools/blender/acilis/gemi.py ile aynı ölçüler). */
-const GEMI1102={
+const GEMI1110={
  en:x=>x>0?3.25*Math.pow(Math.max(0,1-Math.pow(Math.abs(x/12.9),3)),.62):3.25*(1-.40*Math.pow(Math.abs(x/12),2.6)),
  ust:x=>x>0?2.66+1.25*Math.pow(x/12.6,2.4):2.66+.55*(x/12)*(x/12),G:1.5,K:3.62,
  /* güverte + sancak merdiveni */
  yer(x,z){if(x<-4.02&&x>-5.84&&z>1.9&&z<2.95)return 1.5+Math.min(9,Math.max(0,Math.floor((-4.02-x)/.191)+1))*.2355;return 1.5;},
  yerUst:()=>3.62};
 /* gemi ağacı ve kasaba yapıları için ortak malzeme: tek dokuda ton (rgb), ortam gölgesi (a); ıslaklık yatay yüzeyde birikir */
-const YAPIMAT1102=(()=>{const TX=new Map();
+const YAPIMAT1110=(()=>{const TX=new Map();
  function doku(ad,ek,o={}){const k=ad+ek+(o.k||1)+(o.don||'');if(TX.has(k))return TX.get(k);const t=GORSEL744.doku('assets/tex/'+ad+'_'+ek+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.repeat.setScalar(o.k||1);if(o.don)t.rotation=o.don;if(ek==='diff')t.encoding=THREE.sRGBEncoding;TX.set(k,t);return t;}
  const lin=h=>new THREE.Color().setHex(h).convertSRGBToLinear();
  function mat(o){const m=new THREE.MeshStandardMaterial({color:lin(o.renk??0xffffff),roughness:o.puruz??1,metalness:o.metal||0,vertexColors:true,side:o.cift?THREE.DoubleSide:THREE.FrontSide});
   if(o.tex){m.map=doku(o.tex,'diff',o);if(o.nor!==0){m.normalMap=doku(o.tex,'nor',o);m.normalScale.setScalar(o.nor||1);}m.roughnessMap=doku(o.tex,'rough',o);}
   if(o.isi){m.emissive=lin(o.isi);m.emissiveIntensity=o.guc||1;}
-  const is=o.islak??.8;m.onBeforeCompile=s=>{s.uniforms.uIslak1102={value:is};
-   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vD1102;varying vec3 vN1102;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 d1102=vec4(position,1.);vec3 n1102=normal;\n#ifdef USE_INSTANCING\nd1102=instanceMatrix*d1102;n1102=mat3(instanceMatrix)*n1102;\n#endif\nvD1102=(modelMatrix*d1102).xyz;vN1102=normalize(mat3(modelMatrix)*n1102);');
-   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vD1102;varying vec3 vN1102;uniform float uIslak1102;float w1102=0.;')
+  const is=o.islak??.8;m.onBeforeCompile=s=>{s.uniforms.uIslak1110={value:is};
+   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vD1110;varying vec3 vN1110;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 d1110=vec4(position,1.);vec3 n1110=normal;\n#ifdef USE_INSTANCING\nd1110=instanceMatrix*d1110;n1110=mat3(instanceMatrix)*n1110;\n#endif\nvD1110=(modelMatrix*d1110).xyz;vN1110=normalize(mat3(modelMatrix)*n1110);');
+   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vD1110;varying vec3 vN1110;uniform float uIslak1110;float w1110=0.;')
     .replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb;')
-    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(o.tex?'{float n=texture2D(roughnessMap,vD1102.xz*.11).g*.6+texture2D(roughnessMap,vD1102.zx*.043+.3).g*.6;w1102=uIslak1102*smoothstep(.45,.95,vN1102.y)*smoothstep(.30,.75,n+.12)*smoothstep(.15,.6,vColor.a);roughnessFactor=mix(roughnessFactor*mix(1.,.72,uIslak1102),.09,w1102);diffuseColor.rgb*=mix(mix(1.,.80,uIslak1102),.52,w1102);}':'roughnessFactor*=mix(1.,.7,uIslak1102);'))
-    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,geometryNormal,w1102*.8));')
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(o.tex?'{float n=texture2D(roughnessMap,vD1110.xz*.11).g*.6+texture2D(roughnessMap,vD1110.zx*.043+.3).g*.6;w1110=uIslak1110*smoothstep(.45,.95,vN1110.y)*smoothstep(.30,.75,n+.12)*smoothstep(.15,.6,vColor.a);roughnessFactor=mix(roughnessFactor*mix(1.,.72,uIslak1110),.09,w1110);diffuseColor.rgb*=mix(mix(1.,.80,uIslak1110),.52,w1110);}':'roughnessFactor*=mix(1.,.7,uIslak1110);'))
+    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,geometryNormal,w1110*.8));')
     .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vColor.a;reflectedLight.indirectSpecular*=vColor.a*vColor.a;reflectedLight.directSpecular*=mix(.5,1.,vColor.a);');};
-  m.customProgramCacheKey=()=>'y1102'+(o.tex?1:0);return m;}
+  m.customProgramCacheKey=()=>'y1110'+(o.tex?1:0);return m;}
  return{mat,doku,lin,hazir:()=>Promise.all([...TX.values()].map(t=>new Promise(r=>{const d=performance.now();(function b(){t.image&&(t.image.complete!==false)&&t.image.width||performance.now()-d>9000?r():setTimeout(b,60);})();})))};})();
 /* gökyüzü bir kez çizilir: hem arka plan küresi hem ıslak yüzeylerin yansıması */
-function gokyuzu1102(renderer,o={}){const T=THREE,g=o.gun||[.80,.115,.52],S=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,0,1);
+function gokyuzu1110(renderer,o={}){const T=THREE,g=o.gun||[.80,.115,.52],S=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,0,1);
  const m=new T.ShaderMaterial({depthTest:false,uniforms:{g:{value:new T.Vector3(...g).normalize()}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader:`varying vec2 u;uniform vec3 g;float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
   float b(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
@@ -37,10 +37,10 @@ function gokyuzu1102(renderer,o={}){const T=THREE,g=o.gun||[.80,.115,.52],S=new 
  const P=new T.PMREMGenerator(renderer),env=P.fromEquirectangular(rt.texture);P.dispose();renderer.setRenderTarget(r0);renderer.outputEncoding=e0;renderer.toneMapping=t0;renderer.autoClear=ac;m.dispose();q.geometry.dispose();
  const kure=new T.Mesh(new T.SphereGeometry(1000,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{gok:{value:rt.texture}},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',fragmentShader:'varying vec3 d;uniform sampler2D gok;void main(){vec3 q=normalize(d);gl_FragColor=vec4(textureLod(gok,vec2(atan(q.z,q.x)*.15915494+.5,asin(clamp(q.y,-1.,1.))*.31830989+.5),0.).rgb,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'}));kure.frustumCulled=false;kure.renderOrder=-9;
  return{kure,doku:rt.texture,env:env.texture,gun:new T.Vector3(...g).normalize(),at(){rt.dispose();kure.geometry.dispose();kure.material.dispose();env.dispose();}};}
-const DALGA1102=[[.21,.29,.17,.92],[.13,.46,-.21,1.31],[.075,.71,.52,1.9],[.05,-.5,1.05,2.3]];/* genlik, kx, kz, hız */
-function dalgaY1102(x,z,t){let y=0;for(const d of DALGA1102)y+=d[0]*Math.sin(d[1]*x+d[2]*z+d[3]*t);return y;}
-function deniz1102(gok,o={}){const T=THREE,G=new T.PlaneGeometry(1,1,o.n||150,o.n||150);G.rotateX(-Math.PI/2);{const p=G.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)*2,z=p.getZ(i)*2,f=v=>Math.sign(v)*(Math.abs(v)*26+Math.pow(Math.abs(v),4)*820);p.setXYZ(i,f(x),0,f(z));}G.computeBoundingSphere();}
- const D=DALGA1102.map(d=>`w(vec4(${d.map(v=>v.toFixed(3)).join(',')}));`).join('');
+const DALGA1110=[[.21,.29,.17,.92],[.13,.46,-.21,1.31],[.075,.71,.52,1.9],[.05,-.5,1.05,2.3]];/* genlik, kx, kz, hız */
+function dalgaY1110(x,z,t){let y=0;for(const d of DALGA1110)y+=d[0]*Math.sin(d[1]*x+d[2]*z+d[3]*t);return y;}
+function deniz1110(gok,o={}){const T=THREE,G=new T.PlaneGeometry(1,1,o.n||150,o.n||150);G.rotateX(-Math.PI/2);{const p=G.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)*2,z=p.getZ(i)*2,f=v=>Math.sign(v)*(Math.abs(v)*26+Math.pow(Math.abs(v),4)*820);p.setXYZ(i,f(x),0,f(z));}G.computeBoundingSphere();}
+ const D=DALGA1110.map(d=>`w(vec4(${d.map(v=>v.toFixed(3)).join(',')}));`).join('');
  const m=new T.ShaderMaterial({uniforms:{t:{value:0},yol:{value:0},gok:{value:gok.doku},g:{value:gok.gun},gemi:{value:o.gemi?1:0},sis:{value:o.sis||.0085},inv:{value:new T.Matrix4()},fener:{value:new T.Vector4(0,0,0,0)}},
   vertexShader:`uniform float t,yol;varying vec3 P;varying vec3 N;varying float C;void main(){vec4 q=modelMatrix*vec4(position,1.);vec2 p=q.xz+vec2(yol,0.);float y=0.;vec2 n=vec2(0.);float s=1.-smoothstep(60.,260.,length(position.xz));
    #define w(d) {float a=dot(d.yz,p)+d.w*t;y+=d.x*sin(a);n+=d.x*d.yz*cos(a);q.xz+=d.yz/length(d.yz)*d.x*cos(a)*.55*s;}
@@ -60,13 +60,13 @@ function deniz1102(gok,o={}){const T=THREE,G=new T.PlaneGeometry(1,1,o.n||150,o.
   #include <encodings_fragment>
   }`});m.toneMapped=true;const o_=new T.Mesh(G,m);o_.frustumCulled=false;o_.renderOrder=-1;return o_;}
 /* yağmur: kamerayla gezen kutu; tek çizim, bütün hareket köşe gölgelendiricisinde */
-function yagmur1102(n=1100,o={}){const g=new THREE.BufferGeometry(),p=new Float32Array(n*6),s=new Float32Array(n*2);for(let i=0;i<n;i++){const a=Math.random(),b=Math.random(),c=Math.random();for(let k=0;k<2;k++){p[i*6+k*3]=a;p[i*6+k*3+1]=b;p[i*6+k*3+2]=c;s[i*2+k]=k;}}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('s',new THREE.BufferAttribute(s,1));
+function yagmur1110(n=1100,o={}){const g=new THREE.BufferGeometry(),p=new Float32Array(n*6),s=new Float32Array(n*2);for(let i=0;i<n;i++){const a=Math.random(),b=Math.random(),c=Math.random();for(let k=0;k<2;k++){p[i*6+k*3]=a;p[i*6+k*3+1]=b;p[i*6+k*3+2]=c;s[i*2+k]=k;}}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('s',new THREE.BufferAttribute(s,1));
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},k:{value:new THREE.Vector3()},a:{value:o.a||.20},r:{value:o.r||new THREE.Vector2(1.6,.5)},cat:{value:o.cati||new THREE.Vector4(0,0,0,0)},catY:{value:-99},inv:{value:new THREE.Matrix4()}},
   vertexShader:`attribute float s;uniform float t;uniform vec3 k;uniform vec2 r;uniform mat4 inv;uniform vec4 cat;uniform float catY;varying float v;void main(){vec3 B=vec3(16.,11.,16.);vec3 h=vec3(r.x,-13.,r.y);vec3 p=position*B+h*(t+position.x*3.);p=mod(p-k+B*.5,B)+k-B*.5;p-=normalize(h)*s*.42;v=.35+.65*s;vec3 L=(inv*vec4(p,1.)).xyz;if(L.x>cat.x&&L.x<cat.y&&L.z>cat.z&&L.z<cat.w&&L.y<catY)v=0.;float d=length(p-cameraPosition);v*=smoothstep(.7,2.2,d)*smoothstep(9.5,6.,d);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
   fragmentShader:'uniform float a;varying float v;void main(){gl_FragColor=vec4(.66,.76,.80,a*v);}'});const L=new THREE.LineSegments(g,m);L.frustumCulled=false;L.renderOrder=9;return L;}
-function hale1102(){if(hale1102.t)return hale1102.t;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,214,150,.85)');g.addColorStop(.12,'rgba(255,170,90,.42)');g.addColorStop(.4,'rgba(240,120,50,.12)');g.addColorStop(1,'rgba(220,90,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return hale1102.t=new THREE.CanvasTexture(c);}
+function hale1110(){if(hale1110.t)return hale1110.t;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,214,150,.85)');g.addColorStop(.12,'rgba(255,170,90,.42)');g.addColorStop(.4,'rgba(240,120,50,.12)');g.addColorStop(1,'rgba(220,90,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return hale1110.t=new THREE.CanvasTexture(c);}
 /* uzaktaki şehir: üç katman silüet; tepede Konsey, eteklerde sıcak pencereler */
-function siluet1102(o={}){const W=2048,H=640,G=new THREE.Group();let s=71;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+function siluet1110(o={}){const W=2048,H=640,G=new THREE.Group();let s=71;const r=()=>(s=(s*16807)%2147483647)/2147483647;
  for(let k=0;k<3;k++){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=['#1b2c33','#122026','#0a1418'][k],taban=H-6;x.fillStyle=R;x.strokeStyle=R;
   const tepe=u=>k===0?H*(.36+.42*Math.exp(-(((u-.53)/.17)**2))*.95+.10*Math.exp(-(((u-.24)/.11)**2)))*.86:k===1?H*(.17+.20*Math.exp(-(((u-.52)/.24)**2))):H*.085;
   x.beginPath();x.moveTo(0,H);for(let i=0;i<=256;i++){const u=i/256,ke=Math.min(1,Math.min(u,1-u)*7);x.lineTo(u*W,taban-tepe(u)*ke-(k<2?(r()-.5)*7:0));}x.lineTo(W,H);x.fill();

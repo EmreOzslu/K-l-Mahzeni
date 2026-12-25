@@ -1,5 +1,5 @@
-/* 1102 · Gemi sahnesinin kurgusu. Süreler SURE1102'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. */
-const REP1102=[
+/* 1110 · Gemi sahnesinin kurgusu. Süreler SURE1110'de; seslendirme gelince her satırın `ses` kimliği kayda bağlanır. */
+const REP1110=[
  /* d: süre · kim · tr/en · ses */
  {id:'uyan',d:7},
  {id:'ingrid',d:6.2,kim:'Ingrid',tr:'Uyandın. Üç gecedir uykunda biriyle konuşuyorsun.',en:'You’re awake. Three nights now, you’ve been talking to someone in your sleep.'},
@@ -24,25 +24,25 @@ const REP1102=[
  {id:'sehir',d:10.5,kim:'Thyra',tr:'Fenerci bizi saydı. Şehir orada. Tepedeki ışıklar da Konsey. Orada hiç sönmezler.',en:'The keeper has counted us. That’s the city. The lights on the hill are the Council. They never go out.'},
  {id:'son',d:10,kim:'Thyra',tr:'Sana tek sözüm var. Çantan dolunca dön. “Bir sandık daha” diyenlerin hiçbirini geri götürmedim.',en:'One piece of advice. When your pack is full, turn back. I’ve never taken home anyone who said “one more chest”.'}
 ];
-{let t=0;for(const r of REP1102){r.t=t;t+=r.d;r.ses='1102-'+r.id;}REP1102.sure=t;}
-async function gemiKur1102(renderer,o={}){
- const T=THREE,O=OY1102,{ss,yak,sik}=O,GM=GEMI1102,S=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.06,1400),LOWG=!!o.dusuk,V=(x,y,z)=>new T.Vector3(x,y,z),tmp=V(0,0,0),tm2=V(0,0,0),tm3=V(0,0,0);
- const gok=gokyuzu1102(renderer);S.background=null;S.add(gok.kure);S.environment=gok.env;
- const gun=new T.DirectionalLight(YAPIMAT1102.lin(0xffb988),1.75);gun.castShadow=true;gun.shadow.mapSize.set(LOWG?1024:2048,LOWG?1024:2048);const sc=gun.shadow.camera;sc.left=-15;sc.right=15;sc.top=11;sc.bottom=-9;sc.near=2;sc.far=60;gun.shadow.bias=-.0007;gun.shadow.normalBias=.035;S.add(gun,gun.target);
- const ay=new T.DirectionalLight(YAPIMAT1102.lin(0x86a9b8),.95);ay.position.set(-10,16,-12);S.add(ay);
- const fen=new T.PointLight(YAPIMAT1102.lin(0xffb878),0,9,2),kfn=new T.PointLight(YAPIMAT1102.lin(0xffbe84),4,8.5,2);S.add(fen,kfn);
+{let t=0;for(const r of REP1110){r.t=t;t+=r.d;r.ses='1110-'+r.id;}REP1110.sure=t;}
+async function gemiKur1110(renderer,o={}){
+ const T=THREE,O=OY1110,{ss,yak,sik}=O,GM=GEMI1110,S=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.06,1400),LOWG=!!o.dusuk,V=(x,y,z)=>new T.Vector3(x,y,z),tmp=V(0,0,0),tm2=V(0,0,0),tm3=V(0,0,0);
+ const gok=gokyuzu1110(renderer);S.background=null;S.add(gok.kure);S.environment=gok.env;
+ const gun=new T.DirectionalLight(YAPIMAT1110.lin(0xffb988),1.75);gun.castShadow=true;gun.shadow.mapSize.set(LOWG?1024:2048,LOWG?1024:2048);const sc=gun.shadow.camera;sc.left=-15;sc.right=15;sc.top=11;sc.bottom=-9;sc.near=2;sc.far=60;gun.shadow.bias=-.0007;gun.shadow.normalBias=.035;S.add(gun,gun.target);
+ const ay=new T.DirectionalLight(YAPIMAT1110.lin(0x86a9b8),.95);ay.position.set(-10,16,-12);S.add(ay);
+ const fen=new T.PointLight(YAPIMAT1110.lin(0xffb878),0,9,2),kfn=new T.PointLight(YAPIMAT1110.lin(0xffbe84),4,8.5,2);S.add(fen,kfn);
  /* ---- gemi ---- */
- const PI=Math.PI,FL=YAPIMAT1102.lin(0xd8d6cc),M=a=>YAPIMAT1102.mat(a),MT={ahsap:M({tex:'em_wood',renk:0x7d8a8c,k:.9,nor:.8,don:PI/2}),govde:M({tex:'em_wood',renk:0x545f63,k:.8,nor:1,don:PI/2}),guverte:M({tex:'em_wood',renk:0x7c8a8e,k:.7,nor:.7,islak:1,don:PI/2}),demir:M({tex:'rusty_metal_02',renk:0x6f7276,metal:.65}),pirinc:M({renk:0xb58e4c,puruz:.42,metal:.85}),ip:M({tex:'hessian_230',renk:0xb39b73,k:2,islak:.4}),bez:M({tex:'hessian_230',renk:0xa8977c,k:1.5,islak:.2}),cam:M({renk:0x2a1608,isi:0xff9a40,guc:2.3,puruz:.3,islak:0})};
- const g=await OY1102.yukle('gemi'),gemi=g.scene.clone(true);gemi.name='gemi1102';S.add(gemi);const N={};
+ const PI=Math.PI,FL=YAPIMAT1110.lin(0xd8d6cc),M=a=>YAPIMAT1110.mat(a),MT={ahsap:M({tex:'em_wood',renk:0x7d8a8c,k:.9,nor:.8,don:PI/2}),govde:M({tex:'em_wood',renk:0x545f63,k:.8,nor:1,don:PI/2}),guverte:M({tex:'em_wood',renk:0x7c8a8e,k:.7,nor:.7,islak:1,don:PI/2}),demir:M({tex:'rusty_metal_02',renk:0x6f7276,metal:.65}),pirinc:M({renk:0xb58e4c,puruz:.42,metal:.85}),ip:M({tex:'hessian_230',renk:0xb39b73,k:2,islak:.4}),bez:M({tex:'hessian_230',renk:0xa8977c,k:1.5,islak:.2}),cam:M({renk:0x2a1608,isi:0xff9a40,guc:2.3,puruz:.3,islak:0})};
+ const g=await OY1110.yukle('gemi'),gemi=g.scene.clone(true);gemi.name='gemi1110';S.add(gemi);const N={};
  gemi.traverse(n=>{N[n.name]=n;if(n.isMesh){n.material=MT[n.material.name]||MT.ahsap;n.castShadow=n.material!==MT.cam;n.receiveShadow=true;}});for(const n of ['kapi','mandal','dumen','seren','borda','tahta','fener','govde'])N[n]=gemi.getObjectByName(n);
  N.tahta.visible=false;N.borda.scale.set(1.07,1.09,1);N.borda.position.y-=.08;{const c=new T.Mesh(new T.BoxGeometry(1.62,1.5,.045),MT.govde);c.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(c.geometry.attributes.position.count*4).fill(.8),4));c.position.set(0,.42,.05);c.castShadow=c.receiveShadow=true;N.borda.add(c);}const kapi=N.kapi,mandal=N.mandal;gemi.remove(mandal);gemi.updateMatrixWorld(true);kapi.add(mandal);mandal.position.sub(kapi.position);
  /* sallanan kamara feneri */
  const fener=N.fener;fener.position.set(-8.25,3.27,-.10);fener.traverse(n=>{if(n.isMesh)n.castShadow=false;});const isikM=[];
- const hale=(p,k,op)=>{const s=new T.Sprite(new T.SpriteMaterial({map:hale1102(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:op,fog:false}));s.scale.setScalar(k);s.position.copy(p);gemi.add(s);isikM.push([s,op]);return s;};
+ const hale=(p,k,op)=>{const s=new T.Sprite(new T.SpriteMaterial({map:hale1110(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:op,fog:false}));s.scale.setScalar(k);s.position.copy(p);gemi.add(s);isikM.push([s,op]);return s;};
  const hKam=hale(V(0,-.24,0),.95,.55);fener.add(hKam);const hal={};for(const [k,b] of [['kic',2.3],['bas',1.8],['kapi',1.5],['direk',1.5]])hal[k]=hale(N['fener_'+k].position,b,.6);
- const camM={};/* direk feneri sönük başlar: kandilci yakar */{const c=new T.Mesh(new T.CylinderGeometry(.066,.066,.225,8),YAPIMAT1102.mat({renk:0x1a1410,puruz:.25,islak:0}));c.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(c.geometry.attributes.position.count*4).fill(1),4));c.position.copy(N.fener_direk.position);c.position.y-=.02;gemi.add(c);camM.direk=c;hal.direk.visible=false;}
+ const camM={};/* direk feneri sönük başlar: kandilci yakar */{const c=new T.Mesh(new T.CylinderGeometry(.066,.066,.225,8),YAPIMAT1110.mat({renk:0x1a1410,puruz:.25,islak:0}));c.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(c.geometry.attributes.position.count*4).fill(1),4));c.position.copy(N.fener_direk.position);c.position.y-=.02;gemi.add(c);camM.direk=c;hal.direk.visible=false;}
  /* yelken: serene bağlı bez; f 0 açık → 1 toplanmış */
- const yG=new T.PlaneGeometry(8.6,6.6,34,24),yP=yG.attributes.position,y0=yP.array.slice(),yel=new T.Mesh(yG,new T.MeshStandardMaterial({map:YAPIMAT1102.doku('rough_linen','diff',{k:3}),normalMap:YAPIMAT1102.doku('rough_linen','nor',{k:3}),color:YAPIMAT1102.lin(0xb7a386),roughness:.95,side:T.DoubleSide}));yel.castShadow=yel.receiveShadow=true;yel.frustumCulled=false;yel.position.copy(N.seren.position);gemi.add(yel);let yf=.12,yfH=.12;
+ const yG=new T.PlaneGeometry(8.6,6.6,34,24),yP=yG.attributes.position,y0=yP.array.slice(),yel=new T.Mesh(yG,new T.MeshStandardMaterial({map:YAPIMAT1110.doku('rough_linen','diff',{k:3}),normalMap:YAPIMAT1110.doku('rough_linen','nor',{k:3}),color:YAPIMAT1110.lin(0xb7a386),roughness:.95,side:T.DoubleSide}));yel.castShadow=yel.receiveShadow=true;yel.frustumCulled=false;yel.position.copy(N.seren.position);gemi.add(yel);let yf=.12,yfH=.12;
  function yelken(t){for(let i=0;i<yP.count;i++){const u=y0[i*3]/4.3,v=.5-y0[i*3+1]/6.6,al=1-yf*.86,k=v*al,sis=Math.sin(u*9+v*2)*.5+Math.sin(u*17.3+1+v*5)*.3,kat=yf*Math.sin(v*24+u*3)*.16*Math.min(1,v*6);const sark=(1-Math.pow(Math.abs(Math.cos(u*Math.PI*2)),.6))*.55*yf*v;
    const sis2=(1.35+.12*Math.sin(t*1.3+u*2))*Math.sin(Math.PI*Math.min(1,v*.92+.04))*(1-u*u*.65)*(1-yf*.72)+.05*Math.sin(t*5.1+u*7+v*9)*v*(1-yf)+sis*.05*yf+kat;yP.setXYZ(i,.16+sis2,-.10-k*6.4-sark,u*4.3*(1-.05*v));}yP.needsUpdate=true;yG.computeVertexNormals();}
  {const ip=(a,b,r=.014)=>{const d=V(0,0,0).subVectors(b,a),c=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),6,1),MT.ip);c.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(c.geometry.attributes.position.count*4).fill(.8),4));c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());c.castShadow=true;gemi.add(c);return c;};
@@ -50,10 +50,10 @@ async function gemiKur1102(renderer,o={}){
   S.userData.hA=V(1.02,9.6,-.34);S.userData.hB=V(-1.05,2.52,-1.62);S.userData.hC=V(-2.02,2.42,-1.93);const h=MT.ip.clone();h.onBeforeCompile=MT.ip.onBeforeCompile;h.customProgramCacheKey=MT.ip.customProgramCacheKey;h.map=MT.ip.map.clone();h.map.needsUpdate=true;S.userData.hM=h;
   const a=ip(S.userData.hA,S.userData.hB,.013),b=ip(S.userData.hB,S.userData.hC,.013),c=ip(S.userData.hC,V(-2.62,1.54,-2.02),.013);a.material=b.material=c.material=h;}
  /* ---- deniz, uzak şehir, yağmur ---- */
- const deniz=deniz1102(gok,{gemi:1,n:LOWG?110:170});S.add(deniz);const sehir=siluet1102();sehir.position.set(330,-6,150);S.add(sehir);const yag=yagmur1102(LOWG?600:1500,{r:new T.Vector2(-3.2,1.1),cati:new T.Vector4(-11.9,-5.75,-3.3,3.3)});yag.material.uniforms.catY.value=3.7;S.add(yag);
+ const deniz=deniz1110(gok,{gemi:1,n:LOWG?110:170});S.add(deniz);const sehir=siluet1110();sehir.position.set(330,-6,150);S.add(sehir);const yag=yagmur1110(LOWG?600:1500,{r:new T.Vector2(-3.2,1.1),cati:new T.Vector4(-11.9,-5.75,-3.3,3.3)});yag.material.uniforms.catY.value=3.7;S.add(yag);
  /* ---- oyuncular ---- */
  const AD=['thyra','sunniva','aslak','skarde','toke','tyge','einar','kandilci','mico','ingrid','hroald','vidar','jorunn'],A={};const L=await Promise.all(AD.map(a=>O.kur(a,{yas:a==='kandilci'?1:a==='hroald'?.3:0})));AD.forEach((a,i)=>A[a]=L[i]);
- if(o.kahraman){try{const h=await o.kahraman();if(h){A.kahraman=h;L.push(h);}}catch(e){console.warn('1102 kahraman',e);}}
+ if(o.kahraman){try{const h=await o.kahraman();if(h){A.kahraman=h;L.push(h);}}catch(e){console.warn('1110 kahraman',e);}}
  for(const a of L){gemi.add(a.kok);a.yer=GM.yer;const m=a.mesh.material;if(m&&'envMapIntensity' in m){if(a!==A.kahraman){m.roughness=Math.min(1,m.roughness);}}}
  const envi=(a,k)=>a.kok.traverse(n=>{if(n.isMesh)for(const m of [].concat(n.material))if(m.isMeshStandardMaterial)m.envMapIntensity=k;});
  const yr=(x,y,z)=>(oy,v)=>gemi.localToWorld(v.set(x,y,z)),oyr=(x,y,z)=>(oy,v)=>oy.kok.localToWorld(v.set(x,y,z)),gd=(x,y,z)=>(oy,v)=>v.set(x,y,z).transformDirection(gemi.matrixWorld);
@@ -64,7 +64,7 @@ async function gemiKur1102(renderer,o={}){
  function diz(a,ac=.13){for(const y of ['l','r']){const s=y==='l'?1:-1;a.elle(y,oyr(s*ac,.735,.40),{f:[-.25*s,-.12,1],n:[0,-1,0],sik:.18,k:[.9*s,-.4,-.4]});}return a;}
  /* dizlere örtülen battaniye: oturan üç yolcunun ikisinde */
  const ortu=(a,renk)=>{const g=new T.PlaneGeometry(1,1,22,26),p=g.attributes.position,pr=[[.655,.02],[.70,.16],[.725,.34],[.715,.50],[.62,.585],[.42,.60],[.20,.585]];for(let i=0;i<p.count;i++){const u=p.getX(i)*2,v=(.5-p.getY(i))*6,k=Math.min(5,Math.floor(v)),f=v-k,Y0=pr[k][0]+(pr[k+1][0]-pr[k][0])*f,Z0=pr[k][1]+(pr[k+1][1]-pr[k][1])*f,iki=Math.cos(u*PI*1.05)*-.022,ya=Math.pow(Math.abs(u),3.2);p.setXYZ(i,u*(.31+.03*ss(4,6,v)),Y0+iki*(v<4.3?1:0)-ya*.20*(1-ss(4,5.4,v)*.8)+.006*Math.sin(u*9+v*3),Z0+(v>4?.022*Math.sin(u*11+v)*(v-4):0));}g.computeVertexNormals();
-  const m=new T.Mesh(g,new T.MeshStandardMaterial({map:YAPIMAT1102.doku('hessian_230','diff',{k:2}),normalMap:YAPIMAT1102.doku('hessian_230','nor',{k:2}),color:YAPIMAT1102.lin(renk),roughness:1,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;a.kok.add(m);return m;};
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({map:YAPIMAT1110.doku('hessian_230','diff',{k:2}),normalMap:YAPIMAT1110.doku('hessian_230','nor',{k:2}),color:YAPIMAT1110.lin(renk),roughness:1,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;a.kok.add(m);return m;};
  const ortuler=[];
  function ambar(){ortuler.push(ortu(B.hroald,0x7d8a86),ortu(B.vidar,0x5e4a44));otr(B.ingrid,-7.15,2.02,PI);otr(B.hroald,-9.35,1.98,PI);otr(B.vidar,-8.0,2.02,PI);otr(B.jorunn,-9.5,-2.0,0);if(B.kahraman)B.kahraman.kok.visible=false;
   diz(B.hroald,.16);diz(B.jorunn);B.ingrid.elle('l',oyr(.055,.90,.34),{f:[-1,.1,.3],n:[0,.3,-1],sik:.5}).elle('r',oyr(-.055,.89,.35),{f:[1,.1,.3],n:[0,.3,-1],sik:.5});diz(B.vidar,.10);B.vidar.egilH=.45;B.vidar.elle('l',oyr(.09,.79,.46),{f:[-.7,-.3,.8],n:[-.6,-.2,-.5],sik:.55}).elle('r',oyr(-.09,.79,.46),{f:[.7,-.3,.8],n:[.6,-.2,-.5],sik:.55});
@@ -81,9 +81,9 @@ async function gemiKur1102(renderer,o={}){
   B.kandilci.koy(-.95,1.95,PI/2,1.5);B.mico.koy(8.2,.6,-PI/2,1.5);
   for(const a of [B.ingrid,B.hroald,B.vidar,B.jorunn])envi(a,1);}
  const kova=(()=>{const G=new T.Group(),m=MT.ahsap,c=new T.Mesh(new T.CylinderGeometry(.15,.12,.27,14,1,true),m),d=new T.Mesh(new T.CircleGeometry(.14,14),new T.MeshStandardMaterial({color:0x0b1a1c,roughness:.08})),h=new T.Mesh(new T.TorusGeometry(.15,.008,5,14,PI),MT.demir),b=new T.Mesh(new T.CylinderGeometry(.152,.147,.03,14,1,true),MT.demir);for(const q of [c,h,b])q.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(q.geometry.attributes.position.count*4).fill(.85),4));m.side=T.DoubleSide;d.rotation.x=-PI/2;d.position.y=.09;b.position.y=.06;h.position.y=.13;G.add(c,d,h,b);G.traverse(n=>{n.castShadow=true;});return G;})();
- const fitil=(()=>{const G=new T.Group(),c=new T.Mesh(new T.CylinderGeometry(.009,.011,.80,6),MT.ip);c.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(c.geometry.attributes.position.count*4).fill(.7),4));c.position.y=.34;const s=new T.Sprite(new T.SpriteMaterial({map:hale1102(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.9}));s.scale.setScalar(.30);s.position.y=.75;G.add(c,s);return G;})();
- const ispar=(()=>{const G=new T.Group(),m=new T.MeshStandardMaterial({color:YAPIMAT1102.lin(0xc9a45a),metalness:.9,roughness:.3}),a=new T.Mesh(new T.CylinderGeometry(.006,.008,.09,6),m);a.rotation.x=PI/2;const b=new T.Mesh(new T.SphereGeometry(.013,8,6),m);b.position.z=.045;G.add(a,b);return G;})();
- /* mektup */const mektup=new T.Mesh(new T.PlaneGeometry(.17,.12,4,3),new T.MeshStandardMaterial({color:YAPIMAT1102.lin(0xcdbb95),roughness:.95,side:T.DoubleSide}));
+ const fitil=(()=>{const G=new T.Group(),c=new T.Mesh(new T.CylinderGeometry(.009,.011,.80,6),MT.ip);c.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(c.geometry.attributes.position.count*4).fill(.7),4));c.position.y=.34;const s=new T.Sprite(new T.SpriteMaterial({map:hale1110(),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.9}));s.scale.setScalar(.30);s.position.y=.75;G.add(c,s);return G;})();
+ const ispar=(()=>{const G=new T.Group(),m=new T.MeshStandardMaterial({color:YAPIMAT1110.lin(0xc9a45a),metalness:.9,roughness:.3}),a=new T.Mesh(new T.CylinderGeometry(.006,.008,.09,6),m);a.rotation.x=PI/2;const b=new T.Mesh(new T.SphereGeometry(.013,8,6),m);b.position.z=.045;G.add(a,b);return G;})();
+ /* mektup */const mektup=new T.Mesh(new T.PlaneGeometry(.17,.12,4,3),new T.MeshStandardMaterial({color:YAPIMAT1110.lin(0xcdbb95),roughness:.95,side:T.DoubleSide}));
  let hazir=0,kapA=0,kapV=0,kapH=0,man=0,manH=0,lamH=1,dumA=0,dumH=0,yalpa=1,t=0,i=-1,ex=1.5,fr=[0,0],fV=[0,0],cekis=0,dH=0,sahil=0;const ev={};
  const bas={
   uyan(){ambar();},
@@ -142,13 +142,13 @@ async function gemiKur1102(renderer,o={}){
   son(k){K(ar([2.05,3.25,.42],[2.25,3.2,.62],e(k)),ar([3.72,3.04,2.0],[3.72,3.06,2.05],k));return el(33-3*e(k),21);}
  };
  function kamera(r,u,dt){const k=sik(u/r.d);let fov=CEK[r.id](k,u);const a=cam.aspect;if(a<1.2)fov=Math.min(72,fov*1.35);
-  gemi.localToWorld(kp);gemi.localToWorld(kb);if(dis===1){kp.y=Math.max(kp.y,dalgaY1102(kp.x+yol,kp.z,t)+1.4);}cam.position.copy(kp);
+  gemi.localToWorld(kp);gemi.localToWorld(kb);if(dis===1){kp.y=Math.max(kp.y,dalgaY1110(kp.x+yol,kp.z,t)+1.4);}cam.position.copy(kp);
   tm2.set(0,1,0).transformDirection(gemi.matrixWorld);cam.up.set(0,1,0).lerp(tm2,dis===1?0:.45).normalize();cam.lookAt(kb);if(Math.abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix();}cam.updateMatrixWorld();}
  let yol=0;
- function kare(dt){dt=Math.min(dt,.1);t+=dt;let r=REP1102[Math.max(0,i)];while(i<0||t>=r.t+r.d&&i<REP1102.length-1){i++;r=REP1102[i];for(const a of L)a.konusH=0;bas[r.id]&&bas[r.id]();o.satir&&o.satir(r,i);}
+ function kare(dt){dt=Math.min(dt,.1);t+=dt;let r=REP1110[Math.max(0,i)];while(i<0||t>=r.t+r.d&&i<REP1110.length-1){i++;r=REP1110[i];for(const a of L)a.konusH=0;bas[r.id]&&bas[r.id]();o.satir&&o.satir(r,i);}
   const u=t-r.t;
   /* gemi hareketi: dalganın kendisinden */
-  const hizG=3.1*(1-.35*sahil*ss(0,20,t-REP1102[17].t));yol+=hizG*dt;const Yb=dalgaY1102(yol+9,0,t),Ys=dalgaY1102(yol-9,0,t),Yl=dalgaY1102(yol,3,t),Yr=dalgaY1102(yol,-3,t);gemi.position.y=yak(gemi.position.y,(Yb+Ys+Yl+Yr)*.18-.02,2.2,dt);gemi.rotation.z=yak(gemi.rotation.z,Math.atan2(Yb-Ys,18)*.95+.006*Math.sin(t*.5),1.7,dt);gemi.rotation.x=yak(gemi.rotation.x,-Math.atan2(Yl-Yr,6)*.62+.022*Math.sin(t*.63)+.012,1.7,dt);gemi.updateMatrixWorld(true);
+  const hizG=3.1*(1-.35*sahil*ss(0,20,t-REP1110[17].t));yol+=hizG*dt;const Yb=dalgaY1110(yol+9,0,t),Ys=dalgaY1110(yol-9,0,t),Yl=dalgaY1110(yol,3,t),Yr=dalgaY1110(yol,-3,t);gemi.position.y=yak(gemi.position.y,(Yb+Ys+Yl+Yr)*.18-.02,2.2,dt);gemi.rotation.z=yak(gemi.rotation.z,Math.atan2(Yb-Ys,18)*.95+.006*Math.sin(t*.5),1.7,dt);gemi.rotation.x=yak(gemi.rotation.x,-Math.atan2(Yl-Yr,6)*.62+.022*Math.sin(t*.63)+.012,1.7,dt);gemi.updateMatrixWorld(true);
   deniz.material.uniforms.t.value=t;deniz.material.uniforms.yol.value=yol;deniz.material.uniforms.inv.value.copy(gemi.matrixWorld).invert();const yu=yag.material.uniforms;yu.t.value=t;yu.k.value.copy(cam.position);yu.inv.value.copy(deniz.material.uniforms.inv.value);
   /* kapı: Thyra omzuyla iter, rüzgâr çarpar, yalpayla oynar */
   /* kapıyı Thyra'nın adımı açar: açı, bedenin eşiğe ne kadar girdiğinden gelir; el itme yüzeyinde menteşeye doğru kayar */
@@ -157,15 +157,15 @@ async function gemiKur1102(renderer,o={}){
   kapV+=((kapH-kapA)*(kapH?r.id==='kapi'?60:7:0)-kapV*(r.id==='kapi'?14:2.6)+(kapA>.5?-gemi.rotation.x*4-gemi.rotation.z*6:0))*dt;kapA=sik(kapA+kapV*dt,0,1.95);if(kapA>=1.95&&kapV>0)kapV*=-.32;kapi.rotation.y=kapA;man=yak(man,manH,14,dt);mandal.rotation.x=-man*.55;
   /* fener sarkacı */
   const g0=9.8/.34;fV[0]+=(-(fr[0]+gemi.rotation.z)*g0-fV[0]*.35+(kapV>1?6*Math.random():0))*dt;fV[1]+=(-(fr[1]+gemi.rotation.x)*g0-fV[1]*.35+(kapV>1?-5:0)*dt)*dt;fr[0]=sik(fr[0]+fV[0]*dt,-.6,.6);fr[1]=sik(fr[1]+fV[1]*dt,-.6,.6);fener.rotation.set(fr[1],0,fr[0]);fener.updateMatrixWorld(true);
-  const ti=1+Math.sin(t*11.3)*.05+Math.sin(t*7.1)*.06+Math.sin(t*23)*.03;kfn.position.set(0,-.25,0).applyMatrix4(fener.matrixWorld);{const ic=t<REP1102[6].t+4;kfn.intensity=yak(kfn.intensity,ic?3.4*ti:dis===1?0:2.6,ic?20:2,dt);if(!ic){kfn.position.copy(cam.position);kfn.position.y+=.7;kfn.color.lerp(FL,.05);}}for(const [s,op] of isikM)s.material.opacity=op*ti;
+  const ti=1+Math.sin(t*11.3)*.05+Math.sin(t*7.1)*.06+Math.sin(t*23)*.03;kfn.position.set(0,-.25,0).applyMatrix4(fener.matrixWorld);{const ic=t<REP1110[6].t+4;kfn.intensity=yak(kfn.intensity,ic?3.4*ti:dis===1?0:2.6,ic?20:2,dt);if(!ic){kfn.position.copy(cam.position);kfn.position.y+=.7;kfn.color.lerp(FL,.05);}}for(const [s,op] of isikM)s.material.opacity=op*ti;
   if(ev.yak&&t>ev.yak){ev.yak=0;camM.direk.visible=false;hal.direk.visible=true;ev.fdir=1;o.ses&&o.ses('cakmak');}
-  {const p=ev.fdir?N.fener_direk:N.fener_kapi;fen.position.copy(p.position).applyMatrix4(gemi.matrixWorld);fen.position.y-=.05;fen.intensity=(t<REP1102[6].t?0:ev.fdir?6.5:5)*ti;const F=deniz.material.uniforms.fener.value;F.set(0,0,0,0);}
+  {const p=ev.fdir?N.fener_direk:N.fener_kapi;fen.position.copy(p.position).applyMatrix4(gemi.matrixWorld);fen.position.y-=.05;fen.intensity=(t<REP1110[6].t?0:ev.fdir?6.5:5)*ti;const F=deniz.material.uniforms.fener.value;F.set(0,0,0,0);}
   /* dümen */dumA=yak(dumA,(ev.dum&&t>ev.dum?-1.6:0)+dumH*.2+Math.sin(t*.55)*.16+gemi.rotation.x*1.6,1.6,dt);if(ev.dum&&t>ev.dum&&!ev.dumb){ev.dumb=1;}N.dumen.rotation.x=dumA;N.dumen.updateMatrixWorld(true);
-  {const a=B.aslak;if(t>REP1102[6].t){for(const [y,f0] of [['l',Math.PI+.55],['r',-.55]]){if(!IS['d'+y]){IS['d'+y]={a:f0,tut:f0};a.elle(y,(oy,v)=>{const q=IS['d'+y],c=q.a+N.dumen.rotation.x;return gemi.localToWorld(v.set(-7.58,4.64+Math.sin(-c)*.54,Math.cos(c)*.54*1));},{f:(q,v)=>v.set(.9,.35,0).transformDirection(gemi.matrixWorld),n:(q,v)=>v.set(.3,-.35,y==='l'?.9:-.9).transformDirection(gemi.matrixWorld),yerel:false,sik:.85});}
+  {const a=B.aslak;if(t>REP1110[6].t){for(const [y,f0] of [['l',Math.PI+.55],['r',-.55]]){if(!IS['d'+y]){IS['d'+y]={a:f0,tut:f0};a.elle(y,(oy,v)=>{const q=IS['d'+y],c=q.a+N.dumen.rotation.x;return gemi.localToWorld(v.set(-7.58,4.64+Math.sin(-c)*.54,Math.cos(c)*.54*1));},{f:(q,v)=>v.set(.9,.35,0).transformDirection(gemi.matrixWorld),n:(q,v)=>v.set(.3,-.35,y==='l'?.9:-.9).transformDirection(gemi.matrixWorld),yerel:false,sik:.85});}
      const q=IS['d'+y],c=q.a+N.dumen.rotation.x,sa=((c-f0+Math.PI*3)%(Math.PI*2))-Math.PI;if(Math.abs(sa)>.62&&!q.g){q.g=1;q.b0=q.a;q.hed=f0+Math.round((c-f0-sa)/(Math.PI*2))*Math.PI*2-N.dumen.rotation.x-Math.sign(sa)*.35;}if(q.g){q.a=yak(q.a,q.hed,6,dt);if(Math.abs(q.a-q.hed)<.03)q.g=0;}}
     if(!a.bak.fn)a.baksin(()=>gemi.localToWorld(tm3.set(12,4.4,2+Math.sin(t*.3)*3)));}}
   /* halat ritmi: 2,3 sn'lik ortak çekiş; eller sırayla uzanır, gövde geriye yatar */
-  if(t>REP1102[6].t){const P=2.3,on_=cekis?1:0;dH=yak(dH,on_,1.6,dt);const f=(t/P)%1,ce=Math.pow(Math.sin(Math.min(1,f/.55)*PI),1),H=S.userData;if(f<.55)H.hM.map.offset.x-=dH*dt*1.1;
+  if(t>REP1110[6].t){const P=2.3,on_=cekis?1:0;dH=yak(dH,on_,1.6,dt);const f=(t/P)%1,ce=Math.pow(Math.sin(Math.min(1,f/.55)*PI),1),H=S.userData;if(f<.55)H.hM.map.offset.x-=dH*dt*1.1;
    for(const [a,h0,h1,ek] of [[B.toke,H.hA,H.hB,0],[B.tyge,H.hB,H.hC,.03]]){a.egilH=-.30*ce*dH+.10*(1-ce)+.02;a.comelH=.30*ce*dH+.06;for(const [y,fa] of [['l',0],['r',.5]]){const I_=a.ad+y;if(!IS[I_]){IS[I_]=1;a.elle(y,(oy,v)=>{const q=((t/P*1+fa+ek)%1),kay=(q<.55?q/.55:1-ss(0,1,(q-.55)/.45))*dH,uz=ss(.55,.75,q)*(1-ss(.8,1,q))*.05*dH;
        if(a===B.toke){v.copy(h1).sub(h0).normalize().multiplyScalar(-(.62-(y==='l'?.0:.30)-kay*.34)).add(h1);}else v.copy(h0).lerp(h1,.66+(y==='l'?.0:.18)+kay*.14);v.y+=uz;v.x+=uz;return gemi.localToWorld(v);},{f:(q,v)=>v.set(.25,y==='l'?-.25:.3,y==='l'?-.9:.9).transformDirection(gemi.matrixWorld),n:(q,v)=>v.set(a===B.toke?-.2:.1,-.8,0).transformDirection(gemi.matrixWorld),yerel:false,sik:.92,k:[(y==='l'?.8:-.8),-.8,.1]});}}
     if(!a.bak.fn)a.baksin(()=>gemi.localToWorld(tm3.copy(H.hA)));}
@@ -179,9 +179,9 @@ async function gemiKur1102(renderer,o={}){
   for(const a of L)if(a.kok.visible)a.guncelle(dt,true);
   if(mektup&&!mektup.parent){gemi.add(mektup);}if(mektup.visible){B.ingrid.elYeri('l',tmp);B.ingrid.elYeri('r',tm2);tmp.add(tm2).multiplyScalar(.5);gemi.worldToLocal(tmp);mektup.position.copy(tmp);mektup.position.y+=.035;mektup.rotation.set(-.9,0,0);if(i>=6)mektup.visible=false;}
   kamera(r,u,dt);gun.target.position.set(0,2.5,0);gun.position.copy(gok.gun).multiplyScalar(30);gun.position.y+=6;
-  sehir.position.x=330-t*1.0-ss(REP1102[16].t,REP1102.sure,t)*44;sehir.position.z=150-ss(REP1102[19].t,REP1102.sure,t)*54;const go=ss(REP1102[16].t,REP1102[20].t+3,t);sehir.children.forEach((c,k)=>{c.material.opacity=go*(1-c.userData.sis*.45);});
-  ex=yak(ex,t<REP1102[6].t+3?1.55:1.28,1.0,dt);return t<REP1102.sure;}
+  sehir.position.x=330-t*1.0-ss(REP1110[16].t,REP1110.sure,t)*44;sehir.position.z=150-ss(REP1110[19].t,REP1110.sure,t)*54;const go=ss(REP1110[16].t,REP1110[20].t+3,t);sehir.children.forEach((c,k)=>{c.material.opacity=go*(1-c.userData.sis*.45);});
+  ex=yak(ex,t<REP1110[6].t+3?1.55:1.28,1.0,dt);return t<REP1110.sure;}
  function ciz(rn=renderer){const w=rn.domElement.width||1,h=rn.domElement.height||1,a=w/h;if(Math.abs(cam.aspect-a)>.001){cam.aspect=a;cam.updateProjectionMatrix();}const e0=rn.toneMappingExposure,t0=rn.toneMapping,en=rn.outputEncoding,au=rn.autoClear;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=ex;rn.outputEncoding=T.sRGBEncoding;rn.autoClear=true;rn.setRenderTarget(null);rn.render(S,cam);rn.toneMappingExposure=e0;rn.toneMapping=t0;rn.outputEncoding=en;rn.autoClear=au;}
  function at(){for(const a of L)a.at();S.traverse(n=>{if(n.isMesh||n.isSprite||n.isLineSegments){if(n.geometry&&!n.isSkinnedMesh&&!n.isSprite)n.geometry.dispose();if(!n.isSkinnedMesh)for(const m of [].concat(n.material))m.dispose&&m.dispose();}});gun.shadow.map&&gun.shadow.map.dispose();gok.at();S.clear();}
- tayfa();ambar();gemi.updateMatrixWorld(true);yelken(0);await YAPIMAT1102.hazir();
- return{S,cam,A,L,gemi,kare,ciz,at,ev,get t(){return t;},get satir(){return REP1102[i];}};}
+ tayfa();ambar();gemi.updateMatrixWorld(true);yelken(0);await YAPIMAT1110.hazir();
+ return{S,cam,A,L,gemi,kare,ciz,at,ev,get t(){return t;},get satir(){return REP1110[i];}};}

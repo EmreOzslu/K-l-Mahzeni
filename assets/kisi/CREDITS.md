@@ -1,4 +1,4 @@
-# Açılış oyuncuları, gemi ve şehir (1102)
+# Açılış oyuncuları, gemi ve şehir (1110)
 
 - Gövde ve yüz: MakeHuman / MPFB veri dosyaları (makehuman-assets), CC0. Giysi, zırh, saç, sakal ve bütün kumaş/deri dokuları bu projenin kendi üretimi (`tools/blender/acilis/{insan,giysi,kisiler}.py`).
 - Hareket (`hareket.json`): ACCAD / The Ohio State University Open Motion Project, CC BY 3.0 (https://accad.osu.edu/research/motion-lab/mocap-system-and-data). Kesildi, oyunun iskeletine aktarıldı ve dikişsiz döngüye çevrildi (`tools/blender/acilis/hareket.py`).
