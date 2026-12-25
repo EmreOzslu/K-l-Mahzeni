@@ -27,5 +27,12 @@
   /* gövdeler bölgeye girerken iner: önce bulunulan diyar, sonra sıradaki */
   const diyar=a=>{for(const k in Y)if(Y[k][1]===a)K.yukle(Y[k][0]);};let z0=null;
   XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const a=Z.act;if(Z.kind==='dungeon'&&a!=null){diyar(a);if(floorFF(Z.ff||1)>42&&a<4)setTimeout(()=>diyar(a+1),9000);}else setTimeout(()=>{if(P&&Z&&Z.kind==='town')diyar(Math.min(4,floorAct(Math.max(1,P.maxFloor||1))));},900);});
-  {const _s=spawnEnemy;spawnEnemy=function(z,t){const q=K.TARIF.get(t);if(q&&!K.hazir(q.kod))K.yukle(q.kod);return _s.apply(this,arguments);};}}
+  /* Konuklar: 485 bir bölgeyi "Çok yakında" tutuyorsa o bölgenin yaratıkları açık katlara konuk gelir (4. kattan sonra kat başına tek tür, on iki katta bir hepsi).
+     Güçleri bulundukları bölgeye çekilir. Bölge açılınca kendiliğinden evlerine dönerler. */
+  const kapali=a=>typeof BOL485!=='undefined'&&BOL485.on&&a>=BOL485.n,CAN=[65,69,82,95,101],DMG=[11,12,13,15.5,17.5];K.kapali=kapali;
+  K.konuk=f=>{if(!(f>=4))return null;const L=Object.keys(Y).filter(k=>kapali(Y[k][1]));return L.length?L[f*5%L.length]:null;};
+  ON.add('havuz',(z,L)=>{const t=L&&z.kind==='dungeon'&&!kapali(z.act)&&K.konuk(z.floor);if(!t)return undefined;const n=K.konuk(z.floor+1);if(n)setTimeout(()=>K.yukle(Y[n][0]),12000);
+   const M=L.concat(t);return typeof EKO1078!=='undefined'&&EKO1078.havuz(z,M)||M.concat(t);},10,'konuk1135');
+  {const _s=spawnEnemy;spawnEnemy=function(z,t){const q=K.TARIF.get(t);if(q&&!K.hazir(q.kod))K.yukle(q.kod);const e=_s.apply(this,arguments),y=q&&Y[t];
+   if(e&&y&&z&&z.kind==='dungeon'&&y[1]>z.act){const a=z.act|0;e.max=Math.max(1,Math.round(e.max*CAN[a]/CAN[y[1]]));e.hp=e.max;e.dmg*=DMG[a]/DMG[y[1]];}return e;};}}
 })();

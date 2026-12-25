@@ -1,6 +1,6 @@
 # On sekiz canavar: konsept paftaları
 
-25 Aralık 2026'da oyuna girdiler (`src/js/x/kulsoy1135`, gövdeler `assets/kulsoy1135`). Paftalar Blender'da yontulmuş taslaklardan çekilip boyandı; oyundaki ağlar aynı taslaklardan `tools/blender/oyun` ile 5–6,5 bin üçgene indirildi (uzakta 2,4–3,4 bin), tek malzeme, tek çizim.
+25 Aralık 2026'da oyuna girdiler (`src/js/x/kulsoy1135`, gövdeler `assets/kulsoy1135`). Paftalar Blender'da yontulmuş taslaklardan çekilip boyandı; oyundaki ağlar aynı taslaklardan `tools/blender/oyun` ile 5–6,5 bin üçgene indirildi (uzakta 2,4–3,4 bin), tek malzeme, tek çizim. 01–03 Kül Mahzeni'nde, 04–06 Boğuk Katakomblar'da, 07–09 Solgun Orman'da, 10–12 Kızıl Dökümhane'de, 13–18 Kemik Katedrali'nde yaşar. Bölgesi kapalı olanlar 4. kattan sonra kat başına bir tür olarak açık katlara konuk gelir (485 açılınca evlerine dönerler).
 
 - `00_levha.webp`: on sekizi bir arada.
 - `NN_ad.webp`: pafta. Boyanmış kare, ön/yan/arka, 1,8 m şövalye ölçüsü, koparılabilir parçalar, iskelet ve kapsüller, yakın planlar, palet, üçgen hedefi.

@@ -107999,7 +107999,14 @@ const KEM1135=(()=>{
   /* gövdeler bölgeye girerken iner: önce bulunulan diyar, sonra sıradaki */
   const diyar=a=>{for(const k in Y)if(Y[k][1]===a)K.yukle(Y[k][0]);};let z0=null;
   XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const a=Z.act;if(Z.kind==='dungeon'&&a!=null){diyar(a);if(floorFF(Z.ff||1)>42&&a<4)setTimeout(()=>diyar(a+1),9000);}else setTimeout(()=>{if(P&&Z&&Z.kind==='town')diyar(Math.min(4,floorAct(Math.max(1,P.maxFloor||1))));},900);});
-  {const _s=spawnEnemy;spawnEnemy=function(z,t){const q=K.TARIF.get(t);if(q&&!K.hazir(q.kod))K.yukle(q.kod);return _s.apply(this,arguments);};}}
+  /* Konuklar: 485 bir bölgeyi "Çok yakında" tutuyorsa o bölgenin yaratıkları açık katlara konuk gelir (4. kattan sonra kat başına tek tür, on iki katta bir hepsi).
+     Güçleri bulundukları bölgeye çekilir. Bölge açılınca kendiliğinden evlerine dönerler. */
+  const kapali=a=>typeof BOL485!=='undefined'&&BOL485.on&&a>=BOL485.n,CAN=[65,69,82,95,101],DMG=[11,12,13,15.5,17.5];K.kapali=kapali;
+  K.konuk=f=>{if(!(f>=4))return null;const L=Object.keys(Y).filter(k=>kapali(Y[k][1]));return L.length?L[f*5%L.length]:null;};
+  ON.add('havuz',(z,L)=>{const t=L&&z.kind==='dungeon'&&!kapali(z.act)&&K.konuk(z.floor);if(!t)return undefined;const n=K.konuk(z.floor+1);if(n)setTimeout(()=>K.yukle(Y[n][0]),12000);
+   const M=L.concat(t);return typeof EKO1078!=='undefined'&&EKO1078.havuz(z,M)||M.concat(t);},10,'konuk1135');
+  {const _s=spawnEnemy;spawnEnemy=function(z,t){const q=K.TARIF.get(t);if(q&&!K.hazir(q.kod))K.yukle(q.kod);const e=_s.apply(this,arguments),y=q&&Y[t];
+   if(e&&y&&z&&z.kind==='dungeon'&&y[1]>z.act){const a=z.act|0;e.max=Math.max(1,Math.round(e.max*CAN[a]/CAN[y[1]]));e.hp=e.max;e.dmg*=DMG[a]/DMG[y[1]];}return e;};}}
 })();
 
 /* 1135e · Dokuz patron, dokuz Kat Lordu. Her biri kendi katında bekler; hamleleri BOSS havuzundan, kopan kolları 860'ın defterinden gelir.
@@ -108041,7 +108048,12 @@ const KEM1135=(()=>{
  for(const t in P9){const[kod,a,ff,ad,boy,o,c,k1,k2]=P9[t],sc=Math.round(boy/2.05*20)/20;BOSS[t]=Object.assign({},o,{n:T(...ad),sc,kem:kod});K.tarif(t,Object.assign({kod,k:1/sc},c));
   if(typeof UZUV860!=='undefined'&&UZUV860.TAB)UZUV860.TAB[t]=[k1,k2].map(([k,n,pat,bit,el,kor,tip,b])=>({k,yan:k[3],ad:n,bit,pat,kem:[k,'elb'+k.slice(3),'hand'+k.slice(3)],kes:.40,don:[-.15,tip==='kol'?-.1:HZ-Math.PI/2],ka:.085,boy:b,el,r:tip==='kol'?3:3.6,arc:2.4,m:tip==='kol'?.95:1.08,kor,tip}));
   /* lord kaydı: kimlik (kat) aynı, eski kayıtlar ve güçler yerinde; ad ve beden değişir */let L=lordOf(a,ff);if(!L){const i=LD_LFL.indexOf(ff),k=LD_AKEYS[(i+a*3)%8],E={el:o.el,c:o.el==='fire'?0xff7a28:o.el==='phys'?0xd0a878:0xe0d0ff,t:o.el==='fire'?'Kor':o.el==='phys'?'Demir':'Kutsal'};L={id:a+':'+ff,a,ff,k,c:E.c,el:o.el,pw:{n:LD_PWR[k].n.replace('{t}',E.t),d:LD_PWR[k].d.replace(/\{t\}/g,E.t.toLowerCase()),st:LD_PWR[k].st,k}};LD_LORDS.push(L);}L.n=BOSS[t].n;GV[L.id]=t;if(typeof G518!=='undefined'&&G518.L)G518.L[L.n]=SOZ[t];}
- {const _l=lordSpawn;lordSpawn=function(z){const l=z&&z.lord,t=l&&l.L&&!z.sir714&&!z.sirt972&&GV[l.L.id];if(!t)return _l.apply(this,arguments);K.yukle(P9[t][0]);const i=(l.L.a+LD_LFL.indexOf(l.L.ff))%LD_LBOSS.length,o=LD_LBOSS[i];LD_LBOSS[i]=t;try{return _l.apply(this,arguments);}finally{LD_LBOSS[i]=o;}};}
+ {const _l=lordSpawn;lordSpawn=function(z){const l=z&&z.lord,t=l&&l.L&&!z.sir714&&!z.sirt972&&GV[l.L.id];if(!t)return _l.apply(this,arguments);K.yukle(P9[t][0]);const i=(l.L.a+LD_LFL.indexOf(l.L.ff))%LD_LBOSS.length,o=LD_LBOSS[i];LD_LBOSS[i]=t;
+  try{const r=_l.apply(this,arguments),e=l.e,a=z.act|0;if(e&&P9[t][1]>a){const b=BOSS[EV[a]];e.max=Math.round(e.max*b.hp/BOSS[t].hp);e.hp=e.max;e.dmg*=b.dmg/BOSS[t].dmg;}return r;}finally{LD_LBOSS[i]=o;}};}
+ /* Konuk lordlar: bölgesi kapalı patron (485), lordu daha önce yenilmiş salona gelir. İlk iniş hep o katın kendi lordudur; güç o bölgenin patronuna göre ayarlanır. */
+ const EV=['hadran1135','nauthar1135','ismere1135','vargrim1135','azmerith1135'],KON=['ismere1135','vargrim1135','rothgar1135','serafel1135','ovidar1135','azmerith1135'],YER=[[5,10,15,30,35,45],[5,10,15,20,30,35]];
+ K.konukLord=(a,ff)=>{if(!K.kapali||K.kapali(a)||!YER[a])return null;const t=KON[YER[a].indexOf(ff)];return t&&K.kapali(P9[t][1])?lordOf(P9[t][1],P9[t][2]):null;};
+ {const _k=lordSetup;lordSetup=function(z){const r=_k.apply(this,arguments),l=z&&z.lord;if(!l||!lordRec()[l.L.id])return r;const G=K.konukLord(z.act,z.ff);if(G){const e=l.L.n;l.L=G;for(const q of z.labels||[])if(q.t==='Kat Lordu · '+e){q.t='Kat Lordu · '+G.n;q.sub=T('konuk','visiting');}}return r;};}
  /* beden, lordun katına inerken yüklenir */let z0=null;XTICK.push(()=>{if(Z===z0||!Z)return;z0=Z;const L=Z.lord&&Z.lord.L,t=L&&GV[L.id];if(t){K.yukle(P9[t][0]);if(BOSS[t].summon&&K.TARIF.get(BOSS[t].summon))K.yukle(K.TARIF.get(BOSS[t].summon).kod);}});
  K.GV=GV;
 })();

@@ -1030,8 +1030,8 @@
 | `x/1135a_iskelet.js` | 1135 · Kül Soyu: 18 yaratık ve 9 patron, elle modellenmiş gövdeleriyle (assets/kulsoy1135, üretici tools/blender/oyun). | 12 |
 | `x/1135b_canlandirma.js` | 1135b · Canlandırma: yürüyüş, saldırı ve isabet pozu oyunun animRig'inden gelir; burada modelin kendi duruşuna karıştırılır. | 6 |
 | `x/1135c_kopma.js` | 1135c · Kopma ve ceset. Ölen gövde kukla gibi düşmez, dağılır: her kemik kendi kütlesiyle bir katı cisimdir, eklemler nokta bağıdır, dönmeleri sınırlıdır. | 12 |
-| `x/1135d_yaratiklar.js` | 1135d · On sekiz yaratık. Her diyarın havuzuna üçer tane girer, son altısı Katedral'dedir. Yapay zekâ ve denge oyunun kendi alanlarıdır (ENEMY); gövde gelene kadar temel türün gövdesi durur. | 5 |
-| `x/1135e_patronlar.js` | 1135e · Dokuz patron, dokuz Kat Lordu. Her biri kendi katında bekler; hamleleri BOSS havuzundan, kopan kolları 860'ın defterinden gelir. | 9 |
+| `x/1135d_yaratiklar.js` | 1135d · On sekiz yaratık. Her diyarın havuzuna üçer tane girer, son altısı Katedral'dedir. Yapay zekâ ve denge oyunun kendi alanlarıdır (ENEMY); gövde gelene kadar temel türün gövdesi durur. | 6 |
+| `x/1135e_patronlar.js` | 1135e · Dokuz patron, dokuz Kat Lordu. Her biri kendi katında bekler; hamleleri BOSS havuzundan, kopan kolları 860'ın defterinden gelir. | 10 |
 | `x/1136a_defter.js` | 1136a · Yıl 0: Sondaj. Hollis Dede'nin on beş yaşı: su arayan ekibin ip çocuğu. Beş bölüm, dövüş ve ölüm yok. | 7 |
 | `x/1136b_sahne.js` | 1136b · Sahne: kuru tarla, delik, üç ayaklı kule, altı kollu çark, ateş, karakol, değirmen. Bir kez boyanır; yalnız çark ve ip döner. | 18 |
 | `x/1136c_bolum.js` | 1136c · Beş bölüm. Her bölüm sıralı adımlar: {k başlangıç, t(a,dt) biter mi, h ekran satırı}. Yanlış yapınca ölünmez; zincir atlar, asker gelir, ip kayar ve bölüm uzar. | 24 |

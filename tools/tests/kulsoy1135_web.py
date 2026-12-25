@@ -10,7 +10,7 @@ ESKI_="exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 assert ESKI_ in src,'taşıyıcı değişmiş'
 SAHNE_=r'''
     KT=int(A('kat','3'));kat_git(KT);ev("__vt=Math.max(__vt,performance.now0())+50;last=__vt;1")
-    TUM=json.loads(ev("JSON.stringify(Object.keys(KEM1135.YAR))"));PATR=json.loads(ev("JSON.stringify(Object.keys(KEM1135.PAT||{}))"));TR=[x for x in A('tur','').split(',') if x] or (PATR if SAHNE=='lord' else TUM)
+    TUM=json.loads(ev("JSON.stringify(Object.keys(KEM1135.YAR))"));PATR=json.loads(ev("JSON.stringify(Object.keys(KEM1135.PAT||{}))"));TR=[x for x in A('tur','').split(',') if x] or (PATR if SAHNE in('lord','kat') else TUM)
     def yukle(L):
         ev("[...KEM1135.TARIF].filter(([t])=>%s.includes(t)).forEach(([t,o])=>KEM1135.yukle(o.kod));1"%json.dumps(L))
         pg.wait_for_function("()=>__ev(\"%s.every(t=>YONTU760.TAR.has(t))\")"%json.dumps(L).replace('"',"'"),timeout=60000,polling=250)
@@ -65,15 +65,16 @@ SAHNE_=r'''
             r=ev("(()=>{const c=B.rig.ceset35;if(!c)return null;let mn=9,mx=0,ek=0;for(const b of c.C){mn=Math.min(mn,b.x.y);mx=Math.max(mx,Math.hypot(b.x.x-B.x,b.x.z-B.z));if(b.us>=0){const o=c.C[b.us],a=b.jc.clone().applyQuaternion(b.q).add(b.x),d=b.jp.clone().applyQuaternion(o.q).add(o.x);ek=Math.max(ek,a.distanceTo(d));}}return[+mn.toFixed(2),+mx.toFixed(1),+ek.toFixed(3),c.uyu,KEM1135.S.err]})()")
             ok(t+' ceset: yerde, bağlı, uyudu',bool(r) and r[0]>-.4 and r[1]<16 and r[2]<.16 and r[3]==1 and not r[4],str(r))
         ev("bos();1");ev("adim(4);1");ok('cesetler temizlendi',ev("KEM1135.L.filter(r=>!r.tek).length")==0)
-    if SAHNE=='kat':# gerçek akış: katına in, lordun salonuna yürü, kapısı kapanınca kendi gövdesiyle doğsun
+    if SAHNE=='kat':# gerçek akış: katına in, Mühürlü Kapı'dan salona gir, lord kendi gövdesiyle doğsun. Bölgesi kapalı patron yenilmiş lordun katına konuk gelir (485)
+        KAT={'hadran1135':20,'selmeth1135':40,'nauthar1135':90,'ismere1135':55,'vargrim1135':60,'rothgar1135':65,'serafel1135':70,'ovidar1135':80,'azmerith1135':85}
+        ev("offerBoons=()=>{};P.maxFloor=Math.max(P.maxFloor||1,99);P.lords=P.lords||{};for(const f of [5,10,15,20,30,35])P.lords['1:'+f]={t:0,n:1};1")
         for t in TR:
-            a,ff=ev(f"[KEM1135.PAT['{t}'][1],KEM1135.PAT['{t}'][2]]");coz();kat_git(a*50+ff)
-            r=ev("(()=>{const l=Z.lord;return[!!l,l&&l.L.n,l&&l.x,l&&l.z,Z.act]})()");ok(t+f' {a*50+ff}. katta lord var',r[0] and r[1]==ev(f"BOSS['{t}'].n") and r[4]==a,str(r))
-            pg.wait_for_timeout(1500);print('BİLGİ gövde önden indi',ev(f"!!KEM1135.hazir(KEM1135.PAT['{t}'][0])"))
-            coz();ev("bossRoomEnter(Z);1");pg.wait_for_function("()=>__ev(\"!!(Z&&Z.lordArena)\")",timeout=40000,polling=250);pg.wait_for_timeout(1200);dondur()
+            f=KAT[t];coz();kat_git(f);r=ev("(()=>{const l=Z.lord;return[Z.floor,l&&l.L.n]})()");ok(t+f' {f}. katta lord',r[0]==f and r[1]==ev(f"BOSS['{t}'].n"),str(r))
+            r=ev("(()=>{const k=KEM1135.konuk(Z.floor),n=Z.enemies.filter(e=>KEM1135.YAR[e.t]).length;return[k,n,!k||!KEM1135.kapali||KEM1135.kapali(KEM1135.YAR[k][1])]})()");ok(t+' katında Kül Soyu yaratıkları',r[1]>0 and r[2],str(r))
+            pg.wait_for_timeout(1500);coz();ev("bossRoomEnter(Z);1");pg.wait_for_function("()=>__ev(\"!!(Z&&Z.lordArena)\")",timeout=40000,polling=250);pg.wait_for_timeout(1200);dondur()
             ev("(()=>{const a=Z.arena,q=freeSpot(Z,a.x+1.5,a.z+1.5);git(q.x,q.z);})();1");e=None
             for i in range(14):
-                ev("adim(30,()=>{temiz();tam();});1");pg.wait_for_timeout(120);e=ev("(()=>{const e=Z.lord&&Z.lord.e;return e?[e.t,e.rig.p760,!!(e.rig.T760&&e.rig.T760.D),e.d.n,(e.d.pat||[]).length,Math.round(e.max),e.hp>0]:null})()")
+                ev("adim(30,()=>{temiz();tam();});1");pg.wait_for_timeout(120);e=ev("(()=>{const e=Z.lord&&Z.lord.e;return e?[e.t,e.rig.p760,!!(e.rig.T760&&e.rig.T760.D),e.d.n,(e.d.pat||[]).length,Math.round(e.max),Math.round(e.dmg)]:null})()")
                 if e and e[2]:break
             ok(t+' salonunda kendi gövdesiyle doğdu',bool(e) and e[0]==t and e[1]==t and e[2] and e[4]>3,str(e))
     if SAHNE=='lord':
@@ -92,5 +93,5 @@ SAHNE_=r'''
             r=ev("(()=>{const c=B.rig.ceset35;if(!c)return null;let mn=9,mx=0;for(const b of c.C){mn=Math.min(mn,b.x.y);mx=Math.max(mx,Math.hypot(b.x.x-B.x,b.x.z-B.z));}return[+mn.toFixed(2),+mx.toFixed(1),c.uyu,KEM1135.S.err]})()");ok(t+' ceset yerde',bool(r) and r[0]>-.5 and r[1]<16 and not r[3],str(r));ev("bos();1")
         levha('lord',L,7,300,85)
 '''
-src=src.replace("pg.on('console',lambda m:","pg.on('console',lambda m:None if 'WebSocket' in m.text else ")
+src=src.replace("pg.on('console',lambda m:","pg.on('console',lambda m:None if 'WebSocket' in m.text or 'GL Driver' in m.text else ")
 exec(compile(src.replace(ESKI_,SAHNE_.strip('\n').lstrip()),'kulsoy1135_web','exec'))

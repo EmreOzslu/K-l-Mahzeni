@@ -1,6 +1,6 @@
 # Dokuz boss: konsept tabloları ve paftaları
 
-25 Aralık 2026'da Kat Lordu olarak oyuna girdiler (`src/js/x/kulsoy1135/1135e_patronlar.js`): Hadran 20, Selmeth 40, Nauthar 90, Ismere 140, Vargrim 190, Serafel 220, Rothgar 230, Ovidar 240, Azmerith 245. katta. Tablolar Blender'da (bpy) yontulmuş, milyonlarca üçgenlik taslaklardan çekilip boyandı; oyundaki ağ `tools/blender/oyun` ile 13–15 bin üçgene indirildi, tek malzeme, tek çizim.
+25 Aralık 2026'da Kat Lordu olarak oyuna girdiler (`src/js/x/kulsoy1135/1135e_patronlar.js`): Hadran 20, Selmeth 40, Nauthar 90, Ismere 140, Vargrim 190, Serafel 220, Rothgar 230, Ovidar 240, Azmerith 245. katta. 485 bir bölgeyi "Çok yakında" tuttuğu sürece o bölgenin patronu, lordu daha önce yenilmiş salona konuk gelir (Ismere 5/55, Vargrim 10/60, Rothgar 15/65, Serafel 30/70, Ovidar 35/80, Azmerith 45/85); gücü bulunduğu bölgeye göre ayarlanır. Tablolar Blender'da (bpy) yontulmuş, milyonlarca üçgenlik taslaklardan çekilip boyandı; oyundaki ağ `tools/blender/oyun` ile 13–15 bin üçgene indirildi, tek malzeme, tek çizim.
 
 - `00_levha.webp`: dokuzu bir arada.
 - `NN_ad.webp`: tam boy tablo, 3840 × 5376. Canavar tablolarının (1040 × 1400) 14 katı piksel.
