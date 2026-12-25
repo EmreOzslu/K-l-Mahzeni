@@ -293,6 +293,18 @@ function updateLights(dt,T){
  for(let i=DL.length-1;i>=0;i--){DL[i].t-=dt;if(DL[i].t<=0)DL.splice(i,1);}
  rankLights277(dt,T);
 }
+// Static pool colors are often identical across consecutive frames. Only skip a
+// native setHex when the actual RGB, color-space mode and conversion still match.
+const LIGHT_COLORS277=[];
+function lightColor277(l,hex,i){
+ const c=l.color;
+ if(typeof THREE==='undefined'||typeof hex!=='number'||c.constructor!==THREE.Color){c.setHex(hex);return;}
+ const cm=THREE.ColorManagement,mode=cm?.legacyMode,fn=THREE.Color.prototype.setHex,cv=cm?.toWorkingColorSpace;
+ if(c.setHex!==fn){c.setHex(hex);return;}
+ let v=LIGHT_COLORS277[i];
+ if(v&&v.c===c&&v.h===hex&&v.mode===mode&&v.fn===fn&&v.cv===cv&&Object.is(c.r,v.r)&&Object.is(c.g,v.g)&&Object.is(c.b,v.b))return;
+ c.setHex(hex);v=LIGHT_COLORS277[i]||(LIGHT_COLORS277[i]={});v.c=c;v.h=hex;v.mode=mode;v.fn=fn;v.cv=cv;v.r=c.r;v.g=c.g;v.b=c.b;
+}
 function rankLights277(dt,T){
  lightSort-=dt;
  if(Z&&(lightSort<=0||lightZone277!==Z)){
@@ -323,7 +335,7 @@ function rankLights277(dt,T){
   const d=li?second:first;if(!d)break;
   const l=LP[li];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=li?next:top;l.distance=9;
  }
- for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);l.color.setHex(s.c);l.distance=s.r||8.5;
+ for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);lightColor277(l,s.c,li-1);l.distance=s.r||8.5;
   l.intensity=s.i*(s.fl?(.82+.12*Math.sin(T*9+s.x)+.08*Math.sin(T*23+s.z)):1);}
  for(;li<LP.length;li++)LP[li].intensity=0;
 }
