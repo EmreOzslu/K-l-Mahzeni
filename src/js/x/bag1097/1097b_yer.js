@@ -44,7 +44,7 @@ const YER1097=(()=>{
   {const _p=plan29;plan29=function(o){const L=_p.apply(this,arguments);try{return yama(o,L);}catch(e){if(!S.err){S.err=1;console.warn('1097 plan',e);}return L;}};}
   {const _c=curSeg29;curSeg29=function(o){const i=_c.apply(this,arguments),t=S.tp,s=t&&t.m[o.n];if(!s||!o.plan)return i;let k=o.plan.findIndex(q=>q[2]===s);if(k<0)k=o.plan.push([99,99,s])-1;return k;};}
   ON.add('bolge',y=>{if(y===TOWN)S.bek=5;else if(S.tp)bitir();},0,'bag1097');
-  let q=0,son=null;XTICK.push(dt=>{if(Z!==TOWN||!P||!HK29.list.length||!(dt>0)||(q-=dt)>0)return;q=.5;if(son!==P){son=P;S.im='';S.tp&&bitir();S.bek=Math.max(S.bek,4);}evler();if(!on()||MODE!=='play')return;if(S.bek>0){S.bek-=.5;return;}
+  let q=0,son=null;XTICK.push(dt=>{if(Z!==TOWN||!P||!HK29.list.length||!(dt>0)||(q-=dt)>0)return;q=.5;if(son!==P){if(son&&S.tp)bitir();son=P;S.im='';S.bek=Math.max(S.bek,4);}evler();if(!on()||MODE!=='play')return;if(S.bek>0){S.bek-=.5;return;}
    const t=S.tp;if(!t){sira();return;}t.t-=.5;t.s-=.5;if(t.s<=0&&!HK29.talk){t.s=4.5;const A=HK29.by[t.a],Bq=HK29.by[t.b],y=Math.hypot(A.x-t.p.x,A.z-t.p.z)<2;if(y){const i=t.g++,D=t.tur==='dugun',M=Object.keys(t.m).filter(n=>n!==t.a&&n!==t.b),z=x=>T2(x[0],x[1]);if(D){if(i%3===0)bark29(i%2?Bq:A,z((i%2?SOZ.b:SOZ.a)[0]),4);else if(M.length)bark29(HK29.by[M[(i*5)%M.length]],z(SOZ.dugun[i%4]),4);}else if(i%3===2&&M.length)bark29(HK29.by[M[i%M.length]],z(SOZ.seyir[(i/3|0)%2]),4);else bark29(i%2?Bq:A,z(SOZ.kavga[i%3]),4);}}
    if(t.t<=0)bitir();});}
  return{AK,B,S,on,rec,topla,bitir,gir,kur,olu,yama,evler,nokta,sira};
