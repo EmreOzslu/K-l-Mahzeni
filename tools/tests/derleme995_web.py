@@ -35,7 +35,7 @@ with sync_playwright() as p:
     r={}
     for f in (2,3,15,40):
         ev("(()=>{const k=document.getElementById('kmWellLoad297');k.hidden=true;return 1})()");pg.wait_for_timeout(60);ev("(()=>{const k=document.getElementById('kmWellLoad297');k.dataset.start='0';k.dataset.destination='floor-%d';k.hidden=false;return 1})()"%f);pg.wait_for_timeout(120)
-        r[f]=pg.evaluate("()=>{const e=document.querySelector('.inis810 .ark810>i');return [getComputedStyle(e).backgroundImage.match(/inis_\\w+/)[0],getComputedStyle(e,'::after').backgroundImage.match(/inis_\\w+/)?.[0]||'',e.querySelectorAll('span').length]}")
+        r[f]=pg.evaluate("()=>{const e=document.querySelector('.inis810 .ark810>i');const b=getComputedStyle(e).backgroundImage.match(/inis_\\w+/g);/* mühür taşla aynı katmanda, üstte yazılır (iniş pırpırı düzeltmesi) */return [b[b.length-1],b.length>1?b[0]:'',e.querySelectorAll('span').length]}")
     ok('kuyu: 2. kata dek pencereli, sonra taş; derinde mühür ve söz',r[2][0]=='inis_duvar' and r[3]==['inis_tas1','',0] and r[15]==['inis_tas2','inis_iz2',4] and r[40]==['inis_tas3','inis_iz3',4],r)
     ev("document.getElementById('kmWellLoad297').hidden=true;1");
     # kart açıkken bölge değişirse hazırlık ve ölçüm yeni bölge için baştan yapılır
