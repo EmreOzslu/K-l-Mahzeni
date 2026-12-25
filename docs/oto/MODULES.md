@@ -986,3 +986,6 @@
 | `x/1103a_anlati.js` | 1103a · Kapağın çatladığı gece: beş ağız, beş ayrı gece. Yıl 7'de Büyük Kapak çatladı; kalede beş kişi o geceyi anlatır, beşi de ötekini yalanlar. | 10 |
 | `x/1103b_gece.js` | 1103b · O gece. Kuyu başı, Yıl 7: kapak, dört mangal, iskele, tahta perde. Aynı yer beş kez kurulur, her seferinde başkasının hatırladığı gibi. | 32 |
 | `x/1103c_defter.js` | 1103c · Ölü Defteri, Yıl 7 sayfası. Kuyu başında boş bir levha durur; defter oradan açılır. Beş sütun beş ağızdır, satırlar aynı sorulardır; hiçbir satırda iki cevap aynı çıkmaz. | 6 |
+| `x/1104a_akil.js` | 1104a · Han'da bir gece: akıl. Yolu kar kapatmış, içeride on iki kişi var, biri yoldan değil kuyudan gelmiş. | 21 |
+| `x/1104b_salon.js` | 1104b · Yol Hanı. Tek salon, ahır ve karlı avlu; on iki kişi kasabanın bedenleriyle ayakta durur, saat ilerledikçe yer değiştirir. | 18 |
+| `x/1104c_konus.js` | 1104c · Konuşma, not defteri ve karar. Defter söyleneni yazar, neyin çeliştiğini göstermez; iki notu yan yana koymak oyuncunun işidir. | 10 |
