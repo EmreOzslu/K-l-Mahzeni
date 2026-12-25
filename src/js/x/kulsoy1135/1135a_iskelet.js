@@ -9,7 +9,7 @@ const KEM1135=(()=>{
  /* ---------- yükleme ---------- */
  function coz(k,b){const n=new DataView(b).getUint32(0,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));let q=4+n;
   const D=(i,c,s,md)=>{const t=new Uint8Array(c*s);MeshoptDecoder.decodeGltfBuffer(t,c,s,new Uint8Array(b,q,M.s[i]),md);q+=(M.s[i]+3)&~3;return t.buffer;},N=M.n;
-  const p=new Int16Array(D(0,N,8,'ATTRIBUTES')),no=new Int8Array(D(1,N,4,'ATTRIBUTES')),u=new Uint16Array(D(2,N,4,'ATTRIBUTES')),si=new Uint8Array(D(3,N,4,'ATTRIBUTES')),sw=new Uint8Array(D(4,N,4,'ATTRIBUTES')),I=new Uint32Array(D(5,M.f0+M.f1,4,'INDICES'));
+  const p=new Int16Array(D(0,N,8,'ATTRIBUTES')),no=new Int8Array(D(1,N,4,'ATTRIBUTES')),u=new Uint16Array(D(2,N,4,'ATTRIBUTES')),si=new Uint8Array(D(3,N,4,'ATTRIBUTES')),sw=new Uint8Array(D(4,N,4,'ATTRIBUTES')),I=M.n>65535?new Uint32Array(D(5,M.f0+M.f1,4,'INDICES')):new Uint16Array(D(5,M.f0+M.f1,2,'INDICES'));
   const A={position:new Float32Array(N*3),normal:new Float32Array(N*3),uv:new Float32Array(N*2),aM:new Float32Array(N),skinIndex:new Uint16Array(si),skinWeight:new Float32Array(N*4)};
   for(let i=0;i<N;i++){for(let c=0;c<3;c++){A.position[i*3+c]=p[i*4+c]/32767*M.ol;A.normal[i*3+c]=no[i*4+c]/127;}A.uv[i*2]=u[i*2]/65535;A.uv[i*2+1]=u[i*2+1]/65535;A.aM[i]=p[i*4+3]/255;for(let c=0;c<4;c++)A.skinWeight[i*4+c]=sw[i*4+c]/255;}
   return{kod:k,M,A,I};}
@@ -28,7 +28,9 @@ const KEM1135=(()=>{
  /* ---------- geometri: tam ve uzak kademe köşeleri paylaşır; dizin parçalara göre sıralı ---------- */
  function geo(D,k,q){const id=k+'|'+q;D.G=D.G||new Map();if(D.G.has(id))return D.G.get(id);const A0=D.A,b=q<1?D.M.f0:0,n=q<1?D.M.f1:D.M.f0;
   D.P=D.P||new Map();let at=D.P.get(k);if(!at){const p=k===1?A0.position:A0.position.map(x=>x*k);at={position:new THREE.BufferAttribute(p,3)};for(const[a,w]of[['normal',3],['uv',2],['aM',1],['skinIndex',4],['skinWeight',4]])at[a]=(D.or||(D.or={}))[a]||(D.or[a]=new THREE.BufferAttribute(A0[a],w));D.P.set(k,at);}
-  const G=new THREE.BufferGeometry();for(const a in at)G.setAttribute(a,at[a]);const I=D.I.subarray(b,b+n);G.setIndex(new THREE.BufferAttribute(D.M.n>65535?I:new Uint16Array(I),1));G.computeBoundingBox();const h=D.M.boy*k;G.boundingSphere=new THREE.Sphere(new V(0,h*.5,0),h*1.25+.5);G.dispose=function(){};
+  const G=new THREE.BufferGeometry();for(const a in at)G.setAttribute(a,at[a]);const I=D.I.subarray(b,b+n);/* The decoder already chose the native WebGL index width. Share its
+     read-only high/low ranges across every scale; cut meshes allocate their own. */
+  G.setIndex(new THREE.BufferAttribute(I,1));G.computeBoundingBox();const h=D.M.boy*k;G.boundingSphere=new THREE.Sphere(new V(0,h*.5,0),h*1.25+.5);G.dispose=function(){};
   const par=[];let o=0;for(const p of D.M.par){const s=p[q<1?3:2];par.push([o,s]);o+=s;}const K={G,par,D,k,q,tri:n/3};D.G.set(id,K);return K;}
  /* parça kümesi eksik gövde ya da yalnız o küme: maske metni anahtar */
  const alt=(M,p)=>{const L=[p];for(let i=1;i<M.par.length;i++)if(L.includes(M.par[i][1]))L.push(i);return L;};
