@@ -1,0 +1,2541 @@
+{
+  "baseline": "03736237a4aaec5cacc6630039e37503347e9dd6",
+  "runs": [
+    {
+      "run": 1,
+      "html_sha256": "29a72032c38504a760fd8ff9b73877fd0ac2273993882974037555a7b5350e8a",
+      "browser": "151.0.7922.34",
+      "renderer_policy": "ANGLE SwiftShader software; 1000x600 DPR1",
+      "phases": [
+        {
+          "elapsed_ms": 7319.272,
+          "samples": 5691,
+          "own_ms": [
+            [
+              "(program) @:0:0",
+              3260.814
+            ],
+            [
+              "_t @:10168:382891",
+              969.592
+            ],
+            [
+              "makeTextures @:15484:22",
+              757.035
+            ],
+            [
+              "(garbage collector) @:0:0",
+              118.771
+            ],
+            [
+              "zw148 @:28020:15",
+              117.935
+            ],
+            [
+              "buildTiles @:28082:42",
+              109.867
+            ],
+            [
+              "texSubImage2D @:10168:335474",
+              89.187
+            ],
+            [
+              "(anonymous) @:15237:10",
+              81.666
+            ],
+            [
+              "(anonymous) @:21146:10",
+              79.377
+            ],
+            [
+              "catGrid148 @:27997:20",
+              71.598
+            ],
+            [
+              "dist @:15368:12",
+              47.864
+            ],
+            [
+              "hash2 @:15378:15",
+              47.694
+            ],
+            [
+              "zw148 @:106326:32",
+              44.333
+            ],
+            [
+              "warm @:17313:13",
+              42.57
+            ],
+            [
+              "gez @:15307:14",
+              39.579
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              7318.019
+            ],
+            [
+              "(program) @:0:0",
+              3260.814
+            ],
+            [
+              "(anonymous) @:15236:9",
+              2291.942
+            ],
+            [
+              "(anonymous) @:15237:10",
+              2289.716
+            ],
+            [
+              "kare @:83480:15",
+              1102.35
+            ],
+            [
+              "Ks @:10168:381518",
+              984.522
+            ],
+            [
+              "_t @:10168:382891",
+              969.592
+            ],
+            [
+              "kur @:83352:14",
+              960.678
+            ],
+            [
+              "makeTextures @:15484:22",
+              768.935
+            ],
+            [
+              "buildTiles @:29698:42",
+              450.699
+            ],
+            [
+              "buildTiles @:30946:42",
+              450.699
+            ],
+            [
+              "buildTiles @:28082:42",
+              447.999
+            ],
+            [
+              "k21Rebuild @:33872:20",
+              424.034
+            ],
+            [
+              "loop @:19581:32",
+              221.877
+            ],
+            [
+              "buildTiles @:91674:49",
+              198.748
+            ]
+          ],
+          "stack_ms": [
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              3260.814
+            ],
+            [
+              "_t @:10168:382891 < Ks @:10168:381518 < kur @:83352:14 < kare @:83480:15 < (root) @:0:0",
+              949.715
+            ],
+            [
+              "makeTextures @:15484:22 < (anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              757.035
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              118.771
+            ],
+            [
+              "texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Rr @:10168:285909 < upload @:10168:290139 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531",
+              89.187
+            ],
+            [
+              "zw148 @:28020:15 < buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < k21Rebuild @:33872:20 < (anonymous) @:15237:10 < (anonymous) @:15236:9",
+              84.563
+            ],
+            [
+              "(anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              81.666
+            ],
+            [
+              "(anonymous) @:21146:10 < (anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              79.377
+            ],
+            [
+              "buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < k21Rebuild @:33872:20 < (anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              75.628
+            ],
+            [
+              "catGrid148 @:27997:20 < buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < k21Rebuild @:33872:20 < (anonymous) @:15237:10 < (anonymous) @:15236:9",
+              45.386
+            ],
+            [
+              "zw148 @:106326:32 < buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < buildTiles @:43237:42 < buildTiles @:82932:42 < (anonymous) @:85524:26",
+              44.333
+            ],
+            [
+              "noise @:21117:87 < chTex @:21116:15 < (anonymous) @:21130:114 < traverse @:10168:73012 < traverse @:10168:73012 < traverse @:10168:73012 < traverse @:10168:73012",
+              37.323
+            ],
+            [
+              "dist @:15368:12 < warm @:17313:13 < (anonymous) @:17315:135 < (anonymous) @:17315:13 < buildTiles @:17309:20 < buildTiles @:22295:42 < buildTiles @:22470:43",
+              35.73
+            ],
+            [
+              "warm @:17313:13 < (anonymous) @:17315:135 < (anonymous) @:17315:13 < buildTiles @:17309:20 < buildTiles @:22295:42 < buildTiles @:22470:43 < buildTiles @:25614:42",
+              34.744
+            ],
+            [
+              "buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < buildTiles @:43237:42 < buildTiles @:82932:42 < (anonymous) @:85524:26 < buildTiles @:91555:49",
+              34.239
+            ]
+          ],
+          "name": "navigation",
+          "end": {
+            "t": 7258.199999999721,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 16,
+                "pct": 0
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 7.479
+        },
+        {
+          "elapsed_ms": 2281.474,
+          "samples": 1524,
+          "own_ms": [
+            [
+              "(program) @:0:0",
+              720.526
+            ],
+            [
+              "(idle) @:0:0",
+              278.539
+            ],
+            [
+              "getImageData @:0:0",
+              187.847
+            ],
+            [
+              "obek1110 @:106273:18",
+              159.766
+            ],
+            [
+              "kentKur1110 @:106285:27",
+              129.826
+            ],
+            [
+              "renderCreate @:25441:46",
+              123.496
+            ],
+            [
+              "(garbage collector) @:0:0",
+              89.765
+            ],
+            [
+              "auInit @:15385:16",
+              77.619
+            ],
+            [
+              "GLTFBinaryExtension @:12507:14",
+              42.365
+            ],
+            [
+              "getY @:10168:409973",
+              28.07
+            ],
+            [
+              "getZ @:10168:93323",
+              27.695
+            ],
+            [
+              "Blob @:0:0",
+              25.306
+            ],
+            [
+              "(anonymous) @:15251:27",
+              22.605
+            ],
+            [
+              "At @:10168:3417",
+              22.29
+            ],
+            [
+              "tek @:85918:14",
+              20.381
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              2280.419
+            ],
+            [
+              "(program) @:0:0",
+              720.526
+            ],
+            [
+              "kentKur1110 @:106285:27",
+              436.129
+            ],
+            [
+              "(idle) @:0:0",
+              278.539
+            ],
+            [
+              "obek1110 @:106273:18",
+              277.68
+            ],
+            [
+              "KENT1110.dokular @:106249:19",
+              192.165
+            ],
+            [
+              "getImageData @:0:0",
+              187.847
+            ],
+            [
+              "$.onclick @:19769:20",
+              146.229
+            ],
+            [
+              "showCreate @:49788:21",
+              144.8
+            ],
+            [
+              "showCreate @:106772:50",
+              144.8
+            ],
+            [
+              "renderCreate @:46716:46",
+              142.71
+            ],
+            [
+              "showCreate @:19762:20",
+              142.71
+            ],
+            [
+              "renderCreate @:25441:46",
+              126.665
+            ],
+            [
+              "renderCreate @:34407:47",
+              126.665
+            ],
+            [
+              "renderCreate @:45700:50",
+              126.665
+            ]
+          ],
+          "stack_ms": [
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              720.526
+            ],
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              278.539
+            ],
+            [
+              "getImageData @:0:0 < KENT1110.dokular @:106249:19 < (root) @:0:0",
+              187.847
+            ],
+            [
+              "obek1110 @:106273:18 < kentKur1110 @:106285:27 < (root) @:0:0",
+              159.766
+            ],
+            [
+              "kentKur1110 @:106285:27 < (root) @:0:0",
+              129.826
+            ],
+            [
+              "renderCreate @:25441:46 < renderCreate @:34407:47 < renderCreate @:45700:50 < renderCreate @:46716:46 < showCreate @:19762:20 < showCreate @:49788:21 < showCreate @:106772:50",
+              123.496
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              89.765
+            ],
+            [
+              "auInit @:15385:16 < auInit @:54980:35 < auInit @:72543:17 < auInit @:73378:17 < go @:27304:11 < (root) @:0:0",
+              77.619
+            ],
+            [
+              "GLTFBinaryExtension @:12507:14 < parse @:11371:8 < (anonymous) @:11306:31 < (anonymous) @:10168:500876 < (root) @:0:0",
+              42.365
+            ],
+            [
+              "getY @:10168:409973 < kentKur1110 @:106285:27 < (root) @:0:0",
+              25.34
+            ],
+            [
+              "Blob @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              25.306
+            ],
+            [
+              "getZ @:10168:93323 < obek1110 @:106273:18 < kentKur1110 @:106285:27 < (root) @:0:0",
+              23.742
+            ],
+            [
+              "(anonymous) @:15251:27 < (root) @:0:0",
+              22.605
+            ],
+            [
+              "tek @:85918:14 < hazir @:85922:16 < (anonymous) @:85923:53 < (anonymous) @:68424:37 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              20.381
+            ],
+            [
+              "fromBufferAttribute @:10168:45676 < computeBoundingSphere @:10168:98487 < obek1110 @:106273:18 < kentKur1110 @:106285:27 < (root) @:0:0",
+              16.622
+            ]
+          ],
+          "name": "title_to_create",
+          "end": {
+            "t": 9998,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "65 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 10.099
+        },
+        {
+          "elapsed_ms": 4810.246,
+          "samples": 2882,
+          "own_ms": [
+            [
+              "Ks.forceContextLoss @:10168:385205",
+              3083.891
+            ],
+            [
+              "(program) @:0:0",
+              773.836
+            ],
+            [
+              "(idle) @:0:0",
+              310.864
+            ],
+            [
+              "tek @:85918:14",
+              95.076
+            ],
+            [
+              "hazir @:85922:16",
+              60.731
+            ],
+            [
+              "focus @:0:0",
+              56.746
+            ],
+            [
+              "fetch @:0:0",
+              56.191
+            ],
+            [
+              "getImageData @:0:0",
+              53.83
+            ],
+            [
+              "Blob @:0:0",
+              30.672
+            ],
+            [
+              "getBoundingClientRect @:0:0",
+              29.989
+            ],
+            [
+              "decode @:15090:17",
+              21.357
+            ],
+            [
+              "createObjectURL @:0:0",
+              18.905
+            ],
+            [
+              "setCopy @:55720:18",
+              11.592
+            ],
+            [
+              "revokeObjectURL @:0:0",
+              10.907
+            ],
+            [
+              "decodeAudioData @:0:0",
+              9.508
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              4807.637
+            ],
+            [
+              "kap @:83365:14",
+              3091.096
+            ],
+            [
+              "kare @:83480:15",
+              3091.096
+            ],
+            [
+              "Ks.forceContextLoss @:10168:385205",
+              3083.891
+            ],
+            [
+              "(program) @:0:0",
+              773.836
+            ],
+            [
+              "(idle) @:0:0",
+              310.864
+            ],
+            [
+              "run700 @:15247:15",
+              185.737
+            ],
+            [
+              "hazir @:85922:16",
+              155.807
+            ],
+            [
+              "(anonymous) @:85923:53",
+              155.807
+            ],
+            [
+              "(anonymous) @:68424:37",
+              155.807
+            ],
+            [
+              "K.port1.onmessage @:15261:20",
+              134.288
+            ],
+            [
+              "tek @:85918:14",
+              95.076
+            ],
+            [
+              "(anonymous) @:55842:18",
+              65.864
+            ],
+            [
+              "KENT1110.dokular @:106249:19",
+              56.968
+            ],
+            [
+              "focus @:0:0",
+              56.746
+            ]
+          ],
+          "stack_ms": [
+            [
+              "Ks.forceContextLoss @:10168:385205 < kap @:83365:14 < kare @:83480:15 < (root) @:0:0",
+              3083.891
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              773.836
+            ],
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              310.864
+            ],
+            [
+              "getImageData @:0:0 < KENT1110.dokular @:106249:19 < (root) @:0:0",
+              53.83
+            ],
+            [
+              "hazir @:85922:16 < (anonymous) @:85923:53 < (anonymous) @:68424:37 < run700 @:15247:15 < K.port1.onmessage @:15261:20 < (root) @:0:0",
+              52.781
+            ],
+            [
+              "focus @:0:0 < (anonymous) @:55842:18 < (root) @:0:0",
+              48.047
+            ],
+            [
+              "tek @:85918:14 < hazir @:85922:16 < (anonymous) @:85923:53 < (anonymous) @:68424:37 < run700 @:15247:15 < K.port1.onmessage @:15261:20 < (root) @:0:0",
+              47.879
+            ],
+            [
+              "tek @:85918:14 < hazir @:85922:16 < (anonymous) @:85923:53 < (anonymous) @:68424:37 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              47.197
+            ],
+            [
+              "Blob @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              30.672
+            ],
+            [
+              "getBoundingClientRect @:0:0 < fit @:22974:34 < run700 @:15247:15 < K.port1.onmessage @:15261:20 < (root) @:0:0",
+              28.903
+            ],
+            [
+              "fetch @:0:0 < load @:10168:499225 < load @:11262:7 < GORSEL744.iste.GLBW.<computed> @:21681:56 < dene @:15640:15 < iste @:15649:15 < (anonymous) @:21681:25",
+              24.804
+            ],
+            [
+              "decode @:15090:17 < (anonymous) @:15215:30 < (root) @:0:0",
+              21.357
+            ],
+            [
+              "createObjectURL @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              18.905
+            ],
+            [
+              "fetch @:0:0 < sndBytes10 @:26662:20 < sndDecode10 @:26664:21 < (anonymous) @:99284:112 < (root) @:0:0",
+              11.958
+            ],
+            [
+              "setCopy @:55720:18 < (anonymous) @:55842:18 < (root) @:0:0",
+              11.592
+            ]
+          ],
+          "name": "create_to_intro",
+          "end": {
+            "t": 14935.69999999972,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "89 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 15.004
+        },
+        {
+          "elapsed_ms": 61686.933,
+          "samples": 47498,
+          "own_ms": [
+            [
+              "(idle) @:0:0",
+              24177.172
+            ],
+            [
+              "readPixels @:0:0",
+              8394.523
+            ],
+            [
+              "getProgramInfoLog @:0:0",
+              8203.029
+            ],
+            [
+              "getShaderInfoLog @:0:0",
+              7267.61
+            ],
+            [
+              "texSubImage2D @:0:0",
+              3561.949
+            ],
+            [
+              "(program) @:0:0",
+              2675.13
+            ],
+            [
+              "getProgramParameter @:0:0",
+              1206.62
+            ],
+            [
+              "bufferData @:0:0",
+              830.101
+            ],
+            [
+              "(garbage collector) @:0:0",
+              370.241
+            ],
+            [
+              "texSubImage3D @:0:0",
+              228.26
+            ],
+            [
+              "fetch @:0:0",
+              155.609
+            ],
+            [
+              "geo17 @:31925:15",
+              151.13
+            ],
+            [
+              "createObjectURL @:0:0",
+              131.958
+            ],
+            [
+              "Blob @:0:0",
+              131.951
+            ],
+            [
+              "decodeAudioData @:0:0",
+              123.221
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              61684.231
+            ],
+            [
+              "(idle) @:0:0",
+              24177.172
+            ],
+            [
+              "renderer.<computed> @:25237:23",
+              18543.239
+            ],
+            [
+              "Ut @:10168:395856",
+              16958.714
+            ],
+            [
+              "acquireProgram @:10168:313615",
+              16779.108
+            ],
+            [
+              "Ms @:10168:293155",
+              16773.178
+            ],
+            [
+              "isle0 @:87254:22",
+              14607.837
+            ],
+            [
+              "renderer.render @:74462:26",
+              13493.789
+            ],
+            [
+              "renderer.render @:74625:26",
+              13493.789
+            ],
+            [
+              "renderer.render @:78086:26",
+              13493.789
+            ],
+            [
+              "renderer.render @:86474:26",
+              13493.789
+            ],
+            [
+              "renderer.render @:91462:53",
+              13493.789
+            ],
+            [
+              "renderer.render @:99171:52",
+              13493.789
+            ],
+            [
+              "renderer.render @:56596:26",
+              13492.632
+            ],
+            [
+              "renderer.render @:61745:51",
+              13492.632
+            ]
+          ],
+          "stack_ms": [
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              24177.172
+            ],
+            [
+              "readPixels @:0:0 < bekle @:106890:16 < olcum @:106891:16 < dene @:106896:52 < (root) @:0:0",
+              8394.523
+            ],
+            [
+              "getShaderInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              5945.728
+            ],
+            [
+              "getProgramInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              5322.372
+            ],
+            [
+              "texSubImage2D @:0:0 < texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Ks.initTexture @:10168:405149 < dokuIs754 @:87141:20 < (anonymous) @:87289:44",
+              3285.37
+            ],
+            [
+              "getProgramInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < i @:10168:392974 < (anonymous) @:10168:393315 < traverse @:10168:73012",
+              2880.657
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              2675.13
+            ],
+            [
+              "getShaderInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < i @:10168:392974 < (anonymous) @:10168:393315 < traverse @:10168:73012",
+              1321.882
+            ],
+            [
+              "bufferData @:0:0 < (anonymous) @:10168:123579 < update @:10168:123316 < update @:10168:277787 < update @:10168:282079 < It @:10168:393524 < It @:10168:393524",
+              828.942
+            ],
+            [
+              "getProgramParameter @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < i @:10168:392974 < (anonymous) @:10168:393315 < traverse @:10168:73012",
+              661.037
+            ],
+            [
+              "getProgramParameter @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              545.583
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              370.241
+            ],
+            [
+              "texSubImage3D @:0:0 < texSubImage3D @:10168:335586 < Q @:10168:343368 < Gs.setTexture2DArray @:10168:351302 < Dr @:10168:286307 < upload @:10168:290139 < (anonymous) @:10168:387619",
+              228.26
+            ],
+            [
+              "texSubImage2D @:0:0 < texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Rr @:10168:285909 < upload @:10168:290139 < (anonymous) @:10168:387619",
+              142.317
+            ],
+            [
+              "createObjectURL @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              131.958
+            ]
+          ],
+          "name": "intro_to_keep",
+          "end": {
+            "t": 76675.1000000001,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "88 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 110,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    153
+                  ],
+                  [
+                    "beden",
+                    283
+                  ],
+                  [
+                    "efekt",
+                    79
+                  ],
+                  [
+                    "halk",
+                    1112
+                  ],
+                  [
+                    "doku",
+                    5663
+                  ],
+                  [
+                    "sahne",
+                    11083
+                  ],
+                  [
+                    "deneme",
+                    26406
+                  ],
+                  [
+                    "panel",
+                    1732
+                  ],
+                  [
+                    "ayar",
+                    8477
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 3476,
+                  "tam": true
+                },
+                "toplam": 53877,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 78.486
+        },
+        {
+          "elapsed_ms": 12683.043,
+          "samples": 8644,
+          "own_ms": [
+            [
+              "(idle) @:0:0",
+              8377.558
+            ],
+            [
+              "getProgramInfoLog @:0:0",
+              2909.934
+            ],
+            [
+              "(program) @:0:0",
+              610.709
+            ],
+            [
+              "getShaderInfoLog @:0:0",
+              173.891
+            ],
+            [
+              "push @:10168:315003",
+              55.221
+            ],
+            [
+              "(anonymous) @:15251:27",
+              48.959
+            ],
+            [
+              "It @:10168:393524",
+              29.568
+            ],
+            [
+              "run700 @:15247:15",
+              17.504
+            ],
+            [
+              "mUpdate @:20380:51",
+              17.274
+            ],
+            [
+              "(anonymous) @:30082:13",
+              12.834
+            ],
+            [
+              "qTracker @:42026:18",
+              10.475
+            ],
+            [
+              "multiplyMatrices @:10168:60030",
+              9.882
+            ],
+            [
+              "contains @:0:0",
+              9.573
+            ],
+            [
+              "(garbage collector) @:0:0",
+              9.178
+            ],
+            [
+              "matchMedia @:0:0",
+              8.678
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              12680.082
+            ],
+            [
+              "(idle) @:0:0",
+              8377.558
+            ],
+            [
+              "loop @:106924:30",
+              3459.113
+            ],
+            [
+              "loop @:19581:32",
+              3457.999
+            ],
+            [
+              "loop @:25086:30",
+              3457.999
+            ],
+            [
+              "loop @:30346:40",
+              3457.999
+            ],
+            [
+              "loop @:36729:29",
+              3457.999
+            ],
+            [
+              "loop @:55852:36",
+              3457.999
+            ],
+            [
+              "loop @:79534:30",
+              3457.999
+            ],
+            [
+              "loop @:99445:42",
+              3457.999
+            ],
+            [
+              "render @:109258:85",
+              3290.273
+            ],
+            [
+              "render @:106920:34",
+              3289.095
+            ],
+            [
+              "render @:32061:34",
+              3287.952
+            ],
+            [
+              "render @:33864:34",
+              3287.952
+            ],
+            [
+              "render @:34283:34",
+              3287.952
+            ]
+          ],
+          "stack_ms": [
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              8377.558
+            ],
+            [
+              "getProgramInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              2909.934
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              610.709
+            ],
+            [
+              "getShaderInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              173.891
+            ],
+            [
+              "push @:10168:315003 < It @:10168:393524 < It @:10168:393524 < It @:10168:393524 < Ks.render @:10168:398713 < renderer.<computed> @:25237:23 < renderer.render @:33092:52",
+              55.221
+            ],
+            [
+              "(anonymous) @:15251:27 < (root) @:0:0",
+              48.959
+            ],
+            [
+              "It @:10168:393524 < It @:10168:393524 < It @:10168:393524 < It @:10168:393524 < Ks.render @:10168:398713 < renderer.<computed> @:25237:23 < renderer.render @:33092:52",
+              18.704
+            ],
+            [
+              "mUpdate @:20380:51 < updatePlayer @:19513:22 < updatePlayer @:79353:23 < (anonymous) @:82365:37 < loop @:19581:32 < loop @:25086:30 < loop @:30346:40",
+              17.274
+            ],
+            [
+              "run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              16.419
+            ],
+            [
+              "(anonymous) @:30082:13 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              12.834
+            ],
+            [
+              "qTracker @:42026:18 < xhud @:20655:14 < xhud @:21108:30 < xhud @:21371:31 < xhud @:21530:31 < xhud @:21661:31 < xhud @:22619:31",
+              10.475
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              9.178
+            ],
+            [
+              "xh2 @:23533:13 < (anonymous) @:23540:13 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              8.174
+            ],
+            [
+              "(anonymous) @:23535:24 < xh2 @:23533:13 < (anonymous) @:23540:13 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              7.612
+            ],
+            [
+              "(anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425 < Nt @:10168:395214 < Dt @:10168:394459 < Ks.render @:10168:398713 < renderer.<computed> @:25237:23",
+              7.405
+            ]
+          ],
+          "name": "steady_keep",
+          "end": {
+            "t": 91162.8999999999,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "54 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 113,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    153
+                  ],
+                  [
+                    "beden",
+                    283
+                  ],
+                  [
+                    "efekt",
+                    79
+                  ],
+                  [
+                    "halk",
+                    1112
+                  ],
+                  [
+                    "doku",
+                    5663
+                  ],
+                  [
+                    "sahne",
+                    11083
+                  ],
+                  [
+                    "deneme",
+                    26406
+                  ],
+                  [
+                    "panel",
+                    1732
+                  ],
+                  [
+                    "ayar",
+                    8477
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 3476,
+                  "tam": true
+                },
+                "toplam": 53877,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 1,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 91.775
+        }
+      ],
+      "actions": [
+        [
+          9.501,
+          "#bNew",
+          "success"
+        ],
+        [
+          14.437,
+          "#cGo",
+          "success"
+        ],
+        [
+          20.581,
+          "#shipIntro176 .shipSkip176",
+          "success"
+        ]
+      ],
+      "graphics": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "parallelShader": false
+      },
+      "blocked": 0,
+      "errors": 0,
+      "host_s": 93.683,
+      "observer_summary": {
+        "trusted": 3,
+        "long_tasks": 80,
+        "long_task_max_ms": 10496,
+        "event_entries": 6,
+        "event_max_ms": 1632,
+        "raf_entries": 351,
+        "raf_p95_ms": 866.7000000000007
+      }
+    },
+    {
+      "run": 2,
+      "html_sha256": "29a72032c38504a760fd8ff9b73877fd0ac2273993882974037555a7b5350e8a",
+      "browser": "151.0.7922.34",
+      "renderer_policy": "ANGLE SwiftShader software; 1000x600 DPR1",
+      "phases": [
+        {
+          "elapsed_ms": 5428.788,
+          "samples": 4973,
+          "own_ms": [
+            [
+              "(program) @:0:0",
+              3123.307
+            ],
+            [
+              "makeTextures @:15484:22",
+              848.046
+            ],
+            [
+              "(garbage collector) @:0:0",
+              96.804
+            ],
+            [
+              "(anonymous) @:15237:10",
+              77.648
+            ],
+            [
+              "zw148 @:28020:15",
+              71.163
+            ],
+            [
+              "buildTiles @:28082:42",
+              61.575
+            ],
+            [
+              "_t @:10168:382891",
+              48.549
+            ],
+            [
+              "catGrid148 @:27997:20",
+              41.409
+            ],
+            [
+              "texSubImage2D @:10168:335474",
+              39.738
+            ],
+            [
+              "t @:10168:102672",
+              36.293
+            ],
+            [
+              "zw148 @:106326:32",
+              33.51
+            ],
+            [
+              "dist @:15368:12",
+              27.583
+            ],
+            [
+              "gez @:15307:14",
+              25.621
+            ],
+            [
+              "warm @:17313:13",
+              24.624
+            ],
+            [
+              "Ga @:10168:420806",
+              24.117
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              5428.348
+            ],
+            [
+              "(program) @:0:0",
+              3123.307
+            ],
+            [
+              "(anonymous) @:15236:9",
+              1869.11
+            ],
+            [
+              "(anonymous) @:15237:10",
+              1864.74
+            ],
+            [
+              "makeTextures @:15484:22",
+              860.524
+            ],
+            [
+              "buildTiles @:30946:42",
+              283.231
+            ],
+            [
+              "buildTiles @:29698:42",
+              283.113
+            ],
+            [
+              "buildTiles @:28082:42",
+              278.812
+            ],
+            [
+              "k21Rebuild @:33872:20",
+              270.336
+            ],
+            [
+              "buildTiles @:91555:49",
+              152.646
+            ],
+            [
+              "buildTiles @:91674:49",
+              152.646
+            ],
+            [
+              "buildTiles @:95143:43",
+              152.646
+            ],
+            [
+              "buildTiles @:43237:42",
+              151.552
+            ],
+            [
+              "buildTiles @:82932:42",
+              151.552
+            ],
+            [
+              "(anonymous) @:85524:26",
+              151.552
+            ]
+          ],
+          "stack_ms": [
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              3123.307
+            ],
+            [
+              "makeTextures @:15484:22 < (anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              848.046
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              96.804
+            ],
+            [
+              "(anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              77.648
+            ],
+            [
+              "zw148 @:28020:15 < buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < k21Rebuild @:33872:20 < (anonymous) @:15237:10 < (anonymous) @:15236:9",
+              48.921
+            ],
+            [
+              "texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Rr @:10168:285909 < upload @:10168:290139 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531",
+              39.738
+            ],
+            [
+              "zw148 @:106326:32 < buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < buildTiles @:43237:42 < buildTiles @:82932:42 < (anonymous) @:85524:26",
+              33.51
+            ],
+            [
+              "buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < k21Rebuild @:33872:20 < (anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              32.65
+            ],
+            [
+              "buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < buildTiles @:43237:42 < buildTiles @:82932:42 < (anonymous) @:85524:26 < buildTiles @:91555:49",
+              28.925
+            ],
+            [
+              "_t @:10168:382891 < Ks @:10168:381518 < (anonymous) @:15237:10 < (anonymous) @:15236:9 < (root) @:0:0",
+              25.65
+            ],
+            [
+              "dist @:15368:12 < warm @:17313:13 < (anonymous) @:17315:135 < (anonymous) @:17315:13 < buildTiles @:17309:20 < buildTiles @:22295:42 < buildTiles @:22470:43",
+              25.404
+            ],
+            [
+              "Ga @:10168:420806 < THREE.InstancedMesh @:29701:79 < chunkInst12 @:29678:21 < optTown145 @:43633:20 < (anonymous) @:43756:12 < (root) @:0:0",
+              23.508
+            ],
+            [
+              "_t @:10168:382891 < Ks @:10168:381518 < kur @:83352:14 < kare @:83480:15 < (root) @:0:0",
+              22.899
+            ],
+            [
+              "warm @:17313:13 < (anonymous) @:17315:135 < (anonymous) @:17315:13 < buildTiles @:17309:20 < buildTiles @:22295:42 < buildTiles @:22470:43 < buildTiles @:25614:42",
+              22.69
+            ],
+            [
+              "zw148 @:28020:15 < zw148 @:106326:32 < buildTiles @:28082:42 < buildTiles @:29698:42 < buildTiles @:30946:42 < buildTiles @:43237:42 < buildTiles @:82932:42",
+              22.242
+            ]
+          ],
+          "name": "navigation",
+          "end": {
+            "t": 5358.299999999814,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 10,
+                "pct": 0
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 5.722
+        },
+        {
+          "elapsed_ms": 4800.211,
+          "samples": 3387,
+          "own_ms": [
+            [
+              "texSubImage2D @:0:0",
+              1149.841
+            ],
+            [
+              "getProgramParameter @:0:0",
+              884.985
+            ],
+            [
+              "(program) @:0:0",
+              716.603
+            ],
+            [
+              "(idle) @:0:0",
+              580.096
+            ],
+            [
+              "kentKur1110 @:106285:27",
+              169.565
+            ],
+            [
+              "obek1110 @:106273:18",
+              144.606
+            ],
+            [
+              "getImageData @:0:0",
+              136.516
+            ],
+            [
+              "(garbage collector) @:0:0",
+              90.518
+            ],
+            [
+              "createObjectURL @:0:0",
+              77.697
+            ],
+            [
+              "auInit @:15385:16",
+              73.55
+            ],
+            [
+              "tek @:85918:14",
+              60.572
+            ],
+            [
+              "renderCreate @:25441:46",
+              52.817
+            ],
+            [
+              "Blob @:0:0",
+              47.845
+            ],
+            [
+              "animRig @:45024:36",
+              31.255
+            ],
+            [
+              "o @:10168:501615",
+              24.758
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              4799.191
+            ],
+            [
+              "kare @:83480:15",
+              2060.708
+            ],
+            [
+              "Ks.render @:10168:398713",
+              2054.888
+            ],
+            [
+              "Ks.renderBufferDirect @:10168:387531",
+              2041.934
+            ],
+            [
+              "zt @:10168:395425",
+              2041.934
+            ],
+            [
+              "Nt @:10168:395214",
+              2041.934
+            ],
+            [
+              "Dt @:10168:394459",
+              2041.934
+            ],
+            [
+              "(anonymous) @:10168:387619",
+              2039.171
+            ],
+            [
+              "Q @:10168:343368",
+              1150.95
+            ],
+            [
+              "Y @:10168:340822",
+              1150.95
+            ],
+            [
+              "Rr @:10168:285909",
+              1150.95
+            ],
+            [
+              "upload @:10168:290139",
+              1150.95
+            ],
+            [
+              "texSubImage2D @:0:0",
+              1149.841
+            ],
+            [
+              "texSubImage2D @:10168:335474",
+              1149.841
+            ],
+            [
+              "getProgramParameter @:0:0",
+              884.985
+            ]
+          ],
+          "stack_ms": [
+            [
+              "texSubImage2D @:0:0 < texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Rr @:10168:285909 < upload @:10168:290139 < (anonymous) @:10168:387619",
+              1149.841
+            ],
+            [
+              "getProgramParameter @:0:0 < ss @:10168:289828 < Ms.getUniforms @:10168:303620 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425 < Nt @:10168:395214",
+              884.985
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              716.603
+            ],
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              580.096
+            ],
+            [
+              "kentKur1110 @:106285:27 < (root) @:0:0",
+              169.565
+            ],
+            [
+              "obek1110 @:106273:18 < kentKur1110 @:106285:27 < (root) @:0:0",
+              144.606
+            ],
+            [
+              "getImageData @:0:0 < KENT1110.dokular @:106249:19 < (root) @:0:0",
+              136.516
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              90.518
+            ],
+            [
+              "createObjectURL @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              77.697
+            ],
+            [
+              "auInit @:15385:16 < auInit @:54980:35 < auInit @:72543:17 < auInit @:73378:17 < go @:27304:11 < (root) @:0:0",
+              73.55
+            ],
+            [
+              "tek @:85918:14 < hazir @:85922:16 < (anonymous) @:85923:53 < (anonymous) @:68424:37 < run700 @:15247:15 < K.port1.onmessage @:15261:20 < (root) @:0:0",
+              60.572
+            ],
+            [
+              "renderCreate @:25441:46 < renderCreate @:34407:47 < renderCreate @:45700:50 < renderCreate @:46716:46 < showCreate @:19762:20 < showCreate @:49788:21 < showCreate @:106772:50",
+              52.817
+            ],
+            [
+              "Blob @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              47.845
+            ],
+            [
+              "animRig @:45024:36 < animRig @:45447:36 < animRig @:45509:36 < animRig @:51084:18 < animRig @:53793:18 < animRig @:58166:18 < animRig @:58293:18",
+              31.255
+            ],
+            [
+              "o @:10168:501615 < (root) @:0:0",
+              24.758
+            ]
+          ],
+          "name": "title_to_create",
+          "end": {
+            "t": 10717.100000000093,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "65 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 10.822
+        },
+        {
+          "elapsed_ms": 3453.667,
+          "samples": 2590,
+          "own_ms": [
+            [
+              "Ks.forceContextLoss @:10168:385205",
+              2268.48
+            ],
+            [
+              "(program) @:0:0",
+              804.339
+            ],
+            [
+              "(idle) @:0:0",
+              191.194
+            ],
+            [
+              "fetch @:0:0",
+              25.667
+            ],
+            [
+              "Blob @:0:0",
+              15.245
+            ],
+            [
+              "createObjectURL @:0:0",
+              13.206
+            ],
+            [
+              "decode @:15090:17",
+              9.851
+            ],
+            [
+              "focus @:0:0",
+              8.876
+            ],
+            [
+              "(anonymous) @:29846:13",
+              5.358
+            ],
+            [
+              "createImageBitmap @:0:0",
+              5.244
+            ],
+            [
+              "(anonymous) @:1:1",
+              4.528
+            ],
+            [
+              "querySelector @:0:0",
+              4.201
+            ],
+            [
+              "(anonymous) @:0:0",
+              3.39
+            ],
+            [
+              "createGain @:0:0",
+              3.317
+            ],
+            [
+              "get @:11496:18",
+              3.163
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              3452.473
+            ],
+            [
+              "Ks.forceContextLoss @:10168:385205",
+              2268.48
+            ],
+            [
+              "kap @:83365:14",
+              2268.48
+            ],
+            [
+              "kare @:83480:15",
+              2268.48
+            ],
+            [
+              "(program) @:0:0",
+              804.339
+            ],
+            [
+              "(idle) @:0:0",
+              191.194
+            ],
+            [
+              "(anonymous) @:13748:91",
+              28.787
+            ],
+            [
+              "fetch @:0:0",
+              25.667
+            ],
+            [
+              "sndBytes10 @:26662:20",
+              16.515
+            ],
+            [
+              "sndDecode10 @:26664:21",
+              16.515
+            ],
+            [
+              "(anonymous) @:99284:112",
+              16.515
+            ],
+            [
+              "Blob @:0:0",
+              15.245
+            ],
+            [
+              "(anonymous) @:15215:30",
+              14.968
+            ],
+            [
+              "decode @:15090:17",
+              13.89
+            ],
+            [
+              "createObjectURL @:0:0",
+              13.206
+            ]
+          ],
+          "stack_ms": [
+            [
+              "Ks.forceContextLoss @:10168:385205 < kap @:83365:14 < kare @:83480:15 < (root) @:0:0",
+              2268.48
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              804.339
+            ],
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              191.194
+            ],
+            [
+              "fetch @:0:0 < sndBytes10 @:26662:20 < sndDecode10 @:26664:21 < (anonymous) @:99284:112 < (root) @:0:0",
+              16.515
+            ],
+            [
+              "Blob @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              15.245
+            ],
+            [
+              "createObjectURL @:0:0 < (anonymous) @:13748:91 < (root) @:0:0",
+              13.206
+            ],
+            [
+              "decode @:15090:17 < (anonymous) @:15215:30 < (root) @:0:0",
+              9.851
+            ],
+            [
+              "(anonymous) @:29846:13 < run700 @:15247:15 < K.port1.onmessage @:15261:20 < (root) @:0:0",
+              5.358
+            ],
+            [
+              "createImageBitmap @:0:0 < (anonymous) @:10168:575402 < (root) @:0:0",
+              5.244
+            ],
+            [
+              "fetch @:0:0 < load @:10168:575009 < (anonymous) @:13767:34 < (anonymous) @:13765:64 < (root) @:0:0",
+              4.776
+            ],
+            [
+              "(anonymous) @:1:1 < (root) @:0:0",
+              4.528
+            ],
+            [
+              "focus @:0:0 < shipShow176 @:46596:21 < shipShow176 @:49817:22 < shipShow176 @:52838:45 < startGame @:46647:43 < startGame @:52662:20 < (anonymous) @:55913:12",
+              4.448
+            ],
+            [
+              "focus @:0:0 < (anonymous) @:55842:18 < (root) @:0:0",
+              4.428
+            ],
+            [
+              "querySelector @:0:0 < S.yaz @:15310:8 < f @:15313:136 < (root) @:0:0",
+              4.201
+            ],
+            [
+              "(anonymous) @:0:0 < (root) @:0:0",
+              3.39
+            ]
+          ],
+          "name": "create_to_intro",
+          "end": {
+            "t": 14270.600000000093,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "74 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 14.32
+        },
+        {
+          "elapsed_ms": 69147.236,
+          "samples": 52311,
+          "own_ms": [
+            [
+              "(idle) @:0:0",
+              27463.064
+            ],
+            [
+              "getShaderInfoLog @:0:0",
+              8822.814
+            ],
+            [
+              "readPixels @:0:0",
+              7041.296
+            ],
+            [
+              "texSubImage2D @:0:0",
+              5054.899
+            ],
+            [
+              "getProgramInfoLog @:0:0",
+              4883.298
+            ],
+            [
+              "(program) @:0:0",
+              3956.973
+            ],
+            [
+              "getProgramParameter @:0:0",
+              3933.324
+            ],
+            [
+              "(garbage collector) @:0:0",
+              474.361
+            ],
+            [
+              "bufferData @:0:0",
+              465.528
+            ],
+            [
+              "(anonymous) @:15251:27",
+              304.422
+            ],
+            [
+              "geo17 @:31925:15",
+              261.556
+            ],
+            [
+              "getBufferSubData @:0:0",
+              250.003
+            ],
+            [
+              "run700 @:15247:15",
+              177.682
+            ],
+            [
+              "fetch @:0:0",
+              147.124
+            ],
+            [
+              "texSubImage3D @:0:0",
+              143.612
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              69142.105
+            ],
+            [
+              "(idle) @:0:0",
+              27463.064
+            ],
+            [
+              "renderer.<computed> @:25237:23",
+              19069.523
+            ],
+            [
+              "Ut @:10168:395856",
+              18011.776
+            ],
+            [
+              "acquireProgram @:10168:313615",
+              17792.071
+            ],
+            [
+              "Ms @:10168:293155",
+              17780.822
+            ],
+            [
+              "isle0 @:87254:22",
+              16072.27
+            ],
+            [
+              "renderer.render @:99171:52",
+              14581.568
+            ],
+            [
+              "renderer.render @:45415:51",
+              14580.32
+            ],
+            [
+              "renderer.render @:56596:26",
+              14580.32
+            ],
+            [
+              "renderer.render @:61745:51",
+              14580.32
+            ],
+            [
+              "renderer.render @:74462:26",
+              14580.32
+            ],
+            [
+              "renderer.render @:74625:26",
+              14580.32
+            ],
+            [
+              "renderer.render @:78086:26",
+              14580.32
+            ],
+            [
+              "renderer.render @:86474:26",
+              14580.32
+            ]
+          ],
+          "stack_ms": [
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              27463.064
+            ],
+            [
+              "getShaderInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              8113.102
+            ],
+            [
+              "readPixels @:0:0 < bekle @:106890:16 < olcum @:106891:16 < dene @:106896:52 < (root) @:0:0",
+              7041.296
+            ],
+            [
+              "texSubImage2D @:0:0 < texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Ks.initTexture @:10168:405149 < dokuIs754 @:87141:20 < (anonymous) @:87289:44",
+              4714.939
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              3956.973
+            ],
+            [
+              "getProgramParameter @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              3694.491
+            ],
+            [
+              "getProgramInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < i @:10168:392974 < (anonymous) @:10168:393315 < traverse @:10168:73012",
+              3230.053
+            ],
+            [
+              "getProgramInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              1653.245
+            ],
+            [
+              "getShaderInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < i @:10168:392974 < (anonymous) @:10168:393315 < traverse @:10168:73012",
+              709.712
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              474.361
+            ],
+            [
+              "bufferData @:0:0 < (anonymous) @:10168:123579 < update @:10168:123316 < update @:10168:277787 < update @:10168:282079 < It @:10168:393524 < It @:10168:393524",
+              465.528
+            ],
+            [
+              "(anonymous) @:15251:27 < (root) @:0:0",
+              304.422
+            ],
+            [
+              "getBufferSubData @:0:0 < cAl @:83461:14 < cKare @:83464:16 < (root) @:0:0",
+              242.541
+            ],
+            [
+              "getProgramParameter @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < i @:10168:392974 < (anonymous) @:10168:393315 < traverse @:10168:73012",
+              237.727
+            ],
+            [
+              "texSubImage2D @:0:0 < texSubImage2D @:10168:335474 < Q @:10168:343368 < Y @:10168:340822 < Ks.initTexture @:10168:405149 < upTex17 @:32020:17 < warmRig17 @:32027:19",
+              205.397
+            ]
+          ],
+          "name": "intro_to_keep",
+          "end": {
+            "t": 83453.79999999981,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": true,
+            "fps": "92 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 30,
+              "z": 32.8,
+              "calls": 1,
+              "tri": 1,
+              "programs": 112,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    98
+                  ],
+                  [
+                    "beden",
+                    141
+                  ],
+                  [
+                    "efekt",
+                    115
+                  ],
+                  [
+                    "halk",
+                    2178
+                  ],
+                  [
+                    "doku",
+                    8703
+                  ],
+                  [
+                    "sahne",
+                    10249
+                  ],
+                  [
+                    "deneme",
+                    33032
+                  ],
+                  [
+                    "panel",
+                    2378
+                  ],
+                  [
+                    "ayar",
+                    7139
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 3649,
+                  "tam": true
+                },
+                "toplam": 61855,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 85.56
+        },
+        {
+          "elapsed_ms": 12937.28,
+          "samples": 9506,
+          "own_ms": [
+            [
+              "getProgramInfoLog @:0:0",
+              6431.886
+            ],
+            [
+              "getProgramParameter @:0:0",
+              2555.5
+            ],
+            [
+              "getShaderInfoLog @:0:0",
+              1751.423
+            ],
+            [
+              "(idle) @:0:0",
+              1289.007
+            ],
+            [
+              "(program) @:0:0",
+              533.097
+            ],
+            [
+              "(anonymous) @:30082:13",
+              33.353
+            ],
+            [
+              "(anonymous) @:15251:27",
+              18.036
+            ],
+            [
+              "(garbage collector) @:0:0",
+              16.226
+            ],
+            [
+              "run700 @:15247:15",
+              12.246
+            ],
+            [
+              "(anonymous) @:101018:42",
+              12.137
+            ],
+            [
+              "getGamepads @:0:0",
+              11.104
+            ],
+            [
+              "(anonymous) @:82781:19",
+              10.476
+            ],
+            [
+              "getElementById @:0:0",
+              7.24
+            ],
+            [
+              "querySelectorAll @:0:0",
+              6.317
+            ],
+            [
+              "_t @:10168:2744",
+              6.296
+            ]
+          ],
+          "inclusive_ms": [
+            [
+              "(root) @:0:0",
+              12935.242
+            ],
+            [
+              "loop @:19581:32",
+              10908.101
+            ],
+            [
+              "loop @:25086:30",
+              10908.101
+            ],
+            [
+              "loop @:30346:40",
+              10908.101
+            ],
+            [
+              "loop @:36729:29",
+              10908.101
+            ],
+            [
+              "loop @:55852:36",
+              10908.101
+            ],
+            [
+              "loop @:79534:30",
+              10908.101
+            ],
+            [
+              "loop @:99445:42",
+              10908.101
+            ],
+            [
+              "loop @:106924:30",
+              10908.101
+            ],
+            [
+              "render @:91461:41",
+              10787.293
+            ],
+            [
+              "render @:91723:35",
+              10787.293
+            ],
+            [
+              "render @:91776:35",
+              10787.293
+            ],
+            [
+              "render @:93663:35",
+              10787.293
+            ],
+            [
+              "render @:93698:43",
+              10787.293
+            ],
+            [
+              "render @:94430:17",
+              10787.293
+            ]
+          ],
+          "stack_ms": [
+            [
+              "getProgramInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              6431.886
+            ],
+            [
+              "getProgramParameter @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              2555.5
+            ],
+            [
+              "getShaderInfoLog @:0:0 < Ms @:10168:293155 < acquireProgram @:10168:313615 < Ut @:10168:395856 < (anonymous) @:10168:387619 < Ks.renderBufferDirect @:10168:387531 < zt @:10168:395425",
+              1751.423
+            ],
+            [
+              "(idle) @:0:0 < (root) @:0:0",
+              1289.007
+            ],
+            [
+              "(program) @:0:0 < (root) @:0:0",
+              533.097
+            ],
+            [
+              "(anonymous) @:30082:13 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              33.353
+            ],
+            [
+              "(anonymous) @:15251:27 < (root) @:0:0",
+              18.036
+            ],
+            [
+              "(garbage collector) @:0:0 < (root) @:0:0",
+              16.226
+            ],
+            [
+              "run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              12.246
+            ],
+            [
+              "(anonymous) @:101018:42 < (anonymous) @:68424:37 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              12.137
+            ],
+            [
+              "(anonymous) @:82781:19 < traverse @:10168:73012 < traverse @:10168:73012 < traverse @:10168:73012 < traverse @:10168:73012 < traverse @:10168:73012 < traverse @:10168:73012",
+              10.476
+            ],
+            [
+              "getGamepads @:0:0 < navigator.getGamepads @:22338:87 < (anonymous) @:30082:13 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              9.827
+            ],
+            [
+              "animRig @:21932:36 < animRig @:24880:36 < animRig @:25271:36 < animRig @:26025:36 < animRig @:26652:36 < animRig @:26778:36 < animRig @:26854:36",
+              6.201
+            ],
+            [
+              "navigator.getGamepads @:22338:87 < (anonymous) @:30082:13 < run700 @:15247:15 < (anonymous) @:15251:27 < (root) @:0:0",
+              6.065
+            ],
+            [
+              "mUpdate @:20380:51 < updatePlayer @:19513:22 < updatePlayer @:79353:23 < (anonymous) @:82365:37 < loop @:19581:32 < loop @:25086:30 < loop @:30346:40",
+              5.859
+            ]
+          ],
+          "name": "steady_keep",
+          "end": {
+            "t": 98518.70000000019,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": true,
+            "fps": "92 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 30,
+              "z": 32.8,
+              "calls": 1,
+              "tri": 1,
+              "programs": 114,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    98
+                  ],
+                  [
+                    "beden",
+                    141
+                  ],
+                  [
+                    "efekt",
+                    115
+                  ],
+                  [
+                    "halk",
+                    2178
+                  ],
+                  [
+                    "doku",
+                    8703
+                  ],
+                  [
+                    "sahne",
+                    10249
+                  ],
+                  [
+                    "deneme",
+                    33032
+                  ],
+                  [
+                    "panel",
+                    2378
+                  ],
+                  [
+                    "ayar",
+                    7139
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 3649,
+                  "tam": true
+                },
+                "toplam": 61855,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "basamak": -1,
+                "hedef": 60,
+                "ms": 0,
+                "betik": 0,
+                "sure": 0,
+                "olcum": [],
+                "kademe": 0,
+                "olcek": 1,
+                "oran": 0.92
+              }
+            }
+          },
+          "host_s": 99.908
+        }
+      ],
+      "actions": [
+        [
+          10.211,
+          "#bNew",
+          "success"
+        ],
+        [
+          13.771,
+          "#cGo",
+          "success"
+        ],
+        [
+          20.366,
+          "#shipIntro176 .shipSkip176",
+          "success"
+        ]
+      ],
+      "graphics": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "parallelShader": false
+      },
+      "blocked": 0,
+      "errors": 0,
+      "host_s": 101.9,
+      "observer_summary": {
+        "trusted": 3,
+        "long_tasks": 91,
+        "long_task_max_ms": 12260,
+        "event_entries": 9,
+        "event_max_ms": 824,
+        "raf_entries": 436,
+        "raf_p95_ms": 466.6999999999971
+      }
+    }
+  ]
+}

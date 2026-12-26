@@ -1,0 +1,127 @@
+{
+  "duplicate_removed": 12,
+  "rows": [
+    {
+      "file": "src/js/arayuz/44_icons.js",
+      "base": "75029ad9545a545f92e3101c4331d4e30fecf382ca441693be4cbae237321a1b",
+      "candidate": "506dab969d341bc6411ce889bdc7a18f066a3eaf46405a132ac079492c4248a0",
+      "removed": [
+        {
+          "key": "♨",
+          "initial": "fire",
+          "final": "fire",
+          "line": 73
+        },
+        {
+          "key": "♛",
+          "initial": "crown",
+          "final": "crown",
+          "line": 73
+        },
+        {
+          "key": "♛",
+          "initial": "crown",
+          "final": "crown",
+          "line": 73
+        },
+        {
+          "key": "⌖",
+          "initial": "map",
+          "final": "pin",
+          "line": 73
+        },
+        {
+          "key": "♜",
+          "initial": "castle",
+          "final": "castle",
+          "line": 73
+        },
+        {
+          "key": "♪",
+          "initial": "bell",
+          "final": "note",
+          "line": 73
+        },
+        {
+          "key": "●",
+          "initial": "moon",
+          "final": "rune",
+          "line": 73
+        },
+        {
+          "key": "⌘",
+          "initial": "pad",
+          "final": "rune",
+          "line": 73
+        },
+        {
+          "key": "❖",
+          "initial": "chest",
+          "final": "rune",
+          "line": 73
+        }
+      ],
+      "keys": 75,
+      "descriptor_hash": "8eb48a666809cac82a75f63125851b760c19c371041b69de4a0dd787b67af5b2",
+      "regexEqual": true
+    },
+    {
+      "file": "src/js/arayuz/99zzz_i18n12.js",
+      "base": "26216884e10988adc0caca3ef79dfb799edcf202234263aa3ef11ba41115d4e1",
+      "candidate": "41b1d21e03304f21fdf92f9251937466fe05eaf8ad8947a8132e0d455fb8bd0a",
+      "removed": [
+        {
+          "key": "Kılıç",
+          "initial": "Sword",
+          "final": "Sword",
+          "line": 91
+        }
+      ],
+      "keys": 171,
+      "descriptor_hash": "0bcd2f298f2d389c70908834f6154a12b7652b80269951f5c88bb7e170cd4540",
+      "regexEqual": null
+    },
+    {
+      "file": "src/js/x/632_kare_olcum.js",
+      "base": "5c9ba991d2824c76d4f898c52640e406c5c434d6a71dfe2238fd8c77bf1671eb",
+      "candidate": "369d763242752a5abeab34121643a448fbb62bb67c07acbb39bdd572295009e3",
+      "removed": [
+        {
+          "key": "last",
+          "initial": 0,
+          "final": null,
+          "line": 13
+        }
+      ],
+      "keys": 35,
+      "descriptor_hash": "2f60323ec8d88b37263dfabe8f694b0be89da83c4c76429aaa0059693ee744bc",
+      "regexEqual": null
+    },
+    {
+      "file": "src/js/x/738_ses_ve_dil.js",
+      "base": "c0258f8d35822b921093487a50d3a457b35cf748d5336b31b12259c0e3034149",
+      "candidate": "1aea12878e1238d9b2375be86fd59bde9bca4b6d6b3d3262bbfa2462ad74826d",
+      "removed": [
+        {
+          "key": "Pas Şövalyesi",
+          "initial": "Rust Knight",
+          "final": "The Rust Knight",
+          "line": 26
+        }
+      ],
+      "keys": 5800,
+      "descriptor_hash": "4aebc9df183551d2baf2197e9a3c6103b4e10071f31a9774319572e688291f3a",
+      "regexEqual": null
+    },
+    {
+      "file": "src/js/x/yonetici1034/1034_yonetici.js",
+      "base": "accc53a608f3d462fd185ffc9afaf7f664fd191cc9fc2fb35e3e909eef6ccc10",
+      "candidate": "a3f51ed68e13ca08119ae6ee22198a91631e6d0f39bc148aa63f4fae0a9346d5",
+      "same_slot_traces_cases": 7
+    }
+  ],
+  "excluded": [
+    "src/js/cekirdek/10_main.js active KM-AUDIO-LIFECYCLE claim",
+    "src/js/arayuz/11_pad.js intentionally disabled dormant UI branch"
+  ]
+}
