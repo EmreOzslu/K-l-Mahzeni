@@ -1047,3 +1047,6 @@
 | `x/1142a_defter.js` | 1142a · Sigvald'ın kırk günü (öneri 42): yıl 14, üç kişi. Kimin döneceği baştan belli; nasıl dönemeyecekleri oynanışından çıkar. | 14 |
 | `x/1142b_inis.js` | 1142b · İniş. Tek kural: yalnız fenerin aydınlattığı yere vurulur. Feneri Kolbein taşır, nerede duracağını sen söylersin; Brenna yalnız ışıktakine ok atar. | 28 |
 | `x/1142c_son.js` | 1142c · Eksilenler, kapı ve dönüş. Kolbein yirmi beşte, Brenna otuzda kalır: nasıl olacağını kaç yara aldıkları, onlarla konuşup konuşmadığın belirler. | 13 |
+| `x/1147a_kopma.js` | 1147a · Mob kopması: ölen düşman kendi gövdesinden parçalanır (küp yok, eski kopya kol yok). | 10 |
+| `x/1147b_klipler.js` | 1147b · Mob hareket kitaplığı. Satır: 'zaman eklem x,y,z …/zaman …' (zaman yüzde, açı radyanın yüzde biri). Vuruş hep 55'te: oyunun hasar anına eşlenir. | 27 |
+| `x/1147c_oynat.js` | 1147c · Mob hareketleri: her türün kendi saldırı takımı, özel hareketi, bekleme tiki ve ölümü var (Emre, 26 Ara: "bütün mobların kendine özgü animasyonları olsun"). | 19 |
