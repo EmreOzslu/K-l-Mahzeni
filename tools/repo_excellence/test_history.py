@@ -16,6 +16,8 @@ ID=re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 def normalized(report):
     if report.get("schema")!=1 or not SHA.fullmatch(report.get("commit","")) or type(report.get("seed")) is not int:
         raise ValueError("unknown test report schema")
+    if "worktree_clean" in report and (report["worktree_clean"] is not True or report.get("commit_after")!=report["commit"]):
+        raise ValueError("report is not from an unchanged clean checkout")
     rows=report.get("results")
     if not isinstance(rows,list) or not rows or len(rows)>10000:raise ValueError("empty or oversized test results")
     out={}

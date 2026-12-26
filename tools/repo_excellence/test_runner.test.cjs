@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),p=require('node:path');
-const {suites,parse,select,safeEnv,diagnostic,command,runSuite}=require('./test_runner.cjs');
+const {suites,parse,select,safeEnv,diagnostic,command,runSuite,sourceState}=require('./test_runner.cjs');
 test('Stable unique suite IDs, real paths and explicit browser gating',()=>{
  a.equal(new Set(suites.map(s=>s.id)).size,suites.length);
  for(const s of suites){a.match(s.id,/^R200-/);a.ok(fs.existsSync(p.resolve(__dirname,'../..',s.file)),s.file);}
@@ -28,4 +28,14 @@ test('Failures remain failures; replay command preserves the seed',()=>{
  a.equal(runSuite(s,{seed:'7'},()=>({status:null,error:{code:'ETIMEDOUT'}})).reason,'ETIMEDOUT');
  a.equal(runSuite(s,{seed:'7'},()=>{throw Error('spawn failed')}).status,'failed');
  a.equal(command(s)[1][0],'--test');
+});
+
+test('Exact report source evidence rejects dirty/unavailable Git state',()=>{
+ const sha='a'.repeat(40);
+ let fake=(exe,args)=>args[0]==='rev-parse'?{status:0,stdout:sha+'\n'}:{status:0,stdout:''};
+ a.deepEqual(sourceState(fake),{commit:sha,clean:true});
+ fake=(exe,args)=>args[0]==='rev-parse'?{status:0,stdout:sha}:{status:0,stdout:'?? local\0'};
+ a.deepEqual(sourceState(fake),{commit:sha,clean:false});
+ a.deepEqual(sourceState(()=>({status:128})),{commit:null,clean:false});
+ a.deepEqual(sourceState(()=>{throw Error('git unavailable')}),{commit:null,clean:false});
 });

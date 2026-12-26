@@ -33,6 +33,20 @@ const suites=Object.freeze([
  suite('R200-brorest-recovery',A+'brorest-recovery-checks.mjs',['network','party','quick']),
  suite('R200-floor-order',T+'kat_sirasi950.cjs',['floor','quick']),
  suite('R200-input-life', 'tools/test_input_lifecycle.cjs',['input','lifecycle','quick']),
+ suite('R200-mqtt-wire',R+'p4_mqtt_wire.test.cjs',['network','replay','quick']),
+ suite('R200-save-ack',R+'p5_save_ack.test.mjs',['save','replay','quick']),
+ suite('R200-claim-scope',R+'test_coordination.py',['coordination','quality']),
+ suite('R200-merge-candidate',R+'test_merge_candidate.py',['coordination','quality']),
+ suite('R200-serial-queue',R+'test_queue_policy_bisect.py',['coordination','quality']),
+ suite('R200-android-attestation',R+'test_android_attestation.py',['android','quality']),
+ suite('R200-security-history',R+'test_history_secret_evidence.py',['security','quality']),
+ suite('R200-dependency-inventory',R+'test_dependency_inventory.py',['security','quality']),
+ suite('R200-dependency-scan',R+'test_dependency_scan_evidence.py',['security','quality']),
+ suite('R200-ktx-fixtures',R+'assets_ktx2_test.py',['assets','quality']),
+ suite('R200-normal-audit',R+'assets_normal_audit_test.py',['assets','quality']),
+ suite('R200-phase-profile',R+'perf_phase_profile_test.py',['performance','quality']),
+ suite('R200-natural-gate',R+'perf_natural10_v2_gate_test.py',['floor','quality']),
+ suite('R200-natural-route',R+'perf_natural_well_test.py',['floor','quality']),
  suite('R200-party-browser',T+'v10_c7_party_web.py',['party','network'],'browser',360000),
  suite('R200-mobile-browser','tools/qa_mobile_first.py',['mobile','ui'],'browser',900000),
  suite('R200-class-browser',T+'class_creator_web.py',['class','ui'],'browser',180000),
@@ -99,13 +113,21 @@ function runSuite(s,opts,execute=cp.spawnSync){
  if(!passed){result.reason=r.error?.code||r.signal||'nonzero_exit';result.diagnostic=diagnostic((r.stdout||'')+'\n'+(r.stderr||'')+'\n'+(r.error?.message||''));}
  return result;
 }
+function sourceState(exec=cp.spawnSync,repo=root){
+ const args={cwd:repo,encoding:'utf8',timeout:30000,maxBuffer:4*1024*1024};
+ let rev,st;
+ try{rev=exec('git',['rev-parse','HEAD'],args);st=exec('git',['status','--porcelain=v1','-z','--untracked-files=all'],args);}
+ catch(_){return {commit:null,clean:false};}
+ const commit=rev?.status===0&&!rev.error&&/^[a-f0-9]{40}$/.test(String(rev.stdout).trim())?String(rev.stdout).trim():null;
+ return {commit,clean:!!commit&&st?.status===0&&!st.error&&typeof st.stdout==='string'&&st.stdout.length===0};
+}
 function main(argv){
  const opts=parse(argv);
  if(opts.help){console.log('node tools/repo_excellence/test_runner.cjs [--list] [--suite ID] [--tag ETIKET] [--seed UINT32] [--include-browser] [--report /local/report.json]');return 0;}
  if(new Set(suites.map(s=>s.id)).size!==suites.length)throw Error('Tekrarlanan test ID');
  const selected=select(opts);
  if(opts.list){for(const s of selected)console.log([s.id,s.mode,s.tags.join(','),s.file].join('\t'));return 0;}
- const commit=cp.spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).stdout?.trim()||null;
+ const before=sourceState(),commit=before.commit;
  const started=new Date().toISOString(),results=[];
  for(const s of selected){
    const result=runSuite(s,opts);results.push(result);
@@ -113,10 +135,11 @@ function main(argv){
    if(result.status==='failed')console.error(result.reason+'\n'+(result.diagnostic||'')+'\nTekrar: '+result.replay);
  }
  const passed=results.filter(x=>x.status==='passed').length;
- const report={schema:1,commit,started,seed:Number(opts.seed),scope:'local synthetic; browser != physical device',passed,failed:results.length-passed,results};
+ const after=sourceState(),worktree_clean=before.clean&&after.clean&&before.commit===after.commit;
+ const report={schema:1,commit,worktree_clean,commit_after:after.commit,started,seed:Number(opts.seed),scope:'local synthetic; browser != physical device',passed,failed:results.length-passed,results};
  if(opts.report){fs.writeFileSync(opts.report,JSON.stringify(report,null,2)+'\n',{mode:0o600,flag:'w'});}
- console.log(JSON.stringify({passed,failed:report.failed,seed:report.seed,commit,report:!!opts.report}));
+ console.log(JSON.stringify({passed,failed:report.failed,seed:report.seed,commit,worktree_clean,report:!!opts.report}));
  return Number(report.failed>0);
 }
-module.exports={suites,parse,select,safeEnv,diagnostic,command,runSuite,main};
+module.exports={suites,parse,select,safeEnv,diagnostic,command,runSuite,sourceState,main};
 if(require.main===module){try{process.exitCode=main(process.argv.slice(2));}catch(e){console.error(e.message);process.exitCode=2;}}
