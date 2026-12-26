@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:ashbelow:r200:api-contracts:1",
+  "title": "Ashbelow local API validation contract pilot",
+  "description": "Only an offline test oracle for current Worker wire shape. Does not grant authorization, validate actual gameplay, alter runtime behavior, or replace server SQL checks. Save data strings are opaque at envelope level; weekly score formula is checked separately.",
+  "definitions": {
+    "requestId": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "slot": {"type": "integer", "minimum": 0, "maximum": 15},
+    "revision": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "saveEnvelope": {
+      "type": "object",
+      "properties": {
+        "rev": {"$ref": "#/definitions/revision"},
+        "data": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "intent": {"enum": ["create", "delete"]}
+      },
+      "required": ["rev", "data"],
+      "additionalProperties": true,
+      "allOf": [{
+        "if": {"properties": {"data": {"type": "null"}}},
+        "then": {"required": ["intent"], "properties": {"intent": {"const": "delete"}}},
+        "else": {"properties": {"intent": {"const": "create"}}}
+      }]
+    },
+    "saveState": {
+      "type": "object",
+      "properties": {
+        "rev": {"$ref": "#/definitions/revision"},
+        "data": {"oneOf": [{"type": "string"}, {"type": "null"}]}
+      },
+      "required": ["rev", "data"],
+      "additionalProperties": false
+    },
+    "saveAck": {
+      "type": "object",
+      "properties": {"rev": {"$ref": "#/definitions/revision"}},
+      "required": ["rev"],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {"error": {"type": "string", "minLength": 1}},
+      "required": ["error"],
+      "additionalProperties": false
+    },
+    "marketCommand": {
+      "oneOf": [{
+        "type": "object",
+        "properties": {
+          "slot": {"$ref": "#/definitions/slot"},
+          "action": {"const": "list"},
+          "listingId": {"$ref": "#/definitions/requestId"},
+          "requestId": {"$ref": "#/definitions/requestId"},
+          "itemId": {"$ref": "#/definitions/requestId"},
+          "generation": {"type": "integer", "minimum": 0, "maximum": 2147483646},
+          "price": {"type": "integer", "minimum": 1, "maximum": 50000000}
+        },
+        "required": ["slot", "action", "listingId", "requestId", "itemId", "generation", "price"],
+        "additionalProperties": false
+      }, {
+        "type": "object",
+        "properties": {
+          "slot": {"$ref": "#/definitions/slot"},
+          "action": {"enum": ["buy", "withdraw", "payout"]},
+          "listingId": {"$ref": "#/definitions/requestId"},
+          "requestId": {"$ref": "#/definitions/requestId"}
+        },
+        "required": ["slot", "action", "listingId", "requestId"],
+        "additionalProperties": false
+      }]
+    },
+    "weeklyReserve": {
+      "type": "object",
+      "properties": {"slot": {"$ref": "#/definitions/slot"}, "requestId": {"$ref": "#/definitions/requestId"}},
+      "required": ["slot", "requestId"],
+      "additionalProperties": false
+    },
+    "weeklyFinish": {
+      "type": "object",
+      "properties": {
+        "requestId": {"$ref": "#/definitions/requestId"},
+        "attemptId": {"$ref": "#/definitions/requestId"},
+        "floors": {"type": "integer", "minimum": 0, "maximum": 3},
+        "seconds": {"type": "integer", "minimum": 0, "maximum": 14400},
+        "kills": {"type": "integer", "minimum": 0, "maximum": 600},
+        "score": {"type": "integer", "minimum": 0, "maximum": 4455}
+      },
+      "required": ["requestId", "attemptId", "floors", "seconds", "kills", "score"],
+      "additionalProperties": false,
+      "allOf": [{
+        "if": {"properties": {"floors": {"const": 3}}},
+        "then": {"properties": {"seconds": {"type": "integer", "minimum": 45}}}
+      }]
+    }
+  }
+}
