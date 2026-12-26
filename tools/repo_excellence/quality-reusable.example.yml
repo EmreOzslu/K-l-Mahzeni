@@ -1,0 +1,58 @@
+# Inactive example; install as a .github/workflows callable only after owner review.
+name: Ashbelow reusable quality checks
+on:
+  workflow_call:
+    inputs:
+      base_sha:
+        type: string
+        required: true
+      reproducibility:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.16'
+      - name: Install static YAML parser only
+        run: python3 -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.3
+      - name: Verify source, workflow and generated outputs
+        env:
+          BASE_SHA: ${{ inputs.base_sha }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$BASE_SHA^{commit}"
+          python3 tools/build.py --verify --check
+          python3 tools/tests/build_verify_test.py
+          python3 tools/tests/repo_links_test.py
+          python3 tools/repo_excellence/test_workflow_security.py
+          python3 tools/repo_excellence/test_artifact_integrity.py
+          python3 tools/repo_excellence/test_cache_key.py
+          python3 tools/repo_excellence/test_workflow_contract.py
+          mkdir -p qa_out/repo-excellence
+          python3 tools/repo_excellence/workflow_security.py --base "$BASE_SHA" --gate --out qa_out/repo-excellence/workflow-security.json
+          python3 tools/repo_excellence/workflow_contract.py --base "$BASE_SHA" --gate --out qa_out/repo-excellence/workflow-contract.json
+      - name: Optional reproducible build
+        if: inputs.reproducibility
+        run: python3 tools/repo_excellence/ci_lane.py --repro --output qa_out/repo-excellence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: reusable-quality-${{ github.sha }}
+          path: qa_out/repo-excellence/*.json
+          if-no-files-found: ignore
+          retention-days: 7

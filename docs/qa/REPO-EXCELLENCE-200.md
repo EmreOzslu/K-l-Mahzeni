@@ -4,7 +4,7 @@ Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. Oy
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-51 doğrulanmış yeni uygulama/denetim; 20 mevcut; 97 kısmi; 32 bekliyor.
+72 doğrulanmış yeni uygulama/denetim; 20 mevcut; 93 kısmi; 15 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
@@ -32,29 +32,29 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 22 | E | Model girişleri | CLAUDE.md/GEMINI.md mevcut; merkezi kural yaklaşımı korunuyor. |
 | 23 | E | Atomik rezervasyon | agent.py mevcut gerçek yerel Git yarış testleri yeşil. |
 | 24 | V | Kilit nabzı ve zaman | agent.py nabiz, 300–86400 saniye; owner-only test. |
-| 25 | P | Eski kilit inceleme | Süre bilgisi olmayan veya sığ dal silinmez; lock_inventory. |
+| 25 | V | Eski kilit inceleme | GitHub compare + gerçek branch başı: 14 eski DOT claim main'de ata/0 ahead, atomik bırakıldı; farklı/belirsiz ve diğer ajanlar korundu. |
 | 26 | P | Fonksiyon/olay/asset sahipliği | AST olay ve sembol envanteri var, dağıtık alt kilit yok. |
-| 27 | B | Okuma/yazma kilidi ayrımı | Yazma kilidi mevcut, ayrı read-lock yok. |
+| 27 | P | Okuma/yazma kilidi ayrımı | SHA-sabit değişmez okuma snapshot 873 tracked öğe; eşzamanlı yazma claim'i etkilenmez. Dağıtık read-lock servisi değil. |
 | 28 | P | Risk/sahiplik alanları | Mevcut modül grupları/claim scope ve AST raporu. |
 | 29 | V | İzole çalışma | merge_candidate.py worktree ve beş bağımsız çalışma alanı. |
 | 30 | E | Atomik modül numarası | Mevcut plan.py/suffix_guard; yeni rezervasyon yarış testi yok. |
-| 31 | P | Görev fişi | Mevcut base/scope; kabul ölçütü manuel. |
+| 31 | V | Görev fişi | SHA/kapsam/kabul ölçütü/suite ID'li görev kartı, geçersiz kapsam ve eksik veri fixture. |
 | 32 | E | Çift görev engeli | agent.py aynı kod/nested scope yarış testi. |
-| 33 | P | Teslim kanıtı | Repo kalite CI, sabit test komutları; tüm PR için zorunluluk bekliyor. |
+| 33 | V | Teslim kanıtı | Kart ve runner raporu aynı SHA, claim snapshot ve kapsam şartı; insan/onay/yayın ayrı. |
 | 34 | P | Bağımsız denetçi | Beş alan bağımsız doğrulandı, her PR için otomatik atama yok. |
 | 35 | E | Kapsam dışı yazma | agent.py kontrol testleri; ship.sh KM_CLAIM isteğe bağlı. |
-| 36 | P | Ortak durum panosu | health.py + claims JSON; sürekli canlı dashboard değil. |
+| 36 | V | Ortak durum panosu | 200 satırı doğrulayan kısa JSON durum panosu ve atomik trend defteri, yerel; canlı panel değil. |
 | 37 | V | Durum ayrımı | Bu 200 satırlı kanıt durumu, otomatik test raporları. |
 | 38 | V | Devralma paketi | Git ağaç farkından otomatik JSON/Markdown devir ve belge bağlantısı özeti; canlı/test iddiası yok. |
 | 39 | P | is.py/kx.py indeks gelişimi | AST envanteri ek, mevcut indeks değişmedi. |
 | 40 | P | Etki haritası | Sembol bağımlılıkları ve CI seçimi; tüm dinamik etkiler kapsanmadı. |
 | 41 | V | Modül manifesti | AST envanteri, gerçek 1020 modül. |
 | 42 | V | Yükleme sırası/bağımlılık | srcmap sırası ve sembol grafiği. |
-| 43 | B | Dependency-cruiser | ESM pilotu bekliyor; mevcut tek script yapısı. |
+| 43 | V | Dependency-cruiser | dependency-cruiser 18.9.1 gerçek 160 modül/162 kenar ve dört kural 0 ihlal; 3 fixture. |
 | 44 | V | Döngü denetimi | AST SCC, gerçek 15 aday; Madge bağımlılığı eklenmedi. |
 | 45 | V | Ezme desenleri | AST alias/overwrite adayları ve fixture, ast-grep paketi eklenmedi. |
 | 46 | V | Kopyalanmış kod | 1.020 JS modülü, 3.698.303 token, 592 yakın kopya adayı ve 7 fixture; jscpd kurulmadı. |
-| 47 | P | Knip | 167 statik referanssız sembol adayı; Knip ESM pilotu yok ve otomatik silme yok. |
+| 47 | V | Knip | Knip 6.58.0 ESM pilotu 295 tracked JS, 100 entry; 19 advisory export, silme yok. |
 | 48 | P | ESLint | Yeni AST araçlarında pilot temiz, oyunun tümü değil. |
 | 49 | P | Biome | Yeni araçlara biçimleme/lint, tüm oyun değil. |
 | 50 | P | Ruff | Yeni Python araçlarına pilot temiz, mevcut Python tamamı değil. |
@@ -64,7 +64,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 54 | V | Global yazım denetimi | AST envanteri, yeni risk baseline gate mevcut. |
 | 55 | B | Saf combat/ekonomi/kayıt refactor | Davranış koruyan ayrı kaynak sahipliği gerekir. |
 | 56 | P | Yaşam döngüsü sözleşmesi | Statik init/update/reset/dispose adayları. |
-| 57 | B | Ayar anahtarları tek şema | Tüm runtime anahtarları göçü yok. |
+| 57 | P | Ayar anahtarları tek şema | 292 statik SET anahtarı, 7 ilk varsayılan, dinamik kullanım ayrı; runtime tip şeması değil. |
 | 58 | P | Deneysel ölü kod | 167 dinamik kullanım belirsiz aday; tüm runtime kullanılmama kanıtı yok. |
 | 59 | B | Sabit birimleri | Sistemlere tek tek uygulama yok. |
 | 60 | P | Küçük modülerleştirme | Mevcut r147/oyun değişmedi; geniş refactor yok. |
@@ -77,21 +77,21 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 67 | P | Pre-commit | Yapılandırma doğrulandı; başka çalışma ortamına kurulmadı. |
 | 68 | V | Actionlint | 15 mevcut workflow + yeni kalite workflow actionlint temiz. |
 | 69 | B | act | Kuru prova config önerildi, Docker runner çalıştırılmadı. |
-| 70 | B | Ortak CI şablonu | Eski workflow'ları canlı çakışma riskiyle yeniden yazmadık. |
+| 70 | P | Ortak CI şablonu | Sabit read-only reusable örnek, actionlint ve 16 mevcut workflow sözleşmesi; aktif workflow migration yok. |
 | 71 | P | Etki tabanlı test | dene.py mevcut, impact.py reverse AST grafiği ve test registry; 19 → 204 combat test adayı, 3 fixture. |
-| 72 | P | Seçim/tam test kıyası | Tam matris tüm 734 test dosyasında çalışmadı. |
+| 72 | V | Seçim/tam test kıyası | 17 quick ile 25 kayıtlı non-browser suite aynı SHA/seed karşılaştırması; eski D1 fixture açığı bulunup giderildi; bütün 734 test dosyası değil. |
 | 73 | P | Zorunlu CI agregasyon | Yeni scope'lu workflow, ruleset zorunluluğu yok. |
 | 74 | E | Eski CI iptal/yayını koru | Mevcut concurrency ve yeni işte cancel-in-progress. |
-| 75 | B | Cache hash anahtarı | Mevcut yayın cache'leri yeniden düzenlenmedi. |
+| 75 | V | Cache hash anahtarı | Gerçek 3 lockfile/araç sürümü/OS/arch sabit hash anahtar ve fork yazma politikası 6 fixture; cache dağıtımı yok. |
 | 76 | P | Tek artifact yayını | Yeni manifest SHA, mevcut yayın hattı değiştirilmedi. |
 | 77 | P | Web/APK SHA bağı | Canlı web eşleşti; yeni APK doğrulaması bekliyor. |
 | 78 | V | Eski kırmızı ayrımı | ci_lane/test_runner; girdi fixture sorunu bulundu ve düzeltildi. |
-| 79 | P | Flaky karantina | REVIEW ayrımı var, otomatik karantina yönetimi yok. |
+| 79 | P | Flaky karantina | Aynı SHA/seed farklı timestamp flaky ve tekrar rapor kontrolü, hiçbir kırmızıyı gizlemez; otomatik karantina yok. |
 | 80 | V | Build süre ve byte metrikleri | ci_lane gerçek süre ve hash raporu; sağlık delta. |
 | 81 | V | Test ID/etiket | 31 kayıtlı suite/test_runner. |
-| 82 | B | Vitest | Node test altyapısı korunuyor, Vitest pilotu yok. |
+| 82 | V | Vitest | Vitest 5.1.2 gerçek weekly1055 saf fonksiyon 6/6, izole npm ci; runtime bağımlılığı yok. |
 | 83 | V | Property-based save testi | Gerçek SQLite/Worker, üç seed 2400 işlem, Fast-check eklenmedi. |
-| 84 | B | Stryker | Mutation testi koşulmadı. |
+| 84 | V | Stryker | Stryker 10.2.0 week/score dar kapsam 37/37 mutant yakalandı, 0 survivor; bütün oyun coverage değil. |
 | 85 | P | Browser matrisi | Chromium 4/4, WebKit WPE 26.5 4/4 DOM; Firefox 153 host WebGL yok, 4/4 güvenli engel; fiziksel cihaz yok. |
 | 86 | P | Telefon/iPad UI | Chromium ve WebKit dört görünüm DOM sınıf erişimi 8/8; gerçek cihaz ve tam oynanış değil. |
 | 87 | B | İlk 10 dakika doğal | Tam oynanış koşusu gerekli. |
@@ -115,15 +115,15 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 105 | P | Fiziksel cihaz raporu | Privacy-safe analyzer; gerçek cihaz verisi yok. |
 | 106 | B | Perfetto fiziksel Android | Fiziksel cihaz izine ihtiyaç var. |
 | 107 | E | WebGL çizim izi | Mevcut Spector pilotu dokümante; yeni GPU microtest. |
-| 108 | B | Lighthouse | Gerçek menü ölçümü yapılmadı. |
-| 109 | B | Web-vitals | Entegrasyon yapılmadı. |
+| 108 | P | Lighthouse | Yerel Lighthouse giriş gerçek FCP 738ms, LCP 15.24s, CLS .01; TBT/aggregate yok, inconclusive. |
+| 109 | V | Web-vitals | web-vitals iki local title/menu deneyi, 8 trusted click, 0 JS/outbound; INP 1.5–3.88sn kötü, cihaz FPS değil. |
 | 110 | E | Shader ısıtma | Mevcut warm-target test, mobile program 15→8, GL0. |
 | 111 | E | Context restore | Chrome SwiftShader 3 konfigürasyon RGBA eşit, GL0. |
 | 112 | P | Kaynak sahipliği | Mevcut önbellek ve test; tam kaynak sayaç sistemi yok. |
 | 113 | P | Mesafe animasyon LOD | Mevcut test kapsamı; tüm NPC profili doğrulanmadı. |
 | 114 | P | Instancing | Mevcut performans araştırmaları; yeni 60 düşman çizim kazancı yok. |
-| 115 | B | three-mesh-bvh | r147 pilotu bu tur çalışmadı. |
-| 116 | B | Web Worker | Ölçülü yeni migration yok. |
+| 115 | V | three-mesh-bvh | r147 + BVH 0.5.18 üç gerçek prop / 1200 ışın x6, sonuç farkı 0; benchmark yalnız microtest. |
+| 116 | V | Web Worker | Gerçek Worker arazi kernel 12 deterministik fixture 1.501.568 byte birebir; ana timer 28.20→.25ms, total 28.15→29.4ms; oyun migration yok. |
 | 117 | E | Kirli DOM güncelleme | Mevcut fps_bars/deep_mobile microtestler yeşil. |
 | 118 | P | Kareye dilimleme | Mevcut warm/decor test; tüm decode işleri değil. |
 | 119 | B | 30 dk termal / bellek | Fiziksel donanım yok. |
@@ -133,13 +133,13 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 123 | V | Tekrar SHA | 1749 envanterde 0 byte-aynı kopya. |
 | 124 | V | Kullanılma eşleme | İki sınıf yerel kat1/kat2: 500 HTTP yanıt, 239 başarılı benzersiz yol, 238 envanter asset; görülmeyen silinmez. |
 | 125 | V | Varlık bütçeleri | 18 mevcut aşım raporu, yeni varlık strict gate. |
-| 126 | V | Khronos GLB taraması | 312/312; 43 dosya 364 mevcut hata, düzeltilmedi. |
-| 127 | P | GLTF Transform | Rig/klip imzası kıyas, yeni optimize pipeline yok. |
-| 128 | P | Meshopt parity | Bir r147 ArmChair 7/7 yapısal eşleşme, genel deformasyon değil. |
+| 126 | V | Khronos GLB taraması | 312 resmi Khronos; maxIssues yükseltince 43 dosya 424 hata; 41 metadata staging adayı 0 hata, 4 model x4 RGBA eşit; kaynak asset korunuyor. |
+| 127 | V | GLTF Transform | glTF Transform 4.5.1 negatif pilot node/mesh/skin graph değişti: reddedildi. Kayıpsız meta-only staging aracı ayrı. |
+| 128 | V | Meshopt parity | Meshopt 162 bufferView exact; Kıyamet piksel eşit ve gzip ~17.1% düşük; Knight render farkı, Witch gzip artışı nedeniyle reddedildi; staging dışında yok. |
 | 129 | P | KTX profil | Doku rolü ve profil önerisi; dönüşüm yok. |
 | 130 | P | r147 KTX fallback | Extension uyumluluk uyarısı; gerçek cihaz testi yok. |
-| 131 | P | Blender headless | Mevcut araçlar korunuyor, tekrarlanabilir export testi yok. |
-| 132 | P | Rig ağırlık/bağlantı | Kemik/joint/weight yapısı; sayısal binding ayrı. |
+| 131 | V | Blender headless | Blender 4.3.2 gerçek Kıyamet iki bağımsız export aynı SHA/276096B, 2 Khronos temiz; kaynak eşitliği değil. |
+| 132 | P | Rig ağırlık/bağlantı | Rig/binding 4 meta aday poz/bone matrix eşit, full runtime zırh/silah/IK bağlama testi değil. |
 | 133 | P | Mocap kayma | Klip örnekleri denetlendi; ayak kayması fiziksel test değil. |
 | 134 | P | Zırh iki profil | GLB tarandı, oynanış poz taşma testi yok. |
 | 135 | P | Doku atlası | Boyut rol ve KTX2 header; piksel/mip testi ayrı. |
@@ -163,11 +163,11 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 153 | E | Ekonomi doğrulama | Server economy1054 suite. |
 | 154 | P | Liderlik doğrulama | Weekly suite, tüm anti-cheat davranışı değil. |
 | 155 | V | Hatalı ağ payload | 810 API zarfı (748 geçersiz), 13 formül reddi ve önceki 60 sentetik hata; gerçek cihaz değil. |
-| 156 | P | Workers SDK yerel | SQLite gerçek Worker testleri; yeni gerçek wrangler SDK hattı yok. |
+| 156 | V | Workers SDK yerel | Wrangler 4.173.1+Miniflare 5.20261208.1 lock npm ci; cache-policy fixture modülü eklendi, gerçek yerel D1 suite geçiyor. |
 | 157 | B | Staging/live D1 ayrımı | Cloudflare ayarları yazılmadı, canlı kullanıcı verisi yok. |
 | 158 | V | Migration/backup restore | Altı SQL göç + exact backup restore + rollback guard, SQLite yerel. |
-| 159 | B | Spectral | API şeması pilotu yok. |
-| 160 | B | K6 canlı/staging | İzinli staging yük ortamı ve cihazlar gerekli. |
+| 159 | V | Spectral | Spectral 6.17.1 OpenAPI 3.1 local save/market/weekly, olumlu lint ve 3 kasıtlı negatif tanı. |
+| 160 | P | K6 canlı/staging | k6 2.4.0 gerçek loopback Worker/SQLite 15/30/100 VU, 7453 HTTP 0 hata; canlı/staging yük testi yok. |
 | 161 | P | Gitleaks | Gitleaks redacted HEAD taraması 3 inceleme adayı; açık Firebase config ile gerçek sır ayrılmalı. Tüm geçmiş taranmadı. |
 | 162 | P | OSV | OSV pilot: 2 manifest, 16 paket kaydı, 0 bildirilen açık; vendored asset/JS kapsam dışı. |
 | 163 | P | Semgrep | Pilot iki yerel kural; tüm source güvenlik hükmü değil. |
@@ -182,25 +182,25 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 172 | P | Logout cache | Önceki cache testleri mevcut, tekrar gerçek oturum açılmadı. |
 | 173 | P | Canlı paket manifest | Asset guard ve SHA aracı; bütün canlı assetler indirilmedi. |
 | 174 | B | Staging smoke | Yeni staging deployment yapılmadı. |
-| 175 | B | Kademeli Worker deploy | Canlı Cloudflare yapılandırması değiştirilmedi. |
-| 176 | B | Canlı rollback prova | Mevcut canlı kullanıcıları etkileme riski; ayrı staging gerekir. |
+| 175 | P | Kademeli Worker deploy | Gerçek release diff ve workflow drift gate, demo/beta sınır 7/7. Cloudflare canlı kademeli rollout yok. |
+| 176 | P | Canlı rollback prova | Eski→yeni→eski yerel dört web dosyası pointer/SHA doğrulaması; Worker ve D1 rollback yok. |
 | 177 | P | Kod/veri rollback ayrımı | Sentetik SQLite backup test, canlı D1 ayrı. |
 | 178 | P | Eski cache temizliği | Mevcut mekanizmalar korunuyor; yeni migration yok. |
 | 179 | V | Canlı SHA | İlk paket canlı SHA 148760e, demo 200, beta giriş 200, korunan endpoint 401; ikinci paket release yeniden doğrulanır. |
 | 180 | P | Bağımsız release durumları | Verifier APK/auth ayrı not_checked; bu paket yeni APK değil. |
-| 181 | P | Repo sağlık panosu | Health JSON/Markdown, ayrı canlı veri ekleme desteği. |
+| 181 | V | Repo sağlık panosu | SHA-bound ledger progress JSON + açık UNKNOWN, 200 satır sayımı ve trend; sürekli canlı dashboard değil. |
 | 182 | B | Sentry/çökme raporu | Rıza, veri ve maliyet için üretim entegrasyonu yok. |
 | 183 | B | OpenTelemetry | Canlı trace entegrasyonu yok. |
 | 184 | P | Ölçüm metadata | Perf evidence, test seed ve SHA; tüm sistemlere zorunlu değil. |
-| 185 | P | Trend | Health delta hazır, planlı işler hâlâ duraklatılmış. |
+| 185 | V | Trend | Atomik yerel trend JSON, exact tekrar sayılmaz, 3 fixture, zamanlanmış periyodik izleme kapalı. |
 | 186 | V | Ortak rapor | Test ve sağlık JSON/Markdown raporu. |
 | 187 | V | Teknik borç | AST/health öncelikli aday raporu. |
 | 188 | P | ADR | Kaynak araç ADR ve bu belge; tüm proje karar arşivi yok. |
 | 189 | P | Link kontrol | 473 yerel hedef geçti; Lychee dış taraması yok. |
-| 190 | B | Draw.io | Görsel mimari diyagram üretimi yapılmadı. |
-| 191 | P | README canlı adres | Public sürüm doğrulandı, tüm README karşılaştırma yok. |
+| 190 | V | Draw.io | Gerçek ESM grup grafiği 11 Draw.io XML hücresi, 3 grup arası kenar; Mermaid ve Draw.io dosyası. |
+| 191 | P | README canlı adres | 21 kanonik belge, 140 yerel hedef, rol URL varyantı sıfır; dış canlı URL taraması bu araçta yok. |
 | 192 | P | Belge/araştırma ayırma | Mevcut docs/kategoriler korunuyor, global taşıma yok. |
-| 193 | B | Çelişkili doküman birleştirme | Bütün arşiv okunup temizlenmedi. |
+| 193 | P | Çelişkili doküman birleştirme | 21 kanonik belgenin exact tekrar/URL/revision çatışması tarandı, 0 aday; semantik arşiv birleştirmesi yok. |
 | 194 | V | Sürüm notu | İki Git SHA arasında otomatize JSON/Markdown sürüm/devir notu, 47 real diff, 6 belge, 0 kırık yerel bağlantı. |
 | 195 | P | Saklama | Yeni workflow artefaktı 7 gün; eski çıktı politikası yok. |
 | 196 | P | Anonim hata tekrar | Seed ve test runner; oyuncu raporu otomasyonu yok. |
@@ -224,3 +224,12 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 - Ajv 810 wire örneği (748 SQL öncesi ret), WebKit 4/4 DOM; Firefox host WebGL yok, güvenli engel 4/4.
 - 655 sesin tamamı çözüldü; 134 true-peak adayına dinleme gerekir. 500 yerel HTTP asset yanıtında hata yok, 239 benzersiz başarılı yol. Gerçek yerel demo/beta manifestleri 1.017/1.740 dosyada sıfır hata.
 - Başka ajanın yeni main'i 1fc3584 bu kanıtlardan sonra geldi. Rebase'de çakışma yok; güncel build, 473 link ve yeni fixture'lar tekrar geçti. Delta raporu Claude'un değiştirdiği assets/hareket/vurus997.bin için eksik detaylı köken kaydı verdi; bu paket varlığı değiştirmedi veya geri almadı. Yeni main fiziksel cihaz testi sayılmaz.
+
+## Üçüncü paket (814eb6b tabanı)
+- 14 eski DOT claim, dal uçlarının main'e ata olduğu GitHub compare + ls-remote ile doğrulanınca atomik bırakıldı. Diverged/belirsiz kayıtlar ve diğer ajanların kilitleri dokunulmadı.
+- İlk tüm kayıtlı non-browser test çalışmasında D1 dış araç bağımlılığı yoktu. Lock izole kurulduğunda gerçek hata: eski fixture cache-policy.mjs modülünü almıyordu. Üretim Worker'ı değil sadece fixture düzeltilince gerçek Miniflare/D1 testi geçti.
+- 810 API eski P2; yeni Vitest 6/6, Stryker 37/37 mutant, Spectral 3 negatif, gerçek loopback k6 7453 istek/0 hata.
+- 160 modül bağımlılık grafiği; 19 Knip export adayı; 292 ayar anahtarı. 21 kanonik belge/140 bağlantı, 0 eksik.
+- Web-vitals host INP kötü; yeni static BVH r147 mikrotest ve gerçek terrain Worker byte-eşit pilotu, gerçek oyuna geçiş ve fiziksel FPS iddiası yok. Lighthouse incomplete.
+- 41 GLB metadata-only staging adayı resmi validator temiz, 16/16 r147 RGBA karşılaştırma eşit; iki sıfır normal dosyasına dokunulmadı. Knight meshopt piksel farkı, Witch gzip artışı nedeniyle reddedildi. Blender iki ayrı export SHA eşit. Hiçbir oyun asset'i değiştirilmedi.
+- CodeQL, act/Docker ve gerçek mobil donanım/Cloudflare staging erişim koşulları hâlâ eksik. 20'lik ayrı ajan hızlandırma planı ancak 200 kapsamının bitişi/haricî koşul ayrımından sonra.

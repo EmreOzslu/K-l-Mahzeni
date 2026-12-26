@@ -41,6 +41,13 @@ jobs:
           python3 tools/repo_excellence/test_coordination.py
           python3 tools/repo_excellence/test_merge_candidate.py
           python3 tools/repo_excellence/test_queue_policy_bisect.py
+          python3 tools/repo_excellence/test_task_evidence_history.py
+          python3 tools/repo_excellence/test_progress_dashboard.py
+          python3 tools/repo_excellence/test_cache_key.py
+          python3 tools/repo_excellence/test_workflow_contract.py
+          python3 tools/repo_excellence/test_release_transition.py
+          python3 tools/repo_excellence/docs_claim_audit_test.py
+          python3 tools/repo_excellence/assets_p3_test.py
           python3 tools/repo_excellence/test_workflow_security.py
           python3 tools/repo_excellence/test_artifact_integrity.py
           python3 tools/repo_excellence/source_handoff_test.py
@@ -52,7 +59,7 @@ jobs:
           python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
       - name: Isolated API schema differential tests
         run: |
           d=$(mktemp -d)
@@ -60,6 +67,24 @@ jobs:
           cp tools/repo_excellence/schema-dev/{package.json,package-lock.json} "$d/"
           npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
           KM_SCHEMA_DEPS="$d" node --test tools/repo_excellence/save_api_contracts.test.mjs
+      - name: Scoped ESM graph and fixture checks
+        run: |
+          npm ci --prefix tools/repo_excellence/esm_tools --ignore-scripts --no-audit --no-fund
+          python3 tools/repo_excellence/esm_audit_test.py
+      - name: Scoped local D1 integration (isolated synthetic databases)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{tree}" 2>/dev/null &&
+             git diff --quiet "$BASE_SHA" HEAD -- ops/cloudflare/account tools/repo_excellence/d1-dev tools/repo_excellence/test_runner.cjs; then
+            echo 'D1 scope unchanged; local Worker regression not rerun.'
+          else
+            d=$(mktemp -d)
+            trap 'rm -rf "$d"' EXIT
+            cp tools/repo_excellence/d1-dev/{package.json,package-lock.json} "$d/"
+            npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+            KM_D1_DEPS="$d" node tools/repo_excellence/test_runner.cjs --suite R200-local-d1
+          fi
       - name: Reject newly introduced workflow security findings
         if: ${{ github.event_name == 'pull_request' }}
         env:
@@ -74,6 +99,8 @@ jobs:
           node tools/repo_excellence/source_audit.cjs --out qa_out/repo-excellence/source.json
           node tools/repo_excellence/source_clone_audit.cjs --ast qa_out/repo-excellence/source.json --out qa_out/repo-excellence/source-clones.json
           python3 tools/repo_excellence/source_trace.py --out qa_out/repo-excellence/source-trace.json
+          node tools/repo_excellence/source_settings_audit.cjs --out qa_out/repo-excellence/settings.json
+          python3 tools/repo_excellence/progress_dashboard.py --ref HEAD > qa_out/repo-excellence/progress.json
           python3 tools/repo_excellence/health.py --source qa_out/repo-excellence/source.json --out qa_out/repo-excellence/health.json
           python3 tools/repo_excellence/assets_guard.py --json qa_out/repo-excellence/assets.json
           python3 tools/repo_excellence/artifact_integrity.py create --root . --sha "$GITHUB_SHA" --file index.html --file sw.js --file manifest.webmanifest --out qa_out/repo-excellence/artifact-integrity.json
