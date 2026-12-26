@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "release": "814eb6b4bf1faee3b8cd291dc0cec08da2237c33",
+  "entries": [
+    {
+      "path": "assets/hero/cadi_zirh.glb",
+      "sha256": "d7f7df98f685a72ba93d08a9bd366fc69a6e3c6dd2ea712922656c85b5c00e49",
+      "errors": 38
+    },
+    {
+      "path": "assets/hero/kutsal/D-KA01.glb",
+      "sha256": "d9af2502954d401979c2214675606d3b21916cbcad1dc55ab8f9a09ffe100963",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/D-KA02.glb",
+      "sha256": "87373f244cc94ee721debc70021a12a8d5a6dcf3f02799b19b83521df8656e26",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/D-KA03.glb",
+      "sha256": "5e776a33ea8212c790b80e958ffeb89cc90a87bc713d26664f8f3c6a09bdcf99",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/D-KH01.glb",
+      "sha256": "4a34c1717b66f9a2e0637f92c3fab181ee8b1911836ddf6b62a646bf3dec960c",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/D-KH02.glb",
+      "sha256": "91aee15b516401447f305c2cb7d97e8bf282ca6596d7452bee4fcdf3bd960570",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/D-KH03.glb",
+      "sha256": "f3aec349bded5d51ff36a515ac521e69e8d70f137b6ebf4e68ae803850f12889",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/D-WA01.glb",
+      "sha256": "c78decd7a96fafba2c8ae70cccead224a39adfa0352be76844b8eb70eece8b37",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/D-WA02.glb",
+      "sha256": "49724b9e0ec05d43b7a58594495a1a156d73054e96e8f7092648bcbeaa77c8a0",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/D-WA03.glb",
+      "sha256": "3d859b0aa838c71212887b0a753f1d0c77a6c2e40b80d79fe2c63cd7e2bf101d",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/D-WH01.glb",
+      "sha256": "1407ef9cce21c628ce71e87c9b78a62a84c4ebd37d2850150c8a36eee4385804",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/D-WH02.glb",
+      "sha256": "2016ca7a858e84df42467fed4ceb2390869fb5b9a2fb557e262057422a78fc5f",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/D-WH03.glb",
+      "sha256": "62b9b743beae2d5f2ed542cef6806dceabbc3e93a9aa1ef086f9578153eafedf",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-KA01.glb",
+      "sha256": "dd0c1e56f89bdbad6e6ec0ea9d7a5f1c48a7594faeb9c4adafa92d575ba70837",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-KA02.glb",
+      "sha256": "6288b290b9639dee2ac62e2f49687c681554a38acb6b3a990983bbde0a665b64",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-KA03.glb",
+      "sha256": "b15e2e76b51ce070138ec49f46fa783cd502a1cd02dde9745fb27137cb6d89de",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-KA04.glb",
+      "sha256": "14189137942670717135b789b15c694885c8fcf65f9298eecfa0a293f2f8d461",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-KA05.glb",
+      "sha256": "1b71a26e3628ff0b2fcaed86001b63bb8d09ca468bbb97d772b78bc8eb8e4ce0",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-KA06.glb",
+      "sha256": "946ecc7c44e6d47f7bbe87e1c35ec1cbcff68dfc7d39fbb1c31fa6d2ac9e8756",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-KH01.glb",
+      "sha256": "66ad3421633dec9b468327b34bbc0a2626ff9e78005be884a530bdc34fb34704",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-KH02.glb",
+      "sha256": "87f48ee2dcf28a199796c124570b072586be98f39923f3b79119ebb185ea4089",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-KH03.glb",
+      "sha256": "06c95642666f5a2af254de5a6883a9681f1cf67b8f686ee81b8b9df61f78f26d",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-KH04.glb",
+      "sha256": "778c997b5b299c7e7ad7fbf796d3da41446be9b04725ead99c5ca84c0f813a3c",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-KH05.glb",
+      "sha256": "64618aecafcc5928970f4b58d845c2795e7461f98dc8cdd92cfe85c4365e088b",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-KH06.glb",
+      "sha256": "2e3ab0e8e803f57b278646874866f110c203c203c967a31afac36edc3678407f",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-WA01.glb",
+      "sha256": "af1cf9c6f2a8a015a464526871591c758f5206eac45afef1811fbee9934865e8",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-WA02.glb",
+      "sha256": "8bf96f6c81da5d5a595c1917e439c84a88e4b5fa9cfb1765e65984577e84273b",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-WA03.glb",
+      "sha256": "ecdccbd8e9ae8b19aa1d2d0fa2f4014080d971e8d37eb6bf35ad316f9e18d58d",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-WA04.glb",
+      "sha256": "ffe49315415e5eb13f524c27d1c9f9f555e42b9476f3ef5f68a9861b398d68ea",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-WA05.glb",
+      "sha256": "1bb638b5a78c423af9f3c277a72e09d1fe24d57bc352c3923d1183f93a6f5317",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-WA06.glb",
+      "sha256": "b3130fd38c3091b1b46ce65f1342725359a5fad11a43d180f0db3f6f4434d175",
+      "errors": 8
+    },
+    {
+      "path": "assets/hero/kutsal/M-WH01.glb",
+      "sha256": "799cd75af27f24663d834148541507864d7c807d09e3a3cc761493d9c0c6b92e",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-WH02.glb",
+      "sha256": "ef2103e0d0930ec0f62c41b64ce4addd56905db57855ca895331f6ea29f40266",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-WH03.glb",
+      "sha256": "52528b8f32906fc4588175c7d6aa9b5db0f8552c17dfa6bd729ddd6c920943e6",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-WH04.glb",
+      "sha256": "330ab3ece7fad5efeddc67741b74ff111cc36105b205f249ee8077316ab5e79d",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-WH05.glb",
+      "sha256": "c900e6cdb95c4b19c710b75126752250e3feda50dd4fcaf796ee7ce94ac09b6a",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/kutsal/M-WH06.glb",
+      "sha256": "66ca002a1e08446ce58623de0329073a00107bf0ca82e04a7c40393a85607e25",
+      "errors": 2
+    },
+    {
+      "path": "assets/hero/sovalye_zirh.glb",
+      "sha256": "af4e6928e1e82d5734b5a8a447e5b894c5affe0ab677817599b6dc960744fa85",
+      "errors": 48
+    },
+    {
+      "path": "assets/kisi/gemi.glb",
+      "sha256": "f3b05602a04083a304cbaa4d64f7aae5c54ae7b6f70a79c53c959c749774b69d",
+      "errors": 23
+    },
+    {
+      "path": "assets/kisi/kasaba.glb",
+      "sha256": "744ef97dab12d843ef6fcf4b192f5eca9398ce027076cda0c5ff678135608bd5",
+      "errors": 110
+    },
+    {
+      "path": "assets/kisi/saray.glb",
+      "sha256": "488266ad4f0e29e49a74bc51684fc5bec12be8323e17fe8e8b2abfe2f26036e3",
+      "errors": 9
+    }
+  ]
+}
