@@ -43,7 +43,7 @@ if(uD1149.w>0.){vec3 P9=vB1149;float q=n1149(P9*19.),q2=n1149(P9*47.+3.);vec3 c9
 `.replace(/iç/g,'ic9').replace(/\/\*[^]*?\*\//g,'');/* gölgelendiriciye yalnız ASCII gider */
  function kanca(s,m){const U=durum(m||{});for(const k of['A','B','C','D','E','F','R','K','G'])s.uniforms['u'+k+'1149']=U[k];
   s.vertexShader='uniform vec4 uE1149,uF1149;varying vec3 vB1149;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvB1149=position;if(uE1149.w!=0.){vec3 d9=position-uE1149.xyz;transformed+=uF1149.xyz*uE1149.w*exp(-dot(d9,d9)*uF1149.w);}');
-  s.fragmentShader='#define N1149 '+N+GF+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>'+GG).replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.24,w1149);').replace('#include <output_fragment>','outgoingLight+=g1149;\n#include <output_fragment>');}
+  s.fragmentShader='#define N1149 '+N+GF+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>'+GG).replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.24,w1149);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=1.-.92*clamp(uD1149.y*1.3-.25,0.,1.);').replace('#include <output_fragment>','outgoingLight+=g1149;\n#include <output_fragment>');}
  /* ---- temas noktası: dünyadaki noktaya en yakın köşe, bağlama uzayında ---- */
  const MB=[],w=new V3(),v=new V3(),dn=new V3(),tn=new V3(),nn=new V3(),pb=new V3(),mi=new M4(),q1=new Q4(),q2=new Q4(),YUK=new V3(0,1,0);
  function bul(r,x,y,z){const sm=r.y760,G=(r.k1149?r.k1149.G:sm.geometry),Sk=r.k1149?r.k1149.S:sm.skeleton,B=Sk.bones,I=Sk.boneInverses,P0=G.attributes.position.array,X=G.attributes.skinIndex.array,W=G.attributes.skinWeight.array,n=P0.length/3,ad=Math.max(1,Math.floor(n/260));
@@ -99,7 +99,7 @@ if(uD1149.w>0.){vec3 P9=vB1149;float q=n1149(P9*19.),q2=n1149(P9*47.+3.);vec3 c9
    const H=yaz(e,{x:e.x+kx*.42*b+kz*yan,y:yy,z:e.z+kz*.42*b-kx*yan,dx:-kx,dz:-kz,dy:0,tx,ty,tz,kind,boy,en,cins:cn,goc:(.07+.1*g)*(ez?1.35:1)*Math.min(1.5,b)*(cn==='tas'||cn==='cam'?.25:cn==='kemik'?.5:1),gen:.2*b});if(!H)return;
    const wx=H.w.x,wy=H.w.y,wz=H.w.z;
    /* ateşli ve buzlu silah: kesiğin üstüne element izi */if(yakin&&E!=='phys'&&Math.random()<.6)yaz(e,{x:wx,y:wy,z:wz,dx,dz,tx,ty,tz,kind:E==='fire'?2:E==='cold'?3:4,boy:.2*b,en:.03,cins:cn});
-   /* vurulan yer savrulur */if(!e.dead&&r.B760){let g0=H.bone;const Nn=r.B760.N;let ad=null;for(let q=g0;q&&q!==r.root&&!ad;q=q.parent)for(const n in Nn)if(Nn[n]===q&&/^(head|chest|arm|elb|leg|on|arka|kuy|b\d)/.test(n)){ad=n;g0=q;break;}
+   /* vurulan yer savrulur */if(!e.dead&&r.B760&&!buzlu){let g0=H.bone;const Nn=r.B760.N;let ad=null;for(let q=g0;q&&q!==r.root&&!ad;q=q.parent)for(const n in Nn)if(Nn[n]===q&&/^(head|chest|arm|elb|leg|on|arka|kuy|b\d)/.test(n)){ad=n;g0=q;break;}
     if(ad){const as=/^(arm|elb|leg)/.test(ad)?-1:1;r.s1149={b:g0,t:0,a:as*(iri?.12:.34)*(ad==='head'?1.35:ad.startsWith('leg')?.45:1)*(.55+.6*g)*(surekli?.5:1),e:(r.s1149&&r.s1149.e||new V3()).crossVectors(YUK,v.set(dx,0,dz)).normalize()};}}
    /* yaradan çıkan: kan teğet yönünde fışkırır, kıymık arkaya uçar */const bud=N===3?.5:1;
    if(cn==='et'&&L&&(yakin||kind===1)&&!SET.nf12){const n=Math.round((agir?13:6)*bud);for(let i=0;i<n;i++){const h=rn(1.5,agir?6.5:4);PN.emit(wx,wy,wz,tx*h+dx*rn(0,2.6)+rn(-.6,.6),ty*h*.7+rn(.6,2.6),tz*h+dz*rn(0,2.6)+rn(-.6,.6),rn(.3,.6),rn(.045,.12),[rn(.34,.6),.015,.012],13,1,0);}}
