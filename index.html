@@ -88741,6 +88741,8 @@ const MNG766=(()=>{
   for(const r of O){if(r===O[0]||uzak&&Math.hypot(r.x+r.w/2-P.x,r.y+r.h/2-P.z)<Math.max(r.w,r.h)/2+12)continue;const L=z.enemies.filter(e=>!e.aggro&&!e.dead&&!e.neutral&&!e.ally&&!e.amb10&&!e.dummy10&&icinde(r,e));if(L.length<=5)continue;L.sort((a,b)=>(b.guard?9:b.champ||b.lord?5:b.k716?1.5:b.rar||0)-(a.guard?9:a.champ||a.lord?5:a.k716?1.5:a.rar||0));
    const kal=L.slice(0,5),git=L.slice(5).filter(e=>sirad(e)||(e.rar||0)<2&&!e.guard&&!e.champ&&!e.lord&&!e.boss&&!e.summon&&!e.ev&&!e.breach&&!e.w4gate);if(!git.length)continue;for(const e of git){cek(z,e);n++;}const pay=Math.min(2.4,1+git.length/5);for(const e of kal)if(sirad(e)){e.max*=Math.pow(pay,.6);e.hp=e.max;e.xpm=(e.xpm==null?1:e.xpm)*pay;e.pay766=(e.pay766||1)*pay;}}
   if(n)z.enemies=z.enemies.filter(e=>!e.cek766);return n;}
+ /* az düşman, çok akıl: 625'in yoğunluğu 5. katta .12 çıkıyor, kıskaç/siper/savunma/pusu 15. kata dek kapalı kalıyordu. 3. kattan başlayarak tabanı var; oyuncu zorlanınca yine iner. 6. kata kadar aynı anda en çok iki kişi vurur */
+ if(typeof YZ625!=='undefined')ON.add('enemies',()=>{if(!YZ625.on()||!Z||Z.kind!=='dungeon'||!on())return;const f=Z.ff||Z.floor||1;if(f<3||f>=CFG.erken)return;const I=Math.max(0,Math.min(.72,.3+f*.018)-YZ625.str*.5);if(YZ625.I<I)YZ625.I=I;YZ621.tokBase=f<=6?2:YZ625.I>.7?4:3;},2,'akil766');
  /* 716 aileleri ve seçkin grupları 'floor'dan sonra eklenir: yükleme kartı kapanınca, sonra 12 sn boyunca saniyede bir yalnız uzak odalara bakılır */
  let tz=null,tt=0,ts=0;XTICK.push(dt=>{if(MODE!=='play'||!Z||HAZIR297.is())return;if(Z!==tz){tz=Z;tt=0;ts=0;}else if(tt>12||(ts-=dt)>0)return;else tt+=1;ts=1;try{tavan(Z,tt);}catch(e){console.warn('766 tavan',e);}});
  ON.add('floor',()=>{HB.e=null;HB.p=null;HB.cd=0;HB.son=Z;try{tavan(Z);ayikla(Z);}catch(e){console.warn('766',e);}},-40,'manga766');
@@ -110067,6 +110069,8 @@ const AGIR1152=(()=>{
   const _o=offerBoons;offerBoons=function(){const w=BRAR.map(b=>b.w);if(on()&&Z&&(Z.act||0)===0){const u=clamp(((Z.ff||1)-5)/35,0,1);BRAR[0].w=80-20*u;BRAR[1].w=17+13*u;BRAR[2].w=3+7*u;}try{return _o.apply(this,arguments);}finally{BRAR.forEach((b,i)=>{b.w=w[i];});}};
   /* ilk on pasif düğüm yarı yarıya daha güçlü: puan seyrek gelir, her biri hissedilir */XSTAT.push(add=>{if(!on()||!P||!P.tree)return;let n=0;for(const id of P.tree){const d=TREE[id];if(!d||!d.st||d.t==='c')continue;if(n++>=10)break;for(const k in d.st)if(typeof d.st[k]==='number')add(k,d.st[k]*.5);}});
   const _p=renderPanel;renderPanel=function(){const y=_p.apply(this,arguments);try{if(on()&&PANEL==='pas'&&(PTAB==null||PTAB==='tree')){const b=$('#pBody');if(b&&!b.querySelector('.ilk1152'))b.insertAdjacentHTML('beforeend',`<div class="sub ilk1152">${T16('İlk 10 düğümün etkisi %50 daha güçlüdür.','Your first 10 nodes are 50% stronger.')}</div>`);}}catch(h){dus(h);}return y;};}
+ /* koruma mabedi 20 sn hasarsızlık veriyordu; bir patron evresini bedavaya geçiriyordu: 8 sn */
+ if(AK){const _u=useShrine;useShrine=function(it){const r=_u.apply(this,arguments);if(on()&&it&&it.sk==='koruma'&&P.buff.koruma>8)buff('koruma',8,SHRINES.koruma.n,'#ffe080');return r;};}
  /* ---- saniyede bir ---- */
  let bek=0,sv=0,zs=null;if(AK)XTICK.push(()=>{const n=performance.now();if(n<bek&&zs===Z||!P||!Z||MODE!=='play')return;bek=n+500;zs=Z;try{takvim();kapi();if(!Z.inter)return;if(Z.kind==='town')kasaba(Z);else if(Z.kind==='dungeon'&&on()&&!misafir())kat(Z);
    if(sv&&P.lvl>sv&&on()&&S.svP===P){const k=(CLASSES[P.cls].sk||[]).filter(q=>SKILLS[q]&&SKILLS[q].lvl>sv&&SKILLS[q].lvl<=P.lvl)[0];if(k&&(P.lvl===7||P.lvl===15))banner(P.lvl===7?T16('İLK YETENEK','FIRST SKILL'):T16('İKİNCİ YETENEK','SECOND SKILL'),esc(SKILLS[k].n));}S.svP=P;sv=P.lvl;}catch(x){dus(x);}});
@@ -110206,6 +110210,8 @@ const BOSS1154=(()=>{
   /* ---------- mini boss kartı ---------- */
   /* elle yazılmış 1–2. kat bekçileri (557) kendi hamlesini korur, yalnız daha dayanıklıdır */
   XTICK.push(()=>{if(!on()||!Z||!Z.enemies||Z.d1154)return;if(!Z.hand557){Z.d1154=1;return;}for(const e of Z.enemies)if(e.guard&&e.k557&&!e.dead){Z.d1154=1;e.max*=2.4;e.hp*=2.4;}});
+  /* 25. kat düellosu teke tektir: Vorh'un çevresindeki sıradanlar dövüşten önce kalkar (seçkin, etkinlik ve sandık bekçileri kalır) */
+  XTICK.push(()=>{const m=on()&&Z&&Z.mid;if(!m||m.dead||Z.v1154||!Z.enemies)return;Z.v1154=1;let n=0;for(const e of Z.enemies)if(e!==m&&!e.dead&&!e.neutral&&!e.ally&&!e.boss&&!e.guard&&!e.champ&&!e.ev&&!e.breach&&!e.w4gate&&(e.rar||0)<2&&Math.hypot(e.x-m.x,e.z-m.z)<20){if(e.rig&&e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);e.dead=true;e.hp=0;e.sil1154=1;n++;}if(n)Z.enemies=Z.enemies.filter(e=>!e.sil1154);});
   let gz=null;XTICK.push(()=>{if(!on()||!Z||!Z.enemies||Z===gz||MODE!=='play')return;for(const e of Z.enemies)if(mini(e)&&!e.dead&&e.aggro&&Math.hypot(e.x-P.x,e.z-P.z)<11){gz=Z;const n=String(e.name||'').replace(/^Kat Bekçisi · /,'');banner(n,T('Kat Bekçisi · iniş yolunu tutuyor','Floor Warden · holds the way down'));sfx('roar');shake(.25);break;}});
  }
  return{AK,on,S,V,TK,SURE,bizim,mini,kare,sure,carpan,evre,sec,st};

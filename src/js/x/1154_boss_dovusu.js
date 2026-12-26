@@ -131,6 +131,8 @@ const BOSS1154=(()=>{
   /* ---------- mini boss kartı ---------- */
   /* elle yazılmış 1–2. kat bekçileri (557) kendi hamlesini korur, yalnız daha dayanıklıdır */
   XTICK.push(()=>{if(!on()||!Z||!Z.enemies||Z.d1154)return;if(!Z.hand557){Z.d1154=1;return;}for(const e of Z.enemies)if(e.guard&&e.k557&&!e.dead){Z.d1154=1;e.max*=2.4;e.hp*=2.4;}});
+  /* 25. kat düellosu teke tektir: Vorh'un çevresindeki sıradanlar dövüşten önce kalkar (seçkin, etkinlik ve sandık bekçileri kalır) */
+  XTICK.push(()=>{const m=on()&&Z&&Z.mid;if(!m||m.dead||Z.v1154||!Z.enemies)return;Z.v1154=1;let n=0;for(const e of Z.enemies)if(e!==m&&!e.dead&&!e.neutral&&!e.ally&&!e.boss&&!e.guard&&!e.champ&&!e.ev&&!e.breach&&!e.w4gate&&(e.rar||0)<2&&Math.hypot(e.x-m.x,e.z-m.z)<20){if(e.rig&&e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);e.dead=true;e.hp=0;e.sil1154=1;n++;}if(n)Z.enemies=Z.enemies.filter(e=>!e.sil1154);});
   let gz=null;XTICK.push(()=>{if(!on()||!Z||!Z.enemies||Z===gz||MODE!=='play')return;for(const e of Z.enemies)if(mini(e)&&!e.dead&&e.aggro&&Math.hypot(e.x-P.x,e.z-P.z)<11){gz=Z;const n=String(e.name||'').replace(/^Kat Bekçisi · /,'');banner(n,T('Kat Bekçisi · iniş yolunu tutuyor','Floor Warden · holds the way down'));sfx('roar');shake(.25);break;}});
  }
  return{AK,on,S,V,TK,SURE,bizim,mini,kare,sure,carpan,evre,sec,st};
