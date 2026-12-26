@@ -42,7 +42,7 @@ const MOB1147=(()=>{
  function kay(r,o,k){const H=r.h1147;let s=H.m.get(o);if(!s)H.m.set(o,s={o,q:new Q4(),y:new Q4(),p:new V3(),yp:new V3(),d:0,dp:0});if(k==='q'){if(!s.d){s.q.copy(o.quaternion);s.d=1;H.L.push(s);}}else if(!s.dp){s.p.copy(o.position);s.dp=1;H.L.push(s);}return s;}
  function geri(r){const H=r.h1147;if(!H||!H.L.length)return;for(const s of H.L){/* arada başkası yazdıysa ona karışma */if(s.d){if(s.d===2&&Math.abs(s.o.quaternion.dot(s.y))>.999999)s.o.quaternion.copy(s.q);s.d=0;}if(s.dp){if(s.dp===2){if(Math.abs(s.o.position.y-s.yp.y)<1e-6)s.o.position.y=s.p.y;if(Math.abs(s.o.position.z-s.yp.z)<1e-6)s.o.position.z=s.p.z;}s.dp=0;}}H.L.length=0;}
  function uygula(r,c,t,w,o){const N=r.B760.N,T=r.T760,dort=T.isk==='dort',sc=r.root===r.body?1:(r.body.scale.y||1);let lL=0,lR=0,nL=0,nR=0,k0=0,kz=0,kv=0;
-  for(const[ad,yol]of c.yol){const bacak=ad.startsWith('leg')||ad.startsWith('kne');if(o&&o.yuru&&(bacak||ad==='K'&&!o.kay||ad==='D'&&!o.kay))continue;const v=iz(yol,t);
+  for(const[ad,yol]of c.yol){const bacak=ad.startsWith('leg')||ad.startsWith('kne');if(o&&o.yuru&&(bacak||ad==='K'&&!o.kay||ad==='D'&&!o.kay))continue;const v=iz(yol,t);if(o&&o.ab>1&&/^(chest|head|arm|elb|on|arka|cene)/.test(ad)){v[0]*=o.ab;v[1]*=o.ab;v[2]*=o.ab;}
    if(ad==='S'){ucIleri(r,v[0]*w);continue;}
    if(ad==='K'){k0=v[0]*w;kz=v[1]*w;kv=1;continue;}
    if(ad==='D'){if(o&&o.dsiz)continue;const s=kay(r,r.body,'q');E.set(v[0],v[1],v[2]);Q.setFromEuler(E);Q2.identity().slerp(Q,1);/* tam turlar için açı doğrudan ölçeklenir */E.set(v[0]*w,v[1]*w,v[2]*w);r.body.quaternion.copy(o&&o.mutlak?Q2.identity():s.q).multiply(Q.setFromEuler(E));s.y.copy(r.body.quaternion);s.d=2;continue;}
@@ -57,7 +57,7 @@ const MOB1147=(()=>{
  function sec(r,e,s){const T=takim(e.t)||takim(r.p760);if(!T)return null;const H=r.h1147,no=e.actStamp||0;if(H.no===no&&H.act===s.act)return H.c;H.no=no;H.act=s.act;const ai=e.d.ai,oz=(e.hitAt>=1)||(ai==='summoner'&&e.sumNow)||s.act==='e40_heavy'||(++H.sira%4===0);
   let ad=oz?T.oz:T.sal[(H.sira+(H.kay||0))%T.sal.length];const gr=r.T760.isk==='dort'?'D':'I';H.c=klip(ad,gr)||klip(T.sal[0],gr);S.n++;return H.c;}
  function sonra(r,s){const e=r.e1147,H=r.h1147;if(!e||e.dead||!s)return;const mx=Z&&Z.enemies.length>26;
-  if(s.act&&s.actDur>0&&!(e.boss||e.lord)){const c=sec(r,e,s);H.tk=null;if(!c)return;const h=vurus(e,s),u=cl(s.actT/s.actDur,0,1),t=u<h?.55*u/h:.55+.45*(u-h)/Math.max(.02,1-h),w=sm(t/Math.max(.14,c.ilk*.85))*(1-sm((t-.84)/.16));uygula(r,c,t,w,{yuru:(e.moving||0)>.5||(s.spd||0)>.6,kay:/^sutun/.test(c.ad)});return;}
+  if(s.act&&s.actDur>0&&!(e.boss||e.lord)){const c=sec(r,e,s);H.tk=null;if(!c)return;const h=vurus(e,s),u=cl(s.actT/s.actDur,0,1),t=u<h?.55*u/h:.55+.45*(u-h)/Math.max(.02,1-h),w=sm(t/Math.max(.14,c.ilk*.85))*(1-sm((t-.84)/.16));uygula(r,c,t,w,{ab:typeof SAHNE1150!=='undefined'?SAHNE1150.abartE():1,yuru:(e.moving||0)>.5||(s.spd||0)>.6,kay:/^sutun/.test(c.ad)});return;}
   H.act=null;if(mx||LOW||e.boss||e.lord)return;
   /* tik: boştayken arada bir; oyuncuyu ilk gördüğünde bir kez */const T=takim(e.t)||takim(r.p760);if(!T)return;const du=(s.spd||0)<.35;
   if(e.aggro&&!H.uy){H.uy=1;if(T.tik)H.tk={c:klip(T.tik,r.T760.isk==='dort'?'TD':'T'),t:0};}
@@ -116,5 +116,5 @@ const MOB1147=(()=>{
  const oluler=dt=>{if(!(dt>0)||!Z||!Z.enemies||!on())return;for(const e of Z.enemies){if(!e.dead)continue;const r=e.rig;if(!r||!r.h1147||r.e1147!==e||!r.y760)continue;try{olum(e,dt);}catch(x){r.h1147.ol={bos:1};if(!S.err){S.err=String(x&&x.stack||x);console.warn('mob1147 ölüm',x);}}}};
  if(AK)XTICK.push(dt=>{kur();if(!Z||!Z.enemies||!on())return;
   for(const e of Z.enemies){const r=e.rig;if(!r||!r.y760||!r.B760||r.T760.D)continue;if(r.e1147!==e||!r.h1147){if(e.ally||e.dummy||e.pvp!=null)continue;r.e1147=e;const k=(S.no=(S.no||0)+1);r.h1147={m:new Map(),L:[],sira:k%3,kay:k%5,bek:2+k%7,say:0,tk:null,dt:0,no:-1,act:null,c:null,uy:e.aggro?1:0,ol:null};const T=takim(e.t)||takim(r.p760);if(T)KOP1147.hazir(r,T.cins==='patlak'?'et':T.cins);}}});
- return{TAB,S,takim,klip,uygula,kur,on};
+ return{TAB,S,takim,klip,uygula,kur,on,uclar};
 })();

@@ -65,7 +65,7 @@ if(uD1149.w>0.){vec3 P9=vB1149;float q=n1149(P9*19.),q2=n1149(P9*47.+3.);vec3 c9
   if(!CAN.has(e)){CAN.set(e,U);CANLI.push(e);}
   return H;}
  /* ---- vurulan yerin savrulması (1147c'nin eklem yazıcısıyla; bir sonraki karede kendiliğinden geri verilir) ---- */
- function savrul(r,dt,kay){const s=r.s1149;s.t+=dt;if(s.t>.62){r.s1149=null;return;}const g=s.b;if(!g||!g.parent)return;const a=s.a*Math.exp(-6.5*s.t)*Math.sin(Math.min(1,s.t/.05)*1.5708)*Math.cos(17*s.t);
+ function savrul(r,dt,kay){const s=r.s1149;s.t+=dt;if(s.t>.62){r.s1149=null;return;}const g=s.b;if(!g||!g.parent)return;const a=s.a*(typeof SAHNE1150!=='undefined'?SAHNE1150.savur():1)*Math.exp(-6.5*s.t)*Math.sin(Math.min(1,s.t/.05)*1.5708)*Math.cos(17*s.t);
   const c=kay(r,g,'q');g.parent.getWorldQuaternion(q1);q2.setFromAxisAngle(s.e,a);g.quaternion.premultiply(q1).premultiply(q2).premultiply(q1.invert());c.y.copy(g.quaternion);c.d=2;}
  /* ---- kıymıklar: tek çizim ---- */
  const KN=typeof LOW!=='undefined'&&LOW?20:N===3?36:72,KY=[];let KM=null,KZ=null,kn=0;const m4=new M4(),sc=new V3(),ren=new THREE.Color();

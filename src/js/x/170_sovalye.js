@@ -22,8 +22,8 @@ const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:
 /* Koyu cüppe/elbise izometrik kamerada tek kara leke gibi okunuyordu (Emre: "tunik koyu"): yalnız kumaşın koyu tonları açılır, ten ve açık tonlar aynı kalır */
 const LIFT170={cadi:.62};
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
-const STARTREAD170={value:0};
-function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead170=STARTREAD170;sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;if(MOBILE){sh.uniforms.contrastRim610=contrastMobile610;sh.uniforms.contrastCloth610={value:/deri|acemi|kumaş|cloth|leather/i.test(this.name||"")?1:0};}
+const STARTREAD170={value:0},DOLGU170={value:0};/* 1150: dövüşte yumuşak dolgu ışığı */
+function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead170=STARTREAD170;sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.dolgu170=DOLGU170;sh.uniforms.kafesTint=this.userData.kafesTint;if(MOBILE){sh.uniforms.contrastRim610=contrastMobile610;sh.uniforms.contrastCloth610={value:/deri|acemi|kumaş|cloth|leather/i.test(this.name||"")?1:0};}
  // Uzun cüppelerde iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
  const hem=this.userData.robe170?'varying float vRobe170;':'';
  if(hem)sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+hem)
@@ -52,7 +52,7 @@ function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead
  normal=normalize(mix(normal,geometryNormal,.32*distance170));
  #endif
  `)
- .replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;')
+ .replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;uniform float dolgu170;')
  .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
  {
   // Kameranın sol üstünden yumuşak dolgu; metal ve kumaşın albedosunu koru.
@@ -60,7 +60,8 @@ function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead
   // Koyu, az ışık alan kıvrımlara yumuşak gök yansıması. Açık yüzeyleri ağartma.
   float shade170=1.-smoothstep(.0,.085,dot(diffuseColor.rgb,vec3(.213,.715,.072)));
   reflectedLight.indirectDiffuse+=diffuseColor.rgb*(.055+.29*key170)
-   +vec3(.008,.009,.010)*shade170*(.22+.78*key170);
+   +vec3(.008,.009,.010)*shade170*(.22+.78*key170)
+   +(diffuseColor.rgb*1.5+vec3(.034,.031,.028))*dolgu170*(.22+.95*key170);
   float nv170=dot(normalize(vNormal),normalize(vViewPosition));
   float edge170=smoothstep(0.,.08,nv170)*(1.-smoothstep(.08,.33,nv170));
   if(gl_FrontFacing)totalEmissiveRadiance+=rimC170*${hem?'vRobe170*':''}(.0*edge170);/* kenar parıltısı yerine mürekkep çizgisi: 708 */

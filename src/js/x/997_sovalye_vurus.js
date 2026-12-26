@@ -54,7 +54,7 @@ const VURUS997=(()=>{
   if(P.act&&P.actStamp===C.stamp)C.g=Math.max(C.g,TEMAS272.phase(P));else C.g+=dt;
   if(C.r[0]==='s_kasirga'&&P.whirl){C.don=(C.don||0)+dt;C.t=.36+(C.don/.349*.36)%.36;C.dg=C.g;}
   else if(C.don){C.t=Math.max(C.t,.36);C.t+=dt*SON;}
-  else C.t=C.g<C.ct?C.c0+(C.vur-C.c0)*C.g/C.ct:C.vur+(C.g-C.ct)*SON;
+  else{/* 1150: gerilir, bekler, iner; temasta asılı kalır */const s=typeof SAHNE1150!=='undefined'?SAHNE1150:null,b=s?s.borc(dt):0;C.t=C.g<C.ct?C.c0+(C.vur-C.c0)*(s?s.egri(C.g/C.ct):C.g/C.ct):C.vur+Math.max(0,(C.g-C.ct)*SON-b);}
   const yurur=P.moving>.6&&!P.leap&&!P.dashS&&!P.whirl;
   X.wl=Math.max(0,Math.min(1,X.wl+(yurur?-dt/.09:dt/.14)));X.kar=Math.min(1,X.kar+dt/.085);
   if(yurur&&!P.act&&C.t>C.vur+.14)birak(.2);
@@ -76,9 +76,11 @@ const VURUS997=(()=>{
   return K.v997={ok:B.every(Boolean),B,p0:by.pelvis?.position.clone(),kay:[]};}
  function geri(K){const D=K?.v997;if(!D||!D.kay.length)return;for(const e of D.kay){if(e[1])e[0].position.copy(e[1]);if(e[2])e[0].quaternion.copy(e[2]);if(e[3]!==undefined)e[0].visible=e[3];}D.kay.length=0;}
  const yum=x=>x*x*(3-2*x);
+ /* 1150: gövde burkulması dinlenme pozundan uzaklaştıkça büyür */
+ function buyut(q,k){if(!(k>0))return;const R=X.cur.raw,o=X.cur.r[4]+1;for(let e=1;e<4;e++){const s=o+e*4;q1.set(R[s],R[s+1],R[s+2],R[s+3]).normalize();q2.copy(q1).invert().multiply(q[e]);if(q2.w<0)q2.set(-q2.x,-q2.y,-q2.z,-q2.w);const a=2*Math.acos(Math.min(1,q2.w)),n=Math.sqrt(1-Math.min(1,q2.w*q2.w));if(a<.02||n<1e-4)continue;q3.setFromAxisAngle(v1.set(q2.x/n,q2.y/n,q2.z/n),Math.min(a*k,.22));q[e].copy(q1.multiply(q2).multiply(q3));}}
  /* 1. geçiş: ayak çözümünden sonra, pelerin ve silahtan önce tüm gövde */
  function govde(r,K){
-  const D=kemik(K);if(!D.ok)return;geri(K);oku(X.cur.r,X.cur.t);
+  const D=kemik(K);if(!D.ok)return;geri(K);oku(X.cur.r,X.cur.t);if(typeof SAHNE1150!=='undefined')buyut(poz.q,SAHNE1150.abart());
   const w=yum(X.w),wl=w*yum(X.wl),B=D.B;
   D.kay.push([K.s,null,K.s.quaternion.clone()],[B[0],D.p0,null]);
   // Beden grubunun eğilmesi/dönmesi klipte zaten var: iskelet kökü yerdeki yön düzlemine alınır
