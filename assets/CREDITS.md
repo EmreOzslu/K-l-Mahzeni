@@ -47,6 +47,7 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `*.glb` · Poly Haven, CC0
 - `kk/*.glb` · KayKit Dungeon Remastered (Kay Lousberg), CC0
 - `snd/*.mp3` · gömülü ses modülleri (Kenney CC0, Meta Open Sound CC0, ElevenLabs özel)
+- `vurus1151/*.mp3` · gerçekçi vuruş sesleri, CC0 kayıtlardan tools/ses1151.py (assets/vurus1151/CREDITS.md)
 - `vo/*.mp3` · ElevenLabs ile üretilmiş seslendirme
 - `fonts/cinzel-*.woff2` · Cinzel, SIL OFL 1.1
 - `tex/portre760.webp` · Projenin kendi bestiyar portrelerinden (ops/cloudflare/account/bestiary-art) kesilen kumaş, kemik, kürk, demir ve taş dokuları

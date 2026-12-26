@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """1151 · Ağır vuruş katmanları: var olan dövüş seslerinin ÜSTÜNE binen gövde, bas ve kuyruk (Emre, 26 Ara: "ekleme yap, çok güçlü, oyuncak değil").
-Yalnız gerçek kayıtlar: assets/combat-audio (Freesound CC0) ve assets/ash580 (OpenGameArt CC0). Osilatör yok; bas, gerçek darbenin yavaşlatılmış halidir.
-Kullanım: python3 tools/ses1151.py --deneme KLASÖR (wav+mp3) | python3 tools/ses1151.py --yaz   (assets/vurus1151). numpy ve ffmpeg gerekir."""
+Yalnız gerçek kayıtlar: assets/combat-audio (Freesound CC0) assets/ash580 (OpenGameArt CC0) ve npm game-sound-effects 0.2.6 seçmesi (Kenney, OpenGameArt, FSD50K CC0). Osilatör yok; bas, gerçek darbenin yavaşlatılmış halidir.
+Kullanım: python3 tools/ses1151.py --deneme KLASÖR (wav+mp3) | python3 tools/ses1151.py --yaz   (assets/vurus1151); ikisinde de --kaynak <npm game-sound-effects@0.2.6 public/sounds>. numpy ve ffmpeg gerekir."""
 import os,subprocess,sys
 import numpy as np
 KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SR=44100;HAZ={}
@@ -41,38 +41,68 @@ def yirt(i,p):
     rs=np.random.default_rng(90+i);o=np.zeros(int(.4*SR));a=bant(ca('pierce1'),260,3600);t=0
     for k in range(7):kat(o,son(hiz(a,p*rs.uniform(.62,1.15)),.035),(1-.1*k)*rs.uniform(.6,1),t);t+=rs.uniform(9,30)
     return o
+def yk(ad,a0=0,a1=None):
+    """dış CC0 kayıt (Kenney / OpenGameArt / Freesound-FSD50K; npm game-sound-effects 0.2.6). Ham dosyalar depoda yok, --kaynak ile verilir."""
+    f=KAY+'/'+ad+'.mp3'
+    if f not in HAZ:HAZ[f]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
+    a=HAZ[f];b=a[int(a0*SR):None if a1 is None else int(a1*SR)].copy();m=min(int(.012*SR),len(b)//4);b[-m:]*=np.linspace(1,0,m);return bas(b)
+O,FS,KI,KR='opengameart/','freesound/','impact-sounds/','rpg-audio/'
+def sec(L,i):return L[i%len(L)]
+def et(i):return yk(FS+'chop_food-%d'%sec((4,5,6),i))# gerçek et doğrama
+def islak(i):return yk(O+'squish-%d'%sec((2,1,3,5,4),i))
+def yumruk(i):return yk(KI+'impactPunch_heavy_00%d'%(i%5))
+def dal(i):return son(yk(O+'twig_snap-%d'%(i%2+1)),.13,.06)# kemik: kırılan dal
+def balta(i):return yk(O+'wood_chop-%d'%sec((3,2,4,5),i))
+def biley(i):return yk(KR+sec(('knifeSlice','knifeSlice2','drawKnife1','drawKnife2'),i))
+def kan(i):return yk(O+'splash-%d'%sec((5,1,2),i))
+def levha(i):return yk(KI+'impactPlate_heavy_00%d'%(i%5))
+def yer(i):return yk(O+'ground_slam-%d'%(i%5+1))
 def bitir(o,k,tepe=.93):
-    b=bant(o,20,95,3);u=o-b;o=u/(np.abs(u).max()+1e-9)+.42*b/(np.abs(b).max()+1e-9)# bas destek, vuruş önde
-    c=bant(o,1200,5200,2);n=len(o);t=np.arange(n)/SR;o=o+1.3*c*np.exp(-t/.05)# ilk 50 ms diş
-    o=bant(o,38,14500,2);o=doy(o,k);m=int(.12*SR);o[-m:]*=np.linspace(1,0,m)**2;return o*tepe/np.abs(o).max()
-def ses(tur,i):
-    rs=np.random.default_rng(1151+i*7+sum(map(ord,tur)));p=[1,.93,1.07][i%3];Y=lambda s:np.zeros(int(s*SR))
-    if tur=='kesik':# sıradan kılıç/balta isabeti: kısa, tok, ıslak
-        o=Y(.55);kat(o,gum(i,.80*p,.11),1.0,3);kat(o,bant(al('d02_kesik_sert',i),180,9000),.75);kat(o,yirt(i,.9*p),.55,6);kat(o,bant(hiz(al('d01_temas_tok',i),.72*p),90,700),.6,2);return bitir(salon(o,rs,.10,.10),2.4)
-    if tur=='kesikagir':# zincir bitirişi, kritik: daha derin yarma
-        o=Y(1.05);kat(o,gum(i,.58*p,.20),1.25,4);kat(o,bant(al('e04_kuzgun_kesigi',i),150,9000),.8);kat(o,yirt(i+3,.66*p),.7,10);kat(o,yirt(i+5,.5*p),.4,70);kat(o,bant(hiz(al('d02_kesik_sert',i+1),.7*p),110,5200),.65,2);kat(o,bant(hiz(al('d03_kemik_catlama',i),.8*p),300,6000),.4,24);return bitir(salon(o,rs,.17,.20),2.9)
-    if tur=='ezme':# gürz, çekiç
-        o=Y(1.15);kat(o,gum(i,.52*p,.24),1.4,2);kat(o,bant(hiz(al('d04_ezme',i),.78*p),70,3800),.9);kat(o,bant(hiz(al('e03_kemik_ezilmesi',i),.85*p),200,6500),.55,9);kat(o,son(bant(ca('hard'),400,6000),.03),.5);return bitir(salon(o,rs,.18,.22),3.0)
-    if tur=='zirh':# çelik üstüne çelik
-        o=Y(1.0);kat(o,gum(i,.70*p,.15),1.05,3);kat(o,bant(hiz(al('d06_zirh_darbe',i),.80*p),110,9500),.9);kat(o,son(bant(hiz(ca('steel%d'%(i%3+1)),.62*p),350,8000),.16),.55,1);kat(o,bant(hiz(al('e02_zirh_yarilmasi',i),.9*p),160,5200),.4,14);return bitir(salon(o,rs,.18,.21),2.5)
-    if tur=='kemik':
-        o=Y(.8);kat(o,gum(i,.74*p,.12),1.0,3);kat(o,bant(al('d03_kemik_catlama',i),160,9500),.95);kat(o,bant(hiz(al('e03_kemik_ezilmesi',i+1),.95*p),220,7500),.6,18);kat(o,son(hiz(ca('hard'),.7*p),.04),.5);return bitir(salon(o,rs,.14,.15),2.6)
-    if tur=='tas':
-        o=Y(1.2);kat(o,gum(i,.55*p,.22),1.3,2);kat(o,bant(hiz(al('d05_tas_parcalanma',i),.80*p),80,8500),1.0);kat(o,bant(hiz(al('e05_duvar_cokusu',i),1.0*p),120,3600),.4,40);return bitir(salon(o,rs,.18,.22),2.7)
-    if tur=='oldur':# son darbe
-        o=Y(1.6);kat(o,gum(i,.44*p,.34),1.45,2);kat(o,bant(al('d08_yikim',i),45,5200),.9);kat(o,yirt(i+8,.55*p),.65,8);kat(o,bant(hiz(al('d04_ezme',i+1),.62*p),60,2600),.8,3);kat(o,bant(hiz(al('e06_boss_yersarsintisi',i),.95),40,900),.5,45);return bitir(salon(o,rs,.24,.34),3.1)
-    if tur=='yedin':# düşmanın ağır vuruşu oyuncuya: boğuk, içten
-        o=Y(.75);kat(o,gum(i,.60*p,.17),1.4,1);kat(o,bant(hiz(al('d07_kalkan_blok',i),.70*p),70,2400),.7);kat(o,bant(hiz(al('d01_temas_tok',i),.6*p),70,1500),.7,3);return bitir(salon(o,rs,.11,.13),2.8)
-    if tur=='ates':
-        o=Y(1.2);kat(o,gum(i,.54*p,.24),1.3,2);kat(o,bant(hiz(al('d09_patlama',i),.86*p),45,9000),1.0);kat(o,bant(al('w02_alev_isabeti',i),200,9000),.5,6);kat(o,bant(hiz(al('e09_kor_patlamasi',i),.95*p),60,3000),.5,20);return bitir(salon(o,rs,.19,.25),2.7)
-    if tur=='buz':
-        o=Y(1.1);kat(o,gum(i,.62*p,.18),1.15,2);kat(o,son(bant(hiz(ca('frost1'),.66*p),240,9500),.10,.04),.95);kat(o,bant(hiz(al('d05_tas_parcalanma',i),1.15*p),300,8000),.6,9);kat(o,bant(hiz(al('d03_kemik_catlama',i),1.1*p),500,9500),.45,3);return bitir(salon(o,rs,.17,.20),2.5)
-    if tur=='simsek':
-        o=Y(1.3);kat(o,gum(i,.56*p,.22),1.2,5);kat(o,bant(al('d10_simsek_temasi',i),120,11000),1.0);kat(o,bant(hiz(al('e08_yildirim_yargisi',i),.9*p),60,7000),.8,8);return bitir(salon(o,rs,.22,.27),2.8)
-TUR=['kesik','kesikagir','ezme','zirh','kemik','tas','oldur','yedin','ates','buz','simsek']
+    """vuruş önde, bas destekte; hafif doyum: kaydın kendi dokusu ezilmesin"""
+    b=bant(o,20,95,3);u=o-b;o=u/(np.abs(u).max()+1e-9)+.45*b/(np.abs(b).max()+1e-9)
+    o=bant(o,38,15500,2);o=doy(o,k);m=int(.14*SR);o[-m:]*=np.linspace(1,0,m)**2;return o*tepe/np.abs(o).max()
+SAY=dict(kes=4,bic=3,sapla=3,carp=3,ez=3,celik=4,kemik=3,tas=3,kop=3,oldur=3,dus=3,savur=3,yedin=3,ates=3,buz=3,simsek=3)
+def ses(t,i):
+    rs=np.random.default_rng(1151+i*7+sum(map(ord,t)));p=[1,.93,1.07,.97][i%4];Y=lambda s:np.zeros(int(s*SR));B=lambda a,l,h:bant(a,l,h,2)
+    if t=='kes':# kılıç ete girer: keskin ağız, doğrama, ıslak ayrılma
+        o=Y(.62);kat(o,son(B(biley(i),900,13000),.05),.42);kat(o,B(hiz(et(i),.92*p),110,12000),1.0,4);kat(o,B(hiz(islak(i),.86*p),180,9000),.62,22);kat(o,son(hiz(yumruk(i),.95*p),.12),.62,5);kat(o,gum(i,.82*p,.09),.30,5);return bitir(salon(o,rs,.05,.09),1.5)
+    if t=='bic':# geniş biçme: uzun yarık, ardışık kesikler, saçılan kan
+        o=Y(1.0);kat(o,son(B(hiz(biley(i+1),.8*p),700,12000),.10),.45);kat(o,B(hiz(et(i+1),.78*p),90,11000),1.0,3)
+        for k,(ms,g) in enumerate(((38,.62),(84,.45),(131,.28))):kat(o,B(hiz(et(i+k),(.95-.07*k)*p),200,10000)[:int(.16*SR)]*np.linspace(1,0,int(.16*SR))[:len(B(hiz(et(i+k),(.95-.07*k)*p),200,10000)[:int(.16*SR)])],g,ms*rs.uniform(.9,1.1))
+        kat(o,B(hiz(islak(0),.7*p),130,8500),.75,46);kat(o,B(kan(i),500,9000),.26,170);kat(o,hiz(yumruk(i+1),.78*p),.75,4);kat(o,gum(i,.62*p,.15),.42,4);return bitir(salon(o,rs,.08,.14),1.8)
+    if t=='sapla':# saplama: sürtünen çelik, tok giriş, ıslak kapanış
+        o=Y(.6);kat(o,son(B(hiz(biley(i+2),1.1*p),1100,12000),.06),.42);kat(o,hiz(ca('pierce1'),.8*p),.8,6);kat(o,B(hiz(islak(i+1),.95*p),220,9500),.72,30);kat(o,son(hiz(yumruk(i+2),1.0*p),.08),.7,6);kat(o,gum(i,.85*p,.07),.25,6);return bitir(salon(o,rs,.05,.09),1.5)
+    if t=='carp':# künt çarpma: gövdeye inen ağırlık, deri ve ezilme
+        o=Y(.75);kat(o,hiz(yumruk(i),.80*p),1.0);kat(o,B(hiz(balta(i),.62*p),120,5200),.55,1);kat(o,B(hiz(yk(KR+'dropLeather'),.8*p),200,8000),.45,8);kat(o,B(hiz(islak(i+2),.72*p),150,5200),.38,20);kat(o,gum(i,.66*p,.15),.5,2);return bitir(salon(o,rs,.08,.12),1.8)
+    if t=='ez':# gürz bitirişi: yer sarsılır, kemik altında kırılır
+        o=Y(1.15);kat(o,hiz(yer(i),.68*p),1.0);kat(o,hiz(yumruk(i+3),.62*p),.9);kat(o,B(hiz(dal(i),.75*p),350,10000),.55,16);kat(o,B(hiz(islak(0),.6*p),120,6000),.6,30);kat(o,B(hiz(et(i+2),.66*p),100,7000),.55,5);kat(o,gum(i,.54*p,.22),.6,2);return bitir(salon(o,rs,.12,.20),2.0)
+    if t=='celik':# zırha iniş: levha çöker, ağız kayar, halka zırh şıkırdar
+        o=Y(.95);kat(o,hiz(levha(i),.84*p),1.0);kat(o,B(hiz(al('d06_zirh_darbe',i),.9*p),200,9500),.5,2);kat(o,son(B(hiz(biley(i+2),1.2),1800,13000),.09),.34,5);kat(o,son(B(hiz(yk(O+'clang-%d'%(i%3+1)),.55*p),300,3500),.09),.20,1);kat(o,B(yk(O+'chain-%d'%(2 if i%2 else 4)),1500,12000),.20,46);kat(o,hiz(yumruk(i),.85*p),.65,3);kat(o,gum(i,.74*p,.10),.34,3);return bitir(salon(o,rs,.10,.16),1.7)
+    if t=='kemik':# iskelet: kuru çatırtı, dağılan parçalar
+        o=Y(.85);kat(o,B(hiz(balta(i),.9*p),200,11000),.85);kat(o,B(hiz(dal(i),.92*p),400,12000),.95,5);kat(o,B(hiz(dal(i+1),1.15*p),700,12000),.42,78);kat(o,B(al('d03_kemik_catlama',i),180,9000),.55,3);kat(o,son(hiz(yumruk(i+1),.95*p),.09),.6,2);kat(o,gum(i,.82*p,.08),.26,3);return bitir(salon(o,rs,.10,.13),1.6)
+    if t=='tas':# taş düşman: kütle çatlar, moloz dökülür
+        o=Y(1.15);kat(o,hiz(yer(i+1),.78*p),1.0);kat(o,B(hiz(al('d05_tas_parcalanma',i),.88*p),90,9500),.8);kat(o,B(hiz(balta(i),.55*p),150,6000),.45);kat(o,B(hiz(al('e05_duvar_cokusu',i),1.1*p),150,6500),.30,70);kat(o,gum(i,.56*p,.18),.5,2);return bitir(salon(o,rs,.11,.19),1.9)
+    if t=='kop':# uzuv kopar: yarma → kemik → yırtılma → kan
+        o=Y(1.35);kat(o,B(hiz(et(i),.72*p),80,12000),1.0);kat(o,hiz(yumruk(i+4),.66*p),.85,2);kat(o,B(hiz(dal(i),.7*p),300,11000),.75,34);kat(o,B(hiz(balta(i+1),.7*p),150,7000),.5,36);kat(o,B(hiz(islak(0),.55*p),110,8500),.95,72);kat(o,B(hiz(islak(i+1),.7*p),200,8000),.5,150);kat(o,B(hiz(kan(i),.85),350,9000),.42,235);kat(o,B(yk(FS+'drip-%d'%(i%4+1)),500,8000),.12,560);kat(o,gum(i,.5*p,.24),.6,3);return bitir(salon(o,rs,.11,.21),2.0)
+    if t=='oldur':# son darbe: tek, kapkara bir iniş
+        o=Y(1.4);kat(o,hiz(yer(i+2),.58*p),1.0);kat(o,hiz(yumruk(i+2),.55*p),1.0);kat(o,B(hiz(et(i+1),.68*p),90,9000),.8,3);kat(o,B(hiz(islak(0),.58*p),110,6500),.6,40);kat(o,B(al('d08_yikim',i),45,4200),.55);kat(o,gum(i,.44*p,.30),.7,2);return bitir(salon(o,rs,.17,.30),2.2)
+    if t=='dus':# gövde yere yığılır: diz, gövde, teçhizat
+        o=Y(1.0);kat(o,B(hiz(yumruk(i),.9),70,3000),.45);kat(o,hiz(yumruk(i+1),.62*p),1.0,115);kat(o,B(hiz(yk(KR+'cloth%d'%(i%3+1)),.8*p),150,7000),.55,60);kat(o,B(hiz(yk(KR+'dropLeather'),.7*p),120,6000),.6,122);kat(o,B(yk(O+'chain-%d'%(4 if i%2 else 2)),1300,9000),.15,150);kat(o,gum(i,.7,.12),.3,118);return bitir(salon(o,rs,.10,.15),1.5)
+    if t=='savur':# ağır ağız havayı yarar
+        o=Y(.5);a=hiz(oku('combat-audio/sliceair'),.62*p);kat(o,a,1.0);kat(o,B(hiz(oku('combat-audio/sliceair'),.36*p),60,900),.8);w=yk(O+'whoosh-4');n=int(.32*SR);kat(o,B(w[:n],500,9000)*np.sin(np.pi*np.linspace(0,1,n))**2,.5,10);return bitir(o,1.3)
+    if t=='yedin':# darbeyi sen yedin: kulağın içinde, boğuk
+        o=Y(.75);kat(o,hiz(yumruk(i),.62*p),1.0);kat(o,B(hiz(yer(i),.6*p),60,1900),.7);kat(o,B(hiz(yk(KR+'dropLeather'),.62*p),90,2600),.55,4);kat(o,B(hiz(levha(i+1),.6*p),120,1700),.35,2);kat(o,gum(i,.6*p,.15),.6,1);return bitir(salon(o,rs,.05,.10),2.0)
+    if t=='ates':
+        o=Y(1.2);kat(o,son(B(hiz(al('d09_patlama',i),.86*p),45,11000),.17,.10),1.0);kat(o,B(al('w02_alev_isabeti',i),200,11000),.6,4);c=yk(O+'campfire-%d'%(i%2+2),.3*i,.3*i+.95);kat(o,B(c,900,12000)*np.linspace(1,0,len(c)),.24,90);kat(o,hiz(yer(i),.66*p),.7);kat(o,gum(i,.56*p,.20),.5,2);return bitir(salon(o,rs,.13,.23),1.9)
+    if t=='buz':# buz kütlesi kırılır, kıymık döker
+        o=Y(1.0);c=yk(O+'ice-%d'%(i%3+1),(.44,.40,.40)[i%3],(.98,.95,.95)[i%3]);kat(o,son(B(hiz(c,.86*p),120,13000),.14,.03),1.0);kat(o,son(B(hiz(ca('frost1'),.8*p),600,12000),.08,.03),.5,2);kat(o,B(hiz(yk(FS+'porcelain-%d'%(i%2+4),.28 if i%2==0 else .16),.8*p),900,12000),.22,60);kat(o,hiz(yumruk(i),.8*p),.7,1);kat(o,gum(i,.64*p,.14),.4,2);return bitir(salon(o,rs,.11,.18),1.7)
+    if t=='simsek':
+        o=Y(1.3);kat(o,B(al('d10_simsek_temasi',i),120,13000),1.0);kat(o,B(hiz(al('e08_yildirim_yargisi',i),.9*p),60,8000),.75,8);kat(o,B(hiz(dal(i),1.2),1500,14000),.4);c=yk(O+'thunder-1',.45+.35*i,1.6+.35*i);kat(o,c*np.linspace(1,0,len(c))**1.5,.45,50);kat(o,gum(i,.58*p,.18),.45,4);return bitir(salon(o,rs,.14,.24),1.9)
+TUR=list(SAY)
+KAY=sys.argv[sys.argv.index('--kaynak')+1] if '--kaynak' in sys.argv else os.environ.get('SES1151_KAYNAK','')
 def mp3(a,y):subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-b:a','112k','-map_metadata','-1','-fflags','+bitexact',y],input=a.astype(np.float32).tobytes(),check=True)
 if __name__=='__main__':
     h=KOK+'/assets/vurus1151' if '--yaz' in sys.argv else sys.argv[sys.argv.index('--deneme')+1];os.makedirs(h,exist_ok=True);T=0
     for t in TUR:
-        for i in range(3):y=f'{h}/{t}{i+1}.mp3';mp3(ses(t,i),y);T+=os.path.getsize(y)
-    print(len(TUR)*3,'ses',T//1024,'KB')
+        for i in range(SAY[t]):y=f'{h}/{t}{i+1}.mp3';mp3(ses(t,i),y);T+=os.path.getsize(y)
+    print(sum(SAY.values()),'ses',T//1024,'KB')
