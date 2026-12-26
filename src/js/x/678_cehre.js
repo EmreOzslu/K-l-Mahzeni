@@ -211,8 +211,8 @@ void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
   for(const t of [composer.renderTarget1,composer.renderTarget2])if(t&&t.texture.type===THREE.UnsignedByteType){t.texture.type=THREE.HalfFloatType;t.dispose();}}
  /* ---- bölge girişi ---- */
  function gir(z){
-  const pr=S.pr=z.pr678=profil(z);derin();S.ent=1;S.lv=-1;
-  v4(4,...pr.s,.5);v4(5,...pr.h,pr.d);D[87]=pr.k;D[83]=KAPALI1086?0:z.kind==='town'?1:pr.sg||0;for(const q of S.lit){q.l=null;q.w=q.h=0;}isit(z);
+  const pr=S.pr=typeof GORUNUM1035==='undefined'?z.pr678=profil(z):GORUNUM1035.uygula(z,z.pr678=profil(z),D);/* 1035 */derin();S.ent=1;S.lv=-1;
+  v4(4,...pr.s,pr.pay||.5);v4(5,...pr.h,pr.d);D[87]=pr.k;D[83]=KAPALI1086?0:z.kind==='town'?1:pr.sg||0;for(const q of S.lit){q.l=null;q.w=q.h=0;}isit(z);
   ortam(true);if(typeof ton671==='function')ton671(z);
   /* harita dışı boşluk ve uçurum tabanı kurulurken eski sis rengini almıştı */
 S.son=2.5;buyuk();
