@@ -16503,7 +16503,7 @@ function boltFx(pts,col,w,fork=false,conceal=false){const g=new THREE.BufferGeom
   arr.push(x,y,z,mx,y+.12,mz,mx,y+.12,mz,x+(dx*.39+dz*sg*rad)/d,y-.1,z+(dz*.39-dx*sg*rad)/d);
  }}
  g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending}));l.userData.own=1;l.visible=!conceal;
- addFx(l,.18,(o,k)=>{o.material.opacity=1-k;});const l2=l.clone();l2.material=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending});addFx(l2,.1,(o,k)=>{o.material.opacity=1-k;});}
+ addFx(l,.18,(o,k)=>{o.material.opacity=1-k;});const l2=l.clone();l2.userData.own=0;/* .1s core borrows the .18s primary line buffer */l2.material=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending});addFx(l2,.1,(o,k)=>{o.material.opacity=1-k;});}
 
 /* ---------- decals ---------- */
 const decalGeo=new THREE.PlaneGeometry(1,1);
