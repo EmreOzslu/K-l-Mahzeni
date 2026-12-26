@@ -1054,3 +1054,4 @@
 | `x/1149_darbe_izi.js` | 1149 · Darbe gövdeye işler (Emre, 26 Ara: "kılıç vücudunda izler bırakmalı, büyü vücuduna etki etmeli, parçalar uçmalı, kopmalı"). | 19 |
 | `x/1150_dovus_sahnesi.js` | 1150 · Dövüş sahnesi (Emre, 26 Ara: "animasyonların kendini göstermesi lazım, daha belirgin, ne olduğu belli olsun"). | 12 |
 | `x/1151_vurus_sesi.js` | 1151 · Gerçekçi vuruş sesleri (Emre, 26 Ara 2026: "aşırı değiştirme, ekleme yap, güçlü olsun, oyuncak olmasın; yeni kesme biçme çarpma sesleri, baya gerçekçi"). | 6 |
+| `x/1152_agir_denge.js` | 1152 · Ağır denge (Emre, 26 Ara: "ağır güçlü bir oyun; Path of Exile zorluğu, Dark Souls'a %35 yakın; keyif bozan ani can düşüşü değil, mücadele"). | 14 |
