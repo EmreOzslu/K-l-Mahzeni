@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Kısa ve atomik ajan sahipliği. Oyun veya main üzerinde yazma yapmaz."""
 import argparse
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
@@ -115,8 +116,27 @@ def owner(claim, b):
     return claim and claim["branch"] == b
 
 
+def heartbeat(seconds):
+    if not 300 <= seconds <= 86400:
+        raise Stop("Kilit süresi 300–86400 saniye olmalı.")
+    now = datetime.now(timezone.utc)
+    return {"heartbeat": now.isoformat(timespec="seconds"),
+            "expires_at": (now + timedelta(seconds=seconds)).isoformat(timespec="seconds")}
+
+
+def lease_state(c):
+    # Legacy claims without clocks are never silently released.
+    try:
+        expiration = datetime.fromisoformat(c["expires_at"])
+        if expiration.tzinfo is None:
+            return "süre bilinmiyor"
+        return "süre geçmiş, doğrula" if expiration <= datetime.now(timezone.utc) else "nabız etkin"
+    except (KeyError, ValueError, TypeError):
+        return "süre bilinmiyor"
+
+
 def summary(k, c):
-    return f"{k} | {c['agent']} | {c['branch']} | {', '.join(c['paths'])}"
+    return f"{k} | {c['agent']} | {c['branch']} | {', '.join(c['paths'])} | {lease_state(c)}"
 
 
 def execute(args):
@@ -154,8 +174,11 @@ def execute(args):
         if len(paths) > OWN_PATHS:
             raise Stop("En çok sekiz dosya veya klasör yolu gir.")
         desired = {"agent": args.agent, "branch": b, "paths": paths,
-                   "id": uuid.uuid4().hex, "base": out("rev-parse", "HEAD")}
+                   "id": uuid.uuid4().hex, "base": out("rev-parse", "HEAD"),
+                   **heartbeat(args.sure)}
     release_id = None
+    pulse_id = None
+    pulse = heartbeat(args.sure) if args.command == "nabiz" else None
     for _ in range(4):
         parent, claims = snapshot()
         c = claims.get(args.code)
@@ -172,6 +195,14 @@ def execute(args):
                         for p in desired["paths"] for q in other["paths"]):
                     raise Stop(f"Yazma alanı dolu: {k[:32]} | {other['branch'][:100]}")
             claims[args.code] = desired
+        elif args.command == "nabiz":
+            if not owner(c, b) or (pulse_id is not None and c["id"] != pulse_id):
+                raise Stop("Bu görev dalındaki kilit değişti; nabız yazılmadı.")
+            pulse_id = c["id"]
+            if all(c.get(k) == v for k, v in pulse.items()):
+                print(f"Nabız: {args.code} | {b}")
+                return
+            claims[args.code] = {**c, **pulse}
         else:
             if release_id is not None and (not c or c["id"] != release_id):
                 print(f"Bırakıldı: {args.code}")
@@ -181,7 +212,7 @@ def execute(args):
             release_id = c["id"]
             del claims[args.code]
         if publish(parent, claims):
-            print(f"{'Alındı' if args.command == 'al' else 'Bırakıldı'}: {args.code} | {b}")
+            print(f"{ {'al': 'Alındı', 'birak': 'Bırakıldı', 'nabiz': 'Nabız'}[args.command]}: {args.code} | {b}")
             return
         if snapshot()[0] == parent:
             raise Stop("Kilit güncellenemedi. origin yazma iznini kontrol et; işe başlama.")
@@ -191,12 +222,14 @@ def execute(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     actions = p.add_subparsers(dest="command", required=True)
-    for c in ("al", "durum", "kontrol", "birak"):
+    for c in ("al", "durum", "kontrol", "birak", "nabiz"):
         sub = actions.add_parser(c)
         sub.add_argument("code", **({"nargs": "?"} if c == "durum" else {}), metavar="KOD")
         if c == "al":
             sub.add_argument("--ajan", dest="agent", choices=("codex", "opus", "gemini", "manual"), required=True)
             sub.add_argument("--yol", dest="path", action="append", required=True)
+        if c in ("al", "nabiz"):
+            sub.add_argument("--sure", type=int, default=14400, help="Nabız süresi (saniye); otomatik kilit silmez.")
     args = p.parse_args()
     if args.code:
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", args.code):
