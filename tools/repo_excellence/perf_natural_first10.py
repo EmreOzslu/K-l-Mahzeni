@@ -2,7 +2,8 @@
 """Fresh local Ashbelow browser session; all gameplay-changing actions are trusted UI inputs.
 
 Read-only state snapshots (including game-position/grid if exposed) guide a scripted
-QA navigator; never write globals/saves, invoke engine functions or teleport.
+QA navigator; never write game globals/saves or teleport. The read-only native
+context-target query is used solely to avoid interacting with the wrong NPC.
 This is not a human usability test or physical device FPS test.
 """
 import argparse
@@ -17,7 +18,6 @@ import statistics
 import threading
 import time
 
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 class Static(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*_): pass
@@ -56,12 +56,17 @@ SNAP = r"""(()=> {
  const E=x=>document.querySelector(x),vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
  const ui={title:vis(E('#startO')),create:vis(E('#createO')),ship:vis(E('#shipIntro176')),panel:vis(E('#panel')),dead:vis(E('#deadO')),
   loading:vis(E('#kmWellLoad297')),hud:vis(E('#hud')),fps:E('#fps')?.textContent?.trim()||'',titleText:E('#pTitle')?.textContent?.trim()||'',wellPanel:vis(E('#panel [data-w626-go]')),
+  panelStyle:E('#panel')?{display:getComputedStyle(E('#panel')).display,visibility:getComputedStyle(E('#panel')).visibility,rects:E('#panel').getClientRects().length,classes:E('#panel').className}:null,
+  loadingText:vis(E('#kmWellLoad297'))?E('#kmWellLoad297')?.innerText?.slice(0,120)||'':'',
   errors:window.__errs?.length||0,buttons:[...document.querySelectorAll('#panel button,#shipIntro176 button,#deadO button')].filter(vis).slice(0,35).map(e=>({text:e.innerText?.slice(0,80)||'',id:e.id||'',disabled:e.disabled}))};
  const state=typeof window.__ev==='function'?window.__ev(`(()=>{const p=typeof P!=='undefined'?P:null,z=typeof Z!=='undefined'?Z:null;
   const o=p?{x:p.x,z:p.z,hp:p.hp,mp:p.mp,dead:!!p.dead,kills:p.kills||0,lv:p.lv||p.level||0}:null;
-  const w=z?.wellEntry21,ex=z?.exitIt;return {mode:MODE,panel:PANEL,zone:z?{kind:z.kind,floor:z.floor||0,W:z.W,H:z.H,
+  const w=z?.wellEntry21,ex=z?.exitIt;
+  let n=null;if(MODE==='play'&&!PANEL&&p&&z&&z.kind==='town'&&!p.dead)try{n=nearestInter();}catch(_){}
+  return {mode:MODE,panel:PANEL,npcKey:typeof NPCK==='undefined'?null:NPCK,nearest:n?{kind:n.kind||null,label:String(n.label||'').slice(0,70),x:n.x,z:n.z,well:n===w}:null,
+  zone:z?{kind:z.kind,floor:z.floor||0,W:z.W,H:z.H,
    grid:z.grid&&z.W*z.H<60000?Array.from(z.grid):null,
-   well:w?{x:w.x,z:w.z,r:w.r}:null,exit:ex?{x:ex.x,z:ex.z,r:ex.r,hidden:!!ex.hidden,used:!!ex.used}:null,
+   well:w?{x:w.x,z:w.z,r:w.r,cx:typeof K21!=='undefined'?K21.cx:w.x,cz:typeof K21!=='undefined'?K21.cz:w.z-5.3}:null,exit:ex?{x:ex.x,z:ex.z,r:ex.r,hidden:!!ex.hidden,used:!!ex.used}:null,
    inter:(z.inter||[]).filter(x=>!x.used&&!x.hidden).slice(0,200).map(x=>({kind:x.kind,label:String(x.label||'').slice(0,70),x:x.x,z:x.z,r:x.r,pk:x.pk||null})),
    enemies:(z.enemies||[]).filter(x=>!x.dead).map(x=>({x:x.x,z:x.z,hp:x.hp||0})),loot:(z.pickups||[]).length}:null,p:o,
    maxHp:typeof ST!=='undefined'?ST.maxHp:null,drawCalls:typeof renderer!=='undefined'?renderer.info.render.calls:null};})()`):null;
@@ -98,10 +103,34 @@ def path_step(z,p,target,radius=0.8):
         if (a%W-x,a//W-y)==(b%W-a%W,b//W-a//W):k=b
     return k%W+.5,k//W+.5
 
+def choose_well_target(zone,p,excluded=()):
+    """Ring points at the native well-priority radius, avoiding nearby NPCs.
+
+    Pure planning (no game mutation). Native context query still decides F.
+    """
+    w=zone.get("well") or {"cx":30,"cz":26,"x":30,"z":31.3}
+    cx,cz=w.get("cx",w["x"]),w.get("cz",w["z"]-5.3)
+    candidates=[];grid=zone.get("grid") or [];W,H=zone.get("W",0),zone.get("H",0)
+    for i in range(24):
+        ang=math.tau*i/24;x,z=cx+4.75*math.sin(ang),cz+4.75*math.cos(ang)
+        if any(math.hypot(x-a,z-b)<.7 for a,b in excluded):continue
+        ix,iz=math.floor(x),math.floor(z)
+        if grid and W*H==len(grid) and not (0<=ix<W and 0<=iz<H and grid[iz*W+ix]==0):continue
+        other=[math.hypot(x-o["x"],z-o["z"]) for o in zone.get("inter",[]) if
+               o.get("x") is not None and o.get("z") is not None and math.hypot(o["x"]-w["x"],o["z"]-w["z"])>.1]
+        gap=min(other, default=9)
+        # A visible 'rope' or NPC can steal a context action; stay away from it.
+        penalty=max(0,2.4-gap)*4
+        candidates.append((math.hypot(p["x"]-x,p["z"]-z)+penalty,i,(x,z)))
+    if candidates:return min(candidates)[2]
+    return w["x"],w["z"]
+
+
 def main():
+    from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("root",type=pathlib.Path);a.add_argument("--output",type=pathlib.Path,required=True);a.add_argument("--seconds",type=int,default=600)
-    a.add_argument("--chrome",default=os.environ.get("KM_CHROMIUM"));a.add_argument("--screenshots",type=pathlib.Path)
+    a.add_argument("--chrome",default=os.environ.get("KM_CHROMIUM"));a.add_argument("--screenshots",type=pathlib.Path);a.add_argument("--skip-wait",type=float,default=20)
     args=a.parse_args(); root=args.root.resolve();assert args.chrome and pathlib.Path(args.chrome).is_file()
     assert (root/"index.html").is_file() and 60<=args.seconds<=600
     if args.screenshots:args.screenshots.mkdir(parents=True,exist_ok=True)
@@ -111,7 +140,7 @@ def main():
         threading.Thread(target=srv.serve_forever,daemon=True).start()
         url=f"http://127.0.0.1:{srv.server_port}/"
         b=pw.chromium.launch(executable_path=args.chrome,args=["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-background-networking","--disable-component-update","--proxy-server=http://127.0.0.1:9","--proxy-bypass-list=localhost;127.0.0.1"])
-        ctx=b.new_context(viewport={"width":1000,"height":600},device_scale_factor=1,service_workers="block")
+        ctx=b.new_context(viewport={"width":1000,"height":600},locale="tr-TR",device_scale_factor=1,service_workers="block")
         def route(r):
             if r.request.url.startswith(url) and r.request.method in {"GET","HEAD"}:r.continue_()
             else:blocked[0]+=1;r.abort()
@@ -143,7 +172,7 @@ def main():
             try:page.screenshot(path=str(args.screenshots/f"{len(moments):02d}-{label}.png"),timeout=5000)
             except PlaywrightTimeout:pass
         # Use true UI only; no localStorage setup, seeded RNG modification, direct engine calls, or menu injection.
-        reason="deadline";last_summary=-100;last_milestone=None;seen_ship_at=None;last_player=None;stuck=0;visited=set();tried_town=False
+        reason="deadline";last_summary=-100;last_milestone=None;seen_ship_at=None;last_player=None;stuck=0;visited=set();tried_town=False;well_target=None;failed_targets=[];last_click=0;panel_seen=None;hidden_checks=0
         try:
             page.goto(url,wait_until="domcontentloaded",timeout=60000);record("navigation-complete")
             while time.monotonic()<deadline:
@@ -153,16 +182,16 @@ def main():
                 if zone.get("kind")=="dungeon":floors.add(zone.get("floor"))
                 milestone=(bool(ui["title"]),bool(ui["create"]),bool(ui["ship"]),zone.get("kind"),zone.get("floor"),bool(ui["panel"]),bool(ui["dead"]),bool(ui["loading"]))
                 if milestone!=last_milestone or time.monotonic()-start-last_summary>=20:
-                    summary={"zone":zone.get("kind"),"floor":zone.get("floor"),"mode":st.get("mode"),"panel":st.get("panel"),"well_panel":bool(ui.get("wellPanel")),"x":p.get("x"),"z":p.get("z"),"hp":p.get("hp"),"kills":p.get("kills"),"fps_hud":ui["fps"],"draw_calls":st.get("drawCalls"),"loading":bool(ui["loading"]),"title":bool(ui["title"]),"create":bool(ui["create"]),"ship":bool(ui["ship"]),"enemy_count":len(zone.get("enemies",[])),"game_errors":ui["errors"]}
+                    summary={"zone":zone.get("kind"),"floor":zone.get("floor"),"mode":st.get("mode"),"panel":st.get("panel"),"npc_key":st.get("npcKey"),"panel_visible":bool(ui.get("panel")),"well_panel":bool(ui.get("wellPanel")),"nearest":st.get("nearest"),"loading_text":ui.get("loadingText"),"x":p.get("x"),"z":p.get("z"),"hp":p.get("hp"),"kills":p.get("kills"),"fps_hud":ui["fps"],"draw_calls":st.get("drawCalls"),"loading":bool(ui["loading"]),"title":bool(ui["title"]),"create":bool(ui["create"]),"ship":bool(ui["ship"]),"enemy_count":len(zone.get("enemies",[])),"game_errors":ui["errors"]}
                     record("checkpoint",**summary);moments.append(summary);last_summary=time.monotonic()-start
                     if milestone!=last_milestone:picture("milestone")
                     last_milestone=milestone
                 if ui["dead"]:
-                    click("#bRes","respawn in keep");continue
+                    click("#bRes","respawn in keep");well_target=None;continue
                 if ui["ship"]:
                     if seen_ship_at is None:seen_ship_at=time.monotonic()
                     # An intended skip button is allowed only after a short live preview.
-                    if time.monotonic()-seen_ship_at>20:click("#shipIntro176 .shipSkip176","skip intro using visible control")
+                    if time.monotonic()-seen_ship_at>args.skip_wait:click("#shipIntro176 .shipSkip176","skip intro using visible control")
                     page.wait_for_timeout(1000);continue
                 if ui["create"]:
                     loc=page.locator("#cName")
@@ -173,30 +202,53 @@ def main():
                     if click("#bNew","new character"):page.wait_for_timeout(400);continue
                 if ui["loading"] or st.get("mode")!="play" or not p or not zone:
                     page.wait_for_timeout(1000);continue
-                if ui["panel"]:
-                    if ui.get("wellPanel"):
-                        # Pick visible entry seal, then its visible descent button, never engine call.
-                        click('[data-w626-f="1"]',"choose floor 1")
-                        if page.locator("#panel").is_visible():
-                            for selector in ('[data-w626-go]',):
-                                if click(selector,"descend via well menu"):break
-                            else:
-                                record("well-panel-visible",buttons=ui["buttons"]);page.wait_for_timeout(1000)
-                        continue
-                    # Visible tutorial/panel close, no direct state.
-                    if click("#pClose","close panel"):continue
-                    page.wait_for_timeout(500);continue
+                if st.get("panel") or ui["panel"]:
+                    ident=(st.get("panel"),st.get("npcKey"),bool(ui["panel"]),bool(ui.get("wellPanel")))
+                    if ident!=panel_seen:
+                        record("panel-observed",panel=st.get("panel"),npc_key=st.get("npcKey"),visible=bool(ui["panel"]),well_panel=bool(ui.get("wellPanel")),title=ui.get("titleText"),style=ui.get("panelStyle"),buttons=ui["buttons"]);panel_seen=ident
+                    if st.get("npcKey")=="wp" and ui.get("wellPanel") and ui["panel"]:
+                        hidden_checks=0
+                        if click('[data-w626-f="1"]',"choose floor 1"):pass
+                        if click('[data-w626-go]',"descend via well menu"):page.wait_for_timeout(500);continue
+                        # Only a visible old/native floor control, not hidden markup.
+                        if click('#panel button[data-wp="1"]',"descend via visible native well menu"):page.wait_for_timeout(500);continue
+                        page.wait_for_timeout(1000);continue
+                    if st.get("npcKey")=="wp" and ui["panel"]:
+                        hidden_checks+=1
+                        if click('#panel button[data-wp="1"]',"descend via visible native well menu"):page.wait_for_timeout(500);continue
+                        record("well-menu-await",title=ui.get("titleText"),buttons=ui["buttons"])
+                        if hidden_checks<4:page.wait_for_timeout(1000);continue
+                    if not ui["panel"]:
+                        hidden_checks+=1
+                        if hidden_checks<2:page.wait_for_timeout(700);continue
+                    hidden_checks=0
+                    if click("#pClose","close nonwell panel"):pass
+                    else:key("Escape")
+                    if well_target is not None:failed_targets.append(well_target);well_target=None
+                    tried_town=False;page.wait_for_timeout(400);continue
+                panel_seen=None
                 x,y=p["x"],p["z"]
                 if last_player and last_player[0]==zone["kind"] and math.hypot(x-last_player[1],y-last_player[2])<.08:stuck+=1
                 else:stuck=0
                 last_player=(zone["kind"],x,y)
                 if zone["kind"]=="town":
-                    w=zone.get("well") or {"x":30,"z":26,"r":5}
-                    # Interact from natural approach when the HUD's context button is visible.
-                    if 2.2<math.hypot(x-30,y-26)<6.1 and not tried_town:
-                        key("f");tried_town=True;page.wait_for_timeout(600);continue
-                    if stuck>=4:tried_town=False;hold(["d" if stuck%2 else "a"],600)
-                    target=(30,29.5)
+                    n=st.get("nearest") or {}
+                    # Trust native, read-only target identity; never press F on a presumed radius.
+                    if n.get("well") is True:
+                        key("f");record("well-native-target",label=n.get("label"),position=[x,y]);page.wait_for_timeout(700);continue
+                    if well_target is None or stuck>=4:
+                        if well_target is not None:failed_targets.append(well_target)
+                        well_target=choose_well_target(zone,p,failed_targets[-6:])
+                        stuck=0
+                    target=well_target
+                    # Click projection via real hit surface; the native A* steers.
+                    if time.monotonic()-last_click>2:
+                        pos=page.evaluate(PROJECT,list(target))
+                        if pos["visible"] and page.evaluate("([x,y])=>!!document.elementFromPoint(x,y)?.closest('#touch')",[pos["x"],pos["y"]]):
+                            page.mouse.click(pos["x"],pos["y"]);acted("click walk-to-well ring");last_click=time.monotonic();page.wait_for_timeout(1100);continue
+                    if time.monotonic()-last_click<1.8:
+                        page.wait_for_timeout(500);continue
+                    target=path_step(zone,p,target,.8)
                 else:
                     if st.get("maxHp") and p["hp"]<.45*st["maxHp"]:key("q")
                     en=sorted(zone.get("enemies",[]),key=lambda e:math.hypot(x-e["x"],y-e["z"]))
@@ -221,7 +273,9 @@ def main():
                 if abs(dy)>.22:keys.append("s" if dy>0 else "w")
                 if keys:hold(keys,450 if math.hypot(dx,dy)<1 else 850)
                 else:
-                    if zone["kind"]=="town":tried_town=False;key("f")
+                    if zone["kind"]=="town":
+                        if well_target is not None:failed_targets.append(well_target);well_target=None
+                        page.wait_for_timeout(350)
                     else:key("f")
                     page.wait_for_timeout(400)
         except KeyboardInterrupt:

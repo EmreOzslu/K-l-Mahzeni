@@ -90,6 +90,23 @@ def patch_ids(repo, base, tip, limit=200):
 def analyze(repo, main_ref, branch_ref, locks_ref, compare_patches=False):
     out = hybrid.inspect(main_ref, branch_ref, locks_ref, cwd=repo)
     base, main, branch = (out[k] for k in ("base", "main", "branch"))
+    # Compare only changes that would actually land on main. A branch may
+    # have merged concurrent main changes; those equal paths are not part
+    # of its write scope. Read the same immutable lock snapshot, never a
+    # moving ref, and treat an ancestor path as outside a nested claim.
+    _, claims = hybrid.read_claims(out["locks_sha"], repo)
+    own_scopes = [p for code in out["branch_claims"] for p in claims[code]["paths"]]
+    def scope_covers(path, scope):
+        p, q = hybrid.key(path), hybrid.key(scope)
+        return p == q or p.startswith(q + "/")
+    outside = sorted(p for p in out["pending_paths"]
+                     if own_scopes and not any(scope_covers(p, q) for q in own_scopes))
+    out["own_scope"] = {"claims": out["branch_claims"], "paths": sorted(set(own_scopes)),
+                        "outside": outside, "status": "outside" if outside else
+                        "covered" if own_scopes else "unclaimed"}
+    if outside:
+        out["flags"].append("own_claim_scope_violation")
+        out["status"] = "review_required"
     detailed = []
     for path in out["overlap_paths"]:
         if path in GENERATED or not path.endswith((".js",".mjs",".cjs",".py",".css",".html",".json")):

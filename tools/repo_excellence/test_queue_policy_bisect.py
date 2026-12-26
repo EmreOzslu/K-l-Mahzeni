@@ -100,6 +100,20 @@ class Repo(unittest.TestCase):
         c.git(self.repo,"merge","--no-ff","-m","Merge candidate","dot/a")
         c.git(self.repo,"push","origin","main")
         self.assertEqual(q.record_merged(state,self.repo,"main","dot/a",True)["state"],"merged")
+    def test_queue_ready_with_preserved_claim_and_stale_rejection(self):
+        c.git(self.repo,"branch","locks")
+        self.branch("dot/owned");self.write("owned.js","x");head=self.commit("Claimed candidate");self.checkout("main")
+        state={"version":1,"entries":[]};q.add(state,self.repo,"dot/owned")
+        def prepare(repo,main,ref,locks,verify,remote):
+            return {"plan":{"main":c.sha(repo,main),"branch":head,"locks_sha":c.sha(repo,locks)},
+                    "passed":True,"candidate_tree":c.git(repo,"rev-parse",ref+"^{tree}").stdout.decode().strip(),
+                    "candidate_sha":head,"remote_verified":True,"release_ready":False,"claim_preserved_ready":True}
+        q.verify(state,self.repo,"main","locks",True,prepare=prepare)
+        with patch.object(q.mc,"remote_ref",side_effect=lambda repo,ref:c.sha(repo,"locks" if ref=="refs/heads/ops/ajan-kilitleri" else ref)):
+            result=q.readiness(state,self.repo,"main","locks",True)
+            self.assertTrue(result["ready"]);self.assertTrue(result["claim_preserved"])
+            c.git(self.repo,"checkout","-q","locks");self.write("claims.json","changed");self.commit("Competing claim update");self.checkout("main")
+            self.assertEqual(q.readiness(state,self.repo,"main","locks",True)["reason"],"lease_changed")
     def test_parallel_queue_writers_no_lost_entry(self):
         location=Path(self.temp.name)/"queue.json"
         c.git(self.repo,"branch","dot/a");c.git(self.repo,"branch","dot/b")
