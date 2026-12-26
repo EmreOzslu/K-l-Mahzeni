@@ -106,8 +106,13 @@ const MOB1147=(()=>{
    if(agir||pat)O.kop=1;if(over>1.1||i.big&&over>.7)O.tam=1;if(!agir&&T.cins==='et'&&Math.random()<(l>1?.4:.15))O.tek=1;
    const g=SET.gore437,a=e.at836;SET.gore437=false;e.at836=1;try{return _k.call(this,e,Object.assign({},i,{over:Math.min(.3,over),crit:false,big:false,part393:null,el:pat?'phys':i.el}));}finally{SET.gore437=g;e.at836=a;}};}
  function kur(){if(S.kur)return;S.kur=1;try{YONTU760.kur();}catch(x){}
+  /* Donukken animRig çağrılmaz, duruş sıfırlanmaz; eğim ekleyen sarmalar birikip gövdeyi döndürüyordu: donduğu andaki duruş tutulur. */
+  const DONUK=new Map();function donuk(){if(!on()){DONUK.clear();return;}
+   for(const e of Z.enemies){if(e.dead||!e.ail||!(e.ail.frozen>0)||DONUK.has(e)||!e.rig)continue;const r=e.rig,K=new Set([r.chest,r.head,r.body,r.hips,r.armL,r.armR,r.elbL,r.elbR,r.legL,r.legR]);if(r.B760)for(const n in r.B760.N)K.add(r.B760.N[n]);K.delete(r.root);K.delete(r.yaw);
+    DONUK.set(e,[...K].filter(o=>o&&o.isObject3D).map(o=>[o,o.quaternion.clone()]));}
+   for(const [e,L] of DONUK){if(e.dead||!(e.ail.frozen>0)||!Z.enemies.includes(e)){DONUK.delete(e);continue;}for(const q of L)q[0].quaternion.copy(q[1]);}}
   const _a=animRig;animRig=function(r,dt,s){const H=r&&r.h1147;if(!H)return _a.apply(this,arguments);geri(r);const y=_a.apply(this,arguments);if(on()&&r.B760&&r.T760)try{H.dt=dt||0;sonra(r,s);if(r.s1149)savrul1149(r,H.dt,kay);}catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('mob1147',x);}}return y;};
-  /* 07 ve 35 ölüyü updateEnemies içinde devirir: bizim duruş ondan sonra yazılır */const _u=updateEnemies;updateEnemies=function(dt){const y=_u.apply(this,arguments);oluler(dt);return y;};}
+  /* 07 ve 35 ölüyü updateEnemies içinde devirir: bizim duruş ondan sonra yazılır */const _u=updateEnemies;updateEnemies=function(dt){const y=_u.apply(this,arguments);oluler(dt);donuk();return y;};}
  const oluler=dt=>{if(!(dt>0)||!Z||!Z.enemies||!on())return;for(const e of Z.enemies){if(!e.dead)continue;const r=e.rig;if(!r||!r.h1147||r.e1147!==e||!r.y760)continue;try{olum(e,dt);}catch(x){r.h1147.ol={bos:1};if(!S.err){S.err=String(x&&x.stack||x);console.warn('mob1147 ölüm',x);}}}};
  if(AK)XTICK.push(dt=>{kur();if(!Z||!Z.enemies||!on())return;
   for(const e of Z.enemies){const r=e.rig;if(!r||!r.y760||!r.B760||r.T760.D)continue;if(r.e1147!==e||!r.h1147){if(e.ally||e.dummy||e.pvp!=null)continue;r.e1147=e;const k=(S.no=(S.no||0)+1);r.h1147={m:new Map(),L:[],sira:k%3,kay:k%5,bek:2+k%7,say:0,tk:null,dt:0,no:-1,act:null,c:null,uy:e.aggro?1:0,ol:null};const T=takim(e.t)||takim(r.p760);if(T)KOP1147.hazir(r,T.cins==='patlak'?'et':T.cins);}}});
