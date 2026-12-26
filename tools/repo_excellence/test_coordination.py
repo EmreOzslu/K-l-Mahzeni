@@ -75,6 +75,36 @@ class CoordinationTests(unittest.TestCase):
         x=c.analyze(self.r,"main","candidate","locks")
         self.assertFalse(x["merge_tree"]["clean"])
         self.assertTrue(x["overlap_detail"][0]["line_overlap"])
+    def own_claims(self,*paths):
+        self.g("switch","-q","locks")
+        d=json.loads((self.r/"claims.json").read_text())
+        for i,p in enumerate(paths):
+            d["claims"]["OWN"+str(i)]={"branch":"candidate","paths":[p],"agent":"codex"}
+        self.write("claims.json",json.dumps(d));self.commit("own claims")
+        self.g("switch","-q","main")
+    def test_own_claim_scope_violation(self):
+        self.branch("candidate",{"tools/ok.py":"ok","tools/unclaimed.py":"outside","index.html":"generated"})
+        self.own_claims("tools/ok.py")
+        x=c.analyze(self.r,"main","candidate","locks")
+        self.assertIn("own_claim_scope_violation",x["flags"])
+        self.assertEqual(x["own_scope"]["outside"],["tools/unclaimed.py"])
+    def test_union_claims_allow_nested_but_not_parent(self):
+        self.branch("candidate",{"tools/a/ok.py":"ok","docs/readme.md":"ok"})
+        self.own_claims("tools/a","docs/readme.md")
+        x=c.analyze(self.r,"main","candidate","locks")
+        self.assertEqual(x["own_scope"]["status"],"covered")
+        self.assertEqual(x["own_scope"]["outside"],[])
+    def test_own_claim_does_not_authorize_ancestor(self):
+        self.branch("candidate",{"tools":"file"})
+        self.own_claims("tools/a.py")
+        self.assertEqual(c.analyze(self.r,"main","candidate","locks")["own_scope"]["outside"],["tools"])
+    def test_equal_main_change_not_claim_violation(self):
+        self.branch("candidate",{"tools/ok.py":"ok","docs/main.md":"same"})
+        self.write("docs/main.md","same");self.commit("main concurrent")
+        self.own_claims("tools")
+        x=c.analyze(self.r,"main","candidate","locks")
+        self.assertIn("docs/main.md",x["equivalent_paths"])
+        self.assertEqual(x["own_scope"]["status"],"covered")
     def test_lease_changed_lock(self):
         self.branch("candidate",{"note.txt":"some"})
         x=c.analyze(self.r,"main","candidate","locks")

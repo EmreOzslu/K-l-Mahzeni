@@ -89,6 +89,7 @@ def verify(state,repo,main_ref,locks_ref,remote=False,prepare=mc.prepare):
     row["evidence"]={"main":plan["main"],"branch":plan["branch"],"locks_sha":plan["locks_sha"],
                      "candidate_tree":result.get("candidate_tree"),"candidate_sha":result.get("candidate_sha"),
                      "remote_verified":bool(result.get("remote_verified")),"release_ready":bool(result.get("release_ready")),
+                     "claim_preserved_ready":bool(result.get("claim_preserved_ready")),
                      "blockers":result.get("blockers",[]),"checks":result.get("checks",[])}
     return row
 
@@ -101,14 +102,14 @@ def readiness(state,repo,main_ref,locks_ref,remote=False):
     if not c.lease(repo,e,main_ref,row["ref"],locks_ref):
         row.update(state="stale",evidence=None)
         return {"ready":False,"reason":"lease_changed"}
-    if not remote or not e["remote_verified"] or not e["release_ready"]:
+    if not remote or not e["remote_verified"] or not (e["release_ready"] or e.get("claim_preserved_ready",False)):
         return {"ready":False,"reason":"remote_or_claim_unverified"}
     rb=row["ref"].removeprefix("refs/remotes/origin/").removeprefix("origin/").removeprefix("refs/heads/")
     for remote_ref,expected in (("refs/heads/main",e["main"]),("refs/heads/"+rb,e["branch"]),("refs/heads/ops/ajan-kilitleri",e["locks_sha"])):
         if mc.remote_ref(repo,remote_ref)!=expected:
             row.update(state="stale",evidence=None)
             return {"ready":False,"reason":"remote_lease_changed"}
-    return {"ready":True,"ref":row["ref"],"head":e["branch"],"main":e["main"],"candidate_tree":e["candidate_tree"]}
+    return {"ready":True,"ref":row["ref"],"head":e["branch"],"main":e["main"],"candidate_tree":e["candidate_tree"],"claim_preserved":bool(e.get("claim_preserved_ready",False))}
 
 
 def record_merged(state,repo,main_ref,ref,remote=False):

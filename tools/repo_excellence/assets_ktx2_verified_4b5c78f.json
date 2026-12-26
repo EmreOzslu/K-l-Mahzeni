@@ -1,0 +1,486 @@
+{
+  "all_comparisons": {
+    "pbr_views": 8,
+    "plane_views": 240,
+    "vendor_gltf_fallback_cases": 3
+  },
+  "decisions": [
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "alpha-etc1s-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "alpha-etc1s-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "alpha-etc1s-mips-upper",
+      "offline_reject_reasons": [
+        "orientation control, not standalone WebP replacement",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "alpha-uastc-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "alpha-uastc-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "floor-etc1s-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "floor-etc1s-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "floor-etc1s-mips-upper",
+      "offline_reject_reasons": [
+        "orientation control, not standalone WebP replacement",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "floor-uastc-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "floor-uastc-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "leather-etc1s-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "leather-etc1s-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "leather-uastc-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "leather-uastc-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "normal-etc1s-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "normal-etc1s-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "normal-uastc-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "normal-uastc-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "npot-bolt-etc1s-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "npot-bolt-etc1s-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 GL error",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "npot-bolt-etc1s-mips-upper",
+      "offline_reject_reasons": [
+        "orientation control, not standalone WebP replacement",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "npot-bolt-uastc-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "npot-bolt-uastc-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 GL error",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "rough-etc1s-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "rough-etc1s-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "rough-uastc-base-lower",
+      "offline_reject_reasons": [
+        "base-only cannot retain existing GPU mip chain",
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    },
+    {
+      "eligible_for_runtime_replacement": false,
+      "label": "rough-uastc-mips-lower",
+      "offline_reject_reasons": [
+        "no gzip transfer gain",
+        "native-webgl2 lossy pixel difference",
+        "forced-rgba-webgl2 lossy pixel difference",
+        "native-webgl1 lossy pixel difference"
+      ],
+      "physical_device_and_gameplay_not_verified": true
+    }
+  ],
+  "issues": [
+    {
+      "check": "candidate GL errors",
+      "count": 2,
+      "profile": "native-webgl1"
+    }
+  ],
+  "official_validated": 27,
+  "profile_summary": {
+    "forced-rgba-webgl2": {
+      "actual_detected_support": {
+        "astcSupported": true,
+        "bptcSupported": true,
+        "dxtSupported": true,
+        "etc1Supported": false,
+        "etc2Supported": true,
+        "pvrtcSupported": false
+      },
+      "candidate_gl_errors": 0,
+      "console_errors": 0,
+      "encoding_mip_class_mismatch": [],
+      "expected": 27,
+      "failed": [],
+      "fallback_pass": true,
+      "formats": {
+        "RGBAFormat": 27
+      },
+      "measured": 27,
+      "pbr_views": 4,
+      "plane_views": 98,
+      "source_gl_errors": 0,
+      "transcode_config": {
+        "astcSupported": false,
+        "bptcSupported": false,
+        "dxtSupported": false,
+        "etc1Supported": false,
+        "etc2Supported": false,
+        "pvrtcSupported": false
+      }
+    },
+    "native-webgl1": {
+      "actual_detected_support": {
+        "astcSupported": true,
+        "bptcSupported": true,
+        "dxtSupported": true,
+        "etc1Supported": true,
+        "etc2Supported": true,
+        "pvrtcSupported": false
+      },
+      "candidate_gl_errors": 2,
+      "console_errors": 0,
+      "encoding_mip_class_mismatch": [],
+      "expected": 12,
+      "failed": [],
+      "fallback_pass": true,
+      "formats": {
+        "RGBA_ASTC_4x4_Format": 6,
+        "RGBA_BPTC_Format": 6
+      },
+      "measured": 12,
+      "pbr_views": 0,
+      "plane_views": 44,
+      "source_gl_errors": 0,
+      "transcode_config": {
+        "astcSupported": true,
+        "bptcSupported": true,
+        "dxtSupported": true,
+        "etc1Supported": true,
+        "etc2Supported": true,
+        "pvrtcSupported": false
+      }
+    },
+    "native-webgl2": {
+      "actual_detected_support": {
+        "astcSupported": true,
+        "bptcSupported": true,
+        "dxtSupported": true,
+        "etc1Supported": false,
+        "etc2Supported": true,
+        "pvrtcSupported": false
+      },
+      "candidate_gl_errors": 0,
+      "console_errors": 0,
+      "encoding_mip_class_mismatch": [],
+      "expected": 27,
+      "failed": [],
+      "fallback_pass": true,
+      "formats": {
+        "RGBA_ASTC_4x4_Format": 12,
+        "RGBA_BPTC_Format": 15
+      },
+      "measured": 27,
+      "pbr_views": 4,
+      "plane_views": 98,
+      "source_gl_errors": 0,
+      "transcode_config": {
+        "astcSupported": true,
+        "bptcSupported": true,
+        "dxtSupported": true,
+        "etc1Supported": false,
+        "etc2Supported": true,
+        "pvrtcSupported": false
+      }
+    }
+  },
+  "release": "4b5c78fe9ffe306b6a71cd92373797b991c50f56",
+  "runtime_adoptions": 0,
+  "schema": 1,
+  "scope": "No physical GPU memory/FPS or production integration. Transfer buffer bytes and original RGBA estimate are not GPU allocation.",
+  "sizes": [
+    {
+      "candidate_bytes": 550186,
+      "candidate_gzip9": 549487,
+      "codec": "etc1s",
+      "gzip_change_percent": 16.48,
+      "mips": false,
+      "raw_change_percent": 16.69,
+      "source_bytes": 471482,
+      "source_gzip9": 471750
+    },
+    {
+      "candidate_bytes": 728282,
+      "candidate_gzip9": 725508,
+      "codec": "etc1s",
+      "gzip_change_percent": 53.79,
+      "mips": true,
+      "raw_change_percent": 54.47,
+      "source_bytes": 471482,
+      "source_gzip9": 471750,
+      "transfer_mip_buffers": {
+        "forced-rgba-webgl2": {
+          "original_rgba_chain_estimate_bytes": 15116956,
+          "transcoded_bytes": 15116956
+        },
+        "native-webgl1": {
+          "original_rgba_chain_estimate_bytes": 15116956,
+          "transcoded_bytes": 3779424
+        },
+        "native-webgl2": {
+          "original_rgba_chain_estimate_bytes": 15116956,
+          "transcoded_bytes": 3779424
+        }
+      }
+    },
+    {
+      "candidate_bytes": 2247358,
+      "candidate_gzip9": 2247599,
+      "codec": "uastc",
+      "gzip_change_percent": 376.44,
+      "mips": false,
+      "raw_change_percent": 376.66,
+      "source_bytes": 471482,
+      "source_gzip9": 471750
+    },
+    {
+      "candidate_bytes": 3068924,
+      "candidate_gzip9": 3068018,
+      "codec": "uastc",
+      "gzip_change_percent": 550.35,
+      "mips": true,
+      "raw_change_percent": 550.91,
+      "source_bytes": 471482,
+      "source_gzip9": 471750,
+      "transfer_mip_buffers": {
+        "forced-rgba-webgl2": {
+          "original_rgba_chain_estimate_bytes": 15116956,
+          "transcoded_bytes": 15116956
+        },
+        "native-webgl1": {
+          "original_rgba_chain_estimate_bytes": 15116956,
+          "transcoded_bytes": 3779424
+        },
+        "native-webgl2": {
+          "original_rgba_chain_estimate_bytes": 15116956,
+          "transcoded_bytes": 3779424
+        }
+      }
+    }
+  ],
+  "source_textures": 6
+}

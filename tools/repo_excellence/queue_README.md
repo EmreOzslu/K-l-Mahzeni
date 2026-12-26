@@ -18,10 +18,14 @@ python3 tools/repo_excellence/serial_queue.py --queue "$Q" --check-remote ready
 FIFO; süreçler dosya kilidi ve atomik JSON replacement ile kayıt kaybetmez.
 Bir adayın head/main/lock SHA'sı değişirse ilk aday yeniden doğrulanana kadar
 sonrakine geçilmez. `refresh BASVURU` eski kanıtı iptal eder; `withdraw BASVURU`
-yalnız kuyruk kaydını geri çeker. Başarılı test de yayın izni değildir:
-aktif claim varlığı veya uzak ref'in doğrulanamaması release-ready olmasını
-engeller. Claim sahibinin işi bitirdiğini doğrulayıp mevcut atomik kilit aracıyla
-kendi claim'ini kaldırması ve yeniden test etmesi gerekir.
+yalnız kuyruk kaydını geri çeker. Başarılı test de yayın izni değildir.
+P5 ile kendi etkin claim'i altında kalan tüm **main'e girecek kaynak farkları**
+doğrulanmış ve main/head/locks uzak SHA'ları değişmemişse ayrı
+claim_preserved_ready koşulu sağlanabilir. Claim dışı veya başka claim ile
+çakışan yol durdurur. Kilidi erken bırakma: yayıncı merge sonrası exact
+tree/ancestry kanıtını alır, ardından yalnız kendi claim'ini atomik olarak bırakır.
+Hiçbir claim olmayan eski adaylarda eski release_ready davranışı sürer;
+GitHub sunucu yetkisi ve yayın onayı bu araç tarafından verilmez.
 
 Yayıncı GitHub'da doğrulanmış adayı birleştirdikten sonra main'i fetch eder:
 ```sh
@@ -57,3 +61,5 @@ ağacı değişmez. Sonuç yalnız belirlenen profilde ilk bozulan commit'tir.
 Kanıt: sekiz gerçek Git fixture testi (iki yazıcılı kuyruk, gerçek yerel bare
 remote, SHA ve tree/ancestry, eski aday, explicit revert, revert-of-revert,
 mesaj standardı, ilk kırmızı commit). Önceki paket testleri korunur.
+
+P5 local candidate check komutları taze HOME ve allowlist ortam kullanır; caller token, GIT_CONFIG_COUNT, PYTHONPATH geçirilmiyor. Bu bir filesystem/network sandbox değil.

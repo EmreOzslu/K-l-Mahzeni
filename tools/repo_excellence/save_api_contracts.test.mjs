@@ -13,7 +13,7 @@ import {score1055} from '../../ops/cloudflare/account/weekly1055.mjs';
 const deps=process.env.KM_SCHEMA_DEPS;
 assert(deps&&isAbsolute(deps),'KM_SCHEMA_DEPS must point to isolated pinned Ajv installation');
 const require=createRequire(join(deps,'package.json'));
-assert.equal(require('ajv/package.json').version,'8.17.1');
+assert.equal(require('ajv/package.json').version,'8.18.0');
 const Ajv=require('ajv');
 const schema=JSON.parse(readFileSync(new URL('./save_api_contracts.schema.json',import.meta.url),'utf8'));
 const ajv=new Ajv({strict:true,allErrors:true,validateSchema:true});
