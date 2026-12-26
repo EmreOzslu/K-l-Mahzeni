@@ -60,6 +60,7 @@ const suites = [
   game + 'pol49_shader_scan.cjs',
   game + 'pol49_enemy.cjs',
   game + 'fps_light_color0230.cjs',
+  game + 'fps_bolt_geometry0300.cjs',
   game + 'pol49_affixperf.cjs',
   game + 'v10_c1_device_report.cjs',
   game + 'v10_projectile1053.cjs',
