@@ -59,7 +59,7 @@ window.MOTOR=(T,sc)=>{
    const pl=V(sg[k]*(.55+.5*yk+(s['e'+k]||0)),-1+1.0*yk,-.45+.75*yk).applyQuaternion(qc);
    for(let it=0;it<5;it++){
     // el yönü: ön kol doğrultusu; sap parmaklara dik olsun diye bilek en çok 42° eğilir
-    let h=fd.clone();if(!serbest){const c=Math.max(-1,Math.min(1,fd.dot(bl))),th=Math.acos(c)/D,w=Math.max(-32,Math.min(42,90-th));const ax=V().crossVectors(bl,fd);if(ax.lengthSq()>1e-5)h.applyAxisAngle(ax.normalize(),w*D);
+    let h=fd.clone();if(!serbest){const c=Math.max(-1,Math.min(1,fd.dot(bl))),th=Math.acos(c)/D,w=Math.max(s.tut?-50:-32,Math.min(s.tut?54:42,90-th));const ax=V().crossVectors(bl,fd);if(ax.lengthSq()>1e-5)h.applyAxisAngle(ax.normalize(),w*D);
      let ap=bl.clone().addScaledVector(h,-bl.dot(h));if(ap.lengthSq()<1e-4)ap=V(0,1,0);ap.normalize();hq=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b);}
     else{let ap=serbest.clone().addScaledVector(h,-serbest.dot(h)).normalize();/* avuç itişi: bilek geriye kırılır, avuç hedefe bakar */const yb=s['y'+k]||0;if(yb){const n0=EL[k].n.clone().applyQuaternion(Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b));h.multiplyScalar(Math.cos(yb*D)).addScaledVector(n0,-Math.sin(yb*D)).normalize();}hq=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b);}
     if(s.iz)hq=s.iz[k+'q'].clone();
@@ -76,7 +76,9 @@ window.MOTOR=(T,sc)=>{
   // iki el de yetişsin: kavrama noktası omuzlara çekilir
   const iki=s.t2;const ar=s.ar;for(let i=0;i<6;i++){for(const k of iki>.5?['A','B']:['A']){const e=sf[k],sh=R['upperarm'+e].p.clone().sub(R.spine_03.p).applyQuaternion(qc).add(pos.spine_03),h=k==='A'?g:g.clone().addScaledVector(b,-ar),d=h.clone().sub(sh),L=(LU[k]+LF[k])*1.0+.075,l=d.length();if(l>L)g.addScaledVector(d.normalize(),-(l-L));}}
   const yer=(b,gy)=>{const U=s.uc||1,R0=s.ur||.03,en=(R0-gy)/U;if(b.y<en){const h=Math.hypot(b.x,b.z)||1e-6,c=Math.sqrt(Math.max(0,1-en*en));b.x*=c/h;b.z*=c/h;b.y=en;}};yer(b,g.y);
-  const acik=s.acik?kur(s.va,s.ve):null;let a=kol('A',g,b,acik);const kay=a.eksik>0?a.wr.clone().add(EL.A.o.clone().applyQuaternion(a.hq)).sub(g):V();g.add(kay);
+  const acik=s.acik?kur(s.va,s.ve):null;let a=kol('A',g,b,acik);
+  /* tut: namlu avuçtaki sap ekseninden en çok s.tut derece ayrılır; açı farkını bilek alır, kılıç yumruğun içinde dönmez */
+  const sik=(b,k,hq)=>{const x=EL[k].a.clone().applyQuaternion(hq),t=x.angleTo(b),m=s.tut*D;if(t>m){const n=V().crossVectors(x,b);if(n.lengthSq()>1e-8)b.copy(x.applyAxisAngle(n.normalize(),m));}};if(s.tut&&!acik)sik(b,'A',a.hq);const kay=a.eksik>0?a.wr.clone().add(EL.A.o.clone().applyQuaternion(a.hq)).sub(g):V();g.add(kay);
   const oh=kur(s.oa,s.oe).multiplyScalar(s.or).add(C);let g2;
   if(iki>.5){g2=g.clone().addScaledVector(b,-ar);kol('B',g2,b);}else if(s.cift){kol('B',oh,kur(s.b2a,s.b2e));}else{const du=kur(s.ua,s.ue);kol('B',oh,null,du);}
   // yerele çevir
@@ -86,7 +88,7 @@ window.MOTOR=(T,sc)=>{
   // silah çerçevesi: z = ağız yönü, x = keskin kenar yönü (parmak boğumları)
   const kn=EL.A.f.clone().applyQuaternion(W.hand_l),kx=kn.addScaledVector(b,-kn.dot(b)).normalize(),sm=new T.Matrix4().makeBasis(kx,V().crossVectors(b,kx),b);sm.setPosition(g);
   if(s.kure){/* küre ve kitap öbür avucun üstünde süzülür: fu avuçtan yükseklik, fy ek yükseklik, fs kendi ekseninde dönüş */const bq=W.hand_r,n=EL.B.n.clone().applyQuaternion(bq),up=V(0,1,0).lerp(n,s.kure).normalize(),z=EL.B.f.clone().applyQuaternion(bq);z.addScaledVector(up,-z.dot(up)).normalize().applyAxisAngle(up,(s.fs||0)*D);sm.makeBasis(V().crossVectors(up,z),up,z);sm.setPosition(pos.hand_r.clone().add(EL.B.o.clone().applyQuaternion(bq)).addScaledVector(n,s.fu).add(V(0,s.fy,0)).addScaledVector(z,-(s.mz||0)));}
-  let sm2=null;if(s.cift){const b2=kur(s.b2a,s.b2e),h=pos.hand_r.clone().add(EL.B.o.clone().applyQuaternion(W.hand_r));yer(b2,h.y);const k2=EL.B.f.clone().applyQuaternion(W.hand_r),x2=k2.addScaledVector(b2,-k2.dot(b2)).normalize();sm2=new T.Matrix4().makeBasis(x2,V().crossVectors(b2,x2),b2);sm2.setPosition(h);}
+  let sm2=null;if(s.cift){const b2=kur(s.b2a,s.b2e);if(s.tut)sik(b2,'B',kol.son.hq);const h=pos.hand_r.clone().add(EL.B.o.clone().applyQuaternion(W.hand_r));yer(b2,h.y);const k2=EL.B.f.clone().applyQuaternion(W.hand_r),x2=k2.addScaledVector(b2,-k2.dot(b2)).normalize();sm2=new T.Matrix4().makeBasis(x2,V().crossVectors(b2,x2),b2);sm2.setPosition(h);}
   return{bos:Math.max(0,kol.son.eksik),hA:[a.hq,a.px],hB:[kol.son.hq,kol.son.px],q,p:pl0,sm,sm2,wr:W.lowerarm_r,wp:pos.lowerarm_r,wh:pos.hand_r,wq:W.hand_r,wd:W,pos};
  }
  // tek düze kübik (PCHIP)
@@ -105,7 +107,7 @@ window.MOTOR=(T,sc)=>{
    if(k.gizle)s.gizle=t>k.gizle[0]&&t<k.gizle[1];const nf=Math.sin(t*2.1);s.cl+=nf*.5;s.py+=nf*.0025;return s;};
   // bilek ve dirsek izleri: ham çözümü 120 Hz'de topla, zamanda yumuşat (ani dönüş kalmasın)
   const HZ=120,N=Math.ceil((k.sn+.3)*HZ),H=[];for(let i=0;i<=N;i++){const z=coz(ham(i/HZ));H.push({Aq:z.hA[0].clone(),Ap:z.hA[1].clone(),Bq:z.hB[0].clone(),Bp:z.hB[1].clone()});if(i)for(const c of['Aq','Bq'])if(H[i][c].dot(H[i-1][c])<0){const q=H[i][c];q.set(-q.x,-q.y,-q.z,-q.w);}}
-  const SG=.034*HZ,RW=Math.ceil(SG*3),IZ=H.map((_,i)=>{const o={};for(const c of['Aq','Bq','Ap','Bp']){const v=[0,0,0,0];for(let d=-RW;d<=RW;d++){const h=H[Math.max(0,Math.min(N,i+d))][c],w=Math.exp(-d*d/(2*SG*SG));v[0]+=h.x*w;v[1]+=h.y*w;v[2]+=h.z*w;if(c[1]==='q')v[3]+=h.w*w;}o[c]=c[1]==='q'?new T.Quaternion(...v).normalize():V(v[0],v[1],v[2]).normalize();}return o;});
+  const SG=(taban.tut?.034:.034)*HZ,RW=Math.ceil(SG*3),IZ=H.map((_,i)=>{const o={};for(const c of['Aq','Bq','Ap','Bp']){const v=[0,0,0,0];for(let d=-RW;d<=RW;d++){const h=H[Math.max(0,Math.min(N,i+d))][c],w=Math.exp(-d*d/(2*SG*SG));v[0]+=h.x*w;v[1]+=h.y*w;v[2]+=h.z*w;if(c[1]==='q')v[3]+=h.w*w;}o[c]=c[1]==='q'?new T.Quaternion(...v).normalize():V(v[0],v[1],v[2]).normalize();}return o;});
   return t=>{const s=ham(t),x=Math.max(0,Math.min(N-1e-3,t*HZ)),i=x|0,f=x-i,a=IZ[i],b=IZ[i+1];s.iz={Aq:a.Aq.clone().slerp(b.Aq,f),Bq:a.Bq.clone().slerp(b.Bq,f),Ap:a.Ap.clone().lerp(b.Ap,f).normalize(),Bp:a.Bp.clone().lerp(b.Bp,f).normalize()};return s;};}
  return{coz,klip,R,ord,AY};
 };

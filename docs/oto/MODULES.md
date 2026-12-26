@@ -443,7 +443,7 @@
 | `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 10 |
 | `x/256_esnek_darbe.js` | 256 · Sadece animasyon: kesintisiz tempo ve eklemlere yayılan ağırlık. | 2 |
 | `x/257_dusman_darbe_tepkisi.js` | 257 · Ağır darbe omuz/başta devam eder; hafif darbe kısa geri sekme. | 2 |
-| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 12 |
+| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 13 |
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |
 | `x/260_efor_sesi.js` | 260 · Özgün, kısa itiş nefesleri. Karakter gövdesine uygun ses; | 3 |
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 7 |
@@ -1052,5 +1052,5 @@
 | `x/1147c_oynat.js` | 1147c · Mob hareketleri: her türün kendi saldırı takımı, özel hareketi, bekleme tiki ve ölümü var (Emre, 26 Ara: "bütün mobların kendine özgü animasyonları olsun"). | 20 |
 | `x/1148_cadi_buyu.js` | 1148 · Fırtına Cadısı'nın tam vücut büyü ve silah hareketleri (Emre, 26 Ara: "her biri epic, çok güçlü hissettirsin"). | 2 |
 | `x/1149_darbe_izi.js` | 1149 · Darbe gövdeye işler (Emre, 26 Ara: "kılıç vücudunda izler bırakmalı, büyü vücuduna etki etmeli, parçalar uçmalı, kopmalı"). | 19 |
-| `x/1150_dovus_sahnesi.js` | 1150 · Dövüş sahnesi (Emre, 26 Ara: "animasyonların kendini göstermesi lazım, daha belirgin, ne olduğu belli olsun"). | 12 |
+| `x/1150_dovus_sahnesi.js` | 1150 · Dövüş sahnesi (Emre, 26 Ara: "animasyonların kendini göstermesi lazım, daha belirgin, ne olduğu belli olsun"). | 13 |
 | `x/1151_vurus_sesi.js` | 1151 · Gerçekçi vuruş sesleri (Emre, 26 Ara 2026: "aşırı değiştirme, ekleme yap, güçlü olsun, oyuncak olmasın; yeni kesme biçme çarpma sesleri, baya gerçekçi"). | 6 |
