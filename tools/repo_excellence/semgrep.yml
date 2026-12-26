@@ -1,0 +1,15 @@
+# Narrow local rules. No remote rule download; test against real findings before broadening.
+rules:
+  - id: ash-no-dynamic-command
+    languages: [javascript, typescript]
+    message: Review execution of dynamically assembled child-process commands.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec($COMMAND + $DATA, ...)
+          - pattern: child_process.execSync($COMMAND + $DATA, ...)
+  - id: ash-no-wildcard-postmessage
+    languages: [javascript, typescript]
+    message: Check message target origin; a wildcard may expose sensitive data.
+    severity: WARNING
+    pattern: $TARGET.postMessage($DATA, "*")

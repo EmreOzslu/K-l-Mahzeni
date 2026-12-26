@@ -1,0 +1,1 @@
+{"name":"ashbelow-source-audit","version":"1.0.0","private":true,"description":"Offline AST audit parser only (not game runtime dependency)","dependencies":{"acorn":"8.15.0"}}

@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ashbelow-ci-fixtures
+        name: Repo Excellence CI fixtures
+        entry: python3 tools/repo_excellence/test_ci_lane.py
+        language: system
+        pass_filenames: false
+        files: '^tools/repo_excellence/(ci_lane|test_ci_lane)\.py$'
+      - id: ashbelow-generated-check
+        name: Build source and generated output parity
+        entry: python3 tools/build.py --verify --check
+        language: system
+        pass_filenames: false
+        files: '^(src/|vendor/|assets/|tools/build\.py$|index\.html$)'

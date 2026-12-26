@@ -1,5 +1,6 @@
 """Ajan kilitlerini geçici, yerel Git deposunda doğrula (ağ ve hesap gerekmez)."""
 import concurrent.futures
+import json
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -78,6 +79,18 @@ class AgentLockTest(unittest.TestCase):
         self.assertIn("extra.txt", self.agent("opus", "kontrol", "V7-07").stderr)
         self.assertEqual(self.agent("opus", "birak", "V7-07").returncode, 0)
         self.assertEqual(self.claim("gemini", "NEXT", "src").returncode, 0)
+
+    def test_heartbeat_only_owner_and_no_automatic_release(self):
+        self.assertEqual(self.claim("codex", "PULSE", "src").returncode, 0)
+        old = json.loads(self.git(self.remote, "show", "ops/ajan-kilitleri:claims.json"))["claims"]["PULSE"]
+        self.assertIn("expires_at", old)
+        self.assertNotEqual(self.agent("opus", "nabiz", "PULSE").returncode, 0)
+        self.assertEqual(self.agent("codex", "nabiz", "PULSE", "--sure", "600").returncode, 0)
+        new = json.loads(self.git(self.remote, "show", "ops/ajan-kilitleri:claims.json"))["claims"]["PULSE"]
+        self.assertEqual(old["id"], new["id"])
+        self.assertNotEqual(old["expires_at"], new["expires_at"])
+        self.assertNotEqual(self.agent("codex", "nabiz", "PULSE", "--sure", "1").returncode, 0)
+        self.assertNotEqual(self.claim("opus", "PULSE2", "src").returncode, 0)
 
     def test_invalid_scope_dirty_main_and_offline_fail_closed(self):
         self.assertNotEqual(self.claim("opus", "A", "../outside").returncode, 0)

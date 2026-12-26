@@ -94,7 +94,7 @@ function openStats(){const T=P.tel||{},S=P.stt||{};const rows=Object.entries(T.d
  modal(`<div class="rcw xst"><small>İSTATİSTİK</small><h3>${esc(P.name||'')}</h3><div class="sg">${cell(fmtN(P.kills||S.kills||T.kills||0),'öldürme')+cell(fmtN(S.elites||0),'elit')+cell(fmtN(S.bosses||0),'patron')+cell(T.dn||0,'ölüm')+cell(fmtN(Math.round(T.maxHit||0)),'en büyük vuruş')+cell(fmtN(S.floors||0),'inilen kat')+cell(fmtN(S.chests||0),'sandık')+cell(Math.round((T.play||0)/60)+' dk','oyun süresi (yeni)')}</div>
  <h4>En çok öldüğün yerler</h4>${rows.length?rows.map(([k,v])=>`<p>${esc(k)} · <b>${v}</b></p>`).join(''):'<p>Henüz kayıtlı ölüm yok</p>'}<button class="btn pri" data-stx="1">Kapat</button></div>`,o=>{o.querySelector('[data-stx]').onclick=()=>modalClose();});}
 XTICK.push(dt=>{P.tel=P.tel||{};P.tel.play=(P.tel.play||0)+dt;});
-{const _kt9=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kt9(e,s,i);if(e&&!w){P.tel=P.tel||{};P.tel.kills=(P.tel.kills||0)+1;}};}
+/* öldürme sayacı (P.tel.kills): ON 'kill' olayında, x/1152 sonunda */
 {const _pd9=playerDie;playerDie=function(){const was=P.dead;_pd9();if(!was&&P.dead){P.tel=P.tel||{};P.tel.dn=(P.tel.dn||0)+1;const k=Z?(Z.name||Z.kind):'?';P.tel.deaths=P.tel.deaths||{};P.tel.deaths[k]=(P.tel.deaths[k]||0)+1;}};}
 {const _dh8=dealHit;dealHit=function(e,s,m,o){const h=e&&e.hp;const r=_dh8(e,s,m,o);if(e&&h!=null){const d=h-Math.max(0,e.hp);if(d>0&&d<1e12){P.tel=P.tel||{};if(d>(P.tel.maxHit||0))P.tel.maxHit=d;}}return r;};}
 window.__pn={padOverlay,focusables:()=>focusables(),cmdMenu,openBackup,openStats};

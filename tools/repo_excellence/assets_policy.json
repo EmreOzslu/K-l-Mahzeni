@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "budget_note": "Conservative new-asset admission thresholds; existing outliers are report-only. Unique-mesh triangle counts are file-level, not draw calls or scene totals. Body runtime budgets remain tools/beden.py.",
+  "budgets": [
+    {"pattern":"assets/hero/*_yeni.glb","limits":{"bytes":6291456,"triangles_unique_mesh":55000,"bones":128,"materials":16}},
+    {"pattern":"assets/hero/sovalye.glb","limits":{"bytes":8388608,"triangles_unique_mesh":55000,"bones":128,"materials":16}},
+    {"pattern":"assets/hero/cadi.glb","limits":{"bytes":8388608,"triangles_unique_mesh":55000,"bones":128,"materials":16}},
+    {"pattern":"assets/hero/*_zirh.glb","limits":{"bytes":6291456,"triangles_unique_mesh":55000,"bones":128,"materials":24}},
+    {"pattern":"assets/hero/**/*.glb","limits":{"bytes":8388608,"triangles_unique_mesh":55000,"bones":128,"materials":24}},
+    {"pattern":"assets/**/*.glb","limits":{"bytes":4194304,"triangles_unique_mesh":28000,"bones":128,"materials":24}},
+    {"pattern":"assets/tex/**/*","limits":{"bytes":2097152,"width":2048,"height":2048}},
+    {"pattern":"assets/**/*.webp","limits":{"bytes":2097152,"width":4096,"height":4096}},
+    {"pattern":"assets/**/*.png","limits":{"bytes":4194304,"width":4096,"height":4096}},
+    {"pattern":"assets/**/*.mp3","limits":{"bytes":16777216}}
+  ],
+  "priority_note": "Candidate load hints for offline use; not wired to runtime. 0=required initial UI, 1=character, 2=game textures, 3=audio/world, 4=unknown.",
+  "priority": [
+    {"pattern":"assets/intro/**","priority":0},
+    {"pattern":"assets/fonts/**","priority":0},
+    {"pattern":"assets/ui/**","priority":0},
+    {"pattern":"assets/hero/**","priority":1},
+    {"pattern":"assets/hareket/**","priority":1},
+    {"pattern":"assets/anim/**","priority":1},
+    {"pattern":"assets/tex/**","priority":2},
+    {"pattern":"assets/**","priority":3}
+  ]
+}

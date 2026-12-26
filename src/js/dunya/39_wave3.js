@@ -60,7 +60,7 @@ const SEAS=SEASON[Math.floor((Date.now()/864e5+3)/7)%SEASON.length];let W3SK=0;
  if(SEAS===SEASON[2]&&++W3SK%25===0){const s2=uS();const L=Z.enemies.filter(o=>!o.dead&&dist(o.x,o.z,P.x,P.z)<9);for(const o of L.slice(0,6)){boltFx([new THREE.Vector3(o.x,8,o.z),new THREE.Vector3(o.x,0,o.z)],0x9fe8ff,2);if(s2)dealHit(o,Object.assign({},s2,{call:1}),2,{kb:3});}sfx('zap');shake(.3);}
  /* rekorlar */
  X3();P.rec=P.rec||{};P.rec.kills=(P.rec.kills||0)+1;if(e.boss){P.rec.boss=(P.rec.boss||0)+1;}}catch(_){} };}
-{const _eh4=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){return _eh4(src,SEAS===SEASON[3]?dmg*1.25:dmg,el,kind);};}
+/* mevsim hasarı (SEASON[3] ×1,25): ON 'hurt' olayında, x/1152 sonunda */
 XSTAT.push(add=>{if(SEAS===SEASON[3])add('allMore',25);});
 {const _efr=enterFloor;enterFloor=function(f,s){_efr(f,s);try{if(Z&&Z.kind==='dungeon'&&Z.floor){X3();P.rec=P.rec||{};const k='t'+(P.tier||0);P.rec[k]=Math.max(P.rec[k]||0,Z.floor);}}catch(e){}};}
 /* sezonu bir kez duyur */

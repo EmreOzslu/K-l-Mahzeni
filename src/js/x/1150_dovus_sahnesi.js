@@ -49,7 +49,7 @@ const SAHNE1150=(()=>{
   s.fragmentShader='uniform vec4 uS1150;\n'+s.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = mix(emissive,min(emissive,vec3(.10)),uS1150.w);')
    .replace('#include <output_fragment>','{float k0=1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.);outgoingLight+=uS1150.rgb*(k0*k0*k0*.85+.02)+diffuseColor.rgb*(uS1150.g*1.15+.12*uS1150.w);}\n#include <output_fragment>');}
  /* ---- 4 · şerit: tek ağ, bütün izler ---- */
- const IZ=az?2:mob?3:5,NO=14,AR=3,NV=(NO-1)*AR+1,TR=[];let SM=null,sp,sa;const c0=new V3(),c1=new V3(),v0=new V3(),v1=new V3();
+ const IZ=az?2:mob?3:5,NO=24,AR=3,NV=(NO-1)*AR+1,TR=[];let SM=null,sp,sa;const c0=new V3(),c1=new V3(),v0=new V3(),v1=new V3();
  for(let i=0;i<IZ;i++)TR.push({n:0,b:Array.from({length:NO},()=>new V3()),u:Array.from({length:NO},()=>new V3()),y:new Float32Array(NO),g:new Float32Array(NO),r:[1,1,1],e:null,x:new V3(),var:0});
  const OM=.21;function serKur(){const g=new THREE.BufferGeometry();sp=new Float32Array(IZ*NV*2*3);sa=new Float32Array(IZ*NV*2*4);g.setAttribute('position',new THREE.BufferAttribute(sp,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('aR',new THREE.BufferAttribute(sa,4).setUsage(THREE.DynamicDrawUsage));
   const ix=[],yk=new Float32Array(IZ*NV*2);for(let t=0;t<IZ;t++)for(let i=0;i<NV;i++){const a=(t*NV+i)*2;yk[a+1]=1;if(i<NV-1)ix.push(a,a+1,a+2,a+1,a+3,a+2);}g.setAttribute('aY',new THREE.BufferAttribute(yk,1));g.setIndex(ix);
@@ -59,6 +59,10 @@ const SAHNE1150=(()=>{
  function ekle(t,a,b,g,dt){for(let i=0;i<t.n;i++)t.y[i]+=dt;/* en yeni başta */
   if(g>0||t.n&&t.g[0]>0){const lb=t.b.pop(),lu=t.u.pop();t.b.unshift(lb.copy(a));t.u.unshift(lu.copy(b));t.y.copyWithin(1,0,NO-1);t.g.copyWithin(1,0,NO-1);t.y[0]=0;t.g[0]=g;t.n=Math.min(NO,t.n+1);}
   while(t.n&&t.y[t.n-1]>OM)t.n--;}
+ /* oyuncunun hızlı dönüşü karede 40°'yi aşar: ara noktalar gövde çevresinde yay olarak doldurulur, iz köşelenmez */
+ const w0=new V3(),w1=new V3(),d0=new V3(),d1=new V3(),kut=(o,A,B,f)=>{const ax=A.x-P.x,az=A.z-P.z,bx=B.x-P.x,bz=B.z-P.z,ra=Math.hypot(ax,az),rb=Math.hypot(bx,bz),a=Math.atan2(ax,az);let d=Math.atan2(bx,bz)-a;if(d>Math.PI)d-=2*Math.PI;else if(d<-Math.PI)d+=2*Math.PI;const q=a+d*f,R=ra+(rb-ra)*f;return o.set(P.x+Math.sin(q)*R,A.y+(B.y-A.y)*f,P.z+Math.cos(q)*R);};
+ function yay(t,a,b,g,dt){let n=1;if(g>0&&t.n&&t.g[0]>0){w0.copy(t.b[0]);w1.copy(t.u[0]);const x=(w1.x-P.x)*(b.x-P.x)+(w1.z-P.z)*(b.z-P.z),z=(w1.x-P.x)*(b.z-P.z)-(w1.z-P.z)*(b.x-P.x),u=Math.abs(Math.atan2(z,x));if(u<2.6&&Math.hypot(b.x-P.x,b.z-P.z)>.5)n=Math.max(1,Math.min(4,Math.ceil(u/.24)));}
+  for(let i=1;i<n;i++)ekle(t,kut(d0,w0,a,i/n),kut(d1,w1,b,i/n),g,dt/n);ekle(t,a,b,g,dt/n);}
  const cr=(o,A,i,f,n)=>{const p0=A[Math.max(0,i-1)],p1=A[i],p2=A[Math.min(n-1,i+1)],p3=A[Math.min(n-1,i+2)],f2=f*f,f3=f2*f;const h=k=>.5*(2*p1[k]+(p2[k]-p0[k])*f+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*f2+(3*p1[k]-p0[k]-3*p2[k]+p3[k])*f3);return o.set(h('x'),h('y'),h('z'));};
  function dok(){let var1=0;for(let q=0;q<IZ;q++){const t=TR[q],n=t.n;for(let i=0;i<NV;i++){const j=Math.floor(i/AR),f=(i%AR)/AR,o=(q*NV+i)*2;let g=0;
     if(n>1){const J=Math.min(j,n-1),F=j<n-1?f:0;cr(c0,t.b,J,F,n);cr(c1,t.u,J,F,n);const J1=Math.min(J+1,n-1),ys=t.y[J]+(t.y[J1]-t.y[J])*F;g=j<n-1?Math.min(t.g[J],1)*Math.max(0,1-ys/OM):0;var1=1;}
@@ -67,8 +71,11 @@ const SAHNE1150=(()=>{
  const ER={phys:[1,.84,.60],fire:[1,.42,.10],cold:[.45,.80,1],light:[.68,.62,1]},UZ={sword:1.12,great:1.5,axe:1.1,mace:.95,hammer:1.35,spear:1.85,blades:.76,flail:.95,athame:.45,staff:1.15,lstaff:1.4,scepter:.9,wand:.5,twand:.5};
  const uc=new V3(),ka=new V3();let sonZ=null;
  function izler(dt){if(!SM)serKur();if(SM.parent!==scene)scene.add(SM);if(sonZ!==Z){sonZ=Z;for(const t of TR){t.n=0;t.e=null;}}
-  /* oyuncu */{const t=TR[0],W=P.rig&&P.rig.weapon,X=VURUS997.X;let g=0;if(W&&W.visible&&!(P.roll>0)){const L=UZ[P.rig.wm498]||UZ[P.rig.wm10]||1;uc.set(0,0,L).applyMatrix4(W.matrixWorld);ka.set(0,0,L*.22).applyMatrix4(W.matrixWorld);const h=uc.distanceTo(t.x)/dt;t.x.copy(uc);if(X.cur&&X.w>.3){const d=X.cur.t-X.cur.vur;g=d>-.16&&d<.22?cl((h-5)/9,0,1):0;if(X.son.startsWith('s_kasirga'))g=cl((h-4)/8,0,1);}
-     const sk=P.actSk;t.r=ER[sk&&sk.el]||ER.phys;ekle(t,ka,uc,h<90?g:0,dt);}else t.n=0;}
+  /* oyuncu */{const t=TR[0],W=P.rig&&P.rig.weapon,X=VURUS997.X;let g=0;if(W&&W.visible&&!(P.roll>0)){const L=UZ[P.rig.wm498]||UZ[P.rig.wm10]||1;const M=X.cur&&X.mk!==S.mk?X.M:X.cur?null:W.matrixWorld;S.mk=X.mk;
+     if(S.cur!==X.cur){S.cur=X.cur;t.n=0;t.x.set(0,-99,0);}/* yeni hamle eski izi devralmaz */
+     if(!M){ekle(t,ka,uc,0,dt);}else{uc.set(0,0,L).applyMatrix4(M);ka.set(0,0,L*.22).applyMatrix4(M);const h=uc.distanceTo(t.x)/dt;t.x.copy(uc);if(X.cur&&VURUS997.savrulur())g=cl((h-(X.son.startsWith('s_kasirga')?4:12))/9,0,1);
+     if(!g)for(let i=0;i<t.n;i++)t.y[i]+=dt*.9;/* kılıç durunca iz hızla söner */
+     const sk=P.actSk;t.r=ER[sk&&sk.el]||ER.phys;yay(t,ka,uc,h<260?g:0,dt);}}else t.n=0;}
   /* vuran düşmanlar: en yakın birkaçı, silahlı eli ya da pençesi */let q=1;const kul=new Set();for(let i=1;i<IZ;i++){const t=TR[i];if(t.e&&(t.e.gone||t.e.dead||!t.e.rig||!(t.n||t.e.act))){t.e=null;t.n=0;}if(t.e)kul.add(t.e);}
   for(const e of Z.enemies){if(!e.act||e.dead||!(e.actDur>0)||kul.has(e)||!e.rig||!e.rig.B760||e.ally||Math.hypot(e.x-P.x,e.z-P.z)>9)continue;while(q<IZ&&TR[q].e)q++;if(q>=IZ)break;const t=TR[q];t.e=e;t.n=0;t.x.set(0,-99,0);}
   for(let i=1;i<IZ;i++){const t=TR[i],e=t.e;if(!e)continue;const N=e.rig.B760.N,b=N.handR||N.handL||N.head||N.cene;if(!b){t.e=null;continue;}ka.setFromMatrixPosition(b.matrixWorld);const L=typeof MOB1147!=='undefined'&&MOB1147.uclar&&e.rig.y760?MOB1147.uclar(e.rig).find(x=>N[x[0]]===b):null,sc=(e.d&&e.d.sc||1);

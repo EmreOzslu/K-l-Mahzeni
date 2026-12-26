@@ -3,8 +3,8 @@
    Cadı aynı motoru 1148'deki kendi paketiyle kullanır. Yalnız çizim: hasar, menzil, bekleme ve kombo saati değişmez. Klibin temas anı oyunun kendi temas anına biner,
    toparlanma kendi hızında akar; yeni vuruş, yürüyüş ve takla onu keser. Kapatma: SET.vurus997=false */
 // <997-dizin>
-const VURUS997_BIN={"url":"assets/hareket/vurus997.bin","v":"296b1a842d","bytes":446504};
-const VURUS997_IDX=[["great_0",1.2,0.32,48,0,0,1],["great_1",1.15,0.28,48,4752,0,1],["great_2",1.45,0.5,49,9504,0,1],["sword_0",1,0.27,37,14355,0,1],["sword_1",1,0.24,46,18018,0,1],["sword_2",1.35,0.52,66,22572,0,0],["axe_0",1.15,0.32,52,29106,0,1],["axe_1",1.15,0.32,52,34254,0,1],["axe_2",1.55,0.55,67,39402,0,1],["mace_0",1.05,0.3,41,46035,0,0],["mace_1",1.05,0.28,64,50094,0,0],["mace_2",1.4,0.5,54,56430,0,0],["hammer_0",1.5,0.46,51,61776,0,1],["hammer_1",1.85,0.72,80,66825,0,1],["spear_0",0.85,0.22,37,74745,0,1],["spear_1",0.9,0.24,36,78408,0,1],["spear_2",1.05,0.34,44,81972,0,1],["spear_3",1.4,0.42,49,86328,0,1],["blades_0",0.8,0.2,55,91179,1,0],["blades_1",0.8,0.17,39,97009,1,0],["blades_2",0.9,0.24,37,101143,1,0],["blades_5",1.35,0.3,68,105065,1,0],["flail_0",1.25,0.5,63,112273,0,0],["flail_1",1.2,0.24,65,118510,0,0],["flail_3",1.45,0.56,57,124945,0,0],["s_ezici",1.5,0.56,74,130588,0,1],["s_nara",1.6,0.5,42,137914,0,0],["s_hamle",1.8,0.78,80,142072,0,1],["s_kasirga",1.9,0.36,86,149992,0,1],["s_alev",1.45,0.44,64,158506,0,1],["s_kalkan",1.35,0.5,41,164842,0,0],["s_deprem",1.75,0.62,68,168901,0,1],["s_kilic",1.5,0.44,46,175633,0,0,0.45,1],["s_yeryarigi",1.65,0.52,49,180187,0,1],["s_gok",1.8,0.84,70,185038,0,0],["s_zincir",1.65,0.36,90,191968,0,0],["s_kiyamet",2.1,1.02,82,200878,0,1],["s_cap110",2,0.98,82,208996,0,1],["s_cap310",1.8,0.7,62,217114,0,0]];
+const VURUS997_BIN={"url":"assets/hareket/vurus997.bin","v":"069a15a06a","bytes":465412};
+const VURUS997_IDX=[["great_0",1.2,0.32,59,0,0,1],["great_1",1.15,0.28,51,5841,0,1],["great_2",1.45,0.5,52,10890,0,1],["sword_0",1,0.27,38,16038,0,1],["sword_1",1,0.24,49,19800,0,1],["sword_2",1.35,0.52,76,24651,0,0],["axe_0",1.15,0.32,65,32175,0,1],["axe_1",1.15,0.32,57,38610,0,1],["axe_2",1.55,0.55,69,44253,0,1],["mace_0",1.05,0.3,41,51084,0,0],["mace_1",1.05,0.28,57,55143,0,0],["mace_2",1.4,0.5,55,60786,0,0],["hammer_0",1.5,0.46,57,66231,0,1],["hammer_1",1.85,0.72,81,71874,0,1],["spear_0",0.85,0.22,39,79893,0,1],["spear_1",0.9,0.24,40,83754,0,1],["spear_2",1.05,0.34,46,87714,0,1],["spear_3",1.4,0.42,51,92268,0,1],["blades_0",0.8,0.2,56,97317,1,0],["blades_1",0.8,0.17,42,103253,1,0],["blades_2",0.9,0.24,39,107705,1,0],["blades_5",1.35,0.3,69,111839,1,0],["flail_0",1.25,0.5,74,119153,0,0],["flail_1",1.2,0.24,71,126479,0,0],["flail_3",1.45,0.56,58,133508,0,0],["s_ezici",1.5,0.56,73,139250,0,1],["s_nara",1.6,0.5,40,146477,0,0],["s_hamle",1.8,0.78,81,150437,0,1],["s_kasirga",1.9,0.36,88,158456,0,1],["s_alev",1.45,0.44,71,167168,0,1],["s_kalkan",1.35,0.5,43,174197,0,0],["s_deprem",1.75,0.62,69,178454,0,1],["s_kilic",1.5,0.44,46,185285,0,0,0.45,1],["s_yeryarigi",1.65,0.52,51,189839,0,1],["s_gok",1.8,0.84,75,194888,0,0],["s_zincir",1.65,0.36,84,202313,0,0],["s_kiyamet",2.1,1.02,81,210629,0,1],["s_cap110",2,0.98,79,218648,0,1],["s_cap310",1.8,0.7,63,226469,0,0]];
 // </997-dizin>
 const VURUS997=(()=>{
  const KEM=['pelvis','spine_01','spine_02','spine_03','neck_01','head','clavicle_l','upperarm_l','lowerarm_l','hand_l','clavicle_r','upperarm_r','lowerarm_r','hand_r','thigh_l','calf_l','foot_l','ball_l','thigh_r','calf_r','foot_r','ball_r'];
@@ -17,7 +17,7 @@ const VURUS997=(()=>{
  const paket=(BIN,IDX,o)=>Object.assign({BIN,by:Object.fromEntries(IDX.map(r=>[r[0],r])),st:0,raw:null,ADIM:{},SAAT:{}},o),SINIF={sovalye:paket(VURUS997_BIN,VURUS997_IDX,{ADIM,SAAT})};let by=SINIF.sovalye.by;
  const bos=()=>({q:Array.from({length:NB},()=>new Q()),p:new V(),aq:new Q(),ap:new V(),bq:new Q(),bp:new V(),cift:0,iki:1});
  const poz=bos(),eski=bos(),q1=new Q(),q2=new Q(),q3=new Q(),v1=new V(),v2=new V(),v3=new V(),m1=new M4(),m2=new M4(),m3=new M4(),BIR=new V(1,1,1),YU=new V(0,1,0);
- const X={get st(){return SINIF[P?.cls]?.st||0;},cur:null,w:0,wl:1,kar:1,kuy:0,son:'',err:0};
+ const X={get st(){return SINIF[P?.cls]?.st||0;},cur:null,w:0,wl:1,kar:1,kuy:0,son:'',err:0,M:new M4(),mk:0};
  const on=()=>SET.vurus997!==false&&MODE==='play'&&!!P&&!!SINIF[P.cls]&&!(P.cls==='cadi'&&SET.cadi1148===false);
  function yukle(){
   const S=SINIF[P.cls];if(S.st)return;S.st=1;
@@ -80,7 +80,7 @@ const VURUS997=(()=>{
  function buyut(q,k){if(!(k>0))return;const R=X.cur.raw,o=X.cur.r[4]+1;for(let e=1;e<4;e++){const s=o+e*4;q1.set(R[s],R[s+1],R[s+2],R[s+3]).normalize();q2.copy(q1).invert().multiply(q[e]);if(q2.w<0)q2.set(-q2.x,-q2.y,-q2.z,-q2.w);const a=2*Math.acos(Math.min(1,q2.w)),n=Math.sqrt(1-Math.min(1,q2.w*q2.w));if(a<.02||n<1e-4)continue;q3.setFromAxisAngle(v1.set(q2.x/n,q2.y/n,q2.z/n),Math.min(a*k,.22));q[e].copy(q1.multiply(q2).multiply(q3));}}
  /* 1. geçiş: ayak çözümünden sonra, pelerin ve silahtan önce tüm gövde */
  function govde(r,K){
-  const D=kemik(K);if(!D.ok)return;geri(K);oku(X.cur.r,X.cur.t);if(typeof SAHNE1150!=='undefined')buyut(poz.q,SAHNE1150.abart());
+  const D=kemik(K);if(!D.ok)return;geri(K);oku(X.cur.r,X.cur.t);if(typeof SAHNE1150!=='undefined')buyut(poz.q,SAHNE1150.abart()*(P.cls==='sovalye'?.5:1)/* şövalyenin klipleri zaten sert yazıldı */);
   const w=yum(X.w),wl=w*yum(X.wl),B=D.B;
   D.kay.push([K.s,null,K.s.quaternion.clone()],[B[0],D.p0,null]);
   // Beden grubunun eğilmesi/dönmesi klipte zaten var: iskelet kökü yerdeki yön düzlemine alınır
@@ -110,6 +110,7 @@ const VURUS997=(()=>{
   const C=X.cur,gz=C.r.length>7&&C.t>C.r[7]&&C.t<C.r[8];
   /* küre ve kitap öbür elde durur; asayla yazılmış büyü onları yerinden oynatmaz */const suz=r.wm498==='orb'||r.wm498==='tome'||r.wm10==='orb';
   if(suz===(poz.iki===2))silah(r.weapon,B[suz?13:9],poz.aq,poz.ap,w,K,D,gz);if(poz.cift)silah(r.weaponL498||r.weaponL10,B[13],poz.bq,poz.bp,w,K,D,false);
+  /* izler çizilen silahı okur: saat adımında kemikler eski pozdadır */if(r.weapon?.visible){X.M.copy(r.weapon.matrixWorld);X.mk++;}
  }
  function silah(W,el,q,p,w,K,D,gz){
   if(!W?.visible||!W.parent)return;
@@ -126,7 +127,11 @@ const VURUS997=(()=>{
   return out;};}
  {const _u=u170;u170=function(r){if(r?.kg170?.v997)geri(r.kg170);const out=_u.apply(this,arguments);if(canli(r))try{kollar(r,r.kg170);}catch(e){dus(e);}return out;};}
  {const _r=renderer.render;renderer.render=function(){try{return _r.apply(this,arguments);}finally{const K=P?.rig?.kg170;if(K?.v997)geri(K);}};}
+ /* Hazır kesik resmi tuşla birlikte, kılıç daha gerilirken çıkıyordu; klip oynarken izi kılıcın kendisi bırakır */
+ {const _k=slashFx;slashFx=function(x,z){if(X.cur&&P&&x===P.x&&z===P.z)return;return _k.apply(this,arguments);};}
  ON.add('skill',idx=>{try{basla(idx);}catch(e){dus(e);}},-40,'vurus997');
  XTICK.push(dt=>{try{tik(Math.min(dt,.1));}catch(e){dus(e);}});
- return {X,kes,poz,SINIF,paket,get by(){return by;}};
+ /* Savuruş penceresi: silah gerilmeyi bitirip indiği andan yavaşladığı ana. İz yalnız burada doğar */
+ const savrulur=()=>{const C=X.cur;if(!C||X.w<.3)return false;if(C.don)return true;const bas=typeof SAHNE1150!=='undefined'&&SAHNE1150.on()?.66:.35;return C.g>=C.ct*bas&&C.t<C.vur+.17;};
+ return {X,kes,savrulur,poz,SINIF,paket,get by(){return by;}};
 })();
