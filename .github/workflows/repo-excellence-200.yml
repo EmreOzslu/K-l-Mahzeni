@@ -39,6 +39,10 @@ jobs:
           python3 tools/tests/test_agent.py
           python3 tools/tests/test_hybrid_guard.py
           python3 tools/repo_excellence/test_coordination.py
+          python3 tools/repo_excellence/test_branch_triage.py
+          python3 tools/repo_excellence/assets_quantization_fullgate_test.py
+          python3 tools/repo_excellence/test_staged_release.py
+          python3 tools/repo_excellence/perf_natural10_gate_test.py
           python3 tools/repo_excellence/test_merge_candidate.py
           python3 tools/repo_excellence/test_queue_policy_bisect.py
           python3 tools/repo_excellence/test_task_evidence_history.py
@@ -59,7 +63,7 @@ jobs:
           python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/test_input_lifecycle.cjs
       - name: Isolated API schema differential tests
         run: |
           d=$(mktemp -d)

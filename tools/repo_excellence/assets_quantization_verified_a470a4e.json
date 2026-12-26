@@ -1,0 +1,1387 @@
+{
+  "byte_delta": {
+    "candidate": 21909740,
+    "source": 21907168
+  },
+  "candidate_validator": {
+    "error_files": 0,
+    "files": 41,
+    "reported_errors": 0,
+    "truncated_files": 0
+  },
+  "chrome_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+  "excluded_zero_normals": [
+    {
+      "codes": {
+        "ACCESSOR_VECTOR3_NON_UNIT": 10
+      },
+      "path": "assets/hero/cadi_yeni.glb",
+      "reason": "not in explicit allowlist; no candidate"
+    },
+    {
+      "codes": {
+        "ACCESSOR_VECTOR3_NON_UNIT": 6
+      },
+      "path": "assets/hero/sovalye_yeni.glb",
+      "reason": "not in explicit allowlist; no candidate"
+    }
+  ],
+  "model_groups": {
+    "skinned": 38,
+    "static": 3
+  },
+  "prior_release": "814eb6b4bf1faee3b8cd291dc0cec08da2237c33",
+  "release": "a470a4e4b5d9cf047f15723a292b54e8d34bf4b9",
+  "renderer_script_sha256": "2dea7ff4c05c6f734389d38e01952765cc7f130fee8ffff9d3595c96872e1c4a",
+  "report_sha256": {
+    "all-visual-proof.json": "215fd89913d61a3943b4879a399ed79ea4193520f82898460cbe4d46d1dca5e9",
+    "candidate-proof.json": "65e6b055b9974d4e8b0254dbeee250ab8d81015f06fc8aa388b5789dd911383d",
+    "candidate-validator.json": "4ab42f988a18d498c4eb23eff9a5c32c6b7d56e01855130116acb2774345e8f7",
+    "source-diagnostic.json": "49e4b0b1744feff7f41d5489a9a9b23106572c6654b242be3c01b5609ad27380"
+  },
+  "rows": [
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 2802004,
+      "candidate_errors": 0,
+      "candidate_sha256": "8ae26b2592dfcf1f9f48d13389ce79bd557025a504734d339855927a0e966d83",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        38,
+        38
+      ],
+      "min_nonbackground_pixels": 3511,
+      "non_declaration_json_exact": true,
+      "original_bytes": 2801916,
+      "original_errors": 38,
+      "path": "assets/hero/cadi_zirh.glb",
+      "pixel_views": 4,
+      "skins": [
+        38,
+        38
+      ],
+      "source_sha256": "d7f7df98f685a72ba93d08a9bd366fc69a6e3c6dd2ea712922656c85b5c00e49",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 682700,
+      "candidate_errors": 0,
+      "candidate_sha256": "8b6afcbf3139fb04023428306b0f21586dd3e3cc988cff2e9f49f6a2afbfd4a8",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 8050,
+      "non_declaration_json_exact": true,
+      "original_bytes": 682620,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/D-KA01.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "d9af2502954d401979c2214675606d3b21916cbcad1dc55ab8f9a09ffe100963",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 690580,
+      "candidate_errors": 0,
+      "candidate_sha256": "aa7d243d772c912b5f1c9a427750cccc7a474912af5ac27c9715f86fd5895bb4",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 8134,
+      "non_declaration_json_exact": true,
+      "original_bytes": 690512,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/D-KA02.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "87373f244cc94ee721debc70021a12a8d5a6dcf3f02799b19b83521df8656e26",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 738812,
+      "candidate_errors": 0,
+      "candidate_sha256": "07668dd1150b2522c2855bf7c086ad13c8be7675bee782dfbc923b13efd550b8",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 8635,
+      "non_declaration_json_exact": true,
+      "original_bytes": 738752,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/D-KA03.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "5e776a33ea8212c790b80e958ffeb89cc90a87bc713d26664f8f3c6a09bdcf99",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 151488,
+      "candidate_errors": 0,
+      "candidate_sha256": "0e1a303fc713da7057b934e2feae17616e933269b5bf5bd79ce7b692719a58c5",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 13614,
+      "non_declaration_json_exact": true,
+      "original_bytes": 151416,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/D-KH01.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "4a34c1717b66f9a2e0637f92c3fab181ee8b1911836ddf6b62a646bf3dec960c",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 149776,
+      "candidate_errors": 0,
+      "candidate_sha256": "230b6d97541bf1c5a4e2d271072e010ed41486c11b1af08f277d58e381970a58",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 14433,
+      "non_declaration_json_exact": true,
+      "original_bytes": 149712,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/D-KH02.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "91aee15b516401447f305c2cb7d97e8bf282ca6596d7452bee4fcdf3bd960570",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 174872,
+      "candidate_errors": 0,
+      "candidate_sha256": "1050a1f08124d35c3106a069db023732cce71b6d2be92aaf920178ad4851bb01",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 11684,
+      "non_declaration_json_exact": true,
+      "original_bytes": 174808,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/D-KH03.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "f3aec349bded5d51ff36a515ac521e69e8d70f137b6ebf4e68ae803850f12889",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 577812,
+      "candidate_errors": 0,
+      "candidate_sha256": "2b766cbf98fbbee7a70825d81570cff05b653c8ff10349933392c705e0b20bbc",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7370,
+      "non_declaration_json_exact": true,
+      "original_bytes": 577744,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/D-WA01.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "c78decd7a96fafba2c8ae70cccead224a39adfa0352be76844b8eb70eece8b37",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 606080,
+      "candidate_errors": 0,
+      "candidate_sha256": "98db8f9ddba2823cae09e338d7a24287264ea9f744a343a917769966ccc14ba8",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7417,
+      "non_declaration_json_exact": true,
+      "original_bytes": 606012,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/D-WA02.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "49724b9e0ec05d43b7a58594495a1a156d73054e96e8f7092648bcbeaa77c8a0",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 721384,
+      "candidate_errors": 0,
+      "candidate_sha256": "a283f80b7cb7daca971f05f275b85a9095f6460a79c733c6731f595c7f0be945",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7682,
+      "non_declaration_json_exact": true,
+      "original_bytes": 721324,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/D-WA03.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "3d859b0aa838c71212887b0a753f1d0c77a6c2e40b80d79fe2c63cd7e2bf101d",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 118380,
+      "candidate_errors": 0,
+      "candidate_sha256": "d5cdd941c539867fd7a5ed2f1f7e344140db726194160ca2e03e0f3aa9e3e2a9",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 10708,
+      "non_declaration_json_exact": true,
+      "original_bytes": 118328,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/D-WH01.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "1407ef9cce21c628ce71e87c9b78a62a84c4ebd37d2850150c8a36eee4385804",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 184512,
+      "candidate_errors": 0,
+      "candidate_sha256": "faf99cfaba9bdbddbc0c365c630387684003ba867893e7a8b570b5fcc85314bb",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 5736,
+      "non_declaration_json_exact": true,
+      "original_bytes": 184456,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/D-WH02.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "2016ca7a858e84df42467fed4ceb2390869fb5b9a2fb557e262057422a78fc5f",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 157644,
+      "candidate_errors": 0,
+      "candidate_sha256": "16964e9f37a4b99992341b32f8162d3e3d80cc6a75ab8724c4d439404c482abb",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 15310,
+      "non_declaration_json_exact": true,
+      "original_bytes": 157576,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/D-WH03.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "62b9b743beae2d5f2ed542cef6806dceabbc3e93a9aa1ef086f9578153eafedf",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 578340,
+      "candidate_errors": 0,
+      "candidate_sha256": "0b45bca2712779bece626c5d2141ba49579c9bbf5898451de601bf975b507a00",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7530,
+      "non_declaration_json_exact": true,
+      "original_bytes": 578284,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-KA01.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "dd0c1e56f89bdbad6e6ec0ea9d7a5f1c48a7594faeb9c4adafa92d575ba70837",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 702464,
+      "candidate_errors": 0,
+      "candidate_sha256": "eb649dae57ff4de2b24dc793ba8704639017c9f17d37947bce1d82a9ed5ecbc0",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7981,
+      "non_declaration_json_exact": true,
+      "original_bytes": 702404,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-KA02.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "6288b290b9639dee2ac62e2f49687c681554a38acb6b3a990983bbde0a665b64",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 669144,
+      "candidate_errors": 0,
+      "candidate_sha256": "0c073cd2ab6efb21c961e54242c65a54b6c0350611e4ecdafdf903054a92d367",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7604,
+      "non_declaration_json_exact": true,
+      "original_bytes": 669088,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-KA03.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "b15e2e76b51ce070138ec49f46fa783cd502a1cd02dde9745fb27137cb6d89de",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 562948,
+      "candidate_errors": 0,
+      "candidate_sha256": "5a7b4401e2b05430c7b1af3a501b128b6290e67e9699ebeed3267d5849bd43f8",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7518,
+      "non_declaration_json_exact": true,
+      "original_bytes": 562880,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-KA04.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "14189137942670717135b789b15c694885c8fcf65f9298eecfa0a293f2f8d461",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 580252,
+      "candidate_errors": 0,
+      "candidate_sha256": "7a40a6bcf3505222fb2b80d6166fd802e0819ad9e8d0ffa5995831b18b3dee68",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 8129,
+      "non_declaration_json_exact": true,
+      "original_bytes": 580196,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-KA05.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "1b71a26e3628ff0b2fcaed86001b63bb8d09ca468bbb97d772b78bc8eb8e4ce0",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 620968,
+      "candidate_errors": 0,
+      "candidate_sha256": "5e6b7e0545862b61e47634b18f8cddf1f874bda074b3273320ea9578a5631cc9",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7675,
+      "non_declaration_json_exact": true,
+      "original_bytes": 620904,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-KA06.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "946ecc7c44e6d47f7bbe87e1c35ec1cbcff68dfc7d39fbb1c31fa6d2ac9e8756",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 118496,
+      "candidate_errors": 0,
+      "candidate_sha256": "e5e110e8378dd9d7531d5797ef1995730daef475c5e20ce0816a1fe0ce0819a3",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 16175,
+      "non_declaration_json_exact": true,
+      "original_bytes": 118432,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-KH01.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "66ad3421633dec9b468327b34bbc0a2626ff9e78005be884a530bdc34fb34704",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 155128,
+      "candidate_errors": 0,
+      "candidate_sha256": "8a83878164906175737579f21a8bc272b748cfbc537d1ccb979b33acf30b3aa8",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 15788,
+      "non_declaration_json_exact": true,
+      "original_bytes": 155064,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-KH02.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "87f48ee2dcf28a199796c124570b072586be98f39923f3b79119ebb185ea4089",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 151720,
+      "candidate_errors": 0,
+      "candidate_sha256": "48d3f8b5a9f925847635ce9f122eeff01f687baac71ee330637f42c028f379ff",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 18459,
+      "non_declaration_json_exact": true,
+      "original_bytes": 151664,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-KH03.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "06c95642666f5a2af254de5a6883a9681f1cf67b8f686ee81b8b9df61f78f26d",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 104616,
+      "candidate_errors": 0,
+      "candidate_sha256": "9193119a4c3db41a2ea5f43d113adbc5c0bfba98258250e60a2c0557b786cc0b",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 13439,
+      "non_declaration_json_exact": true,
+      "original_bytes": 104552,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-KH04.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "778c997b5b299c7e7ad7fbf796d3da41446be9b04725ead99c5ca84c0f813a3c",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 88168,
+      "candidate_errors": 0,
+      "candidate_sha256": "225fcac045f3aa8aaeb19a28c30a993d78d204c9ee9efe615ae36b0a524b918f",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 9760,
+      "non_declaration_json_exact": true,
+      "original_bytes": 88116,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-KH05.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "64618aecafcc5928970f4b58d845c2795e7461f98dc8cdd92cfe85c4365e088b",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 118400,
+      "candidate_errors": 0,
+      "candidate_sha256": "42479c0fcfe92967d7bf0cdc5f8fb038d0a284633758a064423c327f9ed5d3d1",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 13463,
+      "non_declaration_json_exact": true,
+      "original_bytes": 118340,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-KH06.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "2e3ab0e8e803f57b278646874866f110c203c203c967a31afac36edc3678407f",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 580940,
+      "candidate_errors": 0,
+      "candidate_sha256": "9bb8b63a923523057f574b68024d5744d3cb869820fbe73faf2533a6d26f8bf7",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 6576,
+      "non_declaration_json_exact": true,
+      "original_bytes": 580876,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-WA01.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "af1cf9c6f2a8a015a464526871591c758f5206eac45afef1811fbee9934865e8",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 467472,
+      "candidate_errors": 0,
+      "candidate_sha256": "c66eb99aedd5b756764a43c6a7dad02ee68de1c092774f177b899824b6c3adff",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 6929,
+      "non_declaration_json_exact": true,
+      "original_bytes": 467416,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-WA02.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "8bf96f6c81da5d5a595c1917e439c84a88e4b5fa9cfb1765e65984577e84273b",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 574100,
+      "candidate_errors": 0,
+      "candidate_sha256": "894e83b56ff01d1780e26984627e5b959976473f3df024a4e8c3a82230424dfe",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 6418,
+      "non_declaration_json_exact": true,
+      "original_bytes": 574016,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-WA03.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "ecdccbd8e9ae8b19aa1d2d0fa2f4014080d971e8d37eb6bf35ad316f9e18d58d",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 499272,
+      "candidate_errors": 0,
+      "candidate_sha256": "d17fe634f524b712327da03eb7686f0b3d08727096a6b58d5c06b79e9331ec77",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7137,
+      "non_declaration_json_exact": true,
+      "original_bytes": 499208,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-WA04.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "ffe49315415e5eb13f524c27d1c9f9f555e42b9476f3ef5f68a9861b398d68ea",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 456704,
+      "candidate_errors": 0,
+      "candidate_sha256": "d33e7aa6ef3a7288b10e3323013705e22dab2d49acb6514029ed5d78015e2119",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 7751,
+      "non_declaration_json_exact": true,
+      "original_bytes": 456652,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-WA05.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "1bb638b5a78c423af9f3c277a72e09d1fe24d57bc352c3923d1183f93a6f5317",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 582996,
+      "candidate_errors": 0,
+      "candidate_sha256": "33e4ffa05b1bda19625a1085a0741b8fc523c4cd746c2bccf667d615e4ae82cc",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        8,
+        8
+      ],
+      "min_nonbackground_pixels": 9034,
+      "non_declaration_json_exact": true,
+      "original_bytes": 582936,
+      "original_errors": 8,
+      "path": "assets/hero/kutsal/M-WA06.glb",
+      "pixel_views": 4,
+      "skins": [
+        8,
+        8
+      ],
+      "source_sha256": "b3130fd38c3091b1b46ce65f1342725359a5fad11a43d180f0db3f6f4434d175",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 79848,
+      "candidate_errors": 0,
+      "candidate_sha256": "7542ba61f67ae935e68ecfe5f93525cf5f41b3936d7d5c68290a2a3650ae960b",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 4789,
+      "non_declaration_json_exact": true,
+      "original_bytes": 79784,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-WH01.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "799cd75af27f24663d834148541507864d7c807d09e3a3cc761493d9c0c6b92e",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 75236,
+      "candidate_errors": 0,
+      "candidate_sha256": "93f2a15ecf0c9ab1103cfc1b99dcd06611305820e1869e487e6645f7bcf251c8",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 7018,
+      "non_declaration_json_exact": true,
+      "original_bytes": 75168,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-WH02.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "ef2103e0d0930ec0f62c41b64ce4addd56905db57855ca895331f6ea29f40266",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 109960,
+      "candidate_errors": 0,
+      "candidate_sha256": "21e3a1e523ef33ec5733fba65e3e73f236cd42ec95add21b7b18563e616ed1c2",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 18625,
+      "non_declaration_json_exact": true,
+      "original_bytes": 109888,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-WH03.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "52528b8f32906fc4588175c7d6aa9b5db0f8552c17dfa6bd729ddd6c920943e6",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 111140,
+      "candidate_errors": 0,
+      "candidate_sha256": "2fb6ec8a733364ebc00d41edb6231690561e3746b86e66fa01fea1e6660360e0",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 17517,
+      "non_declaration_json_exact": true,
+      "original_bytes": 111080,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-WH04.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "330ab3ece7fad5efeddc67741b74ff111cc36105b205f249ee8077316ab5e79d",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 103912,
+      "candidate_errors": 0,
+      "candidate_sha256": "4c2e3a042ed5d8ab80fbbd24c12cfca14f23f9f523999c6ad0e1f0163eeb1225",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 6561,
+      "non_declaration_json_exact": true,
+      "original_bytes": 103860,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-WH05.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "c900e6cdb95c4b19c710b75126752250e3feda50dd4fcaf796ee7ce94ac09b6a",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 109408,
+      "candidate_errors": 0,
+      "candidate_sha256": "597786fe03691b50e5ff8f6dfc25665d23eaac44db1c0898b809611af7ff1a1b",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        2,
+        2
+      ],
+      "min_nonbackground_pixels": 7065,
+      "non_declaration_json_exact": true,
+      "original_bytes": 109356,
+      "original_errors": 2,
+      "path": "assets/hero/kutsal/M-WH06.glb",
+      "pixel_views": 4,
+      "skins": [
+        2,
+        2
+      ],
+      "source_sha256": "66ca002a1e08446ce58623de0329073a00107bf0ca82e04a7c40393a85607e25",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        53,
+        53
+      ],
+      "candidate_bytes": 3102404,
+      "candidate_errors": 0,
+      "candidate_sha256": "10944ebc2df7cc018221557a42a8cb4cf87ec33ba135764330224850678c9f93",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        48,
+        48
+      ],
+      "min_nonbackground_pixels": 5315,
+      "non_declaration_json_exact": true,
+      "original_bytes": 3102316,
+      "original_errors": 48,
+      "path": "assets/hero/sovalye_zirh.glb",
+      "pixel_views": 4,
+      "skins": [
+        48,
+        48
+      ],
+      "source_sha256": "af4e6928e1e82d5734b5a8a447e5b894c5affe0ab677817599b6dc960744fa85",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        0,
+        0
+      ],
+      "candidate_bytes": 934900,
+      "candidate_errors": 0,
+      "candidate_sha256": "b4fe16bf485eef07cf709a48ab3e4ee423e545646984e2d976b717fdce90c029",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        23,
+        23
+      ],
+      "min_nonbackground_pixels": 4907,
+      "non_declaration_json_exact": true,
+      "original_bytes": 934852,
+      "original_errors": 23,
+      "path": "assets/kisi/gemi.glb",
+      "pixel_views": 4,
+      "skins": [
+        0,
+        0
+      ],
+      "source_sha256": "f3b05602a04083a304cbaa4d64f7aae5c54ae7b6f70a79c53c959c749774b69d",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        0,
+        0
+      ],
+      "candidate_bytes": 946964,
+      "candidate_errors": 0,
+      "candidate_sha256": "b9e28dd14154512d99d2b7796644d7d189a44f9c027e6d2443ccc11d167973b2",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        110,
+        110
+      ],
+      "min_nonbackground_pixels": 17067,
+      "non_declaration_json_exact": true,
+      "original_bytes": 946912,
+      "original_errors": 110,
+      "path": "assets/kisi/kasaba.glb",
+      "pixel_views": 4,
+      "skins": [
+        0,
+        0
+      ],
+      "source_sha256": "744ef97dab12d843ef6fcf4b192f5eca9398ce027076cda0c5ff678135608bd5",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    },
+    {
+      "binary_exact": true,
+      "bone_matrices_equal": true,
+      "bones": [
+        0,
+        0
+      ],
+      "candidate_bytes": 967796,
+      "candidate_errors": 0,
+      "candidate_sha256": "1cb693a4b4428202ea2cd4331310bf830d9a5e96cb2eb12316fa0a16282a8421",
+      "candidate_warnings": 0,
+      "different_rgba_channels": 0,
+      "draw_calls_equal": true,
+      "javascript_page_errors": 0,
+      "meshes": [
+        9,
+        9
+      ],
+      "min_nonbackground_pixels": 4004,
+      "non_declaration_json_exact": true,
+      "original_bytes": 967748,
+      "original_errors": 9,
+      "path": "assets/kisi/saray.glb",
+      "pixel_views": 4,
+      "skins": [
+        0,
+        0
+      ],
+      "source_sha256": "488266ad4f0e29e49a74bc51684fc5bec12be8323e17fe8e8b2abfe2f26036e3",
+      "triangles_equal": true,
+      "webgl_errors": 0
+    }
+  ],
+  "schema": 1,
+  "scope": "Read-only offline source; exact metadata-only candidates. Three.js r147 original GLTFLoader, Chrome151 SwiftShader 320x320, two repeated static/deterministic poses and two cameras. No gameplay or physical-device FPS proof.",
+  "source_validator": {
+    "categories": {
+      "ACCESSOR_VECTOR3_NON_UNIT": {
+        "files": 2,
+        "total": 16
+      },
+      "MESH_PRIMITIVE_ATTRIBUTES_ACCESSOR_INVALID_FORMAT": {
+        "files": 41,
+        "total": 408
+      }
+    },
+    "error_files": 43,
+    "files": 312,
+    "reported_errors": 424,
+    "truncated_files": 0
+  },
+  "status": "all-explicit-candidates-verified-not-applied",
+  "visual_summary": {
+    "compared_rgba_channels_of_passed_views": 67174400,
+    "complete": true,
+    "completed_models": 41,
+    "expected_models": 41,
+    "expected_views": 164,
+    "failed_models": 0,
+    "official_zero_error_candidates": 41,
+    "pass": true,
+    "passed_models": 41,
+    "passed_views": 164
+  }
+}
