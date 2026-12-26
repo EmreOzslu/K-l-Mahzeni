@@ -169,14 +169,14 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 159 | B | Spectral | API şeması pilotu yok. |
 | 160 | B | K6 canlı/staging | İzinli staging yük ortamı ve cihazlar gerekli. |
 | 161 | P | Gitleaks | Gitleaks redacted HEAD taraması 3 inceleme adayı; açık Firebase config ile gerçek sır ayrılmalı. Tüm geçmiş taranmadı. |
-| 162 | P | OSV | Scan adapter; tüm bileşenlerin sonuçları henüz yok. |
+| 162 | P | OSV | OSV pilot: 2 manifest, 16 paket kaydı, 0 bildirilen açık; vendored asset/JS kapsam dışı. |
 | 163 | P | Semgrep | Pilot iki yerel kural; tüm source güvenlik hükmü değil. |
 | 164 | B | CodeQL | Veritabanı/aktif workflow kurulmadı. |
 | 165 | P | Renovate | Dry-run config aday; uygulama etkin değil. |
 | 166 | P | Actions SHA | Yeni workflow 4 sabit SHA, 47 eski mutable ref raporlandı. |
 | 167 | P | CI token izinleri | Yeni job read-only, 3 eski workflow inceleme. |
 | 168 | P | Fork izolasyonu | Yeni workflow pull_request read-only, eski tüm workflow'lar yeniden test edilmedi. |
-| 169 | P | SBOM | Syft adaptörü; tüm üretim bağımlılık provası yok. |
+| 169 | P | SBOM | Syft CycloneDX pilotu: 61 bileşen; tamamı üretim varlıkları/bağımlılıkları değil. |
 | 170 | P | Artefact checksum | Release manifest testli; APK checksum otomasyonu ayrı. |
 | 171 | P | Demo/beta/yönetici | Public demo hazır, beta 401 ve signin 200; authenticated owner testi yok. |
 | 172 | P | Logout cache | Önceki cache testleri mevcut, tekrar gerçek oturum açılmadı. |

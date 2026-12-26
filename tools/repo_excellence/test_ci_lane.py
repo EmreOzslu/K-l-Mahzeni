@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import hashlib
+import json
 import subprocess
 import tempfile
 import unittest
@@ -69,6 +70,25 @@ class Lane(unittest.TestCase):
         with patch.object(ci.shutil, "which", return_value=None):
             r = ci.scanners(self.root, self.root)
         self.assertTrue(all(v["outcome"] == "not_run" for v in r.values()))
+
+    def test_osv_zero_coverage_is_review(self):
+        class Result:
+            returncode = 0
+            stdout = json.dumps({"results": []})
+        with patch.object(ci.subprocess, "run", return_value=Result()):
+            row = ci.scanner_json(self.root, ["osv-scanner"], "osv-scanner")
+        self.assertEqual(row["packages"], 0)
+        self.assertEqual(row["outcome"], "review")
+
+    def test_semgrep_parse_errors_are_review(self):
+        class Result:
+            returncode = 0
+            stdout = json.dumps({"results": [], "errors": [{"message": "not retained"}]})
+        with patch.object(ci.subprocess, "run", return_value=Result()):
+            row = ci.scanner_json(self.root, ["semgrep"], "semgrep")
+        self.assertEqual(row["parse_errors"], 1)
+        self.assertEqual(row["outcome"], "review")
+        self.assertNotIn("not retained", repr(row))
 
     def test_flaky_test_results_are_review(self):
         planned = {"outcome": "pass", "output": "tools/tests/demo.cjs"}

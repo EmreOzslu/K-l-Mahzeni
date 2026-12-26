@@ -179,15 +179,52 @@ def selection(root, base=None, full=False, web=False, execute=False):
     return p
 
 
+def scanner_json(root, command, kind):
+    """Parse counts without retaining raw scanner report contents or snippets."""
+    start = time.monotonic()
+    env = dict(os.environ, SEMGREP_SEND_METRICS="off", SYFT_CHECK_FOR_APP_UPDATE="false")
+    try:
+        proc = subprocess.run(command, cwd=root, text=True, capture_output=True,
+                              timeout=300, env=env)
+        row = {"exit": proc.returncode, "seconds": round(time.monotonic() - start, 3),
+               "outcome": "pass" if proc.returncode == 0 else "fail"}
+        try:
+            report = json.loads(proc.stdout)
+        except ValueError:
+            row["outcome"] = "review" if proc.returncode == 0 else "fail"
+            row["reason"] = "json_report_unavailable"
+            return row
+        if kind == "osv-scanner":
+            manifests = report.get("results", [])
+            packages = [package for manifest in manifests for package in manifest.get("packages", [])]
+            row["manifests"] = len(manifests)
+            row["packages"] = len(packages)
+            row["findings"] = sum(len(package.get("vulnerabilities", [])) for package in packages)
+            if not packages and row["outcome"] == "pass":
+                row["outcome"], row["reason"] = "review", "no_packages_reported"
+        else:
+            row["findings"] = len(report.get("results", []))
+            row["parse_errors"] = len(report.get("errors", []))
+            if row["parse_errors"] and row["outcome"] == "pass":
+                row["outcome"] = "review"
+        if row["findings"]:
+            row["outcome"] = "fail"
+        return row
+    except subprocess.TimeoutExpired:
+        return {"outcome": "fail", "exit": 124, "reason": "timeout"}
+    except FileNotFoundError:
+        return {"outcome": "not_run", "exit": 127, "reason": "tool_not_installed"}
+
+
 def scanners(root, output):
     # No reports containing possible secrets, source snippets or raw findings are printed or uploaded.
     # Tools must be explicitly installed by the maintainer in the controlled toolchain first.
     commands = {
         "actionlint": ["actionlint"],
         "gitleaks": ["gitleaks", "git", ".", "--redact=100", "--no-banner"],
-        "osv-scanner": ["osv-scanner", "scan", "source", "--recursive", "."],
+        "osv-scanner": ["osv-scanner", "scan", "source", "--recursive", "--all-packages", "--format=json", "."],
         "semgrep": ["semgrep", "scan", "--config", str(Path(__file__).with_name("semgrep.yml")),
-                    "--error", "--metrics", "off", "--quiet", "--exclude", ".venv",
+                    "--error", "--metrics", "off", "--quiet", "--json", "--exclude", ".venv",
                     "--exclude", "node_modules", "--exclude", "qa_out", "src", "ops", "tools"],
         "syft": ["syft", "dir:.", "--exclude", "./.git/**", "--exclude", "./**/node_modules/**",
                  "--exclude", "./**/.venv/**", "--exclude", "./qa_out/**",
@@ -198,8 +235,11 @@ def scanners(root, output):
         if shutil.which(cmd[0]) is None:
             rows[name] = {"outcome": "not_run", "reason": "tool_not_installed"}
             continue
-        rows[name] = run(root, cmd, timeout=300, env=dict(os.environ,
-                         SYFT_CHECK_FOR_APP_UPDATE="false", SEMGREP_SEND_METRICS="off"))
+        if name in ("osv-scanner", "semgrep"):
+            rows[name] = scanner_json(root, cmd, name)
+        else:
+            rows[name] = run(root, cmd, timeout=300, env=dict(os.environ,
+                             SYFT_CHECK_FOR_APP_UPDATE="false", SEMGREP_SEND_METRICS="off"))
     # CodeQL needs an initialized CI database; not falsely counted by this scanner.
     rows["codeql"] = {"outcome": "not_run", "reason": "separate_ci_database_needed"}
     valid = rows.get("syft", {}).get("outcome") == "pass" and (output / "sbom.cdx.json").is_file()
