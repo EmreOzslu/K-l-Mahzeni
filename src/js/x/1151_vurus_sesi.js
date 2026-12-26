@@ -36,12 +36,12 @@ const SES1151=(()=>{
   if(y!=='et')return agir&&kunt?'ez':y;
   if(kunt)return agir?'ez':'carp';
   if(s.sk?.a==='line')return 'sapla';
-  return agir||crit?'bic':'kes';
+  return agir?'bic':'kes';/* ritimli vuruşların çoğu kritik: kritik ayrı tür değil, daha tok kesme */
  }
  function temas(e,s,q,crit,el){
   if(!e||!s||s.cosm||s.call||e.pvp!=null||e.dummy10||!q?.cue262||P.dead||!canli())return;if(vur.has(s)&&e.hp>0)return;
   const k=sec(e,s,q,crit,el);if(!k)return;if(vur.has(s)&&k!=='kop'&&k!=='oldur')return;
-  const agir=!!(s.big||s.combo>=2);if(cal(k,(agir?1.12:1)*(crit?1.08:1),agir?.94:1,yon(e)))vur.add(s);
+  const agir=!!(s.big||s.combo>=2);if(cal(k,(agir?1.12:1)*(crit?1.12:1),agir?.94:crit?.9:1,yon(e)))vur.add(s);
  }
  if(acik){
   const c0=FOLEY281.contact,r0=FOLEY281.release;
