@@ -14,21 +14,30 @@ const SES1151=(()=>{
  const hazir=k=>!!(typeof SMP!=='undefined'&&SMP[ad(k)]&&SMP[ad(k)].some(Boolean));
  /* mp3 çözücünün baştaki sessizliği: temas anı kaymasın */
  function basla(b){let o=BAS.get(b);if(o===undefined){const d=b.getChannelData(0),n=Math.min(d.length,b.sampleRate*.09|0);let m=0,i=0;for(let j=0;j<n;j++)m=Math.max(m,Math.abs(d[j]));m*=.1;while(i<n&&Math.abs(d[i])<m)i++;o=i<n?Math.max(0,i/b.sampleRate-.0015):0;BAS.set(b,o);}return o;}
+ /* Ayrı vuruş yolu: ana sıkıştırıcı üst üste binen sesleri tek seviyeye bastırıp yeni kaydı yutuyordu. Yeni ses kendi yumuşak sınırlayıcısından geçer,
+    eski efektler vuruş anında ~0,1 sn hafifçe geri çekilir (konuşma ve müzik değil). Efekt ayarı ve konuşma kısması AU.sfx10'dan okunur; sessize alma AU.gate'te kalır. */
+ let yol=null;
+ function hat(c){
+  if(yol&&yol.c===c){if(!yol.dip&&VOL10.ok)araya();return yol;}
+  const b=c.createGain(),l=c.createDynamicsCompressor();l.threshold.value=-9;l.knee.value=8;l.ratio.value=5;l.attack.value=.002;l.release.value=.14;b.gain.value=.8;b.connect(l);l.connect(AU.gate||AU.m);yol={c,b,dip:null};if(VOL10.ok)araya();return yol;
+ }
+ function araya(){const d=yol.c.createGain();AU.m.disconnect();AU.m.connect(d);d.connect(AU.sfx10);yol.dip=d;}
+ function cek(t,on_){const g=yol.dip?.gain;if(!g)return;g.cancelScheduledValues(t);g.setTargetAtTime(on_>1?.45:.6,t,.004);g.setTargetAtTime(1,t+(on_>1?.12:.08),.07);}
  const yon=e=>{const m=camera.matrixWorld.elements;return Math.max(-.4,Math.min(.4,((e.x-P.x)*m[0]+(e.z-P.z)*m[2])/12));};
  function cal(k,g,hz,yan,gec){
   if(!canli()||!hazir(k))return false;const c=AU.ctx,t=c.currentTime,on_=ONEM[k]??1;
   if(t-(son[k]??-9)<(ARA[k]||.055))return false;if(S.n>=EN+(on_>2?2:0)-(on_<1?2:0)){S.yut++;return false;}
   const L=SMP[ad(k)];let i=Math.floor(Math.random()*L.length);if(L.length>1&&i===once[k])i=(i+1)%L.length;const b=L[i];if(!b)return false;
   try{const a=c.createBufferSource(),v=c.createGain();a.buffer=b;a.playbackRate.value=(hz||1)*(.965+Math.random()*.07);
-   v.gain.value=GUC[k]*g*(.92+Math.random()*.16)*Math.min(1,+SET.impact)*(VOL10.ok?1:Math.min(1,+SET.sfxVol));a.connect(v);let u=v;
-   if(yan&&c.createStereoPanner){u=c.createStereoPanner();u.pan.value=yan;v.connect(u);}u.connect(AU.m);
+   v.gain.value=GUC[k]*g*(.92+Math.random()*.16)*Math.min(1,+SET.impact)*(VOL10.ok&&AU.sfx10?AU.sfx10.gain.value:Math.min(1,+SET.sfxVol));const h=hat(c);a.connect(v);let u=v;
+   if(yan&&c.createStereoPanner){u=c.createStereoPanner();u.pan.value=yan;v.connect(u);}u.connect(h.b);if(on_>0&&!gec)cek(t,on_);
    S.n++;a.onended=()=>{S.n=Math.max(0,S.n-1);a.disconnect();v.disconnect();if(u!==v)u.disconnect();};a.start(t+(gec||0),k==='savur'?0:basla(b));son[k]=t+(gec||0);once[k]=i;S.sayi[k]=(S.sayi[k]||0)+1;S.son=k;return true;}catch(x){S.hata++;S.err=String(x);return false;}
  }
  /* vuruşun cinsi: düşmanın gövdesi + silah + ağırlık */
  const KUNT=/mace|hammer|flail|staff/;
  function yuzey(e){const t=e.t||'',r=e.d?.rig;if(/golem|stone|gargoyle/.test(t))return 'tas';if((e.res?.phys||0)>=17||e.armorT>0||/knight|smelter|iron/.test(t))return 'celik';if(r==='skel')return 'kemik';if(r==='construct')return 'tas';return 'et';}
  function sec(e,s,q,crit,el){
-  const T=s.sk?.tags||[],agir=!!(s.big||s.combo>=2||q.landing272||q.kb>=5),bitti=e.hp<=0,y=yuzey(e),yakin=T.includes('melee')||q.local272||q.landing272;
+  const T=s.sk?.tags||[],agir=!!(s.big||s.combo>=2||q.landing272),/* q.kb değil: geliştirmeler her vuruşta büyütüyor */bitti=e.hp<=0,y=yuzey(e),yakin=T.includes('melee')||q.local272||q.landing272;
   if(!yakin&&el&&el!=='phys')return s.key==='c_kivilcim'?null:el==='fire'?'ates':el==='cold'?'buz':el==='light'?'simsek':null;/* Kıvılcım Oku'nun kendi ağır sesi var (875) */
   if(!yakin)return y==='et'?'sapla':y;
   const r=P.rig,kunt=KUNT.test(r?.wm10||r?.wm498||'');
@@ -39,7 +48,7 @@ const SES1151=(()=>{
   return agir?'bic':'kes';/* ritimli vuruşların çoğu kritik: kritik ayrı tür değil, daha tok kesme */
  }
  function temas(e,s,q,crit,el){
-  if(!e||!s||s.cosm||s.call||e.pvp!=null||e.dummy10||!q?.cue262||P.dead||!canli())return;if(vur.has(s)&&e.hp>0)return;
+  if(!e||!s||s.cosm||s.call||e.pvp!=null||e.dummy10||!(q?.cue262||q?.local272)||P.dead||!canli())return;if(vur.has(s)&&e.hp>0)return;
   const k=sec(e,s,q,crit,el);if(!k)return;if(vur.has(s)&&k!=='kop'&&k!=='oldur')return;
   const agir=!!(s.big||s.combo>=2);if(cal(k,(agir?1.12:1)*(crit?1.12:1),agir?.94:crit?.9:1,yon(e)))vur.add(s);
  }

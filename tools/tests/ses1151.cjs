@@ -1,9 +1,9 @@
 // 1151: her tür doğru seçilir, dosyalar yerinde ve yayın listesinde, eski ses zinciri aynen döner, kapalıyken katman yok.
 const fs=require('fs'),vm=require('vm'),path=require('path'),K=path.join(__dirname,'../..');let hata=0;const ol=(k,m)=>{if(!k){hata++;console.error('✘',m);}};
 const kod=fs.readFileSync(K+'/src/js/x/1151_vurus_sesi.js','utf8'),cal=[];
-const buf={sampleRate:44100,getChannelData:()=>new Float32Array(9000).fill(.5)},dug=()=>({gain:{},pan:{},playbackRate:{},connect(){},disconnect(){},start(){cal.push(this)}});
-const ctx={state:'running',currentTime:1,createBufferSource:dug,createGain:dug,createStereoPanner:dug};let zincir=0;const L={};
-const c={LOW:false,SMPB64:{},SMP:{},AU:{ctx,m:{}},SET:{sound:true,sfxVol:1,impact:1},MODE:'play',NET:{},Z:{kind:'dungeon'},VOL10:{ok:true},ST:{maxHp:100},audible10:()=>true,acik710:()=>true,camera:{matrixWorld:{elements:new Array(16).fill(0)}},
+const buf={sampleRate:44100,getChannelData:()=>new Float32Array(9000).fill(.5)},par=()=>({value:1,cancelScheduledValues(){},setTargetAtTime(v){this.d=(this.d||[]).concat(v)}}),dug=()=>({gain:par(),pan:{},playbackRate:{},threshold:{},knee:{},ratio:{},attack:{},release:{},connect(){},disconnect(){},start(){cal.push(this)}});
+const ctx={state:'running',currentTime:1,createBufferSource:dug,createGain:dug,createStereoPanner:dug,createDynamicsCompressor:dug};let zincir=0;const L={};
+const c={LOW:false,SMPB64:{},SMP:{},AU:{ctx,m:dug(),gate:dug(),sfx10:dug()},SET:{sound:true,sfxVol:1,impact:1},MODE:'play',NET:{},Z:{kind:'dungeon'},VOL10:{ok:true},ST:{maxHp:100},audible10:()=>true,acik710:()=>true,camera:{matrixWorld:{elements:new Array(16).fill(0)}},
  P:{x:0,z:0,rig:{wm10:'sword'}},FOLEY281:{contact(){zincir++;return 'eski'},release(){return 'eski'}},ON:{add(e,f){L[e]=f}},console};
 vm.createContext(c);vm.runInContext(kod+';globalThis.X=SES1151;',c);const X=c.X;for(const k in c.SMPB64)c.SMP[k]=c.SMPB64[k].map(()=>buf);
 const yayin=['beta','demo'].map(a=>fs.readFileSync(`${K}/ops/cloudflare/${a}.assets`,'utf8').split('\n'));
@@ -16,6 +16,8 @@ for(const [el,k] of [['fire','ates'],['cold','buz'],['light','simsek']])ol(X.sec
 ol(X.sec(et,V({key:'c_kivilcim'},['spell']),q,false,'light')===null,'Kıvılcım Oku kendi sesinde kalır');
 c.P.rig.wm10='hammer';ol(X.sec(et,V({}),q,false,'phys')==='carp'&&X.sec(et,V({combo:2}),q,false,'phys')==='ez','künt silah');c.P.rig.wm10='sword';
 c.SET.gore437=0;ol(X.sec({...et,hp:0},V({big:1}),q,false,'phys')==='oldur','parçalanma kapalıyken kopma yok');c.SET.gore437=1;
+ol(X.sec(et,V({combo:0}),{cue262:1,kb:5.6},true,'phys')==='kes','büyümüş geri itme ve kritik biçme sayılmaz');
+{ctx.currentTime=1.5;const o=cal.length;c.FOLEY281.contact({...et,hp:-5},V({combo:3}),{local272:true,kb:8},false,'phys');ol(cal.length===o+1&&X.S.son==='kop','zincir sonu öldürürse kopar: '+X.S.son);cal.length=0;zincir=0;ctx.currentTime=1.9;}
 const s=V({});ol(c.FOLEY281.contact(et,s,q,false,'phys')==='eski'&&cal.length===1,'eski zincir + tek katman');ctx.currentTime=2;c.FOLEY281.contact(et,s,q,false,'phys');ol(cal.length===1&&zincir===2,'aynı savuruşta ikinci kez binmez');
 for(let i=0;i<40;i++){ctx.currentTime+=.06;c.FOLEY281.contact(et,V({}),q,false,'phys');}ol(cal.length<=6,'eşzamanlı ses sınırı '+cal.length);
 c.SET.ses1151=false;const b=cal.length;ctx.currentTime=99;X.S.n=0;c.FOLEY281.contact(et,V({}),q,false,'phys');ol(cal.length===b,'kapalıyken katman yok');ol(!X.S.err,X.S.err);

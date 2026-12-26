@@ -1053,4 +1053,4 @@
 | `x/1148_cadi_buyu.js` | 1148 · Fırtına Cadısı'nın tam vücut büyü ve silah hareketleri (Emre, 26 Ara: "her biri epic, çok güçlü hissettirsin"). | 2 |
 | `x/1149_darbe_izi.js` | 1149 · Darbe gövdeye işler (Emre, 26 Ara: "kılıç vücudunda izler bırakmalı, büyü vücuduna etki etmeli, parçalar uçmalı, kopmalı"). | 19 |
 | `x/1150_dovus_sahnesi.js` | 1150 · Dövüş sahnesi (Emre, 26 Ara: "animasyonların kendini göstermesi lazım, daha belirgin, ne olduğu belli olsun"). | 12 |
-| `x/1151_vurus_sesi.js` | 1151 · Gerçekçi vuruş sesleri (Emre, 26 Ara 2026: "aşırı değiştirme, ekleme yap, güçlü olsun, oyuncak olmasın; yeni kesme biçme çarpma sesleri, baya gerçekçi"). | 5 |
+| `x/1151_vurus_sesi.js` | 1151 · Gerçekçi vuruş sesleri (Emre, 26 Ara 2026: "aşırı değiştirme, ekleme yap, güçlü olsun, oyuncak olmasın; yeni kesme biçme çarpma sesleri, baya gerçekçi"). | 6 |
