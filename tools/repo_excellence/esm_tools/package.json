@@ -1,0 +1,1 @@
+{"name":"ashbelow-esm-audit","version":"1.0.0","private":true,"description":"Optional scoped dependency analysis for explicit server ESM modules only","devDependencies":{"dependency-cruiser":"18.9.1","knip":"6.58.0"}}

@@ -173,6 +173,7 @@ const TRACE271=(()=>{
  function armed(r){return r?.root?.visible!==false&&r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
  return {
   sweep(s,r,h){
+   /* 997: hazır hilal kılıcın yolunu izlemiyordu, gerçek savuruşta yalnız ağızdan doğan iz kalır */if(typeof VURUS997!=='undefined'&&VURUS997.X.cur)return;
    const q=casts.get(s),side=(s.combo===1||h%2)?1:-1,face=P.face;
    const mat=fadeMat(typeof CMB750==='undefined'?0xffffff:CMB750.izRengi(0xffffff),1);mat.vertexColors=true;
    const m=new THREE.Mesh(crescent(),mat);
@@ -214,13 +215,15 @@ const TRACE271=(()=>{
    }
    const a=rail(0),dual=(r.wm10==='blades'&&r.weaponL10?.visible),b=dual&&!LOW?rail(1):null;
    const d=P.actDur,ph=d>0?P.actT/d:0,hit=d>0?(P.actContact07||d*.4)/d:.4;
-   if(P.act&&P.actStamp===current.stamp&&ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41)){
+   /* 997 klibi oynarken pencereyi klip verir: gerilirken ve kılıç durunca iz doğmaz */const V9=typeof VURUS997!=='undefined'&&VURUS997.X.cur?VURUS997:null;
+   if(P.act&&P.actStamp===current.stamp&&(V9?V9.savrulur():ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41))){
     const wide=current.confirmed&&T-current.impact<.105;
     sample(a,current.w,current.kind,wide);
     if(wide&&current.fin)scatter(a,current);
     if(b)sample(b,r.weaponL10,current.kind,current.confirmed&&T-current.impact>=.045&&T-current.impact<.12);
    }
    draw(a,current);if(b)draw(b,current);
+   /* 1150'nin şeridi aynı ağzı çizer: ikisi üst üste binmesin, ölçüm (contact) sürer; mızrak dürtüşünün ince izi yalnız burada */if(V9&&typeof SAHNE1150!=='undefined'&&SAHNE1150.on()&&!b&&current.kind!==3)a.m.visible=false;
    if(rails[1]&&!b)reset(rails[1]);
    if(!P.act&&!a.n&&!b?.n)current=null;
   },

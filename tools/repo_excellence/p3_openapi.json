@@ -1,0 +1,583 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ashbelow local API contract pilot",
+    "version": "1.0.0",
+    "description": "Only a test oracle for selected Worker wire shapes. Synthetic local fixture; no live host, no feature enablement, and no production authorization claim. Domain responses beyond save ACK/state are not fully modeled."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Loopback-only synthetic fixture (example port; never production)."
+    }
+  ],
+  "tags": [
+    {
+      "name": "save",
+      "description": "Revision-bound save wire envelope."
+    },
+    {
+      "name": "market",
+      "description": "Staged market command envelope."
+    },
+    {
+      "name": "weekly",
+      "description": "Staged weekly command envelopes."
+    }
+  ],
+  "security": [
+    {
+      "syntheticIdentity": []
+    }
+  ],
+  "paths": {
+    "/api/saves/{slot}": {
+      "parameters": [
+        {
+          "name": "slot",
+          "in": "path",
+          "required": true,
+          "description": "Numerical character slot.",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          }
+        }
+      ],
+      "get": {
+        "operationId": "get_save_slot",
+        "tags": [
+          "save"
+        ],
+        "summary": "get save slot",
+        "description": "Read only the selected slot bound to the authenticated account.",
+        "responses": {
+          "200": {
+            "description": "Current revision and opaque record or tombstone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/saveState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No verified account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Account changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "put_save_slot",
+        "tags": [
+          "save"
+        ],
+        "summary": "put save slot",
+        "description": "Apply a revision-bound save/create/delete operation. Authorization, row identity, snapshot validation and CAS remain server responsibilities.",
+        "responses": {
+          "200": {
+            "description": "Revision acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/saveAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request or invalid domain value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified account unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin, character, or authorization rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "State conflict or exact receipt conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Incorrect JSON media type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependency or verified primary database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./save_api_contracts.schema.json#/definitions/saveEnvelope"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "$ref": "#/components/parameters/account"
+          }
+        ]
+      }
+    },
+    "/api/v10/market/action": {
+      "post": {
+        "operationId": "market_action",
+        "tags": [
+          "market"
+        ],
+        "summary": "market action",
+        "description": "Staged verified-character market operation. This document does not enable live features.",
+        "responses": {
+          "200": {
+            "description": "Market operation receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Actual domain receipt; this pilot does not assert the complete domain result schema."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request or invalid domain value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified account unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin, character, or authorization rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "State conflict or exact receipt conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Incorrect JSON media type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependency or verified primary database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Feature disabled or listing unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds the bounded JSON limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./save_api_contracts.schema.json#/definitions/marketCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          }
+        ]
+      }
+    },
+    "/api/v10/weekly/reserve": {
+      "post": {
+        "operationId": "reserve_weekly",
+        "tags": [
+          "weekly"
+        ],
+        "summary": "reserve weekly",
+        "description": "Staged weekly reservation for an eligible server-resolved character.",
+        "responses": {
+          "200": {
+            "description": "Reservation receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Actual domain receipt; this pilot does not assert the complete domain result schema."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request or invalid domain value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified account unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin, character, or authorization rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "State conflict or exact receipt conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Incorrect JSON media type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependency or verified primary database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Feature disabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds the bounded JSON limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./save_api_contracts.schema.json#/definitions/weeklyReserve"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          }
+        ]
+      }
+    },
+    "/api/v10/weekly/finish": {
+      "post": {
+        "operationId": "finish_weekly",
+        "tags": [
+          "weekly"
+        ],
+        "summary": "finish weekly",
+        "description": "Submit a formula-only result. Schema-valid claims are not evidence of physical gameplay.",
+        "responses": {
+          "200": {
+            "description": "Formula-only result receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Actual domain receipt; this pilot does not assert the complete domain result schema."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request or invalid domain value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified account unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin, character, or authorization rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "State conflict or exact receipt conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Incorrect JSON media type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependency or verified primary database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Feature or attempt unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds the bounded JSON limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./save_api_contracts.schema.json#/definitions/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./save_api_contracts.schema.json#/definitions/weeklyFinish"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "syntheticIdentity": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-fixture-user",
+        "description": "Only for test fixtures. Real Worker verifies its own server-side session."
+      }
+    },
+    "parameters": {
+      "origin": {
+        "name": "Origin",
+        "in": "header",
+        "required": true,
+        "description": "Same origin is validated by actual Worker.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "account": {
+        "name": "x-km-save-account",
+        "in": "header",
+        "required": true,
+        "description": "Revision write must target current verified account.",
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

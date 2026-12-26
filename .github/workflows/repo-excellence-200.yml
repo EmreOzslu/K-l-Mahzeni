@@ -1,0 +1,132 @@
+name: Repo Excellence 200
+on:
+  pull_request:
+  push:
+    branches: [main, dot/repo-excellence-200]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repo-excellence-200-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.16'
+      - name: Isolated tool parser
+        run: |
+          npm --prefix tools/repo_excellence/source_tools ci --ignore-scripts --no-audit --no-fund
+          lint_dir="$RUNNER_TEMP/r200-source-lint"
+          mkdir -p "$lint_dir"
+          cp tools/repo_excellence/source_lint_tools/{package.json,package-lock.json,biome.json} "$lint_dir/"
+          npm ci --prefix "$lint_dir" --ignore-scripts --no-audit --no-fund
+          echo "KM_LINT_TOOLS=$lint_dir" >> "$GITHUB_ENV"
+          python3 -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.3
+      - name: Repo integrity, coordination and tool fixtures
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 tools/build.py --verify --check
+          python3 tools/tests/build_verify_test.py
+          python3 tools/tests/repo_links_test.py
+          python3 tools/repo_links.py
+          python3 tools/tests/test_agent.py
+          python3 tools/tests/test_hybrid_guard.py
+          python3 tools/repo_excellence/test_coordination.py
+          python3 tools/repo_excellence/test_android_attestation.py
+          python3 tools/repo_excellence/test_dependency_inventory.py
+          python3 tools/repo_excellence/test_dependency_scan_evidence.py
+          python3 tools/repo_excellence/test_history_secret_evidence.py
+          python3 tools/repo_excellence/test_workflow_pin_plan.py
+          python3 tools/repo_excellence/test_branch_triage.py
+          python3 tools/repo_excellence/assets_quantization_fullgate_test.py
+          python3 tools/repo_excellence/test_staged_release.py
+          python3 tools/repo_excellence/perf_natural10_gate_test.py
+          python3 tools/repo_excellence/perf_natural10_v2_gate_test.py
+          python3 tools/repo_excellence/perf_natural_well_test.py
+          python3 tools/repo_excellence/assets_ktx2_test.py
+          python3 tools/repo_excellence/test_merge_candidate.py
+          python3 tools/repo_excellence/test_queue_policy_bisect.py
+          python3 tools/repo_excellence/test_task_evidence_history.py
+          python3 tools/repo_excellence/test_progress_dashboard.py
+          python3 tools/repo_excellence/test_cache_key.py
+          python3 tools/repo_excellence/test_workflow_contract.py
+          python3 tools/repo_excellence/test_release_transition.py
+          python3 tools/repo_excellence/docs_claim_audit_test.py
+          python3 tools/repo_excellence/assets_p3_test.py
+          python3 tools/repo_excellence/test_workflow_security.py
+          python3 tools/repo_excellence/test_artifact_integrity.py
+          python3 tools/repo_excellence/source_handoff_test.py
+          python3 tools/repo_excellence/test_release_verify.py
+          python3 tools/repo_excellence/test_ci_lane.py
+          python3 tools/repo_excellence/test_source_trace.py
+          python3 tools/repo_excellence/test_impact.py
+          python3 tools/repo_excellence/assets_test.py
+          python3 tools/repo_excellence/assets_evidence_test.py
+          python3 tools/repo_excellence/perf_evidence_test.py
+          python3 tools/repo_excellence/health_test.py
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/test_input_lifecycle.cjs
+      - name: Isolated API schema differential tests
+        run: |
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          cp tools/repo_excellence/schema-dev/{package.json,package-lock.json} "$d/"
+          npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+          KM_SCHEMA_DEPS="$d" node --test tools/repo_excellence/save_api_contracts.test.mjs
+      - name: Scoped ESM graph and fixture checks
+        run: |
+          npm ci --prefix tools/repo_excellence/esm_tools --ignore-scripts --no-audit --no-fund
+          python3 tools/repo_excellence/esm_audit_test.py
+      - name: Scoped local D1 integration (isolated synthetic databases)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{tree}" 2>/dev/null &&
+             git diff --quiet "$BASE_SHA" HEAD -- ops/cloudflare/account tools/repo_excellence/d1-dev tools/repo_excellence/test_runner.cjs; then
+            echo 'D1 scope unchanged; local Worker regression not rerun.'
+          else
+            d=$(mktemp -d)
+            trap 'rm -rf "$d"' EXIT
+            cp tools/repo_excellence/d1-dev/{package.json,package-lock.json} "$d/"
+            npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+            KM_D1_DEPS="$d" node tools/repo_excellence/test_runner.cjs --suite R200-local-d1
+          fi
+      - name: Reject newly introduced workflow security findings
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{tree}"
+          python3 tools/repo_excellence/workflow_security.py --base "$BASE_SHA" --gate --out qa_out/repo-excellence/workflow-security.json
+      - name: Read-only architecture and asset reports
+        run: |
+          mkdir -p qa_out/repo-excellence
+          if [ ! -f qa_out/repo-excellence/workflow-security.json ]; then python3 tools/repo_excellence/workflow_security.py --out qa_out/repo-excellence/workflow-security.json; fi
+          node tools/repo_excellence/source_audit.cjs --out qa_out/repo-excellence/source.json
+          node tools/repo_excellence/source_clone_audit.cjs --ast qa_out/repo-excellence/source.json --out qa_out/repo-excellence/source-clones.json
+          python3 tools/repo_excellence/source_trace.py --out qa_out/repo-excellence/source-trace.json
+          node tools/repo_excellence/source_settings_audit.cjs --out qa_out/repo-excellence/settings.json
+          python3 tools/repo_excellence/progress_dashboard.py --ref HEAD > qa_out/repo-excellence/progress.json
+          python3 tools/repo_excellence/health.py --source qa_out/repo-excellence/source.json --out qa_out/repo-excellence/health.json
+          python3 tools/repo_excellence/assets_guard.py --json qa_out/repo-excellence/assets.json
+          python3 tools/repo_excellence/artifact_integrity.py create --root . --sha "$GITHUB_SHA" --file index.html --file sw.js --file manifest.webmanifest --out qa_out/repo-excellence/artifact-integrity.json
+          python3 tools/repo_excellence/artifact_integrity.py verify --root . --expected-sha "$GITHUB_SHA" --manifest qa_out/repo-excellence/artifact-integrity.json
+      - name: Evidence artifacts (no secrets, no live account data)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: repo-excellence-${{ github.sha }}
+          path: qa_out/repo-excellence/*.json
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+'use strict';
+// Explicit, audited local-only suite registry. This runner never downloads
+// tools, accepts arbitrary commands, or starts a live login/load test.
+const fs=require('node:fs'), path=require('node:path'), cp=require('node:child_process');
+const root=path.resolve(__dirname,'../..');
+const A='ops/cloudflare/account/',T='tools/tests/',R='tools/repo_excellence/';
+const suite=(id,file,tags,mode='host',timeout=120000,args=[])=>Object.freeze({id,file,tags:Object.freeze(tags),mode,timeout,args:Object.freeze(args)});
+const suites=Object.freeze([
+ suite('R200-test-runner',R+'test_runner.test.cjs',['harness','quick']),
+ suite('R200-save-properties',R+'save_properties.test.mjs',['save','schema','privacy','replay','quick']),
+ suite('R200-save-migration-backup',R+'save_migration_backup.test.mjs',['save','migration','db','quick']),
+ suite('R200-critical',T+'critical_regression.cjs',['critical','regression'],'host',1200000),
+ suite('R200-class-lock',T+'sinif278.cjs',['class','combat','quick']),
+ suite('R200-item-integrity',T+'item_integrity977.cjs',['loot','inventory','quick']),
+ suite('R200-projectile',T+'v10_projectile1053.cjs',['combat','projectile','quick']),
+ suite('R200-life',T+'polish_lifecycle.cjs',['lifecycle','quick']),
+ suite('R200-settings',T+'settings_roundtrip_polish.cjs',['ui','settings','quick']),
+ suite('R200-save-auto',A+'auto-save-checks.mjs',['save','lifecycle','quick']),
+ suite('R200-save-restore',A+'restore-checks.mjs',['save','migration','quick']),
+ suite('R200-save-status',A+'canonical-status-checks.mjs',['save','canonical','quick']),
+ suite('R200-save-conflict',A+'v10-c4-save-conflict-checks.mjs',['save','privacy','replay','quick']),
+ suite('R200-save-scope',A+'scope-checks.mjs',['save','privacy','quick']),
+ suite('R200-save-runtime',A+'v10-p45-save-runtime.test.mjs',['save','canonical'],'browser',300000),
+ suite('R200-save-old',T+'eski_kayit1118.cjs',['migration','legacy'],'synthetic-game',300000),
+ suite('R200-economy',A+'economy1054.test.mjs',['economy','idempotency','db'],'host',180000),
+ suite('R200-weekly',A+'weekly1055.test.mjs',['leaderboard','idempotency','db'],'host',180000),
+ suite('R200-character',A+'character1056.test.mjs',['character','db','save']),
+ suite('R200-generation',A+'generation_guard1057.test.mjs',['character','db','save']),
+ suite('R200-routes',A+'v10-c5-routes.test.mjs',['api','economy','privacy']),
+ suite('R200-local-d1',A+'v10-d1-local.test.mjs',['db','api'],'host',300000),
+ suite('R200-online-sync',A+'online-sync-checks.mjs',['network','party','quick']),
+ suite('R200-brorest-recovery',A+'brorest-recovery-checks.mjs',['network','party','quick']),
+ suite('R200-floor-order',T+'kat_sirasi950.cjs',['floor','quick']),
+ suite('R200-input-life', 'tools/test_input_lifecycle.cjs',['input','lifecycle','quick']),
+ suite('R200-party-browser',T+'v10_c7_party_web.py',['party','network'],'browser',360000),
+ suite('R200-mobile-browser','tools/qa_mobile_first.py',['mobile','ui'],'browser',900000),
+ suite('R200-class-browser',T+'class_creator_web.py',['class','ui'],'browser',180000),
+ suite('R200-floor-browser',T+'kat_sirasi950_web.py',['floor'],'browser',240000),
+ suite('R200-browser-matrix',R+'test_browser_matrix.py',['ui','class','matrix'],'browser',900000),
+]);
+function validSeed(x){return /^\d{1,10}$/.test(String(x))&&Number(x)<=0xffffffff;}
+function parse(argv){
+ const opts={ids:[],tags:[],seed:'314159',list:false,browser:false,report:null,help:false};
+ for(let i=0;i<argv.length;i++){
+  const a=argv[i];
+  if(a==='--list')opts.list=true;
+  else if(a==='--help'||a==='-h')opts.help=true;
+  else if(a==='--include-browser')opts.browser=true;
+  else if(['--suite','--tag','--seed','--report'].includes(a)){
+    const v=argv[++i];if(!v||v.startsWith('--'))throw Error('Eksik değer: '+a);
+    if(a==='--suite')opts.ids.push(v);
+    else if(a==='--tag')opts.tags.push(v);
+    else if(a==='--seed')opts.seed=v;
+    else opts.report=v;
+  }else throw Error('Bilinmeyen parametre: '+a);
+ }
+ if(!validSeed(opts.seed))throw Error('Seed uint32 olmalı');
+ return opts;
+}
+function select(opts,registry=suites){
+ for(const id of opts.ids)if(!registry.some(s=>s.id===id))throw Error('Bilinmeyen test: '+id);
+ for(const tag of opts.tags)if(!registry.some(s=>s.tags.includes(tag)))throw Error('Bilinmeyen etiket: '+tag);
+ let selected=registry.filter(s=>opts.ids.length||opts.tags.length?opts.ids.includes(s.id)||opts.tags.some(t=>s.tags.includes(t)):opts.list||s.tags.includes('quick'));
+ if(!opts.browser&&!opts.list){
+  if(opts.ids.some(id=>registry.find(s=>s.id===id).mode==='browser'))throw Error('Tarayıcı için --include-browser gerekir');
+  selected=selected.filter(s=>s.mode!=='browser');
+ }
+ if(!selected.length)throw Error('Seçilen kapsam boş');
+ return selected;
+}
+function safeEnv(seed,source=process.env){
+ const env={TZ:'UTC',NODE_ENV:'test',KM_TOHUM:String(seed),KM_TARIH:'2026-12-24',PYTHONDONTWRITEBYTECODE:'1'};
+ for(const k of ['PATH','HOME','USERPROFILE','SystemRoot','TMP','TEMP','TMPDIR','PLAYWRIGHT_BROWSERS_PATH','KM_CHROMIUM','KM_CHROME','CHROME_PATH','KM_D1_DEPS','DISPLAY'])
+   if(source[k]!==undefined)env[k]=String(source[k]);
+ return env;
+}
+function command(s){
+ if(s.file.endsWith('.py'))return ['python3',[s.file,...s.args]];
+ if(s.file.endsWith('.test.cjs')||s.file.endsWith('.test.mjs'))return [process.execPath,['--test',s.file,...s.args]];
+ return [process.execPath,[s.file,...s.args]];
+}
+// Report only a bounded diagnostic tail; keep synthetic tests' logs local,
+// redact common accidental credential/email patterns, never upload automatically.
+function diagnostic(out){
+ return String(out||'').replace(/(authorization|cookie|token|password|secret|api[_-]?key)\s*[:=]\s*[^,\r\n ]+/gi,'$1=[redacted]')
+ .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[redacted-email]')
+ .replace(/https?:\/\/[^\s"']+/gi,'[url]').slice(-2400);
+}
+function runSuite(s,opts,execute=cp.spawnSync){
+ const started=Date.now(),[exe,args]=command(s);
+ const replay=`node tools/repo_excellence/test_runner.cjs --suite ${s.id} --seed ${opts.seed}${s.mode==='browser'?' --include-browser':''}`;
+ if(!fs.existsSync(path.join(root,s.file)))return {id:s.id,mode:s.mode,tags:s.tags,status:'failed',ms:0,reason:'suite_missing',replay};
+ let r;
+ try{r=execute(exe,args,{cwd:root,env:safeEnv(opts.seed),encoding:'utf8',timeout:s.timeout,maxBuffer:4*1024*1024,killSignal:'SIGKILL'});}
+ catch(e){r={error:e,status:null};}
+ const passed=r.status===0&&!r.error;
+ const result={id:s.id,mode:s.mode,tags:s.tags,status:passed?'passed':'failed',ms:Date.now()-started,exit:r.status??null,replay};
+ if(!passed){result.reason=r.error?.code||r.signal||'nonzero_exit';result.diagnostic=diagnostic((r.stdout||'')+'\n'+(r.stderr||'')+'\n'+(r.error?.message||''));}
+ return result;
+}
+function main(argv){
+ const opts=parse(argv);
+ if(opts.help){console.log('node tools/repo_excellence/test_runner.cjs [--list] [--suite ID] [--tag ETIKET] [--seed UINT32] [--include-browser] [--report /local/report.json]');return 0;}
+ if(new Set(suites.map(s=>s.id)).size!==suites.length)throw Error('Tekrarlanan test ID');
+ const selected=select(opts);
+ if(opts.list){for(const s of selected)console.log([s.id,s.mode,s.tags.join(','),s.file].join('\t'));return 0;}
+ const commit=cp.spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).stdout?.trim()||null;
+ const started=new Date().toISOString(),results=[];
+ for(const s of selected){
+   const result=runSuite(s,opts);results.push(result);
+   console.log(`${result.status==='passed'?'PASS':'FAIL'} ${s.id} · ${result.mode} · ${result.ms} ms`);
+   if(result.status==='failed')console.error(result.reason+'\n'+(result.diagnostic||'')+'\nTekrar: '+result.replay);
+ }
+ const passed=results.filter(x=>x.status==='passed').length;
+ const report={schema:1,commit,started,seed:Number(opts.seed),scope:'local synthetic; browser != physical device',passed,failed:results.length-passed,results};
+ if(opts.report){fs.writeFileSync(opts.report,JSON.stringify(report,null,2)+'\n',{mode:0o600,flag:'w'});}
+ console.log(JSON.stringify({passed,failed:report.failed,seed:report.seed,commit,report:!!opts.report}));
+ return Number(report.failed>0);
+}
+module.exports={suites,parse,select,safeEnv,diagnostic,command,runSuite,main};
+if(require.main===module){try{process.exitCode=main(process.argv.slice(2));}catch(e){console.error(e.message);process.exitCode=2;}}

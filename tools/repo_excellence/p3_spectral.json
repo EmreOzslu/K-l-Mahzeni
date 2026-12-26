@@ -1,0 +1,22 @@
+{
+  "extends": ["spectral:oas"],
+  "rules": {
+    "info-contact": "off",
+    "operation-operationId": "error",
+    "operation-operationId-unique": "error",
+    "operation-description": "error",
+    "operation-tags": "error",
+    "ashbelow-loopback-only": {
+      "description": "Pilot servers must be loopback-only.",
+      "severity": "error",
+      "given": "$.servers[*].url",
+      "then": {"function":"pattern","functionOptions":{"match":"^http://127\\.0\\.0\\.1:[0-9]+$"}}
+    },
+    "ashbelow-write-body": {
+      "description": "Write operations require a JSON request schema.",
+      "severity":"error",
+      "given":"$.paths[*][put,post]",
+      "then":{"field":"requestBody.content.application/json.schema","function":"truthy"}
+    }
+  }
+}

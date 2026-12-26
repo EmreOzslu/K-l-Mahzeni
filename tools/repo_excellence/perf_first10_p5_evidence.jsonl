@@ -1,0 +1,366 @@
+{"elapsed_s": 10.55, "kind": "navigation-complete"}
+{"elapsed_s": 11.36, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "title", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 30, "z": 26, "hp": 1, "kills": 0, "fps_hud": "107 fps", "draw_calls": 0, "loading": false, "title": true, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 18.99, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "create", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 0, "z": 0, "hp": 1, "kills": 0, "fps_hud": "64 fps", "draw_calls": 1, "loading": false, "title": false, "create": true, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 19.08, "kind": "action", "action": "enter synthetic character name"}
+{"elapsed_s": 21.99, "kind": "action", "action": "start adventure"}
+{"elapsed_s": 22.61, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "create", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "YENİ OYUN\nKül Kalesi\nKül Kalesi\nNasıl oynanır\nÖnce kuyuya\n\nKül Kalesi’nin meydanındaki Kül Kuyusu’na yürü. Kafes seni il", "x": 0, "z": 0, "hp": 1, "kills": 0, "fps_hud": "40 fps", "draw_calls": 1, "loading": true, "title": false, "create": true, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 28.85, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "ship176", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 0, "z": 0, "hp": 1, "kills": 0, "fps_hud": "40 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": true, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 40.25, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "play", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "YENİ OYUN\nKül Kalesi\nKül Kalesi\nNasıl oynanır\nÇıkış kilitliyse\n\nKat Bekçisi’ni bul ve öldür. Bıraktığı sandık çıkışı aça", "x": 30, "z": 32.8, "hp": 122, "kills": 0, "fps_hud": "39 fps", "draw_calls": 1, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 62.47, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "play", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "YENİ OYUN\nKül Kalesi\nKül Kalesi\nOstrel’den\nİki kül\n\nKuyudan çıkan kül sıcaktır, gökten inen soğuk. Kül Kalesi’nde ikisi ", "x": 30, "z": 32.8, "hp": 122, "kills": 0, "fps_hud": "39 fps", "draw_calls": 641, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 87.15, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "play", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "YENİ OYUN\nKül Kalesi\nKül Kalesi\nNasıl oynanır\nİksirin nasıl dolar\n\nDüşman öldürdükçe iksirin dolar (“Q” tuşu). Seçkin dü", "x": 30, "z": 32.8, "hp": 122, "kills": 0, "fps_hud": "39 fps", "draw_calls": 1, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 102.11, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "play", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 30, "z": 32.8, "hp": 122, "kills": 0, "fps_hud": "39 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 102.15, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 104.56, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 106.96, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 109.49, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 111.96, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 118.07, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 129.98, "kind": "action", "action": "click walk-to-well ring"}
+{"elapsed_s": 131.55, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "play", "panel": null, "npc_key": null, "panel_visible": false, "well_panel": false, "nearest": {"kind": "wp", "label": "Kül Kuyusu · Mahzene in", "x": 30, "z": 31.3, "well": true}, "loading_text": "", "x": 30.902374735803967, "z": 31.870482406215828, "hp": 122, "kills": 0, "fps_hud": "39 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 131.67, "kind": "action", "action": "key:f"}
+{"elapsed_s": 131.67, "kind": "well-native-target", "label": "Kül Kuyusu · Mahzene in", "position": [30.902374735803967, 31.870482406215828]}
+{"elapsed_s": 132.45, "kind": "checkpoint", "zone": "town", "floor": 0, "mode": "play", "panel": "npc", "npc_key": "wp", "panel_visible": true, "well_panel": true, "nearest": null, "loading_text": "", "x": 30.902374735803967, "z": 31.870482406215828, "hp": 122, "kills": 0, "fps_hud": "57 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 0, "game_errors": 0}
+{"elapsed_s": 132.45, "kind": "panel-observed", "panel": "npc", "npc_key": "wp", "visible": true, "well_panel": true, "title": "Kül Kuyusu", "style": {"display": "flex", "visibility": "visible", "rects": 1, "classes": "panel inis997 gwait"}, "buttons": [{"text": "", "id": "pHome149", "disabled": false}, {"text": "", "id": "pClose", "disabled": false}, {"text": "1", "id": "", "disabled": false}, {"text": "5", "id": "", "disabled": true}, {"text": "10", "id": "", "disabled": true}, {"text": "15", "id": "", "disabled": true}, {"text": "20", "id": "", "disabled": true}, {"text": "25\nPatron", "id": "", "disabled": true}, {"text": "30", "id": "", "disabled": true}, {"text": "35", "id": "", "disabled": true}, {"text": "40", "id": "", "disabled": true}, {"text": "45", "id": "", "disabled": true}, {"text": "50\nPatron", "id": "", "disabled": true}, {"text": "İniş", "id": "", "disabled": false}, {"text": "Sıralama", "id": "", "disabled": false}, {"text": "Mahzene in\n1. kat", "id": "", "disabled": false}]}
+{"elapsed_s": 135.74, "kind": "action", "action": "choose floor 1"}
+{"elapsed_s": 139.45, "kind": "action", "action": "descend via well menu"}
+{"elapsed_s": 140.69, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "1. KAT\nKül Mahzeni\nKafes Ağzı\nNasıl oynanır\nEve dönüş\n\nÇantan doldu ya da iksirin bitti mi? Kasaba portalı aç (“T” tuşu)", "x": 35.5, "z": 78.2, "hp": 122, "kills": 0, "fps_hud": "57 fps", "draw_calls": 1, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 34, "game_errors": 0}
+{"elapsed_s": 175.25, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "1. KAT\nKül Mahzeni\nKafes Ağzı\nDüşman\nBaca İblisi\n\nÖnünden değil yanından gelir. Ateşe dayanıklıdır, başka bir element ku", "x": 35.5, "z": 78.2, "hp": 122, "kills": 0, "fps_hud": "57 fps", "draw_calls": 1, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 66, "game_errors": 0}
+{"elapsed_s": 196.32, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "1. KAT\nKül Mahzeni\nKafes Ağzı\nNasıl oynanır\nAkıllı kuşan\n\nYeni eşyalara bakmaya vaktin yoksa akıllı kuşan (“G” tuşu): da", "x": 35.5, "z": 78.2, "hp": 122, "kills": 0, "fps_hud": "57 fps", "draw_calls": 1, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 66, "game_errors": 0}
+{"elapsed_s": 229.64, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "1. KAT\nKül Mahzeni\nKafes Ağzı\nNasıl oynanır\nAkıllı kuşan\n\nYeni eşyalara bakmaya vaktin yoksa akıllı kuşan (“G” tuşu): da", "x": 35.5, "z": 78.2, "hp": 122, "kills": 0, "fps_hud": "57 fps", "draw_calls": 839, "loading": true, "title": false, "create": false, "ship": false, "enemy_count": 34, "game_errors": 0}
+{"elapsed_s": 230.79, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 78.2, "hp": 122, "kills": 0, "fps_hud": "57 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 34, "game_errors": 0}
+{"elapsed_s": 231.67, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 232.56, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 233.47, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 234.38, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 235.36, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 236.33, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 237.29, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 238.31, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 261.2, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 261.26, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 77.44400000000003, "hp": 122, "kills": 0, "fps_hud": "71 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 34, "game_errors": 0}
+{"elapsed_s": 262.29, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 263.21, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 264.13, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 265.1, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 266.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 266.98, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 267.89, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 268.86, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 269.8, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 270.79, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 271.96, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 272.92, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 273.84, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 274.77, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 275.82, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 276.82, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 277.8, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 278.9, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 280.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 281.02, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 282.03, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 282.29, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 74.79837800000026, "hp": 122, "kills": 0, "fps_hud": "43 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 34, "game_errors": 0}
+{"elapsed_s": 283.62, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 284.59, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 285.59, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 286.51, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 287.75, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 289.19, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 290.11, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 291.08, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 292.03, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 292.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 294.05, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 294.98, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 296.11, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 297.09, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 297.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 298.98, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 299.91, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 300.86, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 302.26, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 303.18, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 303.23, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 73.60125200000047, "hp": 122, "kills": 0, "fps_hud": "29 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 33, "game_errors": 0}
+{"elapsed_s": 304.12, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 305.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 305.96, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 306.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 308.06, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 308.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 309.93, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 310.85, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 311.8, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 312.79, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 313.81, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 315.0, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 316.08, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 317.09, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 318.12, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 319.06, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 319.95, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 322.75, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 322.79, "kind": "action", "action": "key:z"}
+{"elapsed_s": 329.08, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 329.1, "kind": "action", "action": "key:z"}
+{"elapsed_s": 329.14, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 72.27825200000052, "hp": 122, "kills": 0, "fps_hud": "29 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 48, "game_errors": 0}
+{"elapsed_s": 333.6, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 333.61, "kind": "action", "action": "key:z"}
+{"elapsed_s": 335.99, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 336.01, "kind": "action", "action": "key:z"}
+{"elapsed_s": 338.1, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 338.11, "kind": "action", "action": "key:z"}
+{"elapsed_s": 345.55, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 345.58, "kind": "action", "action": "key:z"}
+{"elapsed_s": 349.42, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 349.44, "kind": "action", "action": "key:z"}
+{"elapsed_s": 349.49, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 72.27825200000052, "hp": 122, "kills": 0, "fps_hud": "17 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 37, "game_errors": 0}
+{"elapsed_s": 353.15, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 353.18, "kind": "action", "action": "key:z"}
+{"elapsed_s": 359.11, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 359.4, "kind": "action", "action": "key:z"}
+{"elapsed_s": 363.22, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 363.23, "kind": "action", "action": "key:z"}
+{"elapsed_s": 369.15, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 369.2, "kind": "action", "action": "key:z"}
+{"elapsed_s": 369.84, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.5, "z": 72.27825200000052, "hp": 122, "kills": 0, "fps_hud": "11 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 37, "game_errors": 0}
+{"elapsed_s": 371.4, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 371.4, "kind": "action", "action": "key:z"}
+{"elapsed_s": 373.98, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 373.99, "kind": "action", "action": "key:z"}
+{"elapsed_s": 376.61, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 376.62, "kind": "action", "action": "key:z"}
+{"elapsed_s": 379.22, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 379.23, "kind": "action", "action": "key:z"}
+{"elapsed_s": 384.48, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 384.49, "kind": "action", "action": "key:z"}
+{"elapsed_s": 387.16, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 387.18, "kind": "action", "action": "key:z"}
+{"elapsed_s": 393.21, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 393.22, "kind": "action", "action": "key:z"}
+{"elapsed_s": 393.27, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.54788927011873, "z": 70.2942457285429, "hp": 122, "kills": 0, "fps_hud": "11 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 37, "game_errors": 0}
+{"elapsed_s": 395.38, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 395.41, "kind": "action", "action": "key:z"}
+{"elapsed_s": 401.23, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 401.26, "kind": "action", "action": "key:z"}
+{"elapsed_s": 404.22, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 404.24, "kind": "action", "action": "key:z"}
+{"elapsed_s": 409.68, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 409.7, "kind": "action", "action": "key:z"}
+{"elapsed_s": 412.38, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 412.39, "kind": "action", "action": "key:z"}
+{"elapsed_s": 413.62, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 413.64, "kind": "action", "action": "key:z"}
+{"elapsed_s": 413.82, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.54788927011873, "z": 70.2942457285429, "hp": 122, "kills": 0, "fps_hud": "7 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 37, "game_errors": 0}
+{"elapsed_s": 415.25, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 415.28, "kind": "action", "action": "key:z"}
+{"elapsed_s": 416.74, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 416.76, "kind": "action", "action": "key:z"}
+{"elapsed_s": 419.09, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 419.12, "kind": "action", "action": "key:z"}
+{"elapsed_s": 420.3, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 420.31, "kind": "action", "action": "key:z"}
+{"elapsed_s": 421.68, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 421.7, "kind": "action", "action": "key:z"}
+{"elapsed_s": 423.2, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 423.21, "kind": "action", "action": "key:z"}
+{"elapsed_s": 424.65, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 424.7, "kind": "action", "action": "key:z"}
+{"elapsed_s": 425.73, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 427.08, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 428.28, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 429.34, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 430.27, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 431.2, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 432.63, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 433.73, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 433.9, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.57813153566841, "z": 68.83720518900806, "hp": 122, "kills": 2, "fps_hud": "9 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 434.79, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 435.79, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 436.73, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 437.75, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 438.71, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 439.69, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 440.68, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 441.71, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 442.7, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 443.68, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 444.66, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 445.69, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 446.76, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 447.73, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 448.72, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 449.71, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 450.66, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 451.6, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 452.52, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 453.44, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 454.42, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 454.52, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 34.60804718656069, "z": 68.62312083990032, "hp": 122, "kills": 2, "fps_hud": "6 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 455.9, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 456.96, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 457.48, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 458.19, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 459.04, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 459.8, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 460.41, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 461.1, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 461.65, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 462.27, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 462.81, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 463.67, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 464.55, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 465.12, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 465.69, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 466.35, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 466.96, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 467.59, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 468.15, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 468.69, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 469.53, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 470.13, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 470.76, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 471.3, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 471.88, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 472.42, "kind": "action", "action": "hold:a"}
+{"elapsed_s": 473.36, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 474.34, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 475.33, "kind": "action", "action": "hold:a,w"}
+{"elapsed_s": 475.38, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 33.55585662997542, "z": 68.23465040331493, "hp": 122, "kills": 2, "fps_hud": "7 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 476.24, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 477.31, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 478.26, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 479.28, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 480.41, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 481.34, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 482.59, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 483.68, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 484.61, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 486.11, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 487.13, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 488.62, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 489.28, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 489.84, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 490.85, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 491.39, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 492.66, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 493.6, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 494.55, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 495.53, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 495.63, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 34.17380740228875, "z": 66.36679979100144, "hp": 111.74251421487502, "kills": 2, "fps_hud": "13 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 496.55, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 497.53, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 498.5, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 499.41, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 500.35, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 501.3, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 502.2, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 503.12, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 504.06, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 504.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 505.98, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 507.09, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 508.03, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 508.96, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 509.89, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 510.84, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 511.86, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 512.81, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 513.78, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 515.13, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 516.09, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 516.2, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 34.38585458383097, "z": 64.8052926094592, "hp": 115.76851421487501, "kills": 2, "fps_hud": "9 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 517.1, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 518.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 518.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 519.91, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 521.09, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 522.09, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 523.05, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 524.31, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 525.28, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 526.21, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 527.11, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 528.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 528.98, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 529.92, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 531.12, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 532.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 532.96, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 533.91, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 535.08, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 536.04, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 537.03, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 537.08, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 34.38585458383097, "z": 61.47765276945925, "hp": 122, "kills": 2, "fps_hud": "8 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 537.94, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 538.87, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 539.81, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 540.72, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 541.66, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 542.62, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 543.62, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 544.99, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 546.17, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 547.29, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 548.24, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 549.49, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 550.48, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 551.48, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 552.41, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 553.36, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 554.28, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 555.22, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 556.15, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 556.65, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 557.22, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 557.6, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 34.57485458383097, "z": 58.43656716945917, "hp": 122, "kills": 2, "fps_hud": "5 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 558.14, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 558.7, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 559.18, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 559.74, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 560.75, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 561.28, "kind": "action", "action": "hold:d"}
+{"elapsed_s": 562.26, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 563.31, "kind": "action", "action": "hold:d,w"}
+{"elapsed_s": 564.24, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 565.26, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 566.25, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 567.2, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 568.2, "kind": "action", "action": "hold:w"}
+{"elapsed_s": 569.51, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 569.54, "kind": "action", "action": "key:z"}
+{"elapsed_s": 571.08, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 571.3, "kind": "action", "action": "key:z"}
+{"elapsed_s": 572.71, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 572.73, "kind": "action", "action": "key:z"}
+{"elapsed_s": 574.45, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 574.52, "kind": "action", "action": "key:z"}
+{"elapsed_s": 576.08, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 576.1, "kind": "action", "action": "key:z"}
+{"elapsed_s": 578.45, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 578.46, "kind": "action", "action": "key:z"}
+{"elapsed_s": 578.5, "kind": "checkpoint", "zone": "dungeon", "floor": 1, "mode": "play", "panel": null, "npc_key": "wp", "panel_visible": false, "well_panel": false, "nearest": null, "loading_text": "", "x": 35.408762947119136, "z": 57.47640680617047, "hp": 122, "kills": 2, "fps_hud": "8 fps", "draw_calls": 1, "loading": false, "title": false, "create": false, "ship": false, "enemy_count": 35, "game_errors": 0}
+{"elapsed_s": 579.56, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 579.59, "kind": "action", "action": "key:z"}
+{"elapsed_s": 581.66, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 581.66, "kind": "action", "action": "key:z"}
+{"elapsed_s": 582.78, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 582.79, "kind": "action", "action": "key:z"}
+{"elapsed_s": 583.85, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 583.86, "kind": "action", "action": "key:z"}
+{"elapsed_s": 586.63, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 586.79, "kind": "action", "action": "key:z"}
+{"elapsed_s": 589.28, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 589.29, "kind": "action", "action": "key:z"}
+{"elapsed_s": 591.19, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 591.2, "kind": "action", "action": "key:z"}
+{"elapsed_s": 593.88, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 593.89, "kind": "action", "action": "key:z"}
+{"elapsed_s": 594.99, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 594.99, "kind": "action", "action": "key:z"}
+{"elapsed_s": 596.58, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 596.6, "kind": "action", "action": "key:z"}
+{"elapsed_s": 597.85, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 597.86, "kind": "action", "action": "key:z"}
+{"elapsed_s": 600.45, "kind": "action", "action": "hold:Space,1"}
+{"elapsed_s": 600.48, "kind": "action", "action": "key:z"}
+{"elapsed_s": 600.73, "kind": "result", "reason": "deadline", "requested_seconds": 600, "complete_wall_clock": true, "actions": 331, "trusted_clicks": 12, "visited_floors": [1], "page_errors": 0, "blocked_outbound_attempts": 3, "raf_callback_intervals": {"n": 584, "p50": 116.5, "p95": 4366.4, "p99": 14066.2, "over33": 462}, "event_timing": {"n": 1164, "max_observed_ms": 22240, "max_processing_ms": 249.90000000037253, "max_input_delay_ms": 21919.900000000373}, "host_only": true, "physical_fps_verified": false, "player_state": ["dungeon", 35.408762947119136, 57.47640680617047]}

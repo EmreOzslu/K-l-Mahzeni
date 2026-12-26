@@ -1,0 +1,10 @@
+%% Generated from scoped dependency-cruiser JSON; static import edges only
+flowchart LR
+  account_modules["Account patch modules (140)"]
+  client_sync["Account client/sync (4)"]
+  patch_entry["Game patch entry (1)"]
+  release_entry["Release entrypoints (4)"]
+  worker_backend["Worker and account backend (6)"]
+  patch_entry -->|137 static| account_modules
+  release_entry -->|1 static| account_modules
+  worker_backend -->|1 static| account_modules

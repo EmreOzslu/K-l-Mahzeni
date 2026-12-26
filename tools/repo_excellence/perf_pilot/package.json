@@ -1,0 +1,1 @@
+{"name":"ashbelow-offline-perf-pilot","private":true,"type":"module","scripts":{"test":"node bvh_test.mjs","pilot":"node browser_pilot.mjs"},"devDependencies":{"chrome-launcher":"1.2.3","lighthouse":"12.8.2","playwright-core":"1.51.1","three":"0.147.0","three-mesh-bvh":"0.5.18","web-vitals":"4.2.4"}}

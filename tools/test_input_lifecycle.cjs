@@ -5,6 +5,12 @@ const assert=require('node:assert/strict');
 const {runInNewContext}=require('node:vm');
 const {test}=require('node:test');
 const source=readFileSync(join(__dirname,'../src/js/arayuz/79_input.js'),'utf8');
+// The isolated lifecycle source now calls the production controller helper.
+// Load that exact definition, not a broad fake that masks stale touch holds.
+const padSource=readFileSync(join(__dirname,'../src/js/arayuz/11_pad.js'),'utf8');
+const helperStart=padSource.indexOf('const padSlots11='),helperEnd=padSource.indexOf('// Clear only controller-owned input');
+assert.ok(helperStart>=0&&helperEnd>helperStart,'production pad ownership helper missing');
+const padOwnership=padSource.slice(helperStart,helperEnd);
 
 function rig(){
  const events=new Map(),docEvents=new Map(),panelEvents=new Map(),timers=new Map(),intervals=[];
@@ -16,13 +22,13 @@ function rig(){
  const touch={style:{},captured:new Set(),setPointerCapture(id){this.captured.add(id);},
   hasPointerCapture(id){return this.captured.has(id);},addEventListener:(name,f)=>add(panelEvents,name,f)};
  let tick=0,count=0;
- const cs={INP:inputs,AIMO:{i:-1,t:null,on:false,fire:false},CLK:{kind:null},PAD:{},PANEL:null,MODE:'play',
+ const cs={INP:inputs,AIMO:{i:-1,t:null,on:false,fire:false},CLK:{kind:null},PAD:{active:false,prev:[],idx:-1,cross:false},PANEL:null,MODE:'play',
   joyEl:joy,$:s=>s==='#touch'?touch:s==='#joy'?joy:null,window:{},
   document:{hidden:false,getElementById:()=>null,addEventListener:(n,f)=>add(docEvents,n,f)},
   addEventListener:(name,f)=>add(events,name,f),setTimeout:f=>{timers.set(++count,f);return count;},
   clearTimeout:id=>timers.delete(id),setInterval:f=>intervals.push(f),performance:{now:()=>tick},
   updatePad:()=>{},padGet:()=>null,vPlay:()=>{},aimShow:()=>{}};
- runInNewContext(source,cs);
+ runInNewContext(padOwnership+'\n'+source,cs);
  return {cs,inputs,joy,touch,fire:(n,e)=>emit(events,n,e),doc:(n,e)=>emit(docEvents,n,e),
   pointer:(n,id)=>emit(events,n,{pointerId:id,pointerType:'touch'}),
   panel:(n,id,target=touch)=>emit(panelEvents,n,{pointerId:id,pointerType:'touch',target}),
@@ -60,6 +66,6 @@ test('hiding a live session releases all transient inputs',()=>{
  for(const k of ['padAim','mDown','rDown','forceAtk','auto0'])assert.equal(x.inputs[k],false);
 });
 test('gamepad-owned skill survives a delayed touch cleanup',()=>{
- const x=rig();x.noFingers();x.inputs.pad={};x.inputs.hold[4]=true;
- x.flush();assert.equal(x.inputs.hold[4],true);
+ const x=rig();x.noFingers();x.inputs.pad={};x.cs.PAD.active=true;x.cs.PAD.prev[7]=true;x.inputs.hold[4]=true;
+ x.inputs.hold[2]=true;x.flush();assert.equal(x.inputs.hold[4],true);assert.equal(x.inputs.hold[2],false);
 });

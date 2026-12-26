@@ -1,0 +1,6 @@
+# Local pilot; invocation: mise --cd tools/repo_excellence exec -- <command>
+# Current local baseline tested by the evidence runner, not an engine update.
+[tools]
+node = "24.24.0"
+python = "3.12.16"
+uv = "0.13.15"
