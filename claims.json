@@ -191,7 +191,8 @@
       "id": "dot-excellence-200-p4-20261227",
       "paths": [
         "tools/repo_excellence",
-        "docs/qa/REPO-EXCELLENCE-200.md"
+        "docs/qa/REPO-EXCELLENCE-200.md",
+        ".github/workflows/repo-excellence-200.yml"
       ]
     },
     "DOT-REPO-EXCELLENCE-P4-GLB": {
