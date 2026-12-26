@@ -218,6 +218,17 @@
         ".github/workflows/perf101.yml",
         ".github/workflows/saglik1015.yml"
       ]
+    },
+    "DOT-REPO-EXCELLENCE-P7-DOCS": {
+      "agent": "codex",
+      "base": "0ed1ae5d7efcff079acd849c21847587ae6caa42",
+      "branch": "dot/repo-excellence-200-part7",
+      "id": "dot-excellence-p7-docs-20261227",
+      "paths": [
+        "docs/README.md",
+        "docs/arsiv/PROMPTS60.md",
+        "docs/arsiv/YAPILACAKLAR.md"
+      ]
     }
   },
   "version": 1
