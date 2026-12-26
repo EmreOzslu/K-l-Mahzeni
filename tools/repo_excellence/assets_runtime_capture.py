@@ -4,7 +4,6 @@ import argparse, asyncio, collections, functools, hashlib, http.server, json, mi
 from pathlib import Path
 import os, subprocess, sys, threading
 from urllib.parse import unquote, urlsplit
-from playwright.async_api import async_playwright
 
 def asset_path(url,origin):
     u=urlsplit(url)
@@ -30,6 +29,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().send_head()
 
 async def run(root,classes,chrome):
+    # Browser dependency needed only for a real run; URL/path fixture tests stay stdlib-only.
+    from playwright.async_api import async_playwright
     root=root.resolve()
     sys.path.insert(0,str(root/'tools'));from lib import oyun
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=root))
