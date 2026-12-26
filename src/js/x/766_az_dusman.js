@@ -1,12 +1,12 @@
-/* 766 · Az düşman, gerçek kavga (Emre, 23 Ara). 16–49 arası katlarda oda başına 10 kişilik yığın yerine 3–5 kişilik manga.
+/* 766 · Az düşman, gerçek kavga (Emre, 23 Ara). 1–49 arası katlarda oda başına 10 kişilik yığın yerine 3–5 kişilik manga (1–30. katlarda 26 Ara'dan beri hiç kalabalık oda yok; dalga temizleme geç oyunda kalır).
    Kalkanlı önde, okçu arkada, çevik kanatta. Çevik bazen haberci olur: seni görünce kaçar, yetişirse uyuyan mangayı kaldırır.
    • Kat eskisi gibi kurulur, sonra fazlası çekilir: tohum, kimlik (nid) ve rastgele sırası bozulmaz; misafir çekilenleri 'es' ile siler (bal11 gibi).
    • Çekilenlerin tecrübesi, ganimeti ve iksir payı kalanlara eşit dağılır (kat toplamı aynı). Can payın 0,8 üssü kadar artar, tavanı 2,3 kat:
      alan becerisi kalabalıkta daha çok kişiye değdiği için tam pay katı uzatırdı. Vuruş en çok %22 sertleşir (önce yarısından az düşman, aynı vuruşla oda yarı tehlikeli kalıyordu). Kalkanı olmayan mangada öncüye kalkan verilir: önden yarı hasar, üç engelde kırılır.
-   • Her katta bir ya da iki kalabalık oda olduğu gibi kalır (öfke zinciri ve alan becerileri için).
-   Seçkin, bekçi, lord, uç soy, kavga grupları, patron ve elle kurulu 1–10. katlar değişmez. Kapatma: Ayarlar ya da ?c766=0 */
+   • 30. kattan sonra her katta bir ya da iki kalabalık oda olduğu gibi kalır (öfke zinciri ve alan becerileri için).
+   Seçkin, bekçi, lord, uç soy, kavga grupları, patron değişmez; elle kurulu ilk iki katta yalnız oda başına 5 tavanı geçerlidir. Kapatma: Ayarlar ya da ?c766=0 */
 const MNG766=(()=>{
- const T=(a,b)=>T16(a,b),CFG={min:16,max:49,usCan:.8,maxCan:2.3,maxPay:5,hasar:.18,maxHasar:1.22,boy:[4,4,3,5,4],kalabalik:14,yol:46,hiz:1.12,sure:12};
+ const T=(a,b)=>T16(a,b),CFG={min:1,erken:31,max:49,usCan:.8,maxCan:2.3,maxPay:5,hasar:.18,maxHasar:1.22,boy:[4,4,3,5,4],kalabalik:14,yol:46,hiz:1.12,sure:12};
  const on=()=>acik710(766)&&!(typeof SET!=='undefined'&&SET.manga766===false);
  const uygun=z=>!!(on()&&z&&z.kind==='dungeon'&&realFloor(z)&&!z.boss&&!z.hand557&&!z.prolog10&&!(NET.on&&!NET.host)&&(z.ff||z.floor)>=CFG.min&&(z.ff||z.floor)<=CFG.max);
  const hash=(a,b)=>{let h=Math.imul((a|0)^Math.imul(b+1,0x9e3779b1),0x85ebca6b);h^=h>>>13;return Math.imul(h,0xc2b2ae35)>>>0;};
@@ -28,10 +28,10 @@ const MNG766=(()=>{
  function giydir(e,k){if(!e.rig||!e.rig.yaw||e['g766'+k])return;const m=new THREE.Mesh(geo()[k],KIR718.mt()),s=e.d.sc||1;if(k==='kalkan')m.position.set(.1*s,.85*s,.55*s);else m.position.set(-.16*s,1.05*s,-.24*s);m.scale.setScalar(Math.max(.8,Math.min(1.25,s)));e.rig.yaw.add(m);e['g766'+k]=m;}
  /* ---------- kat ---------- */
  function kur(z){
-  const O=[...new Set(z.rooms)],L=z.enemies.filter(sirad);if(O.length<3||L.length<24)return null;const ilk=O[0],R=O.map((r,i)=>({r,i,m:[],s:0}));
+  const O=[...new Set(z.rooms)],L=z.enemies.filter(sirad);const erken=(z.ff||z.floor)<CFG.erken;if(O.length<3||L.length<(erken?10:24))return null;const ilk=O[0],R=O.map((r,i)=>({r,i,m:[],s:0}));
   for(const e of L){let b=null;for(const o of R)if(icinde(o.r,e)){b=o;break;}if(b)b.m.push(e);}
   for(const e of z.enemies)if(!e.dead&&!sirad(e)&&!e.boss)for(const o of R)if(icinde(o.r,e)){o.s++;break;}
-  const sd=z.seed||1,aday=R.filter(o=>o.r!==ilk&&o.r!==z.exitRoom&&o.m.length>=8).sort((a,b)=>hash(sd,a.i)-hash(sd,b.i)),kb=new Set(aday.slice(0,O.length>=12?2:1));
+  const sd=z.seed||1,aday=R.filter(o=>o.r!==ilk&&o.r!==z.exitRoom&&o.m.length>=8).sort((a,b)=>hash(sd,a.i)-hash(sd,b.i)),kb=new Set(erken?[]:aday.slice(0,O.length>=12?2:1));/* erken katta kalabalık oda yok */
   const S={manga:[],kalabalik:kb.size,once:z.enemies.length,pay:1};let bas=0,kalan=0;const son=[],oda=new Set();
   for(const o of R){for(const e of o.m)oda.add(e);if(o.r===ilk||o.m.length<4)continue;
    if(kb.has(o)){/* kalabalık oda: olduğu gibi, yalnız elle kurulu dev salonda tavan */for(const e of o.m.slice(CFG.kalabalik)){bas++;cek(z,e);}continue;}
@@ -70,7 +70,14 @@ const MNG766=(()=>{
  ON.add('enemies',dt=>{if(HB.cd>0)HB.cd-=dt;const e=HB.e;if(!e)return;/* bütçe (621) habercinin karelerini atlamasın */if(HB.son!==Z||e.dead||P.dead){HB.e=null;HB.p=null;return;}e.lodSkip621=0;},6,'manga766');
  /* kat kurulurken eşya (sütun, sandık) çarpışması daha bilinmez: kat açılınca eşyaya denk gelen en yakın boş yere kayar */
  function ayikla(z){const S=z.mng766;if(!S)return 0;let n=0;for(const M of S.manga)for(const e of M){if(e.dead||!blocked(e.x,e.z,.35))continue;ara:for(let r=.5;r<=3.5;r+=.5)for(let a=0;a<6.28;a+=.52){const x=e.x+Math.cos(a)*r,q=e.z+Math.sin(a)*r;if(blocked(x,q,.4)||!losClear(x,q,e.x,e.z)&&r>1.5)continue;e.x=x;e.z=q;if(e.rig){e.rig.root.position.x=x;e.rig.root.position.z=q;}n++;break ara;}}return n;}
- ON.add('floor',()=>{HB.e=null;HB.p=null;HB.cd=0;HB.son=Z;try{ayikla(Z);}catch(e){console.warn('766',e);}},-40,'manga766');
+ /* erken kat: bütün katmanlar yerleştirdikten sonra hiçbir odada 5'ten çok düşman kalmaz; seçkinler ve bekçi önce tutulur, çekilenin payı odadakilere geçer */
+ function tavan(z,uzak){if(!on()||!z||z.kind!=='dungeon'||z.boss||z.prolog10||z.train||!realFloor(z)||guestNet()||(z.ff||z.floor)>=CFG.erken)return 0;let n=0;const O=[...new Set(z.rooms)];
+  for(const r of O){if(r===O[0]||uzak&&Math.hypot(r.x+r.w/2-P.x,r.y+r.h/2-P.z)<Math.max(r.w,r.h)/2+12)continue;const L=z.enemies.filter(e=>!e.aggro&&!e.dead&&!e.neutral&&!e.ally&&!e.amb10&&!e.dummy10&&icinde(r,e));if(L.length<=5)continue;L.sort((a,b)=>(b.guard?9:b.champ||b.lord?5:b.k716?1.5:b.rar||0)-(a.guard?9:a.champ||a.lord?5:a.k716?1.5:a.rar||0));
+   const kal=L.slice(0,5),git=L.slice(5).filter(e=>sirad(e)||(e.rar||0)<2&&!e.guard&&!e.champ&&!e.lord&&!e.boss&&!e.summon&&!e.ev&&!e.breach&&!e.w4gate);if(!git.length)continue;for(const e of git){cek(z,e);n++;}const pay=Math.min(2.4,1+git.length/5);for(const e of kal)if(sirad(e)){e.max*=Math.pow(pay,.6);e.hp=e.max;e.xpm=(e.xpm==null?1:e.xpm)*pay;e.pay766=(e.pay766||1)*pay;}}
+  if(n)z.enemies=z.enemies.filter(e=>!e.cek766);return n;}
+ /* 716 aileleri ve seçkin grupları 'floor'dan sonra eklenir: yükleme kartı kapanınca, sonra 12 sn boyunca saniyede bir yalnız uzak odalara bakılır */
+ let tz=null,tt=0,ts=0;XTICK.push(dt=>{if(MODE!=='play'||!Z||HAZIR297.is())return;if(Z!==tz){tz=Z;tt=0;ts=0;}else if(tt>12||(ts-=dt)>0)return;else tt+=1;ts=1;try{tavan(Z,tt);}catch(e){console.warn('766 tavan',e);}});
+ ON.add('floor',()=>{HB.e=null;HB.p=null;HB.cd=0;HB.son=Z;try{tavan(Z);ayikla(Z);}catch(e){console.warn('766',e);}},-40,'manga766');
  /* ---------- ödül ---------- */
  {const _el=enemyLoot08;enemyLoot08=function(e){const r=_el.apply(this,arguments);if(e&&e.pay766>1){const x=e.pay766-1;let n=Math.floor(x)+(chance(x%1)?1:0);while(n-->0)_el.call(this,e);}return r;};}
  ON.add('kill',e=>{if(!e||!(e.pay766>1)||!P)return;const x=e.pay766-1;if(P.flp)for(let f=0;f<2;f++){P.flp[f]=(P.flp[f]||0)+(e.rar===1?.4:.2)*x;while(P.flp[f]>=1){P.flp[f]-=1;if(P.fl[f]<P.flMax)P.fl[f]++;}}
@@ -85,6 +92,6 @@ const MNG766=(()=>{
   if(!m.visible||e.act||e.ail&&(e.ail.stunned>0||e.ail.frozen>0)||Math.abs(angDiff(Math.atan2(P.x-e.x,P.z-e.z),e.face||0))>.9)return;const t=performance.now();C.m*=.5;if(t-(e.kt766||0)<180)return;e.kt766=t;
   sfx('clang');sparks(e.x+Math.sin(e.face)*.5,1.1,e.z+Math.cos(e.face)*.5,[[1,.85,.55]],LOW?4:8,3,.3,.08);
   if((e.kb766=(e.kb766||0)+1)>=3){m.visible=false;e.ail.stunned=Math.max(e.ail.stunned||0,.8);if(!HB.ks){HB.ks=1;msg(`<b style="color:#e8d0a0">${T('Kalkan kırıldı.','The shield broke.')}</b> ${T('Şimdi vur.','Strike now.')}`);}}},7,'manga766');
- {const _sh=setHTML;setHTML=function(){const a=!(SET.manga766===false);return _sh.apply(this,arguments)+`<div class="li"><span>${T('Az düşman, gerçek kavga','Fewer enemies, real fights')}<br><small style="opacity:.7">${T('Kapatırsan 16. kattan sonra eski kalabalık döner. Yeni katta geçerli.','Off brings back the old crowds past floor 16. Applies on a new floor.')}</small></span><button class="btn sm${a?' pri':''}" data-b766="1">${a?T('Açık','On'):T('Kapalı','Off')}</button></div>`;};}
+ {const _sh=setHTML;setHTML=function(){const a=!(SET.manga766===false);return _sh.apply(this,arguments)+`<div class="li"><span>${T('Az düşman, gerçek kavga','Fewer enemies, real fights')}<br><small style="opacity:.7">${T('Kapatırsan eski kalabalık döner. Yeni katta geçerli.','Off brings back the old crowds. Applies on a new floor.')}</small></span><button class="btn sm${a?' pri':''}" data-b766="1">${a?T('Açık','On'):T('Kapalı','Off')}</button></div>`;};}
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-b766]')){SET.manga766=SET.manga766===false;saveSet();renderPanel();}});
- return{CFG,kur,cek,rol,uygun,sirad,HB,basla,sec};})();
+ return{CFG,kur,tavan,cek,rol,uygun,sirad,HB,basla,sec};})();
