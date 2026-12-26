@@ -1056,3 +1056,4 @@
 | `x/1151_vurus_sesi.js` | 1151 · Gerçekçi vuruş sesleri (Emre, 26 Ara 2026: "aşırı değiştirme, ekleme yap, güçlü olsun, oyuncak olmasın; yeni kesme biçme çarpma sesleri, baya gerçekçi"). | 6 |
 | `x/1152_agir_denge.js` | 1152 · Ağır denge (Emre, 26 Ara: "ağır güçlü bir oyun; Path of Exile zorluğu, Dark Souls'a %35 yakın; keyif bozan ani can düşüşü değil, mücadele"). | 14 |
 | `x/1154_boss_dovusu.js` | 1154 · Boss dövüşü (Emre, 26 Ara: "gerçekten bir bossla dövüştüğümüzü hissettirmiyor… Dark Souls'taki düşmanlar gibi"). | 18 |
+| `x/1155_kuyu_icinde.js` | 1155 · Kuyunun içinde (Emre, 26 Ara: "bir kuyu içerisinde olduğumuzu, iniş yapacağımızı hissettiren, daha ferah") | 9 |
