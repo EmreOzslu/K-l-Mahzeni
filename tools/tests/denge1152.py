@@ -14,7 +14,10 @@ async def f(t):
     for _ in range(200):
         await t.bekle(250)
         if await t.ev("Z.floor===3&&MODE==='play'&&!HAZIR297.is()"): break
-    await t.temiz(); await t.fn("return BOT739.begin(3,{})"); await t.bekle(300)
+    await t.temiz(); await t.fn("return BOT739.begin(3,{})"); bos = 0
+    for _ in range(120):  # yükleme kartı ikinci kez açılabilir; açıkken oyun hasar vermez
+        await t.bekle(250); bos = 0 if await t.ev("!!HAZIR297.is()") else bos + 1
+        if bos > 3: break
     r = json.loads(await t.fn("""BOON_OPEN=false;const o={},E=Z.enemies.filter(e=>!e.dead);const hit=(r,h)=>{const e=E[0],b=e.boss,q=e.rar;if(r===3)e.boss=true;else e.rar=r;P.dead=false;P.hp=h||ST.maxHp;P.es=0;P.shield=0;P.buff={};const h0=P.hp;for(let k=0;k<60&&P.hp===h0&&!P.dead;k++){P.ifr=0;P.roll=0;T+=1;enemyHitPlayer(e,ST.maxHp*3,'phys');}e.boss=b;e.rar=q;return +(1-P.hp/ST.maxHp).toFixed(2)};
       P.gold=1000;o.tek=[0,1,2,3].map(r=>hit(r));P.hp=5;Z.sw=1;P.dead=false;playerDie();o.olu=!!P.dead;const g=P.gold,m=P.grave&&P.grave.g;o.mez=[g,m];P.dead=false;P.hp=ST.maxHp;const n=Z.inter.length;placeGrave();Z.inter[n]&&Z.inter[n].act();o.geri=P.gold;P.roll=0;P.rollCd=0;P.ifr=0;doRoll();o.ifr=P.ifr;o.err=K0();return JSON.stringify(o);function K0(){return AGIR1152.S.err}"""))
     t.ok(r['tek'] == [.2, .2, .3, .4], f"tek vuruş sınırı {r['tek']}"); t.ok(r['olu'] and r['mez'][0] + (r['mez'][1] or 0) == 1000 and r['geri'] == 1000, f"mezar kaybın tamamını saklar {r['mez']} → {r['geri']}")
