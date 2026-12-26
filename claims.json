@@ -206,19 +206,6 @@
         "docs/qa/REPO-EXCELLENCE-200.md",
         ".github/workflows/repo-excellence-200.yml"
       ]
-    },
-    "DOT-REPO-EXCELLENCE-P6-SOURCE": {
-      "agent": "codex",
-      "base": "a52627189157a286293404573b1640ea957df03a",
-      "branch": "dot/repo-excellence-source-hygiene",
-      "id": "dot-excellence-p6-source-20261227",
-      "paths": [
-        "src/js/arayuz/44_icons.js",
-        "src/js/arayuz/99zzz_i18n12.js",
-        "src/js/x/632_kare_olcum.js",
-        "src/js/x/738_ses_ve_dil.js",
-        "src/js/x/yonetici1034/1034_yonetici.js"
-      ]
     }
   },
   "version": 1
