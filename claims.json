@@ -204,7 +204,8 @@
       "paths": [
         "tools/repo_excellence",
         "docs/qa/REPO-EXCELLENCE-200.md",
-        ".github/workflows/repo-excellence-200.yml"
+        ".github/workflows/repo-excellence-200.yml",
+        ".github/workflows/android.yml"
       ]
     }
   },
