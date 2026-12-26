@@ -886,6 +886,7 @@
 | `x/996_altin.js` | 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728). | 2 |
 | `x/996_vitrin.js` | 996 · Vitrin: ana menünün sağında son oynanan dört kahraman, altında + ile açılan geri kalanı. | 3 |
 | `x/997_inis_paneli.js` | 997 · İniş paneli: kuyunun kendisi menüdür. Solda duvar, zincir ve seçilen kata inen kafes; kontrol noktaları kuyunun ışıklı pencereleri. | 16 |
+| `x/997_sovalye_vurus.js` | 997 · Şövalyenin tam vücut vuruşları (Emre, 26 Ara: "daha güçlü, daha epik, çok insansı"; 39 hareketin hepsi videodan onaylandı). | 10 |
 | `x/998_ferah_sahne.js` | 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok). | 2 |
 | `x/999_mesale.js` | 999 · V9-MESALE · Meşale: beceriler ışık kaynağı olur, mahzen %20 daha karanlık. | 5 |
 | `x/1005_perf45_ses.js` | 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme. | 0 |
