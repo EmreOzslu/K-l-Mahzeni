@@ -1,0 +1,63 @@
+name: Repo Excellence 200
+on:
+  pull_request:
+  push:
+    branches: [main, dot/repo-excellence-200]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repo-excellence-200-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.16'
+      - name: Isolated tool parser
+        run: npm --prefix tools/repo_excellence/source_tools ci --ignore-scripts --no-audit --no-fund
+      - name: Repo integrity, coordination and tool fixtures
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 tools/build.py --verify --check
+          python3 tools/tests/build_verify_test.py
+          python3 tools/tests/repo_links_test.py
+          python3 tools/repo_links.py
+          python3 tools/tests/test_agent.py
+          python3 tools/tests/test_hybrid_guard.py
+          python3 tools/repo_excellence/test_coordination.py
+          python3 tools/repo_excellence/test_merge_candidate.py
+          python3 tools/repo_excellence/test_release_verify.py
+          python3 tools/repo_excellence/test_ci_lane.py
+          python3 tools/repo_excellence/test_source_trace.py
+          python3 tools/repo_excellence/test_impact.py
+          python3 tools/repo_excellence/assets_test.py
+          python3 tools/repo_excellence/perf_evidence_test.py
+          python3 tools/repo_excellence/health_test.py
+          node --test tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
+      - name: Read-only architecture and asset reports
+        run: |
+          mkdir -p qa_out/repo-excellence
+          node tools/repo_excellence/source_audit.cjs --out qa_out/repo-excellence/source.json
+          python3 tools/repo_excellence/source_trace.py --out qa_out/repo-excellence/source-trace.json
+          python3 tools/repo_excellence/health.py --source qa_out/repo-excellence/source.json --out qa_out/repo-excellence/health.json
+          python3 tools/repo_excellence/assets_guard.py --json qa_out/repo-excellence/assets.json
+      - name: Evidence artifacts (no secrets, no live account data)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: repo-excellence-${{ github.sha }}
+          path: qa_out/repo-excellence/*.json
+          if-no-files-found: ignore
+          retention-days: 7

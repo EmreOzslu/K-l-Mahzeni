@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "enabledManagers": ["github-actions", "gradle", "pep621"],
+  "dependencyDashboard": true,
+  "automerge": false,
+  "prConcurrentLimit": 2,
+  "branchPrefix": "tools/renovate/",
+  "labels": ["dependencies", "review-required"],
+  "packageRules": [
+    {"matchManagers": ["github-actions"], "groupName": "GitHub Action pin updates"},
+    {"matchManagers": ["gradle"], "groupName": "Android dependencies"},
+    {"matchManagers": ["pep621"], "groupName": "Repo toolchain dependencies"}
+  ]
+}
