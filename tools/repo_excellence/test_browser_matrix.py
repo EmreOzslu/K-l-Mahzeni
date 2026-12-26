@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Local built menu/class-lock matrix, no live login or save writes.
 
-An engine without its Playwright binary is a failure, never a passing test.
+An engine without a usable WebGL context is blocked, never a passing test.
 This is browser UI compatibility, not natural first-ten-minute gameplay,
 physical-device FPS or APK verification.
 """
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -35,7 +36,7 @@ def matrix(engines, profiles):
             try:
                 with getattr(p, engine).launch(**launch) as b:
                     for label, width, height, touch in profiles:
-                        errors, request_failures = [], 0
+                        errors, request_failures, probe = [], 0, None
                         try:
                             with b.new_context(viewport={"width": width, "height": height},
                                                has_touch=touch, is_mobile=touch and engine != "firefox",
@@ -54,9 +55,29 @@ def matrix(engines, profiles):
                                 c.route_web_socket("**/*", lambda _: None)
                                 page = c.new_page()
                                 page.on("pageerror", lambda e: errors.append(str(e)[:250]))
+                                # Probe on an independent about:blank canvas before the
+                                # game. A host-side WebGL block is not an app regression.
+                                probe = page.evaluate("""() => Object.fromEntries(['webgl','webgl2'].map(kind=>{
+                                  let enabled=false;
+                                  try { let gl=document.createElement('canvas').getContext(kind); enabled=!!gl; gl?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {}
+                                  return [kind,enabled];
+                                }))""")
                                 page.add_init_script("""localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({sound:false,q:'low'}));const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);""")
                                 page.goto(URL, wait_until="domcontentloaded", timeout=60000)
-                                page.locator("#bNew").click(timeout=60000)
+                                button = page.locator("#bNew")
+                                button.wait_for(state="visible", timeout=60000)
+                                page.wait_for_function("""() => {
+                                  let button=document.querySelector('#bNew');
+                                  return button && (!button.disabled || /webgl/i.test(button.textContent));
+                                }""", timeout=60000)
+                                if button.is_disabled():
+                                    fallback=button.inner_text()
+                                    assert re.search(r"webgl",fallback,re.I), fallback
+                                    assert probe and not any(probe.values()), (fallback,probe)
+                                    assert not errors, errors
+                                    results.append({"engine":engine,"version":b.version,"profile":label,"status":"blocked","reason":"host_webgl_unavailable","webglProbe":probe,"fallbackVerified":True,"assetRequestsBlocked":request_failures})
+                                    continue
+                                button.click(timeout=60000)
                                 page.locator("#createO:not(.hide)").wait_for(timeout=60000)
                                 page.locator("#cName").fill("Sentetik")
                                 cards = page.locator("#clsCards button[data-cls]")
@@ -69,9 +90,9 @@ def matrix(engines, profiles):
                                     assert card.get_attribute("aria-pressed") == "true", key
                                     assert (not page.locator("#cGo").is_disabled()) == (key in PLAYABLE), key
                                 assert not errors, errors
-                            results.append({"engine": engine, "profile": label, "status": "passed", "classes": len(keys), "assetRequestsBlocked": request_failures})
+                            results.append({"engine": engine, "version": b.version, "profile": label, "status": "passed", "webglProbe": probe, "classes": len(keys), "assetRequestsBlocked": request_failures})
                         except Exception as e:
-                            results.append({"engine": engine, "profile": label, "status": "failed", "error": str(e)[:350], "pageErrors": errors[:3], "assetRequestsBlocked": request_failures})
+                            results.append({"engine": engine, "version": b.version, "profile": label, "status": "failed", "webglProbe": probe, "error": str(e)[:350], "pageErrors": errors[:3], "assetRequestsBlocked": request_failures})
             except Exception as e:
                 results.append({"engine": engine, "profile": "engine-launch", "status": "failed", "error": str(e)[:350]})
     return results

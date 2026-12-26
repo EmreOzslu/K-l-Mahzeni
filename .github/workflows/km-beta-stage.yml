@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 12
     environment: cloudflare-beta
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Merkezi sonek çakışma kapısı
@@ -90,7 +90,7 @@ jobs:
     timeout-minutes: 10
     environment: cloudflare-beta
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Assemble reviewed public demo only

@@ -25,7 +25,9 @@ jobs:
         with:
           python-version: '3.12.16'
       - name: Isolated tool parser
-        run: npm --prefix tools/repo_excellence/source_tools ci --ignore-scripts --no-audit --no-fund
+        run: |
+          npm --prefix tools/repo_excellence/source_tools ci --ignore-scripts --no-audit --no-fund
+          python3 -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.3
       - name: Repo integrity, coordination and tool fixtures
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -38,21 +40,44 @@ jobs:
           python3 tools/tests/test_hybrid_guard.py
           python3 tools/repo_excellence/test_coordination.py
           python3 tools/repo_excellence/test_merge_candidate.py
+          python3 tools/repo_excellence/test_queue_policy_bisect.py
+          python3 tools/repo_excellence/test_workflow_security.py
+          python3 tools/repo_excellence/test_artifact_integrity.py
+          python3 tools/repo_excellence/source_handoff_test.py
           python3 tools/repo_excellence/test_release_verify.py
           python3 tools/repo_excellence/test_ci_lane.py
           python3 tools/repo_excellence/test_source_trace.py
           python3 tools/repo_excellence/test_impact.py
           python3 tools/repo_excellence/assets_test.py
+          python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
+      - name: Isolated API schema differential tests
+        run: |
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          cp tools/repo_excellence/schema-dev/{package.json,package-lock.json} "$d/"
+          npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+          KM_SCHEMA_DEPS="$d" node --test tools/repo_excellence/save_api_contracts.test.mjs
+      - name: Reject newly introduced workflow security findings
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{tree}"
+          python3 tools/repo_excellence/workflow_security.py --base "$BASE_SHA" --gate --out qa_out/repo-excellence/workflow-security.json
       - name: Read-only architecture and asset reports
         run: |
           mkdir -p qa_out/repo-excellence
+          if [ ! -f qa_out/repo-excellence/workflow-security.json ]; then python3 tools/repo_excellence/workflow_security.py --out qa_out/repo-excellence/workflow-security.json; fi
           node tools/repo_excellence/source_audit.cjs --out qa_out/repo-excellence/source.json
+          node tools/repo_excellence/source_clone_audit.cjs --ast qa_out/repo-excellence/source.json --out qa_out/repo-excellence/source-clones.json
           python3 tools/repo_excellence/source_trace.py --out qa_out/repo-excellence/source-trace.json
           python3 tools/repo_excellence/health.py --source qa_out/repo-excellence/source.json --out qa_out/repo-excellence/health.json
           python3 tools/repo_excellence/assets_guard.py --json qa_out/repo-excellence/assets.json
+          python3 tools/repo_excellence/artifact_integrity.py create --root . --sha "$GITHUB_SHA" --file index.html --file sw.js --file manifest.webmanifest --out qa_out/repo-excellence/artifact-integrity.json
+          python3 tools/repo_excellence/artifact_integrity.py verify --root . --expected-sha "$GITHUB_SHA" --manifest qa_out/repo-excellence/artifact-integrity.json
       - name: Evidence artifacts (no secrets, no live account data)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
