@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),K=path.join(__dirna
 const kod=fs.readFileSync(K+'/src/js/x/1151_vurus_sesi.js','utf8'),cal=[];
 const buf={sampleRate:44100,getChannelData:()=>new Float32Array(9000).fill(.5)},par=()=>({value:1,cancelScheduledValues(){},setTargetAtTime(v){this.d=(this.d||[]).concat(v)}}),dug=()=>({gain:par(),pan:{},playbackRate:{},threshold:{},knee:{},ratio:{},attack:{},release:{},connect(){},disconnect(){},start(){cal.push(this)}});
 const ctx={state:'running',currentTime:1,createBufferSource:dug,createGain:dug,createStereoPanner:dug,createDynamicsCompressor:dug};let zincir=0;const L={};
-const c={LOW:false,SMPB64:{},SMP:{},AU:{ctx,m:dug(),gate:dug(),sfx10:dug()},SET:{sound:true,sfxVol:1,impact:1},MODE:'play',NET:{},Z:{kind:'dungeon'},VOL10:{ok:true},ST:{maxHp:100},audible10:()=>true,acik710:()=>true,camera:{matrixWorld:{elements:new Array(16).fill(0)}},
+const c={LOW:false,SMPB64:{},SMP:{},AU:{ctx,m:dug(),gate:dug(),out:dug(),sfx10:dug()},SET:{sound:true,sfxVol:1,impact:1},MODE:'play',NET:{},Z:{kind:'dungeon'},VOL10:{ok:true},ST:{maxHp:100},audible10:()=>true,acik710:()=>true,camera:{matrixWorld:{elements:new Array(16).fill(0)}},
  P:{x:0,z:0,rig:{wm10:'sword'}},FOLEY281:{contact(){zincir++;return 'eski'},release(){return 'eski'}},ON:{add(e,f){L[e]=f}},console};
 vm.createContext(c);vm.runInContext(kod+';globalThis.X=SES1151;',c);const X=c.X;for(const k in c.SMPB64)c.SMP[k]=c.SMPB64[k].map(()=>buf);
 const yayin=['beta','demo'].map(a=>fs.readFileSync(`${K}/ops/cloudflare/${a}.assets`,'utf8').split('\n'));

@@ -109920,14 +109920,13 @@ const SES1151=(()=>{
  /* mp3 çözücünün baştaki sessizliği: temas anı kaymasın */
  function basla(b){let o=BAS.get(b);if(o===undefined){const d=b.getChannelData(0),n=Math.min(d.length,b.sampleRate*.09|0);let m=0,i=0;for(let j=0;j<n;j++)m=Math.max(m,Math.abs(d[j]));m*=.1;while(i<n&&Math.abs(d[i])<m)i++;o=i<n?Math.max(0,i/b.sampleRate-.0015):0;BAS.set(b,o);}return o;}
  /* Ayrı vuruş yolu: ana sıkıştırıcı üst üste binen sesleri tek seviyeye bastırıp yeni kaydı yutuyordu. Yeni ses kendi yumuşak sınırlayıcısından geçer,
-    eski efektler vuruş anında ~0,1 sn hafifçe geri çekilir (konuşma ve müzik değil). Efekt ayarı ve konuşma kısması AU.sfx10'dan okunur; sessize alma AU.gate'te kalır. */
+    ana karışım vuruş anında ~0,1 sn geri çekilir (sıkıştırıcının ARKASINDA; önünde olsa sıkıştırıcı geri açar). Konuşma sürerken çekilmez. Efekt ayarı ve konuşma kısması AU.sfx10'dan okunur; sessize alma AU.gate'te kalır. */
  let yol=null;
  function hat(c){
-  if(yol&&yol.c===c){if(!yol.dip&&VOL10.ok)araya();return yol;}
-  const b=c.createGain(),l=c.createDynamicsCompressor();l.threshold.value=-9;l.knee.value=8;l.ratio.value=5;l.attack.value=.002;l.release.value=.14;b.gain.value=.8;b.connect(l);l.connect(AU.gate||AU.m);yol={c,b,dip:null};if(VOL10.ok)araya();return yol;
+  if(yol&&yol.c===c)return yol;
+  const b=c.createGain(),l=c.createDynamicsCompressor();l.threshold.value=-6;l.knee.value=6;l.ratio.value=6;l.attack.value=.002;l.release.value=.14;b.gain.value=1.45;b.connect(l);l.connect(AU.gate||AU.m);yol={c,b,dip:null};if(AU.gate&&AU.out){const d=c.createGain();AU.out.disconnect(AU.gate);AU.out.connect(d);d.connect(AU.gate);yol.dip=d;}return yol;
  }
- function araya(){const d=yol.c.createGain();AU.m.disconnect();AU.m.connect(d);d.connect(AU.sfx10);yol.dip=d;}
- function cek(t,on_){const g=yol.dip?.gain;if(!g)return;g.cancelScheduledValues(t);g.setTargetAtTime(on_>1?.45:.6,t,.004);g.setTargetAtTime(1,t+(on_>1?.12:.08),.07);}
+ function cek(t,on_){const g=yol.dip?.gain;if(!g||VOL10.ok&&AU.sfx10&&AU.sfx10.gain.value<+SET.sfxVol*.92)return;g.cancelScheduledValues(t);g.setTargetAtTime(on_>1?.42:.55,t,.004);g.setTargetAtTime(1,t+(on_>1?.12:.08),.07);}
  const yon=e=>{const m=camera.matrixWorld.elements;return Math.max(-.4,Math.min(.4,((e.x-P.x)*m[0]+(e.z-P.z)*m[2])/12));};
  function cal(k,g,hz,yan,gec){
   if(!canli()||!hazir(k))return false;const c=AU.ctx,t=c.currentTime,on_=ONEM[k]??1;
