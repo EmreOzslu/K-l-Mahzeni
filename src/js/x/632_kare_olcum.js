@@ -7,10 +7,10 @@
  Bölge (P108): enterFloor/goTown/switchZone çağrısı, eşzamanlı kurulum süresi, ilk çizilen kare ve sonraki 10 kare. Bellek (P113): renderer.info.
  Girdi (P119): tuş/dokunma → kabul edilen beceri (ON 'skill') → ilk çizim. Mana/bekleme reddi örneğe girmez, ayrı sayılır.
  Ses (P123): decodeAudioData süresi ve eşzamanlı çözme tepe sayısı. Kendi maliyeti (P124) rapora girer. */
-const KO632={on:false,run:0,v:1,N:36000,i:0,t0:0,last:0,refresh:1000/60,stage:'',tag:'',
+const KO632={on:false,run:0,v:1,N:36000,i:0,t0:0,last:null,refresh:1000/60,stage:'',tag:'',
  dt:null,cpu:null,lg:null,pr:null,dm:null,rd:null,gp:null,st:null,cur:null,
  own:0,orig:null,zones:[],zoneOpen:null,inp:[],inpPend:[],inpRej:0,inpCancel:0,inpOverflow:0,acc:null,aud:{n:0,ms:[],live:0,peak:0},gpu:{ok:false,why:'',q:[],ext:null,gl:null,drop:0,rezerve:0},
- mem:[],heap:{n:0,max:0,prev:0,drops:0},stages:[],last10:null,last:null};
+ mem:[],heap:{n:0,max:0,prev:0,drops:0},stages:[],last10:null};
 const KO632_GRP={lg:['updatePlayer','updateFlow','updateEnemies','updateAllies','updateOrbits','updateProj','updateTele','updateHaz','updateEvents','updateTimers','updatePickups','updateDebris','updateDecals','ambTick'],
  pr:['updateZoneAnim','updateFx','updateLights','updateCamera','updatePlayerVisual'],
  dm:['updateLabels','updateDN','hud','drawMap'],rd:['render']};
