@@ -1051,4 +1051,4 @@
 | `x/1147b_klipler.js` | 1147b · Mob hareket kitaplığı. Satır: 'zaman eklem x,y,z …/zaman …' (zaman yüzde, açı radyanın yüzde biri). Vuruş hep 55'te: oyunun hasar anına eşlenir. | 27 |
 | `x/1147c_oynat.js` | 1147c · Mob hareketleri: her türün kendi saldırı takımı, özel hareketi, bekleme tiki ve ölümü var (Emre, 26 Ara: "bütün mobların kendine özgü animasyonları olsun"). | 19 |
 | `x/1148_cadi_buyu.js` | 1148 · Fırtına Cadısı'nın tam vücut büyü ve silah hareketleri (Emre, 26 Ara: "her biri epic, çok güçlü hissettirsin"). | 2 |
-| `x/1149_darbe_izi.js` | 1149 · Darbe gövdeye işler (Emre, 26 Ara: "kılıç vücudunda izler bırakmalı, büyü vücuduna etki etmeli, parçalar uçmalı, kopmalı"). | 18 |
+| `x/1149_darbe_izi.js` | 1149 · Darbe gövdeye işler (Emre, 26 Ara: "kılıç vücudunda izler bırakmalı, büyü vücuduna etki etmeli, parçalar uçmalı, kopmalı"). | 19 |
