@@ -193,6 +193,16 @@
         "tools/repo_excellence",
         "docs/qa/REPO-EXCELLENCE-200.md"
       ]
+    },
+    "DOT-REPO-EXCELLENCE-P4-GLB": {
+      "agent": "codex",
+      "base": "a470a4e4b5d9cf047f15723a292b54e8d34bf4b9",
+      "branch": "dot/repo-excellence-glb-metadata",
+      "id": "dot-excellence-200-p4-glb-20261227",
+      "paths": [
+        "assets/hero",
+        "assets/kisi"
+      ]
     }
   },
   "version": 1
