@@ -27,6 +27,11 @@ jobs:
       - name: Isolated tool parser
         run: |
           npm --prefix tools/repo_excellence/source_tools ci --ignore-scripts --no-audit --no-fund
+          lint_dir="$RUNNER_TEMP/r200-source-lint"
+          mkdir -p "$lint_dir"
+          cp tools/repo_excellence/source_lint_tools/{package.json,package-lock.json,biome.json} "$lint_dir/"
+          npm ci --prefix "$lint_dir" --ignore-scripts --no-audit --no-fund
+          echo "KM_LINT_TOOLS=$lint_dir" >> "$GITHUB_ENV"
           python3 -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.3
       - name: Repo integrity, coordination and tool fixtures
         env:
@@ -39,6 +44,20 @@ jobs:
           python3 tools/tests/test_agent.py
           python3 tools/tests/test_hybrid_guard.py
           python3 tools/repo_excellence/test_coordination.py
+          python3 tools/repo_excellence/test_android_attestation.py
+          python3 tools/repo_excellence/test_dependency_inventory.py
+          python3 tools/repo_excellence/test_dependency_scan_evidence.py
+          python3 tools/repo_excellence/test_history_secret_evidence.py
+          python3 tools/repo_excellence/test_workflow_pin_plan.py
+          python3 tools/repo_excellence/test_branch_triage.py
+          python3 tools/repo_excellence/assets_quantization_fullgate_test.py
+          python3 tools/repo_excellence/test_staged_release.py
+          python3 tools/repo_excellence/perf_natural10_gate_test.py
+          python3 tools/repo_excellence/perf_natural10_v2_gate_test.py
+          python3 tools/repo_excellence/perf_natural_well_test.py
+          python3 tools/repo_excellence/assets_ktx2_test.py
+          python3 tools/repo_excellence/assets_normal_audit_test.py
+          python3 tools/repo_excellence/perf_phase_profile_test.py
           python3 tools/repo_excellence/test_merge_candidate.py
           python3 tools/repo_excellence/test_queue_policy_bisect.py
           python3 tools/repo_excellence/test_task_evidence_history.py
@@ -59,7 +78,7 @@ jobs:
           python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/test_input_lifecycle.cjs
       - name: Isolated API schema differential tests
         run: |
           d=$(mktemp -d)

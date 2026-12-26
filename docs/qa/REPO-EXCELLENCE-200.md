@@ -1,29 +1,29 @@
 # Ashbelow · Repo Excellence 200 — uygulama ve doğrulama defteri
 Taban: `04730591cb395502636b444d9385a21a6fd6931f`. 27 Aralık 2026.
-Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. Oyun kaynakları, varlıklar, canlı kullanıcı kayıtları değiştirilmedi. Mevcut araçlar üzerine bağımsız güvenlik/kalite katmanı eklendi.
+Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. P1–P3 oyun kaynakları ve varlıkları değiştirmedi. P4 ayrı PR #101 ile 41 GLB metadata bildirimi (görsel eşlik kanıtı) uygulandı; oyun mekanikleri ve canlı kullanıcı kayıtları bu programda değiştirilmedi.
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-72 doğrulanmış yeni uygulama/denetim; 20 mevcut; 93 kısmi; 15 bekliyor.
+86 doğrulanmış yeni uygulama/denetim; 21 mevcut; 83 kısmi; 10 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
 | 1 | B | Main force-push/silme koruması | GitHub ruleset henüz etkin değil; mevcut main protected=false. |
 | 2 | B | Testli PR zorunluluğu | GitHub ayarı henüz etkin değil. |
-| 3 | P | Tek yayıncı | ship.sh varsayılan dal; main için açık bayrak ve KM_PUBLISH_MAIN, sunucu yetkisi ayrı. |
+| 3 | P | Tek yayıncı | Yerel tek yayıncı FIFO + kilit bırakmadan exact SHA/tree kanıtlı aday ready; GitHub sunucu yetkisi ayrı. |
 | 4 | V | Güncel main birleşim testi | merge_candidate.py ayrı worktree; 5 fixture. |
-| 5 | V | Seri kuyruk | Yerel kalıcı FIFO seri kuyruk, gerçek bare-remote ve iki yazıcı fixture; GitHub sunucu queue ayrı. |
+| 5 | V | Seri kuyruk | FIFO iki yazıcı ve actual remote fixture; P5 kendi scope claim korunurken ready, claim SHA değişince stale. |
 | 6 | V | Beklenen SHA | coordination lease ve ship uzak SHA doğrulaması. |
 | 7 | V | Satır çakışması | coordination.py hunk karşılaştırması; sentetik çatışma testi. |
 | 8 | V | Fonksiyon çakışması | Bir işlevin farklı satırları için aday işareti; testli, AST kesinliği yok. |
 | 9 | V | Patch eşdeğerliği | Kaynak patch-id, testli; üretilmiş çıktılar dışarıda. |
-| 10 | P | Semantik eşdeğerlik | AST tam gövde kopyası/advisory; dinamik davranış ispatlanmadı. |
+| 10 | V | Semantik eşdeğerlik | P6 gerçek 5 kaynakta 12 duplicate literal +1 local self-assignment; property descriptors/key order/JSON exact, 7 storage trace, 65/65 critical host; PR #104. |
 | 11 | P | Eski dalın ezmesi | Üç yönlü kontrol, merge-tree ve lease; semantik gerileme testleri kapsam bazlı. |
 | 12 | V | Önce/sonra manifest | Tam Git tree SHA256 ve aday tree. |
-| 13 | P | Küçük geri alınabilir commitler | Yeni commit lint ve Git farkı devir notu; geçmiş PR'lar yeniden bölünmedi. |
+| 13 | V | Küçük geri alınabilir commitler | P6 ayrı küçük geri alınabilir kaynak PR #104; 5 explicit scope dosyası ve generated index, exact tree SHA; eski büyük PR geçmişi aynen. |
 | 14 | P | Dal ad standardı | Yeni dal ad standardı denetimi; eski dallar yeniden adlandırılmadı. |
 | 15 | P | Birleşmiş dal arşivi | Kilit envanteri birleşmiş adayları işaretler; otomatik silmez. |
-| 16 | P | Yaş/ayrışma/test sıralaması | Yaş/ahead/behind ilk araç; FIFO kalıcı sıra eklendi, otomatik önceliklandırma yok. |
+| 16 | V | Yaş/ayrışma/test sıralaması | SHA-sabit 277 uzak ref, 15 claim/14 dal; 7 exact compare, 7 commit tarihi ve push CI gözlemi; 8 fail-closed fixture ile önceliklendirme, 268 karşılaştırılmamış dal unknown. |
 | 17 | V | Commit mesaj standardı | Commit subject boş/WIP/uzunluk/kontrol karakteri denetimi testli; sunucu zorunluluğu ayrı. |
 | 18 | V | Revert tekrarı | Açık revert kaydı ve yeniden giren kaynak patch-id adayları, revert-of-revert fixture; semantik kapsam dışı. |
 | 19 | V | Otomatik bisect | Sabit profilli, ayrı worktree Git bisect: gerçek fixture'da ilk kötü SHA, uç doğrulaması ve skip. |
@@ -40,9 +40,9 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 30 | E | Atomik modül numarası | Mevcut plan.py/suffix_guard; yeni rezervasyon yarış testi yok. |
 | 31 | V | Görev fişi | SHA/kapsam/kabul ölçütü/suite ID'li görev kartı, geçersiz kapsam ve eksik veri fixture. |
 | 32 | E | Çift görev engeli | agent.py aynı kod/nested scope yarış testi. |
-| 33 | V | Teslim kanıtı | Kart ve runner raporu aynı SHA, claim snapshot ve kapsam şartı; insan/onay/yayın ayrı. |
+| 33 | V | Teslim kanıtı | Task kartı SHA/claim/suite; P6 runner dirty veya moved commit kanıtı history/card consumer tarafından exact olarak reddediliyor. |
 | 34 | P | Bağımsız denetçi | Beş alan bağımsız doğrulandı, her PR için otomatik atama yok. |
-| 35 | E | Kapsam dışı yazma | agent.py kontrol testleri; ship.sh KM_CLAIM isteğe bağlı. |
+| 35 | V | Kapsam dışı yazma | P5 coordination own claim scope dışını merge testinden önce engeller; 30 dosyalı tarihsel #102 exact scope, 0 dışı. |
 | 36 | V | Ortak durum panosu | 200 satırı doğrulayan kısa JSON durum panosu ve atomik trend defteri, yerel; canlı panel değil. |
 | 37 | V | Durum ayrımı | Bu 200 satırlı kanıt durumu, otomatik test raporları. |
 | 38 | V | Devralma paketi | Git ağaç farkından otomatik JSON/Markdown devir ve belge bağlantısı özeti; canlı/test iddiası yok. |
@@ -55,19 +55,19 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 45 | V | Ezme desenleri | AST alias/overwrite adayları ve fixture, ast-grep paketi eklenmedi. |
 | 46 | V | Kopyalanmış kod | 1.020 JS modülü, 3.698.303 token, 592 yakın kopya adayı ve 7 fixture; jscpd kurulmadı. |
 | 47 | V | Knip | Knip 6.58.0 ESM pilotu 295 tracked JS, 100 entry; 19 advisory export, silme yok. |
-| 48 | P | ESLint | Yeni AST araçlarında pilot temiz, oyunun tümü değil. |
-| 49 | P | Biome | Yeni araçlara biçimleme/lint, tüm oyun değil. |
+| 48 | V | ESLint | P5 1022 kaynak 15 ESLint bulgu; P6 PR #104 sonrası 1023 modül gerçek re-scan 2 bulgu/parse fatal 0 (aktif claim ve kasıtlı blok korundu). |
+| 49 | P | Biome | P6 1023 Biome modül complete, 2 bulgu (önceki 14); geniş format rollout yok. |
 | 50 | P | Ruff | Yeni Python araçlarına pilot temiz, mevcut Python tamamı değil. |
 | 51 | P | TypeScript checkJs | Araç kodunda TypeScript 5.9.3 pilotu geçti; kritik oyun veri tipi göçü yapılmadı. |
-| 52 | P | Hook kimliği/öncelik | Statik ON ve wrap manifesti; yeni runtime sözleşmesi yok. |
-| 53 | P | Olay şeması | Statik olay listesi, payload şemalarının tümü yok. |
+| 52 | P | Hook kimliği/öncelik | P5 24 event/564 kayıt/561 owner ID, actual core ordering/dedupe/capacity 5 test; runtime yeni sözleşme yok. |
+| 53 | P | Olay şeması | P5 25 dispatch, actual emit=5/reduce=4/first=2; 2 dinamik event,34 non-inline callback unknown; payload runtime validation yok. |
 | 54 | V | Global yazım denetimi | AST envanteri, yeni risk baseline gate mevcut. |
-| 55 | B | Saf combat/ekonomi/kayıt refactor | Davranış koruyan ayrı kaynak sahipliği gerekir. |
-| 56 | P | Yaşam döngüsü sözleşmesi | Statik init/update/reset/dispose adayları. |
+| 55 | P | Saf combat/ekonomi/kayıt refactor | Saf hasar/cost staging adayı: 20.170 damage +20.170 rounding +32.138 cost karşılaştırması 0 fark; runtime/side-effect entegrasyonu yapılmadı. |
+| 56 | P | Yaşam döngüsü sözleşmesi | P5 566 ilgili modül, listener/timer lifecycle AST ve 8 actual device-report VM testi; tüm runtime leak profili değil. |
 | 57 | P | Ayar anahtarları tek şema | 292 statik SET anahtarı, 7 ilk varsayılan, dinamik kullanım ayrı; runtime tip şeması değil. |
 | 58 | P | Deneysel ölü kod | 167 dinamik kullanım belirsiz aday; tüm runtime kullanılmama kanıtı yok. |
-| 59 | B | Sabit birimleri | Sistemlere tek tek uygulama yok. |
-| 60 | P | Küçük modülerleştirme | Mevcut r147/oyun değişmedi; geniş refactor yok. |
+| 59 | P | Sabit birimleri | 20 kaynak doğrulanmış birim sınırı, 2.022 çağrı/alan ve 1.385 sayısal aday; 3 büyüklük elle kontrol, runtime sabitleri normalize edilmedi. |
+| 60 | P | Küçük modülerleştirme | Saf damage/cost staging parity kanıtı 72.478 karşılaştırma; oyun modüllerine import edilmedi. |
 | 61 | V | Tekrarlanabilir build | 2 temiz git archive, 430 çıktı aynı. |
 | 62 | E | Kaynak ve index eşliği | build --verify --check geçti; 409 ses. |
 | 63 | P | Elle HTML düzenleme engeli | CI doğrular; tüm ajanların doğrudan yazması sunucu ayarıyla engellenmedi. |
@@ -84,40 +84,40 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 74 | E | Eski CI iptal/yayını koru | Mevcut concurrency ve yeni işte cancel-in-progress. |
 | 75 | V | Cache hash anahtarı | Gerçek 3 lockfile/araç sürümü/OS/arch sabit hash anahtar ve fork yazma politikası 6 fixture; cache dağıtımı yok. |
 | 76 | P | Tek artifact yayını | Yeni manifest SHA, mevcut yayın hattı değiştirilmedi. |
-| 77 | P | Web/APK SHA bağı | Canlı web eşleşti; yeni APK doğrulaması bekliyor. |
+| 77 | V | Web/APK SHA bağı | Public APK/AAB tag 9cda3c3, a526271 ve 35c8a13 exact canlı web SHA; her release 1710/1710 payload exact, imza fingerprint aynı. |
 | 78 | V | Eski kırmızı ayrımı | ci_lane/test_runner; girdi fixture sorunu bulundu ve düzeltildi. |
 | 79 | P | Flaky karantina | Aynı SHA/seed farklı timestamp flaky ve tekrar rapor kontrolü, hiçbir kırmızıyı gizlemez; otomatik karantina yok. |
 | 80 | V | Build süre ve byte metrikleri | ci_lane gerçek süre ve hash raporu; sağlık delta. |
-| 81 | V | Test ID/etiket | 31 kayıtlı suite/test_runner. |
+| 81 | V | Test ID/etiket | P6 unique registry 31→45; explicit browser opt-in, 12 kalite fixture suite, 2 yeni quick network/save. |
 | 82 | V | Vitest | Vitest 5.1.2 gerçek weekly1055 saf fonksiyon 6/6, izole npm ci; runtime bağımlılığı yok. |
 | 83 | V | Property-based save testi | Gerçek SQLite/Worker, üç seed 2400 işlem, Fast-check eklenmedi. |
 | 84 | V | Stryker | Stryker 10.2.0 week/score dar kapsam 37/37 mutant yakalandı, 0 survivor; bütün oyun coverage değil. |
 | 85 | P | Browser matrisi | Chromium 4/4, WebKit WPE 26.5 4/4 DOM; Firefox 153 host WebGL yok, 4/4 güvenli engel; fiziksel cihaz yok. |
 | 86 | P | Telefon/iPad UI | Chromium ve WebKit dört görünüm DOM sınıf erişimi 8/8; gerçek cihaz ve tam oynanış değil. |
-| 87 | B | İlk 10 dakika doğal | Tam oynanış koşusu gerekli. |
+| 87 | V | İlk 10 dakika doğal | P5 4b5c78f gerçek 600.73 sn UI, 12 trusted clicks, floor1 playable 230.79 sn, 2 kill, 0 pageerror, v2 PASS; daha yeni fc1bb77 ve fiziksel FPS test edilmedi. |
 | 88 | V | Sınıf kilitleri | Chromium/WebKit 8 görünümde 2 aktif/6 kilit; JS hata yok; yalnız DOM. |
-| 89 | P | Deterministik oturum | Save seed/replay; tüm combat replay değil. |
-| 90 | V | Hata seed saklama | Runner seed ve kısa redacted tekrar komutu. |
+| 89 | P | Deterministik oturum | P5 aralıklı native replay farkı frame68, P6 aynı tarihsel seed 4 context/280 checkpoint/210 karşılaştırma eşit; neden ve kesin düzeltme yok. |
+| 90 | V | Hata seed saklama | Runner seed ve kısa redacted replay; MQTT kontrol hata fixture seed 314159 birebir tekrar. |
 | 91 | P | Kat yolları | Mevcut floor-order suite; tüm 250 kat fiziksel oyun testi yok. |
 | 92 | P | Çift loot | Item integrity ve ekonomi/idempotency suite. |
 | 93 | P | Çift hasar | Projectile suite; bütünüyle bütün skill hit-chain testi değil. |
-| 94 | P | Listener yaşam döngüsü | Mevcut lifecycle test, tüm leak profili yok. |
+| 94 | P | Listener yaşam döngüsü | P5 native CDP 128 audio context/2688 wake, eski 127 listener 0, 32 lifecycle çiftinde tek save, 8 window+visibility kayıt sabit; bütün oyun heap değil. |
 | 95 | V | Input lifecycle | 5/5 gerçek üretim controller helper ile; cihaz hareketi ayrı. |
-| 96 | P | Eski anonim kayıtlar | Mevcut eski kayıt ve yeni üç sentetik legacy satır. |
+| 96 | E | Eski anonim kayıtlar | 5 tarihsel legacy gameplay fixture +5 bozuk/eksik/yazma hatası testleri gerçek mevcut kayıt kodunda geçti; gerçek oyuncu yok. |
 | 97 | P | axe-core | Önceki çanta pilotu; tüm paneller değil. |
 | 98 | P | Eş kamera screenshot | Mevcut görsel/test altyapısı, bu pakette bütün paneller değil. |
 | 99 | V | Tekrar kanıt raporu | Test ID, seed, bounded redacted hata, süre. |
-| 100 | P | Küçültülmüş hata tekrarı | Seed ve suite komutu; otomatik minimal counterexample yok. |
+| 100 | V | Küçültülmüş hata tekrarı | MQTT kontrollü hata 40→5 bayt, 12 oracle, 1-minimal replay; doğal oyun çöküşü minimizerı değil. |
 | 101 | V | Kare p50/p95/p99/drop | perf_evidence.py, 8 fixture. |
-| 102 | P | CPU/GPU/UI bütçe | Mevcut ölçüm ve rapor; gerçek cihaz ayrıştırması yok. |
-| 103 | P | A/A ve A/B | Mevcut paired gate, bu tur full A/A/A/B yok. |
+| 102 | P | CPU/GPU/UI bütçe | P6 gerçek A/A host trace: x754 trial render 26.4/33.0s, shader queries 16.7/17.6s, x1112 readPixels 8.4/7.0s, x698 context loss 3.1/2.3s; physical GPU ayrımı yok. |
+| 103 | P | A/A ve A/B | P6 2 gerçek aynı HTML A/A profile, playable town 78.5/85.6s; A/B güvenli runtime kaynak düzeltmesi henüz yok. |
 | 104 | P | Seed benchmark | Mevcut perf/war, tam sahne matrisi çalışmadı. |
 | 105 | P | Fiziksel cihaz raporu | Privacy-safe analyzer; gerçek cihaz verisi yok. |
 | 106 | B | Perfetto fiziksel Android | Fiziksel cihaz izine ihtiyaç var. |
 | 107 | E | WebGL çizim izi | Mevcut Spector pilotu dokümante; yeni GPU microtest. |
 | 108 | P | Lighthouse | Yerel Lighthouse giriş gerçek FCP 738ms, LCP 15.24s, CLS .01; TBT/aggregate yok, inconclusive. |
 | 109 | V | Web-vitals | web-vitals iki local title/menu deneyi, 8 trusted click, 0 JS/outbound; INP 1.5–3.88sn kötü, cihaz FPS değil. |
-| 110 | E | Shader ısıtma | Mevcut warm-target test, mobile program 15→8, GL0. |
+| 110 | E | Shader ısıtma | Mevcut warm-target test önceki; P6 x754 trial render ve sonraki r147 program sorguları gerçek profiler ile ölçüldü, değişiklik yapılmadı. |
 | 111 | E | Context restore | Chrome SwiftShader 3 konfigürasyon RGBA eşit, GL0. |
 | 112 | P | Kaynak sahipliği | Mevcut önbellek ve test; tam kaynak sayaç sistemi yok. |
 | 113 | P | Mesafe animasyon LOD | Mevcut test kapsamı; tüm NPC profili doğrulanmadı. |
@@ -133,61 +133,61 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 123 | V | Tekrar SHA | 1749 envanterde 0 byte-aynı kopya. |
 | 124 | V | Kullanılma eşleme | İki sınıf yerel kat1/kat2: 500 HTTP yanıt, 239 başarılı benzersiz yol, 238 envanter asset; görülmeyen silinmez. |
 | 125 | V | Varlık bütçeleri | 18 mevcut aşım raporu, yeni varlık strict gate. |
-| 126 | V | Khronos GLB taraması | 312 resmi Khronos; maxIssues yükseltince 43 dosya 424 hata; 41 metadata staging adayı 0 hata, 4 model x4 RGBA eşit; kaynak asset korunuyor. |
+| 126 | V | Khronos GLB taraması | PR #101 424→16 hata; P6 kalan iki modelde 16 normalin tamamı nondegenerate indeksli, ters yüz eşlerinin normal cancellation tanısı; özgün Blender ara dosyası eksik, tamir yok. |
 | 127 | V | GLTF Transform | glTF Transform 4.5.1 negatif pilot node/mesh/skin graph değişti: reddedildi. Kayıpsız meta-only staging aracı ayrı. |
 | 128 | V | Meshopt parity | Meshopt 162 bufferView exact; Kıyamet piksel eşit ve gzip ~17.1% düşük; Knight render farkı, Witch gzip artışı nedeniyle reddedildi; staging dışında yok. |
-| 129 | P | KTX profil | Doku rolü ve profil önerisi; dönüşüm yok. |
-| 130 | P | r147 KTX fallback | Extension uyumluluk uyarısı; gerçek cihaz testi yok. |
+| 129 | V | KTX profil | P5 6 gerçek doku 27 KTX2 aday, official 27/27; kalite/size testinde ETC1S+54.5%, UASTC+551%, lossy, üretime alınmadı. |
+| 130 | V | r147 KTX fallback | P5 original vendor r147, dış staged official loader, 66 native/forced RGBA yükleme; optional WebP fallback/required reject 3 profil; WebGL1 NPOT 2 GL hata, aday reddi. |
 | 131 | V | Blender headless | Blender 4.3.2 gerçek Kıyamet iki bağımsız export aynı SHA/276096B, 2 Khronos temiz; kaynak eşitliği değil. |
-| 132 | P | Rig ağırlık/bağlantı | Rig/binding 4 meta aday poz/bone matrix eşit, full runtime zırh/silah/IK bağlama testi değil. |
+| 132 | P | Rig ağırlık/bağlantı | 38 rigli/3 statik modelde 164/164 metadata parity pose/bone/draw/tri eşit; oyun içi zırh/silah/IK bağlama testi değil. |
 | 133 | P | Mocap kayma | Klip örnekleri denetlendi; ayak kayması fiziksel test değil. |
 | 134 | P | Zırh iki profil | GLB tarandı, oynanış poz taşma testi yok. |
-| 135 | P | Doku atlası | Boyut rol ve KTX2 header; piksel/mip testi ayrı. |
+| 135 | P | Doku atlası | P5 248 gerçek plane+PBR görüş, alpha/mip/wrap/normal fark ölçüldü; atlas migration yok. |
 | 136 | V | FFmpeg ses denetim | 655/655 FFmpeg decode/probe, 3.361,278 saniye; 595 anlamlı LUFS, 134 true peak >0 inceleme adayı. |
 | 137 | P | Asset öncelik | Manifest hazır, runtime loading sırası değişmedi. |
 | 138 | E | 50 konsept/Claude notları | Mevcut hepsi checksum eşleşiyor. |
 | 139 | V | Ham dosya sızıntısı | Gerçek yerel demo 1.017 ve beta 1.740 paket dosyası; manifest ve allowlist 0 hata. Canlı erişim ayrı. |
 | 140 | P | Lisans kökeni | 1247 detaylı eşleşme, 395 bilinmeyen, 13 mention; yeni Claude main'inde vurus997.bin değişti, detaylı kaynak kaydı yok (ayrı). |
 | 141 | P | Kayıt şeması/göç | Altı SQL migration, üç legacy satır, tam tarihsel göç değil. |
-| 142 | V | Payload şeması | Ajv 8.17.1 gerçek Worker/router karşılaştırması: 810 zarf, 748 hatalı SQL öncesi ret; gerçek SQLite yanıt şeması. |
+| 142 | V | Payload şeması | Ajv 8.18.0 P5 güvenlik güncellemesi; 810 actual router vaka + SQLite ACK 3/3 tekrar, schema-dev OSV sıfır. |
 | 143 | E | Revizyon CAS | Gerçek SQLite/Worker 2400 operasyon ve yarış testi. |
 | 144 | E | İki cihaz ezmesi | Sentetik eş revizyon ve conflict suite. |
-| 145 | P | Geç ACK | Mevcut save runtime; tarayıcı bağımlılığına göre ayrı. |
+| 145 | E | Geç ACK | P5 actual client.mjs 3/3 VM: geç/eski ACK yeni outbox silmez, yanlış hesap/rev/500 ret ve exact read reconcile; fiziksel cihaz yok. |
 | 146 | E | Tombstone | Synthetic delete/generation/migration testleri; fiziksel cihaz yok. |
 | 147 | E | Yeniden gönderim | Tekrar/replay 8 exact retry. |
 | 148 | E | Idempotency | Economy ve weekly host suite. |
 | 149 | E | Account izolasyonu | 6 uydurma hesap ×16 yuva, privacy. |
-| 150 | B | Eski APK/protokol | Gerçek sürümler matrisi çalışmadı. |
-| 151 | P | Parti reconnect | Online sync mevcut host test; gerçek iki cihaz değil. |
+| 150 | P | Eski APK/protokol | Mevcut web update guard ve gerçek yerel Brorest WebSocket release uyumu; eski fiziksel APK matrisi değil. |
+| 151 | P | Parti reconnect | Gerçek Miniflare Brorest socket 3 sentetik oyuncu/5 session; stable reconnect/late packet testleri; stale-close ACK gözlenmedi, fiziksel parti yok. |
 | 152 | B | İki gerçek cihaz | Test donanımı gerekir. |
 | 153 | E | Ekonomi doğrulama | Server economy1054 suite. |
 | 154 | P | Liderlik doğrulama | Weekly suite, tüm anti-cheat davranışı değil. |
-| 155 | V | Hatalı ağ payload | 810 API zarfı (748 geçersiz), 13 formül reddi ve önceki 60 sentetik hata; gerçek cihaz değil. |
+| 155 | V | Hatalı ağ payload | P3 810 API zarfı; P4 640 MQTT paket/6322 fragment ve 3 malformed/oversize WebSocket seq kontrolü; gerçek cihaz değil. |
 | 156 | V | Workers SDK yerel | Wrangler 4.173.1+Miniflare 5.20261208.1 lock npm ci; cache-policy fixture modülü eklendi, gerçek yerel D1 suite geçiyor. |
 | 157 | B | Staging/live D1 ayrımı | Cloudflare ayarları yazılmadı, canlı kullanıcı verisi yok. |
 | 158 | V | Migration/backup restore | Altı SQL göç + exact backup restore + rollback guard, SQLite yerel. |
 | 159 | V | Spectral | Spectral 6.17.1 OpenAPI 3.1 local save/market/weekly, olumlu lint ve 3 kasıtlı negatif tanı. |
 | 160 | P | K6 canlı/staging | k6 2.4.0 gerçek loopback Worker/SQLite 15/30/100 VU, 7453 HTTP 0 hata; canlı/staging yük testi yok. |
-| 161 | P | Gitleaks | Gitleaks redacted HEAD taraması 3 inceleme adayı; açık Firebase config ile gerçek sır ayrılmalı. Tüm geçmiş taranmadı. |
-| 162 | P | OSV | OSV pilot: 2 manifest, 16 paket kaydı, 0 bildirilen açık; vendored asset/JS kapsam dışı. |
+| 161 | V | Gitleaks | P5 Gitleaks 8.24.3, 3590 reachable main, 3317 geniş seçili text patch ve 740 yüksek-risk patch; 3 aday grup, redacted; binary/diğer branch kapsamı dışı. |
+| 162 | V | OSV | P5 22 dev advisory pair; AJV fix. P6 3 affected lock OSV re-scan 21 pair/13 package-version/14 ID; 12 parent range blok, 1 fixed event yok; force override yok. |
 | 163 | P | Semgrep | Pilot iki yerel kural; tüm source güvenlik hükmü değil. |
 | 164 | B | CodeQL | Veritabanı/aktif workflow kurulmadı. |
 | 165 | P | Renovate | Dry-run config aday; uygulama etkin değil. |
-| 166 | P | Actions SHA | 47 oynak action ref 8'e indi; 39 pinlendi, kalanlar başka ajanların 3 kilitli workflow'unda. |
+| 166 | P | Actions SHA | P5 8 mutable ref upstream exact SHA doğrulandı; Android 3 pin uygulandı, diğer 5 aktif başka kapsam altında, değiştirilmedi. |
 | 167 | V | CI token izinleri | 16 workflow / 23 job: 3 belirsiz izin read-only yapıldı, 5 checkout kredisi kapatıldı; Android yazma izni inceleme. |
 | 168 | P | Fork izolasyonu | Statik YAML yeni bulgu CI gate; tezgah untrusted input shell yerine env+allowlist; fork canlı senaryosu ayrı. |
-| 169 | P | SBOM | Syft CycloneDX pilotu: 61 bileşen; tamamı üretim varlıkları/bağımlılıkları değil. |
-| 170 | V | Artefact checksum | Gerçek 3 web dosyası 13.156.011 bayt SHA256, 6 fixture ve tam yerel paket manifest; APK attestation ayrı. |
-| 171 | P | Demo/beta/yönetici | Public demo hazır, beta 401 ve signin 200; authenticated owner testi yok. |
-| 172 | P | Logout cache | Önceki cache testleri mevcut, tekrar gerçek oturum açılmadı. |
-| 173 | P | Canlı paket manifest | Asset guard ve SHA aracı; bütün canlı assetler indirilmedi. |
-| 174 | B | Staging smoke | Yeni staging deployment yapılmadı. |
-| 175 | P | Kademeli Worker deploy | Gerçek release diff ve workflow drift gate, demo/beta sınır 7/7. Cloudflare canlı kademeli rollout yok. |
-| 176 | P | Canlı rollback prova | Eski→yeni→eski yerel dört web dosyası pointer/SHA doğrulaması; Worker ve D1 rollback yok. |
+| 169 | V | SBOM | P5 gerçek dependency inventory 876 CycloneDX component, 875 purl, 992 lock integrity; Syft bağımsız 705 component; meshopt sürüm unknown, 20 lisans unknown. |
+| 170 | V | Artefact checksum | P5 a526271 ve P6 35c8a13 APK/AAB 1710 payload exact, v2/2044 signed entry, aynı public signer; yayınlar arası continuity doğrulandı. |
+| 171 | P | Demo/beta/yönetici | Local gerçek staged Worker 46 koşul x3, demo/beta access sınırı read-only; canlı authenticated owner testi yok. |
+| 172 | P | Logout cache | Local staged Worker cache/revocation/gizlilik kanıtı; canlı gerçek logout yok. |
+| 173 | P | Canlı paket manifest | Tam lokal demo 1.017, beta 1.740 manifest, tüm kopyalar/split SHA exact; tüm canlı URL varlıkları indirilmedi. |
+| 174 | P | Staging smoke | Tam compacted local staging Worker 46 koşul x3, 0 DB yazım/dış ağ; gerçek hosted staging değil. |
+| 175 | P | Kademeli Worker deploy | Gerçek artifact staged proof, tam local immutable eski-yeni-eski; Cloudflare kademeli prod rollout yok. |
+| 176 | P | Canlı rollback prova | Tam local rollback demo 1.017/1.017, beta 1.740/1.740; canlı Worker/D1 rollback yok. |
 | 177 | P | Kod/veri rollback ayrımı | Sentetik SQLite backup test, canlı D1 ayrı. |
 | 178 | P | Eski cache temizliği | Mevcut mekanizmalar korunuyor; yeni migration yok. |
-| 179 | V | Canlı SHA | İlk paket canlı SHA 148760e, demo 200, beta giriş 200, korunan endpoint 401; ikinci paket release yeniden doğrulanır. |
-| 180 | P | Bağımsız release durumları | Verifier APK/auth ayrı not_checked; bu paket yeni APK değil. |
+| 179 | V | Canlı SHA | P1–P3 exact canlı SHA doğrulandı; PR #101 exact main tree ve canlı 9cda3c3 (web 52022391706), demo/ready/signin 200, beta korumalı 401. |
+| 180 | V | Bağımsız release durumları | P5 ayrı web exact SHA, public tag runtime parity, gerçek APK/AAB digest/imza, betada 401; authenticated ve physical ayrı not_checked. |
 | 181 | V | Repo sağlık panosu | SHA-bound ledger progress JSON + açık UNKNOWN, 200 satır sayımı ve trend; sürekli canlı dashboard değil. |
 | 182 | B | Sentry/çökme raporu | Rıza, veri ve maliyet için üretim entegrasyonu yok. |
 | 183 | B | OpenTelemetry | Canlı trace entegrasyonu yok. |
@@ -204,7 +204,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 194 | V | Sürüm notu | İki Git SHA arasında otomatize JSON/Markdown sürüm/devir notu, 47 real diff, 6 belge, 0 kırık yerel bağlantı. |
 | 195 | P | Saklama | Yeni workflow artefaktı 7 gün; eski çıktı politikası yok. |
 | 196 | P | Anonim hata tekrar | Seed ve test runner; oyuncu raporu otomasyonu yok. |
-| 197 | P | Araç bakım/lisans | Acorn MIT/pin ve diğer pilot; tüm aday araçlar denetlenmedi. |
+| 197 | P | Araç bakım/lisans | P5 992 lock integrity/20 license unknown; P6 exact semver 7.8.6 dev-tool pin, audit 0; geniş dependency/lisans tamamlama yok. |
 | 198 | P | Tek komut pilot | Acorn npm ci, uv locked, araçlar ayrı; hepsi değil. |
 | 199 | V | Sağlık kanıtı | Metrik ve UNKNOWN, uydurma skor yok. |
 | 200 | P | Her 20'de release kapıları | Yeni birleşik workflow; 200 tam tamamlanmadan canlı değişim yok. |
@@ -233,3 +233,14 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 - Web-vitals host INP kötü; yeni static BVH r147 mikrotest ve gerçek terrain Worker byte-eşit pilotu, gerçek oyuna geçiş ve fiziksel FPS iddiası yok. Lighthouse incomplete.
 - 41 GLB metadata-only staging adayı resmi validator temiz, 16/16 r147 RGBA karşılaştırma eşit; iki sıfır normal dosyasına dokunulmadı. Knight meshopt piksel farkı, Witch gzip artışı nedeniyle reddedildi. Blender iki ayrı export SHA eşit. Hiçbir oyun asset'i değiştirilmedi.
 - CodeQL, act/Docker ve gerçek mobil donanım/Cloudflare staging erişim koşulları hâlâ eksik. 20'lik ayrı ajan hızlandırma planı ancak 200 kapsamının bitişi/haricî koşul ayrımından sonra.
+
+## Dördüncü paket kanıtları
+- [Dal sıralaması](../../tools/repo_excellence/branch_triage_EVIDENCE.md), [tam GLB doğrulaması](../../tools/repo_excellence/assets_P4_QUANTIZATION_EVIDENCE.md), [saf aritmetik ve birim](../../tools/repo_excellence/source_purity_units_README.md), [kayıt ve soket](../../tools/repo_excellence/p4_EVIDENCE.md), [tam yerel staging](../../tools/repo_excellence/staged_release_README.md).
+- [İlk 10 dakika doğal UI tanısı](../../tools/repo_excellence/perf_NATURAL10.md), tam süre koşuldu ancak kat geçişi kanıtlanmadı.
+
+## Beşinci paket kanıtları
+- [Claim koruması](../../tools/repo_excellence/p5_coordination_EVIDENCE.md), [APK/AAB exact ve imza](../../tools/repo_excellence/android_attestation_EVIDENCE.md), [gerçek 10 dakika](../../tools/repo_excellence/perf_NATURAL10_P5.md), [KTX2 denemesi](../../tools/repo_excellence/assets_P5_KTX2_EVIDENCE.md), [kaynak lint ve lifecycle](../../tools/repo_excellence/source_event_lifecycle_lint_README.md), [ACK, listener ve replay](../../tools/repo_excellence/p5_EVIDENCE.md).
+- [Redacted güvenlik, SBOM, gerçek OSV ve AJV düzeltmesi](../../tools/repo_excellence/security_p5_README.md).
+
+## Altıncı paket kanıtları
+- [Kaynak hijyeni ve PR #104](../../tools/repo_excellence/source_hygiene_P6.md), [exact test katalog koruması](../../tools/repo_excellence/p6_test_catalog_EVIDENCE.md), [kalan model normalleri](../../tools/repo_excellence/assets_P6_ZERO_NORMAL_EVIDENCE.md), [dev-tool yükseltme sınırları](../../tools/repo_excellence/dependency_remediation_P6.md), [gerçek A/A CPU/GL profili](../../tools/repo_excellence/perf_PHASE_PROFILE_P6.md), [native replay tekrarı](../../tools/repo_excellence/p6_EVIDENCE.md).

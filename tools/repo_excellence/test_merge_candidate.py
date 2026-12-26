@@ -1,5 +1,6 @@
 import contextlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -37,6 +38,38 @@ class CandidateTests(unittest.TestCase):
         with patch.object(m.c,"lease",return_value=False),patch.object(m,"TESTS",[["python3","-c","pass"]]):
             x=m.prepare(self.r,"main","feature","locks",True)
         self.assertFalse(x["passed"])
+    def test_own_scope_violation_stops_before_tests(self):
+        self.g("switch","-q","locks")
+        self.w("claims.json",json.dumps({"version":1,"claims":{"OWN":{"branch":"feature","paths":["source.txt"],"agent":"codex"}}}))
+        self.commit("own claim")
+        self.g("switch","-q","main")
+        with patch.object(m,"run") as run:
+            x=m.prepare(self.r,"main","feature","locks",True)
+        self.assertIn("own_claim_scope_violation",x["blockers"])
+        run.assert_not_called()
+        self.assertFalse(x["passed"])
+    def test_valid_own_claim_preserved_through_remote_candidate(self):
+        self.g("switch","-q","locks")
+        self.w("claims.json",json.dumps({"version":1,"claims":{"OWN":{"branch":"feature","paths":["feature.txt"],"agent":"codex"}}}))
+        self.commit("own claim")
+        self.g("switch","-q","main")
+        refs={"refs/heads/main":self.g("rev-parse","main"),"refs/heads/feature":self.g("rev-parse","feature"),
+              "refs/heads/ops/ajan-kilitleri":self.g("rev-parse","locks")}
+        with patch.object(m,"TESTS",[["python3","-c","pass"]]),patch.object(m,"remote_ref",side_effect=lambda repo,ref:refs[ref]):
+            x=m.prepare(self.r,"main","feature","locks",True,True)
+        self.assertTrue(x["passed"]);self.assertTrue(x["claim_preserved_ready"])
+        self.assertFalse(x["release_ready"])
+        self.assertEqual(self.g("rev-parse","locks"),refs["refs/heads/ops/ajan-kilitleri"])
+    def test_candidate_commands_do_not_receive_caller_credentials(self):
+        with patch.dict(os.environ,{"KM_PRIVATE_FIXTURE_TOKEN":"not-a-real-token",
+                                    "GIT_CONFIG_COUNT":"1","GIT_CONFIG_KEY_0":"core.hooksPath",
+                                    "GIT_CONFIG_VALUE_0":"/private/fixture/hooks","PYTHONPATH":"/private/fixture/python"}):
+            code=("import os,pathlib; "
+                  "assert not any(k in os.environ for k in ('KM_PRIVATE_FIXTURE_TOKEN','GIT_CONFIG_COUNT','PYTHONPATH')); "
+                  "assert os.environ['GIT_CONFIG_NOSYSTEM']=='1'; "
+                  "assert 'km-r200-check-home-' in os.environ['HOME']; "
+                  "assert pathlib.Path(os.environ['HOME']).is_dir()")
+            self.assertEqual(m.run(self.r,["python3","-c",code])["rc"],0)
     def test_no_remote_no_release(self):
         with patch.object(m,"TESTS",[["python3","-c","pass"]]):
             x=m.prepare(self.r,"main","feature","locks",True)

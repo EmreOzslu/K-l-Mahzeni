@@ -1056,6 +1056,7 @@
 | `x/1151_vurus_sesi.js` | 1151 · Gerçekçi vuruş sesleri (Emre, 26 Ara 2026: "aşırı değiştirme, ekleme yap, güçlü olsun, oyuncak olmasın; yeni kesme biçme çarpma sesleri, baya gerçekçi"). | 6 |
 | `x/1152_agir_denge.js` | 1152 · Ağır denge (Emre, 26 Ara: "ağır güçlü bir oyun; Path of Exile zorluğu, Dark Souls'a %35 yakın; keyif bozan ani can düşüşü değil, mücadele"). | 14 |
 | `x/1154_boss_dovusu.js` | 1154 · Boss dövüşü (Emre, 26 Ara: "gerçekten bir bossla dövüştüğümüzü hissettirmiyor… Dark Souls'taki düşmanlar gibi"). | 18 |
+| `x/1155_kuyu_icinde.js` | 1155 · Kuyunun içinde (Emre, 26 Ara: "bir kuyu içerisinde olduğumuzu, iniş yapacağımızı hissettiren, daha ferah") | 9 |
 | `x/1155_sessiz_serit.js` | 1155 · Sessiz şerit (Emre, 26 Ara: "savaşta çok fazla panel geliyor… yukarıda ikonografik minimal saydam; üstüne dokununca ne oldukları gözüksün"). | 7 |
 | `x/1156_secilir_nesne.js` | 1156 · Seçilir nesne (Emre, 26 Ara: "mahzende obje varlıkları ayırt etmek zor oluyor"). Yakındaki işe yarar nesne ince bir dış çizgi alır; süs eşyası almaz. | 5 |
 | `x/1157_patron_kadraj.js` | 1157 · Patron kadrajı (Emre, 26 Ara: "bosslarla savaşırken dinamik kamera, zoom out yap, bossları görebilelim"). | 2 |

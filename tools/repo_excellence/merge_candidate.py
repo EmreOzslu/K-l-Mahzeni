@@ -31,8 +31,16 @@ GENERATE=["python3","tools/build.py","--check"]
 def run(repo,command,seconds=300):
     started=time.monotonic()
     try:
-        r=subprocess.run(command,cwd=repo,capture_output=True,text=True,timeout=seconds,
-                         env={**os.environ,"GIT_TERMINAL_PROMPT":"0"})
+        # Execute only the fixed local checks under a fresh HOME and an
+        # allowlisted environment. Do not pass repository/Cloudflare/API
+        # credentials or caller Python/Git hooks to candidate test code.
+        # This is environment isolation, not a filesystem/network sandbox.
+        with tempfile.TemporaryDirectory(prefix="km-r200-check-home-") as home:
+            env={k:os.environ[k] for k in ("PATH","LANG","LC_ALL","LC_CTYPE","TZ","SYSTEMROOT") if k in os.environ}
+            env.update(HOME=home,XDG_CONFIG_HOME=home,GIT_CONFIG_NOSYSTEM="1",
+                       GIT_CONFIG_GLOBAL=os.devnull,GIT_TERMINAL_PROMPT="0",
+                       PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1")
+            r=subprocess.run(command,cwd=repo,capture_output=True,text=True,timeout=seconds,env=env)
         return {"command":command,"rc":r.returncode,"seconds":round(time.monotonic()-started,3),
                 "output_sha256":hashlib.sha256((r.stdout+"\n"+r.stderr).encode()).hexdigest()}
     except subprocess.TimeoutExpired:
@@ -50,11 +58,12 @@ def remote_ref(repo,ref):
 def prepare(repo,main_ref,branch_ref,locks_ref,verify=False,remote=False):
     plan=c.analyze(repo,main_ref,branch_ref,locks_ref)
     # All other claims, path collisions and suffix ambiguities require review.
-    # The submitting branch's own claim is expected while work is in progress;
-    # it prevents the candidate from becoming release-ready until released.
+    # A submitting branch's valid own claim is preserved through exact merge.
+    # The legacy unclaimed release_ready flag stays distinct from the safe
+    # claim_preserved_ready path; neither authorizes publication.
     blockers=[x for x in plan["flags"] if x!="active_branch_claim"]
     out={"plan":plan,"blockers":blockers,"checks":[],"candidate_sha":None,"passed":False,
-         "release_ready":False,"remote_verified":False,"mode":"verify" if verify else "plan"}
+         "release_ready":False,"claim_preserved_ready":False,"remote_verified":False,"mode":"verify" if verify else "plan"}
     if not verify or blockers or not plan["needs_tests"]:
         return out
     main,branch=plan["main"],plan["branch"]
@@ -94,6 +103,7 @@ def prepare(repo,main_ref,branch_ref,locks_ref,verify=False,remote=False):
                     ("refs/heads/ops/ajan-kilitleri",plan["locks_sha"])])
                 out["passed"]=out["passed"] and out["remote_verified"]
             out["release_ready"]=out["passed"] and out["remote_verified"] and not plan["branch_claims"]
+            out["claim_preserved_ready"]=out["passed"] and out["remote_verified"] and bool(plan["branch_claims"]) and plan["own_scope"]["status"]=="covered"
             return out
         finally:
             c.git(repo,"worktree","remove","--force",str(wd),timeout=180)

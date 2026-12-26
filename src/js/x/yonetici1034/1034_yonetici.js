@@ -9,7 +9,7 @@ const YON1034=(()=>{
  const silah=B=>{const it=ilahi('weapon');it.base=B.n;it.m=B.m;it.cls=P.cls;it.bt=B.t||0;it.name='İlahi · '+B.n;setDefs(it);return it;};
  const yap=([s,B])=>s==='weapon'?silah(B):ilahi(s,B);
  const taslak=c=>{const p=newPlayer(c,AD[c],c==='cadi'?2:1),o={};p.createdAt=Date.now()+(c==='cadi'?1:0);p.yon1034=1;for(const k of PERSIST)o[k]=p[k];o._t=Date.now();return JSON.stringify(o);};
- function dogur(){let n=0;for(const c in AD){let bos=-1,var_=false;for(let i=NSLOT;i--;){let d=null;try{d=JSON.parse(localStorage.getItem(slotKey(i))||'null');}catch(e){bos=bos;continue;}if(d&&d.yon1034&&d.cls===c)var_=true;if(!d&&bos<0)bos=i;}
+ function dogur(){let n=0;for(const c in AD){let bos=-1,var_=false;for(let i=NSLOT;i--;){let d=null;try{d=JSON.parse(localStorage.getItem(slotKey(i))||'null');}catch(e){continue;}if(d&&d.yon1034&&d.cls===c)var_=true;if(!d&&bos<0)bos=i;}
    if(var_||bos<0)continue;localStorage.setItem(slotKey(bos),taslak(c));n++;}return n;}
  /* ilk giriş: 60. seviye, iki bölüm açık, üstünde seviyesine denk sıradan takım (mekanik ölçülebilsin); İlahiler çantada ve hazinede */
  function donat(){P.yonK1034=1;P.lvl=60;P.xp=0;P.path=P.path||'a';P.yol710=1;P.treePts=Math.max(0,59-P.tree.length);P.ascPts=20;P.acts=2;P.maxFloor=100;P.tiersOpen=Math.max(P.tiersOpen||0,5);P.ckpt={0:50,1:50};
