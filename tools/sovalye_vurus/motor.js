@@ -1,4 +1,4 @@
-/* 997 · Şövalyenin tam vücut vuruşları: hareket motoru (yalnız pişirme aracı, oyuna girmez). Karakter +z yönüne bakar, silah eli +x. Açılar derece. */
+/* 997 · Şövalyenin ve Cadı'nın tam vücut vuruşları: hareket motoru (yalnız pişirme aracı, oyuna girmez). Karakter +z yönüne bakar, silah eli +x. Açılar derece. */
 window.MOTOR=(T,sc)=>{
  const D=Math.PI/180,V=(x,y,z)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion(),Y=V(0,1,0);
  // dinlenme verisi
@@ -61,7 +61,7 @@ window.MOTOR=(T,sc)=>{
     // el yönü: ön kol doğrultusu; sap parmaklara dik olsun diye bilek en çok 42° eğilir
     let h=fd.clone();if(!serbest){const c=Math.max(-1,Math.min(1,fd.dot(bl))),th=Math.acos(c)/D,w=Math.max(-32,Math.min(42,90-th));const ax=V().crossVectors(bl,fd);if(ax.lengthSq()>1e-5)h.applyAxisAngle(ax.normalize(),w*D);
      let ap=bl.clone().addScaledVector(h,-bl.dot(h));if(ap.lengthSq()<1e-4)ap=V(0,1,0);ap.normalize();hq=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b);}
-    else{let ap=serbest.clone().addScaledVector(h,-serbest.dot(h)).normalize();hq=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b);}
+    else{let ap=serbest.clone().addScaledVector(h,-serbest.dot(h)).normalize();/* avuç itişi: bilek geriye kırılır, avuç hedefe bakar */const yb=s['y'+k]||0;if(yb){const n0=EL[k].n.clone().applyQuaternion(Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b));h.multiplyScalar(Math.cos(yb*D)).addScaledVector(n0,-Math.sin(yb*D)).normalize();}hq=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(ap,h,V().crossVectors(ap,h))).multiply(EL[k].b);}
     if(s.iz)hq=s.iz[k+'q'].clone();
     wr=hed.clone().sub(EL[k].o.clone().applyQuaternion(hq));
     const d=wr.clone().sub(sh);let Lr=d.length();d.normalize();const LL=Math.min(Lr,L*.995);
@@ -76,7 +76,7 @@ window.MOTOR=(T,sc)=>{
   // iki el de yetişsin: kavrama noktası omuzlara çekilir
   const iki=s.t2;const ar=s.ar;for(let i=0;i<6;i++){for(const k of iki>.5?['A','B']:['A']){const e=sf[k],sh=R['upperarm'+e].p.clone().sub(R.spine_03.p).applyQuaternion(qc).add(pos.spine_03),h=k==='A'?g:g.clone().addScaledVector(b,-ar),d=h.clone().sub(sh),L=(LU[k]+LF[k])*1.0+.075,l=d.length();if(l>L)g.addScaledVector(d.normalize(),-(l-L));}}
   const yer=(b,gy)=>{const U=s.uc||1,R0=s.ur||.03,en=(R0-gy)/U;if(b.y<en){const h=Math.hypot(b.x,b.z)||1e-6,c=Math.sqrt(Math.max(0,1-en*en));b.x*=c/h;b.z*=c/h;b.y=en;}};yer(b,g.y);
-  let a=kol('A',g,b);const kay=a.eksik>0?a.wr.clone().add(EL.A.o.clone().applyQuaternion(a.hq)).sub(g):V();g.add(kay);
+  const acik=s.acik?kur(s.va,s.ve):null;let a=kol('A',g,b,acik);const kay=a.eksik>0?a.wr.clone().add(EL.A.o.clone().applyQuaternion(a.hq)).sub(g):V();g.add(kay);
   const oh=kur(s.oa,s.oe).multiplyScalar(s.or).add(C);let g2;
   if(iki>.5){g2=g.clone().addScaledVector(b,-ar);kol('B',g2,b);}else if(s.cift){kol('B',oh,kur(s.b2a,s.b2e));}else{const du=kur(s.ua,s.ue);kol('B',oh,null,du);}
   // yerele çevir
@@ -85,16 +85,17 @@ window.MOTOR=(T,sc)=>{
   const pl0=pos.pelvis.clone().sub(R.Root.p).applyQuaternion(R.Root.q.clone().invert());
   // silah çerçevesi: z = ağız yönü, x = keskin kenar yönü (parmak boğumları)
   const kn=EL.A.f.clone().applyQuaternion(W.hand_l),kx=kn.addScaledVector(b,-kn.dot(b)).normalize(),sm=new T.Matrix4().makeBasis(kx,V().crossVectors(b,kx),b);sm.setPosition(g);
+  if(s.kure){/* küre ve kitap öbür avucun üstünde süzülür: fu avuçtan yükseklik, fy ek yükseklik, fs kendi ekseninde dönüş */const bq=W.hand_r,n=EL.B.n.clone().applyQuaternion(bq),up=V(0,1,0).lerp(n,s.kure).normalize(),z=EL.B.f.clone().applyQuaternion(bq);z.addScaledVector(up,-z.dot(up)).normalize().applyAxisAngle(up,(s.fs||0)*D);sm.makeBasis(V().crossVectors(up,z),up,z);sm.setPosition(pos.hand_r.clone().add(EL.B.o.clone().applyQuaternion(bq)).addScaledVector(n,s.fu).add(V(0,s.fy,0)).addScaledVector(z,-(s.mz||0)));}
   let sm2=null;if(s.cift){const b2=kur(s.b2a,s.b2e),h=pos.hand_r.clone().add(EL.B.o.clone().applyQuaternion(W.hand_r));yer(b2,h.y);const k2=EL.B.f.clone().applyQuaternion(W.hand_r),x2=k2.addScaledVector(b2,-k2.dot(b2)).normalize();sm2=new T.Matrix4().makeBasis(x2,V().crossVectors(b2,x2),b2);sm2.setPosition(h);}
   return{bos:Math.max(0,kol.son.eksik),hA:[a.hq,a.px],hB:[kol.son.hq,kol.son.px],q,p:pl0,sm,sm2,wr:W.lowerarm_r,wp:pos.lowerarm_r,wh:pos.hand_r,wq:W.hand_r,wd:W,pos};
  }
  // tek düze kübik (PCHIP)
  function egri(ts,vs){const n=ts.length;if(n===1)return()=>vs[0];const h=[],d=[],m=[];for(let i=0;i<n-1;i++){h[i]=ts[i+1]-ts[i];d[i]=(vs[i+1]-vs[i])/h[i];}m[0]=0;m[n-1]=0;for(let i=1;i<n-1;i++){if(d[i-1]*d[i]<=0)m[i]=0;else{const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);}}
   return t=>{if(t<=ts[0])return vs[0];if(t>=ts[n-1])return vs[n-1];let i=0;while(t>ts[i+1])i++;const x=(t-ts[i])/h[i],x2=x*x,x3=x2*x;return(2*x3-3*x2+1)*vs[i]+(x3-2*x2+x)*h[i]*m[i]+(-2*x3+3*x2)*vs[i+1]+(x3-x2)*h[i]*m[i+1];};}
- const AD={p:['px','py','pz'],w:['pw','pl','pr'],c:['cw','cl','cr'],h:['hw','hl','hr'],g:['ga','ge','gr'],b:['ba','be'],A:['Ax','Az','Aw','Ay','Ah'],B:['Bx','Bz','Bw','By','Bh'],o:['oa','oe','or'],u:['ua','ue'],d:['b2a','b2e']};
+ const AD={p:['px','py','pz'],w:['pw','pl','pr'],c:['cw','cl','cr'],h:['hw','hl','hr'],g:['ga','ge','gr'],b:['ba','be'],A:['Ax','Az','Aw','Ay','Ah'],B:['Bx','Bz','Bw','By','Bh'],o:['oa','oe','or'],u:['ua','ue'],d:['b2a','b2e'],v:['va','ve'],f:['fu','fy','fs'],y:['yA','yB']};
  // zincir: kalça önce, sonra göğüs, sonra el, en son silahın ucu
  const ON={px:.03,py:.02,pz:.03,pw:.045,pl:.03,pr:.03,cw:.02,cl:.015,cr:.015,hw:.05,hl:.03,hr:.03,ba:-.014,be:-.014,b2a:-.014,b2e:-.014};
- const UC={sword:[1.12,.04],great:[1.52,.05],axe:[.86,.27],mace:[.86,.15],hammer:[1.22,.2],spear:[1.9,.05],blades:[.78,.04],flail:[.9,.12]};
+ const UC={sword:[1.12,.04],great:[1.52,.05],axe:[.86,.27],mace:[.86,.15],hammer:[1.22,.2],spear:[1.9,.05],blades:[.78,.04],flail:[.9,.12],staff:[1.02,.12],lstaff:[1.36,.15],wand:[.43,.05],twand:[.41,.05],orb:[.16,.1],tome:[.18,.1],scepter:[.7,.08],athame:[.38,.04]};
  function klip(k){const taban=Object.assign({uc:UC[k.silah][0],ur:UC[k.silah][1],t2:1,ar:.17,cift:0,eA:0,eB:0},k.sabit),L=k.k.slice().sort((a,b)=>a[0]-b[0]),kn={};
   for(const[t,o]of L)for(const c in o){if(!AD[c])throw Error('kanal '+c+' '+k.ad);AD[c].forEach((n,i)=>{if(o[c][i]==null)return;(kn[n]||(kn[n]=[[],[]]));const K=kn[n];K[0].push(t);K[1].push(o[c][i]);});}
   const f={};for(const n in kn)f[n]=egri(kn[n][0],kn[n][1]);for(const c in AD)for(const n of AD[c])if(!f[n])f[n]=()=>0;

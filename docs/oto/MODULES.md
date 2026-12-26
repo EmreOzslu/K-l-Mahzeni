@@ -886,7 +886,7 @@
 | `x/996_altin.js` | 996 · Bedava altın döngüleri (FERAH 5b, 23 Ara). Yeni gelir ya da gider yok; kesenin yüzdesiyle oynanan bahisler o katın gelirine bağlanır (728). | 2 |
 | `x/996_vitrin.js` | 996 · Vitrin: ana menünün sağında son oynanan dört kahraman, altında + ile açılan geri kalanı. | 3 |
 | `x/997_inis_paneli.js` | 997 · İniş paneli: kuyunun kendisi menüdür. Solda duvar, zincir ve seçilen kata inen kafes; kontrol noktaları kuyunun ışıklı pencereleri. | 16 |
-| `x/997_sovalye_vurus.js` | 997 · Şövalyenin tam vücut vuruşları (Emre, 26 Ara: "daha güçlü, daha epik, çok insansı"; 39 hareketin hepsi videodan onaylandı). | 10 |
+| `x/997_sovalye_vurus.js` | 997 · Şövalyenin tam vücut vuruşları (Emre, 26 Ara: "daha güçlü, daha epik, çok insansı"; 39 hareketin hepsi videodan onaylandı). | 11 |
 | `x/998_ferah_sahne.js` | 998 · Ferah: görüntüyü değiştirmeyen küçük tasarruflar ve yer düzeltmeleri (yeni mekanik yok). | 2 |
 | `x/999_mesale.js` | 999 · V9-MESALE · Meşale: beceriler ışık kaynağı olur, mahzen %20 daha karanlık. | 5 |
 | `x/1005_perf45_ses.js` | 1005 · Arka plan ses örneklerinde sınırlı, sıralı yükleme/çözme. | 0 |
@@ -1050,3 +1050,4 @@
 | `x/1147a_kopma.js` | 1147a · Mob kopması: ölen düşman kendi gövdesinden parçalanır (küp yok, eski kopya kol yok). | 10 |
 | `x/1147b_klipler.js` | 1147b · Mob hareket kitaplığı. Satır: 'zaman eklem x,y,z …/zaman …' (zaman yüzde, açı radyanın yüzde biri). Vuruş hep 55'te: oyunun hasar anına eşlenir. | 27 |
 | `x/1147c_oynat.js` | 1147c · Mob hareketleri: her türün kendi saldırı takımı, özel hareketi, bekleme tiki ve ölümü var (Emre, 26 Ara: "bütün mobların kendine özgü animasyonları olsun"). | 19 |
+| `x/1148_cadi_buyu.js` | 1148 · Fırtına Cadısı'nın tam vücut büyü ve silah hareketleri (Emre, 26 Ara: "her biri epic, çok güçlü hissettirsin"). | 2 |

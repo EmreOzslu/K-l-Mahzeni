@@ -29,6 +29,7 @@ Risk: **yüksek** = yayın öncesi lisans şartı doğrulanmalı · **orta** = k
 |---|---|---|---|---|---|
 | `assets/hareket/mocap588.bin` | 200 klip | 588_mocap_yuz (455 ve 498 üzerinden) | 134 klip CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu): "free for use in research and commercial projects worldwide"; yeniden satış yalnız ham veri için yasak, oyuna gömülü türetilmiş hareket serbest. Gösterilecek satır: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." 66 klip Mesh2Motion human kütüphanesi, CC0. Lisansı belirsiz veya ticari olmayan kayıt yok. | düşük | Oyunun künye ekranına CMU satırı eklenebilir (şart değil, veritabanı rica ediyor). |
 | `assets/hareket/vurus997.bin` | 39 klip | 997_sovalye_vurus | Proje için elde yazıldı (`tools/sovalye_vurus/klipler.js`), dış hareket kaydı yok. | yok | - |
+| `assets/hareket/cadi1148.bin` | 38 klip | 1148_cadi_buyu | Proje için elde yazıldı (`tools/cadi_buyu/klipler.js`), dış hareket kaydı yok. | yok | - |
 
 Meta veri: ses dışındaki 227 dosyanın hiçbirinde EXIF/XMP, araç adı veya telif satırı yok (temizlenmiş), bu yüzden kaynak yalnız proje sahibinden doğrulanabilir.
 

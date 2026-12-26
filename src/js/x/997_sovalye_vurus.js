@@ -1,6 +1,6 @@
 /* 997 · Şövalyenin tam vücut vuruşları (Emre, 26 Ara: "daha güçlü, daha epik, çok insansı"; 39 hareketin hepsi videodan onaylandı).
    Kaynak: tools/sovalye_vurus/{motor,klipler}.js → pisir.cjs → assets/hareket/vurus997.bin. Hareketler elde yazıldı, dış kayıt yok.
-   Yalnız çizim: hasar, menzil, bekleme ve kombo saati değişmez. Klibin temas anı oyunun kendi temas anına biner,
+   Cadı aynı motoru 1148'deki kendi paketiyle kullanır. Yalnız çizim: hasar, menzil, bekleme ve kombo saati değişmez. Klibin temas anı oyunun kendi temas anına biner,
    toparlanma kendi hızında akar; yeni vuruş, yürüyüş ve takla onu keser. Kapatma: SET.vurus997=false */
 // <997-dizin>
 const VURUS997_BIN={"url":"assets/hareket/vurus997.bin","v":"296b1a842d","bytes":446504};
@@ -12,22 +12,23 @@ const VURUS997=(()=>{
  /* Klipsiz kombo adımları aynı silahın yakın hareketini kullanır */
  const ADIM={blades:[0,1,2,0,1,5],flail:[0,1,0,3]};
  const SAAT={s_cap110:.37,s_cap310:.2};/* 26_action: iniş ve patlama anı */
- const by={};for(const r of VURUS997_IDX)by[r[0]]=r;
  const Q=THREE.Quaternion,V=THREE.Vector3,M4=THREE.Matrix4;
+ /* Sınıf paketleri: 1148 cadıyı ekler */
+ const paket=(BIN,IDX,o)=>Object.assign({BIN,by:Object.fromEntries(IDX.map(r=>[r[0],r])),st:0,raw:null,ADIM:{},SAAT:{}},o),SINIF={sovalye:paket(VURUS997_BIN,VURUS997_IDX,{ADIM,SAAT})};let by=SINIF.sovalye.by;
  const bos=()=>({q:Array.from({length:NB},()=>new Q()),p:new V(),aq:new Q(),ap:new V(),bq:new Q(),bp:new V(),cift:0,iki:1});
  const poz=bos(),eski=bos(),q1=new Q(),q2=new Q(),q3=new Q(),v1=new V(),v2=new V(),v3=new V(),m1=new M4(),m2=new M4(),m3=new M4(),BIR=new V(1,1,1),YU=new V(0,1,0);
- const X={st:0,raw:null,cur:null,w:0,wl:1,kar:1,kuy:0,son:'',err:0};
- const on=()=>SET.vurus997!==false&&MODE==='play'&&!!P&&P.cls==='sovalye';
+ const X={get st(){return SINIF[P?.cls]?.st||0;},cur:null,w:0,wl:1,kar:1,kuy:0,son:'',err:0};
+ const on=()=>SET.vurus997!==false&&MODE==='play'&&!!P&&!!SINIF[P.cls]&&!(P.cls==='cadi'&&SET.cadi1148===false);
  function yukle(){
-  if(X.st)return;X.st=1;
-  fetch(VURUS997_BIN.url+'?v='+VURUS997_BIN.v).then(r=>{if(!r.ok)throw Error('997 '+r.status);return r.arrayBuffer();})
-   .then(b=>{if(b.byteLength!==VURUS997_BIN.bytes)throw Error('997 boy');X.raw=new Int16Array(b);X.st=2;})
-   .catch(()=>{X.st=3;});/* inmezse eski vuruşlar oynar */
+  const S=SINIF[P.cls];if(S.st)return;S.st=1;
+  fetch(S.BIN.url+'?v='+S.BIN.v).then(r=>{if(!r.ok)throw Error('997 '+r.status);return r.arrayBuffer();})
+   .then(b=>{if(b.byteLength!==S.BIN.bytes)throw Error('997 boy');S.raw=new Int16Array(b);S.st=2;})
+   .catch(()=>{S.st=3;});/* inmezse eski vuruşlar oynar */
  }
  function sec(idx){
-  const id=P.load?.[idx],sk=SKILLS[id];if(sk?.a==='cap10')return by[id]||null;/* 99b: ustalık vuruşu P.act yazmaz */if(!sk||!P.act||P.actSk!==sk||P.act==='rollstrike')return null;
+  const G=SINIF[P.cls];by=G.by;const id=P.load?.[idx],sk=SKILLS[id];if(sk?.a==='cap10')return by[id]||null;/* 99b: ustalık vuruşu P.act yazmaz */if(!sk||!P.act||P.actSk!==sk||P.act==='rollstrike')return null;
   if(idx===0&&typeof SILAH498!=='undefined'){
-   const S=SILAH498.S,m=SILAH498.wtype();if(m&&S.w===m&&S.k>=0){const k=ADIM[m]?ADIM[m][S.k]:S.k;if(by[m+'_'+k])return by[m+'_'+k];}
+   const S=SILAH498.S,m=SILAH498.wtype();if(m&&S.w===m&&S.k>=0){const k=G.ADIM[m]?G.ADIM[m][S.k]:S.k;if(by[m+'_'+k])return by[m+'_'+k];}
   }
   return by[id]||null;
  }
@@ -35,9 +36,9 @@ const VURUS997=(()=>{
   if(!on()||X.st!==2)return;
   const r=sec(idx);if(!r){birak(.1);return;}
   // Sıçrayış inişte, hücum gövde çarpınca vurur; gerisi oyunun yazdığı temas anında
-  const ct=Math.max(.05,SAAT[r[0]]||(P.leap?P.leap.dur:P.dashS?Math.min(.2,P.dashS.t):Math.max(P.actContact07||0,idx?.2:.05))),vur=r[2];
+  const ct=Math.max(.05,SINIF[P.cls].SAAT[r[0]]||(P.leap?P.leap.dur:P.dashS?Math.min(.2,P.dashS.t):Math.max(P.actContact07||0,idx?.2:.05))),vur=r[2];
   if(X.w>.02&&X.cur){kopya(eski,poz);X.kar=0;}else{X.kar=1;X.w=0;X.wl=P.moving>.6&&!P.leap&&!P.dashS&&!P.whirl?0:1;}
-  X.cur={r,g:0,ct,vur,c0:Math.max(0,vur-ILERI*ct),t:0,stamp:P.actStamp,rig:P.rig,zone:Z,p:P,bit:0};X.cur.t=X.cur.c0;X.son=r[0];
+  X.cur={r,g:0,ct,vur,c0:Math.max(0,vur-ILERI*ct),t:0,stamp:P.actStamp,rig:P.rig,zone:Z,p:P,bit:0,raw:SINIF[P.cls].raw};X.cur.t=X.cur.c0;X.son=r[0];
   if(typeof MOCAP455!=='undefined')MOCAP455.clear();
  }
  function birak(sn){if(X.cur&&!(X.cur.bit&&X.cur.bit<=sn))X.cur.bit=sn;}
@@ -61,7 +62,7 @@ const VURUS997=(()=>{
   if(C.bit){X.w-=dt/C.bit;if(X.w<=0){kes();X.kuy=P.roll>0||P.jump?0:.3;}}else X.w=Math.min(1,X.w+dt/.055);
  }
  function oku(r,t){
-  const R=X.raw,cift=r[5],B=1+NB*4+3+7+(cift?7:0),o=r[4],n=r[3],x=Math.max(0,Math.min(t*HZ,R[o+(n-1)*B]));
+  const R=X.cur.raw,cift=r[5],B=1+NB*4+3+7+(cift?7:0),o=r[4],n=r[3],x=Math.max(0,Math.min(t*HZ,R[o+(n-1)*B]));
   let a=0,b=n-1;while(b-a>1){const c=a+b>>1;if(R[o+c*B]<=x)a=c;else b=c;}
   const i=o+a*B,j=o+b*B,u=(x-R[i])/Math.max(1,R[j]-R[i]),k=1/32767,h=1/8000;
   const q=(d,s)=>{q1.set(R[i+s]*k,R[i+s+1]*k,R[i+s+2]*k,R[i+s+3]*k);q2.set(R[j+s]*k,R[j+s+1]*k,R[j+s+2]*k,R[j+s+3]*k);d.copy(q1.slerp(q2,u)).normalize();};
@@ -88,7 +89,7 @@ const VURUS997=(()=>{
   // Bacaklar koşarken: bel, klibin leğen dönüşünün bir kısmını üstlenir
   q2.copy(B[0].quaternion);q1.copy(q2).slerp(poz.q[0],.55).multiply(poz.q[1]);q2.invert().multiply(q1);
   B[1].quaternion.slerp(wl>.999?poz.q[1]:q2,w);
-  const kalk=r.shield?.visible&&poz.iki&&!sirt(r)?.35:1;
+  const kalk=r.shield?.visible&&poz.iki===1&&!sirt(r)?.35:1;
   for(let i=2;i<NB;i++)B[i].quaternion.slerp(poz.q[i],i>13?wl:i>9?w*kalk:w);
   K.s.updateMatrixWorld(true);
   zemin(r,K,B,1);
@@ -101,11 +102,12 @@ const VURUS997=(()=>{
  const sirt=r=>typeof SIRTKALKAN388!=='undefined'&&!!SIRTKALKAN388.state?.get?.(r.shield)?.active;
  /* 2. geçiş: tutuş çözücüsü kolları oynattı; kollar ve silah klibe döner */
  function kollar(r,K){
-  const D=K.v997;if(!D?.ok||!D.kay.length)return;const w=yum(X.w),B=D.B,kalk=r.shield?.visible&&poz.iki&&!sirt(r)?.35:1;
+  const D=K.v997;if(!D?.ok||!D.kay.length)return;const w=yum(X.w),B=D.B,kalk=r.shield?.visible&&poz.iki===1&&!sirt(r)?.35:1;
   for(let i=6;i<14;i++)B[i].quaternion.slerp(poz.q[i],i>9?w*kalk:w);
   B[6].updateMatrixWorld(true);B[10].updateMatrixWorld(true);
   const C=X.cur,gz=C.r.length>7&&C.t>C.r[7]&&C.t<C.r[8];
-  silah(r.weapon,B[9],poz.aq,poz.ap,w,K,D,gz);if(poz.cift)silah(r.weaponL10,B[13],poz.bq,poz.bp,w,K,D,false);
+  /* küre ve kitap öbür elde durur; asayla yazılmış büyü onları yerinden oynatmaz */const suz=r.wm498==='orb'||r.wm498==='tome'||r.wm10==='orb';
+  if(suz===(poz.iki===2))silah(r.weapon,B[suz?13:9],poz.aq,poz.ap,w,K,D,gz);if(poz.cift)silah(r.weaponL498||r.weaponL10,B[13],poz.bq,poz.bp,w,K,D,false);
  }
  function silah(W,el,q,p,w,K,D,gz){
   if(!W?.visible||!W.parent)return;
@@ -115,7 +117,7 @@ const VURUS997=(()=>{
   m1.copy(W.parent.matrixWorld).invert().multiply(m2.copy(el.matrixWorld).multiply(m3.compose(p,q,BIR))).decompose(v1,q1,v2);
   W.position.lerp(v1,w);W.quaternion.slerp(q1,w);W.updateWorldMatrix(false,true);
  }
- const canli=r=>X.cur&&X.w>0&&X.st===2&&r&&r===P?.rig&&X.cur.rig===r&&!P.dead&&!P.riding&&on()&&r.kg170?.s?.parent;
+ const canli=r=>X.cur&&X.w>0&&X.st===2&&r&&r===P?.rig&&X.cur.rig===r&&X.cur.p===P&&!P.dead&&!P.riding&&on()&&r.kg170?.s?.parent;
  const dus=e=>{kes();if(!X.err){X.err=1;console.warn('vurus997',e);}};
  {const _s=applyStance180;applyStance180=function(r,K,p=P){const out=_s.apply(this,arguments);if(p===P&&canli(r)&&K===r.kg170)try{govde(r,K);}catch(e){dus(e);}
   else if(X.kuy>0&&p===P&&r===P?.rig&&K?.v997?.ok&&!P.dead&&!P.riding&&!(P.roll>0)&&!P.jump){K.s.updateMatrixWorld(true);zemin(r,K,K.v997.B,Math.min(1,X.kuy/.15));}
@@ -124,5 +126,5 @@ const VURUS997=(()=>{
  {const _r=renderer.render;renderer.render=function(){try{return _r.apply(this,arguments);}finally{const K=P?.rig?.kg170;if(K?.v997)geri(K);}};}
  ON.add('skill',idx=>{try{basla(idx);}catch(e){dus(e);}},-40,'vurus997');
  XTICK.push(dt=>{try{tik(Math.min(dt,.1));}catch(e){dus(e);}});
- return {X,by,kes,poz};
+ return {X,kes,poz,SINIF,paket,get by(){return by;}};
 })();
