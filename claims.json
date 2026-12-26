@@ -196,16 +196,28 @@
         "docs/plan/not/V10-VURUS-SESI.md"
       ]
     },
-    "DOT-REPO-EXCELLENCE-P5": {
+    "DOT-REPO-EXCELLENCE-P6": {
       "agent": "codex",
-      "base": "4b5c78fe9ffe306b6a71cd92373797b991c50f56",
-      "branch": "dot/repo-excellence-200-part5",
-      "id": "dot-excellence-200-p5-20261227",
+      "base": "a52627189157a286293404573b1640ea957df03a",
+      "branch": "dot/repo-excellence-200-part6",
+      "id": "dot-excellence-200-p6-20261227",
       "paths": [
         "tools/repo_excellence",
         "docs/qa/REPO-EXCELLENCE-200.md",
-        ".github/workflows/repo-excellence-200.yml",
-        ".github/workflows/android.yml"
+        ".github/workflows/repo-excellence-200.yml"
+      ]
+    },
+    "DOT-REPO-EXCELLENCE-P6-SOURCE": {
+      "agent": "codex",
+      "base": "a52627189157a286293404573b1640ea957df03a",
+      "branch": "dot/repo-excellence-source-hygiene",
+      "id": "dot-excellence-p6-source-20261227",
+      "paths": [
+        "src/js/arayuz/44_icons.js",
+        "src/js/arayuz/99zzz_i18n12.js",
+        "src/js/x/632_kare_olcum.js",
+        "src/js/x/738_ses_ve_dil.js",
+        "src/js/x/yonetici1034/1034_yonetici.js"
       ]
     }
   },
