@@ -106,7 +106,7 @@ const MOB1147=(()=>{
    if(agir||pat)O.kop=1;if(over>1.1||i.big&&over>.7)O.tam=1;if(!agir&&T.cins==='et'&&Math.random()<(l>1?.4:.15))O.tek=1;
    const g=SET.gore437,a=e.at836;SET.gore437=false;e.at836=1;try{return _k.call(this,e,Object.assign({},i,{over:Math.min(.3,over),crit:false,big:false,part393:null,el:pat?'phys':i.el}));}finally{SET.gore437=g;e.at836=a;}};}
  function kur(){if(S.kur)return;S.kur=1;try{YONTU760.kur();}catch(x){}
-  const _a=animRig;animRig=function(r,dt,s){const H=r&&r.h1147;if(!H)return _a.apply(this,arguments);geri(r);const y=_a.apply(this,arguments);if(on()&&r.B760&&r.T760)try{H.dt=dt||0;sonra(r,s);}catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('mob1147',x);}}return y;};
+  const _a=animRig;animRig=function(r,dt,s){const H=r&&r.h1147;if(!H)return _a.apply(this,arguments);geri(r);const y=_a.apply(this,arguments);if(on()&&r.B760&&r.T760)try{H.dt=dt||0;sonra(r,s);if(r.s1149)savrul1149(r,H.dt,kay);}catch(x){if(!S.err){S.err=String(x&&x.stack||x);console.warn('mob1147',x);}}return y;};
   /* 07 ve 35 ölüyü updateEnemies içinde devirir: bizim duruş ondan sonra yazılır */const _u=updateEnemies;updateEnemies=function(dt){const y=_u.apply(this,arguments);oluler(dt);return y;};}
  const oluler=dt=>{if(!(dt>0)||!Z||!Z.enemies||!on())return;for(const e of Z.enemies){if(!e.dead)continue;const r=e.rig;if(!r||!r.h1147||r.e1147!==e||!r.y760)continue;try{olum(e,dt);}catch(x){r.h1147.ol={bos:1};if(!S.err){S.err=String(x&&x.stack||x);console.warn('mob1147 ölüm',x);}}}};
  if(AK)XTICK.push(dt=>{kur();if(!Z||!Z.enemies||!on())return;

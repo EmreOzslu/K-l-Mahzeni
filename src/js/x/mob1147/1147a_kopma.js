@@ -38,16 +38,17 @@ const KOP1147=(()=>{
   /* tür verisi paylaşılır: tek düşmanın temizliği onu GPU'dan silmesin */Y.dispose=function(){};Y.userData.own6=1;S.kes++;return H[mod]||(H[mod]={Y,ad,pb,D});}
  const m=new M4(),m2=new M4(),v=new V3(),u=new V3(),q=new Q4(),q2=new Q4(),BIR=new V3(1,1,1);
  /* e'yi parçala. o: {mod, kop:[parça…]|null (hepsi), cins, x,z (yön, birim), guc, yukari, patla, sis} */
- function dagit(e,o){const r=e&&e.rig,sm=r&&r.y760;if(!AK||!sm||!sm.parent||!r.B760||r.kop1147||!r.root.visible)return false;if(L.length>=ust())return false;
+ function dagit(e,o){const r=e&&e.rig,sm=r&&r.y760;if(!AK||!sm||!sm.parent||!r.B760||r.kop1147||o.canli&&r.k1149||!r.root.visible)return false;if(L.length>=ust())return false;
+  /* 1149: canlıyken kolu kopmuş düşman ölünce kalan gövdesi de parçalanır; yerdeki kol yerinde kalır */const onc=r.k1149;if(onc){const ara=sm.skeleton;sm.geometry=onc.G;sm.skeleton=onc.S;if(ara!==onc.S&&ara.boneTexture)ara.dispose();}const G0=sm.geometry,S0=sm.skeleton;
   const K=kes(r,o.mod||'tam',o.cins||'et');r.root.updateMatrixWorld(true);const B=sm.skeleton.bones,inv=sm.skeleton.boneInverses,sc=(e.d&&e.d.sc)||1,C=[],kume=o.kop?new Set(o.kop):null;
   K.ad.forEach((a,p)=>{if(kume&&!kume.has(a)||!K.D[p].n){C.push(null);return;}const i=K.pb.indexOf(p),d=K.D[p];m.multiplyMatrices(B[i].matrixWorld,inv[i]);const c={a,c0:d.c.clone().applyMatrix4(m),p:null,q:new Q4(),v:new V3(),w:new V3(),r:Math.max(.035,d.kal*sc),boy:d.boy*sc,ek:d.ek.clone().transformDirection(m),s:1,t:0,yer:0};c.p=c.c0.clone();C.push(c);});
   if(!C.some(Boolean))return false;
   const g=o.guc||1,mx=e.x,mz=e.z;for(const c of C){if(!c)continue;const k=c.a==='gov'||c.a==='kal'?.55:1;u.set(c.p.x-mx,0,c.p.z-mz);const l=u.length()||1;if(l<.05)u.set(rn(-1,1),0,rn(-1,1));else u.multiplyScalar(1/l);const pt=(o.patla||0)*rn(.6,1.3);
    c.v.set((o.x||0)*g*k*rn(1.6,4.2)+u.x*pt+rn(-.7,.7)*g,(o.yukari==null?2.6:o.yukari)*k*rn(.6,1.35)+pt*.55,(o.z||0)*g*k*rn(1.6,4.2)+u.z*pt+rn(-.7,.7)*g);c.w.set(rn(-1,1),rn(-.6,.6),rn(-1,1)).multiplyScalar((o.sis?1.6:7)*Math.min(1.6,.35+g*.6)*k);}
-  const O=B.map((b,i)=>{const c=C[K.pb[i]];if(!c)return b;return{matrixWorld:b.matrixWorld.clone(),w0:b.matrixWorld.clone(),c};});
+  const O=B.map((b,i)=>{if(onc&&onc.O[i])return onc.O[i];const c=C[K.pb[i]];if(!c)return b;return{matrixWorld:b.matrixWorld.clone(),w0:b.matrixWorld.clone(),c};});
   const eski=sm.skeleton;sm.geometry=K.Y;sm.skeleton=new THREE.Skeleton(O,inv);sm.frustumCulled=false;if(eski.boneTexture)eski.dispose();
   if(r.yo760){if(r.yo760.parent)r.yo760.parent.remove(r.yo760);r.yo760=null;}
-  const R={e,r,C:C.filter(Boolean),O:O.filter(x=>x.c),sis:!!o.sis,t:0,z:Z,cins:o.cins||'et',yer:0,uyu:0,ses:0};r.kop1147=R;L.push(R);S.n++;return true;}
+  const R={e,r,C:C.filter(Boolean),O:O.filter(x=>x.c&&!(onc&&onc.O.includes(x))),canli:!!o.canli,sis:!!o.sis,t:0,z:Z,cins:o.cins||'et',yer:0,uyu:0,ses:0};if(o.canli)r.k1149={G:G0,S:S0,O:O.map(x=>x.c?x:null),R};else r.kop1147=R;L.push(R);S.n++;return true;}
  function adim(R,dt){const e=R.e;R.t+=dt;const bat=Math.max(0,(e.dead||0)-2.2)*.3;let en=0;
   if(!R.uyu)for(const c of R.C){
    if(R.sis){/* sis: yükselir, yavaşlar, erir */c.v.multiplyScalar(1-Math.min(1,dt*1.6));c.v.y+=dt*1.5;c.p.addScaledVector(c.v,dt);c.s=Math.max(.001,1-Math.max(0,R.t-.25)/1.15);}
@@ -64,9 +65,9 @@ const KOP1147=(()=>{
  function tok(R,c,g){const d=Math.hypot(c.p.x-P.x,c.p.z-P.z);if(d<16&&AU.ctx&&SET.sound&&AU.ctx.state==='running')try{const s=g*(1-d/20);if(R.cins==='kemik'){nz(.05,2600+rn(0,1400),.1*s,5,900);}else if(R.cins==='tas'){nz(.12,300,.2*s,.8,80,'lowpass');}else if(R.cins==='cam'){nz(.07,5200,.09*s,6);}else nz(.1,420,.15*s,.9,120,'lowpass');}catch(x){}
   if(R.cins==='et'&&R.iz!==3&&!SET.nf12){R.iz=(R.iz||0)+1;try{decal(pick(TEX.blood),c.p.x,c.p.z,rn(.35,.8),0xffffff,.8,18);}catch(x){}}else if(R.cins==='tas'&&g>.5&&!LOW)smoke(c.p.x,.1,c.p.z,1,[.2,.18,.15],.3,.5);}
  if(AK)XTICK.push(dt=>{
-  for(let i=L.length-1;i>=0;i--){const R=L[i];if(R.z!==Z||!R.r.root.parent||R.e.dead>4.2){L.splice(i,1);continue;}try{adim(R,Math.min(.034,dt));}catch(x){S.err=String(x&&x.stack||x);L.splice(i,1);}}
+  for(let i=L.length-1;i>=0;i--){const R=L[i];if(R.z!==Z||!R.r.root.parent||R.e.dead>4.2||R.canli&&R.uyu){L.splice(i,1);continue;}try{adim(R,Math.min(.034,dt));}catch(x){S.err=String(x&&x.stack||x);L.splice(i,1);}}
   /* kesimi ölüm karesine bırakma: görülen her tür boş karede hazırlanır */
-  if(SIRA.length){const q=SIRA[0],r=q[0];if(!r.y760||r.kop1147){SIRA.shift();return;}try{const t0=performance.now();q.g=q.g||kesG(...q);let x,n=0;do x=q.g.next();while(!x.done&&++n<40&&performance.now()-t0<.4);if(x.done)SIRA.shift();}catch(x){SIRA.shift();S.err=String(x&&x.stack||x);}}});
+  if(SIRA.length){const q=SIRA[0],r=q[0];if(!r.y760||r.kop1147||r.k1149){SIRA.shift();return;}try{const t0=performance.now();q.g=q.g||kesG(...q);let x,n=0;do x=q.g.next();while(!x.done&&++n<40&&performance.now()-t0<.4);if(x.done)SIRA.shift();}catch(x){SIRA.shift();S.err=String(x&&x.stack||x);}}});
  const hazir=(r,cins)=>{const G=r.y760&&r.y760.geometry;if(!AK||!G||GOR.has(G))return;GOR.add(G);if(cins==='et')SIRA.push([r,'uzuv',cins]);SIRA.push([r,'tam',cins]);};
  return{AK,S,L,kes,dagit,hazir,parca,ust};
 })();
