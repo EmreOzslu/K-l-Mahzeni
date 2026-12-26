@@ -20,6 +20,7 @@ Risk: **yüksek** = yayın öncesi lisans şartı doğrulanmalı · **orta** = k
 | `assets/equip547/*.png` | 15 | 548, 550, 552, 554, 556 | gear-model/detail sayfaları oyunun kendi modellerinden tools/gear_atlas.py ile; painted/painterly sayfaları "onaylı resimli eşya aileleri", üretim kaynağı yazılı değil. | orta | painted ve painterly sayfalarının kaynağı yazılmalı. |
 | `assets/ui/npc-dialog/*.png` | 6 | 96_rehber, 233_npc_diyalog | NPC portreleri, kaynak yazılı değil. | orta | Aynı. |
 | `assets/season/*.webp`, `assets/season/packed/*.webp` | 8 | 50_season, 49z_s1img | Sezon 1 tanıtım görseli, packed olanlar aynı görselin kopyası. | orta | Aynı. |
+| `assets/ui/salon698.webp` | 1 | 698_canli_menu, 99_zz213_esik.css | Menünün salonu. Sahne bu depo için Blender'da sıfırdan kuruldu ve çizildi; içindeki taranmış modeller ve taş dokular depodaki varlıklardan (kendi satırlarına bakın). | düşük | Yok. |
 | `assets/ui/esik.webp`, `assets/ui/kuzgun.webp` | 2 | 99_zz213_esik.css, 99_zz190_kuzgun.css | Giriş ekranı ve kuzgun bezemesi, kaynak yazılı değil. | orta | Aynı. |
 
 ## Hareket kayıtları
