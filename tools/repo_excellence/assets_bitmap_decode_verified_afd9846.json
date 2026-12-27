@@ -1,0 +1,1621 @@
+{
+  "schema": 1,
+  "release": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa",
+  "vendor_sha256": "8b41499f3932967697b34e89fdb7a077920380946ea2f5d410345ddb62f76550",
+  "credits_sha256": "4973c748c733bc7f45d628cf893e1e0542a03b580dbcf24ff0c310a9406aeabb",
+  "assets": [
+    {
+      "path": "assets/tex/em_caverock_diff.webp",
+      "kind": "color",
+      "sha256": "467759abc2a78176d6286981aec94de6b347e55d4a3c357807ba9f0512121403",
+      "bytes": 76330
+    },
+    {
+      "path": "assets/tex/em_caverock_nor.webp",
+      "kind": "normal",
+      "sha256": "9216793eacb689d538a0fce883ed05d862226729f571ab254e33c2214d59ca42",
+      "bytes": 16808
+    },
+    {
+      "path": "assets/tex/em_caverock_rough.webp",
+      "kind": "rough",
+      "sha256": "78f48856a94ccd9818dffa5e84aa4ab7d42b18c24956571b055019acd1629f4b",
+      "bytes": 6174
+    },
+    {
+      "path": "assets/tex/fx_bolt_0_diff.webp",
+      "kind": "npot-fx",
+      "sha256": "bceb0feb0a0fe16734bbd4d014bacefb1d744e7e768a8429899f443258c59ebc",
+      "bytes": 25930
+    },
+    {
+      "path": "assets/tex/nc_skin_e0_diff.webp",
+      "kind": "npot-skin",
+      "sha256": "521655cd047a6ff5df8f2206179dadf918761a28216c355d81f6bb2147aadceb",
+      "bytes": 4536
+    },
+    {
+      "path": "assets/hero/kutsal/oyma.webp",
+      "kind": "large-color",
+      "sha256": "5808f0c3c909a789a968fdb3d51ba8f7881834837aaa6488588cbe6815e1bd8c",
+      "bytes": 182128
+    },
+    {
+      "path": "assets/hero/kutsal/simge.webp",
+      "kind": "npot-alpha",
+      "sha256": "a8ddd52bd2adc5d82bc281b3b63ff58bc6fa50b34976be66bbaa2c571d2077ec",
+      "bytes": 226516
+    },
+    {
+      "path": "assets/kulsoy1135/b7.webp",
+      "kind": "large-alpha",
+      "sha256": "999b2c22fb91116d26f4d1230efe757f19a31e6c014114107ee343890281245d",
+      "bytes": 245376
+    },
+    {
+      "path": "assets/kulsoy1135/c02.webp",
+      "kind": "alpha",
+      "sha256": "86873c8fd4c4f9ba9ddb6953bddea414c266d49d640e35c5643eca07bd1cc1e0",
+      "bytes": 58472
+    }
+  ],
+  "profiles": {
+    "webgl2": {
+      "status": "measured",
+      "fallback": {
+        "unsupported": true,
+        "rejected": true,
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "main_supported": true,
+      "worker_supported": true,
+      "console_errors": 0,
+      "source_gl_errors": 0,
+      "repeat_gl_errors": 0,
+      "comparisons": {
+        "main-none": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 3201,
+          "max": 1,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/hero/kutsal/simge.webp",
+              "premultiplied",
+              2947,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "premultiplied",
+              229,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "premultiplied",
+              25,
+              1,
+              []
+            ]
+          ],
+          "exact": 51
+        },
+        "worker-none": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 3201,
+          "max": 1,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/hero/kutsal/simge.webp",
+              "premultiplied",
+              2947,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "premultiplied",
+              229,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "premultiplied",
+              25,
+              1,
+              []
+            ]
+          ],
+          "exact": 51
+        },
+        "main-default-color": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 3201,
+          "max": 1,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/hero/kutsal/simge.webp",
+              "premultiplied",
+              2947,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "premultiplied",
+              229,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "premultiplied",
+              25,
+              1,
+              []
+            ]
+          ],
+          "exact": 51
+        },
+        "naive": {
+          "views": 9,
+          "channels": 14548992,
+          "different": 9533779,
+          "max": 255,
+          "alphaDifferent": 260944,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/tex/em_caverock_diff.webp",
+              "flip-standalone-full",
+              779892,
+              255,
+              []
+            ],
+            [
+              "assets/tex/em_caverock_nor.webp",
+              "flip-standalone-full",
+              188394,
+              166,
+              []
+            ],
+            [
+              "assets/tex/em_caverock_rough.webp",
+              "flip-standalone-full",
+              193044,
+              125,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "flip-standalone-full",
+              429838,
+              229,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "flip-standalone-full",
+              407772,
+              25,
+              []
+            ],
+            [
+              "assets/hero/kutsal/oyma.webp",
+              "flip-standalone-full",
+              2232002,
+              255,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "flip-standalone-full",
+              1345929,
+              255,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "flip-standalone-full",
+              3171944,
+              252,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "flip-standalone-full",
+              784964,
+              236,
+              []
+            ]
+          ],
+          "exact": 0
+        },
+        "repeat": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 0,
+          "max": 0,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [],
+          "exact": 54
+        }
+      }
+    },
+    "webgl": {
+      "status": "measured",
+      "fallback": {
+        "unsupported": true,
+        "rejected": true,
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "main_supported": true,
+      "worker_supported": true,
+      "console_errors": 0,
+      "source_gl_errors": 0,
+      "repeat_gl_errors": 0,
+      "comparisons": {
+        "main-none": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 87311,
+          "max": 139,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "linear-mips",
+              4038,
+              2,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "repeat-mips",
+              4912,
+              3,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "premultiplied",
+              4465,
+              6,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "alpha-small-mips",
+              306,
+              3,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "linear-mips",
+              1770,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "repeat-mips",
+              4416,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "premultiplied",
+              3578,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "alpha-small-mips",
+              276,
+              1,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "linear-mips",
+              35116,
+              139,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "repeat-mips",
+              11057,
+              31,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "premultiplied",
+              16523,
+              65,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "alpha-small-mips",
+              690,
+              31,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "premultiplied",
+              138,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "premultiplied",
+              26,
+              1,
+              []
+            ]
+          ],
+          "exact": 40
+        },
+        "worker-none": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 87311,
+          "max": 139,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "linear-mips",
+              4038,
+              2,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "repeat-mips",
+              4912,
+              3,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "premultiplied",
+              4465,
+              6,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "alpha-small-mips",
+              306,
+              3,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "linear-mips",
+              1770,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "repeat-mips",
+              4416,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "premultiplied",
+              3578,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "alpha-small-mips",
+              276,
+              1,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "linear-mips",
+              35116,
+              139,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "repeat-mips",
+              11057,
+              31,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "premultiplied",
+              16523,
+              65,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "alpha-small-mips",
+              690,
+              31,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "premultiplied",
+              138,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "premultiplied",
+              26,
+              1,
+              []
+            ]
+          ],
+          "exact": 40
+        },
+        "main-default-color": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 87311,
+          "max": 139,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "linear-mips",
+              4038,
+              2,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "repeat-mips",
+              4912,
+              3,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "premultiplied",
+              4465,
+              6,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "alpha-small-mips",
+              306,
+              3,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "linear-mips",
+              1770,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "repeat-mips",
+              4416,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "premultiplied",
+              3578,
+              1,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "alpha-small-mips",
+              276,
+              1,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "linear-mips",
+              35116,
+              139,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "repeat-mips",
+              11057,
+              31,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "premultiplied",
+              16523,
+              65,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "alpha-small-mips",
+              690,
+              31,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "premultiplied",
+              138,
+              1,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "premultiplied",
+              26,
+              1,
+              []
+            ]
+          ],
+          "exact": 40
+        },
+        "naive": {
+          "views": 9,
+          "channels": 14548992,
+          "different": 9533779,
+          "max": 255,
+          "alphaDifferent": 260944,
+          "gl_errors": 0,
+          "bad": [
+            [
+              "assets/tex/em_caverock_diff.webp",
+              "flip-standalone-full",
+              779892,
+              255,
+              []
+            ],
+            [
+              "assets/tex/em_caverock_nor.webp",
+              "flip-standalone-full",
+              188394,
+              166,
+              []
+            ],
+            [
+              "assets/tex/em_caverock_rough.webp",
+              "flip-standalone-full",
+              193044,
+              125,
+              []
+            ],
+            [
+              "assets/tex/fx_bolt_0_diff.webp",
+              "flip-standalone-full",
+              429838,
+              229,
+              []
+            ],
+            [
+              "assets/tex/nc_skin_e0_diff.webp",
+              "flip-standalone-full",
+              407772,
+              25,
+              []
+            ],
+            [
+              "assets/hero/kutsal/oyma.webp",
+              "flip-standalone-full",
+              2232002,
+              255,
+              []
+            ],
+            [
+              "assets/hero/kutsal/simge.webp",
+              "flip-standalone-full",
+              1345929,
+              255,
+              []
+            ],
+            [
+              "assets/kulsoy1135/b7.webp",
+              "flip-standalone-full",
+              3171944,
+              252,
+              []
+            ],
+            [
+              "assets/kulsoy1135/c02.webp",
+              "flip-standalone-full",
+              784964,
+              236,
+              []
+            ]
+          ],
+          "exact": 0
+        },
+        "repeat": {
+          "views": 54,
+          "channels": 31882752,
+          "different": 0,
+          "max": 0,
+          "alphaDifferent": 0,
+          "gl_errors": 0,
+          "bad": [],
+          "exact": 54
+        }
+      }
+    }
+  },
+  "timing": {
+    "html": {
+      "elapsed_ms": {
+        "median": 162.3000000002794,
+        "min": 104.90000000037253,
+        "max": 256.79999999981374
+      },
+      "sync_submit_ms": {
+        "median": 27.649999999441206,
+        "min": 24.500000000931323,
+        "max": 33.29999999888241
+      },
+      "timer_gap_max_ms": {
+        "median": 19.949999999720603,
+        "min": 13.799999999813735,
+        "max": 27
+      },
+      "raf_gap_max_ms": {
+        "median": 16.799999999999272,
+        "min": 16.700000000000728,
+        "max": 16.80000000000291
+      },
+      "longtask_count": 0,
+      "longtask_ms": 0
+    },
+    "main": {
+      "elapsed_ms": {
+        "median": 155.79999999981374,
+        "min": 75.40000000037253,
+        "max": 226.79999999981374
+      },
+      "sync_submit_ms": {
+        "median": 21.399999999906868,
+        "min": 15,
+        "max": 39.80000000074506
+      },
+      "timer_gap_max_ms": {
+        "median": 25.149999999906868,
+        "min": 20.300000000745058,
+        "max": 27.299999999813735
+      },
+      "raf_gap_max_ms": {
+        "median": 16.700000000000728,
+        "min": 16.700000000000728,
+        "max": 16.799999999999272
+      },
+      "longtask_count": 0,
+      "longtask_ms": 0
+    },
+    "worker": {
+      "elapsed_ms": {
+        "median": 128.25000000046566,
+        "min": 98.3999999994412,
+        "max": 181.79999999981374
+      },
+      "sync_submit_ms": {
+        "median": 23.600000000558794,
+        "min": 12.900000000372529,
+        "max": 38.69999999925494
+      },
+      "timer_gap_max_ms": {
+        "median": 15.799999999813735,
+        "min": 10.5,
+        "max": 37.39999999944121
+      },
+      "raf_gap_max_ms": {
+        "median": 16.700000000000728,
+        "min": 16.700000000000728,
+        "max": 16.700000000000728
+      },
+      "longtask_count": 0,
+      "longtask_ms": 0
+    }
+  },
+  "wall_faster_than_html_rounds": {
+    "main": 5,
+    "worker": 4
+  },
+  "timing_raw": [
+    {
+      "mode": "html",
+      "round": 0,
+      "elapsed_ms": 104.90000000037253,
+      "sync_submit_ms": 24.500000000931323,
+      "individual_ms": [
+        20.200000000186265,
+        15.200000000186265,
+        17.299999999813735,
+        14.5,
+        6.7999999998137355,
+        18.5,
+        23.100000000558794,
+        43.39999999944121,
+        47.90000000037253
+      ],
+      "timer_gap_max_ms": 13.799999999813735,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "main",
+      "round": 0,
+      "elapsed_ms": 162.09999999962747,
+      "sync_submit_ms": 21.600000000558794,
+      "individual_ms": [
+        3.900000000372529,
+        3.2999999998137355,
+        13.699999999254942,
+        35.30000000074506,
+        35.80000000074506,
+        87.69999999925494,
+        24.199999999254942,
+        49.40000000037253,
+        54.700000000186265
+      ],
+      "timer_gap_max_ms": 24.59999999962747,
+      "raf_gap_max_ms": 16.799999999999272,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "worker",
+      "round": 0,
+      "elapsed_ms": 134.90000000037253,
+      "sync_submit_ms": 21,
+      "individual_ms": [
+        4,
+        3,
+        12.100000000558794,
+        4.5,
+        7.5,
+        41.59999999962747,
+        29.90000000037253,
+        23.09999999962747,
+        75
+      ],
+      "timer_gap_max_ms": 24.899999999441206,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "main",
+      "round": 1,
+      "elapsed_ms": 161.70000000018626,
+      "sync_submit_ms": 21.199999999254942,
+      "individual_ms": [
+        1.800000000745058,
+        2.800000000745058,
+        14.900000000372529,
+        6.7999999998137355,
+        10,
+        49,
+        16,
+        49.59999999962747,
+        89.3999999994412
+      ],
+      "timer_gap_max_ms": 23.90000000037253,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "worker",
+      "round": 1,
+      "elapsed_ms": 161.1000000005588,
+      "sync_submit_ms": 26.200000001117587,
+      "individual_ms": [
+        5,
+        5.7999999998137355,
+        20.90000000037253,
+        3.800000000745058,
+        9.200000000186265,
+        58.90000000037253,
+        30.700000000186265,
+        56.299999999813735,
+        72.90000000037253
+      ],
+      "timer_gap_max_ms": 16.199999999254942,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "html",
+      "round": 1,
+      "elapsed_ms": 222,
+      "sync_submit_ms": 25.000000000931323,
+      "individual_ms": [
+        13.400000000372529,
+        16.399999999441206,
+        16.699999999254942,
+        11,
+        11.599999999627471,
+        38.799999999813735,
+        34.700000000186265,
+        78.40000000037253,
+        156
+      ],
+      "timer_gap_max_ms": 15.900000000372529,
+      "raf_gap_max_ms": 16.80000000000291,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "worker",
+      "round": 2,
+      "elapsed_ms": 181.79999999981374,
+      "sync_submit_ms": 38.69999999925494,
+      "individual_ms": [
+        13.200000000186265,
+        4.7000000001862645,
+        30.899999999441206,
+        10.200000000186265,
+        11.900000000372529,
+        82.20000000018626,
+        21.399999999441206,
+        56.799999999813735,
+        60.299999999813735
+      ],
+      "timer_gap_max_ms": 37.39999999944121,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "html",
+      "round": 2,
+      "elapsed_ms": 176,
+      "sync_submit_ms": 26.899999999441206,
+      "individual_ms": [
+        19.5,
+        19.299999999813735,
+        22.100000000558794,
+        6.699999999254942,
+        7.7999999998137355,
+        30,
+        21.40000000037253,
+        61.200000000186265,
+        112.20000000018626
+      ],
+      "timer_gap_max_ms": 22,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "main",
+      "round": 2,
+      "elapsed_ms": 149.8999999994412,
+      "sync_submit_ms": 26.799999999813735,
+      "individual_ms": [
+        1.6000000005587935,
+        2.2999999998137355,
+        8.699999999254942,
+        8.400000000372529,
+        8.400000000372529,
+        41.19999999925494,
+        16.90000000037253,
+        47.60000000055879,
+        90.09999999962747
+      ],
+      "timer_gap_max_ms": 27.09999999962747,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "html",
+      "round": 3,
+      "elapsed_ms": 256.79999999981374,
+      "sync_submit_ms": 33.29999999888241,
+      "individual_ms": [
+        38.799999999813735,
+        35.5,
+        38.200000000186265,
+        14.599999999627471,
+        16.799999999813735,
+        40.10000000055879,
+        27.700000000186265,
+        82.19999999925494,
+        160.29999999981374
+      ],
+      "timer_gap_max_ms": 24.299999999813735,
+      "raf_gap_max_ms": 16.799999999999272,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "main",
+      "round": 3,
+      "elapsed_ms": 226.79999999981374,
+      "sync_submit_ms": 39.80000000074506,
+      "individual_ms": [
+        16.899999999441206,
+        6.2999999998137355,
+        29.59999999962747,
+        12.099999999627471,
+        16.90000000037253,
+        73.29999999981374,
+        18.399999999441206,
+        30.09999999962747,
+        113.3999999994412
+      ],
+      "timer_gap_max_ms": 27.299999999813735,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "worker",
+      "round": 3,
+      "elapsed_ms": 119.5,
+      "sync_submit_ms": 16,
+      "individual_ms": [
+        3.8999999994412065,
+        7.7999999998137355,
+        14.899999999441206,
+        7.6000000005587935,
+        8.5,
+        46.60000000055879,
+        13.100000000558794,
+        23.700000000186265,
+        55.700000000186265
+      ],
+      "timer_gap_max_ms": 10.5,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "main",
+      "round": 4,
+      "elapsed_ms": 75.40000000037253,
+      "sync_submit_ms": 15,
+      "individual_ms": [
+        2.1000000005587935,
+        3.1000000005587935,
+        13.100000000558794,
+        3.7999999998137355,
+        5.199999999254942,
+        25.600000000558794,
+        10.199999999254942,
+        20.899999999441206,
+        32.799999999813735
+      ],
+      "timer_gap_max_ms": 20.300000000745058,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "worker",
+      "round": 4,
+      "elapsed_ms": 121.6000000005588,
+      "sync_submit_ms": 26.90000000037253,
+      "individual_ms": [
+        4.1000000005587935,
+        5.2000000001862645,
+        15.700000000186265,
+        11.900000000372529,
+        7.8999999994412065,
+        36.30000000074506,
+        24.899999999441206,
+        16.299999999813735,
+        59.90000000037253
+      ],
+      "timer_gap_max_ms": 15.400000000372529,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "html",
+      "round": 4,
+      "elapsed_ms": 148.6000000005588,
+      "sync_submit_ms": 30.40000000037253,
+      "individual_ms": [
+        18.300000000745058,
+        12.900000000372529,
+        13.599999999627471,
+        17.800000000745058,
+        18.399999999441206,
+        36.10000000055879,
+        52.299999999813735,
+        56.299999999813735,
+        90
+      ],
+      "timer_gap_max_ms": 17.899999999441206,
+      "raf_gap_max_ms": 16.799999999999272,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "worker",
+      "round": 5,
+      "elapsed_ms": 98.3999999994412,
+      "sync_submit_ms": 12.900000000372529,
+      "individual_ms": [
+        8.5,
+        11.100000000558794,
+        11.699999999254942,
+        3.300000000745058,
+        4.300000000745058,
+        33.89999999944121,
+        8.900000000372529,
+        33.40000000037253,
+        46.200000000186265
+      ],
+      "timer_gap_max_ms": 12,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "html",
+      "round": 5,
+      "elapsed_ms": 148.40000000037253,
+      "sync_submit_ms": 28.399999999441206,
+      "individual_ms": [
+        15.400000000372529,
+        13.400000000372529,
+        14.100000000558794,
+        13,
+        14,
+        39,
+        57,
+        43,
+        81.40000000037253
+      ],
+      "timer_gap_max_ms": 27,
+      "raf_gap_max_ms": 16.799999999999272,
+      "longtasks_ms": [],
+      "images": 9
+    },
+    {
+      "mode": "main",
+      "round": 5,
+      "elapsed_ms": 88.6000000005588,
+      "sync_submit_ms": 15.5,
+      "individual_ms": [
+        2.900000000372529,
+        4.2000000001862645,
+        10,
+        4.7000000001862645,
+        6.1000000005587935,
+        28.200000000186265,
+        10,
+        30.5,
+        44.60000000055879
+      ],
+      "timer_gap_max_ms": 25.700000000186265,
+      "raf_gap_max_ms": 16.700000000000728,
+      "longtasks_ms": [],
+      "images": 9
+    }
+  ],
+  "runtime_adoptions": 0,
+  "scope": "No physical device/game/FPS proof. HTML Image.decode already asynchronous; scheduling wall time and timer/RAF gaps are not CPU decode-thread duration.",
+  "reverse_run": {
+    "release": "a3e96036322a71dd1ac59351f638f2f9c812b01e",
+    "source_and_vendor_hashes_equal": true,
+    "webgl2_repeat_exact_cases": 54,
+    "webgl2_worker_exact_cases": 51,
+    "webgl2_worker_diff_channels": 3201,
+    "console_errors": 0,
+    "gl_errors": 0,
+    "timing": {
+      "html": {
+        "elapsed_ms": {
+          "median": 78.64999999990687,
+          "min": 71.8999999994412,
+          "max": 96.29999999981374
+        },
+        "sync_submit_ms": {
+          "median": 10.050000000745058,
+          "min": 8.599999999627471,
+          "max": 12.200000000186265
+        },
+        "timer_gap_max_ms": {
+          "median": 8.649999999906868,
+          "min": 6.900000000372529,
+          "max": 9.5
+        },
+        "raf_gap_max_ms": {
+          "median": 16.700000000000728,
+          "min": 16.700000000000728,
+          "max": 16.80000000000291
+        },
+        "longtask_count": 0,
+        "longtask_ms": 0
+      },
+      "main": {
+        "elapsed_ms": {
+          "median": 63.10000000009313,
+          "min": 56,
+          "max": 68.29999999981374
+        },
+        "sync_submit_ms": {
+          "median": 10.5,
+          "min": 7.900000001303852,
+          "max": 11.699999999254942
+        },
+        "timer_gap_max_ms": {
+          "median": 10.649999999906868,
+          "min": 9.199999999254942,
+          "max": 17
+        },
+        "raf_gap_max_ms": {
+          "median": 16.700000000000728,
+          "min": 16.700000000000728,
+          "max": 16.799999999999272
+        },
+        "longtask_count": 0,
+        "longtask_ms": 0
+      },
+      "worker": {
+        "elapsed_ms": {
+          "median": 61.4499999997206,
+          "min": 52.299999999813735,
+          "max": 277.30000000074506
+        },
+        "sync_submit_ms": {
+          "median": 10.25,
+          "min": 7.2000000001862645,
+          "max": 138
+        },
+        "timer_gap_max_ms": {
+          "median": 9.249999999534339,
+          "min": 5.099999999627471,
+          "max": 89.90000000037253
+        },
+        "raf_gap_max_ms": {
+          "median": 16.75,
+          "min": 16.700000000000728,
+          "max": 66.70000000000073
+        },
+        "longtask_count": 1,
+        "longtask_ms": 82
+      }
+    },
+    "wall_faster_than_html_rounds": {
+      "main": 6,
+      "worker": 5
+    },
+    "timing_raw": [
+      {
+        "mode": "worker",
+        "round": 0,
+        "elapsed_ms": 52.299999999813735,
+        "sync_submit_ms": 7.2000000001862645,
+        "individual_ms": [
+          1.7999999998137355,
+          2.1000000005587935,
+          7.2000000001862645,
+          2.1000000005587935,
+          3.599999999627471,
+          17.799999999813735,
+          7.5,
+          19.600000000558794,
+          25
+        ],
+        "timer_gap_max_ms": 5.099999999627471,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "main",
+        "round": 0,
+        "elapsed_ms": 60.90000000037253,
+        "sync_submit_ms": 7.900000001303852,
+        "individual_ms": [
+          1.6000000005587935,
+          2.5,
+          8.300000000745058,
+          3.5,
+          5.3999999994412065,
+          19.5,
+          7.2000000001862645,
+          20.5,
+          30.200000000186265
+        ],
+        "timer_gap_max_ms": 10.599999999627471,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "html",
+        "round": 0,
+        "elapsed_ms": 78,
+        "sync_submit_ms": 9.900000001303852,
+        "individual_ms": [
+          5.1000000005587935,
+          4.099999999627471,
+          12.299999999813735,
+          5.6000000005587935,
+          5.5,
+          18.699999999254942,
+          21,
+          39.299999999813735,
+          42.200000000186265
+        ],
+        "timer_gap_max_ms": 6.900000000372529,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "main",
+        "round": 1,
+        "elapsed_ms": 65.29999999981374,
+        "sync_submit_ms": 10,
+        "individual_ms": [
+          1.7000000001862645,
+          2.7000000001862645,
+          8.299999999813735,
+          2.900000000372529,
+          4.2000000001862645,
+          23.200000000186265,
+          8.300000000745058,
+          27.799999999813735,
+          30.200000000186265
+        ],
+        "timer_gap_max_ms": 17,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "html",
+        "round": 1,
+        "elapsed_ms": 75.70000000018626,
+        "sync_submit_ms": 9.499999998137355,
+        "individual_ms": [
+          7.900000000372529,
+          7.699999999254942,
+          8,
+          5.8999999994412065,
+          6.2000000001862645,
+          18.5,
+          20.899999999441206,
+          21.700000000186265,
+          44.799999999813735
+        ],
+        "timer_gap_max_ms": 9.5,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "worker",
+        "round": 1,
+        "elapsed_ms": 56.09999999962747,
+        "sync_submit_ms": 8.300000000745058,
+        "individual_ms": [
+          1.599999999627471,
+          2.2000000001862645,
+          8.099999999627471,
+          2,
+          3.2000000001862645,
+          19.200000000186265,
+          7.3999999994412065,
+          16.90000000037253,
+          26.40000000037253
+        ],
+        "timer_gap_max_ms": 8.299999999813735,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "html",
+        "round": 2,
+        "elapsed_ms": 71.8999999994412,
+        "sync_submit_ms": 8.599999999627471,
+        "individual_ms": [
+          7.5,
+          7.5,
+          7.7000000001862645,
+          5.2000000001862645,
+          5.400000000372529,
+          16.899999999441206,
+          7.7000000001862645,
+          24.5,
+          43
+        ],
+        "timer_gap_max_ms": 9.099999999627471,
+        "raf_gap_max_ms": 16.799999999999272,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "worker",
+        "round": 2,
+        "elapsed_ms": 277.30000000074506,
+        "sync_submit_ms": 138,
+        "individual_ms": [
+          17.5,
+          12.799999999813735,
+          106.90000000037253,
+          84.09999999962747,
+          70.20000000018626,
+          111.59999999962747,
+          11,
+          24.90000000037253,
+          35.40000000037253
+        ],
+        "timer_gap_max_ms": 89.90000000037253,
+        "raf_gap_max_ms": 66.70000000000073,
+        "longtasks_ms": [
+          82
+        ],
+        "images": 9
+      },
+      {
+        "mode": "main",
+        "round": 2,
+        "elapsed_ms": 65.70000000018626,
+        "sync_submit_ms": 11.600000000558794,
+        "individual_ms": [
+          1.400000000372529,
+          2.1000000005587935,
+          9.399999999441206,
+          6.699999999254942,
+          7.7000000001862645,
+          24.59999999962747,
+          8.100000000558794,
+          22.90000000037253,
+          28.5
+        ],
+        "timer_gap_max_ms": 10.700000000186265,
+        "raf_gap_max_ms": 16.799999999999272,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "worker",
+        "round": 3,
+        "elapsed_ms": 58.799999999813735,
+        "sync_submit_ms": 10.099999999627471,
+        "individual_ms": [
+          2.8999999994412065,
+          3.7999999998137355,
+          8.699999999254942,
+          2.300000000745058,
+          3.2000000001862645,
+          20.200000000186265,
+          7.2999999998137355,
+          17.5,
+          27.199999999254942
+        ],
+        "timer_gap_max_ms": 7.2999999998137355,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "main",
+        "round": 3,
+        "elapsed_ms": 56,
+        "sync_submit_ms": 8.599999999627471,
+        "individual_ms": [
+          1.5,
+          2.2000000001862645,
+          7.900000000372529,
+          3.099999999627471,
+          6,
+          18.799999999813735,
+          7.7999999998137355,
+          21.09999999962747,
+          26.300000000745058
+        ],
+        "timer_gap_max_ms": 9.199999999254942,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "html",
+        "round": 3,
+        "elapsed_ms": 96.29999999981374,
+        "sync_submit_ms": 10.200000000186265,
+        "individual_ms": [
+          6.099999999627471,
+          13,
+          11.5,
+          5.800000000745058,
+          5.8999999994412065,
+          19.40000000037253,
+          7.6000000005587935,
+          26.09999999962747,
+          60.200000000186265
+        ],
+        "timer_gap_max_ms": 9,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "main",
+        "round": 4,
+        "elapsed_ms": 68.29999999981374,
+        "sync_submit_ms": 11.699999999254942,
+        "individual_ms": [
+          2.2999999998137355,
+          3.1000000005587935,
+          9.799999999813735,
+          4,
+          5.2000000001862645,
+          20.200000000186265,
+          7.1000000005587935,
+          34.09999999962747,
+          33.799999999813735
+        ],
+        "timer_gap_max_ms": 13.299999999813735,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "html",
+        "round": 4,
+        "elapsed_ms": 80.59999999962747,
+        "sync_submit_ms": 10.200000000186265,
+        "individual_ms": [
+          4.099999999627471,
+          10.799999999813735,
+          9.599999999627471,
+          5.7000000001862645,
+          6.099999999627471,
+          17.899999999441206,
+          8.299999999813735,
+          26.199999999254942,
+          48
+        ],
+        "timer_gap_max_ms": 7.3999999994412065,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "worker",
+        "round": 4,
+        "elapsed_ms": 78,
+        "sync_submit_ms": 13.499999999068677,
+        "individual_ms": [
+          1.5,
+          3.099999999627471,
+          8.599999999627471,
+          2.2000000001862645,
+          3.5,
+          27.5,
+          12.400000000372529,
+          24,
+          39.60000000055879
+        ],
+        "timer_gap_max_ms": 14.399999999441206,
+        "raf_gap_max_ms": 16.799999999999272,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "html",
+        "round": 5,
+        "elapsed_ms": 79.29999999981374,
+        "sync_submit_ms": 12.200000000186265,
+        "individual_ms": [
+          3.2000000001862645,
+          3.5,
+          10.299999999813735,
+          7.2999999998137355,
+          7.2000000001862645,
+          19.200000000186265,
+          8.700000000186265,
+          27.5,
+          46.59999999962747
+        ],
+        "timer_gap_max_ms": 8.299999999813735,
+        "raf_gap_max_ms": 16.80000000000291,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "worker",
+        "round": 5,
+        "elapsed_ms": 64.09999999962747,
+        "sync_submit_ms": 10.400000000372529,
+        "individual_ms": [
+          2.099999999627471,
+          2.800000000745058,
+          9.200000000186265,
+          2.2000000001862645,
+          4.099999999627471,
+          18.90000000037253,
+          7.099999999627471,
+          18.90000000037253,
+          33.200000000186265
+        ],
+        "timer_gap_max_ms": 10.199999999254942,
+        "raf_gap_max_ms": 16.80000000000291,
+        "longtasks_ms": [],
+        "images": 9
+      },
+      {
+        "mode": "main",
+        "round": 5,
+        "elapsed_ms": 58.10000000055879,
+        "sync_submit_ms": 11,
+        "individual_ms": [
+          1.800000000745058,
+          2.2999999998137355,
+          10,
+          2.900000000372529,
+          4.2000000001862645,
+          19.299999999813735,
+          6.7999999998137355,
+          20.800000000745058,
+          25.200000000186265
+        ],
+        "timer_gap_max_ms": 10,
+        "raf_gap_max_ms": 16.700000000000728,
+        "longtasks_ms": [],
+        "images": 9
+      }
+    ]
+  },
+  "decision": "rejected generalized ImageBitmap/worker path: exact render failure in alpha premul/WebGL1 NPOT, reverse run worker tail latency; keep existing HTML decode"
+}

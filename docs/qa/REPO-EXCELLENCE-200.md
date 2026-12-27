@@ -4,7 +4,7 @@ Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. P1
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-90 doğrulanmış yeni uygulama/denetim; 21 mevcut; 79 kısmi; 10 bekliyor.
+93 doğrulanmış yeni uygulama/denetim; 21 mevcut; 76 kısmi; 10 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
@@ -22,8 +22,8 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 12 | V | Önce/sonra manifest | Tam Git tree SHA256 ve aday tree. |
 | 13 | V | Küçük geri alınabilir commitler | P6 ayrı küçük geri alınabilir kaynak PR #104; 5 explicit scope dosyası ve generated index, exact tree SHA; eski büyük PR geçmişi aynen. |
 | 14 | P | Dal ad standardı | Yeni dal ad standardı denetimi; eski dallar yeniden adlandırılmadı. |
-| 15 | P | Birleşmiş dal arşivi | Kilit envanteri birleşmiş adayları işaretler; otomatik silmez. |
-| 16 | V | Yaş/ayrışma/test sıralaması | SHA-sabit 277 uzak ref, 15 claim/14 dal; 7 exact compare, 7 commit tarihi ve push CI gözlemi; 8 fail-closed fixture ile önceliklendirme, 268 karşılaştırılmamış dal unknown. |
+| 15 | P | Birleşmiş dal arşivi | P8 actual full graph 283 remote heads: 232 exact ancestor archive candidates; no branch deletes/releases of other owners. |
+| 16 | V | Yaş/ayrışma/test sıralaması | P8 full no-shallow Git graph all 283 heads exact, 232 ancestor/48 diverged/1 separate ops history +main/lock, unknown0; two remote refs snapshots. |
 | 17 | V | Commit mesaj standardı | Commit subject boş/WIP/uzunluk/kontrol karakteri denetimi testli; sunucu zorunluluğu ayrı. |
 | 18 | V | Revert tekrarı | Açık revert kaydı ve yeniden giren kaynak patch-id adayları, revert-of-revert fixture; semantik kapsam dışı. |
 | 19 | V | Otomatik bisect | Sabit profilli, ayrı worktree Git bisect: gerçek fixture'da ilk kötü SHA, uç doğrulaması ve skip. |
@@ -35,7 +35,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 25 | V | Eski kilit inceleme | GitHub compare + gerçek branch başı: 14 eski DOT claim main'de ata/0 ahead, atomik bırakıldı; farklı/belirsiz ve diğer ajanlar korundu. |
 | 26 | P | Fonksiyon/olay/asset sahipliği | AST olay ve sembol envanteri var, dağıtık alt kilit yok. |
 | 27 | P | Okuma/yazma kilidi ayrımı | SHA-sabit değişmez okuma snapshot 873 tracked öğe; eşzamanlı yazma claim'i etkilenmez. Dağıtık read-lock servisi değil. |
-| 28 | P | Risk/sahiplik alanları | Mevcut modül grupları/claim scope ve AST raporu. |
+| 28 | V | Risk/sahiplik alanları | P8 exact branch/source/claim risk map current a3e: 48 diverged,39 source overlaps,5 foreign claim overlaps,4 active own; no auto merge. |
 | 29 | V | İzole çalışma | merge_candidate.py worktree ve beş bağımsız çalışma alanı. |
 | 30 | E | Atomik modül numarası | Mevcut plan.py/suffix_guard; yeni rezervasyon yarış testi yok. |
 | 31 | V | Görev fişi | SHA/kapsam/kabul ölçütü/suite ID'li görev kartı, geçersiz kapsam ve eksik veri fixture. |
@@ -57,8 +57,8 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 47 | V | Knip | Knip 6.58.0 ESM pilotu 295 tracked JS, 100 entry; 19 advisory export, silme yok. |
 | 48 | V | ESLint | P7 exact Git base/head source lint gate; aynı rule/file içinde yeni duplicate eskisinin yerine geçerse de ret. 1023 modül, ESLint 15→2, new0. |
 | 49 | V | Biome | P7 exact-commit seçili Biome correctness gate CI; 1023 modül complete, 14→2, yeni0. Format rollout değil. |
-| 50 | P | Ruff | Yeni Python araçlarına pilot temiz, mevcut Python tamamı değil. |
-| 51 | P | TypeScript checkJs | Araç kodunda TypeScript 5.9.3 pilotu geçti; kritik oyun veri tipi göçü yapılmadı. |
+| 50 | V | Ruff | P8 actual Ruff0.13.2 739 tracked Python, all CPython parse; 3 narrow safe tool fixes, candidate751 files raw 3447→3444, no new findings, 50 SciPy+4 report exact. |
+| 51 | V | TypeScript checkJs | P8 TypeScript5.9.3 strict checkJs six actual ESM, 16 narrow virtual JSDoc contracts, 31 implicit types→0, transpiled JS exact6/6, 6 tests; broader game migration no. |
 | 52 | P | Hook kimliği/öncelik | P5 24 event/564 kayıt/561 owner ID, actual core ordering/dedupe/capacity 5 test; runtime yeni sözleşme yok. |
 | 53 | P | Olay şeması | P5 25 dispatch, actual emit=5/reduce=4/first=2; 2 dinamik event,34 non-inline callback unknown; payload runtime validation yok. |
 | 54 | V | Global yazım denetimi | AST envanteri, yeni risk baseline gate mevcut. |
@@ -104,12 +104,12 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 94 | P | Listener yaşam döngüsü | P5 native CDP 128 audio context/2688 wake, eski 127 listener 0, 32 lifecycle çiftinde tek save, 8 window+visibility kayıt sabit; bütün oyun heap değil. |
 | 95 | V | Input lifecycle | 5/5 gerçek üretim controller helper ile; cihaz hareketi ayrı. |
 | 96 | E | Eski anonim kayıtlar | 5 tarihsel legacy gameplay fixture +5 bozuk/eksik/yazma hatası testleri gerçek mevcut kayıt kodunda geçti; gerçek oyuncu yok. |
-| 97 | P | axe-core | Önceki çanta pilotu; tüm paneller değil. |
+| 97 | P | axe-core | P8 4 actual desktop/touch axe title/class checks: zoom/landmark/serious ARIA. PR #107 legacy overlay aria-label 1→0 both profiles, 16 UI A/B states exact. 82 contrast incomplete, settings/inventory not checked. |
 | 98 | P | Eş kamera screenshot | Mevcut görsel/test altyapısı, bu pakette bütün paneller değil. |
 | 99 | V | Tekrar kanıt raporu | Test ID, seed, bounded redacted hata, süre. |
 | 100 | V | Küçültülmüş hata tekrarı | MQTT kontrollü hata 40→5 bayt, 12 oracle, 1-minimal replay; doğal oyun çöküşü minimizerı değil. |
 | 101 | V | Kare p50/p95/p99/drop | perf_evidence.py, 8 fixture. |
-| 102 | P | CPU/GPU/UI bütçe | P7 exact native GL counts A/A and production-like: webdriver=false logs0/0, getProgramParameter 208/11.799s, x1112 2 reads/5.864s, menu loss1/3.079s. Host only. |
+| 102 | P | CPU/GPU/UI bütçe | P7 production-like GL logs0, query208/11.7985s, x1112 reads2/5.864s; P8 async fence A/B default framebuffer pixels fail2/2 despite timer responsiveness; rejected. |
 | 103 | P | A/A ve A/B | P7 two diagnostic A/A + webdriver=false production-like; self-selected Mid/High quality changed, strict A/B optimization not claimed. |
 | 104 | P | Seed benchmark | Mevcut perf/war, tam sahne matrisi çalışmadı. |
 | 105 | P | Fiziksel cihaz raporu | Privacy-safe analyzer; gerçek cihaz verisi yok. |
@@ -125,7 +125,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 115 | V | three-mesh-bvh | r147 + BVH 0.5.18 üç gerçek prop / 1200 ışın x6, sonuç farkı 0; benchmark yalnız microtest. |
 | 116 | V | Web Worker | Gerçek Worker arazi kernel 12 deterministik fixture 1.501.568 byte birebir; ana timer 28.20→.25ms, total 28.15→29.4ms; oyun migration yok. |
 | 117 | E | Kirli DOM güncelleme | Mevcut fps_bars/deep_mobile microtestler yeşil. |
-| 118 | P | Kareye dilimleme | Mevcut warm/decor test; tüm decode işleri değil. |
+| 118 | P | Kareye dilimleme | P8 real 9 original texture Bitmap/worker: HTML108/108 exact, bitmap91/108, worst277ms vs HTML96ms, RAF66.7ms; rejected broad switch. |
 | 119 | B | 30 dk termal / bellek | Fiziksel donanım yok. |
 | 120 | P | Görsel/FPS kabul | 32.6m RGBA kanalı eşit; gerçek cihaz FPS doğrulanmadı. |
 | 121 | V | Asset ID | Kararlı yol ID, NFC/case kapısı. |
@@ -204,7 +204,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 194 | V | Sürüm notu | İki Git SHA arasında otomatize JSON/Markdown sürüm/devir notu, 47 real diff, 6 belge, 0 kırık yerel bağlantı. |
 | 195 | P | Saklama | Yeni workflow artefaktı 7 gün; eski çıktı politikası yok. |
 | 196 | P | Anonim hata tekrar | Seed ve test runner; oyuncu raporu otomasyonu yok. |
-| 197 | P | Araç bakım/lisans | P5 992 lock integrity/20 license unknown; P6 exact semver 7.8.6 dev-tool pin, audit 0; geniş dependency/lisans tamamlama yok. |
+| 197 | P | Araç bakım/lisans | P8 official exact registry license metadata 14/20, 6 access unresolved (2 npm no license field); metadata not legal/maintenance proof. |
 | 198 | P | Tek komut pilot | Acorn npm ci, uv locked, araçlar ayrı; hepsi değil. |
 | 199 | V | Sağlık kanıtı | Metrik ve UNKNOWN, uydurma skor yok. |
 | 200 | P | Her 20'de release kapıları | Yeni birleşik workflow; 200 tam tamamlanmadan canlı değişim yok. |
@@ -247,3 +247,6 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 
 ## Yedinci paket kanıtları
 - [Exact commit lint regression gate](../../tools/repo_excellence/source_lint_commit_gate_README.md), [tüm Markdown link envanteri](../../tools/repo_excellence/docs_inventory_P7_EVIDENCE.md), [workflow shell güvenliği](../../tools/repo_excellence/workflow_matrix_P7_EVIDENCE.md), [native combat/ganimet/toplama](../../tools/repo_excellence/p7_EVIDENCE.md), [kayıpsız texture denemesi](../../tools/repo_excellence/assets_P7_LOSSLESS_EVIDENCE.md), [gerçek native GL A/A ve production-like](../../tools/repo_excellence/perf_NATIVE_GL_P7.md).
+
+## Sekizinci paket kanıtları
+- [Tüm dal envanteri](../../tools/repo_excellence/branch_full_inventory_P8_EVIDENCE.md), [Python correctness](../../tools/repo_excellence/python_correctness_P8_EVIDENCE.md), [TypeScript strict checkJs](../../tools/repo_excellence/source_checkjs_README.md), [axe erişilebilirlik](../../tools/repo_excellence/p8_EVIDENCE.md) ve [PR #107 ARIA tanı/düzeltme](../../tools/repo_excellence/p8_aria_overlay_EVIDENCE.md), [asenkron fence denemesi](../../tools/repo_excellence/perf_FENCE_P8.md), [Bitmap decode](../../tools/repo_excellence/assets_P8_BITMAP_DECODE_EVIDENCE.md).

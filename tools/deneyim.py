@@ -484,7 +484,7 @@ def rapor(B, sure):
         o.append('')
     if globals().get('ONERI'):
         o += ['## NPC yer önerisi (sayı korunur)', '', '| NPC | şimdi | öneri |', '|---|---|---|']
-        o += [f"| {a} | ({x:.1f}, {z:.1f}) | ({nx_:.1f}, {nz_:.1f}) |" for a, x, z, nx_, nz_ in ONERI]; o.append('')
+        o += [f"| {a} | ({x:.1f}, {z:.1f}) | ({nx_:.1f}, {nz_:.1f}) |" for a, x, z, nx_, nz_ in globals()['ONERI']]; o.append('')
     if globals().get('GIRIS') or globals().get('KARE'):
         o += ['## Akış ölçüleri (göreli; yazılım çizici)', '']
         for k, g in globals().get('GIRIS', {}).items():

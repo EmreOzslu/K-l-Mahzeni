@@ -32,6 +32,11 @@ jobs:
           cp tools/repo_excellence/source_lint_tools/{package.json,package-lock.json,biome.json} "$lint_dir/"
           npm ci --prefix "$lint_dir" --ignore-scripts --no-audit --no-fund
           echo "KM_LINT_TOOLS=$lint_dir" >> "$GITHUB_ENV"
+          type_dir="$RUNNER_TEMP/r200-source-type"
+          mkdir -p "$type_dir"
+          cp tools/repo_excellence/source_type_tools/{package.json,package-lock.json} "$type_dir/"
+          npm ci --prefix "$type_dir" --ignore-scripts --no-audit --no-fund
+          echo "KM_CHECKJS_TOOLS=$type_dir" >> "$GITHUB_ENV"
           python3 -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.3
       - name: Exact-commit source lint regression gate
         env:
@@ -67,6 +72,8 @@ jobs:
           python3 tools/tests/test_agent.py
           python3 tools/tests/test_hybrid_guard.py
           python3 tools/repo_excellence/test_coordination.py
+          python3 tools/repo_excellence/test_branch_full_inventory.py
+          python3 tools/repo_excellence/assets_bitmap_decode_test.py
           python3 tools/repo_excellence/test_docs_inventory_links.py
           python3 tools/repo_excellence/workflow_matrix_shell_test.py --root .
           python3 tools/repo_excellence/test_android_attestation.py
@@ -103,7 +110,7 @@ jobs:
           python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/repo_excellence/p7_combat_idempotency.cjs tools/repo_excellence/p7_loot_roll_idempotency.cjs tools/repo_excellence/p7_pickup_idempotency.cjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/repo_excellence/p7_combat_idempotency.cjs tools/repo_excellence/p7_loot_roll_idempotency.cjs tools/repo_excellence/p7_pickup_idempotency.cjs tools/repo_excellence/perf_fence_probe_test.cjs tools/repo_excellence/source_checkjs_test.cjs tools/test_input_lifecycle.cjs
       - name: Isolated API schema differential tests
         run: |
           d=$(mktemp -d)
@@ -144,6 +151,7 @@ jobs:
           node tools/repo_excellence/source_clone_audit.cjs --ast qa_out/repo-excellence/source.json --out qa_out/repo-excellence/source-clones.json
           python3 tools/repo_excellence/source_trace.py --out qa_out/repo-excellence/source-trace.json
           node tools/repo_excellence/source_settings_audit.cjs --out qa_out/repo-excellence/settings.json
+          node tools/repo_excellence/source_checkjs.cjs --out qa_out/repo-excellence/source-checkjs.json
           python3 tools/repo_excellence/progress_dashboard.py --ref HEAD > qa_out/repo-excellence/progress.json
           python3 tools/repo_excellence/health.py --source qa_out/repo-excellence/source.json --out qa_out/repo-excellence/health.json
           python3 tools/repo_excellence/assets_guard.py --json qa_out/repo-excellence/assets.json
