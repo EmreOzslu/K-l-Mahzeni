@@ -1,0 +1,13 @@
+# P11 procedural topology / seeded replay (B89, B91 scoped)
+
+Developer-only no-renderer gate. Loads actual native RNG/utilities, floor constants, base generator, layout/region/biome wrappers, maze/width pass, room-reach repair, native distance field, 733 seed-zone-ID wrapper and post-generation early crypt gallery. Two independent VM contexts with different original zone IDs use the same deterministic synthetic seed for every floor ID in actual `MAXFLOOR`. Compares exact native RNG draw bytes and SHA-256 of generated grid, rooms, masks, bridge/terrain markers and relevant layout state; verifies restoration of RNG and original zone identity. Independent explicit-coordinate four-neighbor BFS agrees with native `distField` for every grid cell. Required start and exit must be walkable/reachable, any room with walkable cells must have at least one reachable cell, border closed, tile alphabet valid. Empty pseudo-room metadata, disconnected walkable tiles and blocked room centers separately reported rather than concealed or assumed to block a playable path. Native region fallback warnings disclosed.
+
+```sh
+npm --prefix tools/repo_excellence/source_tools ci --ignore-scripts --no-audit --no-fund
+node --test tools/repo_excellence/floor_topology_native_test.cjs
+node tools/repo_excellence/floor_topology_native.cjs --out /tmp/floor-native-topology.json
+```
+
+Baseline: 250 floor IDs / two contexts (500 generated procedural snapshots), five boss IDs; 2,024,292 cells checked per reference generation pass, 1,036,749 open cells, 6,319 room entries, 580,374 native RNG draws. All entry/exit reachable, independent native distance field agreement, no deterministic divergence. 16 disconnected open cells, 25 blocked/unreachable room centers and 10 zero-open cavern pseudo-room records (floors 71, 191, 192, 194); these are retained advisory findings, not a claim all optional cells are accessible. One `region9` layout fallback reproduced both times. Four tests include seed sensitivity, zone-ID/RNG restoration, row-wrap negative and deliberate exit/distance field mutation detection.
+
+Scope boundaries: procedural base/region layout only with the listed actual native wrappers. Special hand-authored 557/713/767/1033 final overrides, decoration, walls with dynamic gates, physical collision clearance, moving enemies, rendering and live online/save replay are not verified. Grid reachability does not prove a specific player route through the full game. This does not resolve the previous intermittent full gameplay replay issue (B89) or verify every final authored floor physically (B91). No game files changed, no FPS claim.
