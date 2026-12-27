@@ -10,7 +10,7 @@
    Yalnız sunum: hasar, menzil, süre, yapay zekâ aynı. Kapatma: SET.sahne1150=false ya da ?c1150=0. Kamera payı ayrı: SET.kadraj1150=false */
 const SAHNE1150=(()=>{
  const AK=acik710(1150),V3=THREE.Vector3,V4=THREE.Vector4,az=typeof LOW!=='undefined'&&LOW,mob=typeof MOBILE!=='undefined'&&MOBILE;
- const S={err:null,d:0,k:1,p:0,iz:0},on=()=>AK&&SET.sahne1150!==false,cl=(x,a,b)=>x<a?a:x>b?b:x,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),sakin=()=>SET.shake===false||typeof KOR182!=='undefined'&&!!KOR182?.reduce?.matches;
+ const S={err:null,dl:1/* 1036: düz dolgu ışığı pus yapıyordu, kısar */,d:0,k:1,p:0,iz:0},on=()=>AK&&SET.sahne1150!==false,cl=(x,a,b)=>x<a?a:x>b?b:x,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),sakin=()=>SET.shake===false||typeof KOR182!=='undefined'&&!!KOR182?.reduce?.matches;
  const dus=x=>{if(!S.err){S.err=String(x&&x.stack||x);console.warn('1150',x);}};
  /* ---- 2 · zamanlama: 997'nin klip saati ---- */
  /* u: oyunun hazırlık payı 0..1 → klip payı 0..1. Gerilme ilk %40'ta biter, %68'e dek asılı, sonra kırbaç gibi iner; 0 ve 1 aynı kalır */
@@ -40,11 +40,11 @@ const SAHNE1150=(()=>{
  let ZM=null;function zemin(d){if(!ZM){if(d<.02)return;const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{g:{value:0}},vertexShader:'varying vec2 q;void main(){q=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float g;varying vec2 q;void main(){float r=length(q);if(r>1.)discard;gl_FragColor=vec4(.012,.010,.016,g*(1.-smoothstep(.25,1.,r)));}'});ZM=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),m);ZM.name='zemin1150';ZM.renderOrder=0;ZM.userData.noOl=1;ZM.scale.setScalar(6.5);}
   if(d<.02){ZM.visible=false;return;}if(ZM.parent!==scene)scene.add(ZM);ZM.visible=true;ZM.position.set(P.x,(typeof gY10==='function'?gY10(P.x,P.z)||0:0)+.045,P.z);ZM.material.uniforms.g.value=.42*d;}
  /* ---- 3 · kenar ışığı ---- */
- /* kahraman: 708'in mürekkep çizgisi kalır, gövdeye yalnız yumuşak dolgu ışığı gelir */function kahraman(){S.kv=(S.kv||0)+((P.act?1.45:.95)*S.d-(S.kv||0))*.18;DOLGU170.value=S.kv;}
+ /* kahraman: 708'in mürekkep çizgisi kalır, gövdeye yalnız yumuşak dolgu ışığı gelir */function kahraman(){S.kv=(S.kv||0)+((P.act?1.45:.95)*S.d-(S.kv||0))*.18;DOLGU170.value=S.kv*S.dl;}
  /* düşman: vurmaya hazırlanırken kızıl, vurulunca beyaz kenar. x,y,z kenar rengi, w parıltı tavanı */
- function dusman(e,m){const U=DARBE1149.durum(m),s=U.S1150||(U.S1150={value:new V4()});let r=.17*S.d,g=.20*S.d,b=.25*S.d;
+ function dusman(e,m){const U=DARBE1149.durum(m),s=U.S1150||(U.S1150={value:new V4()});const q0=S.d*S.dl;let r=.17*q0,g=.20*q0,b=.25*q0;
   if(e.act&&e.actDur>0&&!e.hitDone){const h=cl(e.actT/(e.actDur*(e.hitAt>0&&e.hitAt<1?e.hitAt:.55)),0,1);r+=.25+1.5*h*h;g+=.05+.30*h*h;b+=.03+.05*h;}
-  const f=cl(1-(performance.now()-(e.v1150||-1e9))/95,0,1);r+=1.5*f;g+=1.25*f;b+=1*f;s.value.set(r,g,b,(e.flash||0)>0||f>0?1:0);}
+  const f=cl(1-(performance.now()-(e.v1150||-1e9))/95,0,1)*(.25+.75*S.dl);r+=1.5*f;g+=1.25*f;b+=1*f;s.value.set(r,g,b,(e.flash||0)>0||f>0?1:0);}
  function kanca(s,m){const U=DARBE1149.durum(m);s.uniforms.uS1150=U.S1150||(U.S1150={value:new V4()});
   s.fragmentShader='uniform vec4 uS1150;\n'+s.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = mix(emissive,min(emissive,vec3(.10)),uS1150.w);')
    .replace('#include <output_fragment>','{float k0=1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.);outgoingLight+=uS1150.rgb*(k0*k0*k0*.85+.02)+diffuseColor.rgb*(uS1150.g*1.15+.12*uS1150.w);}\n#include <output_fragment>');}

@@ -97,7 +97,7 @@ if(uD1149.w>0.){vec3 P9=vB1149;float q=n1149(P9*19.),q2=n1149(P9*47.+3.);vec3 c9
    const boy=(kind===0?(wm==='spear'?.15:.40+.18*(agir?1:0)):kind===1?.24+.12*g:.27+.2*g)*Math.min(1.7,b),en=(wm==='spear'?.075:.046+.024*g)*Math.min(1.7,b);
    /* iz, darbenin geldiği yan ile kameranın gördüğü yan arasına düşer: düşman oyuncunun önündeyken yara arkada saklı kalmasın */let kx=camera.position.x-e.x,kz=camera.position.z-e.z;const kl=Math.hypot(kx,kz)||1;kx=-dx*.62+kx/kl*.85;kz=-dz*.62+kz/kl*.85;const kq=Math.hypot(kx,kz)||1;kx/=kq;kz/=kq;
    const H=yaz(e,{x:e.x+kx*.42*b+kz*yan,y:yy,z:e.z+kz*.42*b-kx*yan,dx:-kx,dz:-kz,dy:0,tx,ty,tz,kind,boy,en,cins:cn,goc:(.07+.1*g)*(ez?1.35:1)*Math.min(1.5,b)*(cn==='tas'||cn==='cam'?.25:cn==='kemik'?.5:1),gen:.2*b});if(!H)return;
-   const wx=H.w.x,wy=H.w.y,wz=H.w.z;
+   const wx=H.w.x,wy=H.w.y,wz=H.w.z;S.te=e;S.tx=wx;S.ty=wy;S.tz=wz;/* 1036b isabet parıltısı buradan okur */
    /* ateşli ve buzlu silah: kesiğin üstüne element izi */if(yakin&&E!=='phys'&&Math.random()<.6)yaz(e,{x:wx,y:wy,z:wz,dx,dz,tx,ty,tz,kind:E==='fire'?2:E==='cold'?3:4,boy:.2*b,en:.03,cins:cn});
    /* vurulan yer savrulur */if(!e.dead&&r.B760&&!buzlu){let g0=H.bone;const Nn=r.B760.N;let ad=null;for(let q=g0;q&&q!==r.root&&!ad;q=q.parent)for(const n in Nn)if(Nn[n]===q&&/^(head|chest|arm|elb|leg|on|arka|kuy|b\d)/.test(n)){ad=n;g0=q;break;}
     if(ad){const as=/^(arm|elb|leg)/.test(ad)?-1:1;r.s1149={b:g0,t:0,a:as*(iri?.12:.34)*(ad==='head'?1.35:ad.startsWith('leg')?.45:1)*(.55+.6*g)*(surekli?.5:1),e:(r.s1149&&r.s1149.e||new V3()).crossVectors(YUK,v.set(dx,0,dz)).normalize()};}}
