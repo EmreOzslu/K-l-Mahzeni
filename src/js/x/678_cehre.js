@@ -111,7 +111,7 @@ if(d678[3].x>0.){
   if(hy<.3)c6*=1.-.38*(1.-smoothstep(.35,1.5,hd))*z1;/* ayak çevresi */
   if(g1>.01){float dz=b678*(1.-bh),y1=dot(c6,vec3(.2126,.7152,.0722)),h1=dz*(d678[34].w-1.)*(1.-smoothstep(.7,1.05,distance(w6.xz,vec2(d678[36].w,d678[37].w))));/* h1: seçili düşman */
    /* eklenen açıklık yok: siyah siyah kalır, yalnız ışık alan yer açılır; renk doyar */
-   vec3 b1=c6*mix(1.12,1.95+.1*dz+.25*h1,smoothstep(.0,.06,y1));b1=max(mix(vec3(dot(b1,vec3(.2126,.7152,.0722))),b1,1.12+.12*h1),vec3(0.));
+   vec3 b1=c6*mix(1.3,2.05+.05*dz+.3*h1,smoothstep(.0,.06,y1))*mix(1.,.7,smoothstep(.07,.28,y1));b1=max(mix(vec3(dot(b1,vec3(.2126,.7152,.0722))),b1,1.06+.1*h1),vec3(0.));
    /* kumaş mat, maden parlak: boyasız ve açık doku maden sayılır */
    float mx1=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mt=(1.-smoothstep(.16,.42,(mx1-min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)))/max(mx1,.001)))*smoothstep(.05,.2,mx1);
    vec3 V1=normalize(vViewPosition);float sp=pow(max(0.,dot(K6,normalize(V1+vec3(-.5,.75,.35)))),26.);
@@ -119,6 +119,7 @@ if(d678[3].x>0.){
    /* arkadan, soldan gelen ışık: omuz, baş ve silah kenarı */
    float ke=smoothstep(.42,.92,1.-clamp(dot(N6,V1),0.,1.))*smoothstep(-.1,.7,dot(N6,vec3(-.5,.78,-.38)));
    b1+=mix(vec3(.24,.29,.38),vec3(.42,.15,.07)*(1.+.9*h1),dz)*ke;
+   float tb=max(b1.x,max(b1.y,b1.z));if(tb>.34)b1*=(.34+(tb-.34)*.35)/tb;/* açık gövde tebeşire dönmez */
    c6=mix(c6,b1,g1);}}
  /* kenar ışığı: kahraman fildişi, düşman kor kırmızısı, seçkin/patron kendi renginde, etkileşimli eşya soluk kemik */
  if(fg>.02||(hy>.1&&hy<4.&&d678[24].w>0.)){
