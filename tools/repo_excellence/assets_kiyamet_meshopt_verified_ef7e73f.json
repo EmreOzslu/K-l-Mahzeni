@@ -1,0 +1,1716 @@
+{
+  "schema": 1,
+  "release": "ef7e73f7a003470794dd224babdb40f209f2e3c6",
+  "source_sha256": "be5391e1bfad1f0ac91d762e0173ad8730a48fdff92d432b4783bd72e01fd7f2",
+  "candidate_sha256": "c614ad9035751677bd1b2c2d26d786e1f21a409d87bd8961759b7f050349d472",
+  "hero_sha256": "5e8187d9245a8e00fdda039c76e9847a9a9799b42f734621d941093a9f836502",
+  "emitted_index_sha256": "2c1b93ed52485989e2989b6c4716d73fb3bbcb8b4c71bf00702abc53aad3caba",
+  "emitted_scripts_sha256": {
+    "core": "59f1b4fb2a6748ea748ad504e5e8a1782e6082f816bf50d4e10bee97e30d2a0e",
+    "loader": "b2edda923572c73e6b30b139756d182c87e2c34d022845c6e067a9a0a9544e01",
+    "decoder": "97c09c7d46d015d5c74a25122a1daddf7f7b57b05f1d153dc67bbdd2dbf09e23"
+  },
+  "glb_loader_sha256": "0f3256c645d2d6164b831edab6a4a2c118995d82d7455b38fd04f4f2740af0e5",
+  "gear_sha256": "24b47f1fd4767754f6c2c150f326d3342424755648740881d0d545d03ec08ba6",
+  "codec": {
+    "original_bytes": 197896,
+    "candidate_bytes": 140568,
+    "original_gzip": 107958,
+    "candidate_gzip": 89542,
+    "graph_equal": true,
+    "view_count": 13,
+    "view_bytes": 181904,
+    "compressed_views": 12,
+    "official_errors": [
+      0,
+      0
+    ]
+  },
+  "equip_parity": {
+    "A2": {
+      "geometry_equal": true,
+      "views_equal": 9,
+      "views": 9
+    },
+    "B": {
+      "geometry_equal": true,
+      "views_equal": 9,
+      "views": 9
+    }
+  },
+  "offline_geometry_pixel_pass": true,
+  "equips": {
+    "A1": {
+      "matches": true,
+      "restore": true,
+      "signature": [
+        {
+          "attributes": {
+            "position": {
+              "count": 3068,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "d79c8f1714df0c3ff6712324f918b4575ca7d1d1fed447342119e17fd58cdbce"
+            },
+            "normal": {
+              "count": 3068,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "7bceecaf9e2cd5fa7360e1170c60f1cf54bc116e47406ca483048e6246a55b98"
+            },
+            "color": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "14c4373fe3f64029fb5a2992e33e4093ad06a4d1a4cae093bb899dc203fbe726"
+            },
+            "skinIndex": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": false,
+              "sha": "72d5d918100e8da03ff84cf8fd4d522e3f95c76953116037a7e328354438388e"
+            },
+            "skinWeight": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "706b54c7b1dfacff075822bde0e615902ee35f92a3d9501fb849dd40a12700fe"
+            }
+          },
+          "index": "236f5e85e031024e86eeb6054d902816177de355d7095f6ea943138382353dcb",
+          "indexCount": 15132,
+          "groups": []
+        },
+        {
+          "attributes": {
+            "position": {
+              "count": 822,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "e6e2accb07408e777d1a83e2913d367e4bed57ee800133edbb3b6986fe2ce561"
+            },
+            "normal": {
+              "count": 822,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "ee235c647800b381f0002b576448fd7d90edafe6b58ec1c9db6a007a27b96621"
+            },
+            "color": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "2327585257115b2cc342ac007578a3bfbe7973b4adeabb727668d44b3385d574"
+            },
+            "skinIndex": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": false,
+              "sha": "25144a1f650c0785ac93276e98dc97bfea71130e1ad01af6f21e8f1949278317"
+            },
+            "skinWeight": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "3b4d0fbd4015ab1e8b020a6ebbc9d3d8e8ef1113b0f37acce9064a8fea4c04e0"
+            }
+          },
+          "index": "a2639dc94744f89889eb6bb521d9e5cd25ece46434c48bf0e26de15db43ffbfb",
+          "indexCount": 4104,
+          "groups": []
+        }
+      ],
+      "views": [
+        {
+          "pose": 0,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "50028173f5cbcca555d4c51e7360be038a6da07558284581b7589d8fd01c9fdb",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8638,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "e68b2d70bd01fc9bff9f7d59f6ec5f5e44ebc285e561a952d3a2d7ddb6a6a838",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8210,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "0037b327bc2e2018a71b6313fa432f1b193944601e3adee95322569283b6d712",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8070,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "d7ef0f48d915ef4f516b2ac85010f0da45c32b248f304d579181f96ee7f62124",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8600,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "b40e1bd01919972f2d83a135fc2b00a0d508487e5d8ae91d85f734a677f015a4",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8160,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "4bfb3e7e233372505dac93d20f08ff1472e9e4b37438d85f3c7d2aaaec6e8d0d",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8063,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "f8e27f82f56d7d7ec3344c05a420ef3b72b17ea9e362557582697197acde6112",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8638,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "f97717806383cb2f6568132606a0ef29641d7dd96aa1f9790f1cf33cbc74d4dc",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8205,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "f7c6700255cce6a1f5cd176ece69f569a475ec89e900c859660cc71f21f5ad24",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8037,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        }
+      ],
+      "bones": 53,
+      "usedActualLoader": true,
+      "transportKeys": [
+        "zirh:Kiyamet"
+      ],
+      "errors": [],
+      "console_errors": []
+    },
+    "A2": {
+      "matches": true,
+      "restore": true,
+      "signature": [
+        {
+          "attributes": {
+            "position": {
+              "count": 3068,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "d79c8f1714df0c3ff6712324f918b4575ca7d1d1fed447342119e17fd58cdbce"
+            },
+            "normal": {
+              "count": 3068,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "7bceecaf9e2cd5fa7360e1170c60f1cf54bc116e47406ca483048e6246a55b98"
+            },
+            "color": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "14c4373fe3f64029fb5a2992e33e4093ad06a4d1a4cae093bb899dc203fbe726"
+            },
+            "skinIndex": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": false,
+              "sha": "72d5d918100e8da03ff84cf8fd4d522e3f95c76953116037a7e328354438388e"
+            },
+            "skinWeight": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "706b54c7b1dfacff075822bde0e615902ee35f92a3d9501fb849dd40a12700fe"
+            }
+          },
+          "index": "236f5e85e031024e86eeb6054d902816177de355d7095f6ea943138382353dcb",
+          "indexCount": 15132,
+          "groups": []
+        },
+        {
+          "attributes": {
+            "position": {
+              "count": 822,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "e6e2accb07408e777d1a83e2913d367e4bed57ee800133edbb3b6986fe2ce561"
+            },
+            "normal": {
+              "count": 822,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "ee235c647800b381f0002b576448fd7d90edafe6b58ec1c9db6a007a27b96621"
+            },
+            "color": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "2327585257115b2cc342ac007578a3bfbe7973b4adeabb727668d44b3385d574"
+            },
+            "skinIndex": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": false,
+              "sha": "25144a1f650c0785ac93276e98dc97bfea71130e1ad01af6f21e8f1949278317"
+            },
+            "skinWeight": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "3b4d0fbd4015ab1e8b020a6ebbc9d3d8e8ef1113b0f37acce9064a8fea4c04e0"
+            }
+          },
+          "index": "a2639dc94744f89889eb6bb521d9e5cd25ece46434c48bf0e26de15db43ffbfb",
+          "indexCount": 4104,
+          "groups": []
+        }
+      ],
+      "views": [
+        {
+          "pose": 0,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "50028173f5cbcca555d4c51e7360be038a6da07558284581b7589d8fd01c9fdb",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8638,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "e68b2d70bd01fc9bff9f7d59f6ec5f5e44ebc285e561a952d3a2d7ddb6a6a838",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8210,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "0037b327bc2e2018a71b6313fa432f1b193944601e3adee95322569283b6d712",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8070,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "d7ef0f48d915ef4f516b2ac85010f0da45c32b248f304d579181f96ee7f62124",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8600,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "b40e1bd01919972f2d83a135fc2b00a0d508487e5d8ae91d85f734a677f015a4",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8160,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "4bfb3e7e233372505dac93d20f08ff1472e9e4b37438d85f3c7d2aaaec6e8d0d",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8063,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "f8e27f82f56d7d7ec3344c05a420ef3b72b17ea9e362557582697197acde6112",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8638,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "f97717806383cb2f6568132606a0ef29641d7dd96aa1f9790f1cf33cbc74d4dc",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8205,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "f7c6700255cce6a1f5cd176ece69f569a475ec89e900c859660cc71f21f5ad24",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8037,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        }
+      ],
+      "bones": 53,
+      "usedActualLoader": true,
+      "transportKeys": [
+        "zirh:Kiyamet"
+      ],
+      "errors": [],
+      "console_errors": []
+    },
+    "B": {
+      "matches": true,
+      "restore": true,
+      "signature": [
+        {
+          "attributes": {
+            "position": {
+              "count": 3068,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "d79c8f1714df0c3ff6712324f918b4575ca7d1d1fed447342119e17fd58cdbce"
+            },
+            "normal": {
+              "count": 3068,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "7bceecaf9e2cd5fa7360e1170c60f1cf54bc116e47406ca483048e6246a55b98"
+            },
+            "color": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "14c4373fe3f64029fb5a2992e33e4093ad06a4d1a4cae093bb899dc203fbe726"
+            },
+            "skinIndex": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": false,
+              "sha": "72d5d918100e8da03ff84cf8fd4d522e3f95c76953116037a7e328354438388e"
+            },
+            "skinWeight": {
+              "count": 3068,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "706b54c7b1dfacff075822bde0e615902ee35f92a3d9501fb849dd40a12700fe"
+            }
+          },
+          "index": "236f5e85e031024e86eeb6054d902816177de355d7095f6ea943138382353dcb",
+          "indexCount": 15132,
+          "groups": []
+        },
+        {
+          "attributes": {
+            "position": {
+              "count": 822,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "e6e2accb07408e777d1a83e2913d367e4bed57ee800133edbb3b6986fe2ce561"
+            },
+            "normal": {
+              "count": 822,
+              "itemSize": 3,
+              "normalized": false,
+              "sha": "ee235c647800b381f0002b576448fd7d90edafe6b58ec1c9db6a007a27b96621"
+            },
+            "color": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "2327585257115b2cc342ac007578a3bfbe7973b4adeabb727668d44b3385d574"
+            },
+            "skinIndex": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": false,
+              "sha": "25144a1f650c0785ac93276e98dc97bfea71130e1ad01af6f21e8f1949278317"
+            },
+            "skinWeight": {
+              "count": 822,
+              "itemSize": 4,
+              "normalized": true,
+              "sha": "3b4d0fbd4015ab1e8b020a6ebbc9d3d8e8ef1113b0f37acce9064a8fea4c04e0"
+            }
+          },
+          "index": "a2639dc94744f89889eb6bb521d9e5cd25ece46434c48bf0e26de15db43ffbfb",
+          "indexCount": 4104,
+          "groups": []
+        }
+      ],
+      "views": [
+        {
+          "pose": 0,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "50028173f5cbcca555d4c51e7360be038a6da07558284581b7589d8fd01c9fdb",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8638,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "e68b2d70bd01fc9bff9f7d59f6ec5f5e44ebc285e561a952d3a2d7ddb6a6a838",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8210,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "0037b327bc2e2018a71b6313fa432f1b193944601e3adee95322569283b6d712",
+          "boneMatrixSha": "788d7cae7c8046ac56f43ed289a6e05d01eaedbfa929efad77ba60ffd980c352",
+          "nonBackground": 8070,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "d7ef0f48d915ef4f516b2ac85010f0da45c32b248f304d579181f96ee7f62124",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8600,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "b40e1bd01919972f2d83a135fc2b00a0d508487e5d8ae91d85f734a677f015a4",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8160,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "4bfb3e7e233372505dac93d20f08ff1472e9e4b37438d85f3c7d2aaaec6e8d0d",
+          "boneMatrixSha": "9ca3ec18eb1a308550ebffcff35c4551e54894efedfd7ae31f306d54c9a105fb",
+          "nonBackground": 8063,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 0.35,
+          "channels": 409600,
+          "sha": "f8e27f82f56d7d7ec3344c05a420ef3b72b17ea9e362557582697197acde6112",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8638,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 2.2,
+          "channels": 409600,
+          "sha": "f97717806383cb2f6568132606a0ef29641d7dd96aa1f9790f1cf33cbc74d4dc",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8205,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        },
+        {
+          "pose": -1,
+          "angle": 4.1,
+          "channels": 409600,
+          "sha": "f7c6700255cce6a1f5cd176ece69f569a475ec89e900c859660cc71f21f5ad24",
+          "boneMatrixSha": "84b0856ff6bdebe92be2f08c30e10c2e7460ff334e0b39e19da501ccd597e17f",
+          "nonBackground": 8037,
+          "calls": 9,
+          "triangles": 29133,
+          "gl": 0
+        }
+      ],
+      "bones": 53,
+      "usedActualLoader": true,
+      "transportKeys": [
+        "zirh:Kiyamet"
+      ],
+      "errors": [],
+      "console_errors": []
+    }
+  },
+  "timing": {
+    "forward": {
+      "stats": {
+        "A1": {
+          "median": 0.8500000000931323,
+          "min": 0.40000000037252903,
+          "max": 1.7000000001862645
+        },
+        "A2": {
+          "median": 0.849999999627471,
+          "min": 0.5,
+          "max": 1.900000000372529
+        },
+        "B": {
+          "median": 0.8000000002793968,
+          "min": 0.599999999627471,
+          "max": 2.2000000001862645
+        },
+        "B_faster_than_A1_rounds": 5,
+        "B_faster_than_A2_rounds": 4
+      },
+      "warm": [
+        {
+          "key": "A1",
+          "round": -1,
+          "parseMs": 1.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": -1,
+          "parseMs": 1.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": -1,
+          "parseMs": 2,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        }
+      ],
+      "decoded_calls": [
+        {
+          "count": 9204,
+          "stride": 4,
+          "encoded": 35872,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 9204,
+          "stride": 4,
+          "encoded": 35734,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 3068,
+          "stride": 4,
+          "encoded": 6249,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 3068,
+          "stride": 4,
+          "encoded": 436,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 3068,
+          "stride": 4,
+          "encoded": 651,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 15132,
+          "stride": 2,
+          "encoded": 15146,
+          "mode": "INDICES",
+          "filter": "NONE"
+        },
+        {
+          "count": 2466,
+          "stride": 4,
+          "encoded": 9700,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 2466,
+          "stride": 4,
+          "encoded": 9667,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 822,
+          "stride": 4,
+          "encoded": 1495,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 822,
+          "stride": 4,
+          "encoded": 85,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 822,
+          "stride": 4,
+          "encoded": 85,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 4104,
+          "stride": 2,
+          "encoded": 4109,
+          "mode": "INDICES",
+          "filter": "NONE"
+        }
+      ],
+      "shape": {
+        "meshes": 2,
+        "bones": 53,
+        "animations": 0,
+        "indices": 19236
+      },
+      "samples": [
+        {
+          "key": "A1",
+          "round": 0,
+          "parseMs": 0.900000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 0,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 0,
+          "parseMs": 1.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 1,
+          "parseMs": 1.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 1,
+          "parseMs": 2.2000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 1,
+          "parseMs": 1.099999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 2,
+          "parseMs": 1.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 2,
+          "parseMs": 0.7999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 2,
+          "parseMs": 1.099999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 3,
+          "parseMs": 0.900000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 3,
+          "parseMs": 1.900000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 3,
+          "parseMs": 0.8000000007450581,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 4,
+          "parseMs": 0.8999999994412065,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 4,
+          "parseMs": 0.7999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 4,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 5,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 5,
+          "parseMs": 1.2999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 5,
+          "parseMs": 0.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 6,
+          "parseMs": 0.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 6,
+          "parseMs": 0.599999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 6,
+          "parseMs": 0.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 7,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 7,
+          "parseMs": 1.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 7,
+          "parseMs": 0.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 8,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 8,
+          "parseMs": 0.40000000037252903,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 8,
+          "parseMs": 0.7999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 9,
+          "parseMs": 0.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 9,
+          "parseMs": 1.400000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 9,
+          "parseMs": 0.599999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 10,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 10,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 10,
+          "parseMs": 0.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 11,
+          "parseMs": 0.599999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 11,
+          "parseMs": 1.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 11,
+          "parseMs": 0.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        }
+      ]
+    },
+    "reverse": {
+      "stats": {
+        "A1": {
+          "median": 1.1000000000931323,
+          "min": 0.5,
+          "max": 1.7000000001862645
+        },
+        "A2": {
+          "median": 0.8999999999068677,
+          "min": 0.5,
+          "max": 2.3999999994412065
+        },
+        "B": {
+          "median": 1.0499999998137355,
+          "min": 0.6999999992549419,
+          "max": 2.2000000001862645
+        },
+        "B_faster_than_A1_rounds": 6,
+        "B_faster_than_A2_rounds": 4
+      },
+      "warm": [
+        {
+          "key": "B",
+          "round": -1,
+          "parseMs": 1.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": -1,
+          "parseMs": 1.900000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": -1,
+          "parseMs": 1.2000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        }
+      ],
+      "decoded_calls": [
+        {
+          "count": 9204,
+          "stride": 4,
+          "encoded": 35872,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 9204,
+          "stride": 4,
+          "encoded": 35734,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 3068,
+          "stride": 4,
+          "encoded": 6249,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 3068,
+          "stride": 4,
+          "encoded": 436,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 3068,
+          "stride": 4,
+          "encoded": 651,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 15132,
+          "stride": 2,
+          "encoded": 15146,
+          "mode": "INDICES",
+          "filter": "NONE"
+        },
+        {
+          "count": 2466,
+          "stride": 4,
+          "encoded": 9700,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 2466,
+          "stride": 4,
+          "encoded": 9667,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 822,
+          "stride": 4,
+          "encoded": 1495,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 822,
+          "stride": 4,
+          "encoded": 85,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 822,
+          "stride": 4,
+          "encoded": 85,
+          "mode": "ATTRIBUTES",
+          "filter": "NONE"
+        },
+        {
+          "count": 4104,
+          "stride": 2,
+          "encoded": 4109,
+          "mode": "INDICES",
+          "filter": "NONE"
+        }
+      ],
+      "shape": {
+        "meshes": 2,
+        "bones": 53,
+        "animations": 0,
+        "indices": 19236
+      },
+      "samples": [
+        {
+          "key": "B",
+          "round": 0,
+          "parseMs": 1.400000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 0,
+          "parseMs": 1.1000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 0,
+          "parseMs": 1.2000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 1,
+          "parseMs": 2.3999999994412065,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 1,
+          "parseMs": 1.400000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 1,
+          "parseMs": 1.099999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 2,
+          "parseMs": 1.2999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 2,
+          "parseMs": 0.900000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 2,
+          "parseMs": 1.1000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 3,
+          "parseMs": 1.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 3,
+          "parseMs": 1.599999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 3,
+          "parseMs": 1.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 4,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 4,
+          "parseMs": 1.1000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 4,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 5,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 5,
+          "parseMs": 1.2000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 5,
+          "parseMs": 0.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 6,
+          "parseMs": 0.6999999992549419,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 6,
+          "parseMs": 0.7000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 6,
+          "parseMs": 0.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 7,
+          "parseMs": 1.7999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 7,
+          "parseMs": 0.599999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 7,
+          "parseMs": 2.2000000001862645,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 8,
+          "parseMs": 0.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 8,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 8,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 9,
+          "parseMs": 1.5,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 9,
+          "parseMs": 0.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 9,
+          "parseMs": 1.099999999627471,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 10,
+          "parseMs": 0.7999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 10,
+          "parseMs": 0.900000000372529,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 10,
+          "parseMs": 0.7999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A1",
+          "round": 11,
+          "parseMs": 1.2999999998137355,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "B",
+          "round": 11,
+          "parseMs": 1,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        },
+        {
+          "key": "A2",
+          "round": 11,
+          "parseMs": 0.6000000005587935,
+          "shape": {
+            "meshes": 2,
+            "bones": 53,
+            "animations": 0,
+            "indices": 19236
+          }
+        }
+      ]
+    }
+  },
+  "runtime_adoptions": 0,
+  "scope": "actual emitted r147 loader and exact gear source, transport fixture only; no full game/physical/web/APK/FPS claims",
+  "production_blockers": [
+    "existing raw-only tools/tests/kiyamet.py Asset reader rejects actual candidate; original existing suite passed",
+    "183 URL cache git-blob suffix must change from 915ed2db to 52769edf",
+    "no full-game WebKit/Android or physical device gate"
+  ],
+  "cross_context_pilot": {
+    "A_A_views_equal": 0,
+    "A_B_views_equal": 9,
+    "final_same_context_A_A_views_equal": 9,
+    "final_same_context_A_B_views_equal": 9
+  },
+  "decision": "validated staged network-size candidate, not adopted: legacy test/cache route and full-game device gate outstanding; no stable parse/FPS benefit"
+}
