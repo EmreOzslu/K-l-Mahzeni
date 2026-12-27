@@ -29,7 +29,7 @@ const NETLIK1036=(()=>{
   if((S.t-=dt)<=0){S.t=.25;let n=0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&e.aggro&&Math.abs(e.x-P.x)+Math.abs(e.z-P.z)<14){n=1;break;}S.h=n;}
   S.c+=(S.h-S.c)*Math.min(1,dt*(S.h?2.2:.7));D[139]=1;D[143]=S.c;UD1036.value=1-.75*S.c;
   if(HM)HM.uniforms.h36.value.set(P.x,P.z,1);
-  const h=CEHRE678.S.hava;if(h){const u=h.material.uniforms.al;if(u.value!==S.al)S.ab=u.value;u.value=S.al=S.ab*(1-.7*S.c);}
+  const h=CEHRE678.S.hava;if(h){const u=h.material.uniforms.al;if(u.value!==S.al)S.ab=u.value;u.value=S.al=S.ab*(1-.8*S.c);}
   const k=.75-.4*S.c;for(let i=0;i<S.L.length;i++){const q=S.L[i];if(q.m.opacity!==q.w)q.o=q.m.opacity;q.m.opacity=q.w=q.o*k;}
  }catch(e){S.err=String(e&&e.stack||e);birak();console.warn('c1036',e);}});
  return S;

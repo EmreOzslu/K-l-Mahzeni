@@ -107,8 +107,8 @@ if(d678[3].x>0.){
  /* 1036 · mahzende okunurluk: ortam soğuk griye çekilir, zeminin parlak çizimi ve fener dibi basılır (dövüşte daha çok), beden zeminden bir basamak açılır */
  if(d678[34].w>0.){float q=dot(c6,vec3(.2126,.7152,.0722)),z1=(1.-fg)*(1.-oz678),g1=max(b678,bh);
   c6=mix(c6,q*vec3(.88,1.,1.14),z1*.6*(1.-pr6)*(1.-.45*kL));
-  if(hy<.3&&dot(d678[1].xyz,N6)>.8){float m1=max(c6.x,max(c6.y,c6.z)),t1=mix(.055,.032,d678[35].w);if(m1>t1)c6*=mix(1.,(t1+(m1-t1)*.3)/m1,z1);c6*=1.-.14*z1;}
-  c6=c6*(1.+.4*g1)+mix(vec3(.040,.037,.032),vec3(.066,.034,.024),b678*(1.-bh))*g1;}
+  if(hy<.3&&dot(d678[1].xyz,N6)>.8){float m1=max(c6.x,max(c6.y,c6.z)),t1=mix(.042,.022,d678[35].w);if(m1>t1)c6*=mix(1.,(t1+(m1-t1)*.22)/m1,z1);c6*=1.-.2*z1;}
+  c6=c6*(1.+.4*g1+.35*b678*(1.-bh))+mix(vec3(.040,.037,.032),vec3(.092,.046,.031),b678*(1.-bh))*g1;}
  /* kenar ışığı: kahraman fildişi, düşman kor kırmızısı, seçkin/patron kendi renginde, etkileşimli eşya soluk kemik */
  if(fg>.02||(hy>.1&&hy<4.&&d678[24].w>0.)){
   vec3 k6=vec3(.4,.41,.42)*bh+vec3(.34,.085,.04)*b678*(1.-bh)+vec3(.2,.17,.13)*e6*(1.-max(bh,b678));

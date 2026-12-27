@@ -8,11 +8,11 @@ const DEPREM461=(()=>{
  void main(){vMark461=ageMark461;vColor461=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
  `;
  const fs=`
- uniform float t461; varying vec3 vMark461; varying vec3 vColor461;
+ uniform float t461;uniform float alan; varying vec3 vMark461; varying vec3 vColor461;
  void main(){
   float d=t461-vMark461.x;
   float a=vMark461.y*smoothstep(-.007,.022,d)*(1.-smoothstep(.12,vMark461.z,d));
-  if(a<.005)discard;gl_FragColor=vec4(vColor461,a*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)});/* 1075 */
+  if(a<.005)discard;gl_FragColor=vec4(vColor461,a*alan);/* 1075 */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }
@@ -21,7 +21,7 @@ const DEPREM461=(()=>{
   const g=new THREE.BufferGeometry();
   for(const k of ['position','color','ageMark461'])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(cap*3),3).setUsage(THREE.DynamicDrawUsage));
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,vertexColors:true,depthWrite:false,transparent:true,side:THREE.DoubleSide,
-    uniforms:{t461:{value:0}},polygonOffset:true,polygonOffsetFactor:-2}));
+    uniforms:{t461:{value:0},alan:typeof UA1036==='undefined'?{value:.7}:UA1036},polygonOffset:true,polygonOffsetFactor:-2}));
   m.frustumCulled=false;return m;
  });
  const pale=[.91,.91,.95],stone=[.51,.47,.43],lit=[.91,.67,.43],cool=[.72,.77,.86];

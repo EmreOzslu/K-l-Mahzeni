@@ -6,6 +6,7 @@
  void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
  `;
  const fireFrag456=`
+ uniform float alan;
  varying vec2 v;
  uniform float t,life,seed,burst;
  float torn(vec2 p){
@@ -51,13 +52,13 @@
   if(a<.015)discard;
   vec3 c=mix(vec3(.43,.035,.009),vec3(.99,.24,.024),smoothstep(.03,.55,heat));
   c=mix(c,vec3(1.,.84,.48),smoothstep(.42,.86,heat));
-  gl_FragColor=vec4(c,a*(burst<.5?.83:.83*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)}));/* 1075: patlama %30 saydam, uçan top aynı */
+  gl_FragColor=vec4(c,a*(burst<.5?.83:.83*alan));/* 1075: patlama %30 saydam, uçan top aynı */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`;
  const plane456=new THREE.PlaneGeometry(2,2);
  function reserve456(n,burst){return Array.from({length:n},()=>{
-  const mat=new THREE.ShaderMaterial({uniforms:{t:{value:0},life:{value:0},seed:{value:0},burst:{value:burst}},vertexShader:fireVert456,fragmentShader:fireFrag456,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+  const mat=new THREE.ShaderMaterial({uniforms:{t:{value:0},life:{value:0},seed:{value:0},burst:{value:burst},alan:typeof UA1036==='undefined'?{value:.7}:UA1036},vertexShader:fireVert456,fragmentShader:fireFrag456,transparent:true,depthWrite:false,side:THREE.DoubleSide});
   const m=new THREE.Mesh(plane456,mat);m.name=burst?'ates456-patlama':'ates456-cekirdek';return {m,p:null};
  });}
  const flight456=reserve456(5,0),impact456=reserve456(4,1),flightBy456=new WeakMap(),inv456=new THREE.Quaternion();
