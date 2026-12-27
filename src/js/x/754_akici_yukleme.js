@@ -109,7 +109,7 @@ const AKICI754=(()=>{
  if(PIN754){
   const bosalt=()=>{FZ=0;BK.length=0;YENI.clear();for(const g of KUY.splice(0).concat(BEKM.splice(0)))birak(g.m,g.a);BKI.clear();GORT.clear();};
   renderer.domElement.addEventListener('webglcontextlost',bosalt);
-  renderer.domElement.addEventListener('webglcontextrestored',()=>{bosalt();bindProgram754();PSC=shaderExt754();S.sicak=new WeakMap();S.gor=new WeakSet();kuyTemiz754();});
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{bosalt();bindProgram754();PSC=shaderExt754();});
   /* Keep first-frame effects fully visible by default. The optional queue
      is a QA-only path until real-device timing/telegraphs have been checked. */
   if(QUEUE754&&PSC){const a0=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(o){if(PSC&&o&&o.isObject3D&&MODE==='play'&&!S.on&&YENI.size<400)YENI.add(o);return a0.apply(this,arguments);};
@@ -191,7 +191,7 @@ const AKICI754=(()=>{
  function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)S.gor.add(m);});}
  let kuyZ754=null;const kuyTex754=new Set(),kuyNes754=new Map(),kuyMat754=new Set();
  function kuyTemiz754(){S.kuy.length=0;kuyTex754.clear();kuyNes754.clear();kuyMat754.clear();kuyZ754=null;}
- function artim(){if(kuyZ754!==Z){kuyTemiz754();kuyZ754=Z;}scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||S.gor.has(m)||kuyMat754.has(m))continue;
+ function artim(){if(typeof GFX69!=='undefined'&&GFX69.lost){kuyTemiz754();return;}if(kuyZ754!==Z){kuyTemiz754();kuyZ754=Z;}scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||S.gor.has(m)||kuyMat754.has(m))continue;
   for(const k in m){const v=m[k];if(v&&v.isTexture&&!kuyTex754.has(v)&&hazirDoku(v)){kuyTex754.add(v);S.kuy.push(v);}}
   if(m.isShaderMaterial){S.gor.add(m);continue;}let ms=kuyNes754.get(o);if(!ms){kuyNes754.set(o,ms=[]);S.kuy.push(o);}ms.push(m);kuyMat754.add(m);}});if(!S.kuy.length)kuyZ754=null;}
  function birIs(){if(kuyZ754!==Z){kuyTemiz754();return;}const o=S.kuy.shift();if(!o)return;try{if(o.isTexture){kuyTex754.delete(o);dokuIs754(o);return;}
@@ -199,6 +199,11 @@ const AKICI754=(()=>{
   const now=Array.isArray(o.material)?o.material:[o.material];if(!ms.some(m=>now.includes(m)))return;
   const c=o.children;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);try{renderer.compile(TS,camera);for(const m of ms)if(now.includes(m))S.gor.add(m);}finally{TS.children=[];o.children=c;}}finally{if(!S.kuy.length)kuyZ754=null;}}
  if(AK){
+  /* Late jobs reference scene objects/textures strongly. An invalid GL
+     generation cannot finish them; drop references now, not only on restore.
+     Independent of program pinning (c754p=0 still has the late queue). */
+  renderer.domElement.addEventListener('webglcontextlost',kuyTemiz754);
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{S.sicak=new WeakMap();S.gor=new WeakSet();kuyTemiz754();});
   const _w=warm17;warm17=function(){if(S.on&&!S.ben)return;/* kart açılırken istenen ilk ısınma: dosyalar gelmeden yapılırdı, isle() sonunda bir kez yapar */if(!S.on&&Z&&S.sicak.get(Z)){try{artim();}catch(e){}return;}const r=_w.apply(this,arguments);if(!S.on&&Z){S.sicak.set(Z,1);gordum();}return r;};
   /* geç gelen dekor yoksa oyun ortasında yeniden birleştirme taraması yapılmaz */
   const _d=dec17,dn=new WeakMap();dec17=function(z){if(z&&!S.on&&MODE==='play'&&S.sicak.get(z)&&dn.get(z)===S.inen)return;if(z)dn.set(z,S.inen);return _d.apply(this,arguments);};

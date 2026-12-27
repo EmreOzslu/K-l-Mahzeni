@@ -7,6 +7,8 @@
 const IP1076=(()=>{
  const off=/[?&]c1076=0\b/.test(location.search),T=(a,b)=>T16(a,b);
  const S={el:null,kart:null,ac:0,ay:0,yen:0,son:0,acik:false,ayr:false,ttl:'',yut:0};
+ let lp=0,lpClose=0,lx=0,ly=0;
+ function touchStop(){clearTimeout(lp);clearTimeout(lpClose);lp=lpClose=0;}
  const gec=()=>off?0:SET.ip1076==null?700:+SET.ip1076||0;
  const n0=v=>Math.round(v).toLocaleString(typeof LANG12!=='undefined'&&LANG12==='en'?'en':'tr');
  const n1=v=>{const s=(Math.round(v*10)/10).toString();return typeof LANG12!=='undefined'&&LANG12==='en'?s:s.replace('.',',');};
@@ -80,19 +82,18 @@ const IP1076=(()=>{
  function goster(){S.ac=0;if(!S.el)return;sok(S.el);if(!ciz())return;S.acik=true;S.kart.classList.add('on');
   clearTimeout(S.ay);S.ay=setTimeout(()=>{S.ayr=true;if(S.acik){ciz();}},1300);
   clearInterval(S.yen);S.yen=setInterval(()=>{if(!S.el||!S.el.isConnected||!S.el.offsetParent&&getComputedStyle(S.el).position!=='fixed')kapat();else{if(S.el.title)sok(S.el);ciz();}},200);}
- function kapat(){clearTimeout(S.ac);clearTimeout(S.ay);clearInterval(S.yen);S.ac=0;if(S.acik)S.son=performance.now();S.acik=false;S.ayr=false;
+ function kapat(){touchStop();clearTimeout(S.ac);clearTimeout(S.ay);clearInterval(S.yen);S.ac=0;if(S.acik)S.son=performance.now();S.acik=false;S.ayr=false;
   if(S.kart)S.kart.classList.remove('on');const e=S.el;S.el=null;S.ttl='';if(e&&e.dataset&&e.dataset.ip1076!=null){if(!e.title)e.title=e.dataset.ip1076;delete e.dataset.ip1076;}}
  function gir(e){if(e===S.el)return;const sicak=S.acik||performance.now()-S.son<350;kapat();if(!e)return;const g=gec();if(!g)return;S.el=e;sok(e);S.ac=setTimeout(goster,sicak?60:g);}
  if(!off){
   document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.buttons)return;gir(hedef(e.target));},{passive:true});
   document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')kapat();},{passive:true});
   addEventListener('blur',kapat);document.addEventListener('wheel',()=>{if(S.acik)kapat();},{passive:true});
-  let lp=0,lx=0,ly=0;
-  document.addEventListener('pointerdown',e=>{clearTimeout(lp);S.yut=0;if(e.pointerType==='mouse'){kapat();return;}
+  document.addEventListener('pointerdown',e=>{touchStop();S.yut=0;if(e.pointerType==='mouse'){kapat();return;}
    if(S.acik){kapat();}const h=hedef(e.target,true);if(!h||!gec()||e.target.closest('input,select,textarea,.cell,[draggable=true]'))return;lx=e.clientX;ly=e.clientY;
-   lp=setTimeout(()=>{S.el=h;S.yut=h;goster();},480);},{passive:true,capture:true});
+   lp=setTimeout(()=>{lp=0;S.el=h;S.yut=h;goster();},480);},{passive:true,capture:true});
   document.addEventListener('pointermove',e=>{if(lp&&e.pointerType!=='mouse'&&Math.hypot(e.clientX-lx,e.clientY-ly)>10){clearTimeout(lp);lp=0;}},{passive:true});
-  for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{clearTimeout(lp);lp=0;if(e.pointerType!=='mouse'&&S.acik)setTimeout(kapat,2200);},{passive:true});
+  for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{clearTimeout(lp);lp=0;if(e.pointerType!=='mouse'&&S.acik){clearTimeout(lpClose);const sahibi=S.el;lpClose=setTimeout(()=>{lpClose=0;if(S.el===sahibi)kapat();},2200);}},{passive:true});
   /* basılı tutup okuduysan bırakınca düğme çalışmasın */
   document.addEventListener('click',e=>{if(S.yut&&S.yut.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();}S.yut=0;},true);
   {const _cp=closePanel;closePanel=function(){kapat();return _cp.apply(this,arguments);};}
