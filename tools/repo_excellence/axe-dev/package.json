@@ -1,0 +1,6 @@
+{
+  "name": "ashbelow-repo-excellence-axe-pilot",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {"axe-core": "4.14.1"}
+}
