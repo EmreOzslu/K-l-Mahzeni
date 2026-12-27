@@ -23,11 +23,15 @@ jobs:
           pip install -q playwright pillow
           python -m playwright install --with-deps chromium
       - name: Dene
+        env:
+          KM_MATRIX_IS: ${{ matrix.is }}
         run: |
+          [[ "$KM_MATRIX_IS" == gelmeyen || "$KM_MATRIX_IS" == ikon ]] || exit 2
           mkdir -p qa_out
-          case "${{ matrix.is }}" in
+          case "$KM_MATRIX_IS" in
             gelmeyen) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
             ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
+            *) echo "Geçersiz görsel test kipi" >&2; exit 2 ;;
           esac
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

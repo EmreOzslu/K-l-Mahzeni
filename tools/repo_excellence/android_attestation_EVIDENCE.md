@@ -35,3 +35,24 @@ Sonraki yayın sürekliliğini doğrulamak için --expected-certificate
 7ad506d4605cac98ed1b29e38e0b38d9db3dca2bb2f98672f164972a92315654
 verilebilir. Aynı gerçek paketlerde doğru fingerprint kabul edildi,
 64 sıfırlı farklı fingerprint reddedildi.
+
+## P5 yayın sonrası bağımsız tekrar (a526271)
+
+P5 main exact tag a52627189157a286293404573b1640ea957df03a ve
+canlı web version birebir. Web 52025901674, APK/AAB 52025901695,
+CI 52025903300 başarılı; beta version 401. Yeni APK 192427431 B
+(ID 949226828, SHA b6aa7c45b7670548618baca4cf59a337f21e19c4fb09d8252cd0c4e32b94e4f4),
+AAB 157262374 B (ID 949228313, SHA dee14924a7c3bf3d78e6e83e8c08df34204f834e36de2bf67625a208e77f6fcc).
+İki yeni pakette 1710/1710 game payload byte exact; APK v2 0 warning,
+AAB 2044 imzalı/0 imzasız, önceki public signer fingerprint eşleşti.
+Gerçek cihaz kurulumu/FPS henüz değil.
+
+## P6 kaynak hijyeni sonrası gerçek yayın (35c8a13)
+PR #104 main 35c8a131cced420fc6e10984ba79270a8abe7e2a, web
+52026552418 / Android 52026552430 başarı. Canlı version ve public
+apk-latest tag exact; beta version 401. Gerçek indirilen APK 192427247 B
+(ID 949249725, SHA 48dc62679490fefbb56a4ebbff7a582d71dd7130cddb4f3f134a69925c2ce801),
+AAB 157262327 B (ID 949252127, SHA ac005850198c187915d59939fe02ebff343e581cb0df2870e9fcdff8177b07ce).
+Her iki pakette 1710/1710 source game payload birebir; APK v2 verified,
+0 warning, AAB 2044/2044 imzalı, 0 unsigned, önceki public certificate
+fingerprint eşit. Fiziksel cihaz değil.

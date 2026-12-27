@@ -32,9 +32,12 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "KM_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Sürüm seç
+        env:
+          KM_MATRIX_SURUM: ${{ matrix.surum }}
         run: |
           # onc = bu dalın main'den ayrıldığı commit (aynı tabanla adil önce/sonra; main ucu başka FPS işleri de taşır)
-          if [ "${{ matrix.surum }}" = onc ]; then git fetch -q --deepen=200 origin && git fetch -q --depth=400 origin main && B=$(git merge-base HEAD FETCH_HEAD) && git show $B:index.html > /tmp/oyun.html && echo $B > /tmp/sha
+          [[ "$KM_MATRIX_SURUM" == onc || "$KM_MATRIX_SURUM" == sonra ]] || exit 2
+          if [ "$KM_MATRIX_SURUM" = onc ]; then git fetch -q --deepen=200 origin && git fetch -q --depth=400 origin main && B=$(git merge-base HEAD FETCH_HEAD) && git show $B:index.html > /tmp/oyun.html && echo $B > /tmp/sha
           else cp index.html /tmp/oyun.html && git rev-parse HEAD > /tmp/sha; fi
           echo "SHA $(cat /tmp/sha)"
       - name: Birim (tarayıcısız)
@@ -43,13 +46,19 @@ jobs:
       - name: Tezgâh
         env:
           KM_SENARYO: ${{ github.event.inputs.senaryo || 'sizinti,rng,cevrim,baglam' }}
+          KM_MATRIX_SURUM: ${{ matrix.surum }}
         run: |
           if [[ ! "$KM_SENARYO" =~ ^(rota|cevrim|baglam|rng|girdi|sizinti)(,(rota|cevrim|baglam|rng|girdi|sizinti))*$ ]]; then echo 'Geçersiz tezgâh senaryosu'; exit 2; fi
-          mkdir -p qa_out/perf101-${{ matrix.surum }} && cp /tmp/sha qa_out/perf101-${{ matrix.surum }}/sha.txt
-          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html qa_out/perf101-${{ matrix.surum }} "$KM_SENARYO"
+          [[ "$KM_MATRIX_SURUM" == onc || "$KM_MATRIX_SURUM" == sonra ]] || exit 2
+          mkdir -p "qa_out/perf101-$KM_MATRIX_SURUM" && cp /tmp/sha "qa_out/perf101-$KM_MATRIX_SURUM/sha.txt"
+          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html "qa_out/perf101-$KM_MATRIX_SURUM" "$KM_SENARYO"
       - name: Özet
         if: always()
-        run: python3 tools/perf101/ozet.py qa_out/perf101-${{ matrix.surum }} | tee -a $GITHUB_STEP_SUMMARY
+        env:
+          KM_MATRIX_SURUM: ${{ matrix.surum }}
+        run: |
+          [[ "$KM_MATRIX_SURUM" == onc || "$KM_MATRIX_SURUM" == sonra ]] || exit 2
+          python3 tools/perf101/ozet.py "qa_out/perf101-$KM_MATRIX_SURUM" | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         continue-on-error: true

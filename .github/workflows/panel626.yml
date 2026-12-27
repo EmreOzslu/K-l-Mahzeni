@@ -27,13 +27,19 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "KM_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Sürüm seç
+        env:
+          KM_MATRIX_SURUM: ${{ matrix.surum }}
         run: |
-          if [ "${{ matrix.surum }}" = onc ]; then git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/sonda.html
+          [[ "$KM_MATRIX_SURUM" == onc || "$KM_MATRIX_SURUM" == sonra ]] || exit 2
+          if [ "$KM_MATRIX_SURUM" = onc ]; then git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/sonda.html
           else python3 tools/build.py --check && git diff --exit-code --stat index.html && cp index.html /tmp/sonda.html; fi
       - name: Panel sondası
         env:
           PANEL626: ${{ vars.PANEL626 }}
-        run: timeout 2400 python3 -u tools/tests/panel626.py /tmp/sonda.html qa_out/panel626-${{ matrix.surum }} "$PANEL626"
+          KM_MATRIX_SURUM: ${{ matrix.surum }}
+        run: |
+          [[ "$KM_MATRIX_SURUM" == onc || "$KM_MATRIX_SURUM" == sonra ]] || exit 2
+          timeout 2400 python3 -u tools/tests/panel626.py /tmp/sonda.html "qa_out/panel626-$KM_MATRIX_SURUM" "$PANEL626"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         continue-on-error: true

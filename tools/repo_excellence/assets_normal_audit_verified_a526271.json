@@ -1,0 +1,741 @@
+{
+  "schema": 1,
+  "release": "a52627189157a286293404573b1640ea957df03a",
+  "generator_path": "tools/blender/taban/referans/oyun_glb.py",
+  "generator_sha256": "66d5863ce43772a480331ffff2ae868212e5fa676be2aa03b7638d67e999a462",
+  "generator_last_commit": "b53e577988f282f786bb7144ace79f2f843e73c8",
+  "tracked_original_intermediates": [],
+  "files": [
+    {
+      "path": "assets/hero/cadi_yeni.glb",
+      "sha256": "938203943ee50fe2878bbc8b8530a3c92d90a54ad7dda7b1fe8fd7cee498bff4",
+      "generator": "kul-mahzeni referans.py",
+      "zero_normal_unique_count": 10,
+      "referenced_rows": 10,
+      "unreferenced_rows": 0,
+      "opposite_winding_nondegenerate_rows": 10,
+      "accessor_consumers": {
+        "7": {
+          "consumers": [
+            [
+              1,
+              0,
+              "NORMAL"
+            ]
+          ],
+          "possible_overlapping_accessor_views": []
+        },
+        "13": {
+          "consumers": [
+            [
+              2,
+              0,
+              "NORMAL"
+            ]
+          ],
+          "possible_overlapping_accessor_views": []
+        },
+        "19": {
+          "consumers": [
+            [
+              3,
+              0,
+              "NORMAL"
+            ]
+          ],
+          "possible_overlapping_accessor_views": []
+        }
+      },
+      "rows": [
+        {
+          "mesh": "yg_sac",
+          "mesh_index": 1,
+          "primitive": 0,
+          "normal_accessor": 7,
+          "vertex": 4172,
+          "position": [
+            0.01662438176572323,
+            1.7002763748168945,
+            -0.04955090954899788
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1576,
+              "indices": [
+                4472,
+                4172,
+                4748
+              ],
+              "area": 3.323093682017546e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1577,
+                  "indices": [
+                    4173,
+                    4473,
+                    4749
+                  ],
+                  "opposite_cosine": -1.0000000000000002
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_sac",
+          "mesh_index": 1,
+          "primitive": 0,
+          "normal_accessor": 7,
+          "vertex": 4173,
+          "position": [
+            0.01662438176572323,
+            1.7002763748168945,
+            -0.04955090954899788
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1577,
+              "indices": [
+                4173,
+                4473,
+                4749
+              ],
+              "area": 3.323093682017546e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1576,
+                  "indices": [
+                    4472,
+                    4172,
+                    4748
+                  ],
+                  "opposite_cosine": -1.0000000000000002
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_topuz",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 1561,
+          "position": [
+            -0.011754757724702358,
+            1.7169941663742065,
+            -0.06389206647872925
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1510,
+              "indices": [
+                1568,
+                1561,
+                1570
+              ],
+              "area": 1.8012700891566554e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1511,
+                  "indices": [
+                    1571,
+                    1562,
+                    1569
+                  ],
+                  "opposite_cosine": -0.9999999999999999
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_topuz",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 1562,
+          "position": [
+            -0.011754757724702358,
+            1.7169941663742065,
+            -0.06389206647872925
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1511,
+              "indices": [
+                1571,
+                1562,
+                1569
+              ],
+              "area": 1.8012700891566554e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1510,
+                  "indices": [
+                    1568,
+                    1561,
+                    1570
+                  ],
+                  "opposite_cosine": -0.9999999999999999
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_topuz",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 2607,
+          "position": [
+            0.0021042583975940943,
+            1.7300775051116943,
+            0.001206886488944292
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1866,
+              "indices": [
+                2257,
+                2247,
+                2607
+              ],
+              "area": 1.0358636753758111e-07,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 883,
+                  "indices": [
+                    2608,
+                    2248,
+                    2256
+                  ],
+                  "opposite_cosine": -1.0
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_topuz",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 2608,
+          "position": [
+            0.0021042583975940943,
+            1.7300775051116943,
+            0.001206886488944292
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 883,
+              "indices": [
+                2608,
+                2248,
+                2256
+              ],
+              "area": 1.0358636753758111e-07,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1866,
+                  "indices": [
+                    2257,
+                    2247,
+                    2607
+                  ],
+                  "opposite_cosine": -1.0
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 3,
+          "primitive": 0,
+          "normal_accessor": 19,
+          "vertex": 668,
+          "position": [
+            0.4501582086086273,
+            1.0200623273849487,
+            0.24447128176689148
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 548,
+              "indices": [
+                522,
+                479,
+                668
+              ],
+              "area": 3.86383779779994e-07,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 596,
+                  "indices": [
+                    521,
+                    669,
+                    480
+                  ],
+                  "opposite_cosine": -1.0
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 3,
+          "primitive": 0,
+          "normal_accessor": 19,
+          "vertex": 669,
+          "position": [
+            0.4501582086086273,
+            1.0200623273849487,
+            0.24447128176689148
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 596,
+              "indices": [
+                521,
+                669,
+                480
+              ],
+              "area": 3.86383779779994e-07,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 548,
+                  "indices": [
+                    522,
+                    479,
+                    668
+                  ],
+                  "opposite_cosine": -1.0
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 3,
+          "primitive": 0,
+          "normal_accessor": 19,
+          "vertex": 1295,
+          "position": [
+            -0.4523637890815735,
+            1.0203183889389038,
+            0.2440512627363205
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1113,
+              "indices": [
+                1295,
+                1215,
+                1172
+              ],
+              "area": 1.8668127734427013e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 879,
+                  "indices": [
+                    1216,
+                    1296,
+                    1175
+                  ],
+                  "opposite_cosine": -0.9999999999999999
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 3,
+          "primitive": 0,
+          "normal_accessor": 19,
+          "vertex": 1296,
+          "position": [
+            -0.4523637890815735,
+            1.0203183889389038,
+            0.2440512627363205
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 879,
+              "indices": [
+                1216,
+                1296,
+                1175
+              ],
+              "area": 1.8668127734427013e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1113,
+                  "indices": [
+                    1295,
+                    1215,
+                    1172
+                  ],
+                  "opposite_cosine": -0.9999999999999999
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        }
+      ],
+      "replacement_permitted": false
+    },
+    {
+      "path": "assets/hero/sovalye_yeni.glb",
+      "sha256": "7c6dcd68c99b941753604f58b43bf9d8e2902b27b1817192eca1eb4c690a401b",
+      "generator": "kul-mahzeni referans.py",
+      "zero_normal_unique_count": 6,
+      "referenced_rows": 6,
+      "unreferenced_rows": 0,
+      "opposite_winding_nondegenerate_rows": 6,
+      "accessor_consumers": {
+        "13": {
+          "consumers": [
+            [
+              2,
+              0,
+              "NORMAL"
+            ]
+          ],
+          "possible_overlapping_accessor_views": []
+        }
+      },
+      "rows": [
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 552,
+          "position": [
+            0.5922554135322571,
+            1.0573005676269531,
+            0.27904975414276123
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 525,
+              "indices": [
+                552,
+                623,
+                684
+              ],
+              "area": 2.7042284530038697e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 248,
+                  "indices": [
+                    553,
+                    686,
+                    625
+                  ],
+                  "opposite_cosine": -1.0000000000000002
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 553,
+          "position": [
+            0.5922554135322571,
+            1.0573005676269531,
+            0.27904975414276123
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 248,
+              "indices": [
+                553,
+                686,
+                625
+              ],
+              "area": 2.7042284530038697e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 525,
+                  "indices": [
+                    552,
+                    623,
+                    684
+                  ],
+                  "opposite_cosine": -1.0000000000000002
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 1217,
+          "position": [
+            -0.5925207734107971,
+            1.0574110746383667,
+            0.2788243591785431
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1182,
+              "indices": [
+                1217,
+                1366,
+                1421
+              ],
+              "area": 2.659550147547058e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1100,
+                  "indices": [
+                    1422,
+                    1367,
+                    1218
+                  ],
+                  "opposite_cosine": -1.0000000000000002
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 1218,
+          "position": [
+            -0.5925207734107971,
+            1.0574110746383667,
+            0.2788243591785431
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1100,
+              "indices": [
+                1422,
+                1367,
+                1218
+              ],
+              "area": 2.659550147547058e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1182,
+                  "indices": [
+                    1217,
+                    1366,
+                    1421
+                  ],
+                  "opposite_cosine": -1.0000000000000002
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 1251,
+          "position": [
+            -0.5384207367897034,
+            1.1062324047088623,
+            0.2962583303451538
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1163,
+              "indices": [
+                1298,
+                1251,
+                1171
+              ],
+              "area": 5.231681846234988e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1133,
+                  "indices": [
+                    1252,
+                    1299,
+                    1172
+                  ],
+                  "opposite_cosine": -1.0
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        },
+        {
+          "mesh": "yg_eldiven",
+          "mesh_index": 2,
+          "primitive": 0,
+          "normal_accessor": 13,
+          "vertex": 1252,
+          "position": [
+            -0.5384207367897034,
+            1.1062324047088623,
+            0.2962583303451538
+          ],
+          "index_uses": 1,
+          "triangles": [
+            {
+              "triangle": 1133,
+              "indices": [
+                1252,
+                1299,
+                1172
+              ],
+              "area": 5.231681846234988e-06,
+              "opposite_winding_coincident": [
+                {
+                  "triangle": 1163,
+                  "indices": [
+                    1298,
+                    1251,
+                    1171
+                  ],
+                  "opposite_cosine": -1.0
+                }
+              ]
+            }
+          ],
+          "material": 0,
+          "double_sided": false
+        }
+      ],
+      "replacement_permitted": false
+    }
+  ],
+  "runtime_adoptions": 0,
+  "official_validator": {
+    "version": "2.0.0-dev.3.10",
+    "report": {
+      "schema": 1,
+      "files": 2,
+      "errorFiles": 2,
+      "errorCount": 16,
+      "categories": {
+        "ACCESSOR_VECTOR3_NON_UNIT": {
+          "total": 16,
+          "files": 2
+        }
+      },
+      "truncatedFiles": 0,
+      "rows": [
+        {
+          "path": "assets/hero/cadi_yeni.glb",
+          "sha256": "938203943ee50fe2878bbc8b8530a3c92d90a54ad7dda7b1fe8fd7cee498bff4",
+          "errors": 10,
+          "warnings": 14,
+          "truncated": false,
+          "codes": {
+            "ACCESSOR_VECTOR3_NON_UNIT": 10
+          },
+          "samples": {
+            "ACCESSOR_VECTOR3_NON_UNIT": [
+              {
+                "pointer": "/meshes/1/primitives/0/attributes/NORMAL",
+                "message": "Vector3 at accessor indices 12516..12518 is not of unit length: 0."
+              },
+              {
+                "pointer": "/meshes/1/primitives/0/attributes/NORMAL",
+                "message": "Vector3 at accessor indices 12519..12521 is not of unit length: 0."
+              },
+              {
+                "pointer": "/meshes/2/primitives/0/attributes/NORMAL",
+                "message": "Vector3 at accessor indices 4683..4685 is not of unit length: 0."
+              }
+            ]
+          }
+        },
+        {
+          "path": "assets/hero/sovalye_yeni.glb",
+          "sha256": "7c6dcd68c99b941753604f58b43bf9d8e2902b27b1817192eca1eb4c690a401b",
+          "errors": 6,
+          "warnings": 12,
+          "truncated": false,
+          "codes": {
+            "ACCESSOR_VECTOR3_NON_UNIT": 6
+          },
+          "samples": {
+            "ACCESSOR_VECTOR3_NON_UNIT": [
+              {
+                "pointer": "/meshes/2/primitives/0/attributes/NORMAL",
+                "message": "Vector3 at accessor indices 1656..1658 is not of unit length: 0."
+              },
+              {
+                "pointer": "/meshes/2/primitives/0/attributes/NORMAL",
+                "message": "Vector3 at accessor indices 1659..1661 is not of unit length: 0."
+              },
+              {
+                "pointer": "/meshes/2/primitives/0/attributes/NORMAL",
+                "message": "Vector3 at accessor indices 3651..3653 is not of unit length: 0."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

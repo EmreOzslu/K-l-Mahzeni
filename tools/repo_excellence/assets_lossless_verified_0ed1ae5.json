@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "release": "0ed1ae5d7efcff079acd849c21847587ae6caa42",
+  "vendor_sha256": "8b41499f3932967697b34e89fdb7a077920380946ea2f5d410345ddb62f76550",
+  "inventory": 645,
+  "scoped": 62,
+  "candidate_results": {
+    "count": 34,
+    "source_bytes": 3648628,
+    "candidate_bytes": 3639064,
+    "raw_saved": 9564,
+    "gzip_saved": 9739
+  },
+  "exact_browser_candidates": {
+    "count": 34,
+    "source_bytes": 3648628,
+    "candidate_bytes": 3639064,
+    "raw_saved": 9564,
+    "gzip_saved": 9739
+  },
+  "meaningful_100B_candidates": {
+    "count": 22,
+    "source_bytes": 1906090,
+    "candidate_bytes": 1896839,
+    "raw_saved": 9251,
+    "gzip_saved": 9398
+  },
+  "metrics": {
+    "webgl2": {
+      "views": 340,
+      "channels": 191953020,
+      "different": 0,
+      "gl_errors": 0,
+      "console_errors": 0
+    },
+    "webgl": {
+      "views": 340,
+      "channels": 191953020,
+      "different": 0,
+      "gl_errors": 0,
+      "console_errors": 0
+    }
+  },
+  "decisions": [
+    {
+      "path": "assets/equip547/gear-model-01.png",
+      "source_sha256": "a34151cff1bd19dc3ce8d0ac46615fff8dcddac7754aae05f6db86419ec32077",
+      "candidate_sha256": "16e0333337be8db1544983bd4647151807681c7783f5a0bf69823040e37a1ce8",
+      "raw_saved": 1,
+      "gzip_saved": 16,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/hero/kutsal/simge.webp",
+      "source_sha256": "a8ddd52bd2adc5d82bc281b3b63ff58bc6fa50b34976be66bbaa2c571d2077ec",
+      "candidate_sha256": "347ad5acb7c26f11256429ca9250116aa85f046528532321873a5deef9d5c820",
+      "raw_saved": 1090,
+      "gzip_saved": 1090,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/b3.webp",
+      "source_sha256": "5206ba6d68238e7cc0e119263d52c91f1ee0c31cbdbf74da9e7bdbdf609b5683",
+      "candidate_sha256": "8b0236a549649d6e2d159a4b438678e8332b03685e02f1738bdd0247b93ff8ec",
+      "raw_saved": 6,
+      "gzip_saved": 6,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/b5.webp",
+      "source_sha256": "ab8b67b116464a899db9d91b17f12d5492d10675fd680536c94e99f5250f339f",
+      "candidate_sha256": "aab469465a9763d90f48bcbbe3f5575de66a5ea6e777f59c5bc9f7a77de0c769",
+      "raw_saved": 1068,
+      "gzip_saved": 1197,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/b6.webp",
+      "source_sha256": "0abbeec913f0309ae810a6b03229adc86db3e449403c7682b369fa593ce9ddcb",
+      "candidate_sha256": "2a4fd0aad2e9524f2790fec7711d49db48c23fc34624ceba0c80e6893c48c8fe",
+      "raw_saved": 66,
+      "gzip_saved": 79,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/b7.webp",
+      "source_sha256": "999b2c22fb91116d26f4d1230efe757f19a31e6c014114107ee343890281245d",
+      "candidate_sha256": "59e0fd538aa881b982df6ff6fe168b9b3a3f28fb9442524c55bd6e0dd5184c15",
+      "raw_saved": 2,
+      "gzip_saved": 2,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/b8.webp",
+      "source_sha256": "ca421146cd078784650eb5a04a34055070f40a72914897dfc10ed454c6c81a52",
+      "candidate_sha256": "296543c7b2c8712dd9ff131816be858c9ae87a770101778a45584da38b9f4324",
+      "raw_saved": 2,
+      "gzip_saved": 2,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/b9.webp",
+      "source_sha256": "03a452668dad81f757e48fba3861057a229a864832b71d0c2fbc9908a03f1835",
+      "candidate_sha256": "20fdf786b8ce8c56b938668bad91502bf6312ff9da0050b1856dabc6f4751ca9",
+      "raw_saved": 1158,
+      "gzip_saved": 1173,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/c06.webp",
+      "source_sha256": "9890c27b61c0793fe5794c8750c4b2c24672514ee54efdae08f87b945fd65cfd",
+      "candidate_sha256": "29bfa92ec1406d419d8f478272d9ff306410a92f08eea4f684b21bf15328e21d",
+      "raw_saved": 318,
+      "gzip_saved": 318,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/c11.webp",
+      "source_sha256": "3e8f52fde9b2433233ed18332cb7da3a3f5dcab59f54d57030fd2d1253f108e2",
+      "candidate_sha256": "14d2cfae1a704d46914d30eacf7b3312befccd8177f257f0d93a18b8611876e8",
+      "raw_saved": 1030,
+      "gzip_saved": 1030,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/c12.webp",
+      "source_sha256": "6198298711126e4c817641a070e5c77f4227cbe69de47f1dac0610155ecdfca2",
+      "candidate_sha256": "7459e0a2bbab23fa7002ab11e90f0e2dfc1be4398549b568a071d7c6b50acd18",
+      "raw_saved": 152,
+      "gzip_saved": 152,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/c13.webp",
+      "source_sha256": "f92858eb3a9f7901a8df764a219620dd5feed6eaf6eb89e96a1de5b8e67e4ab4",
+      "candidate_sha256": "fa3577b62ecde70a1ca086d74fa37cf12ad2e0069d5a06056887e985a17682e1",
+      "raw_saved": 2,
+      "gzip_saved": 2,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/kulsoy1135/c14.webp",
+      "source_sha256": "780346f4fc52150b4cd63ad9326e77e726ab935e41d8be7ec5279bb2ab3813c6",
+      "candidate_sha256": "4782c5bdaa7e7712e50f03c773b018061c9c11de3a6b9c22e7f603ca002f4560",
+      "raw_saved": 942,
+      "gzip_saved": 942,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/aric.png",
+      "source_sha256": "8f8049adfa458baeae090f5e66a7a9872fb5f2a07bd81d349195d734235a35d5",
+      "candidate_sha256": "101abd78b4c9b2e74bcdf993e85c2ec6a37ace133a55e1def4eff0e773012b94",
+      "raw_saved": 99,
+      "gzip_saved": 99,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/bjorvek.png",
+      "source_sha256": "a6c730607eeaab3f83347ce62b650a593ef05505939332061283f55c18017ccb",
+      "candidate_sha256": "f7d67e796cb33d1a72abf88d0034ea35bb0acb78d91540f882b421c367bc3a6d",
+      "raw_saved": 423,
+      "gzip_saved": 423,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/brann.png",
+      "source_sha256": "f2eefcabf521102cbf53e2163e7f1f40cda9c39ad4a11cdfaafb58e70845028e",
+      "candidate_sha256": "5c8b98b2c9e8e028db285a50433c796d6cda78646c2652e4696242fc2aa64031",
+      "raw_saved": 33,
+      "gzip_saved": 33,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/edrun.png",
+      "source_sha256": "10c82c73b8798406d5ae65ea3ea5e692724003846bb695c1eb716c34ca19231d",
+      "candidate_sha256": "4450a3bb5fb458d25fbb4662b3a05977a229c92e421f3ed4da5ab0a7cbfbfbef",
+      "raw_saved": 147,
+      "gzip_saved": 147,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/holt.png",
+      "source_sha256": "af9c347a1d121499da21ceea0799ca640f620aad2558ac164d6b50b0634855e6",
+      "candidate_sha256": "ba4f3dc29bfb8d2177e588f9e3687687e5a2568a39bd6e163196625c5ed73d90",
+      "raw_saved": 237,
+      "gzip_saved": 237,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/ilse.png",
+      "source_sha256": "53caa259e3102097e2649dee6d41350769593fd5724093b8349ab961a133de1c",
+      "candidate_sha256": "610ede50a2a6b1ffbface444a3435fbd2706055c256d79cde7f379695ff45a12",
+      "raw_saved": 217,
+      "gzip_saved": 217,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/kell.png",
+      "source_sha256": "61a19cdbf1a6f6c4cd85dbd21eb95f15c5f4c2924198f30e383be75b2f241656",
+      "candidate_sha256": "bd3b97ef220c066849d4e6086b66cddd4266da895225c21b992fa1335d0c6b21",
+      "raw_saved": 25,
+      "gzip_saved": 25,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/kerrick.png",
+      "source_sha256": "3a0045707064a3915cab7136201e2baefb917e1a27bd23c068a4199a33858a4d",
+      "candidate_sha256": "33211bf4d87a5295cb9a8c4991d15ab796ac47826ec7b757da4910f8a4aa398c",
+      "raw_saved": 217,
+      "gzip_saved": 217,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/lenna.png",
+      "source_sha256": "e67b697413b1d6f57c6515ea792b591ac4c893de67fd231138d106d61e96a6dd",
+      "candidate_sha256": "63b9f71fa61495ba10652856bd08eeffcfa2c392980580b1b62e3f6f5931b592",
+      "raw_saved": 299,
+      "gzip_saved": 299,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/mord.png",
+      "source_sha256": "1f7f6e5f3f08772764b98757b70c16df65a00be628f0d8cc9bc9def75be88018",
+      "candidate_sha256": "160a9904eee6aa774f70753a49d6fc5ad29a9bf224a9452a029dfd7b47587076",
+      "raw_saved": 131,
+      "gzip_saved": 131,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/morwen.png",
+      "source_sha256": "0188a97ea8e7409b0d5764775319299af639d06a4fc832420ed1d9c7362ce3bb",
+      "candidate_sha256": "15d99403b5f96281f550ab06189a63e37df0ba88fab0beefa3f54058aa39f7ae",
+      "raw_saved": 280,
+      "gzip_saved": 280,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/myrwen.png",
+      "source_sha256": "ef445f2262a1497c6f41e92f873b1d59b313752a70342948a5efe221577e1cbd",
+      "candidate_sha256": "d3f3f10d51ac87cb74f2e7fda71d6a07dcd5a546b4492b92fd04b6e195995406",
+      "raw_saved": 230,
+      "gzip_saved": 230,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/rillik.png",
+      "source_sha256": "2ca23820ef3fd1fe0e49b69192a3eb2f7e1419324fa79a897a3144bc61907193",
+      "candidate_sha256": "40e79699a8837248a6777eaa1dba6c6a09668e7fe47baf8024d0366853e632ce",
+      "raw_saved": 328,
+      "gzip_saved": 328,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/signe.png",
+      "source_sha256": "b1600c307cb4bb6ecc6c85b11ab4daa69a3a4ef3451420e8f65fc17607346e40",
+      "candidate_sha256": "8030700f7aaada831d4f9791045398a99d05199b25fd7b1c2a8ab21d5d3312e6",
+      "raw_saved": 269,
+      "gzip_saved": 269,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/sigrun.png",
+      "source_sha256": "38ecb49cbbf77530d762adc1012793a63519f6192559790808edc160bc67b7ae",
+      "candidate_sha256": "82bda311c60c8392b353e4acc0c7918ea94b6a90af75ab0511d7b5c2e9c9f3ef",
+      "raw_saved": 286,
+      "gzip_saved": 289,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/svala.png",
+      "source_sha256": "0fa8828a8529a32b07a05a8a3f241dc6e2e873db10617a6d9244bd49a90a8e78",
+      "candidate_sha256": "aa2f5729552c3b07f3f6f49d41423fe3189e38c785722d1f110ca5dbca69fdc0",
+      "raw_saved": 109,
+      "gzip_saved": 109,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/thyra.png",
+      "source_sha256": "3948cf08a1ab7e4af0a9c08a86bef6a1bcc17e53cef359b1f016fcb052c4a5b6",
+      "candidate_sha256": "f5dce6afeb100926905c7a6cef3d7a6321a07e4e385087279f2b2b00b4b3ba54",
+      "raw_saved": 40,
+      "gzip_saved": 40,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/vardek.png",
+      "source_sha256": "561b2248c3668a8e4a0915a38644b5de0cd57aa5ecd3d8e84f0b625b27a344a5",
+      "candidate_sha256": "4e143e70660c5c7b759650d9dccfccea6a0e5acbcd3bcceeb50def40cf1a2863",
+      "raw_saved": 8,
+      "gzip_saved": 8,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/vesla.png",
+      "source_sha256": "f904876110ee1296b2f6c7345fc1b624c3623edcb2f1aaa2809de3d4630fc008",
+      "candidate_sha256": "2f02a5cae7be81f17214b7deac8de7803598188e737f2e8ed5bc875e770fe62c",
+      "raw_saved": 181,
+      "gzip_saved": 181,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/wenna.png",
+      "source_sha256": "f780b12e8f53547c27bb92f47233dd159734f674a54c3e2ba75e85b4a174a131",
+      "candidate_sha256": "7ffa7c9a1c63f30d2bea5a3c7c1a60365404ef89af22f01974580d6aa371ecbb",
+      "raw_saved": 29,
+      "gzip_saved": 29,
+      "browser_exact": true,
+      "reject_reasons": []
+    },
+    {
+      "path": "assets/ui/npc-dialog-arc1/ysolt.png",
+      "source_sha256": "af5458db2e07fed9b30137f32a4152d601007983f02e41793b5a7f0774d369a9",
+      "candidate_sha256": "88ea33a2d0595dd47b62f71afb2708ab5bd1099e7ebaf49b0925e229c13e374f",
+      "raw_saved": 139,
+      "gzip_saved": 139,
+      "browser_exact": true,
+      "reject_reasons": []
+    }
+  ],
+  "runtime_adoptions": 0,
+  "scope": "isolated Chrome SwiftShader, no physical-device/gameplay/FPS/CDN claims; candidates not installed",
+  "toolchain": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0",
+    "zopfli_library_sha256": "483923aa67eca6d68266bc4c4a81d0da3532a5ccee512511cc3c328548c6d510",
+    "chromium": "151.0.7922.34"
+  },
+  "provenance_record_sha256": {
+    "assets/CREDITS.md": "4973c748c733bc7f45d628cf893e1e0542a03b580dbcf24ff0c310a9406aeabb",
+    "docs/telif/TELIF.md": "30bf0d7ac2b27b84de6beb49287487f6de04a05a26ed9fe0beabc85b7ecb032b"
+  },
+  "prior_harness_check": {
+    "webgl1_mutating_uploaded_texture_view_gl_errors_each_side": 136,
+    "fresh_texture_per_view_gl_errors_each_side": 0
+  },
+  "production_decision": "rejected: negligible aggregate byte gain versus 34 modified asset files and web/APK churn"
+}

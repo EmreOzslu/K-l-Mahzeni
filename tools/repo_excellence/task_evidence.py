@@ -96,6 +96,8 @@ def inspect_card(repo,card,tip,test_report,registry):
     claim_ok=bool(claim and claim.get("base")==base and claim.get("branch")==branch and
                   all(any(inside(p,q) for q in claim.get("paths",[])) for p in card["write_paths"]))
     evidence_ok=isinstance(test_report,dict) and test_report.get("schema")==1 and test_report.get("commit")==head
+    if evidence_ok and "worktree_clean" in test_report:
+        evidence_ok=test_report["worktree_clean"] is True and test_report.get("commit_after")==head
     results=test_report.get("results",[]) if evidence_ok else []
     passed=set()
     failed=set()

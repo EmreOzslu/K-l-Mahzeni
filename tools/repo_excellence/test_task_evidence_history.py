@@ -41,6 +41,15 @@ class Tasks(unittest.TestCase):
         report["commit"]=self.base;self.assertFalse(t.inspect_card(self.repo,card,"dot/task",report,claims)["evidence_complete"])
         report["commit"]=head;claims["claims"]["JOB-1"]["paths"]=["src/missing"]
         self.assertFalse(t.inspect_card(self.repo,card,"dot/task",report,claims)["claim_snapshot_matches"])
+    def test_dirty_report_rejected_by_card(self):
+        c.git(self.repo,"checkout","-qb","dot/task")
+        (self.repo/"src"/"one.js").write_text("two");head=self.commit("Update scope")
+        card=self.card();report={"schema":1,"commit":head,"commit_after":head,"worktree_clean":False,
+                                 "results":[{"id":"R200-critical","status":"passed"}]}
+        claims={"version":1,"claims":{"JOB-1":{"base":self.base,"branch":"dot/task","paths":["src"]}}}
+        self.assertFalse(t.inspect_card(self.repo,card,"dot/task",report,claims)["evidence_complete"])
+        report["worktree_clean"]=True
+        self.assertTrue(t.inspect_card(self.repo,card,"dot/task",report,claims)["evidence_complete"])
     def test_outside_and_missing(self):
         c.git(self.repo,"checkout","-qb","dot/task")
         (self.repo/"out").write_text("outside");head=self.commit("Outside")
@@ -65,6 +74,12 @@ class History(unittest.TestCase):
     def test_same_report_twice_not_extra_observation(self):
         a=report({"R":"failed"});r=h.classify([a,a]);self.assertEqual(r["unique_runs"],1);self.assertEqual(r["tests"][0]["status"],"failure")
         with self.assertRaises(ValueError):h.classify([a,report({"R":"passed"})])
+    def test_dirty_and_moved_commit_not_exact(self):
+        a=report({"R":"passed"});a.update(worktree_clean=False,commit_after=a["commit"])
+        with self.assertRaises(ValueError):h.normalized(a)
+        a["worktree_clean"]=True;a["commit_after"]="b"*40
+        with self.assertRaises(ValueError):h.normalized(a)
+        a["commit_after"]=a["commit"];self.assertEqual(h.normalized(a)[0],a["commit"])
     def test_bad_totals_duplicate_and_mismatch(self):
         a=report({"R":"passed"});a["failed"]=1
         with self.assertRaises(ValueError):h.normalized(a)
