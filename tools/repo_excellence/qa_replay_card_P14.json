@@ -1,0 +1,11 @@
+{
+  "schema": "ashbelow-qa-replay-card-v1",
+  "scope": "synthetic-health1015",
+  "revision": "e560dc23ebebdbf431b2ee3ed44f5f577c2bcf89",
+  "build_sha256": "d46d63ac8684847c31569b9dbff827548f70c1a5f89d26012ec99042bcbc269a",
+  "runner_sha256": "d9aa807b4c63e105cec3d700ca98a4590dc1f2e356bf1dd55ec807df93ddf07c",
+  "mode": "mob",
+  "floor": 5,
+  "seed": 331682073,
+  "failure": "PAGE_ERROR_UPDATE_TELE"
+}

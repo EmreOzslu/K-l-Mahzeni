@@ -1,0 +1,1362 @@
+{
+  "baseCommit": "98876bd",
+  "baseSourceSHA256": "5f7a4ac32eec61e4fdddc62f5869c5462ca18f06c73e01136a16e957b4219ef2",
+  "candidateSourceSHA256": "5f4f6f8dee48b5433f3a6112fc039da90f4cfb290bfb45522f6e0f168d6c8634",
+  "cpu": {
+    "three": "147",
+    "parity": [
+      {
+        "mode": "plain",
+        "n": 1,
+        "seed": 1,
+        "bytes": 9248,
+        "uid": [
+          2388811721,
+          8
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 1,
+        "seed": 85401,
+        "bytes": 9248,
+        "uid": [
+          82141281,
+          8
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 1,
+        "seed": 4294967295,
+        "bytes": 9248,
+        "uid": [
+          3109052295,
+          8
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 12,
+        "seed": 1,
+        "bytes": 170528,
+        "uid": [
+          82416501,
+          52
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 12,
+        "seed": 85401,
+        "bytes": 170528,
+        "uid": [
+          724607117,
+          52
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 12,
+        "seed": 4294967295,
+        "bytes": 170528,
+        "uid": [
+          1286501075,
+          52
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 45,
+        "seed": 1,
+        "bytes": 639392,
+        "uid": [
+          3628208121,
+          184
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 45,
+        "seed": 85401,
+        "bytes": 639392,
+        "uid": [
+          2724942481,
+          184
+        ]
+      },
+      {
+        "mode": "plain",
+        "n": 45,
+        "seed": 4294967295,
+        "bytes": 639392,
+        "uid": [
+          458302007,
+          184
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 1,
+        "seed": 1,
+        "bytes": 9248,
+        "uid": [
+          2388811721,
+          8
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 1,
+        "seed": 85401,
+        "bytes": 9248,
+        "uid": [
+          82141281,
+          8
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 1,
+        "seed": 4294967295,
+        "bytes": 9248,
+        "uid": [
+          3109052295,
+          8
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 12,
+        "seed": 1,
+        "bytes": 170528,
+        "uid": [
+          82416501,
+          52
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 12,
+        "seed": 85401,
+        "bytes": 170528,
+        "uid": [
+          724607117,
+          52
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 12,
+        "seed": 4294967295,
+        "bytes": 170528,
+        "uid": [
+          1286501075,
+          52
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 45,
+        "seed": 1,
+        "bytes": 639392,
+        "uid": [
+          3628208121,
+          184
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 45,
+        "seed": 85401,
+        "bytes": 639392,
+        "uid": [
+          2724942481,
+          184
+        ]
+      },
+      {
+        "mode": "nonindexed",
+        "n": 45,
+        "seed": 4294967295,
+        "bytes": 639392,
+        "uid": [
+          458302007,
+          184
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 1,
+        "seed": 1,
+        "bytes": 9248,
+        "uid": [
+          2388811721,
+          8
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 1,
+        "seed": 85401,
+        "bytes": 9248,
+        "uid": [
+          82141281,
+          8
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 1,
+        "seed": 4294967295,
+        "bytes": 9248,
+        "uid": [
+          3109052295,
+          8
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 12,
+        "seed": 1,
+        "bytes": 170528,
+        "uid": [
+          82416501,
+          52
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 12,
+        "seed": 85401,
+        "bytes": 170528,
+        "uid": [
+          724607117,
+          52
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 12,
+        "seed": 4294967295,
+        "bytes": 170528,
+        "uid": [
+          1286501075,
+          52
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 45,
+        "seed": 1,
+        "bytes": 639392,
+        "uid": [
+          3628208121,
+          184
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 45,
+        "seed": 85401,
+        "bytes": 639392,
+        "uid": [
+          2724942481,
+          184
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 45,
+        "seed": 4294967295,
+        "bytes": 639392,
+        "uid": [
+          458302007,
+          184
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 1,
+        "seed": 1,
+        "bytes": 9248,
+        "uid": [
+          2388811721,
+          8
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 1,
+        "seed": 85401,
+        "bytes": 9248,
+        "uid": [
+          82141281,
+          8
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 1,
+        "seed": 4294967295,
+        "bytes": 9248,
+        "uid": [
+          3109052295,
+          8
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 12,
+        "seed": 1,
+        "bytes": 170528,
+        "uid": [
+          82416501,
+          52
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 12,
+        "seed": 85401,
+        "bytes": 170528,
+        "uid": [
+          724607117,
+          52
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 12,
+        "seed": 4294967295,
+        "bytes": 170528,
+        "uid": [
+          1286501075,
+          52
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 45,
+        "seed": 1,
+        "bytes": 639392,
+        "uid": [
+          3628208121,
+          184
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 45,
+        "seed": 85401,
+        "bytes": 639392,
+        "uid": [
+          2724942481,
+          184
+        ]
+      },
+      {
+        "mode": "interleaved",
+        "n": 45,
+        "seed": 4294967295,
+        "bytes": 639392,
+        "uid": [
+          458302007,
+          184
+        ]
+      },
+      {
+        "mode": "fallback",
+        "n": 1,
+        "seed": 1,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 1,
+        "seed": 85401,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 1,
+        "seed": 4294967295,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 12,
+        "seed": 1,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 12,
+        "seed": 85401,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 12,
+        "seed": 4294967295,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 45,
+        "seed": 1,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 45,
+        "seed": 85401,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "fallback",
+        "n": 45,
+        "seed": 4294967295,
+        "bytes": 0,
+        "legacyError": "RangeError"
+      },
+      {
+        "mode": "mixed",
+        "n": 1,
+        "seed": 1,
+        "bytes": 9248,
+        "uid": [
+          2388811721,
+          8
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 1,
+        "seed": 85401,
+        "bytes": 9248,
+        "uid": [
+          82141281,
+          8
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 1,
+        "seed": 4294967295,
+        "bytes": 9248,
+        "uid": [
+          3109052295,
+          8
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 12,
+        "seed": 1,
+        "bytes": 170528,
+        "uid": [
+          82416501,
+          52
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 12,
+        "seed": 85401,
+        "bytes": 170528,
+        "uid": [
+          724607117,
+          52
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 12,
+        "seed": 4294967295,
+        "bytes": 170528,
+        "uid": [
+          1286501075,
+          52
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 45,
+        "seed": 1,
+        "bytes": 639392,
+        "uid": [
+          3628208121,
+          184
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 45,
+        "seed": 85401,
+        "bytes": 639392,
+        "uid": [
+          2724942481,
+          184
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 45,
+        "seed": 4294967295,
+        "bytes": 639392,
+        "uid": [
+          458302007,
+          184
+        ]
+      }
+    ],
+    "bench": [
+      {
+        "mode": "plain",
+        "n": 70,
+        "a": 157.806646,
+        "b": 78.59768500000018,
+        "delta": -50.193678788407816,
+        "wins": 7,
+        "rows": [
+          [
+            {
+              "w": 0,
+              "ms": 246.850049,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 259.421159,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 93.88958500000012,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 54.050477,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 201.51012800000012,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 210.4025419999998,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 155.26402400000006,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 129.90322100000003,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 82.2249670000001,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 53.00425200000018,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 129.09156900000016,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 132.757435,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 944.757662,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 158.90849499999968,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 65.31003800000008,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 78.59768500000018,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 114.29465199999959,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 131.19119499999942,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 156.97611700000016,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 157.806646,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 112.13985800000046,
+              "hash": "ee9e34dcc2e32f39ab33162b256d9638451a3e1aa9ec4da220cbaf9f38c4b048",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mode": "normalized",
+        "n": 70,
+        "a": 115.16636299999936,
+        "b": 86.93293300000005,
+        "delta": -24.515343946391255,
+        "wins": 6,
+        "rows": [
+          [
+            {
+              "w": 0,
+              "ms": 115.16636299999936,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 112.55963299999985,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 82.59786499999973,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 79.30357100000037,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 774.5999750000001,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 107.33918699999958,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 107.5038110000005,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 117.52423099999942,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 86.93293300000005,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 96.75336800000059,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 120.64441100000022,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 117.54826700000012,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 106.07737500000076,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 117.8040260000007,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 80.15894000000026,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 92.01875000000018,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 114.06333499999982,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 110.02284400000008,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 114.98507400000017,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 127.5208479999992,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 804.2484450000011,
+              "hash": "219141ef7ef8508c0f28970442f4aea77fd652a52faa924e1d9b11a55907af29",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mode": "mixed",
+        "n": 70,
+        "a": 111.37450600000011,
+        "b": 63.34833400000025,
+        "delta": -43.121333350739896,
+        "wins": 7,
+        "rows": [
+          [
+            {
+              "w": 0,
+              "ms": 137.3429610000003,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 112.57040899999993,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 58.722726999998486,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 63.34833400000025,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 105.37333299999955,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 115.56990399999995,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 106.19467799999984,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 103.97202300000026,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 62.50116700000035,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 62.664010999998936,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 111.37450600000011,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 101.2485259999994,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 104.47323999999935,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 99.05868299999929,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 66.60169599999972,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "ms": 82.79343500000141,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 673.785084000001,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 115.26424399999996,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "ms": 115.50354100000004,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 0,
+              "ms": 104.64737199999945,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            },
+            {
+              "w": 1,
+              "ms": 78.31532499999958,
+              "hash": "39dbdfa15cb32cefe312316d3994c4331bcd701791f740c7f8fcceccedd5ea12",
+              "uid": [
+                1169764433,
+                10360
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "web": {
+    "equal": true,
+    "pixel_bytes": 589824,
+    "visible_frames": 12,
+    "rows": [
+      {
+        "frames": [
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "b67da3a51548ae2004779349a24f24612af3907f9ef832c6ea75af0ea4991c7e",
+            "visible_rgb": 1869
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "829398c84caf371fc05f47cff92f1ec4bcc68742fb533416028cf03b94b24e1f",
+            "visible_rgb": 1875
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "b9c1f8459499e9f7e207766d1228b78d1dd6a8379e3c72747c42336914073986",
+            "visible_rgb": 1881
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "69c9c30adfb4ee603d305de6dfa34a8b6bf1b581fbb84aa89b7855babb265511",
+            "visible_rgb": 1905
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "39813dde79748e43259d439efd838be018a7ac7626d37c7cbd258fb9a6f95640",
+            "visible_rgb": 1893
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "8f33193d274626147cb4b75ec1a7ee39db3e3690956c59431da569721b66e195",
+            "visible_rgb": 1884
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "c8585d0b74527e7b5456ff05c6f36e4488baa1f213a46153b8637b8787fddacb",
+            "visible_rgb": 1881
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "d14187671e25b3a65ccadd0148b76a91c6fc95b2e0ce769a599d8cc247cebf3f",
+            "visible_rgb": 1908
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "a5d14b8aa20e978e66c24d31462e7c328cdcbfbcd61991cda8b1caaa37a2f176",
+            "visible_rgb": 1938
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "3db949033d0502696976bcd2d41405dfe005f3f684366b2e6d37320ec7e3bc19",
+            "visible_rgb": 1896
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "dfca590c4593c78f8c285b949bd6234a1cb733c5ce7a1928b7f67476f2079b66",
+            "visible_rgb": 1875
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "4c5c57e533fa30e648ee684329466e0f743e2b4f0a8cb6ed0b90737a84f906ae",
+            "visible_rgb": 1884
+          }
+        ],
+        "memory": {
+          "geometries": 1,
+          "textures": 1
+        },
+        "programs": 1,
+        "errors": [],
+        "console": []
+      },
+      {
+        "frames": [
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "b67da3a51548ae2004779349a24f24612af3907f9ef832c6ea75af0ea4991c7e",
+            "visible_rgb": 1869
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "829398c84caf371fc05f47cff92f1ec4bcc68742fb533416028cf03b94b24e1f",
+            "visible_rgb": 1875
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "b9c1f8459499e9f7e207766d1228b78d1dd6a8379e3c72747c42336914073986",
+            "visible_rgb": 1881
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "69c9c30adfb4ee603d305de6dfa34a8b6bf1b581fbb84aa89b7855babb265511",
+            "visible_rgb": 1905
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "39813dde79748e43259d439efd838be018a7ac7626d37c7cbd258fb9a6f95640",
+            "visible_rgb": 1893
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "8f33193d274626147cb4b75ec1a7ee39db3e3690956c59431da569721b66e195",
+            "visible_rgb": 1884
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "c8585d0b74527e7b5456ff05c6f36e4488baa1f213a46153b8637b8787fddacb",
+            "visible_rgb": 1881
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "d14187671e25b3a65ccadd0148b76a91c6fc95b2e0ce769a599d8cc247cebf3f",
+            "visible_rgb": 1908
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "a5d14b8aa20e978e66c24d31462e7c328cdcbfbcd61991cda8b1caaa37a2f176",
+            "visible_rgb": 1938
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "3db949033d0502696976bcd2d41405dfe005f3f684366b2e6d37320ec7e3bc19",
+            "visible_rgb": 1896
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "dfca590c4593c78f8c285b949bd6234a1cb733c5ce7a1928b7f67476f2079b66",
+            "visible_rgb": 1875
+          },
+          {
+            "draw": 1,
+            "triangles": 928,
+            "error": 0,
+            "hash": "4c5c57e533fa30e648ee684329466e0f743e2b4f0a8cb6ed0b90737a84f906ae",
+            "visible_rgb": 1884
+          }
+        ],
+        "memory": {
+          "geometries": 1,
+          "textures": 1
+        },
+        "programs": 1,
+        "errors": [],
+        "console": []
+      }
+    ]
+  },
+  "scope": "isolated r147 outline geometry construction, not full gameplay or physical FPS"
+}

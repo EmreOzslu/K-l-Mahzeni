@@ -1,0 +1,194 @@
+{
+  "scope": "Chromium isolated DOM, real timers, dispatched synthetic PointerEvent/blur; not game/physical touch",
+  "browser": "151.0.7922.34",
+  "baseline": {
+    "sourceSha256": "ff982c581e30ea2ae7e4d68336351554883a85b222f5c234f60eb2d098f03240",
+    "mouse_a": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "a",
+      "a": "",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "mouse_b": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "b",
+      "a": "First",
+      "b": "",
+      "cards": 1,
+      "clicked": 0
+    },
+    "mouse_closed": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "touch_open": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "a",
+      "a": "",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "touch_closed": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "movement_cancel": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "second_open": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "b",
+      "a": "First",
+      "b": "",
+      "cards": 1,
+      "clicked": 0
+    },
+    "stale_at_a_deadline": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "second_own_release": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "blur_pending": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "a",
+      "a": "",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "pageErrors": []
+  },
+  "candidate": {
+    "sourceSha256": "9fed77cee65f37ca5811674ce288deb565b7e9a73d7103177f23107df582d4e4",
+    "mouse_a": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "a",
+      "a": "",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "mouse_b": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "b",
+      "a": "First",
+      "b": "",
+      "cards": 1,
+      "clicked": 0
+    },
+    "mouse_closed": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "touch_open": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "a",
+      "a": "",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "touch_closed": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "movement_cancel": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "second_open": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "b",
+      "a": "First",
+      "b": "",
+      "cards": 1,
+      "clicked": 0
+    },
+    "stale_at_a_deadline": {
+      "visible": true,
+      "domVisible": true,
+      "owner": "b",
+      "a": "First",
+      "b": "",
+      "cards": 1,
+      "clicked": 0
+    },
+    "second_own_release": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "blur_pending": {
+      "visible": false,
+      "domVisible": false,
+      "owner": null,
+      "a": "First",
+      "b": "Second",
+      "cards": 1,
+      "clicked": 0
+    },
+    "pageErrors": []
+  },
+  "exactNormalStatePairs": 8,
+  "scopedFixes": 2
+}

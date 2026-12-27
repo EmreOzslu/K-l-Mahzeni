@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "default_max_days": 7,
+  "recommended_qa_days": 3,
+  "exceptions": [
+    {
+      "workflow": ".github/workflows/ash-integration.yml",
+      "job": "studio-bundle",
+      "artifact_name": "AshHub-${{ github.sha }}",
+      "paths": ["docs/ash-studio/AshHub-Tek-Dosya.html", "docs/ash-studio/registry.json"],
+      "max_days": 30,
+      "reason": "Public standalone AshHub download bundle; distinct from ephemeral QA evidence."
+    }
+  ],
+  "release_assets_out_of_scope": true,
+  "delete_artifacts": false
+}

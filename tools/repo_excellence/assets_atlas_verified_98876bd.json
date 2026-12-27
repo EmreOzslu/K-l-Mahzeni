@@ -1,0 +1,1173 @@
+{
+  "commit": "98876bdc8036746af604d3c802d47aef66e0de7f",
+  "metadata_issues": [
+    {
+      "path": "assets/equip547/painterly-400-00.png",
+      "declared": 564198,
+      "actual": 547444
+    },
+    {
+      "path": "assets/equip547/painterly-400-01.png",
+      "declared": 485803,
+      "actual": 471433
+    },
+    {
+      "path": "assets/equip547/painterly-400-02.png",
+      "declared": 317326,
+      "actual": 305558
+    },
+    {
+      "path": "assets/equip547/painterly-400-03.png",
+      "declared": 457271,
+      "actual": 444157
+    }
+  ],
+  "images": {
+    "assets/equip547/gear-model-00.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 410343,
+      "mode": "RGBA",
+      "sha256": "2acc4f641e2f2a09c82c2645ab63f49372ff563b07da9dd3076d968139456c66",
+      "icc": null
+    },
+    "assets/equip547/gear-model-01.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 398358,
+      "mode": "RGBA",
+      "sha256": "a34151cff1bd19dc3ce8d0ac46615fff8dcddac7754aae05f6db86419ec32077",
+      "icc": null
+    },
+    "assets/equip547/gear-model-02.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 272140,
+      "mode": "RGBA",
+      "sha256": "d278819788dd2e7a95989e4f06ed3e037f1975bcd10b037f96e389b8cdeaa165",
+      "icc": null
+    },
+    "assets/equip547/legacy-00.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 357354,
+      "mode": "RGBA",
+      "sha256": "96ec806482efc41da19af6b0df130e75633ae3b09f3c02d2e3ec78981e28e065",
+      "icc": null
+    },
+    "assets/equip547/legacy-01.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 399125,
+      "mode": "RGBA",
+      "sha256": "97a21cd05ecb148d3460dafd5728f652a66b9ec77f587c0d2122ff2bda15e00c",
+      "icc": null
+    },
+    "assets/equip547/legacy-02.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 423402,
+      "mode": "RGBA",
+      "sha256": "2cd2ea38ebe645382861884a14db05d80cb79ae543c6a45bc51d0ab9c61973f7",
+      "icc": null
+    },
+    "assets/equip547/gear-detail-00.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 284910,
+      "mode": "RGBA",
+      "sha256": "15673ff87e8fbe08f19a2bfef02ecdbab9582fb0fc38c333645925e22ce3fc07",
+      "icc": null
+    },
+    "assets/equip547/category-00.png": {
+      "width": 480,
+      "height": 480,
+      "bytes": 343096,
+      "mode": "RGBA",
+      "sha256": "280d7e58712aa8dc6ef51c0e085319c26ac5b7ca0e9af95aacab14c5186b6035",
+      "icc": null
+    },
+    "assets/equip547/category-01.png": {
+      "width": 480,
+      "height": 480,
+      "bytes": 37716,
+      "mode": "RGBA",
+      "sha256": "5baed10e79a1c32d2d41c90facb9dff80a4ebfbbb86a6ac6af894f2f8a5eee6a",
+      "icc": null
+    },
+    "assets/equip547/painterly-400-00.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 547444,
+      "mode": "RGBA",
+      "sha256": "298c9ae79fcf8c386d18217dbb375f4f8f6fb529e15e1a8c149939a8b0219d01",
+      "icc": null
+    },
+    "assets/equip547/painterly-400-01.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 471433,
+      "mode": "RGBA",
+      "sha256": "5518b8a30a3af63874288aed81d1ea242862a00a4a4bb2ce42abe976d5d7362e",
+      "icc": null
+    },
+    "assets/equip547/painterly-400-02.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 305558,
+      "mode": "RGBA",
+      "sha256": "35a95f98d435dee42e743ff0663d485d93120f69c6c09d5bc94646ec33034028",
+      "icc": null
+    },
+    "assets/equip547/painterly-400-03.png": {
+      "width": 640,
+      "height": 640,
+      "bytes": 444157,
+      "mode": "RGBA",
+      "sha256": "c7d2d4eca73778556cddc6a560c4f3f36965a7401beb1d1c70f8a2b1691c4d24",
+      "icc": null
+    },
+    "assets/equip547/painted-equip-00.png": {
+      "width": 640,
+      "height": 384,
+      "bytes": 364457,
+      "mode": "RGBA",
+      "sha256": "59f266e2a7517f69c18ed95e457a67b3ce93bb1420b410d5c2709739d96939f3",
+      "icc": null
+    },
+    "assets/equip547/painted-weapons-01.png": {
+      "width": 640,
+      "height": 256,
+      "bytes": 144499,
+      "mode": "RGBA",
+      "sha256": "6cb440ced4678038a9b3da7f3d17e1d4b8115e218fee61bcf0112923012b3609",
+      "icc": null
+    },
+    "assets/ic12/w.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 72884,
+      "mode": "RGBA",
+      "sha256": "1410395d7012d812e7286c9dd3d8ab15dd1f7f04ade4d98ba894230174bacefd",
+      "icc": null
+    },
+    "assets/ic12/a.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 101030,
+      "mode": "RGBA",
+      "sha256": "2046500e36e96e3661583c84a082eabde120b3705f7650038b63567f88efb17e",
+      "icc": null
+    },
+    "assets/ic12/cur.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 80392,
+      "mode": "RGBA",
+      "sha256": "1a08ae674d6f9d91e64958ff8a0dc150a880532894e8ca81c1f37012927df571",
+      "icc": null
+    },
+    "assets/ic12/u1.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 96016,
+      "mode": "RGBA",
+      "sha256": "d2c34784a143c3bce50120fe3828a094e5ea31a7912f7492ce5357fe0542f404",
+      "icc": null
+    },
+    "assets/ic12/sk1.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 58248,
+      "mode": "RGB",
+      "sha256": "4cacdcf627162e1ae73c2f38614a313b45a7d7156aeb7741d200f24f0699a1fe",
+      "icc": null
+    },
+    "assets/ic12/sp.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 63686,
+      "mode": "RGB",
+      "sha256": "1aefc9aacd44ecda0e1945e085d38a58db69075b4fddc5fee909a4938d22d1e1",
+      "icc": null
+    },
+    "assets/ic12/misc.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 90206,
+      "mode": "RGBA",
+      "sha256": "2f3d3211a1c45d78b262863c43042a84928b3b3f5f34abd811bc318ecb61e9c8",
+      "icc": null
+    },
+    "assets/ic12/wp2.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 95638,
+      "mode": "RGBA",
+      "sha256": "d43a5fc09ecf63418ae862775f801ce40842f79dfdf410037194ef865627f2ac",
+      "icc": null
+    },
+    "assets/ic12/skm.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 97302,
+      "mode": "RGB",
+      "sha256": "8a8e286f27943769aa9dff1a09a55911de330943706d0c5eb6c3d3363c2f590f",
+      "icc": null
+    },
+    "assets/ic12/skd.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 116062,
+      "mode": "RGB",
+      "sha256": "78d3a83d38972158910e2511f16e7005afd8cc5375e8716b5402a58573809fc8",
+      "icc": null
+    },
+    "assets/ic12/gem.webp": {
+      "width": 768,
+      "height": 640,
+      "bytes": 156924,
+      "mode": "RGBA",
+      "sha256": "bea730ddfdeec92519a9b7bd4165036de17149ab2e762b89965cd116f87c4d0c",
+      "icc": null
+    },
+    "assets/ic12/acc.webp": {
+      "width": 768,
+      "height": 640,
+      "bytes": 167362,
+      "mode": "RGBA",
+      "sha256": "1e3179516c97ff714355dcf381867b8eeb8e215f6ec3c48f41d0777f220a4022",
+      "icc": null
+    },
+    "assets/ic12/ban.webp": {
+      "width": 640,
+      "height": 512,
+      "bytes": 112378,
+      "mode": "RGBA",
+      "sha256": "62de30e8d7edc3f5f5aedc2e15716fbfd94618c1e5152dcd70f265f2166083e0",
+      "icc": null
+    },
+    "assets/ic12/en.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 110204,
+      "mode": "RGB",
+      "sha256": "3a9c05b211bc585a52a72ee2e816dd38886be96242bbc2197f52783beaf3b7e8",
+      "icc": null
+    },
+    "assets/ic12/st.webp": {
+      "width": 512,
+      "height": 384,
+      "bytes": 93142,
+      "mode": "RGBA",
+      "sha256": "19901645915cae11147250506ad03fba41fdee509559005b750c05198097e6ab",
+      "icc": null
+    },
+    "assets/ic12/cls.webp": {
+      "width": 512,
+      "height": 256,
+      "bytes": 58390,
+      "mode": "RGBA",
+      "sha256": "8730dc7e6b9802722888058a5ac9e10a0149b4bacfde763b8fb0810eaaea7199",
+      "icc": null
+    },
+    "assets/ic12/poi.webp": {
+      "width": 512,
+      "height": 384,
+      "bytes": 96680,
+      "mode": "RGBA",
+      "sha256": "f43fbd97dea6fb36965ee9ae3e553bac4272c974b5e192944c3d429448d31a49",
+      "icc": null
+    },
+    "assets/ic12/set.webp": {
+      "width": 512,
+      "height": 384,
+      "bytes": 70710,
+      "mode": "RGBA",
+      "sha256": "8dfb7aee7aba9c48940bdad99bb48cb4ccda57e97b00bf6eb5a50de63d5ba1ad",
+      "icc": null
+    },
+    "assets/ic12/pas.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 184010,
+      "mode": "RGBA",
+      "sha256": "3bab79684a202aa76b7861422b7de563b41002968b1055882c1713bdfc424d87",
+      "icc": null
+    },
+    "assets/ic12/u2.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 138234,
+      "mode": "RGBA",
+      "sha256": "e8294e83353f4b12e9fdc344238a7cbe55ed5e3a31cd51073517748cffb030d2",
+      "icc": null
+    },
+    "assets/ic12/craft.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 137232,
+      "mode": "RGBA",
+      "sha256": "42da86f40f0e17b9e9fb59407d50b54454907c8b27b709aad441f410c45923a6",
+      "icc": null
+    },
+    "assets/baski1090/eq-gear-model-00.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 185708,
+      "mode": "RGBA",
+      "sha256": "341c1a7a1e3881c71cd661a39f13dfd959325bf90df55f554b7b11c50d505346",
+      "icc": null
+    },
+    "assets/baski1090/eq-gear-model-01.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 202410,
+      "mode": "RGBA",
+      "sha256": "73cc133227ef7e41b5dc7708fdd0ae4b64499e00bbc6361a54c0d79aff8c2b41",
+      "icc": null
+    },
+    "assets/baski1090/eq-gear-model-02.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 137162,
+      "mode": "RGBA",
+      "sha256": "a33c6a0802744ee191eed6560943cdcf674875ad8e4ddf40c3bf3561dbcbcb27",
+      "icc": null
+    },
+    "assets/baski1090/eq-legacy-00.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 178218,
+      "mode": "RGBA",
+      "sha256": "3a3c79e74d783cb2bbb2a2f7fb71731f1346a572a5af8407d1bf3ee13756b865",
+      "icc": null
+    },
+    "assets/baski1090/eq-legacy-01.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 218262,
+      "mode": "RGBA",
+      "sha256": "54a64e1d846d0d9437f2fb5d8554a41f43102aa2c7e49cd3ed4e5db278af0a0c",
+      "icc": null
+    },
+    "assets/baski1090/eq-legacy-02.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 235036,
+      "mode": "RGBA",
+      "sha256": "617266d588248154a977e851666c7ce7ed45983a0b5aed5092e25d18a105b4f9",
+      "icc": null
+    },
+    "assets/baski1090/eq-gear-detail-00.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 108556,
+      "mode": "RGBA",
+      "sha256": "e56799a47fd95c250d74b58d07df7211d62c4b5a36e7a3fbe4ee31c88a24dd78",
+      "icc": null
+    },
+    "assets/baski1090/eq-category-00.webp": {
+      "width": 480,
+      "height": 480,
+      "bytes": 165590,
+      "mode": "RGBA",
+      "sha256": "a8001aa88f585baa0c7ada3e01ba221597f673156e9f20084adff2f277cc90f4",
+      "icc": null
+    },
+    "assets/baski1090/eq-category-01.webp": {
+      "width": 480,
+      "height": 480,
+      "bytes": 18722,
+      "mode": "RGBA",
+      "sha256": "b6733a83e38fa223b3b49ec795b0812ebba96343ad876942af740142ba2b7a57",
+      "icc": null
+    },
+    "assets/baski1090/eq-painterly-400-00.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 231102,
+      "mode": "RGBA",
+      "sha256": "dfa0dbc75f0e0e02b65b62f0af9da7d8dabdd070ae0bc19b64c2c9fa2c0e93d0",
+      "icc": null
+    },
+    "assets/baski1090/eq-painterly-400-01.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 214722,
+      "mode": "RGBA",
+      "sha256": "e79b4fdcdc6c24cb50d11a2ff3757fe3eb0561756df98db4157b465b9699869a",
+      "icc": null
+    },
+    "assets/baski1090/eq-painterly-400-02.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 173300,
+      "mode": "RGBA",
+      "sha256": "b99a0d9a698d1c548e709bf61c5c8efd778fdcce852aa05cdcc5624adffc3ccb",
+      "icc": null
+    },
+    "assets/baski1090/eq-painterly-400-03.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 198734,
+      "mode": "RGBA",
+      "sha256": "805318749424d4a0b2582f9a6e025ac568a81cfdddb4a4ee55b6ae099892a082",
+      "icc": null
+    },
+    "assets/baski1090/eq-painted-equip-00.webp": {
+      "width": 640,
+      "height": 384,
+      "bytes": 139756,
+      "mode": "RGBA",
+      "sha256": "87b2d20113c31a774d2baaac9b5ab618803d2d18cc110e980c4746af2f018b84",
+      "icc": null
+    },
+    "assets/baski1090/eq-painted-weapons-01.webp": {
+      "width": 640,
+      "height": 256,
+      "bytes": 68588,
+      "mode": "RGBA",
+      "sha256": "373de4fde46d9d523c45349e5a3e4878e8c75b3faa4cdbed8cdaedd291f5fb12",
+      "icc": null
+    },
+    "assets/baski1090/ic12-w.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 86796,
+      "mode": "RGBA",
+      "sha256": "7cc9310bc405172792609af4b0098892c27b71ada615f9be363e19b1592d936a",
+      "icc": null
+    },
+    "assets/baski1090/ic12-a.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 178040,
+      "mode": "RGBA",
+      "sha256": "6bf08c1ee4aa6f709a01a6984dc3bafbfa5e712ad8599c7bd5957ca73c086d42",
+      "icc": null
+    },
+    "assets/baski1090/ic12-cur.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 120696,
+      "mode": "RGBA",
+      "sha256": "8b8749adbc07d4aa8270b6a2cc32c553aef9b57c40b29584935bac6e880b53fa",
+      "icc": null
+    },
+    "assets/baski1090/ic12-u1.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 142904,
+      "mode": "RGBA",
+      "sha256": "78b4478973d3c692230a0a93b03a9eaedf6b60a938893cd116e46ad7ec7d6593",
+      "icc": null
+    },
+    "assets/baski1090/ic12-sk1.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 91782,
+      "mode": "RGB",
+      "sha256": "949e7d15198af70fe6c14af53b64c9e928e0c5cfd2651f6f2356aa12df6634e8",
+      "icc": null
+    },
+    "assets/baski1090/ic12-sp.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 103472,
+      "mode": "RGB",
+      "sha256": "829ed436d0963be2d9e4e4e3988044e89207b23ee417191232d39504fa6dbf24",
+      "icc": null
+    },
+    "assets/baski1090/ic12-misc.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 142326,
+      "mode": "RGBA",
+      "sha256": "be2f99a6f6ae8db4c3299c195df1c831c2f5026cba1cc9d0795648005cb91cff",
+      "icc": null
+    },
+    "assets/baski1090/ic12-wp2.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 156958,
+      "mode": "RGBA",
+      "sha256": "1f2ef88af1b19232f912550922912f131f4298a3b516fc560df9a78c84da7521",
+      "icc": null
+    },
+    "assets/baski1090/ic12-skm.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 164980,
+      "mode": "RGB",
+      "sha256": "600a6a038d5d557f90c9465c4808d0b4883e1c36f04f395cfa01bc9a8dfa1157",
+      "icc": null
+    },
+    "assets/baski1090/ic12-skd.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 162798,
+      "mode": "RGB",
+      "sha256": "b95e2859cca3b93df9d41c0c9de3907f9210f36706f9469ee481fc1193de961c",
+      "icc": null
+    },
+    "assets/baski1090/ic12-gem.webp": {
+      "width": 768,
+      "height": 640,
+      "bytes": 243066,
+      "mode": "RGBA",
+      "sha256": "2d86474ac60fed57caff0eb8349fb6c0618075a3b2747f98004ed65721cbad60",
+      "icc": null
+    },
+    "assets/baski1090/ic12-acc.webp": {
+      "width": 768,
+      "height": 640,
+      "bytes": 217330,
+      "mode": "RGBA",
+      "sha256": "80b7d946bf40009be757d9b41be37908ba4d67a695a9d052b45f4ff95219e284",
+      "icc": null
+    },
+    "assets/baski1090/ic12-ban.webp": {
+      "width": 640,
+      "height": 512,
+      "bytes": 195998,
+      "mode": "RGBA",
+      "sha256": "46a11ab93c6106f8b35fd45189b9e6d1b8c81a59e6d3def3634c2f2d9dffb89f",
+      "icc": null
+    },
+    "assets/baski1090/ic12-st.webp": {
+      "width": 512,
+      "height": 384,
+      "bytes": 144656,
+      "mode": "RGBA",
+      "sha256": "df9c33ea4fe199bc403b6ef11cf5ffbad550e2fb5dd090b350f3c0bc1a258626",
+      "icc": null
+    },
+    "assets/baski1090/ic12-cls.webp": {
+      "width": 512,
+      "height": 256,
+      "bytes": 92948,
+      "mode": "RGBA",
+      "sha256": "acfbeaeba9a03e378fce376c81b029430875c858afde75f8b5cd947b08602af5",
+      "icc": null
+    },
+    "assets/baski1090/ic12-poi.webp": {
+      "width": 512,
+      "height": 384,
+      "bytes": 164570,
+      "mode": "RGBA",
+      "sha256": "77013611232b172587f561a8ee855f80037720beb55e11e656c8a6358d50abfb",
+      "icc": null
+    },
+    "assets/baski1090/ic12-set.webp": {
+      "width": 512,
+      "height": 384,
+      "bytes": 119224,
+      "mode": "RGBA",
+      "sha256": "06582ca5e698d0af9175b5dab2bf2be2a93c944a103cd48ff6bc39c1032b63ff",
+      "icc": null
+    },
+    "assets/baski1090/ic12-pas.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 280636,
+      "mode": "RGBA",
+      "sha256": "ae8a12e3bb252508b0ddc2d6f2e80474a2dd1d2c2e22251230a05e0b0f5e841a",
+      "icc": null
+    },
+    "assets/baski1090/ic12-u2.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 219034,
+      "mode": "RGBA",
+      "sha256": "8facf555005f95681a008de45e65a4963933b7a9963984dd79fe8f1cd10ef43f",
+      "icc": null
+    },
+    "assets/baski1090/ic12-craft.webp": {
+      "width": 640,
+      "height": 640,
+      "bytes": 220864,
+      "mode": "RGBA",
+      "sha256": "f6aa65066bd773d8bd3c2ed7215c2d7b51d2651a955c418c4e9258ecb0dcea44",
+      "icc": null
+    }
+  },
+  "groups": {
+    "548": {
+      "cells": 560,
+      "distinct_cells": 560,
+      "pages": 6
+    },
+    "550": {
+      "cells": 44,
+      "distinct_cells": 44,
+      "pages": 1
+    },
+    "552": {
+      "cells": 134,
+      "distinct_cells": 134,
+      "pages": 3
+    },
+    "556": {
+      "cells": 400,
+      "distinct_cells": 400,
+      "pages": 4
+    },
+    "554": {
+      "cells": 97,
+      "distinct_cells": 97,
+      "pages": 2
+    },
+    "ic12:w": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:a": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:cur": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:u1": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:sk1": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:sp": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:misc": {
+      "cells": 16,
+      "distinct_cells": 16,
+      "pages": 1
+    },
+    "ic12:wp2": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    },
+    "ic12:skm": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    },
+    "ic12:skd": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    },
+    "ic12:gem": {
+      "cells": 30,
+      "distinct_cells": 30,
+      "pages": 1
+    },
+    "ic12:acc": {
+      "cells": 30,
+      "distinct_cells": 30,
+      "pages": 1
+    },
+    "ic12:ban": {
+      "cells": 20,
+      "distinct_cells": 20,
+      "pages": 1
+    },
+    "ic12:en": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    },
+    "ic12:st": {
+      "cells": 12,
+      "distinct_cells": 12,
+      "pages": 1
+    },
+    "ic12:cls": {
+      "cells": 8,
+      "distinct_cells": 8,
+      "pages": 1
+    },
+    "ic12:poi": {
+      "cells": 12,
+      "distinct_cells": 12,
+      "pages": 1
+    },
+    "ic12:set": {
+      "cells": 12,
+      "distinct_cells": 12,
+      "pages": 1
+    },
+    "ic12:pas": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    },
+    "ic12:u2": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    },
+    "ic12:craft": {
+      "cells": 25,
+      "distinct_cells": 25,
+      "pages": 1
+    }
+  },
+  "variant_pairs": [
+    [
+      "assets/equip547/gear-model-00.png",
+      "assets/baski1090/eq-gear-model-00.webp"
+    ],
+    [
+      "assets/equip547/gear-model-01.png",
+      "assets/baski1090/eq-gear-model-01.webp"
+    ],
+    [
+      "assets/equip547/gear-model-02.png",
+      "assets/baski1090/eq-gear-model-02.webp"
+    ],
+    [
+      "assets/equip547/legacy-00.png",
+      "assets/baski1090/eq-legacy-00.webp"
+    ],
+    [
+      "assets/equip547/legacy-01.png",
+      "assets/baski1090/eq-legacy-01.webp"
+    ],
+    [
+      "assets/equip547/legacy-02.png",
+      "assets/baski1090/eq-legacy-02.webp"
+    ],
+    [
+      "assets/equip547/gear-detail-00.png",
+      "assets/baski1090/eq-gear-detail-00.webp"
+    ],
+    [
+      "assets/equip547/category-00.png",
+      "assets/baski1090/eq-category-00.webp"
+    ],
+    [
+      "assets/equip547/category-01.png",
+      "assets/baski1090/eq-category-01.webp"
+    ],
+    [
+      "assets/equip547/painterly-400-00.png",
+      "assets/baski1090/eq-painterly-400-00.webp"
+    ],
+    [
+      "assets/equip547/painterly-400-01.png",
+      "assets/baski1090/eq-painterly-400-01.webp"
+    ],
+    [
+      "assets/equip547/painterly-400-02.png",
+      "assets/baski1090/eq-painterly-400-02.webp"
+    ],
+    [
+      "assets/equip547/painterly-400-03.png",
+      "assets/baski1090/eq-painterly-400-03.webp"
+    ],
+    [
+      "assets/equip547/painted-equip-00.png",
+      "assets/baski1090/eq-painted-equip-00.webp"
+    ],
+    [
+      "assets/equip547/painted-weapons-01.png",
+      "assets/baski1090/eq-painted-weapons-01.webp"
+    ],
+    [
+      "assets/ic12/w.webp",
+      "assets/baski1090/ic12-w.webp"
+    ],
+    [
+      "assets/ic12/a.webp",
+      "assets/baski1090/ic12-a.webp"
+    ],
+    [
+      "assets/ic12/cur.webp",
+      "assets/baski1090/ic12-cur.webp"
+    ],
+    [
+      "assets/ic12/u1.webp",
+      "assets/baski1090/ic12-u1.webp"
+    ],
+    [
+      "assets/ic12/sk1.webp",
+      "assets/baski1090/ic12-sk1.webp"
+    ],
+    [
+      "assets/ic12/sp.webp",
+      "assets/baski1090/ic12-sp.webp"
+    ],
+    [
+      "assets/ic12/misc.webp",
+      "assets/baski1090/ic12-misc.webp"
+    ],
+    [
+      "assets/ic12/wp2.webp",
+      "assets/baski1090/ic12-wp2.webp"
+    ],
+    [
+      "assets/ic12/skm.webp",
+      "assets/baski1090/ic12-skm.webp"
+    ],
+    [
+      "assets/ic12/skd.webp",
+      "assets/baski1090/ic12-skd.webp"
+    ],
+    [
+      "assets/ic12/gem.webp",
+      "assets/baski1090/ic12-gem.webp"
+    ],
+    [
+      "assets/ic12/acc.webp",
+      "assets/baski1090/ic12-acc.webp"
+    ],
+    [
+      "assets/ic12/ban.webp",
+      "assets/baski1090/ic12-ban.webp"
+    ],
+    [
+      "assets/ic12/st.webp",
+      "assets/baski1090/ic12-st.webp"
+    ],
+    [
+      "assets/ic12/cls.webp",
+      "assets/baski1090/ic12-cls.webp"
+    ],
+    [
+      "assets/ic12/poi.webp",
+      "assets/baski1090/ic12-poi.webp"
+    ],
+    [
+      "assets/ic12/set.webp",
+      "assets/baski1090/ic12-set.webp"
+    ],
+    [
+      "assets/ic12/pas.webp",
+      "assets/baski1090/ic12-pas.webp"
+    ],
+    [
+      "assets/ic12/u2.webp",
+      "assets/baski1090/ic12-u2.webp"
+    ],
+    [
+      "assets/ic12/craft.webp",
+      "assets/baski1090/ic12-craft.webp"
+    ]
+  ],
+  "cell_claims": 1646,
+  "unique_cells": 1623,
+  "exact_aliases": [
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:a:14",
+        "552:icon:a:14"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:a:15",
+        "552:icon:a:15"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:18",
+        "552:icon:acc:18"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:19",
+        "552:icon:acc:19"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        320,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:20",
+        "552:icon:acc:20"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        384,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:21",
+        "552:icon:acc:21"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        448,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:22",
+        "552:icon:acc:22"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        512,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:23",
+        "552:icon:acc:23"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        576,
+        128,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u1:1",
+        "552:icon:u1:1"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u2:15",
+        "552:icon:u2:15"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:a:13",
+        "552:icon:a:13"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:24",
+        "552:icon:acc:24"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:25",
+        "552:icon:acc:25"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        256,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:26",
+        "552:icon:acc:26"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        320,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:27",
+        "552:icon:acc:27"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        384,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:28",
+        "552:icon:acc:28"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        448,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:acc:29",
+        "552:icon:acc:29"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        512,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u1:0",
+        "552:icon:u1:0"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        576,
+        192,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u1:7",
+        "552:icon:u1:7"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        0,
+        256,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u2:16",
+        "552:icon:u2:16"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        64,
+        256,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u2:20",
+        "552:icon:u2:20"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        128,
+        256,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u2:21",
+        "552:icon:u2:21"
+      ]
+    },
+    {
+      "path": "assets/equip547/gear-detail-00.png",
+      "rect": [
+        192,
+        256,
+        64,
+        64
+      ],
+      "owners": [
+        "550:icon:u2:23",
+        "552:icon:u2:23"
+      ]
+    }
+  ],
+  "partial_overlaps": []
+}

@@ -1,0 +1,87 @@
+{
+  "observed_utc": "2026-12-27T00:59:09.984460+00:00",
+  "expected_pages": 13,
+  "pages_read": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "failed_pages": [],
+  "reported_total_count_range": [
+    1291,
+    1292
+  ],
+  "unique_artifacts": 1291,
+  "duplicate_rows": 1,
+  "malformed_rows": 0,
+  "expired_artifacts": 0,
+  "size_bytes": 76096350169,
+  "lifetime_storage": {
+    "7.0": {
+      "count": 45,
+      "bytes": 17715580
+    },
+    "30.0": {
+      "count": 4,
+      "bytes": 30908
+    },
+    "5.0": {
+      "count": 64,
+      "bytes": 78897754
+    },
+    "90.0": {
+      "count": 1178,
+      "bytes": 75999705927
+    }
+  },
+  "families_name_heuristic": {
+    "repo-excellence-report": {
+      "count": 40,
+      "bytes": 17263518
+    },
+    "android-apk-aab": {
+      "count": 1187,
+      "bytes": 76008389974
+    },
+    "ashhub-distribution": {
+      "count": 4,
+      "bytes": 30908
+    },
+    "qa-perf-report": {
+      "count": 10,
+      "bytes": 9015612
+    },
+    "other": {
+      "count": 50,
+      "bytes": 61650157
+    }
+  },
+  "expiry_buckets_at_observation": {
+    "within_7d": {
+      "count": 109,
+      "bytes": 96613334
+    },
+    "within_30d": {
+      "count": 4,
+      "bytes": 30908
+    },
+    "later": {
+      "count": 1178,
+      "bytes": 75999705927
+    }
+  },
+  "scope": "public paginated metadata, non-atomic snapshot; names/URLs not retained",
+  "storage_is_artifact_metadata_size_not_billed_quota": true,
+  "downloads": 0,
+  "deletions": 0
+}
