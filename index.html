@@ -34394,7 +34394,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 
 /* ===== x28 · Dikey mobil karakter yaratma: sahnede sağa/sola kaydırarak sınıf seçimi, yatay sınıf şeridi, ok düğmeleri ===== */
 {
- const st=document.createElement('div');st.id='st28';st.setAttribute('aria-label','Sınıf seç: sağa ya da sola kaydır');
+ const st=document.createElement('div');st.id='st28';
  st.innerHTML='<button type="button" class="ar28 l" aria-label="Önceki sınıf">‹</button><button type="button" class="ar28 r" aria-label="Sonraki sınıf">›</button><span class="hn28">‹ kaydır ›</span>';
  const c=document.getElementById('createO');if(c)c.appendChild(st);
  function step28(d){const ks=Object.keys(CLASSES);let i=ks.indexOf(SELCLS);i=(i+d+ks.length)%ks.length;SELCLS=ks[i];previewChar();renderCreate();}
