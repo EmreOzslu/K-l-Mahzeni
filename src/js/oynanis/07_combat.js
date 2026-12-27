@@ -374,12 +374,13 @@ function teleHits(o,x,z,r){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz);r=r||.3;
  if(o.shape==='circle')return d<o.r+r;if(o.shape==='ring')return d<o.r+r&&d>o.r2-r;
  if(o.shape==='cone')return d<o.r+r&&Math.abs(angDiff(Math.atan2(dx,dz),o.ang))<o.arc/2+.1;
  const al=dx*Math.sin(o.ang)+dz*Math.cos(o.ang),pe=Math.abs(dx*Math.cos(o.ang)-dz*Math.sin(o.ang));return al>-r&&al<o.len+r&&pe<o.w/2+r;}
-function updateTele(dt){for(let i=Z.tele.length-1;i>=0;i--){const o=Z.tele[i];o.t+=dt;const k=Math.min(1,o.t/o.delay);
+function updateTele(dt){const z=Z,L=z.tele;let pending=null;for(let i=L.length-1;i>=0;i--){if(Z!==z||z.tele!==L)return;const o=pending?pending[i]:L[i];if(!o)continue;const at=pending?L.indexOf(o):i;if(at<0)continue;o.t+=dt;const k=Math.min(1,o.t/o.delay);
   if(o.shape==='circle'||o.shape==='cone')o.fill.scale.setScalar(Math.max(.01,o.r*k));else if(o.shape==='ring')o.fill.scale.setScalar(lerp(o.r2,o.r,k));else o.fill.scale.set(o.w,Math.max(.01,o.len*k),1);
-  if(o.t>=o.delay){Z.tele.splice(i,1);Z.group.remove(o.g);o.g.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
+  if(o.t>=o.delay){L.splice(at,1);/* Çözülme vuruş/ölüm zinciri diğer işaretleri silebilir. Yalnız ilk çözülmede, kalan eski işaretleri sırayla sakla. */if(!pending&&i>0)pending=L.slice(0,i);z.group.remove(o.g);o.g.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
+   if(Z!==z||z.tele!==L)return;
    if(o.own==='e'){if(!(o.src&&o.src.dead&&o.cancelOnDeath)&&teleHits(o,P.x,P.z)&&(!o.los545||KMYAR545.clearHit(o,P.x,P.z)))enemyHitPlayer(o.src,o.dmg,o.el,'aoe');}
-   else{for(const e of Z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,o.s,o.mult||1,{fx:o.x,fz:o.z,kb:4,cue262:o.cue262});breakAt(o.x,o.z,o.r||1);}
-   if(o.onRes)o.onRes();}}}
+   else{for(const e of z.enemies.slice()){if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,o.s,o.mult||1,{fx:o.x,fz:o.z,kb:4,cue262:o.cue262});if(Z!==z||z.tele!==L)return;}breakAt(o.x,o.z,o.r||1);}
+   if(Z!==z||z.tele!==L)return;if(o.onRes)o.onRes();}}}
 function hazard(o){o.tick=0;o.age=0;if((o.kind==='fire'||o.kind==='pool')&&Z.hazards.length<60){decal(o.kind==='pool'?TEX.rune:TEX.scorch,o.x,o.z,o.r*2.2,o.kind==='pool'?({cold:0x60c0ff,light:0xc060ff,fire:0xff6020}[o.el]||0x9020c0):0xffffff,.7,o.t+1,o.kind==='pool');}Z.hazards.push(o);return o;}
 function updateHaz(dt){for(let i=Z.hazards.length-1;i>=0;i--){const h=Z.hazards[i];h.age+=dt;h.tick-=dt;
   if(h.kind==='fire'&&chance(.5*QF))PA.emit(h.x+R(-h.r,h.r)*.7,.1,h.z+R(-h.r,h.r)*.7,0,R(.8,1.8),0,R(.3,.6),R(.15,.3),pick(C_FIRE),-.5,1,-.4);

@@ -43,7 +43,11 @@ function dokuAl(q){DOKUQ.n++;let bitti=false,timer=0,im=null,started=false,ended
    vazgec(new Error('PBR zaman aşımı'),true);
   },20000);
  }catch(e){vazgec(e);}}
-function dokuSira(){if(!DOKUQ.ac||DOKUQ.pumping)return;DOKUQ.pumping=true;try{while(DOKUQ.L.length&&DOKUQ.n<6)dokuAl(DOKUQ.L.shift());}finally{DOKUQ.pumping=false;}}
+function dokuSira(){if(!DOKUQ.ac||DOKUQ.pumping)return;DOKUQ.pumping=true;try{while(DOKUQ.L.length&&DOKUQ.n<6){
+  const q=DOKUQ.L.shift(),hazir=GORSEL744.isler.get('resim:'+q.u);
+  // Girişte zaten yüklenen aynı görseli yeniden isteme; PBR kuyruğu ve bağımsız sampler/source korunur.
+  if(hazir?.st===2&&hazir.v?.naturalWidth>0&&hazir.v?.naturalHeight>0){q.tm(hazir.v);continue;}dokuAl(q);
+ }}finally{DOKUQ.pumping=false;}}
 function dokuYukle(t,u){GORSEL744.iste('doku:'+u,(tm,no)=>{DOKUQ.L.push({u,tm,no});dokuSira();},im=>{t.image=im;t.needsUpdate=true;});}
 {let gec=0,kisa=0;const im=new Image();const ac=()=>{if(DOKUQ.ac)return;DOKUQ.ac=true;clearTimeout(gec);clearTimeout(kisa);im.onload=im.onerror=null;if(typeof removeEventListener==='function')removeEventListener('pointerdown',ac,true);dokuSira();};im.onload=im.onerror=()=>{if(!DOKUQ.ac&&!kisa)kisa=setTimeout(ac,60);};gec=setTimeout(ac,4000);addEventListener('pointerdown',ac,{once:true,capture:true});try{im.src='assets/ui/salon698.webp';}catch(e){ac();}}
 function pbr(name,kind){const k=name+'_'+kind;if(PBRT[k])return PBRT[k];const t=new THREE.Texture();dokuYukle(t,ASSET_BASE+'tex/'+name+'_'+kind+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;if(kind==='diff')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PBRT[k]=t;}
