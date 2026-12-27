@@ -147,7 +147,6 @@ assert max(z[0]for z in sole_eval)<.012 and min(z[3]for z in sole_eval)>-.004
 assert max(r[2] for r in audit)<.006 and min(r[3] for r in audit)>22 and audit[0][1]-min(r[1] for r in audit)>.12
 out={'v':1,'id':'accad_male1_a5_sovalye','ad':'Gerçek mocap · Yerden alma (Kül Şövalyesi)','source':'Open Motion Project, ACCAD / The Ohio State University • Male1_A5_PickUpBox.bvh • CC BY 3.0','sn':round((len(seq)-1)*dt,6),'loop':False,'frames':len(seq),'t':[[k,4,packed(v,32767)]for k,v in values.items()]+[['pelvis',3,packed(hips,12000)]]}
 # Sample exact packed/decoded runtime interpolation on the 120 Hz presentation clock.
-from scipy.spatial.transform import Slerp
 ts=np.linspace(0,out['sn'],out['frames']);new=np.linspace(0,out['sn'],4*(out['frames']-1)+1)
 curve={};hipframes=None
 for n,w,data in out['t']:

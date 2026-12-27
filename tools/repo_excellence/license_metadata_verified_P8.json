@@ -1,0 +1,211 @@
+{
+  "source_sha": "4b5c78fe9ffe306b6a71cd92373797b991c50f56",
+  "scope": "missing license labels, exact version official registry metadata only; not a license legal assessment",
+  "rows": [
+    {
+      "purl": "pkg:maven/androidx.appcompat/appcompat@1.7.0",
+      "ecosystem": "maven",
+      "metadata_only": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/appcompat/appcompat/1.7.0/appcompat-1.7.0.pom",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:maven/androidx.core/core-ktx@1.13.1",
+      "ecosystem": "maven",
+      "metadata_only": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.13.1/core-ktx-1.13.1.pom",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:maven/androidx.webkit/webkit@1.11.0",
+      "ecosystem": "maven",
+      "metadata_only": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/webkit/webkit/1.11.0/webkit-1.11.0.pom",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:npm/parse-cache-control@1.0.1",
+      "ecosystem": "npm",
+      "metadata_only": true,
+      "source": "https://registry.npmjs.org/parse-cache-control/1.0.1",
+      "license": null,
+      "deprecated": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:npm/reserved@0.1.2",
+      "ecosystem": "npm",
+      "metadata_only": true,
+      "source": "https://registry.npmjs.org/reserved/0.1.2",
+      "license": null,
+      "deprecated": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/cfgv@3.5.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/cfgv/3.5.0/json",
+      "license_expression": null,
+      "license_classifiers": [],
+      "license_text_present": true,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/distlib@0.4.5",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/distlib/0.4.5/json",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "license_text_present": true,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/filelock@4.7.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/filelock/4.7.0/json",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_text_present": false,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/greenlet@3.5.6",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/greenlet/3.5.6/json",
+      "license_expression": "MIT AND PSF-2.0",
+      "license_classifiers": [],
+      "license_text_present": false,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/identify@2.6.20",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/identify/2.6.20/json",
+      "license_expression": null,
+      "license_classifiers": [],
+      "license_text_present": true,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/nodeenv@1.12.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/nodeenv/1.12.0/json",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_text_present": true,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/packaging@26.4",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/packaging/26.4/json",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_classifiers": [],
+      "license_text_present": false,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/platformdirs@4.16.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/platformdirs/4.16.0/json",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_text_present": false,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/playwright@1.62.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "source": "https://pypi.org/pypi/playwright/1.62.0/json",
+      "license_expression": "Apache-2.0",
+      "license_classifiers": [],
+      "license_text_present": false,
+      "yanked": false,
+      "status": "verified_metadata"
+    },
+    {
+      "purl": "pkg:pypi/pre-commit@4.2.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "status": "unresolved",
+      "error_type": "URLError"
+    },
+    {
+      "purl": "pkg:pypi/pyee@13.0.1",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "status": "unresolved",
+      "error_type": "URLError"
+    },
+    {
+      "purl": "pkg:pypi/python-discovery@1.9.16",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "status": "unresolved",
+      "error_type": "URLError"
+    },
+    {
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "status": "unresolved",
+      "error_type": "URLError"
+    },
+    {
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "status": "unresolved",
+      "error_type": "URLError"
+    },
+    {
+      "purl": "pkg:pypi/virtualenv@21.19.0",
+      "ecosystem": "pypi",
+      "metadata_only": true,
+      "status": "unresolved",
+      "error_type": "URLError"
+    }
+  ],
+  "verified": 14,
+  "total": 20,
+  "confirmed_undeprecated_or_unyanked_is_not_maintenance_proof": true
+}
