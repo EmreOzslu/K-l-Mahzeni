@@ -39,7 +39,7 @@ gl_PointSize=(1.6+2.2*s)*(1.-t*.6)*90./max(1.,-mv.z);gl_Position=projectionMatri
   const n=Math.ceil(r)+1;let k=0;while(k<n&&ze(i-k-1,j))k++;SN[0]=(i-k-x)/r;k=0;while(k<n&&ze(i+k+1,j))k++;SN[1]=(i+k+1-x)/r;k=0;while(k<n&&ze(i,j-k-1))k++;SN[2]=(j-k-y)/r;k=0;while(k<n&&ze(i,j+k+1))k++;SN[3]=(j+k+1-y)/r;return SN;}
  function build(){const z=Z,sa=S.m.geometry.attributes.sn;S.z=z;const L=(z&&z.lights)||[];S.n=L.length;let n=0;const kp=S.k.geometry.attributes.position.array,ks=S.k.geometry.attributes.s.array,kc=S.k.geometry.attributes.cc.array,ph=S.m.geometry.attributes.ph.array;
   for(const l of L){if(n>=MAX)break;if(!l||!isFinite(l.x)||!isFinite(l.z)||l.kem||l.r>14)continue;const r=Math.max(1.6,Math.min(4.2,(l.r||6)*.55)),it=Math.min(1.4,(l.i||1)*.32);
-   V.set(l.x,.035+n*.0004,l.z);SC.set(r,1,r);M.compose(V,Q,SC);S.m.setMatrixAt(n,M);Cc.set(l.c==null?0xff8a3a:l.c);Cc.multiplyScalar(it*(MOBILE?.8:1)*(z.kind==='town'&&!KAPALI1086?.6:1));S.m.setColorAt(n,Cc);ph[n]=Math.random()*6.283;sa.array.set(sinir(z,l.x,l.z,r),n*4);
+   V.set(l.x,.035+n*.0004,l.z);SC.set(r,1,r);M.compose(V,Q,SC);S.m.setMatrixAt(n,M);Cc.set(l.c==null?0xff8a3a:l.c);Cc.multiplyScalar(it*(MOBILE?.8:1)*(z.kind==='town'&&!KAPALI1086?.6:1));if(typeof GORUNUM1035!=='undefined')GORUNUM1035.havuz(z,Cc);S.m.setColorAt(n,Cc);ph[n]=Math.random()*6.283;sa.array.set(sinir(z,l.x,l.z,r),n*4);
    Cc.set(l.c==null?0xff8a3a:l.c);for(let k=0;k<KOR;k++){const j=n*KOR+k;kp[j*3]=l.x+(Math.random()-.5)*.25;kp[j*3+1]=(l.y||.6)+.15;kp[j*3+2]=l.z+(Math.random()-.5)*.25;ks[j]=Math.random();kc[j*3]=Cc.r;kc[j*3+1]=Cc.g*.8;kc[j*3+2]=Cc.b*.6;}
    n++;}
   S.m.count=n;

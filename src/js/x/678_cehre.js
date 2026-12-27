@@ -88,6 +88,9 @@ if(d678[3].x>0.){
  /* figür/zemin: kahraman 1, düşman b678, sandık ve sunak vb. e6 */
  float bh=(1.-smoothstep(.45,.8,hd))*smoothstep(.1,.35,hy)*(1.-smoothstep(2.1,2.6,hy)),e6=0.;
  if(hy>.12&&hy<2.4)for(int i=0;i<2;i++){vec4 E=d678[38+i];if(E.w>0.)e6=max(e6,(1.-smoothstep(E.z*.7,E.z,distance(w6.xz,E.xy)))*E.w);}
+#ifdef ISK36
+ if(d678[34].w>0.)b678=max(b678,smoothstep(.45,.8,hd));/* 1036: iskeletli her gövde (760 modelleri 671 işaretini almıyordu, düşman dekor gibi soluyordu) */
+#endif
  float fg=max(max(bh,b678),e6*.7);
  float sg=d678[20].w;/* 1086: 1 = soğuk yukarı dünya; ateş yalnız dibini boyar */
  c6*=mix(vec3(1.),at,smoothstep(.34*sg,.3+.6*sg,kT)*(1.-.35*pr6)*(1.-.45*fg));
@@ -101,6 +104,11 @@ if(d678[3].x>0.){
  {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(mix(vec3(q),c6,.88)*.9,c6*(1.+.4*b678+.12*bh+.25*e6),fg);
   /* yumuşak tavan: fener dibi göz almaz; büyü parıltısı geçer */
   float mx=max(c6.x,max(c6.y,c6.z)),tv=mix(.22,.1+.46*sqrt(min(1.,dot(diffuseColor.rgb,vec3(.3,.59,.11)))),fg);/* beden fener dibinde tebeşire dönmez: tavanı kendi dokusunun açığı koyusu belirler */if(mx>tv)c6*=(tv+(mx-tv)*mix(.36,.22,fg))/mx;}
+ /* 1036 · mahzende okunurluk: ortam soğuk griye çekilir, zeminin parlak çizimi ve fener dibi basılır (dövüşte daha çok), beden zeminden bir basamak açılır */
+ if(d678[34].w>0.){float q=dot(c6,vec3(.2126,.7152,.0722)),z1=(1.-fg)*(1.-oz678),g1=max(b678,bh);
+  c6=mix(c6,q*vec3(.88,1.,1.14),z1*.6*(1.-pr6)*(1.-.45*kL));
+  if(hy<.3&&dot(d678[1].xyz,N6)>.8){float m1=max(c6.x,max(c6.y,c6.z)),t1=mix(.042,.022,d678[35].w);if(m1>t1)c6*=mix(1.,(t1+(m1-t1)*.22)/m1,z1);c6*=1.-.2*z1;}
+  c6=c6*(1.+.4*g1+.35*b678*(1.-bh))+mix(vec3(.040,.037,.032),vec3(.092,.046,.031),b678*(1.-bh))*g1;}
  /* kenar ışığı: kahraman fildişi, düşman kor kırmızısı, seçkin/patron kendi renginde, etkileşimli eşya soluk kemik */
  if(fg>.02||(hy>.1&&hy<4.&&d678[24].w>0.)){
   vec3 k6=vec3(.4,.41,.42)*bh+vec3(.34,.085,.04)*b678*(1.-bh)+vec3(.2,.17,.13)*e6*(1.-max(bh,b678));
@@ -211,8 +219,8 @@ void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
   for(const t of [composer.renderTarget1,composer.renderTarget2])if(t&&t.texture.type===THREE.UnsignedByteType){t.texture.type=THREE.HalfFloatType;t.dispose();}}
  /* ---- bölge girişi ---- */
  function gir(z){
-  const pr=S.pr=z.pr678=profil(z);derin();S.ent=1;S.lv=-1;
-  v4(4,...pr.s,.5);v4(5,...pr.h,pr.d);D[87]=pr.k;D[83]=KAPALI1086?0:z.kind==='town'?1:pr.sg||0;for(const q of S.lit){q.l=null;q.w=q.h=0;}isit(z);
+  const pr=S.pr=typeof GORUNUM1035==='undefined'?z.pr678=profil(z):GORUNUM1035.uygula(z,z.pr678=profil(z),D);/* 1035 */derin();S.ent=1;S.lv=-1;
+  v4(4,...pr.s,pr.pay||.5);v4(5,...pr.h,pr.d);D[87]=pr.k;D[83]=KAPALI1086?0:z.kind==='town'?1:pr.sg||0;for(const q of S.lit){q.l=null;q.w=q.h=0;}isit(z);
   ortam(true);if(typeof ton671==='function')ton671(z);
   /* harita dışı boşluk ve uçurum tabanı kurulurken eski sis rengini almıştı */
 S.son=2.5;buyuk();
