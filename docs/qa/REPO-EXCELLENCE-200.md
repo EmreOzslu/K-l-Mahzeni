@@ -4,7 +4,7 @@ Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. P1
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-93 doğrulanmış yeni uygulama/denetim; 21 mevcut; 76 kısmi; 10 bekliyor.
+94 doğrulanmış yeni uygulama/denetim; 21 mevcut; 76 kısmi; 9 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
@@ -59,8 +59,8 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 49 | V | Biome | P7 exact-commit seçili Biome correctness gate CI; 1023 modül complete, 14→2, yeni0. Format rollout değil. |
 | 50 | V | Ruff | P8 actual Ruff0.13.2 739 tracked Python, all CPython parse; 3 narrow safe tool fixes, candidate751 files raw 3447→3444, no new findings, 50 SciPy+4 report exact. |
 | 51 | V | TypeScript checkJs | P8 TypeScript5.9.3 strict checkJs six actual ESM, 16 narrow virtual JSDoc contracts, 31 implicit types→0, transpiled JS exact6/6, 6 tests; broader game migration no. |
-| 52 | P | Hook kimliği/öncelik | P5 24 event/564 kayıt/561 owner ID, actual core ordering/dedupe/capacity 5 test; runtime yeni sözleşme yok. |
-| 53 | P | Olay şeması | P5 25 dispatch, actual emit=5/reduce=4/first=2; 2 dinamik event,34 non-inline callback unknown; payload runtime validation yok. |
+| 52 | P | Hook kimliği/öncelik | P9 18 kritik olay ailesi/19 çağrı, 12 gerçek sarmalayıcı; yeni aynı-dosya owner çakışması ve sahipsiz dinleyici CI engeli, 8/8 test; 3 mevcut sahipsiz çift grandfathered. |
+| 53 | P | Olay şeması | P9 native emit/reduce/first testleri ve statik kaynak/arity/count gate, current cb0e885 0 ihlal; 2 dinamik event/34 callback belirsiz, tüm runtime tipleri kapsanmadı. |
 | 54 | V | Global yazım denetimi | AST envanteri, yeni risk baseline gate mevcut. |
 | 55 | P | Saf combat/ekonomi/kayıt refactor | Saf hasar/cost staging adayı: 20.170 damage +20.170 rounding +32.138 cost karşılaştırması 0 fark; runtime/side-effect entegrasyonu yapılmadı. |
 | 56 | P | Yaşam döngüsü sözleşmesi | P5 566 ilgili modül, listener/timer lifecycle AST ve 8 actual device-report VM testi; tüm runtime leak profili değil. |
@@ -117,7 +117,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 107 | E | WebGL çizim izi | Mevcut Spector pilotu dokümante; yeni GPU microtest. |
 | 108 | P | Lighthouse | Yerel Lighthouse giriş gerçek FCP 738ms, LCP 15.24s, CLS .01; TBT/aggregate yok, inconclusive. |
 | 109 | V | Web-vitals | web-vitals iki local title/menu deneyi, 8 trusted click, 0 JS/outbound; INP 1.5–3.88sn kötü, cihaz FPS değil. |
-| 110 | E | Shader ısıtma | P7 normal-user path disables shader error logs (QA webdriver cost not user-mode); program acquisition/query and render trial sync remain measured host. |
+| 110 | E | Shader ısıtma | P9 same production-like snapshot A/A: 20/20 query attribution each, 10 new postprocess programs (8 bloom, Gamma, pass4), ACTIVE_UNIFORMS 3.486/6.636s software host; no duplicate prior fingerprints, no source candidate. |
 | 111 | E | Context restore | Chrome SwiftShader 3 konfigürasyon RGBA eşit, GL0. |
 | 112 | P | Kaynak sahipliği | Mevcut önbellek ve test; tam kaynak sayaç sistemi yok. |
 | 113 | P | Mesafe animasyon LOD | Mevcut test kapsamı; tüm NPC profili doğrulanmadı. |
@@ -135,7 +135,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 125 | V | Varlık bütçeleri | P7 62 project-proven images scanned, 34 exact same-format candidates; 680 real views, 383906040 channels equal, WebGL1/2 zero error; 9564 bytes (-0.262%) negligible, not adopted. |
 | 126 | V | Khronos GLB taraması | PR #101 424→16 hata; P6 kalan iki modelde 16 normalin tamamı nondegenerate indeksli, ters yüz eşlerinin normal cancellation tanısı; özgün Blender ara dosyası eksik, tamir yok. |
 | 127 | V | GLTF Transform | glTF Transform 4.5.1 negatif pilot node/mesh/skin graph değişti: reddedildi. Kayıpsız meta-only staging aracı ayrı. |
-| 128 | V | Meshopt parity | Meshopt 162 bufferView exact; Kıyamet piksel eşit ve gzip ~17.1% düşük; Knight render farkı, Witch gzip artışı nedeniyle reddedildi; staging dışında yok. |
+| 128 | V | Meshopt parity | P9 gerçek emitted loader ve 183 equip/restore; Kıyamet 13 views exact, 53 bones, A/A ve A/B 9/9 RGBA+matrix exact, gzip−17.06%; raw test/cache URL/full game gate açık, staging only. Knight/Witch önceki ret korunur. |
 | 129 | V | KTX profil | P5 6 gerçek doku 27 KTX2 aday, official 27/27; kalite/size testinde ETC1S+54.5%, UASTC+551%, lossy, üretime alınmadı. |
 | 130 | V | r147 KTX fallback | P5 original vendor r147, dış staged official loader, 66 native/forced RGBA yükleme; optional WebP fallback/required reject 3 profil; WebGL1 NPOT 2 GL hata, aday reddi. |
 | 131 | V | Blender headless | Blender 4.3.2 gerçek Kıyamet iki bağımsız export aynı SHA/276096B, 2 Khronos temiz; kaynak eşitliği değil. |
@@ -171,7 +171,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 161 | V | Gitleaks | P5 Gitleaks 8.24.3, 3590 reachable main, 3317 geniş seçili text patch ve 740 yüksek-risk patch; 3 aday grup, redacted; binary/diğer branch kapsamı dışı. |
 | 162 | V | OSV | P5 22 dev advisory pair; AJV fix. P6 3 affected lock OSV re-scan 21 pair/13 package-version/14 ID; 12 parent range blok, 1 fixed event yok; force override yok. |
 | 163 | P | Semgrep | Pilot iki yerel kural; tüm source güvenlik hükmü değil. |
-| 164 | B | CodeQL | Veritabanı/aktif workflow kurulmadı. |
+| 164 | V | CodeQL | P9 official CLI 2.27.7 local DB 187 actual account modules; 105/105 security query evaluated, zero scoped alerts and 371 non-alert diagnostics; 6 redaction tests. Whole repo and mandatory CI not enabled. |
 | 165 | P | Renovate | Dry-run config aday; uygulama etkin değil. |
 | 166 | P | Actions SHA | P5 8 mutable ref upstream exact SHA doğrulandı; Android 3 pin uygulandı, diğer 5 aktif başka kapsam altında, değiştirilmedi. |
 | 167 | V | CI token izinleri | P7 four unclaimed workflows seven literal matrix shell interpolations env/allowlist; 14 exact positive traces +42 malformed reject, reviews8→1, 0 new blocks. |
@@ -250,3 +250,6 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 
 ## Sekizinci paket kanıtları
 - [Tüm dal envanteri](../../tools/repo_excellence/branch_full_inventory_P8_EVIDENCE.md), [Python correctness](../../tools/repo_excellence/python_correctness_P8_EVIDENCE.md), [TypeScript strict checkJs](../../tools/repo_excellence/source_checkjs_README.md), [axe erişilebilirlik](../../tools/repo_excellence/p8_EVIDENCE.md) ve [PR #107 ARIA tanı/düzeltme](../../tools/repo_excellence/p8_aria_overlay_EVIDENCE.md), [asenkron fence denemesi](../../tools/repo_excellence/perf_FENCE_P8.md), [Bitmap decode](../../tools/repo_excellence/assets_P8_BITMAP_DECODE_EVIDENCE.md).
+
+## Dokuzuncu paket kanıtları
+- [Kritik olay sözleşmeleri](../../tools/repo_excellence/source_event_gate_README.md), [yerel CodeQL](../../tools/repo_excellence/codeql_local_P9_EVIDENCE.md), [Kıyamet meshopt aday doğrulaması](../../tools/repo_excellence/assets_P9_KIYAMET_MESHOPT_EVIDENCE.md), [gerçek geç shader programı profili](../../tools/repo_excellence/perf_LATE_PROGRAM_P9.md).
