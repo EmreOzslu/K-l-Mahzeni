@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "kind": "ashbelow-measurement-index-result-v1",
+  "expected_revision": "55aad962a84cbbf46520cde62f296d2ec3dd37f8",
+  "expected_revision_available": true,
+  "entries": [
+    {
+      "id": "P8-axe",
+      "kind": "axe-p8",
+      "revision": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa",
+      "artifact_sha256": "db52df19f55c138b9677b003291f5f2473345dbe5c15cea8c94ff6d3158421c7",
+      "applies_to_expected_revision": false,
+      "scope": "title_and_character_DOM",
+      "result": "FAIL_SCOPED",
+      "counts": {
+        "audits": 4,
+        "violation_nodes": 13,
+        "incomplete_nodes": 86
+      },
+      "observations": [
+        {
+          "scope": "title_and_character_DOM",
+          "revision": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa",
+          "build_sha256": "5c457c8ace47ecb6379ea81fa5c19f8ba88e6dd2135803100543271b682e7203",
+          "physical_device_verified": false,
+          "browser": "151.0.7922.34",
+          "host_fingerprint": null,
+          "quality_profile": null,
+          "seed": null,
+          "scenario": "title_and_class_creator",
+          "profiles": [
+            "desktop",
+            "phone-landscape"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P8-fence",
+      "kind": "fence-p8",
+      "revision": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa",
+      "artifact_sha256": "7caf82dd8efd441c120c52116d78485855445084e109906ce949962f20d5a2be",
+      "applies_to_expected_revision": false,
+      "scope": "isolated_GL_readback_fixture",
+      "result": "REJECTED_CANDIDATE",
+      "counts": {
+        "fixture_pairs": 8,
+        "cases": 48,
+        "aa_equal": 24,
+        "ab_equal": 14
+      },
+      "observations": [
+        {
+          "scope": "isolated_GL_readback_fixture",
+          "revision": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa",
+          "build_sha256": "5c457c8ace47ecb6379ea81fa5c19f8ba88e6dd2135803100543271b682e7203",
+          "physical_device_verified": false,
+          "renderer": "software",
+          "renderer_fingerprint": "4f551a508afa5b777206039ee48081d718a8099cd07d11cbcc85fcffd713cc4b",
+          "host_fingerprint": null,
+          "seed": null,
+          "quality_profile": null,
+          "scenario": "pixel_readback_fixture"
+        }
+      ],
+      "comparison": {
+        "status": "REJECTED_CANDIDATE",
+        "global_fps_or_release_pass": false
+      }
+    },
+    {
+      "id": "P9-shaders",
+      "kind": "late-program-p9",
+      "revision": "ef7e73f7a003470794dd224babdb40f209f2e3c6",
+      "artifact_sha256": "d051e98ed11631d9f62c3374a048ff26b5e482ab27255444b8da1c6e5fb3f821",
+      "applies_to_expected_revision": false,
+      "scope": "natural_title_to_town_shader_diagnostic",
+      "result": "REJECTED_CANDIDATE",
+      "observations": [
+        {
+          "scope": "natural_title_to_town_shader_diagnostic",
+          "revision": "ef7e73f7a003470794dd224babdb40f209f2e3c6",
+          "build_sha256": "2c1b93ed52485989e2989b6c4716d73fb3bbcb8b4c71bf00702abc53aad3caba",
+          "physical_device_verified": false,
+          "browser": "151.0.7922.34",
+          "renderer": "software",
+          "renderer_fingerprint": "4f551a508afa5b777206039ee48081d718a8099cd07d11cbcc85fcffd713cc4b",
+          "host_fingerprint": null,
+          "quality_profile": [
+            [
+              "navigation",
+              "mid"
+            ],
+            [
+              "title_to_create",
+              "mid"
+            ],
+            [
+              "create_to_intro",
+              "mid"
+            ],
+            [
+              "intro_to_keep",
+              "mid"
+            ],
+            [
+              "steady_keep",
+              "mid"
+            ]
+          ],
+          "viewport": null,
+          "seed": null,
+          "scenario": "natural_title_to_town",
+          "label": "1",
+          "errors": 0,
+          "trusted": 3
+        },
+        {
+          "scope": "natural_title_to_town_shader_diagnostic",
+          "revision": "ef7e73f7a003470794dd224babdb40f209f2e3c6",
+          "build_sha256": "2c1b93ed52485989e2989b6c4716d73fb3bbcb8b4c71bf00702abc53aad3caba",
+          "physical_device_verified": false,
+          "browser": "151.0.7922.34",
+          "renderer": "software",
+          "renderer_fingerprint": "4f551a508afa5b777206039ee48081d718a8099cd07d11cbcc85fcffd713cc4b",
+          "host_fingerprint": null,
+          "quality_profile": [
+            [
+              "navigation",
+              "mid"
+            ],
+            [
+              "title_to_create",
+              "mid"
+            ],
+            [
+              "create_to_intro",
+              "mid"
+            ],
+            [
+              "intro_to_keep",
+              "mid"
+            ],
+            [
+              "steady_keep",
+              "mid"
+            ]
+          ],
+          "viewport": null,
+          "seed": null,
+          "scenario": "natural_title_to_town",
+          "label": "2",
+          "errors": 0,
+          "trusted": 3
+        }
+      ],
+      "comparison": {
+        "AA": {
+          "status": "UNKNOWN_METADATA",
+          "missing": [
+            "host_fingerprint",
+            "seed",
+            "viewport"
+          ],
+          "mismatches": [],
+          "comparable_for_measured_scope": false,
+          "global_fps_or_release_pass": false
+        }
+      }
+    },
+    {
+      "id": "P10-fixed-pass",
+      "kind": "fixed-pass-p10",
+      "revision": "4250221a370c1715575ff2ec950e1b378b871bcc",
+      "artifact_sha256": "64fa182fe847313fd23d71fe2fdc0dc2e2ec9aee773c9f972b1c7173f1f2df19",
+      "applies_to_expected_revision": false,
+      "scope": "natural_title_to_town_shader_candidate",
+      "result": "REJECTED_CANDIDATE",
+      "observations": [
+        {
+          "scope": "natural_title_to_town_shader_candidate",
+          "revision": "4250221a370c1715575ff2ec950e1b378b871bcc",
+          "build_sha256": "a97845735dcd92ad9883850d2fc740cc85d81e3f4ec0cdc08a0703ba5a3e1192",
+          "physical_device_verified": false,
+          "browser": "151.0.7922.34",
+          "renderer": "software",
+          "renderer_fingerprint": "4f551a508afa5b777206039ee48081d718a8099cd07d11cbcc85fcffd713cc4b",
+          "host_fingerprint": null,
+          "quality_profile": [
+            [
+              "navigation",
+              "mid"
+            ],
+            [
+              "title_to_create",
+              "mid"
+            ],
+            [
+              "create_to_intro",
+              "mid"
+            ],
+            [
+              "intro_to_keep",
+              "mid"
+            ],
+            [
+              "steady_keep",
+              "mid"
+            ]
+          ],
+          "viewport": null,
+          "seed": null,
+          "scenario": "natural_title_to_town",
+          "label": "A1",
+          "errors": 0,
+          "trusted": 3
+        },
+        {
+          "scope": "natural_title_to_town_shader_candidate",
+          "revision": "4250221a370c1715575ff2ec950e1b378b871bcc",
+          "build_sha256": "a97845735dcd92ad9883850d2fc740cc85d81e3f4ec0cdc08a0703ba5a3e1192",
+          "physical_device_verified": false,
+          "browser": "151.0.7922.34",
+          "renderer": "software",
+          "renderer_fingerprint": "4f551a508afa5b777206039ee48081d718a8099cd07d11cbcc85fcffd713cc4b",
+          "host_fingerprint": null,
+          "quality_profile": [
+            [
+              "navigation",
+              "mid"
+            ],
+            [
+              "title_to_create",
+              "mid"
+            ],
+            [
+              "create_to_intro",
+              "mid"
+            ],
+            [
+              "intro_to_keep",
+              "mid"
+            ],
+            [
+              "steady_keep",
+              "mid"
+            ]
+          ],
+          "viewport": null,
+          "seed": null,
+          "scenario": "natural_title_to_town",
+          "label": "A2",
+          "errors": 0,
+          "trusted": 3
+        },
+        {
+          "scope": "natural_title_to_town_shader_candidate",
+          "revision": null,
+          "build_sha256": "ac1f4c9139320e76f3818acbe257c539d9d921199e6c15b86ab28549cc223850",
+          "physical_device_verified": false,
+          "browser": "151.0.7922.34",
+          "renderer": "software",
+          "renderer_fingerprint": "4f551a508afa5b777206039ee48081d718a8099cd07d11cbcc85fcffd713cc4b",
+          "host_fingerprint": null,
+          "quality_profile": [
+            [
+              "navigation",
+              "mid"
+            ],
+            [
+              "title_to_create",
+              "mid"
+            ],
+            [
+              "create_to_intro",
+              "mid"
+            ],
+            [
+              "intro_to_keep",
+              "mid"
+            ],
+            [
+              "steady_keep",
+              "mid"
+            ]
+          ],
+          "viewport": null,
+          "seed": null,
+          "scenario": "natural_title_to_town",
+          "label": "B",
+          "errors": 0,
+          "trusted": 3
+        }
+      ],
+      "comparison": {
+        "AA": {
+          "status": "UNKNOWN_METADATA",
+          "missing": [
+            "host_fingerprint",
+            "seed",
+            "viewport"
+          ],
+          "mismatches": [],
+          "comparable_for_measured_scope": false,
+          "global_fps_or_release_pass": false
+        },
+        "AB": {
+          "status": "UNKNOWN_METADATA",
+          "missing": [
+            "B.revision",
+            "host_fingerprint",
+            "seed",
+            "viewport"
+          ],
+          "mismatches": [],
+          "comparable_for_measured_scope": false,
+          "global_fps_or_release_pass": false
+        }
+      }
+    },
+    {
+      "id": "P10-rig",
+      "kind": "rig-p10",
+      "revision": "4250221a370c1715575ff2ec950e1b378b871bcc",
+      "artifact_sha256": "10c7f09dc36eec0a35eaf136c56ee625ac5fffd11b698468f91ba9b3685bb139",
+      "applies_to_expected_revision": false,
+      "scope": "stock_rig_numeric_and_synthetic_pose",
+      "result": "PASS_SCOPED",
+      "counts": {
+        "numeric_files": 21,
+        "numeric_passed": 21,
+        "runtime_profiles": 4,
+        "runtime_passed": 4
+      },
+      "observations": [
+        {
+          "scope": "stock_rig_numeric_and_synthetic_pose",
+          "revision": "4250221a370c1715575ff2ec950e1b378b871bcc",
+          "build_sha256": "a97845735dcd92ad9883850d2fc740cc85d81e3f4ec0cdc08a0703ba5a3e1192",
+          "physical_device_verified": false,
+          "host_fingerprint": null,
+          "quality_profile": [
+            "low",
+            "mid"
+          ],
+          "seed": null,
+          "scenario": "stock_rig_pose_visibility"
+        }
+      ]
+    },
+    {
+      "id": "P11-contact",
+      "kind": "contact-p11",
+      "revision": "f4fbbfecbc4b98f48a76ae4f4e8078482a919cd9",
+      "artifact_sha256": "f3dee2aafb3c447c7024cb4bd763ad00054b4c6b429d7aed6b42eb5d958eb563",
+      "applies_to_expected_revision": false,
+      "scope": "offline_stationary_root_CPU_contact",
+      "result": "MEASURED_SCOPED",
+      "counts": {
+        "git_source_assets": 11,
+        "classes": 2
+      },
+      "observations": [
+        {
+          "scope": "offline_stationary_root_CPU_contact",
+          "revision": "f4fbbfecbc4b98f48a76ae4f4e8078482a919cd9",
+          "build_sha256": null,
+          "physical_device_verified": false,
+          "host_fingerprint": null,
+          "quality_profile": null,
+          "seed": null,
+          "scenario": "stationary_root_CPU_contact"
+        }
+      ]
+    },
+    {
+      "id": "P11-suite-receipt",
+      "kind": "runner-v1",
+      "revision": "55aad962a84cbbf46520cde62f296d2ec3dd37f8",
+      "artifact_sha256": "a0fb320698719bb87931a00343712b0a5c88ababa841128ea8bb7e37a3da792f",
+      "applies_to_expected_revision": true,
+      "scope": "local_suite_receipt",
+      "result": "PASS_SCOPED",
+      "counts": {
+        "suites": 32,
+        "failed": 0
+      },
+      "observations": [
+        {
+          "scope": "local_suite_receipt",
+          "revision": "55aad962a84cbbf46520cde62f296d2ec3dd37f8",
+          "build_sha256": null,
+          "physical_device_verified": false,
+          "mode": [
+            "host"
+          ],
+          "seed": 314159,
+          "host_fingerprint": null,
+          "quality_profile": null,
+          "scenario": "registered_synthetic_suites",
+          "receipt_time": "2026-12-27T00:39:58.267000Z"
+        }
+      ]
+    },
+    {
+      "id": "Android-package-historical",
+      "kind": "android-package",
+      "revision": "86a7e854e098966b65ea0cb61fb4ee910044c5b6",
+      "artifact_sha256": "cf6e5f92bc5b1c59ab9fd31e8a917d6cf2cf5ed772a44686e47a4db057adaffb",
+      "applies_to_expected_revision": false,
+      "scope": "APK_AAB_payload_signature_attestation",
+      "result": "PASS_SCOPED",
+      "counts": {
+        "packages": 2
+      },
+      "observations": [
+        {
+          "scope": "APK_AAB_payload_signature_attestation",
+          "revision": "86a7e854e098966b65ea0cb61fb4ee910044c5b6",
+          "build_sha256": null,
+          "physical_device_verified": false,
+          "host_fingerprint": null,
+          "quality_profile": null,
+          "seed": null,
+          "scenario": "signed_package_payload_only",
+          "installed": false
+        }
+      ]
+    }
+  ],
+  "physical_device_verified": false,
+  "global_release_or_fps_pass": false,
+  "unknown_count": 0,
+  "incomplete_comparison_count": 3,
+  "expected_revision_scoped_passes": 1,
+  "red_or_rejected_count": 4
+}

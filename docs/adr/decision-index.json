@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "snapshot": "5fcf129f2541a436571618218fb07af99946be6a",
+  "sources": [
+    {
+      "id": "agent-entry",
+      "path": "AGENTS.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "ed7116baeac9897be666bae83b22fc0967d1ea1e",
+      "scope": "agent-entry",
+      "role": "canonical"
+    },
+    {
+      "id": "agent-process",
+      "path": "docs/AGENT_QUICK.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "dd71335d05c02cc529a98b1872259be834903334",
+      "scope": "agent-process",
+      "role": "canonical"
+    },
+    {
+      "id": "release-policy",
+      "path": "docs/WEB_RELEASE.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "9f990d039e2dd8acbd48985b14c233d1a196314f",
+      "scope": "release-policy",
+      "role": "canonical"
+    },
+    {
+      "id": "github-maintenance",
+      "path": "docs/studyo/GITHUB_BAKIM.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "99e942b1282a3da59d0826c43d718d97c8d61695",
+      "scope": "github-maintenance",
+      "role": "canonical"
+    },
+    {
+      "id": "quality-ledger",
+      "path": "docs/qa/REPO-EXCELLENCE-200.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "2abddf9c954a3c2aa77ef2a9a55a6890c0ea38f7",
+      "scope": "quality-ledger",
+      "role": "status"
+    },
+    {
+      "id": "motion-research",
+      "path": "docs/ashengine/study675/checks.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "a4211fa6735a94830e0fa8cd4b182ed8009f1aa5",
+      "scope": "motion-research",
+      "role": "research"
+    },
+    {
+      "id": "ci-proof",
+      "path": "tools/repo_excellence/workflow_integrity_P10_EVIDENCE.md",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "117a28b6867c3552892463f6f714bb083d7a05aa",
+      "scope": "ci-integrity",
+      "role": "evidence"
+    },
+    {
+      "id": "ci-existing-check",
+      "path": ".github/workflows/check.yml",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "e16f933e0c1b427c6c3ba39e2f41bdef3da93efa",
+      "scope": "ci-integrity",
+      "role": "implementation"
+    },
+    {
+      "id": "ci-reusable",
+      "path": ".github/workflows/repo-integrity-reusable.yml",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "9ee0dc9b4dc235b60ec118a00c61007f084c8668",
+      "scope": "ci-integrity",
+      "role": "implementation"
+    },
+    {
+      "id": "ci-manual-caller",
+      "path": ".github/workflows/repo-integrity-manual.yml",
+      "commit": "5fcf129f2541a436571618218fb07af99946be6a",
+      "blob": "c1ba1748c40c4f3a8b071b1aa0d9933598fb2180",
+      "scope": "ci-integrity",
+      "role": "implementation"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-0001",
+      "scope": "ci-integrity",
+      "status": "accepted",
+      "note": "0001-ci-callable-integrity.md",
+      "note_sha256": "9554af419022fb9973f9383fc8b53e8346f92fcee4a9a95e5cf805e4325ac3a5",
+      "verification": "local_verified",
+      "evidence": [
+        "ci-proof"
+      ],
+      "implementation": [
+        "ci-existing-check",
+        "ci-reusable",
+        "ci-manual-caller"
+      ],
+      "related": [
+        "agent-process",
+        "github-maintenance",
+        "quality-ledger"
+      ],
+      "supersedes": []
+    }
+  ]
+}

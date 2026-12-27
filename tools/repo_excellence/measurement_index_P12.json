@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "ashbelow-measurement-index-v1",
+  "entries": [
+    {
+      "id": "P8-axe",
+      "kind": "axe-p8",
+      "path": "tools/repo_excellence/p8_axe_report.jsonl",
+      "sha256": "db52df19f55c138b9677b003291f5f2473345dbe5c15cea8c94ff6d3158421c7",
+      "revision": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa"
+    },
+    {
+      "id": "P8-fence",
+      "kind": "fence-p8",
+      "path": "tools/repo_excellence/perf_fence_p8_evidence.json",
+      "sha256": "7caf82dd8efd441c120c52116d78485855445084e109906ce949962f20d5a2be",
+      "revision": "afd9846eff5f4564b2a0d6a2ca09cd4c09c8eeaa"
+    },
+    {
+      "id": "P9-shaders",
+      "kind": "late-program-p9",
+      "path": "tools/repo_excellence/perf_late_program_p9_evidence.json",
+      "sha256": "d051e98ed11631d9f62c3374a048ff26b5e482ab27255444b8da1c6e5fb3f821",
+      "revision": "ef7e73f7a003470794dd224babdb40f209f2e3c6"
+    },
+    {
+      "id": "P10-fixed-pass",
+      "kind": "fixed-pass-p10",
+      "path": "tools/repo_excellence/perf_fixed_pass_p10_evidence.json",
+      "sha256": "64fa182fe847313fd23d71fe2fdc0dc2e2ec9aee773c9f972b1c7173f1f2df19",
+      "revision": "4250221a370c1715575ff2ec950e1b378b871bcc"
+    },
+    {
+      "id": "P10-rig",
+      "kind": "rig-p10",
+      "path": "tools/repo_excellence/assets_rig_contract_verified_4250221.json",
+      "sha256": "10c7f09dc36eec0a35eaf136c56ee625ac5fffd11b698468f91ba9b3685bb139",
+      "revision": "4250221a370c1715575ff2ec950e1b378b871bcc"
+    },
+    {
+      "id": "P11-contact",
+      "kind": "contact-p11",
+      "path": "tools/repo_excellence/assets_motion_contact_verified_f4fbbfe.json",
+      "sha256": "f3dee2aafb3c447c7024cb4bd763ad00054b4c6b429d7aed6b42eb5d958eb563",
+      "revision": "f4fbbfecbc4b98f48a76ae4f4e8078482a919cd9"
+    },
+    {
+      "id": "P11-suite-receipt",
+      "kind": "runner-v1",
+      "path": "tools/repo_excellence/measurement_p11_runner_receipt.json",
+      "sha256": "a0fb320698719bb87931a00343712b0a5c88ababa841128ea8bb7e37a3da792f",
+      "revision": "55aad962a84cbbf46520cde62f296d2ec3dd37f8"
+    },
+    {
+      "id": "Android-package-historical",
+      "kind": "android-package",
+      "path": "tools/repo_excellence/android_attestation_verified_86a7e85.json",
+      "sha256": "cf6e5f92bc5b1c59ab9fd31e8a917d6cf2cf5ed772a44686e47a4db057adaffb",
+      "revision": "86a7e854e098966b65ea0cb61fb4ee910044c5b6"
+    }
+  ]
+}

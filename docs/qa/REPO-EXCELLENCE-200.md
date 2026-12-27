@@ -4,7 +4,7 @@ Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. P1
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-99 doğrulanmış yeni uygulama/denetim; 21 mevcut; 71 kısmi; 9 bekliyor.
+103 doğrulanmış yeni uygulama/denetim; 21 mevcut; 67 kısmi; 9 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
@@ -72,9 +72,9 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 62 | E | Kaynak ve index eşliği | build --verify --check geçti; 409 ses. |
 | 63 | P | Elle HTML düzenleme engeli | CI doğrular; tüm ajanların doğrudan yazması sunucu ayarıyla engellenmedi. |
 | 64 | V | Kaynak satır eşlemesi | source_trace.py 1028 JS modülü, 3 fixture. |
-| 65 | P | Araç sürümü | mise.toml sabit sürümler; yerel pilot, global aktivasyon yok. |
+| 65 | V | Araç sürümü | P12 exact mise Node24.24.0/Python3.12.16/uv0.13.15 actual local matches, quality workflow pins match, three direct lock dependencies exact, legacy Node20 intentional; 6 fixtures, no global activation. |
 | 66 | V | Python araç lockfile | uv lock/sync --locked; fixture doğrulandı. |
-| 67 | P | Pre-commit | Yapılandırma doğrulandı; başka çalışma ortamına kurulmadı. |
+| 67 | V | Pre-commit | P12 pinned pre-commit4.2.0 in isolated uv lock, config validated, actual --all-files both local hooks PASS, no global installation/enforcement. |
 | 68 | V | Actionlint | 15 mevcut workflow + yeni kalite workflow actionlint temiz. |
 | 69 | B | act | Kuru prova config önerildi, Docker runner çalıştırılmadı. |
 | 70 | V | Ortak CI şablonu | P10 workflow_call + manual local caller, 4 existing check commands real local 20/20 tests, 9 contract fixtures, 18 workflows 0 new block; no automatic duplicate jobs. Remote manual run pending. |
@@ -98,7 +98,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 88 | V | Sınıf kilitleri | Chromium/WebKit 8 görünümde 2 aktif/6 kilit; JS hata yok; yalnız DOM. |
 | 89 | P | Deterministik oturum | P11 250 procedural floor IDs ×2 independent VM contexts, 580374 native RNG draws exact, zero replay divergence; prior intermittent full gameplay replay distinct. |
 | 90 | V | Hata seed saklama | Runner seed ve kısa redacted replay; MQTT kontrol hata fixture seed 314159 birebir tekrar. |
-| 91 | P | Kat yolları | P11 250 actual native procedural IDs, 2024292 cells BFS/native exact, all required entry/exit and open-room paths reachable; 16 disconnected optional cells, 25 blocked centers,10 empty pseudo-rooms advisory; actual authored/dressed/physical gameplay not covered. |
+| 91 | P | Kat yolları | P12 220 native authored/rule overrides +30 procedural fallthrough selected across 250 IDs, 1843464 cells, all initial entry/exit reachable, 198 actual shortcut cycles 0 disconnected after, 2 gate restore exact; P11 procedural audit retained, dynamic scenes/physical traversal not proven. |
 | 92 | V | Çift loot | P7 native 384 loot roll/831 delivered/10288 RNG, repeated death exact no additional loot; 128 pickup/1056 exactly-once removal; synthetic leaves, bütün affix değil. |
 | 93 | V | Çift hasar | P7 accepted native projectile/dealHit 128 seeded same-frame cases, 256 hit/96 kill, repeated and frozen reference parity; tüm skill zinciri değil. |
 | 94 | P | Listener yaşam döngüsü | P5 native CDP 128 audio context/2688 wake, eski 127 listener 0, 32 lifecycle çiftinde tek save, 8 window+visibility kayıt sabit; bütün oyun heap değil. |
@@ -191,16 +191,16 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 181 | V | Repo sağlık panosu | SHA-bound ledger progress JSON + açık UNKNOWN, 200 satır sayımı ve trend; sürekli canlı dashboard değil. |
 | 182 | B | Sentry/çökme raporu | Rıza, veri ve maliyet için üretim entegrasyonu yok. |
 | 183 | B | OpenTelemetry | Canlı trace entegrasyonu yok. |
-| 184 | P | Ölçüm metadata | Perf evidence, test seed ve SHA; tüm sistemlere zorunlu değil. |
+| 184 | V | Ölçüm metadata | P12 8 actual hashed evidence artifacts, selected immutable Git object matches, 13 fixtures; 4 red/rejected and 3 incomplete comparisons not masked, 0 physical reports; unavailable local SHA UNKNOWN, manual full local index. |
 | 185 | V | Trend | Atomik yerel trend JSON, exact tekrar sayılmaz, 3 fixture, zamanlanmış periyodik izleme kapalı. |
 | 186 | V | Ortak rapor | Test ve sağlık JSON/Markdown raporu. |
 | 187 | V | Teknik borç | AST/health öncelikli aday raporu. |
-| 188 | P | ADR | Kaynak araç ADR ve bu belge; tüm proje karar arşivi yok. |
+| 188 | V | ADR | P12 accepted local-tested CI reuse decision, structured version-bound 10 Git blobs verified; 15 fixtures conflict/missing provenance/status/path/supersession, review-only drift. Full prose/decision migration separate. |
 | 189 | V | Link kontrol | P7 immutable 684 tracked Markdown baseline, 440 valid local +5 errors; three scope-claimed files fixed 5 paths, exact commit link regression gate, 588 external/root omitted. |
 | 190 | V | Draw.io | Gerçek ESM grup grafiği 11 Draw.io XML hücresi, 3 grup arası kenar; Mermaid ve Draw.io dosyası. |
 | 191 | V | README canlı adres | P11 exact README 9 external links + loopback, 10 real HEAD checks incl protected version 401 and owner redirect; 6 fixture, static source-only CI; no authenticated access or full third-party content proof. |
-| 192 | P | Belge/araştırma ayırma | Mevcut docs/kategoriler korunuyor, global taşıma yok. |
-| 193 | P | Çelişkili doküman birleştirme | 21 kanonik belgenin exact tekrar/URL/revision çatışması tarandı, 0 aday; semantik arşiv birleştirmesi yok. |
+| 192 | P | Belge/araştırma ayırma | P12 new canonical/status/research/evidence/implementation roles for 10 actual versioned references; old docs not moved, global classification still partial. |
+| 193 | P | Çelişkili doküman birleştirme | P12 explicit structured duplicate authority/accepted/supersession detection, 15 fixtures; no whole-repo semantic merging. |
 | 194 | V | Sürüm notu | İki Git SHA arasında otomatize JSON/Markdown sürüm/devir notu, 47 real diff, 6 belge, 0 kırık yerel bağlantı. |
 | 195 | P | Saklama | Yeni workflow artefaktı 7 gün; eski çıktı politikası yok. |
 | 196 | P | Anonim hata tekrar | Seed ve test runner; oyuncu raporu otomasyonu yok. |
@@ -259,3 +259,6 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 
 ## On birinci paket kanıtları
 - [README canlı bağlantı sözleşmesi ve Android doğrulaması](../../tools/repo_excellence/readme_live_P11_EVIDENCE.md), [tekrar/karantina kanıtı](../../tools/repo_excellence/retry_quarantine_README.md), [77 klip ayak hedefi tanısı](../../tools/repo_excellence/assets_P11_MOTION_CONTACT_EVIDENCE.md), [250 prosedürel kat topology](../../tools/repo_excellence/floor_topology_native_README.md), [reddedilen composer prewarm](../../tools/repo_excellence/perf_FIXED_PASS_P10.md).
+
+## On ikinci paket kanıtları
+- [Toolchain ve pre-commit](../../tools/repo_excellence/toolchain_P12_EVIDENCE.md), [ADR kaynak dizini](../adr/README.md), [ölçüm provenance](../../tools/repo_excellence/measurement_index_README.md), [authored floor seçimi](../../tools/repo_excellence/floor_topology_authored_README.md), [PSys CPU ve görsel eşlik](../../tools/repo_excellence/perf_PSYS_UPDATE_P12.md).

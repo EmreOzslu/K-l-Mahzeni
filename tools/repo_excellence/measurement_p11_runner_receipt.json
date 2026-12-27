@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "commit": "55aad962a84cbbf46520cde62f296d2ec3dd37f8",
+  "worktree_clean": true,
+  "commit_after": "55aad962a84cbbf46520cde62f296d2ec3dd37f8",
+  "started": "2026-12-27T00:39:58.267Z",
+  "seed": 314159,
+  "scope": "local synthetic; browser != physical device",
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "id": "R200-claim-scope",
+      "mode": "host",
+      "tags": [
+        "coordination",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 1336,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-claim-scope --seed 314159"
+    },
+    {
+      "id": "R200-merge-candidate",
+      "mode": "host",
+      "tags": [
+        "coordination",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 1402,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-merge-candidate --seed 314159"
+    },
+    {
+      "id": "R200-serial-queue",
+      "mode": "host",
+      "tags": [
+        "coordination",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 1503,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-serial-queue --seed 314159"
+    },
+    {
+      "id": "R200-android-attestation",
+      "mode": "host",
+      "tags": [
+        "android",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 169,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-android-attestation --seed 314159"
+    },
+    {
+      "id": "R200-security-history",
+      "mode": "host",
+      "tags": [
+        "security",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 139,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-security-history --seed 314159"
+    },
+    {
+      "id": "R200-dependency-inventory",
+      "mode": "host",
+      "tags": [
+        "security",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 270,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-dependency-inventory --seed 314159"
+    },
+    {
+      "id": "R200-dependency-scan",
+      "mode": "host",
+      "tags": [
+        "security",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 141,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-dependency-scan --seed 314159"
+    },
+    {
+      "id": "R200-ktx-fixtures",
+      "mode": "host",
+      "tags": [
+        "assets",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 81,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-ktx-fixtures --seed 314159"
+    },
+    {
+      "id": "R200-normal-audit",
+      "mode": "host",
+      "tags": [
+        "assets",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 88,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-normal-audit --seed 314159"
+    },
+    {
+      "id": "R200-phase-profile",
+      "mode": "host",
+      "tags": [
+        "performance",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 116,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-phase-profile --seed 314159"
+    },
+    {
+      "id": "R200-natural-gate",
+      "mode": "host",
+      "tags": [
+        "floor",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 62,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-natural-gate --seed 314159"
+    },
+    {
+      "id": "R200-natural-route",
+      "mode": "host",
+      "tags": [
+        "floor",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 142,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-natural-route --seed 314159"
+    },
+    {
+      "id": "R200-combat-idempotency",
+      "mode": "host",
+      "tags": [
+        "combat",
+        "quality",
+        "quick"
+      ],
+      "status": "passed",
+      "ms": 623,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-combat-idempotency --seed 314159"
+    },
+    {
+      "id": "R200-loot-roll-idempotency",
+      "mode": "host",
+      "tags": [
+        "loot",
+        "quality",
+        "quick"
+      ],
+      "status": "passed",
+      "ms": 1556,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-loot-roll-idempotency --seed 314159"
+    },
+    {
+      "id": "R200-pickup-idempotency",
+      "mode": "host",
+      "tags": [
+        "loot",
+        "quality",
+        "quick"
+      ],
+      "status": "passed",
+      "ms": 300,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-pickup-idempotency --seed 314159"
+    },
+    {
+      "id": "R200-doc-link-inventory",
+      "mode": "host",
+      "tags": [
+        "docs",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 99,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-doc-link-inventory --seed 314159"
+    },
+    {
+      "id": "R200-workflow-matrix",
+      "mode": "host",
+      "tags": [
+        "security",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 200,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-workflow-matrix --seed 314159"
+    },
+    {
+      "id": "R200-branch-inventory",
+      "mode": "host",
+      "tags": [
+        "coordination",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 381,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-branch-inventory --seed 314159"
+    },
+    {
+      "id": "R200-bitmap-fixtures",
+      "mode": "host",
+      "tags": [
+        "assets",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 75,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-bitmap-fixtures --seed 314159"
+    },
+    {
+      "id": "R200-fence-fixtures",
+      "mode": "host",
+      "tags": [
+        "performance",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 46,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-fence-fixtures --seed 314159"
+    },
+    {
+      "id": "R200-event-gate",
+      "mode": "host",
+      "tags": [
+        "combat",
+        "quality",
+        "quick"
+      ],
+      "status": "passed",
+      "ms": 4863,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-event-gate --seed 314159"
+    },
+    {
+      "id": "R200-codeql-evidence",
+      "mode": "host",
+      "tags": [
+        "security",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 59,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-codeql-evidence --seed 314159"
+    },
+    {
+      "id": "R200-kiyamet-meshopt",
+      "mode": "host",
+      "tags": [
+        "assets",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 75,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-kiyamet-meshopt --seed 314159"
+    },
+    {
+      "id": "R200-late-program",
+      "mode": "host",
+      "tags": [
+        "performance",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 84,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-late-program --seed 314159"
+    },
+    {
+      "id": "R200-workflow-integrity",
+      "mode": "host",
+      "tags": [
+        "coordination",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 138,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-workflow-integrity --seed 314159"
+    },
+    {
+      "id": "R200-settings-boot",
+      "mode": "host",
+      "tags": [
+        "settings",
+        "quality",
+        "quick"
+      ],
+      "status": "passed",
+      "ms": 227,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-settings-boot --seed 314159"
+    },
+    {
+      "id": "R200-settings-security",
+      "mode": "host",
+      "tags": [
+        "security",
+        "settings",
+        "quality",
+        "quick"
+      ],
+      "status": "passed",
+      "ms": 126,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-settings-security --seed 314159"
+    },
+    {
+      "id": "R200-rig-contract",
+      "mode": "host",
+      "tags": [
+        "assets",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 120,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-rig-contract --seed 314159"
+    },
+    {
+      "id": "R200-readme-url-contract",
+      "mode": "host",
+      "tags": [
+        "docs",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 86,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-readme-url-contract --seed 314159"
+    },
+    {
+      "id": "R200-retry-quarantine",
+      "mode": "host",
+      "tags": [
+        "quality",
+        "harness"
+      ],
+      "status": "passed",
+      "ms": 210,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-retry-quarantine --seed 314159"
+    },
+    {
+      "id": "R200-motion-contact",
+      "mode": "host",
+      "tags": [
+        "assets",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 114,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-motion-contact --seed 314159"
+    },
+    {
+      "id": "R200-floor-topology",
+      "mode": "host",
+      "tags": [
+        "floor",
+        "quality"
+      ],
+      "status": "passed",
+      "ms": 1739,
+      "exit": 0,
+      "replay": "node tools/repo_excellence/test_runner.cjs --suite R200-floor-topology --seed 314159"
+    }
+  ]
+}
