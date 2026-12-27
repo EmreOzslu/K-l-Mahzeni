@@ -1,0 +1,1341 @@
+{
+  "schema": 1,
+  "release": "f4fbbfecbc4b98f48a76ae4f4e8078482a919cd9",
+  "hashes": {
+    "vendor/three-r147/build/three.min.js": "8b41499f3932967697b34e89fdb7a077920380946ea2f5d410345ddb62f76550",
+    "src/js/x/997_sovalye_vurus.js": "05479cd7a76181bf931b381fed2267325a3463547f1db6f104ade1fafb979326",
+    "tools/sovalye_vurus/motor.js": "708a70ed07263e47d6fbc16fc07cb3e6030d6c599c74f28085692f7960a66633",
+    "assets/hareket/vurus997.bin": "069a15a06af1dd87ae1522bb67e706ebc38a6e8a52b3ec51989f725dfa9c2367",
+    "assets/hero/sovalye.glb": "5e8187d9245a8e00fdda039c76e9847a9a9799b42f734621d941093a9f836502",
+    "tools/sovalye_vurus/klipler.js": "d0d3de7e3af4825f66d783aa3f96a53fb1c91e00e0eb8df7d05d3e87310d086a",
+    "src/js/x/1148_cadi_buyu.js": "2dde2845b0b92ccbfbf206fa2c0ba1f1787774a5216afc370f0af1c6db6124bc",
+    "assets/hareket/cadi1148.bin": "0d7df1433a34e695809f30c3d41a32726259f8e8cd96fdb668950b30f26e7864",
+    "assets/hero/cadi.glb": "4445b2834f9cc2874043beeb808e2eff3cce0d6b975442621ed797d1d3c588ce",
+    "tools/cadi_buyu/klipler.js": "1ea7a5c20e0d6c746669e39d907a3d4bbe76700ddb099c9bef1ea45f21bb7b0b",
+    "tools/sovalye_vurus/pisir.cjs": "f0f9f633281438ef804595970bda3f4f691a5a164b7973cc3645bffd8a9a2bc7"
+  },
+  "thresholds": {
+    "hz": 120,
+    "restY": 0.02,
+    "contactHeight": 0.003,
+    "contactTargetSpeed": 0.006,
+    "minContactTicks": 12
+  },
+  "classes": {
+    "sovalye": {
+      "clips": 39,
+      "bank": "assets/hareket/vurus997.bin",
+      "bytes": 465412,
+      "stored_keys": 2336,
+      "dense_samples": 6477,
+      "contact_windows": 53,
+      "contact_seconds": 13.441666666666666,
+      "clips_without_qualifying_contact_window": 9,
+      "windows_over_5mm_incremental_drift": 2,
+      "windows_over_10mm_incremental_drift": 0,
+      "worst_contact_windows": [
+        {
+          "clip": "blades_5",
+          "side": "left",
+          "startTick": 96,
+          "endTick": 123,
+          "duration": 0.225,
+          "sourceDrift": 1.8725309830014146e-08,
+          "packedDrift": 0.00635808097313204,
+          "codecIncrementalDrift": 0.006358081385438171,
+          "sourceTarget": 1.6647862208730384e-07,
+          "packedTarget": 0.006236468070388951,
+          "codecResidual": 0.006236319219126842
+        },
+        {
+          "clip": "blades_5",
+          "side": "right",
+          "startTick": 96,
+          "endTick": 122,
+          "duration": 0.21666666666666667,
+          "sourceDrift": 5.21616705404449e-09,
+          "packedDrift": 0.005157021239819233,
+          "codecIncrementalDrift": 0.0051570214646568515,
+          "sourceTarget": 1.7292680449654766e-07,
+          "packedTarget": 0.005172358492824054,
+          "codecResidual": 0.005172275257733452
+        },
+        {
+          "clip": "sword_1",
+          "side": "right",
+          "startTick": 40,
+          "endTick": 60,
+          "duration": 0.16666666666666666,
+          "sourceDrift": 8.665701274545881e-09,
+          "packedDrift": 0.00486339973163118,
+          "codecIncrementalDrift": 0.004863395498174067,
+          "sourceTarget": 1.7532257600957995e-07,
+          "packedTarget": 0.004854417616790951,
+          "codecResidual": 0.004854345970955426
+        },
+        {
+          "clip": "sword_0",
+          "side": "left",
+          "startTick": 43,
+          "endTick": 62,
+          "duration": 0.15833333333333333,
+          "sourceDrift": 1.749213437908033e-08,
+          "packedDrift": 0.004793842868161506,
+          "codecIncrementalDrift": 0.004793843679613771,
+          "sourceTarget": 1.2346987036977087e-07,
+          "packedTarget": 0.0054344367878710964,
+          "codecResidual": 0.005434495644298719
+        },
+        {
+          "clip": "mace_2",
+          "side": "left",
+          "startTick": 60,
+          "endTick": 101,
+          "duration": 0.3416666666666667,
+          "sourceDrift": 7.500631328098298e-09,
+          "packedDrift": 0.004497882638753389,
+          "codecIncrementalDrift": 0.004497889471705102,
+          "sourceTarget": 1.638767357510166e-07,
+          "packedTarget": 0.00446522475811385,
+          "codecResidual": 0.0044651831916024416
+        },
+        {
+          "clip": "great_2",
+          "side": "left",
+          "startTick": 60,
+          "endTick": 103,
+          "duration": 0.35833333333333334,
+          "sourceDrift": 7.956512082115946e-09,
+          "packedDrift": 0.004262147433289046,
+          "codecIncrementalDrift": 0.004262144661891625,
+          "sourceTarget": 1.670876830368985e-07,
+          "packedTarget": 0.004220814869138677,
+          "codecResidual": 0.004220978577785152
+        },
+        {
+          "clip": "s_deprem",
+          "side": "left",
+          "startTick": 192,
+          "endTick": 210,
+          "duration": 0.15,
+          "sourceDrift": 9.125089094706594e-09,
+          "packedDrift": 0.003939378648935763,
+          "codecIncrementalDrift": 0.003939380809323158,
+          "sourceTarget": 1.1217029304373796e-07,
+          "packedTarget": 0.0038707267996408085,
+          "codecResidual": 0.003870696720879502
+        },
+        {
+          "clip": "s_alev",
+          "side": "left",
+          "startTick": 142,
+          "endTick": 174,
+          "duration": 0.26666666666666666,
+          "sourceDrift": 5.164311041367668e-09,
+          "packedDrift": 0.0037768528100792613,
+          "codecIncrementalDrift": 0.003776851951243467,
+          "sourceTarget": 1.0877427226749766e-07,
+          "packedTarget": 0.0026594027632881553,
+          "codecResidual": 0.002659355473951376
+        },
+        {
+          "clip": "flail_3",
+          "side": "left",
+          "startTick": 67,
+          "endTick": 110,
+          "duration": 0.35833333333333334,
+          "sourceDrift": 7.650190248549991e-09,
+          "packedDrift": 0.003700843962492452,
+          "codecIncrementalDrift": 0.0037008485934990295,
+          "sourceTarget": 1.609769778082206e-07,
+          "packedTarget": 0.0036375605785757274,
+          "codecResidual": 0.0036375961168844313
+        },
+        {
+          "clip": "s_ezici",
+          "side": "left",
+          "startTick": 156,
+          "endTick": 180,
+          "duration": 0.2,
+          "sourceDrift": 3.2619069172418375e-08,
+          "packedDrift": 0.0036829022941551447,
+          "codecIncrementalDrift": 0.0036828985228564756,
+          "sourceTarget": 1.2834956607388917e-07,
+          "packedTarget": 0.0036682356234109498,
+          "codecResidual": 0.003668299401087057
+        }
+      ],
+      "minBallYAfterGroundCorrection": 0.026010367101571424,
+      "metrics": {
+        "quat": {
+          "samples": 142494,
+          "max": 1.3004099603870485,
+          "worstClip": "s_gok",
+          "worstClipP95": 0.7773606266678253,
+          "pooledRMS": 0.2609783222038699
+        },
+        "pelvis": {
+          "samples": 6477,
+          "max": 0.0039620365675757325,
+          "worstClip": "great_2",
+          "worstClipP95": 0.0034461311686311033,
+          "pooledRMS": 0.001196794524963311
+        },
+        "footPre": {
+          "samples": 25908,
+          "max": 0.019183811360461097,
+          "worstClip": "great_1",
+          "worstClipP95": 0.009194836563287198,
+          "pooledRMS": 0.0023430490934156145
+        },
+        "footPost": {
+          "samples": 25908,
+          "max": 0.019183811360461097,
+          "worstClip": "great_1",
+          "worstClipP95": 0.009055934693482343,
+          "pooledRMS": 0.002343587654124325
+        },
+        "horizontal": {
+          "samples": 25908,
+          "max": 0.018462662769838028,
+          "worstClip": "great_1",
+          "worstClipP95": 0.009046786688757757,
+          "pooledRMS": 0.0020104396326003694
+        },
+        "groundLiftDifference": {
+          "samples": 6477,
+          "max": 0.009459706773410986,
+          "worstClip": "great_1",
+          "worstClipP95": 0.004295810663976177,
+          "pooledRMS": 0.0006201135356361201
+        },
+        "contactCodecError": {
+          "samples": 1666,
+          "max": 0.006236319219126842,
+          "worstClip": "blades_5",
+          "worstClipP95": 0.0036772431887360404,
+          "pooledRMS": 0.0007524963572752004
+        },
+        "sourceTargetError": {
+          "samples": 1666,
+          "max": 2.0704147492242505e-07,
+          "worstClip": "s_alev",
+          "worstClipP95": 2.0644792788914658e-07,
+          "pooledRMS": 1.384129334005642e-07
+        },
+        "packedTargetError": {
+          "samples": 1666,
+          "max": 0.006236468070388951,
+          "worstClip": "blades_5",
+          "worstClipP95": 0.003677088897943343,
+          "pooledRMS": 0.0007524951581739758
+        },
+        "sourceWindowDrift": {
+          "samples": 53,
+          "max": 2.9633817490860823e-07,
+          "worstClip": "sword_2",
+          "worstClipP95": 3.997501632225816e-08,
+          "pooledRMS": 4.8557173768419556e-08
+        },
+        "packedWindowDrift": {
+          "samples": 53,
+          "max": 0.00635808097313204,
+          "worstClip": "blades_5",
+          "worstClipP95": 0.005157021239819233,
+          "pooledRMS": 0.0027733561556091625
+        },
+        "codecWindowIncrementalDrift": {
+          "samples": 53,
+          "max": 0.006358081385438171,
+          "worstClip": "blades_5",
+          "worstClipP95": 0.0051570214646568515,
+          "pooledRMS": 0.0027733573042895807
+        }
+      },
+      "clip_metrics": [
+        {
+          "name": "great_0",
+          "samples": 145,
+          "keys": 59,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2966828568817765,
+          "maxPelvis": 0.003601896273092655,
+          "maxFootPost": 0.01154422708382388,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "great_1",
+          "samples": 139,
+          "keys": 51,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.299824915686873,
+          "maxPelvis": 0.0038441026606863423,
+          "maxFootPost": 0.019183811360461097,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "great_2",
+          "samples": 175,
+          "keys": 52,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2933954702287023,
+          "maxPelvis": 0.0039620365675757325,
+          "maxFootPost": 0.011712198892766265,
+          "maxContactCodecError": 0.004220978577785152,
+          "maxCodecWindowIncrementalDrift": 0.004262144661891625
+        },
+        {
+          "name": "sword_0",
+          "samples": 121,
+          "keys": 38,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2889466706670836,
+          "maxPelvis": 0.003855235543451473,
+          "maxFootPost": 0.016488023441174008,
+          "maxContactCodecError": 0.005434495644298719,
+          "maxCodecWindowIncrementalDrift": 0.004793843679613771
+        },
+        {
+          "name": "sword_1",
+          "samples": 121,
+          "keys": 49,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.284243285771538,
+          "maxPelvis": 0.003684543465078715,
+          "maxFootPost": 0.011803087149217687,
+          "maxContactCodecError": 0.004854345970955426,
+          "maxCodecWindowIncrementalDrift": 0.004863395498174067
+        },
+        {
+          "name": "sword_2",
+          "samples": 163,
+          "keys": 76,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2749222283386417,
+          "maxPelvis": 0.0037549946887076805,
+          "maxFootPost": 0.00942826164663108,
+          "maxContactCodecError": 0.0030261131819843477,
+          "maxCodecWindowIncrementalDrift": 0.003085596882557551
+        },
+        {
+          "name": "axe_0",
+          "samples": 139,
+          "keys": 65,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.289610965543533,
+          "maxPelvis": 0.0037115937609804527,
+          "maxFootPost": 0.011644025703990542,
+          "maxContactCodecError": 0.0027260544943785957,
+          "maxCodecWindowIncrementalDrift": 0.0033705782078839223
+        },
+        {
+          "name": "axe_1",
+          "samples": 139,
+          "keys": 57,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2735714242606222,
+          "maxPelvis": 0.003268985423864553,
+          "maxFootPost": 0.00899296175112834,
+          "maxContactCodecError": 0.0017945530683780057,
+          "maxCodecWindowIncrementalDrift": 0.0021348384572405336
+        },
+        {
+          "name": "axe_2",
+          "samples": 187,
+          "keys": 69,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2824049194807463,
+          "maxPelvis": 0.0035850778836390954,
+          "maxFootPost": 0.010921678440705358,
+          "maxContactCodecError": 0.0031432787083083124,
+          "maxCodecWindowIncrementalDrift": 0.0031529548669929396
+        },
+        {
+          "name": "mace_0",
+          "samples": 127,
+          "keys": 41,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2470472709962654,
+          "maxPelvis": 0.003912825018630671,
+          "maxFootPost": 0.010686219068601682,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "mace_1",
+          "samples": 127,
+          "keys": 57,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2796214118074514,
+          "maxPelvis": 0.0026404975682992322,
+          "maxFootPost": 0.017434264838997342,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "mace_2",
+          "samples": 169,
+          "keys": 55,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.291976130836707,
+          "maxPelvis": 0.003869754142606433,
+          "maxFootPost": 0.009977673823651376,
+          "maxContactCodecError": 0.0044651831916024416,
+          "maxCodecWindowIncrementalDrift": 0.004497889471705102
+        },
+        {
+          "name": "hammer_0",
+          "samples": 181,
+          "keys": 57,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.296316342933799,
+          "maxPelvis": 0.0037794736599516426,
+          "maxFootPost": 0.014220573172830694,
+          "maxContactCodecError": 0.0005880623268040939,
+          "maxCodecWindowIncrementalDrift": 0.0006406168605693768
+        },
+        {
+          "name": "hammer_1",
+          "samples": 223,
+          "keys": 81,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2994353926814683,
+          "maxPelvis": 0.003949445601682362,
+          "maxFootPost": 0.008809747979364409,
+          "maxContactCodecError": 0.0008898215726460869,
+          "maxCodecWindowIncrementalDrift": 0.0010504290431948796
+        },
+        {
+          "name": "spear_0",
+          "samples": 103,
+          "keys": 39,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2529741494348592,
+          "maxPelvis": 0.0033415186191456596,
+          "maxFootPost": 0.007958154604998196,
+          "maxContactCodecError": 0.00279067311057202,
+          "maxCodecWindowIncrementalDrift": 0.0027810937420001706
+        },
+        {
+          "name": "spear_1",
+          "samples": 109,
+          "keys": 40,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2935599991162705,
+          "maxPelvis": 0.0037909079450333285,
+          "maxFootPost": 0.011386378880154516,
+          "maxContactCodecError": 0.000588515069969823,
+          "maxCodecWindowIncrementalDrift": 0.00041060294352250767
+        },
+        {
+          "name": "spear_2",
+          "samples": 127,
+          "keys": 46,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2830185771870561,
+          "maxPelvis": 0.0033793567498684733,
+          "maxFootPost": 0.011604465932131013,
+          "maxContactCodecError": 0.000624599794790455,
+          "maxCodecWindowIncrementalDrift": 0.0008648382143236428
+        },
+        {
+          "name": "spear_3",
+          "samples": 169,
+          "keys": 51,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2914730941934283,
+          "maxPelvis": 0.0029257052397278667,
+          "maxFootPost": 0.014245020201922858,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "blades_0",
+          "samples": 97,
+          "keys": 56,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2801809771193882,
+          "maxPelvis": 0.0035780766029873995,
+          "maxFootPost": 0.004141437273317836,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "blades_1",
+          "samples": 97,
+          "keys": 42,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2598715520397366,
+          "maxPelvis": 0.0024031670822864067,
+          "maxFootPost": 0.007672036865951844,
+          "maxContactCodecError": 0.0019875710267819205,
+          "maxCodecWindowIncrementalDrift": 0.001993651240707531
+        },
+        {
+          "name": "blades_2",
+          "samples": 109,
+          "keys": 39,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2693068935844642,
+          "maxPelvis": 0.003926234020213636,
+          "maxFootPost": 0.008825293760899713,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "blades_5",
+          "samples": 163,
+          "keys": 69,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2936693073435055,
+          "maxPelvis": 0.003883739412708095,
+          "maxFootPost": 0.01565287883368547,
+          "maxContactCodecError": 0.006236319219126842,
+          "maxCodecWindowIncrementalDrift": 0.006358081385438171
+        },
+        {
+          "name": "flail_0",
+          "samples": 151,
+          "keys": 74,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2767605103304263,
+          "maxPelvis": 0.0038737032877057104,
+          "maxFootPost": 0.008663652109133982,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "flail_1",
+          "samples": 145,
+          "keys": 71,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2799912032602228,
+          "maxPelvis": 0.002923683239315596,
+          "maxFootPost": 0.011833088370025738,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "flail_3",
+          "samples": 175,
+          "keys": 58,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2945127924233113,
+          "maxPelvis": 0.0038858438602590996,
+          "maxFootPost": 0.010034400362056292,
+          "maxContactCodecError": 0.0036375961168844313,
+          "maxCodecWindowIncrementalDrift": 0.0037008485934990295
+        },
+        {
+          "name": "s_ezici",
+          "samples": 181,
+          "keys": 73,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2943432975492384,
+          "maxPelvis": 0.003750429999994072,
+          "maxFootPost": 0.00933185725335404,
+          "maxContactCodecError": 0.003668299401087057,
+          "maxCodecWindowIncrementalDrift": 0.0036828985228564756
+        },
+        {
+          "name": "s_nara",
+          "samples": 193,
+          "keys": 40,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2940226056370392,
+          "maxPelvis": 0.003505709181324875,
+          "maxFootPost": 0.009357465271847613,
+          "maxContactCodecError": 0.003231143634456839,
+          "maxCodecWindowIncrementalDrift": 0.0030034526049413286
+        },
+        {
+          "name": "s_hamle",
+          "samples": 217,
+          "keys": 81,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2952511461364473,
+          "maxPelvis": 0.003919676148533249,
+          "maxFootPost": 0.009756052040483765,
+          "maxContactCodecError": 0.0026366365849715876,
+          "maxCodecWindowIncrementalDrift": 0.0025830468878551495
+        },
+        {
+          "name": "s_kasirga",
+          "samples": 229,
+          "keys": 88,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2878052876724837,
+          "maxPelvis": 0.003569942183543927,
+          "maxFootPost": 0.013233586617602497,
+          "maxContactCodecError": 0.0006992479281805829,
+          "maxCodecWindowIncrementalDrift": 0.0007056996004268142
+        },
+        {
+          "name": "s_alev",
+          "samples": 175,
+          "keys": 71,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.283501207343249,
+          "maxPelvis": 0.0034283272147748642,
+          "maxFootPost": 0.010011621565576317,
+          "maxContactCodecError": 0.0045464273931286716,
+          "maxCodecWindowIncrementalDrift": 0.003776851951243467
+        },
+        {
+          "name": "s_kalkan",
+          "samples": 163,
+          "keys": 43,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2919311675794711,
+          "maxPelvis": 0.0037557270806220515,
+          "maxFootPost": 0.012505605136789963,
+          "maxContactCodecError": 0.0032088729496106997,
+          "maxCodecWindowIncrementalDrift": 0.0029376301938087565
+        },
+        {
+          "name": "s_deprem",
+          "samples": 211,
+          "keys": 69,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2825098293108042,
+          "maxPelvis": 0.003958455069777603,
+          "maxFootPost": 0.013920124181866327,
+          "maxContactCodecError": 0.003870696720879502,
+          "maxCodecWindowIncrementalDrift": 0.003939380809323158
+        },
+        {
+          "name": "s_kilic",
+          "samples": 181,
+          "keys": 46,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2955602079482995,
+          "maxPelvis": 0.0030070801420267875,
+          "maxFootPost": 0.010217475685684744,
+          "maxContactCodecError": 0.002796618463967074,
+          "maxCodecWindowIncrementalDrift": 0.00287137026290913
+        },
+        {
+          "name": "s_yeryarigi",
+          "samples": 199,
+          "keys": 51,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2966785737740654,
+          "maxPelvis": 0.003897505985510285,
+          "maxFootPost": 0.01443005381288834,
+          "maxContactCodecError": 0.002306329077471649,
+          "maxCodecWindowIncrementalDrift": 0.0025851233130209437
+        },
+        {
+          "name": "s_gok",
+          "samples": 217,
+          "keys": 75,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.3004099603870485,
+          "maxPelvis": 0.0035874897856974647,
+          "maxFootPost": 0.008034381452086573,
+          "maxContactCodecError": 0.0025459464267060927,
+          "maxCodecWindowIncrementalDrift": 0.0025692474302231785
+        },
+        {
+          "name": "s_zincir",
+          "samples": 199,
+          "keys": 84,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2869044170846629,
+          "maxPelvis": 0.0038929810807754343,
+          "maxFootPost": 0.010174040115840593,
+          "maxContactCodecError": 0.00043294055120389105,
+          "maxCodecWindowIncrementalDrift": 0.0007080997750599057
+        },
+        {
+          "name": "s_kiyamet",
+          "samples": 253,
+          "keys": 81,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2980947709635102,
+          "maxPelvis": 0.003873534729826076,
+          "maxFootPost": 0.012184274148597149,
+          "maxContactCodecError": 0.003255384051770184,
+          "maxCodecWindowIncrementalDrift": 0.0033144563472840265
+        },
+        {
+          "name": "s_cap110",
+          "samples": 241,
+          "keys": 79,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2848942213314047,
+          "maxPelvis": 0.003956773916943839,
+          "maxFootPost": 0.009035311063553262,
+          "maxContactCodecError": 0.0012747882608506718,
+          "maxCodecWindowIncrementalDrift": 0.001296696568026348
+        },
+        {
+          "name": "s_cap310",
+          "samples": 217,
+          "keys": 63,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.2817458585876045,
+          "maxPelvis": 0.003373692979741486,
+          "maxFootPost": 0.008953233666335764,
+          "maxContactCodecError": 0.0035020729882685175,
+          "maxCodecWindowIncrementalDrift": 0.003503738309769066
+        }
+      ]
+    },
+    "cadi": {
+      "clips": 38,
+      "bank": "assets/hareket/cadi1148.bin",
+      "bytes": 366132,
+      "stored_keys": 1843,
+      "dense_samples": 6164,
+      "contact_windows": 28,
+      "contact_seconds": 9.508333333333333,
+      "clips_without_qualifying_contact_window": 18,
+      "windows_over_5mm_incremental_drift": 3,
+      "windows_over_10mm_incremental_drift": 0,
+      "worst_contact_windows": [
+        {
+          "clip": "c_buzmizrak",
+          "side": "right",
+          "startTick": 128,
+          "endTick": 156,
+          "duration": 0.23333333333333334,
+          "sourceDrift": 4.860356257930701e-08,
+          "packedDrift": 0.00977282467600286,
+          "codecIncrementalDrift": 0.00977286467948349,
+          "sourceTarget": 2.714990716284951e-07,
+          "packedTarget": 0.00683395633007389,
+          "codecResidual": 0.006834144458309847
+        },
+        {
+          "clip": "twand_2",
+          "side": "left",
+          "startTick": 113,
+          "endTick": 144,
+          "duration": 0.25833333333333336,
+          "sourceDrift": 3.072199143799828e-08,
+          "packedDrift": 0.008077724605581683,
+          "codecIncrementalDrift": 0.00807770692006203,
+          "sourceTarget": 2.8490315353361564e-07,
+          "packedTarget": 0.008065421891539247,
+          "codecResidual": 0.008065541534490373
+        },
+        {
+          "clip": "wand_2",
+          "side": "left",
+          "startTick": 118,
+          "endTick": 162,
+          "duration": 0.36666666666666664,
+          "sourceDrift": 1.3754261971989478e-07,
+          "packedDrift": 0.006143517439749055,
+          "codecIncrementalDrift": 0.006143530734010886,
+          "sourceTarget": 3.030962610213197e-07,
+          "packedTarget": 0.006083631411508701,
+          "codecResidual": 0.006083563054392334
+        },
+        {
+          "clip": "c_tesla",
+          "side": "left",
+          "startTick": 0,
+          "endTick": 21,
+          "duration": 0.175,
+          "sourceDrift": 8.385241501794053e-08,
+          "packedDrift": 0.0037399402469094215,
+          "codecIncrementalDrift": 0.003739886767988327,
+          "sourceTarget": 1.5867970763981447e-07,
+          "packedTarget": 0.0036705659830253688,
+          "codecResidual": 0.00367061164388691
+        },
+        {
+          "clip": "c_yildirim",
+          "side": "left",
+          "startTick": 144,
+          "endTick": 187,
+          "duration": 0.35833333333333334,
+          "sourceDrift": 1.825592754703653e-08,
+          "packedDrift": 0.0030914488362457065,
+          "codecIncrementalDrift": 0.003091459127359175,
+          "sourceTarget": 3.8312193699771004e-07,
+          "packedTarget": 0.0031350423473501168,
+          "codecResidual": 0.0031350435232533826
+        },
+        {
+          "clip": "lstaff_1",
+          "side": "left",
+          "startTick": 103,
+          "endTick": 142,
+          "duration": 0.325,
+          "sourceDrift": 2.0499671909489897e-08,
+          "packedDrift": 0.002912559500318914,
+          "codecIncrementalDrift": 0.002912545182511139,
+          "sourceTarget": 3.853973414280561e-07,
+          "packedTarget": 0.0029263930341006396,
+          "codecResidual": 0.002926697300843267
+        },
+        {
+          "clip": "c_ejder",
+          "side": "left",
+          "startTick": 31,
+          "endTick": 103,
+          "duration": 0.6,
+          "sourceDrift": 1.2378241157845706e-08,
+          "packedDrift": 0.002896155534798167,
+          "codecIncrementalDrift": 0.0028961521519388213,
+          "sourceTarget": 3.728114345449991e-07,
+          "packedTarget": 0.0028770196025632066,
+          "codecResidual": 0.00287665182494724
+        },
+        {
+          "clip": "athame_3",
+          "side": "left",
+          "startTick": 89,
+          "endTick": 125,
+          "duration": 0.3,
+          "sourceDrift": 1.9578032551903933e-08,
+          "packedDrift": 0.002799710104436294,
+          "codecIncrementalDrift": 0.0027997064447704712,
+          "sourceTarget": 3.511604534663087e-07,
+          "packedTarget": 0.0023617924045362644,
+          "codecResidual": 0.0023621191005625615
+        },
+        {
+          "clip": "scepter_1",
+          "side": "left",
+          "startTick": 149,
+          "endTick": 210,
+          "duration": 0.5083333333333333,
+          "sourceDrift": 1.7222955801661861e-07,
+          "packedDrift": 0.0027472620259277173,
+          "codecIncrementalDrift": 0.002747291031493702,
+          "sourceTarget": 2.7721733979481694e-07,
+          "packedTarget": 0.0027651985925723588,
+          "codecResidual": 0.002765176128872599
+        },
+        {
+          "clip": "tome_2",
+          "side": "left",
+          "startTick": 34,
+          "endTick": 79,
+          "duration": 0.375,
+          "sourceDrift": 1.345004216511602e-08,
+          "packedDrift": 0.002436059319724099,
+          "codecIncrementalDrift": 0.0024360625274146472,
+          "sourceTarget": 3.5821676965098783e-07,
+          "packedTarget": 0.0024979128628077403,
+          "codecResidual": 0.0024982660337053747
+        }
+      ],
+      "minBallYAfterGroundCorrection": 0.026016641097092216,
+      "metrics": {
+        "quat": {
+          "samples": 135608,
+          "max": 1.300577965638074,
+          "worstClip": "lstaff_1",
+          "worstClipP95": 0.8164328104208003,
+          "pooledRMS": 0.26552082393847104
+        },
+        "pelvis": {
+          "samples": 6164,
+          "max": 0.003987498181491741,
+          "worstClip": "scepter_1",
+          "worstClipP95": 0.003441416062434127,
+          "pooledRMS": 0.0011090074571220203
+        },
+        "footPre": {
+          "samples": 24656,
+          "max": 0.01947770990000789,
+          "worstClip": "tome_2",
+          "worstClipP95": 0.008986940330871378,
+          "pooledRMS": 0.001829276682736068
+        },
+        "footPost": {
+          "samples": 24656,
+          "max": 0.01947770990000789,
+          "worstClip": "tome_2",
+          "worstClipP95": 0.008986940330871378,
+          "pooledRMS": 0.0018262567972704598
+        },
+        "horizontal": {
+          "samples": 24656,
+          "max": 0.01934160736915204,
+          "worstClip": "tome_2",
+          "worstClipP95": 0.008065541534490359,
+          "pooledRMS": 0.001502732377822934
+        },
+        "groundLiftDifference": {
+          "samples": 6164,
+          "max": 0.005721709728925953,
+          "worstClip": "wand_0",
+          "worstClipP95": 0,
+          "pooledRMS": 0.00017379139693659914
+        },
+        "contactCodecError": {
+          "samples": 1169,
+          "max": 0.008065541534490373,
+          "worstClip": "twand_2",
+          "worstClipP95": 0.0071183318661354,
+          "pooledRMS": 0.0010171294606825657
+        },
+        "sourceTargetError": {
+          "samples": 1169,
+          "max": 3.87775053033157e-07,
+          "worstClip": "staff_2",
+          "worstClipP95": 3.877590849823851e-07,
+          "pooledRMS": 3.015313018734782e-07
+        },
+        "packedTargetError": {
+          "samples": 1169,
+          "max": 0.008065421891539247,
+          "worstClip": "twand_2",
+          "worstClipP95": 0.007118211041759746,
+          "pooledRMS": 0.0010171144057674944
+        },
+        "sourceWindowDrift": {
+          "samples": 28,
+          "max": 1.9290207474001252e-07,
+          "worstClip": "c_alevduvar",
+          "worstClipP95": 1.3754261971989478e-07,
+          "pooledRMS": 8.26125701483707e-08
+        },
+        "packedWindowDrift": {
+          "samples": 28,
+          "max": 0.00977282467600286,
+          "worstClip": "c_buzmizrak",
+          "worstClipP95": 0.00977282467600286,
+          "pooledRMS": 0.0032630305079816555
+        },
+        "codecWindowIncrementalDrift": {
+          "samples": 28,
+          "max": 0.00977286467948349,
+          "worstClip": "c_buzmizrak",
+          "worstClipP95": 0.00977286467948349,
+          "pooledRMS": 0.003263026075346817
+        }
+      },
+      "clip_metrics": [
+        {
+          "name": "staff_0",
+          "samples": 121,
+          "keys": 43,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2685874979666394,
+          "maxPelvis": 0.003583374286675816,
+          "maxFootPost": 0.011112949851709618,
+          "maxContactCodecError": 0.0008171145668143576,
+          "maxCodecWindowIncrementalDrift": 0.0008237560132353018
+        },
+        {
+          "name": "staff_1",
+          "samples": 127,
+          "keys": 48,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.280691923094333,
+          "maxPelvis": 0.0030553393997593656,
+          "maxFootPost": 0.014806836683230759,
+          "maxContactCodecError": 0.00029380920656605925,
+          "maxCodecWindowIncrementalDrift": 0.000291378341306991
+        },
+        {
+          "name": "staff_2",
+          "samples": 175,
+          "keys": 63,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2840547203527257,
+          "maxPelvis": 0.003768368560751438,
+          "maxFootPost": 0.007711456433653563,
+          "maxContactCodecError": 0.0012029621137078963,
+          "maxCodecWindowIncrementalDrift": 0.001203743671205048
+        },
+        {
+          "name": "lstaff_0",
+          "samples": 163,
+          "keys": 49,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2696932636095855,
+          "maxPelvis": 0.002851704245499567,
+          "maxFootPost": 0.009181201611704791,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "lstaff_1",
+          "samples": 211,
+          "keys": 76,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.300577965638074,
+          "maxPelvis": 0.003753019981230035,
+          "maxFootPost": 0.01095048827156585,
+          "maxContactCodecError": 0.002926697300843267,
+          "maxCodecWindowIncrementalDrift": 0.002912545182511139
+        },
+        {
+          "name": "wand_0",
+          "samples": 115,
+          "keys": 42,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.280379890560295,
+          "maxPelvis": 0.0035588615696058564,
+          "maxFootPost": 0.011261521789680817,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "wand_1",
+          "samples": 115,
+          "keys": 52,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2934035319128458,
+          "maxPelvis": 0.0019596925572209563,
+          "maxFootPost": 0.00799520336297191,
+          "maxContactCodecError": 0.00029704903270892224,
+          "maxCodecWindowIncrementalDrift": 0.0003042618023835904
+        },
+        {
+          "name": "wand_2",
+          "samples": 163,
+          "keys": 51,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2986268475621991,
+          "maxPelvis": 0.003710284604221621,
+          "maxFootPost": 0.010819019002949574,
+          "maxContactCodecError": 0.006083563054392334,
+          "maxCodecWindowIncrementalDrift": 0.006143530734010886
+        },
+        {
+          "name": "twand_0",
+          "samples": 85,
+          "keys": 24,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2947805777163923,
+          "maxPelvis": 0.0034246754660607567,
+          "maxFootPost": 0.003889895938130613,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "twand_1",
+          "samples": 85,
+          "keys": 26,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.26918699015044,
+          "maxPelvis": 0.0032255751849436347,
+          "maxFootPost": 0.005938551578187039,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "twand_2",
+          "samples": 145,
+          "keys": 37,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2985761465303194,
+          "maxPelvis": 0.0029352214580967346,
+          "maxFootPost": 0.014324010669032662,
+          "maxContactCodecError": 0.008065541534490373,
+          "maxCodecWindowIncrementalDrift": 0.00807770692006203
+        },
+        {
+          "name": "orb_0",
+          "samples": 127,
+          "keys": 40,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2935779791225273,
+          "maxPelvis": 0.0034020093403935472,
+          "maxFootPost": 0.00953528089146031,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "orb_1",
+          "samples": 133,
+          "keys": 42,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2225651147473016,
+          "maxPelvis": 0.003985052247303818,
+          "maxFootPost": 0.0066894248719169954,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "orb_2",
+          "samples": 187,
+          "keys": 57,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2434456102955562,
+          "maxPelvis": 0.003668440150824789,
+          "maxFootPost": 0.004635885103657116,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "tome_0",
+          "samples": 127,
+          "keys": 54,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2912449556487176,
+          "maxPelvis": 0.001939595613025948,
+          "maxFootPost": 0.008759362712975232,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "tome_1",
+          "samples": 127,
+          "keys": 32,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2915313580328716,
+          "maxPelvis": 0.003462498349295561,
+          "maxFootPost": 0.009750707453636752,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "tome_2",
+          "samples": 175,
+          "keys": 44,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.285638346837926,
+          "maxPelvis": 0.003929951583864691,
+          "maxFootPost": 0.01947770990000789,
+          "maxContactCodecError": 0.0024982660337053747,
+          "maxCodecWindowIncrementalDrift": 0.0024360625274146472
+        },
+        {
+          "name": "scepter_0",
+          "samples": 151,
+          "keys": 42,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2918856244758732,
+          "maxPelvis": 0.0027270352132081435,
+          "maxFootPost": 0.006315470665253327,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "scepter_1",
+          "samples": 211,
+          "keys": 44,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2961700126930336,
+          "maxPelvis": 0.003987498181491741,
+          "maxFootPost": 0.007443304636258002,
+          "maxContactCodecError": 0.002765176128872599,
+          "maxCodecWindowIncrementalDrift": 0.002747291031493702
+        },
+        {
+          "name": "athame_0",
+          "samples": 97,
+          "keys": 38,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2972177333605557,
+          "maxPelvis": 0.0032614822605109882,
+          "maxFootPost": 0.006325569363520041,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "athame_1",
+          "samples": 97,
+          "keys": 41,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2963347902562283,
+          "maxPelvis": 0.0031803268374052834,
+          "maxFootPost": 0.00670002944023494,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "athame_2",
+          "samples": 109,
+          "keys": 42,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2792518673058255,
+          "maxPelvis": 0.003755607633315951,
+          "maxFootPost": 0.008379115739610303,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "athame_3",
+          "samples": 175,
+          "keys": 72,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2965583179054048,
+          "maxPelvis": 0.00377456583851453,
+          "maxFootPost": 0.012489451483963465,
+          "maxContactCodecError": 0.0023621191005625615,
+          "maxCodecWindowIncrementalDrift": 0.0027997064447704712
+        },
+        {
+          "name": "c_atestopu",
+          "samples": 151,
+          "keys": 49,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2678634998666918,
+          "maxPelvis": 0.0027853965615172653,
+          "maxFootPost": 0.008721037847727172,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "c_buzhalka",
+          "samples": 163,
+          "keys": 48,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2855853044207621,
+          "maxPelvis": 0.003388545795880662,
+          "maxFootPost": 0.007472723488839868,
+          "maxContactCodecError": 0.00252342094206767,
+          "maxCodecWindowIncrementalDrift": 0.002377037028454395
+        },
+        {
+          "name": "c_zincir",
+          "samples": 157,
+          "keys": 56,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2992793175609971,
+          "maxPelvis": 0.0034818884635538913,
+          "maxFootPost": 0.007150055619951271,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "c_buzmizrak",
+          "samples": 157,
+          "keys": 41,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.286884733534406,
+          "maxPelvis": 0.003476525830159835,
+          "maxFootPost": 0.010554427554570046,
+          "maxContactCodecError": 0.006834144458309847,
+          "maxCodecWindowIncrementalDrift": 0.00977286467948349
+        },
+        {
+          "name": "c_alevduvar",
+          "samples": 175,
+          "keys": 50,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2916945096162087,
+          "maxPelvis": 0.0022752495192155785,
+          "maxFootPost": 0.009512076679267028,
+          "maxContactCodecError": 0.002006430493205773,
+          "maxCodecWindowIncrementalDrift": 0.001970200529482453
+        },
+        {
+          "name": "c_isin",
+          "samples": 139,
+          "keys": 35,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.250354861006608,
+          "maxPelvis": 0.003539600380933758,
+          "maxFootPost": 0.0034025967984221512,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "c_kar",
+          "samples": 241,
+          "keys": 39,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.294283013904194,
+          "maxPelvis": 0.003635730807848619,
+          "maxFootPost": 0.006165211191679349,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "c_yorunge",
+          "samples": 187,
+          "keys": 74,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2937596186905456,
+          "maxPelvis": 0.0018092162406622419,
+          "maxFootPost": 0.010304114173295428,
+          "maxContactCodecError": 0.00265508345893245,
+          "maxCodecWindowIncrementalDrift": 0.0019799255556261722
+        },
+        {
+          "name": "c_goktasi",
+          "samples": 253,
+          "keys": 53,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2947799720072821,
+          "maxPelvis": 0.003845814748922719,
+          "maxFootPost": 0.006445591227426955,
+          "maxContactCodecError": 0.0004000070503149743,
+          "maxCodecWindowIncrementalDrift": 0.0003671608999537304
+        },
+        {
+          "name": "c_ejder",
+          "samples": 205,
+          "keys": 45,
+          "contactWindows": 2,
+          "maxLocalAngle": 1.2756752148023074,
+          "maxPelvis": 0.0033387959569935784,
+          "maxFootPost": 0.007320104318857133,
+          "maxContactCodecError": 0.00287665182494724,
+          "maxCodecWindowIncrementalDrift": 0.0028961521519388213
+        },
+        {
+          "name": "c_buzkalkan",
+          "samples": 181,
+          "keys": 27,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2988149175222357,
+          "maxPelvis": 0.0038300265476190155,
+          "maxFootPost": 0.002043446587393596,
+          "maxContactCodecError": 0.0014690098940943357,
+          "maxCodecWindowIncrementalDrift": 0.001517110898764661
+        },
+        {
+          "name": "c_tesla",
+          "samples": 211,
+          "keys": 67,
+          "contactWindows": 3,
+          "maxLocalAngle": 1.297307426120427,
+          "maxPelvis": 0.00395272239122351,
+          "maxFootPost": 0.005862254286759003,
+          "maxContactCodecError": 0.00367061164388691,
+          "maxCodecWindowIncrementalDrift": 0.003739886767988327
+        },
+        {
+          "name": "c_yildirim",
+          "samples": 241,
+          "keys": 66,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2863417085513689,
+          "maxPelvis": 0.0035677613950739605,
+          "maxFootPost": 0.0055101557977341314,
+          "maxContactCodecError": 0.0031350435232533826,
+          "maxCodecWindowIncrementalDrift": 0.003091459127359175
+        },
+        {
+          "name": "c_atesyag",
+          "samples": 229,
+          "keys": 72,
+          "contactWindows": 0,
+          "maxLocalAngle": 1.2973358982809409,
+          "maxPelvis": 0.0037847613435108463,
+          "maxFootPost": 0.0072133735127679335,
+          "maxContactCodecError": null,
+          "maxCodecWindowIncrementalDrift": null
+        },
+        {
+          "name": "c_sifir",
+          "samples": 253,
+          "keys": 62,
+          "contactWindows": 1,
+          "maxLocalAngle": 1.2722798854558253,
+          "maxPelvis": 0.003847277609323083,
+          "maxFootPost": 0.006204523661603145,
+          "maxContactCodecError": 0.001005338303076261,
+          "maxCodecWindowIncrementalDrift": 0.0008871480378172039
+        }
+      ]
+    }
+  },
+  "runtime_adoptions": 0,
+  "scope": "full weight stationary root CPU on real authored GLB rig, dense source and actual runtime sample/floor clamp; not physical foot sole/contact, locomotion/terrain/IK blending or actual game frame proof"
+}

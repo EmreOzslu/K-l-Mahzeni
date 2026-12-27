@@ -1,0 +1,13 @@
+name: Ortak depo doğrulaması (isteğe bağlı)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repo-integrity-manual-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integrity:
+    uses: ./.github/workflows/repo-integrity-reusable.yml
+    permissions:
+      contents: read

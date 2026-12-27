@@ -88,6 +88,16 @@ jobs:
           python3 tools/repo_excellence/perf_natural10_v2_gate_test.py
           python3 tools/repo_excellence/perf_natural_well_test.py
           python3 tools/repo_excellence/assets_ktx2_test.py
+          python3 tools/repo_excellence/test_codeql_local_evidence.py
+          python3 tools/repo_excellence/assets_kiyamet_meshopt_test.py
+          python3 tools/repo_excellence/test_workflow_integrity_contract.py
+          python3 tools/repo_excellence/test_readme_live_contract.py
+          python3 tools/repo_excellence/test_retry_quarantine.py
+          python3 tools/repo_excellence/test_toolchain_contract.py
+          python3 tools/repo_excellence/test_decision_source_index.py
+          python3 tools/repo_excellence/test_measurement_index.py
+          node tools/repo_excellence/assets_rig_contract_test.cjs
+          node tools/repo_excellence/assets_motion_contact_test.cjs
           python3 tools/repo_excellence/assets_normal_audit_test.py
           python3 tools/repo_excellence/perf_phase_profile_test.py
           python3 tools/repo_excellence/test_merge_candidate.py
@@ -110,7 +120,7 @@ jobs:
           python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/repo_excellence/p7_combat_idempotency.cjs tools/repo_excellence/p7_loot_roll_idempotency.cjs tools/repo_excellence/p7_pickup_idempotency.cjs tools/repo_excellence/perf_fence_probe_test.cjs tools/repo_excellence/source_checkjs_test.cjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/repo_excellence/p7_combat_idempotency.cjs tools/repo_excellence/p7_loot_roll_idempotency.cjs tools/repo_excellence/p7_pickup_idempotency.cjs tools/repo_excellence/perf_fence_probe_test.cjs tools/repo_excellence/source_checkjs_test.cjs tools/repo_excellence/source_event_gate_test.cjs tools/repo_excellence/perf_late_program_test.cjs tools/repo_excellence/source_settings_boot_guard_test.cjs tools/repo_excellence/source_settings_boot_security_test.cjs tools/repo_excellence/floor_topology_native_test.cjs tools/repo_excellence/floor_topology_authored_test.cjs tools/test_input_lifecycle.cjs
       - name: Isolated API schema differential tests
         run: |
           d=$(mktemp -d)
@@ -152,6 +162,12 @@ jobs:
           python3 tools/repo_excellence/source_trace.py --out qa_out/repo-excellence/source-trace.json
           node tools/repo_excellence/source_settings_audit.cjs --out qa_out/repo-excellence/settings.json
           node tools/repo_excellence/source_checkjs.cjs --out qa_out/repo-excellence/source-checkjs.json
+          node tools/repo_excellence/source_event_gate.cjs --out qa_out/repo-excellence/source-event-gate.json
+          node tools/repo_excellence/source_settings_boot_guard.cjs --out qa_out/repo-excellence/settings-boot.json
+          node tools/repo_excellence/floor_topology_native.cjs --out qa_out/repo-excellence/floor-native-topology.json
+          node tools/repo_excellence/floor_topology_authored.cjs --out qa_out/repo-excellence/floor-authored-topology.json
+          python3 tools/repo_excellence/toolchain_contract.py --out qa_out/repo-excellence/toolchain-contract.json
+          python3 tools/repo_excellence/readme_live_contract.py --sha "$GITHUB_SHA" --out qa_out/repo-excellence/readme-link-contract.json
           python3 tools/repo_excellence/progress_dashboard.py --ref HEAD > qa_out/repo-excellence/progress.json
           python3 tools/repo_excellence/health.py --source qa_out/repo-excellence/source.json --out qa_out/repo-excellence/health.json
           python3 tools/repo_excellence/assets_guard.py --json qa_out/repo-excellence/assets.json

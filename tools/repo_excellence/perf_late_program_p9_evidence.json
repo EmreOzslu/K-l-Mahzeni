@@ -1,0 +1,3739 @@
+{
+  "baseline": "ef7e73f7a003470794dd224babdb40f209f2e3c6",
+  "runs": [
+    {
+      "run": 1,
+      "html_sha256": "2c1b93ed52485989e2989b6c4716d73fb3bbcb8b4c71bf00702abc53aad3caba",
+      "browser": "151.0.7922.34",
+      "production_like": true,
+      "phases": [
+        {
+          "name": "navigation",
+          "end": {
+            "webdriver": false,
+            "t": 6887.299999999814,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 16,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 7.06
+        },
+        {
+          "name": "title_to_create",
+          "end": {
+            "webdriver": false,
+            "t": 9368.799999999814,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "66 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 9.384
+        },
+        {
+          "name": "create_to_intro",
+          "end": {
+            "webdriver": false,
+            "t": 14418.700000000186,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "66 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "shaderDebug": false,
+              "prep": {
+                "on": 1,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 14.441
+        },
+        {
+          "name": "intro_to_keep",
+          "end": {
+            "webdriver": false,
+            "t": 70815.5,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "60 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 113,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    205
+                  ],
+                  [
+                    "beden",
+                    171
+                  ],
+                  [
+                    "efekt",
+                    27
+                  ],
+                  [
+                    "halk",
+                    1059
+                  ],
+                  [
+                    "doku",
+                    5833
+                  ],
+                  [
+                    "sahne",
+                    9731
+                  ],
+                  [
+                    "deneme",
+                    8079
+                  ],
+                  [
+                    "panel",
+                    17495
+                  ],
+                  [
+                    "ayar",
+                    8368
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 278,
+                  "tam": true
+                },
+                "toplam": 49910,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    2136.2,
+                    15.4
+                  ]
+                ],
+                "sure": 8367,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null,
+                  "s": {
+                    "30": 0,
+                    "60": 0
+                  },
+                  "r": {
+                    "60": 1
+                  }
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 70.823
+        },
+        {
+          "name": "steady_keep",
+          "end": {
+            "webdriver": false,
+            "t": 83420.79999999981,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "67 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 115,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    205
+                  ],
+                  [
+                    "beden",
+                    171
+                  ],
+                  [
+                    "efekt",
+                    27
+                  ],
+                  [
+                    "halk",
+                    1059
+                  ],
+                  [
+                    "doku",
+                    5833
+                  ],
+                  [
+                    "sahne",
+                    9731
+                  ],
+                  [
+                    "deneme",
+                    8079
+                  ],
+                  [
+                    "panel",
+                    17495
+                  ],
+                  [
+                    "ayar",
+                    8368
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 278,
+                  "tam": true
+                },
+                "toplam": 49910,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 1,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0.4,
+                "islemci": 1356.3,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    2136.2,
+                    15.4
+                  ]
+                ],
+                "sure": 8367,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null,
+                  "s": {
+                    "30": 0,
+                    "60": 0
+                  },
+                  "r": {
+                    "60": 1
+                  }
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 83.442
+        }
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "kind": "webgl",
+          "phase": "navigation"
+        },
+        {
+          "id": 2,
+          "kind": "webgl2",
+          "phase": "navigation"
+        },
+        {
+          "id": 3,
+          "kind": "webgl2",
+          "phase": "navigation"
+        }
+      ],
+      "errors": 0,
+      "gl_error": 0,
+      "native_errors": [],
+      "shader_failures": [],
+      "blocked": 0,
+      "trusted": 3,
+      "programs_born": {
+        "title_to_create": 3,
+        "load:dosya": 8,
+        "load:efekt": 5,
+        "load:doku": 8,
+        "load:sahne": 69,
+        "load:deneme": 10,
+        "load:panel": 8,
+        "load:ayar": 1,
+        "intro_to_keep": 1,
+        "steady_keep": 2,
+        "post": 1
+      },
+      "trial_native_n": 20,
+      "trial_correlated_n": 20,
+      "trial_native_ms": 3485.9,
+      "trial_correlated_ms": 3486.1,
+      "trial_created": [
+        {
+          "id": 94,
+          "native": 95,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "9f4d9686",
+          "keyLength": 90,
+          "prefix": [
+            "61",
+            "62",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "62bd1300",
+          "fragment": "28b6208a",
+          "material": {
+            "id": 15,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 36274.700000000186,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.materialHighPassFilter"
+          ]
+        },
+        {
+          "id": 95,
+          "native": 96,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "801f37ab",
+          "keyLength": 114,
+          "prefix": [
+            "63",
+            "64",
+            "KERNEL_RADIUS",
+            "3",
+            "SIGMA",
+            "3",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "d17159b7",
+          "fragment": "98f92a23",
+          "material": {
+            "id": 16,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 36600.5,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[0]"
+          ]
+        },
+        {
+          "id": 96,
+          "native": 97,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "a7093213",
+          "keyLength": 114,
+          "prefix": [
+            "63",
+            "64",
+            "KERNEL_RADIUS",
+            "5",
+            "SIGMA",
+            "5",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "6b17c777",
+          "fragment": "a73a2ba3",
+          "material": {
+            "id": 17,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 37203.59999999963,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[1]"
+          ]
+        },
+        {
+          "id": 97,
+          "native": 98,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "efa10ebb",
+          "keyLength": 114,
+          "prefix": [
+            "63",
+            "64",
+            "KERNEL_RADIUS",
+            "7",
+            "SIGMA",
+            "7",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "131ff93f",
+          "fragment": "66a08afb",
+          "material": {
+            "id": 18,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 37969.40000000037,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[2]"
+          ]
+        },
+        {
+          "id": 98,
+          "native": 99,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "c79ae223",
+          "keyLength": 114,
+          "prefix": [
+            "63",
+            "64",
+            "KERNEL_RADIUS",
+            "9",
+            "SIGMA",
+            "9",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "7728211f",
+          "fragment": "26b92a4b",
+          "material": {
+            "id": 19,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38428.09999999963,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[3]"
+          ]
+        },
+        {
+          "id": 99,
+          "native": 100,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "5d4fb7dd",
+          "keyLength": 116,
+          "prefix": [
+            "63",
+            "64",
+            "KERNEL_RADIUS",
+            "11",
+            "SIGMA",
+            "11",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "e2f94991",
+          "fragment": "57868b0d",
+          "material": {
+            "id": 20,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38647.700000000186,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[4]"
+          ]
+        },
+        {
+          "id": 100,
+          "native": 101,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "e6b90986",
+          "keyLength": 101,
+          "prefix": [
+            "63",
+            "65",
+            "NUM_MIPS",
+            "5",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001"
+          ],
+          "tailHash": "56333487",
+          "vertex": "51ee8801",
+          "fragment": "ae7c07ab",
+          "material": {
+            "id": 21,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 1,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38711.5,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.compositeMaterial"
+          ]
+        },
+        {
+          "id": 101,
+          "native": 102,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "53f55982",
+          "keyLength": 90,
+          "prefix": [
+            "66",
+            "67",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "edae0e10",
+          "fragment": "f1b9d6bf",
+          "material": {
+            "id": 22,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": true,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38769.700000000186,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.materialCopy"
+          ]
+        },
+        {
+          "id": 102,
+          "native": 103,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "ff1eef6d",
+          "keyLength": 90,
+          "prefix": [
+            "66",
+            "68",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "edae0e10",
+          "fragment": "8c8674b7",
+          "material": {
+            "id": 24,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38803.40000000037,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[2]:ShaderPass.material",
+            "composer.passes[2]:ShaderPass.fsQuad.material"
+          ]
+        },
+        {
+          "id": 103,
+          "native": 104,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "a0a18a9b",
+          "keyLength": 90,
+          "prefix": [
+            "69",
+            "70",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "f0fffce6",
+          "fragment": "e90f18b5",
+          "material": {
+            "id": 333,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 1,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38866.09999999963,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[4]:ShaderPass.material",
+            "composer.passes[4]:ShaderPass.fsQuad.material"
+          ]
+        }
+      ],
+      "stage_query_breakdown": [
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 2,
+          "ms": 5339.2
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 10,
+          "ms": 3486.1
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 63,
+          "ms": 1651.7
+        },
+        {
+          "query_stage": "load:ayar",
+          "born": "load:ayar",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1489.7
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 8,
+          "ms": 1193.1
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 6,
+          "ms": 85.5
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:efekt",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 3,
+          "ms": 17.2
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:doku",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 3.7
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 63,
+          "ms": 1.3
+        },
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 2,
+          "ms": 0.1
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:doku",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0.1
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 8,
+          "ms": 0.1
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 6,
+          "ms": 0
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:efekt",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 3,
+          "ms": 0
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 10,
+          "ms": 0
+        },
+        {
+          "query_stage": "load:ayar",
+          "born": "load:ayar",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0
+        }
+      ],
+      "trial_queries": [
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 905.1,
+          "max_ms": 905.1,
+          "program_id": 103,
+          "material_id": 333
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 764.6,
+          "max_ms": 764.6,
+          "program_id": 96,
+          "material_id": 17
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 602,
+          "max_ms": 602,
+          "program_id": 95,
+          "material_id": 16
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 457.9,
+          "max_ms": 457.9,
+          "program_id": 97,
+          "material_id": 18
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 324.2,
+          "max_ms": 324.2,
+          "program_id": 94,
+          "material_id": 15
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 217.8,
+          "max_ms": 217.8,
+          "program_id": 98,
+          "material_id": 19
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 62.7,
+          "max_ms": 62.7,
+          "program_id": 99,
+          "material_id": 20
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 61.6,
+          "max_ms": 61.6,
+          "program_id": 102,
+          "material_id": 24
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 57.6,
+          "max_ms": 57.6,
+          "program_id": 100,
+          "material_id": 21
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 32.6,
+          "max_ms": 32.6,
+          "program_id": 101,
+          "material_id": 22
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 94,
+          "material_id": 15
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 95,
+          "material_id": 16
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 96,
+          "material_id": 17
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 97,
+          "material_id": 18
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 98,
+          "material_id": 19
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 99,
+          "material_id": 20
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 100,
+          "material_id": 21
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 101,
+          "material_id": 22
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 102,
+          "material_id": 24
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 103,
+          "material_id": 333
+        }
+      ],
+      "top_other_queries": [
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 2702.6,
+          "max_ms": 2702.6,
+          "program_id": 114,
+          "material_id": 896
+        },
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 2636.6,
+          "max_ms": 2636.6,
+          "program_id": 115,
+          "material_id": 2039
+        },
+        {
+          "query_stage": "load:ayar",
+          "born": "load:ayar",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1489.7,
+          "max_ms": 1489.7,
+          "program_id": 112,
+          "material_id": 1950
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1131.3,
+          "max_ms": 1131.3,
+          "program_id": 93,
+          "material_id": 421
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 476.2,
+          "max_ms": 476.2,
+          "program_id": 111,
+          "material_id": 586
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 422.7,
+          "max_ms": 422.7,
+          "program_id": 104,
+          "material_id": 1904
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 175.9,
+          "max_ms": 175.9,
+          "program_id": 110,
+          "material_id": 549
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 103.7,
+          "max_ms": 103.7,
+          "program_id": 91,
+          "material_id": null
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 87.8,
+          "max_ms": 87.8,
+          "program_id": 63,
+          "material_id": 1485
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 47.2,
+          "max_ms": 47.2,
+          "program_id": 5,
+          "material_id": null
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 44.5,
+          "max_ms": 44.5,
+          "program_id": 57,
+          "material_id": 523
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 35,
+          "max_ms": 35,
+          "program_id": 105,
+          "material_id": 1910
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 29.8,
+          "max_ms": 29.8,
+          "program_id": 109,
+          "material_id": 540
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 24.9,
+          "max_ms": 24.9,
+          "program_id": 107,
+          "material_id": 1885
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 24.7,
+          "max_ms": 24.7,
+          "program_id": 48,
+          "material_id": 446
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 23.8,
+          "max_ms": 23.8,
+          "program_id": 106,
+          "material_id": 1911
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 15.1,
+          "max_ms": 15.1,
+          "program_id": 7,
+          "material_id": null
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 12.5,
+          "max_ms": 12.5,
+          "program_id": 41,
+          "material_id": 278
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 12.5,
+          "max_ms": 12.5,
+          "program_id": 64,
+          "material_id": 1337
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 11.7,
+          "max_ms": 11.7,
+          "program_id": 47,
+          "material_id": 45
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 11.5,
+          "max_ms": 11.5,
+          "program_id": 60,
+          "material_id": 1269
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 11.4,
+          "max_ms": 11.4,
+          "program_id": 34,
+          "material_id": 29
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 10.9,
+          "max_ms": 10.9,
+          "program_id": 46,
+          "material_id": 44
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 10.1,
+          "max_ms": 10.1,
+          "program_id": 33,
+          "material_id": 27
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 10,
+          "max_ms": 10,
+          "program_id": 51,
+          "material_id": 508
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "html_sha256": "2c1b93ed52485989e2989b6c4716d73fb3bbcb8b4c71bf00702abc53aad3caba",
+      "browser": "151.0.7922.34",
+      "production_like": true,
+      "phases": [
+        {
+          "name": "navigation",
+          "end": {
+            "webdriver": false,
+            "t": 6702.700000000186,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 16,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 6.993
+        },
+        {
+          "name": "title_to_create",
+          "end": {
+            "webdriver": false,
+            "t": 10584.099999999627,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "65 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 10.588
+        },
+        {
+          "name": "create_to_intro",
+          "end": {
+            "webdriver": false,
+            "t": 14411.700000000186,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "69 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 14.423
+        },
+        {
+          "name": "intro_to_keep",
+          "end": {
+            "webdriver": false,
+            "t": 68894.39999999944,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "60 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 113,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    65
+                  ],
+                  [
+                    "beden",
+                    524
+                  ],
+                  [
+                    "efekt",
+                    26
+                  ],
+                  [
+                    "halk",
+                    937
+                  ],
+                  [
+                    "doku",
+                    5506
+                  ],
+                  [
+                    "sahne",
+                    11276
+                  ],
+                  [
+                    "deneme",
+                    21249
+                  ],
+                  [
+                    "panel",
+                    1509
+                  ],
+                  [
+                    "ayar",
+                    7625
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 605,
+                  "tam": true
+                },
+                "toplam": 47781,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    2531.4,
+                    16.5
+                  ]
+                ],
+                "sure": 7624,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null,
+                  "s": {
+                    "30": 0,
+                    "60": 0
+                  },
+                  "r": {
+                    "60": 1
+                  }
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 68.9
+        },
+        {
+          "name": "steady_keep",
+          "end": {
+            "webdriver": false,
+            "t": 81285.39999999944,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "70 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 116,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    65
+                  ],
+                  [
+                    "beden",
+                    524
+                  ],
+                  [
+                    "efekt",
+                    26
+                  ],
+                  [
+                    "halk",
+                    937
+                  ],
+                  [
+                    "doku",
+                    5506
+                  ],
+                  [
+                    "sahne",
+                    11276
+                  ],
+                  [
+                    "deneme",
+                    21249
+                  ],
+                  [
+                    "panel",
+                    1509
+                  ],
+                  [
+                    "ayar",
+                    7625
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 605,
+                  "tam": true
+                },
+                "toplam": 47781,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 1,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 4.5,
+                "islemci": 39.6,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    2531.4,
+                    16.5
+                  ]
+                ],
+                "sure": 7624,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null,
+                  "s": {
+                    "30": 0,
+                    "60": 0
+                  },
+                  "r": {
+                    "60": 1
+                  }
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 81.291
+        }
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "kind": "webgl",
+          "phase": "navigation"
+        },
+        {
+          "id": 2,
+          "kind": "webgl2",
+          "phase": "navigation"
+        },
+        {
+          "id": 3,
+          "kind": "webgl2",
+          "phase": "navigation"
+        }
+      ],
+      "errors": 0,
+      "gl_error": 0,
+      "native_errors": [],
+      "shader_failures": [],
+      "blocked": 0,
+      "trusted": 3,
+      "programs_born": {
+        "title_to_create": 3,
+        "load:dosya": 8,
+        "load:efekt": 5,
+        "load:doku": 8,
+        "load:sahne": 69,
+        "load:deneme": 10,
+        "load:panel": 8,
+        "load:ayar": 1,
+        "intro_to_keep": 1,
+        "steady_keep": 3
+      },
+      "trial_native_n": 20,
+      "trial_correlated_n": 20,
+      "trial_native_ms": 6635.0,
+      "trial_correlated_ms": 6636.0,
+      "trial_created": [
+        {
+          "id": 99,
+          "native": 100,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "7673d344",
+          "keyLength": 90,
+          "prefix": [
+            "70",
+            "71",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "62bd1300",
+          "fragment": "28b6208a",
+          "material": {
+            "id": 15,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 37406.89999999944,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.materialHighPassFilter"
+          ]
+        },
+        {
+          "id": 100,
+          "native": 101,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "51c45389",
+          "keyLength": 114,
+          "prefix": [
+            "72",
+            "73",
+            "KERNEL_RADIUS",
+            "3",
+            "SIGMA",
+            "3",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "d17159b7",
+          "fragment": "98f92a23",
+          "material": {
+            "id": 16,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38299.5,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[0]"
+          ]
+        },
+        {
+          "id": 101,
+          "native": 102,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "dc6338e1",
+          "keyLength": 114,
+          "prefix": [
+            "72",
+            "73",
+            "KERNEL_RADIUS",
+            "5",
+            "SIGMA",
+            "5",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "6b17c777",
+          "fragment": "a73a2ba3",
+          "material": {
+            "id": 17,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 38870.200000000186,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[1]"
+          ]
+        },
+        {
+          "id": 102,
+          "native": 103,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "2645af99",
+          "keyLength": 114,
+          "prefix": [
+            "72",
+            "73",
+            "KERNEL_RADIUS",
+            "7",
+            "SIGMA",
+            "7",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "131ff93f",
+          "fragment": "66a08afb",
+          "material": {
+            "id": 18,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 40196.39999999944,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[2]"
+          ]
+        },
+        {
+          "id": 103,
+          "native": 104,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "8ec263c1",
+          "keyLength": 114,
+          "prefix": [
+            "72",
+            "73",
+            "KERNEL_RADIUS",
+            "9",
+            "SIGMA",
+            "9",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "7728211f",
+          "fragment": "26b92a4b",
+          "material": {
+            "id": 19,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 40782.89999999944,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[3]"
+          ]
+        },
+        {
+          "id": 104,
+          "native": 105,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "c8340e6b",
+          "keyLength": 116,
+          "prefix": [
+            "72",
+            "73",
+            "KERNEL_RADIUS",
+            "11",
+            "SIGMA",
+            "11",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          "tailHash": "cf1dcffd",
+          "vertex": "e2f94991",
+          "fragment": "57868b0d",
+          "material": {
+            "id": 20,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 40826.799999999814,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[4]"
+          ]
+        },
+        {
+          "id": 105,
+          "native": 106,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "96a43b5a",
+          "keyLength": 101,
+          "prefix": [
+            "72",
+            "74",
+            "NUM_MIPS",
+            "5",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001"
+          ],
+          "tailHash": "56333487",
+          "vertex": "51ee8801",
+          "fragment": "ae7c07ab",
+          "material": {
+            "id": 21,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 1,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 40893.39999999944,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.compositeMaterial"
+          ]
+        },
+        {
+          "id": 106,
+          "native": 107,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "1abefe1c",
+          "keyLength": 90,
+          "prefix": [
+            "75",
+            "76",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "edae0e10",
+          "fragment": "f1b9d6bf",
+          "material": {
+            "id": 22,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": true,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 43135,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[1]:UnrealBloomPass.materialCopy"
+          ]
+        },
+        {
+          "id": 107,
+          "native": 108,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "786c3da5",
+          "keyLength": 90,
+          "prefix": [
+            "75",
+            "77",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "edae0e10",
+          "fragment": "8c8674b7",
+          "material": {
+            "id": 24,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 0,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 43970.5,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[2]:ShaderPass.material",
+            "composer.passes[2]:ShaderPass.fsQuad.material"
+          ]
+        },
+        {
+          "id": 108,
+          "native": 109,
+          "phase": "load:deneme",
+          "how": "draw",
+          "name": "ShaderMaterial",
+          "keyHash": "ec5d0884",
+          "keyLength": 90,
+          "prefix": [
+            "78",
+            "79",
+            "highp",
+            "3000",
+            "",
+            "",
+            "0",
+            "false",
+            "",
+            "",
+            "0",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "3001",
+            "onBeforeCompile(){}"
+          ],
+          "tailHash": "811c9dc5",
+          "vertex": "f0fffce6",
+          "fragment": "e90f18b5",
+          "material": {
+            "id": 333,
+            "type": "ShaderMaterial",
+            "name": "",
+            "shape": "Mesh",
+            "object": "",
+            "parent": "",
+            "skin": false,
+            "instanced": false,
+            "receiveShadow": false,
+            "transparent": false,
+            "side": 0,
+            "version": 1,
+            "vertexColors": false,
+            "fog": false,
+            "flatShading": false,
+            "map": false,
+            "normalMap": false,
+            "roughnessMap": false,
+            "metalnessMap": false,
+            "emissiveMap": false,
+            "alphaMap": false,
+            "envMap": false,
+            "shader": true
+          },
+          "t": 44053.39999999944,
+          "same_earlier_key": 0,
+          "same_earlier_source_hashes": 0,
+          "earlier_same_material": [],
+          "inventory_fields": [
+            "composer.passes[4]:ShaderPass.material",
+            "composer.passes[4]:ShaderPass.fsQuad.material"
+          ]
+        }
+      ],
+      "stage_query_breakdown": [
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 10,
+          "ms": 6635.9
+        },
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 3,
+          "ms": 3528.6
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 63,
+          "ms": 2042.9
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 8,
+          "ms": 1007.6
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 6,
+          "ms": 88.8
+        },
+        {
+          "query_stage": "load:ayar",
+          "born": "load:ayar",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 27.6
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:efekt",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 3,
+          "ms": 12.3
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:doku",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 6.4
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 63,
+          "ms": 0.3
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 10,
+          "ms": 0.1
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 8,
+          "ms": 0.1
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 6,
+          "ms": 0
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:efekt",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 3,
+          "ms": 0
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:doku",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0
+        },
+        {
+          "query_stage": "load:ayar",
+          "born": "load:ayar",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0
+        },
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 3,
+          "ms": 0
+        }
+      ],
+      "trial_queries": [
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 2236.7,
+          "max_ms": 2236.7,
+          "program_id": 105,
+          "material_id": 21
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1325.2,
+          "max_ms": 1325.2,
+          "program_id": 101,
+          "material_id": 17
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 891.7,
+          "max_ms": 891.7,
+          "program_id": 99,
+          "material_id": 15
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 833.7,
+          "max_ms": 833.7,
+          "program_id": 106,
+          "material_id": 22
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 582.2,
+          "max_ms": 582.2,
+          "program_id": 102,
+          "material_id": 18
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 569.7,
+          "max_ms": 569.7,
+          "program_id": 100,
+          "material_id": 16
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 81.3,
+          "max_ms": 81.3,
+          "program_id": 107,
+          "material_id": 24
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 65.3,
+          "max_ms": 65.3,
+          "program_id": 104,
+          "material_id": 20
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 42.1,
+          "max_ms": 42.1,
+          "program_id": 103,
+          "material_id": 19
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 8,
+          "max_ms": 8,
+          "program_id": 108,
+          "material_id": 333
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0.1,
+          "max_ms": 0.1,
+          "program_id": 103,
+          "material_id": 19
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 99,
+          "material_id": 15
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 100,
+          "material_id": 16
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 101,
+          "material_id": 17
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 102,
+          "material_id": 18
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 104,
+          "material_id": 20
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 105,
+          "material_id": 21
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 106,
+          "material_id": 22
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 107,
+          "material_id": 24
+        },
+        {
+          "query_stage": "load:deneme",
+          "born": "load:deneme",
+          "pname": "ACTIVE_ATTRIBUTES",
+          "n": 1,
+          "ms": 0,
+          "max_ms": 0,
+          "program_id": 108,
+          "material_id": 333
+        }
+      ],
+      "top_other_queries": [
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1988.5,
+          "max_ms": 1988.5,
+          "program_id": 119,
+          "material_id": 899
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1755.6,
+          "max_ms": 1755.6,
+          "program_id": 98,
+          "material_id": 421
+        },
+        {
+          "query_stage": "steady_keep",
+          "born": "steady_keep",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 1533.6,
+          "max_ms": 1533.6,
+          "program_id": 121,
+          "material_id": 253
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 531.5,
+          "max_ms": 531.5,
+          "program_id": 116,
+          "material_id": 586
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 295.8,
+          "max_ms": 295.8,
+          "program_id": 115,
+          "material_id": 554
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 57.5,
+          "max_ms": 57.5,
+          "program_id": 10,
+          "material_id": null
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 49.8,
+          "max_ms": 49.8,
+          "program_id": 110,
+          "material_id": 1918
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 48.7,
+          "max_ms": 48.7,
+          "program_id": 62,
+          "material_id": 525
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 48.6,
+          "max_ms": 48.6,
+          "program_id": 112,
+          "material_id": 1893
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 32.7,
+          "max_ms": 32.7,
+          "program_id": 114,
+          "material_id": 545
+        },
+        {
+          "query_stage": "load:ayar",
+          "born": "load:ayar",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 27.6,
+          "max_ms": 27.6,
+          "program_id": 117,
+          "material_id": 1957
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 27.4,
+          "max_ms": 27.4,
+          "program_id": 109,
+          "material_id": 1912
+        },
+        {
+          "query_stage": "load:panel",
+          "born": "load:panel",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 18.1,
+          "max_ms": 18.1,
+          "program_id": 111,
+          "material_id": 1919
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:dosya",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 12.8,
+          "max_ms": 12.8,
+          "program_id": 12,
+          "material_id": null
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 12.8,
+          "max_ms": 12.8,
+          "program_id": 68,
+          "material_id": 1521
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 11.5,
+          "max_ms": 11.5,
+          "program_id": 51,
+          "material_id": 44
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 9.9,
+          "max_ms": 9.9,
+          "program_id": 52,
+          "material_id": 45
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 9.6,
+          "max_ms": 9.6,
+          "program_id": 36,
+          "material_id": 554
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 9,
+          "max_ms": 9,
+          "program_id": 41,
+          "material_id": 1807
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 8.8,
+          "max_ms": 8.8,
+          "program_id": 65,
+          "material_id": 1272
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 8.6,
+          "max_ms": 8.6,
+          "program_id": 54,
+          "material_id": 460
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 8.1,
+          "max_ms": 8.1,
+          "program_id": 64,
+          "material_id": 943
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 7.8,
+          "max_ms": 7.8,
+          "program_id": 38,
+          "material_id": 27
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 7.6,
+          "max_ms": 7.6,
+          "program_id": 39,
+          "material_id": 29
+        },
+        {
+          "query_stage": "load:sahne",
+          "born": "load:sahne",
+          "pname": "ACTIVE_UNIFORMS",
+          "n": 1,
+          "ms": 7.6,
+          "max_ms": 7.6,
+          "program_id": 43,
+          "material_id": 32
+        }
+      ]
+    }
+  ],
+  "title_inventory": {
+    "passes": [
+      {
+        "type": "RenderPass",
+        "enabled": true
+      },
+      {
+        "type": "UnrealBloomPass",
+        "enabled": true
+      },
+      {
+        "type": "ShaderPass",
+        "enabled": true
+      },
+      {
+        "type": "ShaderPass",
+        "enabled": false
+      },
+      {
+        "type": "ShaderPass",
+        "enabled": true
+      }
+    ],
+    "materials": [
+      {
+        "id": 15,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.materialHighPassFilter",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 16,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[0]",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 17,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[1]",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 18,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[2]",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 19,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[3]",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 20,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.separableBlurMaterials[4]",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 21,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.compositeMaterial",
+        "version": 1,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 22,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.materialCopy",
+        "version": 0,
+        "transparent": true,
+        "name": ""
+      },
+      {
+        "id": 23,
+        "type": "MeshBasicMaterial",
+        "field": "composer.passes[1]:UnrealBloomPass.basic",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 24,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[2]:ShaderPass.material",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 24,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[2]:ShaderPass.fsQuad.material",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 253,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[3]:ShaderPass.material",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 253,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[3]:ShaderPass.fsQuad.material",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 333,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[4]:ShaderPass.material",
+        "version": 1,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 333,
+        "type": "ShaderMaterial",
+        "field": "composer.passes[4]:ShaderPass.fsQuad.material",
+        "version": 1,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 14,
+        "type": "ShaderMaterial",
+        "field": "composer.copyPass.material",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      },
+      {
+        "id": 14,
+        "type": "ShaderMaterial",
+        "field": "composer.copyPass.fsQuad.material",
+        "version": 0,
+        "transparent": false,
+        "name": ""
+      }
+    ],
+    "shaderDebug": false,
+    "blocked": 0,
+    "errors": 0,
+    "webdriver": false
+  },
+  "runtime_candidate": "REJECTED_NO_PARITY_MEASUREMENT"
+}

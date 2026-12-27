@@ -2,7 +2,7 @@
 let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
 const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25,aeq9:false};
-try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('km2set')||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))for(const k of Object.keys(d))if(k!=='__proto__')SET[k]=d[k];}catch(e){}
 if(!['auto','low','mid','high'].includes(SET.q))SET.q='auto';
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 function gameLanguage489(){
@@ -184,13 +184,16 @@ class PSys{
   const fade=typeof PA!=='undefined'&&this===PA&&activeContrast610(),cx=fade?camera.position.x:0,cy=fade?camera.position.y:0,cz=fade?camera.position.z:0;
   const vx=fade?P.x-cx:0,vy=fade?.94-cy:0,vz=fade?P.z-cz:0;
   const inv=fade?1/Math.max(.01,vx*vx+vy*vy+vz*vz):0;
-  const p=this.p,v=this.v;let j=0,lo=this.n,hi=-1;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
-   if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;this.removeLive(j,k);continue;}
+  // The live-slot swap order and every Float32 write remain the same.
+  // Cache the fixed typed-array references within this synchronous step.
+  const p=this.p,v=this.v,l=this.l,ml=this.ml,g=this.g,d=this.d,sz=this.s,s0=this.s0,gr=this.gr,alpha=this.a,base=this.baseAlpha,slots=this.liveSlots,index=this.slotIndex;
+  let alive=this.alive,j=0,lo=this.n,hi=-1;while(j<alive){const k=slots[j];l[k]-=dt;const k3=k*3;
+   if(l[k]<=0){p[k3+1]=-999;alpha[k]=0;const tail=slots[--alive];this.alive=alive;if(j<alive){slots[j]=tail;index[tail]=j;}index[k]=-1;continue;}
    j++;if(k<lo)lo=k;if(k>hi)hi=k;
-   v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
-   const t=this.l[k]/this.ml[k];const a=this.baseAlpha[k];this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));
-   this.a[k]=Math.abs(a)*Math.min(1,t*2.2)*(fade&&a<0?obscuringSpark610(p[k3],p[k3+1],p[k3+2],this.s[k],cx,cy,cz,vx,vy,vz,inv):1);}
-  this.geo.setDrawRange(this.alive?lo:0,this.alive?hi-lo+1:0);
+   v[k3+1]-=g[k]*dt;const dr=1-d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
+   const t=l[k]/ml[k];const a=base[k];sz[k]=s0[k]*(1+gr[k]*(1-t));
+   alpha[k]=Math.abs(a)*Math.min(1,t*2.2)*(fade&&a<0?obscuringSpark610(p[k3],p[k3+1],p[k3+2],sz[k],cx,cy,cz,vx,vy,vz,inv):1);}
+  this.geo.setDrawRange(alive?lo:0,alive?hi-lo+1:0);
  }
  clear(){
   const range=this.geo.drawRange;

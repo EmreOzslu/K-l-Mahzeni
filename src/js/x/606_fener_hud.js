@@ -9,7 +9,7 @@ const BTN606=(()=>{
  const overlap=(a,b)=>a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;
  const box=(r,x=0,y=0)=>({l:r.left+x,r:r.right+x,t:r.top+y,b:r.bottom+y});
  const bounded=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
- let req=0,tekrar=0;
+ let req=0,tekrar=0,gizliT=0;
  function solve(all,fixed,bounds){
   const placed=[...fixed],moves=new Map();
   for(const p of all){
@@ -33,6 +33,8 @@ const BTN606=(()=>{
  function apply(){
   if(BT77.drag)return;
   const b=document.body, nodes=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  /* tuşlar yükleme perdesinde gizliyken yer aranmaz: boş çözüm eski yerleşimi silip tuşları üst üste bırakıyordu. Görününce yeniden dener */
+  if(b.classList.contains('hud-mob')&&nodes.length&&!nodes.some(e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden';})){clearTimeout(gizliT);gizliT=setTimeout(later,500);return;}
   for(const e of nodes){
    e.classList.remove('btnMove607');
    e.classList.toggle('btnInk607',b.classList.contains('hud-mob')&&e.id!=='sR'&&e.id!=='sT');

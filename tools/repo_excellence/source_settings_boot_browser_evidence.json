@@ -1,0 +1,81 @@
+{
+  "browser": "Chromium 151.0.7922.34",
+  "scope": "actual emitted index settings boot snippets; real Chromium localStorage, isolated fulfilled origin, renderer identity stub, no actual game or GPU",
+  "base_snippet_sha256": "daf7b2590f99fdbb98d9972507016574e053367d808a2bf867a540388bfb7f0d",
+  "candidate_snippet_sha256": "481c96ae609f0a70f1ce9818aedef45802c2a2ed7434e965a9ec2860f80fb932",
+  "only_expected_assignment_line_changed": true,
+  "normal_cases": 8,
+  "normal_stage_comparisons": 24,
+  "normal_results": [
+    {
+      "case": 1,
+      "stages": 3,
+      "same": true,
+      "sha256": "761bd55488844eb03336a43620d580a3a73348e946029b347a879fb800e20c0b"
+    },
+    {
+      "case": 2,
+      "stages": 3,
+      "same": true,
+      "sha256": "f9621e5b343588082d6cdf67810053e9953f4e411a50b19643998fbcfa8919da"
+    },
+    {
+      "case": 3,
+      "stages": 3,
+      "same": true,
+      "sha256": "7820fc10f9c65f59200232a4e2fbd108e52ee4f916d3eaadd8f1a4a1a16e68dd"
+    },
+    {
+      "case": 4,
+      "stages": 3,
+      "same": true,
+      "sha256": "72f3b62232d5af978cb9cf28bb118045f877ded890d84e43d84a4846e226037d"
+    },
+    {
+      "case": 5,
+      "stages": 3,
+      "same": true,
+      "sha256": "ae8d66965e53cbe4a4c712ddc716d4726ccc61fbeb55213f0e3f6a1fcb78953a"
+    },
+    {
+      "case": 6,
+      "stages": 3,
+      "same": true,
+      "sha256": "8bfce348aab3d257e14b3681462226372dc109eb8b211ee07b01ea7d6cedd120"
+    },
+    {
+      "case": 7,
+      "stages": 3,
+      "same": true,
+      "sha256": "e4e04b81aba3eb81b756c6b3d1451f0630dfacc8567697ffa301019a2e1e8b07"
+    },
+    {
+      "case": 8,
+      "stages": 3,
+      "same": true,
+      "sha256": "7598c3f25840bcae59da0ff38dd34a92d19d064a23f9804080ebbc929f87e7af"
+    }
+  ],
+  "negative_cases": [
+    {
+      "kind": "non_record_string",
+      "legacy_demonstrated": true,
+      "candidate_protected": true,
+      "candidate_reload_native_prototype": true
+    },
+    {
+      "kind": "non_record_array",
+      "legacy_demonstrated": true,
+      "candidate_protected": true,
+      "candidate_reload_native_prototype": true
+    },
+    {
+      "kind": "root_proto_key",
+      "legacy_demonstrated": true,
+      "candidate_protected": true,
+      "candidate_reload_native_prototype": true
+    }
+  ],
+  "page_errors": 0,
+  "external_network_requests": 0
+}

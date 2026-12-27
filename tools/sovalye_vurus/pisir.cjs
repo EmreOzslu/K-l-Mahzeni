@@ -40,12 +40,60 @@ function seyrelt(K){ // hatası 1,3 derece / 4 mm altında kalan ara kareler at�
  while(a<K.length-1){let b=a+1;while(b+1<K.length&&b-a<18&&olur(a,b+1))b++;tut.push(b);a=b;}
  return tut.map(i=>K[i]);
 }
+/* 1212: Ayak hedefi yerel açıdan daha hassastır. CPU/R147 doğrulamasıyla seçilen
+   8 ek anahtar; kaynak klip ve eski seyrek satır özeti değişirse yeniden ölçüm gerekir. */
+const TEMAS_ANAHTARLARI={
+ "997": {
+  "blades_5": {
+   "clip": "0cb5bbc07131569b1b8b0bae3953e6f700184ef2e0c9e3eb6d36445e6910fc8c",
+   "rows": "1853fb1467ecd8bbf99083577d428834bf2f4f2c1451792ee22a8cfb16776c29",
+   "ticks": [
+    96
+   ]
+  }
+ },
+ "1148": {
+  "wand_2": {
+   "clip": "a358895b24ce1301166caf379a76094fba2c7b5ff655b8eaad588227d81e19cd",
+   "rows": "48ec8fe8a9bfa8a4e6b42ad381862bf16ec547ccdd8126ff51a0b42379c70afd",
+   "ticks": [
+    118
+   ]
+  },
+  "twand_2": {
+   "clip": "e456075ed5e2dcf04ce70a5a3ff8951a8a9139986f2dd44f18da73051964be09",
+   "rows": "4b3bdf25b6393c2a223fb7d03618b94d9c5e4f0c10d1410e439e43c4a884ddba",
+   "ticks": [
+    130,
+    143
+   ]
+  },
+  "c_buzmizrak": {
+   "clip": "e1252db98dfe76f3f0d2123aca8e9de3002aeb0a3043cbc49d270aa44ec509cc",
+   "rows": "992cf68d574789c8a199a57a6204a271c64a19730e983891f73f46c6db6fda43",
+   "ticks": [
+    128,
+    151,
+    152,
+    153
+   ]
+  }
+ }
+}[NO]||{};
+function satirVerisi(e,c){const r=[e.i];const Q=q=>r.push(...[q.x,q.y,q.z,q.w].map(v=>Math.round(v*32767))),P=p=>r.push(...[p.x,p.y,p.z].map(v=>Math.round(v*8000)));e.q.forEach(Q);P(e.p);Q(e.a[1]);P(e.a[0]);if(c){Q(e.b[1]);P(e.b[0]);}return r;}
 const out=[],IDX=[];
 for(const k of ctx.KLIP){
- const K=seyrelt(ornek(k)),c=k.sabit&&k.sabit.cift?1:0,iki=(k.sabit&&k.sabit.t2===0)?(k.sabit.kure?2:0):1;/* 2: silah öbür avucun üstünde süzülür */
+ const D=ornek(k),eski=seyrelt(D),c=k.sabit&&k.sabit.cift?1:0,iki=(k.sabit&&k.sabit.t2===0)?(k.sabit.kure?2:0):1;/* 2: silah öbür avucun üstünde süzülür */
+ let K=eski;const ek=TEMAS_ANAHTARLARI[k.ad];
+ if(ek){
+  const v=eski.flatMap(e=>satirVerisi(e,c)),b=Buffer.alloc(v.length*2);v.forEach((x,i)=>b.writeInt16LE(x,i*2));
+  const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+  if(sha(JSON.stringify(k))!==ek.clip||sha(b)!==ek.rows)throw Error('temas anahtarı kaynak değişti; yeniden ölç: '+k.ad);
+  const t=new Set(eski.map(e=>e.i));for(const i of ek.ticks){if(!D[i]||D[i].i!==i||t.has(i))throw Error('temas anahtarı geçersiz: '+k.ad+' '+i);t.add(i);}
+  K=[...t].sort((a,b)=>a-b).map(i=>D[i]);
+ }
  IDX.push([k.ad,+k.sn.toFixed(3),carp(k),K.length,out.length,c,iki,...(k.gizle||[])]);
- for(const e of K){out.push(e.i);const Q=q=>out.push(...[q.x,q.y,q.z,q.w].map(v=>Math.round(v*32767))),P=p=>out.push(...[p.x,p.y,p.z].map(v=>Math.round(v*8000)));
-  e.q.forEach(Q);P(e.p);Q(e.a[1]);P(e.a[0]);if(c){Q(e.b[1]);P(e.b[0]);}}
+ for(const e of K)out.push(...satirVerisi(e,c));
 }
 const buf=Buffer.alloc(out.length*2);out.forEach((v,i)=>{if(v>32767||v<-32768||!Number.isFinite(v))throw Error('taşma '+v);buf.writeInt16LE(v,i*2);});
 const v=crypto.createHash('sha256').update(buf).digest('hex').slice(0,10);

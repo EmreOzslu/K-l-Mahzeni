@@ -1,0 +1,53 @@
+/* 1155 · Sessiz şerit: üstte küçük saydam simgeler, dokununca ince kart. Dövüş kartları da incelir. */
+#srt1155{position:fixed;z-index:16;left:calc(env(safe-area-inset-left,0px) + 188px);top:calc(env(safe-area-inset-top,0px) + 6px);pointer-events:none;font-family:var(--fb76),'KMCinzel',Cinzel,serif}
+#srt1155 .sr{display:flex;gap:0}
+#srt1155 .sr button{all:unset;box-sizing:border-box;width:38px;height:40px;display:grid;place-items:center;cursor:pointer;pointer-events:auto;opacity:.82;-webkit-tap-highlight-color:transparent}
+#srt1155 .sr button:is(:hover,:focus-visible,.ac){opacity:1}
+#srt1155 .sr span{position:relative;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(16,12,10,.42);box-shadow:inset 0 0 0 1px rgba(201,168,106,.42);color:#e6cf9f}
+#srt1155 .sr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#srt1155 .sr i{position:absolute;right:-4px;bottom:-4px;min-width:13px;height:13px;padding:0 2px;box-sizing:border-box;border-radius:7px;background:rgba(16,12,10,.86);color:#f0dcae;font:700 10px/13px var(--fb76),sans-serif;text-align:center}
+#srt1155 .sr i[hidden]{display:none}
+#srt1155 .s-esya span{color:#9fd8a4}#srt1155 .s-kasa span{color:#f2c76a;box-shadow:inset 0 0 0 1px rgba(242,199,106,.8)}
+#srt1155 .sr .yeni span{animation:srt1155 .9s ease-out 2}
+@keyframes srt1155{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#srt1155 .sr .yeni span{animation:none}}
+#srt1155 .kt{pointer-events:auto;box-sizing:border-box;width:max-content;max-width:min(300px,56vw);max-height:46vh;overflow:auto;margin:2px 0 0 4px;padding:7px 11px 8px;background:rgba(14,11,9,.74);box-shadow:inset 0 0 0 1px rgba(201,168,106,.3);border-radius:3px;color:#e6d8bd;font-size:13px;line-height:1.35;scrollbar-width:none}
+#srt1155 .kt[hidden]{display:none}
+#srt1155 .kt>small{display:block;font-size:11px;color:#b89a6c;margin-bottom:2px}
+#srt1155 .kt p{margin:0;padding:3px 0;font-size:13px}#srt1155 .kt p+p{border-top:1px solid rgba(201,168,106,.14)}
+#srt1155 .kt b{color:#f0d9a8;font-weight:700}#srt1155 .kt p[class] b{color:inherit}
+#srt1155 .kt>button{all:unset;box-sizing:border-box;display:block;min-height:40px;line-height:40px;margin-top:4px;padding:0 16px;text-align:center;cursor:pointer;background:rgba(201,168,106,.18);box-shadow:inset 0 0 0 1px rgba(201,168,106,.5);border-radius:2px;color:#f6e3b8;font-size:13px}
+#srt1155 .kt header{display:flex;align-items:baseline;gap:8px}#srt1155 .kt header small{font-size:11px;color:#b89a6c}#srt1155 .kt header b{font-size:15px}
+#srt1155 .kt dl{display:grid;grid-template-columns:auto auto;gap:1px 14px;margin:4px 0 0}#srt1155 .kt dl>div{display:contents}
+#srt1155 .kt dt{color:#a79678;font-size:12px}#srt1155 .kt dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#srt1155 .kt ul{list-style:none;margin:5px 0 0;padding:0;font-size:12px}
+/* telefon: künyenin sağı, hedef çubuğunun solu */
+html body.hud-mob #srt1155{left:calc(var(--sl,env(safe-area-inset-left,0px)) + 98px);top:calc(var(--st,env(safe-area-inset-top,0px)) + 2px)}
+html body.hud-mob #srt1155 .sr button{width:35px}
+@media (max-aspect-ratio:1/1){html body.hud-mob #srt1155{left:calc(env(safe-area-inset-left,0px) + 4px);top:calc(var(--st,env(safe-area-inset-top,0px)) + 116px)}}
+body.srt1155var #clk584{visibility:hidden!important}
+body:is(.pnlo10,.cin27,.shipTake176,.obur1106,.km-landscape-blocked) #srt1155,body:has(#boonO:not(.hide)) #srt1155,body:has(#deadO:not(.hide)) #srt1155,body:has(#rcO:not(.hide)) #srt1155{visibility:hidden!important}
+html:root body #upq#upq.srt{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* kalan duyuru: zeminsiz tek satır */
+html:root body.dun60.ferah994 #banner#banner.show{background:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+html:root body.dun60.ferah994 #banner#banner.show h2{font-size:15px!important}
+html:root body.dun60.hud-mob.ferah994 #banner#banner.show h2{font-size:13px!important}
+/* tehlike satırı: yön ve süre kalır, kutu incelir; "darbe aldın" yazısını can çubuğu zaten söyler */
+html:root body.ferah994 #hamle850 .h850-card{background:rgba(14,10,9,.36)!important;border-color:rgba(232,190,120,.3)!important;box-shadow:none!important;padding:3px 9px 5px!important}
+html:root body.ferah994 #hamle850 [data-kind="hit"]{display:none!important}
+/* seri sayacı */
+html:root body.hud-pc.dun60 #streak{zoom:.72;opacity:.6}
+/* orta ekran sözü (kombo, kıyım): küçük, yukarıda; dövüşte yerdeki yer ve insan adları geri çekilir */
+html:root body.dun60 #cmbfx#cmbfx{top:23%!important}
+html:root body.dun60 #cmbfx#cmbfx b{font-size:17px!important;letter-spacing:.06em!important;text-shadow:0 1px 3px #000!important}
+html:root body.dun60 #cmbfx#cmbfx small{font-size:11px!important;letter-spacing:.04em!important}
+html:root body.dun60:is(.dv682,.cbt67) #labels#labels .lbl.npc:not(.pl){opacity:.22!important}
+/* patron dövüşü: konuşma kutusu iki satırlık saydam altyazı olur, aynı anda ikinci söz kartı çıkmaz (ses sürer, çarpı durur) */
+@layer km218{
+html:root body.dun60:is(.dv682,.cbt67,.bos994) #dlg#dlg.thin146.on{background:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;opacity:.86!important;text-shadow:0 1px 3px #000,0 0 6px #000}
+html:root body.dun60:is(.dv682,.cbt67,.bos994) #dlg#dlg.thin146.on p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important;font-size:12px!important;line-height:1.3!important}
+html:root body.hud-pc.dun60.bos994 #dlg#dlg.thin146.on{top:78px!important}
+html:root body.dun60:has(#dlg.thin146.on) #bark602#bark602{visibility:hidden!important;opacity:0!important}
+html:root body.dun60 #bark602#bark602{background:none!important;border-color:transparent!important;box-shadow:none!important;text-shadow:0 1px 3px #000,0 0 6px #000}
+html:root body.hud-mob.dun60.bos994 #dlg#dlg.thin146.on{width:min(300px,36vw)!important}
+}

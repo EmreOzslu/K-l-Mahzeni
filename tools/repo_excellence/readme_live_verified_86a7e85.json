@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "commit": "86a7e854e098966b65ea0cb61fb4ee910044c5b6",
+  "captured_at": "2026-12-27T00:38:02.545311+00:00",
+  "source": {
+    "source_sha256": "e44bd094dae95f2413b2196a8b252626208f78a710cbbed09c51bc81c09c3d04",
+    "expected_public_urls": 9,
+    "local_only": [
+      "http://127.0.0.1:8080/editor/ashengine.html"
+    ],
+    "missing": [],
+    "unexpected_external": []
+  },
+  "source_ok": true,
+  "live_checked": true,
+  "head_requests": 10,
+  "external_redirects_followed": false,
+  "authenticated_requests": false,
+  "body_downloaded": false,
+  "live": {
+    "https://kul-mahzeni.shy-hat-b0af.workers.dev/": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim": {
+      "expected": 302,
+      "actual": 302,
+      "redirect_path_match": true,
+      "pass": true
+    },
+    "https://github.com/EmreOzslu/K-l-Mahzeni/issues": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/": {
+      "expected": 401,
+      "actual": 401,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://creativecommons.org/licenses/by/3.0/": {
+      "expected": 200,
+      "actual": 200,
+      "redirect_path_match": null,
+      "pass": true
+    },
+    "https://ashbelow-beta.shy-hat-b0af.workers.dev/version.json": {
+      "expected": 401,
+      "actual": 401,
+      "redirect_path_match": null,
+      "pass": true
+    }
+  },
+  "pass": true
+}
