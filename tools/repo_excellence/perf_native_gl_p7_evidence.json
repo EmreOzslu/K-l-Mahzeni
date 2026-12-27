@@ -1,0 +1,3224 @@
+{
+  "baseline": "feac9c5806ec714ff229b19e5a504c743a2808a8",
+  "fixture": {
+    "result": "PASS",
+    "pixel": [
+      64,
+      128,
+      191,
+      255
+    ],
+    "negative_shader": true,
+    "negative_link": true,
+    "context_loss": true,
+    "context_restore": true,
+    "exact_counts": {
+      "compileShader": 3,
+      "linkProgram": 1,
+      "readPixels": 1,
+      "getError": 3
+    },
+    "observed_GL_error": 1280
+  },
+  "runs": [
+    {
+      "run": 1,
+      "html_sha256": "5c457c8ace47ecb6379ea81fa5c19f8ba88e6dd2135803100543271b682e7203",
+      "browser": "151.0.7922.34",
+      "renderer_policy": "ANGLE SwiftShader software; 1000x600 DPR1",
+      "phases": [
+        {
+          "name": "navigation",
+          "end": {
+            "t": 7089.700000000186,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 16,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 7.165
+        },
+        {
+          "name": "title_to_create",
+          "end": {
+            "t": 9043.299999999814,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "65 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 9.048
+        },
+        {
+          "name": "create_to_intro",
+          "end": {
+            "t": 11799.799999999814,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "65 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 1,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 11.807
+        },
+        {
+          "name": "intro_to_keep",
+          "end": {
+            "t": 63627.5,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "54 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 107,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    121
+                  ],
+                  [
+                    "beden",
+                    265
+                  ],
+                  [
+                    "efekt",
+                    123
+                  ],
+                  [
+                    "halk",
+                    1674
+                  ],
+                  [
+                    "doku",
+                    9971
+                  ],
+                  [
+                    "sahne",
+                    10096
+                  ],
+                  [
+                    "deneme",
+                    13801
+                  ],
+                  [
+                    "panel",
+                    4456
+                  ],
+                  [
+                    "ayar",
+                    5206
+                  ]
+                ],
+                "derle": {
+                  "yeni": 41,
+                  "ms": 2992,
+                  "tam": true
+                },
+                "toplam": 44039,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 3,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Orta",
+                "oran": 0.92,
+                "fps": 42.9,
+                "islemci": 0.2,
+                "kart": 0,
+                "olcum": [
+                  [
+                    3,
+                    1226.8,
+                    17.4
+                  ]
+                ],
+                "sure": 5206,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 63.634
+        },
+        {
+          "name": "steady_keep",
+          "end": {
+            "t": 76071,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "47 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 109,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    121
+                  ],
+                  [
+                    "beden",
+                    265
+                  ],
+                  [
+                    "efekt",
+                    123
+                  ],
+                  [
+                    "halk",
+                    1674
+                  ],
+                  [
+                    "doku",
+                    9971
+                  ],
+                  [
+                    "sahne",
+                    10096
+                  ],
+                  [
+                    "deneme",
+                    13801
+                  ],
+                  [
+                    "panel",
+                    4456
+                  ],
+                  [
+                    "ayar",
+                    5206
+                  ]
+                ],
+                "derle": {
+                  "yeni": 41,
+                  "ms": 2992,
+                  "tam": true
+                },
+                "toplam": 44039,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 3,
+                "yuk": 3,
+                "kademe": "mid",
+                "kalite": "Orta",
+                "oran": 0.92,
+                "fps": 11.3,
+                "islemci": 42.4,
+                "kart": 0,
+                "olcum": [
+                  [
+                    3,
+                    1226.8,
+                    17.4
+                  ]
+                ],
+                "sure": 5206,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 76.075
+        }
+      ],
+      "actions": [
+        [
+          8.468,
+          "#bNew",
+          "success"
+        ],
+        [
+          9.804,
+          "#cGo",
+          "success"
+        ],
+        [
+          18.032,
+          "#shipIntro176 .shipSkip176",
+          "success"
+        ]
+      ],
+      "graphics": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "parallelShader": false
+      },
+      "gl_final_error": 0,
+      "native": {
+        "phase": "post",
+        "rows": {
+          "navigation": {
+            "getContext:webgl2": {
+              "n": 2,
+              "ms": 876.7,
+              "max": 870.1,
+              "throws": 0
+            },
+            "getExtension": {
+              "n": 15,
+              "ms": 19.0,
+              "max": 3,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 15,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 2,
+              "ms": 5.8,
+              "max": 5.8,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 6,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 1,
+              "ms": 139.2,
+              "max": 139.2,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "title_to_create": {
+            "texImage2D": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 6,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 3,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 3,
+              "ms": 35.4,
+              "max": 15.2,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 6,
+              "ms": 7.0,
+              "max": 3.7,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 9,
+              "ms": 0.5,
+              "max": 0.2,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 9,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 8,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:dosya": {
+            "getExtension": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "loseContext": {
+              "n": 1,
+              "ms": 1731.2,
+              "max": 1731.2,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 8,
+              "ms": 216.3,
+              "max": 86.3,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 16,
+              "ms": 42.4,
+              "max": 11.1,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 8,
+              "ms": 4.6,
+              "max": 1.3,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 10,
+              "ms": 59.2,
+              "max": 20.1,
+              "throws": 0
+            }
+          },
+          "load:efekt": {
+            "compileShader": {
+              "n": 10,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 5,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 5,
+              "ms": 66.8,
+              "max": 23.8,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 10,
+              "ms": 22.4,
+              "max": 7.1,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 5,
+              "ms": 6.6,
+              "max": 3.7,
+              "throws": 0
+            }
+          },
+          "load:doku": {
+            "compileShader": {
+              "n": 16,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0.3,
+              "max": 0.2,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 8,
+              "ms": 311.8,
+              "max": 89.2,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 16,
+              "ms": 47.7,
+              "max": 21.4,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 8,
+              "ms": 465.7,
+              "max": 461.8,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 245,
+              "ms": 5754.8,
+              "max": 3942.8,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:sahne": {
+            "compileShader": {
+              "n": 140,
+              "ms": 0.3,
+              "max": 0.2,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 70,
+              "ms": 0.5,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 70,
+              "ms": 2376.6,
+              "max": 152.5,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 140,
+              "ms": 775.6,
+              "max": 76.1,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 218,
+              "ms": 348.2,
+              "max": 61.3,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 2184,
+              "ms": 2.7,
+              "max": 0.2,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 240,
+              "ms": 1.9,
+              "max": 1.8,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 87,
+              "ms": 139.0,
+              "max": 43,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 1,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 28,
+              "ms": 0.7,
+              "max": 0.1,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:deneme": {
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 33,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 6,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 3,
+              "ms": 4003.9,
+              "max": 3911.8,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 6,
+              "ms": 3973.1,
+              "max": 1874.2,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 9,
+              "ms": 396.3,
+              "max": 338.3,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 19,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 6,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:panel": {
+            "getExtension": {
+              "n": 1,
+              "ms": 0.2,
+              "max": 0.2,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 8,
+              "ms": 3827.1,
+              "max": 3250.9,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 16,
+              "ms": 155.9,
+              "max": 41.3,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 24,
+              "ms": 13.6,
+              "max": 4.8,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 138,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 26,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "readPixels": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 8,
+              "ms": 0.2,
+              "max": 0.1,
+              "throws": 0
+            }
+          },
+          "load:ayar": {
+            "clientWaitSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 66,
+              "ms": 0.3,
+              "max": 0.2,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 1,
+              "ms": 40.6,
+              "max": 40.6,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 2,
+              "ms": 54.4,
+              "max": 46.1,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 3,
+              "ms": 1.9,
+              "max": 1.9,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 45,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "readPixels": {
+              "n": 2,
+              "ms": 5057.7,
+              "max": 3848.3,
+              "throws": 0
+            }
+          },
+          "load:final": {
+            "clientWaitSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 36,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            }
+          },
+          "intro_to_keep": {
+            "texSubImage2D": {
+              "n": 86,
+              "ms": 43,
+              "max": 29.7,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 1,
+              "ms": 25.9,
+              "max": 25.9,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 2,
+              "ms": 6.9,
+              "max": 6.4,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 1,
+              "ms": 38.9,
+              "max": 38.9,
+              "throws": 0
+            }
+          },
+          "steady_keep": {
+            "texSubImage2D": {
+              "n": 135,
+              "ms": 1.7,
+              "max": 0.6,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 4,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 2,
+              "ms": 0.2,
+              "max": 0.2,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 2,
+              "ms": 253.3,
+              "max": 190,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 4,
+              "ms": 91.2,
+              "max": 89.9,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 6,
+              "ms": 0.9,
+              "max": 0.5,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 89,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 9,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "post": {
+            "getExtension": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 16,
+              "ms": 0.2,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getError": {
+              "n": 1,
+              "ms": 4143.5,
+              "max": 4143.5,
+              "throws": 0
+            }
+          }
+        },
+        "contexts": [
+          {
+            "id": 1,
+            "kind": "webgl2",
+            "phase": "navigation"
+          },
+          {
+            "id": 2,
+            "kind": "webgl2",
+            "phase": "navigation"
+          }
+        ],
+        "lifecycle": [
+          {
+            "id": 2,
+            "name": "loseContext",
+            "phase": "load:dosya",
+            "t": 11789.399999999907
+          },
+          {
+            "id": 2,
+            "name": "webglcontextlost",
+            "phase": "load:dosya",
+            "t": 11803.200000000186,
+            "trusted": true
+          }
+        ],
+        "installed": [
+          "canvas:getContext",
+          "canvas:getContext",
+          "gl:getProgramInfoLog",
+          "gl:getShaderInfoLog",
+          "gl:getProgramParameter",
+          "gl:getShaderParameter",
+          "gl:compileShader",
+          "gl:linkProgram",
+          "gl:readPixels",
+          "gl:getActiveUniform",
+          "gl:getActiveAttrib",
+          "gl:getExtension",
+          "gl:getError",
+          "gl:texSubImage2D",
+          "gl:texImage2D",
+          "gl:getProgramInfoLog",
+          "gl:getShaderInfoLog",
+          "gl:getProgramParameter",
+          "gl:getShaderParameter",
+          "gl:compileShader",
+          "gl:linkProgram",
+          "gl:readPixels",
+          "gl:getActiveUniform",
+          "gl:getActiveAttrib",
+          "gl:getExtension",
+          "gl:getError",
+          "gl:texSubImage2D",
+          "gl:texImage2D",
+          "gl:clientWaitSync",
+          "gl:fenceSync",
+          "gl:deleteSync"
+        ],
+        "errors": [],
+        "shaderFailures": []
+      },
+      "blocked": 0,
+      "errors": 0,
+      "host_s": 84.594,
+      "label": "A1",
+      "observer_summary": {
+        "trusted": 3,
+        "long_tasks": 81,
+        "long_task_max_ms": 8416,
+        "event_entries": 9,
+        "event_max_ms": 1504,
+        "raf_entries": 329
+      }
+    },
+    {
+      "run": 2,
+      "html_sha256": "5c457c8ace47ecb6379ea81fa5c19f8ba88e6dd2135803100543271b682e7203",
+      "browser": "151.0.7922.34",
+      "renderer_policy": "ANGLE SwiftShader software; 1000x600 DPR1",
+      "phases": [
+        {
+          "name": "navigation",
+          "end": {
+            "t": 5205.899999999907,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 10,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 5.238
+        },
+        {
+          "name": "title_to_create",
+          "end": {
+            "t": 9208.5,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "66 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 9.216
+        },
+        {
+          "name": "create_to_intro",
+          "end": {
+            "t": 13349.700000000186,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "66 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "prep": {
+                "on": 1,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 13.365
+        },
+        {
+          "name": "intro_to_keep",
+          "end": {
+            "t": 78196.29999999981,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "91 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 114,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    9
+                  ],
+                  [
+                    "beden",
+                    393
+                  ],
+                  [
+                    "efekt",
+                    76
+                  ],
+                  [
+                    "halk",
+                    1084
+                  ],
+                  [
+                    "doku",
+                    5179
+                  ],
+                  [
+                    "sahne",
+                    9287
+                  ],
+                  [
+                    "deneme",
+                    32025
+                  ],
+                  [
+                    "panel",
+                    4754
+                  ],
+                  [
+                    "ayar",
+                    6438
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 2748,
+                  "tam": true
+                },
+                "toplam": 58160,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    2020,
+                    13.2
+                  ]
+                ],
+                "sure": 6438,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 78.209
+        },
+        {
+          "name": "steady_keep",
+          "end": {
+            "t": 90228.70000000019,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "55 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 116,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    9
+                  ],
+                  [
+                    "beden",
+                    393
+                  ],
+                  [
+                    "efekt",
+                    76
+                  ],
+                  [
+                    "halk",
+                    1084
+                  ],
+                  [
+                    "doku",
+                    5179
+                  ],
+                  [
+                    "sahne",
+                    9287
+                  ],
+                  [
+                    "deneme",
+                    32025
+                  ],
+                  [
+                    "panel",
+                    4754
+                  ],
+                  [
+                    "ayar",
+                    6438
+                  ]
+                ],
+                "derle": {
+                  "yeni": 40,
+                  "ms": 2748,
+                  "tam": true
+                },
+                "toplam": 58160,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    2020,
+                    13.2
+                  ]
+                ],
+                "sure": 6438,
+                "kayit": {},
+                "hata": null
+              }
+            }
+          },
+          "host_s": 90.232
+        }
+      ],
+      "actions": [
+        [
+          8.697,
+          "#bNew",
+          "success"
+        ],
+        [
+          11.755,
+          "#cGo",
+          "success"
+        ],
+        [
+          19.342,
+          "#shipIntro176 .shipSkip176",
+          "success"
+        ]
+      ],
+      "graphics": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "parallelShader": false
+      },
+      "gl_final_error": 0,
+      "native": {
+        "phase": "post",
+        "rows": {
+          "navigation": {
+            "getContext:webgl2": {
+              "n": 2,
+              "ms": 17.7,
+              "max": 9.2,
+              "throws": 0
+            },
+            "getExtension": {
+              "n": 15,
+              "ms": 8.7,
+              "max": 1.7,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 15,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 2,
+              "ms": 4.6,
+              "max": 4.6,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 6,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 1,
+              "ms": 34.5,
+              "max": 34.5,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "title_to_create": {
+            "texImage2D": {
+              "n": 3,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 3,
+              "ms": 96.2,
+              "max": 71.5,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 6,
+              "ms": 205,
+              "max": 113,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 19,
+              "ms": 437.2,
+              "max": 335.6,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 63,
+              "ms": 1.4,
+              "max": 0.6,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 27,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 8,
+              "ms": 256.5,
+              "max": 201.7,
+              "throws": 0
+            }
+          },
+          "load:dosya": {
+            "getExtension": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "loseContext": {
+              "n": 1,
+              "ms": 1175.9,
+              "max": 1175.9,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 8,
+              "ms": 206.3,
+              "max": 62.8,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 16,
+              "ms": 20.1,
+              "max": 6.8,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 8,
+              "ms": 2.7,
+              "max": 0.6,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 10,
+              "ms": 28.1,
+              "max": 8.9,
+              "throws": 0
+            }
+          },
+          "load:efekt": {
+            "compileShader": {
+              "n": 10,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 5,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 5,
+              "ms": 43.8,
+              "max": 21.2,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 10,
+              "ms": 13.1,
+              "max": 4.4,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 5,
+              "ms": 3.7,
+              "max": 2.4,
+              "throws": 0
+            }
+          },
+          "load:doku": {
+            "compileShader": {
+              "n": 16,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 8,
+              "ms": 263.6,
+              "max": 54.2,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 16,
+              "ms": 20.9,
+              "max": 7.2,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 8,
+              "ms": 4.8,
+              "max": 1.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 245,
+              "ms": 2630.2,
+              "max": 1494.8,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:sahne": {
+            "compileShader": {
+              "n": 138,
+              "ms": 0.8,
+              "max": 0.5,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 69,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 69,
+              "ms": 1908.8,
+              "max": 91.3,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 138,
+              "ms": 503.3,
+              "max": 59.6,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 215,
+              "ms": 418.7,
+              "max": 170.3,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 2134,
+              "ms": 9.1,
+              "max": 6.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 236,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 87,
+              "ms": 136.3,
+              "max": 62,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 1,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 30,
+              "ms": 0.6,
+              "max": 0.1,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:deneme": {
+            "texImage2D": {
+              "n": 12,
+              "ms": 1.3,
+              "max": 1.2,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 33,
+              "ms": 1.9,
+              "max": 1.8,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 20,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 10,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 10,
+              "ms": 5891.3,
+              "max": 4242,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 20,
+              "ms": 4606.1,
+              "max": 4244,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 30,
+              "ms": 3655.5,
+              "max": 3601,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 62,
+              "ms": 1.8,
+              "max": 1.6,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 20,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 7,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:panel": {
+            "getExtension": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 3,
+              "ms": 0.2,
+              "max": 0.2,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 18,
+              "ms": 2.3,
+              "max": 2.3,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 9,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 9,
+              "ms": 2739.6,
+              "max": 1952,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 18,
+              "ms": 550.6,
+              "max": 219.2,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 27,
+              "ms": 102.5,
+              "max": 47.5,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 149,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 3,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 32,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "readPixels": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 8,
+              "ms": 1.2,
+              "max": 1.2,
+              "throws": 0
+            }
+          },
+          "load:ayar": {
+            "clientWaitSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 66,
+              "ms": 0.2,
+              "max": 0.1,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 1,
+              "ms": 66,
+              "max": 66,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 2,
+              "ms": 29.5,
+              "max": 18,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 3,
+              "ms": 250.1,
+              "max": 250.1,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 45,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "readPixels": {
+              "n": 2,
+              "ms": 5966.6,
+              "max": 3960.8,
+              "throws": 0
+            }
+          },
+          "load:final": {
+            "clientWaitSync": {
+              "n": 1,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 36,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "intro_to_keep": {
+            "texSubImage2D": {
+              "n": 94,
+              "ms": 10.3,
+              "max": 7.2,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 1,
+              "ms": 46.1,
+              "max": 46.1,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 2,
+              "ms": 15,
+              "max": 14.6,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 1,
+              "ms": 0.5,
+              "max": 0.5,
+              "throws": 0
+            }
+          },
+          "steady_keep": {
+            "texSubImage2D": {
+              "n": 115,
+              "ms": 0.6,
+              "max": 0.1,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 4,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramInfoLog": {
+              "n": 2,
+              "ms": 82.1,
+              "max": 48.2,
+              "throws": 0
+            },
+            "getShaderInfoLog": {
+              "n": 4,
+              "ms": 2290.1,
+              "max": 2234,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 6,
+              "ms": 53.8,
+              "max": 52.5,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 89,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 9,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "post": {
+            "getExtension": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 16,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getError": {
+              "n": 1,
+              "ms": 162.6,
+              "max": 162.6,
+              "throws": 0
+            }
+          }
+        },
+        "contexts": [
+          {
+            "id": 1,
+            "kind": "webgl2",
+            "phase": "navigation"
+          },
+          {
+            "id": 2,
+            "kind": "webgl2",
+            "phase": "navigation"
+          }
+        ],
+        "lifecycle": [
+          {
+            "id": 2,
+            "name": "loseContext",
+            "phase": "load:dosya",
+            "t": 13336.100000000093
+          },
+          {
+            "id": 2,
+            "name": "webglcontextlost",
+            "phase": "load:dosya",
+            "t": 13357.100000000093,
+            "trusted": true
+          }
+        ],
+        "installed": [
+          "canvas:getContext",
+          "canvas:getContext",
+          "gl:getProgramInfoLog",
+          "gl:getShaderInfoLog",
+          "gl:getProgramParameter",
+          "gl:getShaderParameter",
+          "gl:compileShader",
+          "gl:linkProgram",
+          "gl:readPixels",
+          "gl:getActiveUniform",
+          "gl:getActiveAttrib",
+          "gl:getExtension",
+          "gl:getError",
+          "gl:texSubImage2D",
+          "gl:texImage2D",
+          "gl:getProgramInfoLog",
+          "gl:getShaderInfoLog",
+          "gl:getProgramParameter",
+          "gl:getShaderParameter",
+          "gl:compileShader",
+          "gl:linkProgram",
+          "gl:readPixels",
+          "gl:getActiveUniform",
+          "gl:getActiveAttrib",
+          "gl:getExtension",
+          "gl:getError",
+          "gl:texSubImage2D",
+          "gl:texImage2D",
+          "gl:clientWaitSync",
+          "gl:fenceSync",
+          "gl:deleteSync"
+        ],
+        "errors": [],
+        "shaderFailures": []
+      },
+      "blocked": 0,
+      "errors": 0,
+      "host_s": 91.94,
+      "label": "A2",
+      "observer_summary": {
+        "trusted": 3,
+        "long_tasks": 70,
+        "long_task_max_ms": 14247,
+        "event_entries": 9,
+        "event_max_ms": 1616,
+        "raf_entries": 446
+      }
+    },
+    {
+      "run": 1,
+      "html_sha256": "5c457c8ace47ecb6379ea81fa5c19f8ba88e6dd2135803100543271b682e7203",
+      "browser": "151.0.7922.34",
+      "renderer_policy": "ANGLE SwiftShader software; 1000x600 DPR1",
+      "production_like": true,
+      "phases": [
+        {
+          "name": "navigation",
+          "end": {
+            "webdriver": false,
+            "t": 7827.700000000186,
+            "title": true,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "107 fps",
+            "state": {
+              "mode": "title",
+              "zone": "town",
+              "x": 30,
+              "z": 26,
+              "calls": 0,
+              "tri": 0,
+              "programs": 0,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 16,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 7.836
+        },
+        {
+          "name": "title_to_create",
+          "end": {
+            "webdriver": false,
+            "t": 13083.100000000093,
+            "title": false,
+            "create": true,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "65 fps",
+            "state": {
+              "mode": "create",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 13.096
+        },
+        {
+          "name": "create_to_intro",
+          "end": {
+            "webdriver": false,
+            "t": 17028.299999999814,
+            "title": false,
+            "create": false,
+            "ship": true,
+            "loading": true,
+            "hud": false,
+            "fps": "89 fps",
+            "state": {
+              "mode": "ship176",
+              "zone": "town",
+              "x": null,
+              "z": null,
+              "calls": 1,
+              "tri": 12,
+              "programs": 3,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [],
+                "derle": null,
+                "toplam": null,
+                "pending": 0,
+                "pct": 0
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [],
+                "sure": 0,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 17.05
+        },
+        {
+          "name": "intro_to_keep",
+          "end": {
+            "webdriver": false,
+            "t": 71663.5,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "97 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.553738136766306,
+              "z": 38.21600407021681,
+              "calls": 1,
+              "tri": 1,
+              "programs": 114,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    116
+                  ],
+                  [
+                    "beden",
+                    308
+                  ],
+                  [
+                    "efekt",
+                    25
+                  ],
+                  [
+                    "halk",
+                    1109
+                  ],
+                  [
+                    "doku",
+                    5972
+                  ],
+                  [
+                    "sahne",
+                    9867
+                  ],
+                  [
+                    "deneme",
+                    24394
+                  ],
+                  [
+                    "panel",
+                    1157
+                  ],
+                  [
+                    "ayar",
+                    5919
+                  ]
+                ],
+                "derle": {
+                  "yeni": 41,
+                  "ms": 550,
+                  "tam": true
+                },
+                "toplam": 47759,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 0,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 0,
+                "islemci": 0,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    1647.9,
+                    19.3
+                  ]
+                ],
+                "sure": 5919,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null,
+                  "s": {
+                    "30": 0,
+                    "60": 0
+                  },
+                  "r": {
+                    "60": 1
+                  }
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 71.669
+        },
+        {
+          "name": "steady_keep",
+          "end": {
+            "webdriver": false,
+            "t": 84164.70000000019,
+            "title": false,
+            "create": false,
+            "ship": false,
+            "loading": false,
+            "hud": false,
+            "fps": "61 fps",
+            "state": {
+              "mode": "play",
+              "zone": "town",
+              "x": 25.622820713020026,
+              "z": 38.37630004311402,
+              "calls": 1,
+              "tri": 1,
+              "programs": 117,
+              "shaderDebug": false,
+              "prep": {
+                "on": 0,
+                "asama": [
+                  [
+                    "dosya",
+                    116
+                  ],
+                  [
+                    "beden",
+                    308
+                  ],
+                  [
+                    "efekt",
+                    25
+                  ],
+                  [
+                    "halk",
+                    1109
+                  ],
+                  [
+                    "doku",
+                    5972
+                  ],
+                  [
+                    "sahne",
+                    9867
+                  ],
+                  [
+                    "deneme",
+                    24394
+                  ],
+                  [
+                    "panel",
+                    1157
+                  ],
+                  [
+                    "ayar",
+                    5919
+                  ]
+                ],
+                "derle": {
+                  "yeni": 41,
+                  "ms": 550,
+                  "tam": true
+                },
+                "toplam": 47759,
+                "pending": 0,
+                "pct": 100
+              },
+              "calibration": {
+                "hedef": 60,
+                "hiz": 60,
+                "basamak": 1,
+                "yuk": 1,
+                "kademe": "mid",
+                "kalite": "Yüksek",
+                "oran": 0.92,
+                "fps": 10,
+                "islemci": 47.2,
+                "kart": 0,
+                "olcum": [
+                  [
+                    1,
+                    1647.9,
+                    19.3
+                  ]
+                ],
+                "sure": 5919,
+                "kayit": {
+                  "kart": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "t": {
+                    "30": "mid",
+                    "60": "mid"
+                  },
+                  "b": {},
+                  "tavan": null,
+                  "s": {
+                    "30": 0,
+                    "60": 0
+                  },
+                  "r": {
+                    "60": 1
+                  }
+                },
+                "hata": null
+              }
+            }
+          },
+          "host_s": 84.216
+        }
+      ],
+      "actions": [
+        [
+          12.567,
+          "#bNew",
+          "success"
+        ],
+        [
+          16.524,
+          "#cGo",
+          "success"
+        ],
+        [
+          22.769,
+          "#shipIntro176 .shipSkip176",
+          "success"
+        ]
+      ],
+      "graphics": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "parallelShader": false
+      },
+      "gl_final_error": 0,
+      "native": {
+        "phase": "post",
+        "rows": {
+          "navigation": {
+            "getContext:webgl": {
+              "n": 1,
+              "ms": 113.5,
+              "max": 113.5,
+              "throws": 0
+            },
+            "getExtension": {
+              "n": 17,
+              "ms": 20.8,
+              "max": 6.5,
+              "throws": 0
+            },
+            "loseContext": {
+              "n": 1,
+              "ms": 325,
+              "max": 325,
+              "throws": 0
+            },
+            "getContext:webgl2": {
+              "n": 2,
+              "ms": 25.6,
+              "max": 16.7,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 15,
+              "ms": 0.2,
+              "max": 0.2,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 2,
+              "ms": 23.5,
+              "max": 23.5,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 6,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 1,
+              "ms": 60.6,
+              "max": 60.6,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            }
+          },
+          "title_to_create": {
+            "texImage2D": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 16,
+              "ms": 1161.5,
+              "max": 772,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 63,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 27,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 7,
+              "ms": 197,
+              "max": 125.1,
+              "throws": 0
+            }
+          },
+          "load:dosya": {
+            "getExtension": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "loseContext": {
+              "n": 1,
+              "ms": 3079,
+              "max": 3079,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 10,
+              "ms": 48.1,
+              "max": 16.2,
+              "throws": 0
+            }
+          },
+          "load:efekt": {
+            "compileShader": {
+              "n": 10,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 5,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:doku": {
+            "compileShader": {
+              "n": 16,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 245,
+              "ms": 3789.5,
+              "max": 2499.5,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:sahne": {
+            "compileShader": {
+              "n": 140,
+              "ms": 2.3,
+              "max": 2.1,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 70,
+              "ms": 8.9,
+              "max": 8.6,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 148,
+              "ms": 1329.2,
+              "max": 982.5,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 2184,
+              "ms": 2.8,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 239,
+              "ms": 0.5,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 87,
+              "ms": 83.3,
+              "max": 34.2,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 25,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:deneme": {
+            "texImage2D": {
+              "n": 12,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 33,
+              "ms": 0.3,
+              "max": 0.1,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 20,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 10,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 20,
+              "ms": 8390.8,
+              "max": 1244,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 62,
+              "ms": 1.3,
+              "max": 0.6,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 20,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 1,
+              "ms": 0.2,
+              "max": 0.2,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 17,
+              "ms": 0.4,
+              "max": 0.1,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "load:panel": {
+            "getExtension": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 16,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 8,
+              "ms": 0.2,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 16,
+              "ms": 570.1,
+              "max": 257,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 138,
+              "ms": 0.5,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 26,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "readPixels": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "fenceSync": {
+              "n": 2,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "clientWaitSync": {
+              "n": 8,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            }
+          },
+          "load:ayar": {
+            "clientWaitSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 66,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "readPixels": {
+              "n": 2,
+              "ms": 5864.2,
+              "max": 4235.8,
+              "throws": 0
+            }
+          },
+          "load:final": {
+            "clientWaitSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "deleteSync": {
+              "n": 1,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 36,
+              "ms": 0.2,
+              "max": 0.1,
+              "throws": 0
+            }
+          },
+          "intro_to_keep": {
+            "texSubImage2D": {
+              "n": 87,
+              "ms": 9.7,
+              "max": 5.3,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 4,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "steady_keep": {
+            "texSubImage2D": {
+              "n": 145,
+              "ms": 0.8,
+              "max": 0.2,
+              "throws": 0
+            },
+            "compileShader": {
+              "n": 6,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "linkProgram": {
+              "n": 3,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "getProgramParameter": {
+              "n": 6,
+              "ms": 323.4,
+              "max": 152.7,
+              "throws": 0
+            },
+            "getActiveUniform": {
+              "n": 93,
+              "ms": 0.2,
+              "max": 0.2,
+              "throws": 0
+            },
+            "getActiveAttrib": {
+              "n": 11,
+              "ms": 0.1,
+              "max": 0.1,
+              "throws": 0
+            },
+            "texImage2D": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            }
+          },
+          "post": {
+            "getExtension": {
+              "n": 2,
+              "ms": 0,
+              "max": 0,
+              "throws": 0
+            },
+            "texSubImage2D": {
+              "n": 16,
+              "ms": 0.2,
+              "max": 0.1,
+              "throws": 0
+            },
+            "getError": {
+              "n": 1,
+              "ms": 4763.5,
+              "max": 4763.5,
+              "throws": 0
+            }
+          }
+        },
+        "contexts": [
+          {
+            "id": 1,
+            "kind": "webgl",
+            "phase": "navigation"
+          },
+          {
+            "id": 2,
+            "kind": "webgl2",
+            "phase": "navigation"
+          },
+          {
+            "id": 3,
+            "kind": "webgl2",
+            "phase": "navigation"
+          }
+        ],
+        "lifecycle": [
+          {
+            "id": 1,
+            "name": "loseContext",
+            "phase": "navigation",
+            "t": 1621.2999999998137
+          },
+          {
+            "id": 3,
+            "name": "loseContext",
+            "phase": "load:dosya",
+            "t": 16332.299999999814
+          },
+          {
+            "id": 3,
+            "name": "webglcontextlost",
+            "phase": "load:dosya",
+            "t": 16507,
+            "trusted": true
+          }
+        ],
+        "installed": [
+          "canvas:getContext",
+          "canvas:getContext",
+          "gl:getProgramInfoLog",
+          "gl:getShaderInfoLog",
+          "gl:getProgramParameter",
+          "gl:getShaderParameter",
+          "gl:compileShader",
+          "gl:linkProgram",
+          "gl:readPixels",
+          "gl:getActiveUniform",
+          "gl:getActiveAttrib",
+          "gl:getExtension",
+          "gl:getError",
+          "gl:texSubImage2D",
+          "gl:texImage2D",
+          "gl:getProgramInfoLog",
+          "gl:getShaderInfoLog",
+          "gl:getProgramParameter",
+          "gl:getShaderParameter",
+          "gl:compileShader",
+          "gl:linkProgram",
+          "gl:readPixels",
+          "gl:getActiveUniform",
+          "gl:getActiveAttrib",
+          "gl:getExtension",
+          "gl:getError",
+          "gl:texSubImage2D",
+          "gl:texImage2D",
+          "gl:clientWaitSync",
+          "gl:fenceSync",
+          "gl:deleteSync"
+        ],
+        "errors": [],
+        "shaderFailures": []
+      },
+      "blocked": 0,
+      "errors": 0,
+      "host_s": 95.321,
+      "label": "production-like",
+      "observer_summary": {
+        "trusted": 3,
+        "long_tasks": 51,
+        "long_task_max_ms": 8450,
+        "event_entries": 3,
+        "event_max_ms": 656,
+        "raf_entries": 471
+      }
+    }
+  ]
+}

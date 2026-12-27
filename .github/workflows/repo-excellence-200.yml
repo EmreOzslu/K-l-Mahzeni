@@ -33,6 +33,29 @@ jobs:
           npm ci --prefix "$lint_dir" --ignore-scripts --no-audit --no-fund
           echo "KM_LINT_TOOLS=$lint_dir" >> "$GITHUB_ENV"
           python3 -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.3
+      - name: Exact-commit source lint regression gate
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          node --test tools/repo_excellence/source_lint_commit_gate_test.cjs
+          head=$(git rev-parse --verify HEAD)
+          test "$head" = "$GITHUB_SHA"
+          case "$EVENT_NAME" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+            workflow_dispatch) base=$(git rev-parse --verify HEAD^) ;;
+            *) echo "Unsupported lint gate event" >&2; exit 1 ;;
+          esac
+          if [[ "${base:-}" =~ ^0{40}$ ]]; then base=$(git rev-parse --verify HEAD^); fi
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$base^{commit}"; then git fetch --no-tags --depth=1 origin "$base"; fi
+          mkdir -p qa_out/repo-excellence
+          node tools/repo_excellence/source_lint_commit_gate.cjs --base "$base" --head "$head" --out qa_out/repo-excellence/source-lint-commit-gate.json
+          python3 tools/repo_excellence/docs_inventory_links.py --sha "$head" --base "$base" --gate --out qa_out/repo-excellence/docs-inventory-links.json
       - name: Repo integrity, coordination and tool fixtures
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -44,6 +67,8 @@ jobs:
           python3 tools/tests/test_agent.py
           python3 tools/tests/test_hybrid_guard.py
           python3 tools/repo_excellence/test_coordination.py
+          python3 tools/repo_excellence/test_docs_inventory_links.py
+          python3 tools/repo_excellence/workflow_matrix_shell_test.py --root .
           python3 tools/repo_excellence/test_android_attestation.py
           python3 tools/repo_excellence/test_dependency_inventory.py
           python3 tools/repo_excellence/test_dependency_scan_evidence.py
@@ -78,7 +103,7 @@ jobs:
           python3 tools/repo_excellence/assets_evidence_test.py
           python3 tools/repo_excellence/perf_evidence_test.py
           python3 tools/repo_excellence/health_test.py
-          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/test_input_lifecycle.cjs
+          node --test tools/repo_excellence/source_settings_audit_test.cjs tools/repo_excellence/source_clone_audit_test.cjs tools/repo_excellence/source_audit_test.cjs tools/repo_excellence/test_runner.test.cjs tools/repo_excellence/save_properties.test.mjs tools/repo_excellence/save_migration_backup.test.mjs tools/repo_excellence/p4_mqtt_wire.test.cjs tools/repo_excellence/p5_save_ack.test.mjs tools/repo_excellence/source_event_contracts_test.cjs tools/repo_excellence/source_lifecycle_contracts_test.cjs tools/repo_excellence/source_lint_guard_test.cjs tools/repo_excellence/test_dependency_remediation_plan.cjs tools/repo_excellence/p7_combat_idempotency.cjs tools/repo_excellence/p7_loot_roll_idempotency.cjs tools/repo_excellence/p7_pickup_idempotency.cjs tools/test_input_lifecycle.cjs
       - name: Isolated API schema differential tests
         run: |
           d=$(mktemp -d)
