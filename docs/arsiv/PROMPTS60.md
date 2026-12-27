@@ -108,7 +108,7 @@ Bitince tools/ship.sh "R4: …" --perf, PLAN.md ve fikir/ALFA13.md kararlarını
 
 ## ▶▶ 10 parça · fiyat/performans sırası (önce: en gerekli + en ucuz → sonra: en az gerekli + en pahalı)
 
-> **Güncel durum, sıradaki iş ve bekleyen hatalar: [`docs/PLAN.md`](PLAN.md)** (tek plan kaynağı). Bu dosya yalnız görev metinleri içindir; `kx.py pk/t` ile oku.
+> **Güncel durum, sıradaki iş ve bekleyen hatalar: [`docs/PLAN.md`](../PLAN.md)** (tek plan kaynağı). Bu dosya yalnız görev metinleri içindir; `kx.py pk/t` ile oku.
 
 Başlatma: oturumu tablodaki model ve çaba ayarıyla aç, `/paket K1` yaz (ya da `python3 tools/kx.py pk K1`).
 Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py ile). Değer: ★ oyuncuya etkisi.

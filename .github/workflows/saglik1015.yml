@@ -32,8 +32,16 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Bot
-        env: { KM_TOHUM: '${{ inputs.tohum }}' }
-        run: timeout 400 python3 -u tools/tests/saglik1015_web.py ${{ matrix.kip }}
+        env:
+          KM_TOHUM: ${{ inputs.tohum }}
+          KM_MATRIX_KIP: ${{ matrix.kip }}
+        run: |
+          case "$KM_MATRIX_KIP" in
+            'mob 5') set -- mob 5 ;;
+            'pc 8') set -- pc 8 ;;
+            *) echo "Geçersiz sağlık testi kipi" >&2; exit 2 ;;
+          esac
+          timeout 400 python3 -u tools/tests/saglik1015_web.py "$@"
   yutulan:   # 1118: boş catch'lerde saklanan kod hatası (1016 defteri) varsa kırmızı
     runs-on: ubuntu-latest
     timeout-minutes: 12
