@@ -16365,7 +16365,7 @@ const dirL=new THREE.DirectionalLight(0x98a2aa,.3);dirL.position.set(-6,12,3);sc
 const torch=new THREE.PointLight(0xffb070,1.3,11,1.6);scene.add(torch);
 const LP=[];for(let i=0;i<(LOW?2:MID?3:5);i++){const l=new THREE.PointLight(0xff9050,0,8.5,2);scene.add(l);LP.push(l);}
 /* 1075 · alan efektinin opaklığı: göze %30 daha saydam. Bloom'lu masaüstünde karışım doğrusal ışıkta olduğundan aynı sonuç ×0,5 ister (ölçüm: masaüstü 0,71, telefon 0,70). */
-const ALAN03=(LOW||MOBILE)?.7:.5;
+let ALAN03=((LOW||MOBILE)?.7:.5)*kisma1036(1);const UA1036={value:ALAN03},UD1036={value:1};/* 1036 kata göre açar; gölgelendiriciler UA1036'yı, vitray yansıması UD1036'yı (dövüş) okur */
 let composer=null,NEEDG=false;
 function setupComposer(){composer=null;if(LOW||MOBILE||!THREE.EffectComposer||!THREE.UnrealBloomPass)return;/* mobilde tam ekran bloom pus yapıyordu: doğrudan keskin render */
  try{composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
@@ -63951,6 +63951,7 @@ const MOCAP455={
  void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
  `;
  const fireFrag456=`
+ uniform float alan;
  varying vec2 v;
  uniform float t,life,seed,burst;
  float torn(vec2 p){
@@ -63996,13 +63997,13 @@ const MOCAP455={
   if(a<.015)discard;
   vec3 c=mix(vec3(.43,.035,.009),vec3(.99,.24,.024),smoothstep(.03,.55,heat));
   c=mix(c,vec3(1.,.84,.48),smoothstep(.42,.86,heat));
-  gl_FragColor=vec4(c,a*(burst<.5?.83:.83*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)}));/* 1075: patlama %30 saydam, uçan top aynı */
+  gl_FragColor=vec4(c,a*(burst<.5?.83:.83*alan));/* 1075: patlama %30 saydam, uçan top aynı */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`;
  const plane456=new THREE.PlaneGeometry(2,2);
  function reserve456(n,burst){return Array.from({length:n},()=>{
-  const mat=new THREE.ShaderMaterial({uniforms:{t:{value:0},life:{value:0},seed:{value:0},burst:{value:burst}},vertexShader:fireVert456,fragmentShader:fireFrag456,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+  const mat=new THREE.ShaderMaterial({uniforms:{t:{value:0},life:{value:0},seed:{value:0},burst:{value:burst},alan:typeof UA1036==='undefined'?{value:.7}:UA1036},vertexShader:fireVert456,fragmentShader:fireFrag456,transparent:true,depthWrite:false,side:THREE.DoubleSide});
   const m=new THREE.Mesh(plane456,mat);m.name=burst?'ates456-patlama':'ates456-cekirdek';return {m,p:null};
  });}
  const flight456=reserve456(5,0),impact456=reserve456(4,1),flightBy456=new WeakMap(),inv456=new THREE.Quaternion();
@@ -64661,13 +64662,13 @@ const YARIK460=(()=>{
  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
  `;
  const fs=`
- uniform float age460;
+ uniform float age460;uniform float alan;
  varying vec3 vPulse460;varying vec3 vInk460;
  void main(){
   float elapsed=age460-vPulse460.x;
   float a=smoothstep(-.005,.018,elapsed)*(1.-smoothstep(vPulse460.z*.27,vPulse460.z,elapsed))*vPulse460.y;
   if(a<.006)discard;
-  gl_FragColor=vec4(vInk460,a*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)});/* 1075 */
+  gl_FragColor=vec4(vInk460,a*alan);/* 1075 */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`;
@@ -64675,7 +64676,7 @@ const YARIK460=(()=>{
   const g=new THREE.BufferGeometry();
   for(const n of ['position','color','pulse460'])g.setAttribute(n,new THREE.BufferAttribute(new Float32Array(MAX*3),3).setUsage(THREE.DynamicDrawUsage));
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,
-   uniforms:{age460:{value:0}},polygonOffset:true,polygonOffsetFactor:-2}));
+   uniforms:{age460:{value:0},alan:typeof UA1036==='undefined'?{value:.7}:UA1036},polygonOffset:true,polygonOffsetFactor:-2}));
   m.name='ezici460-yarik';m.frustumCulled=false;return m;
  });
  const ash=[.90,.91,.95],oldStone=[.47,.46,.48],warm=[1,.60,.27],gold=[1,.82,.41];
@@ -64733,11 +64734,11 @@ const DEPREM461=(()=>{
  void main(){vMark461=ageMark461;vColor461=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
  `;
  const fs=`
- uniform float t461; varying vec3 vMark461; varying vec3 vColor461;
+ uniform float t461;uniform float alan; varying vec3 vMark461; varying vec3 vColor461;
  void main(){
   float d=t461-vMark461.x;
   float a=vMark461.y*smoothstep(-.007,.022,d)*(1.-smoothstep(.12,vMark461.z,d));
-  if(a<.005)discard;gl_FragColor=vec4(vColor461,a*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)});/* 1075 */
+  if(a<.005)discard;gl_FragColor=vec4(vColor461,a*alan);/* 1075 */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }
@@ -64746,7 +64747,7 @@ const DEPREM461=(()=>{
   const g=new THREE.BufferGeometry();
   for(const k of ['position','color','ageMark461'])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(cap*3),3).setUsage(THREE.DynamicDrawUsage));
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,vertexColors:true,depthWrite:false,transparent:true,side:THREE.DoubleSide,
-    uniforms:{t461:{value:0}},polygonOffset:true,polygonOffsetFactor:-2}));
+    uniforms:{t461:{value:0},alan:typeof UA1036==='undefined'?{value:.7}:UA1036},polygonOffset:true,polygonOffsetFactor:-2}));
   m.frustumCulled=false;return m;
  });
  const pale=[.91,.91,.95],stone=[.51,.47,.43],lit=[.91,.67,.43],cool=[.72,.77,.86];
@@ -82026,6 +82027,9 @@ if(d678[3].x>0.){
  /* figür/zemin: kahraman 1, düşman b678, sandık ve sunak vb. e6 */
  float bh=(1.-smoothstep(.45,.8,hd))*smoothstep(.1,.35,hy)*(1.-smoothstep(2.1,2.6,hy)),e6=0.;
  if(hy>.12&&hy<2.4)for(int i=0;i<2;i++){vec4 E=d678[38+i];if(E.w>0.)e6=max(e6,(1.-smoothstep(E.z*.7,E.z,distance(w6.xz,E.xy)))*E.w);}
+#ifdef ISK36
+ if(d678[34].w>0.)b678=max(b678,smoothstep(.45,.8,hd));/* 1036: iskeletli her gövde (760 modelleri 671 işaretini almıyordu, düşman dekor gibi soluyordu) */
+#endif
  float fg=max(max(bh,b678),e6*.7);
  float sg=d678[20].w;/* 1086: 1 = soğuk yukarı dünya; ateş yalnız dibini boyar */
  c6*=mix(vec3(1.),at,smoothstep(.34*sg,.3+.6*sg,kT)*(1.-.35*pr6)*(1.-.45*fg));
@@ -82039,6 +82043,11 @@ if(d678[3].x>0.){
  {float q=dot(c6,vec3(.2126,.7152,.0722));c6=mix(mix(vec3(q),c6,.88)*.9,c6*(1.+.4*b678+.12*bh+.25*e6),fg);
   /* yumuşak tavan: fener dibi göz almaz; büyü parıltısı geçer */
   float mx=max(c6.x,max(c6.y,c6.z)),tv=mix(.22,.1+.46*sqrt(min(1.,dot(diffuseColor.rgb,vec3(.3,.59,.11)))),fg);/* beden fener dibinde tebeşire dönmez: tavanı kendi dokusunun açığı koyusu belirler */if(mx>tv)c6*=(tv+(mx-tv)*mix(.36,.22,fg))/mx;}
+ /* 1036 · mahzende okunurluk: ortam soğuk griye çekilir, zeminin parlak çizimi ve fener dibi basılır (dövüşte daha çok), beden zeminden bir basamak açılır */
+ if(d678[34].w>0.){float q=dot(c6,vec3(.2126,.7152,.0722)),z1=(1.-fg)*(1.-oz678),g1=max(b678,bh);
+  c6=mix(c6,q*vec3(.88,1.,1.14),z1*.6*(1.-pr6)*(1.-.45*kL));
+  if(hy<.3&&dot(d678[1].xyz,N6)>.8){float m1=max(c6.x,max(c6.y,c6.z)),t1=mix(.042,.022,d678[35].w);if(m1>t1)c6*=mix(1.,(t1+(m1-t1)*.22)/m1,z1);c6*=1.-.2*z1;}
+  c6=c6*(1.+.4*g1+.35*b678*(1.-bh))+mix(vec3(.040,.037,.032),vec3(.092,.046,.031),b678*(1.-bh))*g1;}
  /* kenar ışığı: kahraman fildişi, düşman kor kırmızısı, seçkin/patron kendi renginde, etkileşimli eşya soluk kemik */
  if(fg>.02||(hy>.1&&hy<4.&&d678[24].w>0.)){
   vec3 k6=vec3(.4,.41,.42)*bh+vec3(.34,.085,.04)*b678*(1.-bh)+vec3(.2,.17,.13)*e6*(1.-max(bh,b678));
@@ -82149,8 +82158,8 @@ void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
   for(const t of [composer.renderTarget1,composer.renderTarget2])if(t&&t.texture.type===THREE.UnsignedByteType){t.texture.type=THREE.HalfFloatType;t.dispose();}}
  /* ---- bölge girişi ---- */
  function gir(z){
-  const pr=S.pr=z.pr678=profil(z);derin();S.ent=1;S.lv=-1;
-  v4(4,...pr.s,.5);v4(5,...pr.h,pr.d);D[87]=pr.k;D[83]=KAPALI1086?0:z.kind==='town'?1:pr.sg||0;for(const q of S.lit){q.l=null;q.w=q.h=0;}isit(z);
+  const pr=S.pr=typeof GORUNUM1035==='undefined'?z.pr678=profil(z):GORUNUM1035.uygula(z,z.pr678=profil(z),D);/* 1035 */derin();S.ent=1;S.lv=-1;
+  v4(4,...pr.s,pr.pay||.5);v4(5,...pr.h,pr.d);D[87]=pr.k;D[83]=KAPALI1086?0:z.kind==='town'?1:pr.sg||0;for(const q of S.lit){q.l=null;q.w=q.h=0;}isit(z);
   ortam(true);if(typeof ton671==='function')ton671(z);
   /* harita dışı boşluk ve uçurum tabanı kurulurken eski sis rengini almıştı */
 S.son=2.5;buyuk();
@@ -91644,12 +91653,12 @@ const MIM834=(()=>{
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
-  SB830.boya(mC);mH=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'attribute float s;attribute vec3 q;varying vec3 v;varying vec3 w;varying float r;void main(){v=q;r=s;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-   fragmentShader:`uniform float t;uniform sampler2D n;varying vec3 v,w;varying float r;${RENK}
+  SB830.boya(mC);mH=new THREE.ShaderMaterial({uniforms:{...u,dv:typeof UD1036==='undefined'?{value:1}:UD1036},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'attribute float s;attribute vec3 q;varying vec3 v;varying vec3 w;varying float r;void main(){v=q;r=s;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+   fragmentShader:`uniform float t,dv;uniform sampler2D n;varying vec3 v,w;varying float r;${RENK}
    void main(){float x=(v.x-.5)*2.,y=v.y,b=texture2D(n,vec2(t*.013+r,r*3.1-t*.02)).r;float g=.55+.75*b;
     if(v.z<.5){float to=texture2D(n,vec2(v.x*.55+r*3.,y*.16-t*.012)).r,iz=.5+.5*sin(x*9.+r*11.+to*3.);float a=(1.-smoothstep(.55,1.,abs(x)))*(1.-y)*(1.-y*.55)*(.35+.65*to)*(.6+.4*iz);gl_FragColor=vec4(vec3(1.,.56,.24)*a*g*.17,1.);}
     else{vec2 p=vec2(x*.8,1.5+y*2.9);float hw=.8*(1.-smoothstep(.52,1.02,y)*.9);if(abs(p.x)>hw+.06)discard;float ic=1.-smoothstep(hw-.10,hw+.05,abs(p.x));vec2 k=p*vec2(1.,.8)*3.1;k=mat2(.707,.707,-.707,.707)*k;vec2 h=floor(k),f=fract(k);float d=min(min(f.x,1.-f.x),min(f.y,1.-f.y));
-     vec3 c=camRenk(h,r)*(.35+.65*smoothstep(.02,.2,d))*(1.-.75*(1.-smoothstep(.04,.10,abs(p.x))));gl_FragColor=vec4(c*ic*g*smoothstep(0.,.06,y)*(.31-.16*y)*(.6+.5*texture2D(n,w.xz*.21).g),1.);}}`});}
+     vec3 c=camRenk(h,r)*(.35+.65*smoothstep(.02,.2,d))*(1.-.75*(1.-smoothstep(.04,.10,abs(p.x))));gl_FragColor=vec4(c*ic*g*dv*smoothstep(0.,.06,y)*(.31-.16*y)*(.6+.5*texture2D(n,w.xz*.21).g),1.);}}`});}
  /* payanda duvarın dış yüzünde, uçurum tarafında: kaya gölgelendiricisinin ucuz hâli yeter */
  let mT=null;const tas=M=>{if(typeof UCR832==='undefined'||!SB830.acik(832))return M.wall;if(!mT){const k=UCR832.kaya();mT=k.clone();mT.uniforms=k.uniforms;mT.vertexColors=true;SB830.boya(mT);}return mT;};
  function kur(z){if(!AK||!SB830.on()||LOW||!SB830.zindan(z)||z.mim834)return;z.mim834=1;z.pen834=[];z.dolu834=new Set();geo();malz();
@@ -93673,16 +93682,16 @@ const KIV875=(()=>{
  Kapatma: Ayarlar > Görüntü > Sinematik ton, ya da ?c900=0. */
 const SIN900=(()=>{
  const off=/[?&]c900=0/.test(location.search);
- const U={ex:{value:1},tod:{value:new THREE.Vector3(1,1,1)},gr:{value:0},tSh:{value:new THREE.Vector3(1,1,1)},tHi:{value:new THREE.Vector3(1,1,1)},vig:{value:0},gT:{value:0}};
+ const U={ex:{value:1},tod:{value:new THREE.Vector3(1,1,1)},gr:{value:0},tSh:{value:new THREE.Vector3(1,1,1)},tHi:{value:new THREE.Vector3(1,1,1)},vig:{value:0}};
  const S={z:null,mats:new Set(),err:0};
- const DEC='uniform float ex;uniform vec3 tod;uniform float gr;uniform vec3 tSh;uniform vec3 tHi;uniform float vig;uniform float gT;\n';
+ const DEC='uniform float ex;uniform vec3 tod;uniform float gr;uniform vec3 tSh;uniform vec3 tHi;uniform float vig;\n';
  const COD=`if(gr>0.){float L9=dot(o,vec3(.2126,.7152,.0722));
 o*=mix(vec3(1.),tSh,(1.-smoothstep(0.,.55,L9))*gr)*mix(vec3(1.),tHi,smoothstep(.4,1.,L9)*gr);
 o=mix(o,o*o*(3.-2.*o),.22*gr);L9=dot(o,vec3(.2126,.7152,.0722));o=mix(vec3(L9),o,1.+.1*gr*4.*L9*(1.-L9));
-o*=tod*ex;vec2 q9=(vUv-.5)*vec2(1.,.82);o*=mix(1.,smoothstep(.98,.28,length(q9)),vig);
-o+=(fract(sin(dot(mod(gl_FragCoord.xy,256.)+gT*7.,vec2(12.9898,78.233)))*43758.5453)-.5)*.016*gr;}
+vec2 q9=(vUv-.5)*vec2(1.,.82);o*=mix(1.,smoothstep(.98,.28,length(q9)),vig);}
+o*=tod*ex;
 `;
- const on=()=>!off&&SET.sin900!==0;
+ const on=()=>!off,sinema=()=>!off&&SET.sin900===1;/* 1036: renk filtresi ve kenar kararması artık seçmeli, başta kapalı; film tanesi kalktı. Gün saati ve meşale pozlaması (tod, ex) her zaman işler */
  function patch(m,u){try{if(!m||S.mats.has(m)||typeof m.fragmentShader!=='string')return;let f=m.fragmentShader;
   if(f.indexOf('gl_FragColor=vec4(clamp(o,0.,1.),1.);')<0)return;
   f=DEC+f.replace('gl_FragColor=vec4(clamp(o,0.,1.),1.);',COD+'gl_FragColor=vec4(clamp(o,0.,1.),1.);');
@@ -93694,13 +93703,13 @@ o+=(fract(sin(dot(mod(gl_FragCoord.xy,256.)+gT*7.,vec2(12.9898,78.233)))*43758.5
   U.tSh.value.set(sh[0],sh[1],sh[2]);U.tHi.value.set(hi[0],hi[1],hi[2]);}
  function sync(){const c=typeof composer!=='undefined'&&composer;if(c&&c.cas138&&c.cas138.material)patch(c.cas138.material,c.cas138.uniforms);
   if(typeof KL138!=='undefined'&&KL138.qm)patch(KL138.qm,KL138.qm.uniforms);
-  const o=on();U.gr.value=o?.62:0;U.vig.value=o?(MOBILE?.28:.36):0;if(Z!==S.z)tone();U.gT.value=(U.gT.value+.37)%17;}
+  const o=sinema();U.gr.value=o?.62:0;U.vig.value=o?(MOBILE?.28:.36):0;if(Z!==S.z)tone();}
  if(!off){const _rn=render;render=function(){try{sync();}catch(e){S.err++;}return _rn.apply(this,arguments);};
   const _sh=setHTML;setHTML=function(){let h=_sh.apply(this,arguments);try{const T=typeof t27==='function'?t27:(a,b)=>a;
-   const row=`<div class="li"><span>${T('Sinematik ton','Cinematic grade')}</span><button class="btn sm" data-sin900="1">${SET.sin900===0?T('Kapalı','Off'):T('Açık','On')}</button></div><div class="aciklama132">${T('Diyarın ışığına göre renk, yumuşak kenar ve ince film tanesi. Ek maliyeti yok denecek kadar az.','Biome-aware color, soft vignette and fine film grain. Near-zero cost.')}</div>`;
+   const row=`<div class="li"><span>${T('Sinematik ton','Cinematic grade')}</span><button class="btn sm" data-sin900="1">${SET.sin900===1?T('Açık','On'):T('Kapalı','Off')}</button></div><div class="aciklama132">${T('Diyarın ışığına göre renk ve kararan kenarlar. Görüntüyü biraz koyultur.','Biome-aware color and darker edges. Slightly dims the picture.')}</div>`;
    h=h.includes('<!-- Emre 2026-12-10')?h.replace('<!-- Emre 2026-12-10',row+'<!-- Emre 2026-12-10'):h;}catch(e){self.KH&&KH(e)}return h;};
-  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sin900]');if(!t)return;SET.sin900=SET.sin900===0?1:0;try{saveSet();}catch(_){self.KH&&KH(_)}
-   const T=typeof t27==='function'?t27:(a,b)=>a;t.textContent=SET.sin900===0?T('Kapalı','Off'):T('Açık','On');},true);}
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sin900]');if(!t)return;SET.sin900=SET.sin900===1?0:1;try{saveSet();}catch(_){self.KH&&KH(_)}
+   const T=typeof t27==='function'?t27:(a,b)=>a;t.textContent=SET.sin900===1?T('Açık','On'):T('Kapalı','Off');},true);}
  return {U,S,on,tone};
 })();
 
@@ -93807,7 +93816,7 @@ gl_PointSize=(1.6+2.2*s)*(1.-t*.6)*90./max(1.,-mv.z);gl_Position=projectionMatri
   const n=Math.ceil(r)+1;let k=0;while(k<n&&ze(i-k-1,j))k++;SN[0]=(i-k-x)/r;k=0;while(k<n&&ze(i+k+1,j))k++;SN[1]=(i+k+1-x)/r;k=0;while(k<n&&ze(i,j-k-1))k++;SN[2]=(j-k-y)/r;k=0;while(k<n&&ze(i,j+k+1))k++;SN[3]=(j+k+1-y)/r;return SN;}
  function build(){const z=Z,sa=S.m.geometry.attributes.sn;S.z=z;const L=(z&&z.lights)||[];S.n=L.length;let n=0;const kp=S.k.geometry.attributes.position.array,ks=S.k.geometry.attributes.s.array,kc=S.k.geometry.attributes.cc.array,ph=S.m.geometry.attributes.ph.array;
   for(const l of L){if(n>=MAX)break;if(!l||!isFinite(l.x)||!isFinite(l.z)||l.kem||l.r>14)continue;const r=Math.max(1.6,Math.min(4.2,(l.r||6)*.55)),it=Math.min(1.4,(l.i||1)*.32);
-   V.set(l.x,.035+n*.0004,l.z);SC.set(r,1,r);M.compose(V,Q,SC);S.m.setMatrixAt(n,M);Cc.set(l.c==null?0xff8a3a:l.c);Cc.multiplyScalar(it*(MOBILE?.8:1)*(z.kind==='town'&&!KAPALI1086?.6:1));S.m.setColorAt(n,Cc);ph[n]=Math.random()*6.283;sa.array.set(sinir(z,l.x,l.z,r),n*4);
+   V.set(l.x,.035+n*.0004,l.z);SC.set(r,1,r);M.compose(V,Q,SC);S.m.setMatrixAt(n,M);Cc.set(l.c==null?0xff8a3a:l.c);Cc.multiplyScalar(it*(MOBILE?.8:1)*(z.kind==='town'&&!KAPALI1086?.6:1));if(typeof GORUNUM1035!=='undefined')GORUNUM1035.havuz(z,Cc);S.m.setColorAt(n,Cc);ph[n]=Math.random()*6.283;sa.array.set(sinir(z,l.x,l.z,r),n*4);
    Cc.set(l.c==null?0xff8a3a:l.c);for(let k=0;k<KOR;k++){const j=n*KOR+k;kp[j*3]=l.x+(Math.random()-.5)*.25;kp[j*3+1]=(l.y||.6)+.15;kp[j*3+2]=l.z+(Math.random()-.5)*.25;ks[j]=Math.random();kc[j*3]=Cc.r;kc[j*3+1]=Cc.g*.8;kc[j*3+2]=Cc.b*.6;}
    n++;}
   S.m.count=n;
@@ -100264,6 +100273,88 @@ const YON1034=(()=>{
  return{S,ac,dogur,taslak,cagir,donat,doldur,liste,yap,hazine,bizim};
 })();
 
+/* 1035 · Görünüm: kasaba ve mahzen için beşer ışık dili. 678'in bölge profilini ve yüzeylerin son adımındaki kontrast/pozlama/ikili tonu değiştirir; telefon ve bilgisayarda aynı yol, HUD etkilenmez.
+   Yeni ışık, çizim, geçiş ya da doku yok; kare başına iş yok. Seçim: GORUNUM1035.SEC. Deneme: ?kasaba=k1..k5 · ?mahzen=m1..m5 · 0 = eski görünüm. LOW'da 678 gibi kapalı.
+   g: [kontrast, orta nokta, pozlama, doygunluk] · go: gölgenin rengi · is: ışığın rengi · pay: gölge boyasının gücü · bo: bütün sahnenin tona çekilme payı · ko: canlı rengin (ateş, büyü, kan) korunma payı · hz: ateşin yerdeki ışık lekesinin çarpanı (904) · uc: uçurum dibinin [boyanma, parlaklık] payı · er: 1 ise ateş yalnız dibini boyar
+   öbür harfler 678'in profil alanları. Mahzende diyarın kendi rengi KAL kadar korunur. */
+const GORUNUM1035=(()=>{
+ const L={
+  k1:{hz:[.95,.82,.72],ad:['Kor ve Kurşun','Ember and Lead'],g:[1.4,.05,1.18,1.12],go:[.76,.98,1.2],is:[1.09,.99,.88],s:[.72,.98,1.16],h:[1.1,.97,.84],d:.95,m:[.030,.042,.052],mk:.2,w:1,u:.5,k:.18,T:[.84,1.0,1.12],ko:.85,bo:.42,pay:.7,er:1},
+  k2:{hz:[.62,.64,.72],ad:['Ay Işığı','Moonlight'],g:[1.22,.05,1.2,.92],go:[.60,.88,1.40],is:[.98,1.01,1.05],s:[.42,.84,1.42],h:[1.1,.98,.84],d:.84,m:[.026,.046,.078],mk:.3,w:1,u:.4,k:.26,b:0xa9c4e6,T:[.66,.96,1.32],ko:.75,bo:.6,pay:.9,er:1},
+  k3:{hz:[1.1,.74,.72],ad:['Sönen Akşam','Dying Dusk'],g:[1.16,.06,1.24,1.14],go:[1.10,.84,1.06],is:[1.2,.94,.8],s:[1.12,.84,1.06],h:[1.14,.95,.82],d:1,m:[.080,.050,.058],mk:.34,w:.8,u:.4,k:.3,b:0xe6b49a,T:[1.14,.93,.98],ko:.7,bo:.45,pay:.7,er:0},
+  k4:{hz:[.5,.56,.66],ad:['Gravür','Engraving'],g:[1.62,.05,1.35,.3],go:[.97,1.0,1.03],is:[1.05,1.0,.93],s:[.97,1.0,1.03],h:[1.08,.98,.88],d:.6,m:[.040,.041,.042],mk:.26,w:1,u:.6,k:.2,T:[.98,1.0,1.02],ko:.2,bo:.85,pay:.8,er:1},
+  k5:{hz:[.6,.66,.74],ad:['Berrak Kış','Clear Winter'],g:[.72,.1,1.75,1.1],go:[.86,1.0,1.16],is:[.98,1.0,1.03],s:[.9,1.0,1.1],h:[1.06,1.0,.92],d:1,m:[.072,.080,.090],mk:.1,w:.7,u:.15,k:.1,b:0xdfe8ee,T:[.92,1.0,1.08],ko:.5,bo:.35,pay:.4,er:1},
+  m1:{hz:[1.0,.62,.36],uc:[.5,.35],ad:['Meşale Karası','Torch Black'],g:[1.75,.06,1.1,1.1],go:[.96,.98,1.04],is:[1.22,.9,.66],s:[.95,.98,1.05],h:[1.1,.97,.85],d:.98,m:[.018,.017,.018],mk:.18,w:.9,u:.85,k:.16,T:[.98,.99,1.02],ko:.95,bo:.3,pay:.6,er:1},
+  m2:{hz:[.55,.52,.6],uc:[.85,.6],ad:['Soğuk Taş','Cold Stone'],g:[1.35,.055,1.25,1.05],go:[.58,.94,1.36],is:[1.04,.98,.94],s:[.58,.94,1.26],h:[1.1,.97,.84],d:.96,m:[.022,.040,.054],mk:.34,w:1,u:.55,k:.34,b:0xa8c8d4,T:[.76,1.0,1.18],ko:.7,bo:.7,pay:.85,er:1},
+  m3:{hz:[.95,.4,.3],uc:[.9,.5],ad:['Kan ve Kor','Blood and Ember'],g:[1.45,.055,1.25,1.1],go:[1.42,.72,.72],is:[1.3,.82,.64],s:[1.26,.80,.80],h:[1.16,.93,.8],d:1.06,m:[.066,.022,.018],mk:.32,w:.7,u:.6,k:.36,b:0xe08a68,T:[1.24,.86,.80],ko:.45,bo:.7,pay:.8,er:0},
+  m4:{hz:[.5,.66,.5],uc:[.85,.65],ad:['Yosunlu Derin','Mossy Deep'],g:[1.25,.055,1.3,1.0],go:[.62,1.14,1.02],is:[.94,1.06,.84],s:[.66,1.10,.98],h:[1.08,1.0,.84],d:.98,m:[.022,.054,.046],mk:.46,w:1,u:.5,k:.44,b:0xa4d4bc,T:[.80,1.10,1.0],ko:.5,bo:.7,pay:.85,er:1},
+  m5:{hz:[.5,.56,.66],uc:[.6,.8],ad:['Berrak Taş','Clear Stone'],g:[.72,.1,1.8,1.05],go:[.94,1.0,1.08],is:[.99,1.0,1.03],s:[.97,1.0,1.03],h:[1.05,1.0,.92],d:1,m:[.050,.050,.050],mk:.12,w:.6,u:.2,k:.16,T:[1.0,1.0,1.0],ko:.45,bo:.55,pay:.4,er:1}};
+ const par=n=>(new RegExp('[?&]'+n+'=([a-z0-9]+)').exec(location.search)||[])[1],SEC={kasaba:par('kasaba')||'',mahzen:par('mahzen')||''},KAL=.15;
+ const G=new Float32Array(12),B=new Float32Array(12);/* G: gölgelendiricinin okuduğu, B: bölgenin değeri. Yalnız oyun sahnesi çizilirken açılır: envanter ve menü figürleri boyanmaz */
+ const UST='uniform vec4 g35[3];\n',CAP='#include <encodings_fragment>',KOD=`
+#ifdef TONE_MAPPING
+if(g35[0].x>0.){const vec3 W5=vec3(.2126,.7152,.0722);vec3 l5=max(gl_FragColor.rgb,0.);float q5=max(1e-4,dot(l5,W5)),m5=max(l5.x,max(l5.y,l5.z)),d5=(m5-min(l5.x,min(l5.y,l5.z)))/(m5+.02)*smoothstep(.06,.4,m5);
+ l5*=clamp(pow(q5/g35[0].y,g35[0].x-1.),.16,1.9)*g35[0].z;q5=dot(l5,W5);l5=mix(vec3(q5),l5,mix(g35[0].w,1.,d5*.7));
+ vec3 t5=mix(g35[1].xyz,g35[2].xyz,smoothstep(.012,.17,q5));l5=mix(l5,q5*t5,g35[1].w*(1.-d5*g35[2].w)*(1.-smoothstep(.25,.8,q5)*.6))*t5;
+ gl_FragColor.rgb=l5*(1.+l5*.12)/(1.+l5*.32);}
+#endif
+`;
+ for(const k of['basic','lambert','phong','standard','physical','toon']){const m=THREE.ShaderLib[k];if(!m||!m.fragmentShader.includes(CAP))continue;m.uniforms.g35={value:G};m.fragmentShader=UST+m.fragmentShader.replace(CAP,KOD+CAP);}
+ {const a=scene.onBeforeRender,b=scene.onAfterRender;scene.onBeforeRender=function(){a.apply(this,arguments);if(B[0]&&MODE==='play'&&CEHRE678.on())G.set(B);};scene.onAfterRender=function(){G[0]=0;b.apply(this,arguments);};}
+ /* uçurumun dibi ve aşağıdaki şehir kendi gölgelendiricisini kullanır: renkleri bölgeye girerken bir kez çekilir */
+ const T=new THREE.Color(),UC=new Map();let ucz=null;
+ function ucurum(z,g){const L=[];if(typeof UCURUM692!=='undefined')for(const k of['sis','tas'])L.push(UCURUM692.U[k]);if(typeof UCR832!=='undefined')for(const k of['dip','koyu','sis'])if(UCR832.U)L.push(UCR832.U[k]);
+  if(ucz!==z){ucz=z;UC.clear();}
+  for(const u of L){const c=u&&u.value;if(!c||!c.isColor)continue;let o=UC.get(u);if(!o||c.r!==o.y.r||c.g!==o.y.g||c.b!==o.y.b)UC.set(u,o={a:c.clone(),y:c.clone()});
+   if(g){const y=o.a.r*.3+o.a.g*.55+o.a.b*.15;T.setRGB(y*g.go[0],y*g.go[1],y*g.go[2]);c.copy(o.a).lerp(T,g.uc[0]).multiplyScalar(g.uc[1]);}else c.copy(o.a);o.y.copy(c);}}
+ /* 678 bölgeye girerken çağırır: son adımın değerlerini yazar, karışmış profili döndürür */
+ function uygula(z,p,D){B[0]=0;D[95]=0;const z0=z.kind==='dungeon',g=L[z.kind==='town'?SEC.kasaba:z0?SEC.mahzen:''];if(z0)ucurum(z,g);if(!g)return p;
+  const r=z0?KAL:0,q=(a,b)=>a.map((v,i)=>v+((b?b[i]:v)-v)*r),n=(a,b)=>a+(b-a)*r;
+  B.set(g.g,0);B.set(g.go,4);B[7]=g.bo;B.set(g.is,8);B[11]=g.ko;D[95]=g.er;
+  return Object.assign({},p,{kok:p.kok||p,s:q(g.s,p.s),h:q(g.h,p.h),d:n(g.d,p.d),m:q(g.m,p.m),T:q(g.T,p.T),mk:n(g.mk,p.mk),w:n(g.w,p.w),u:n(g.u,p.u),k:n(g.k,p.k),b:g.b||p.b,pay:g.pay});}
+ const hav=z=>L[z.kind==='town'?SEC.kasaba:z.kind==='dungeon'?SEC.mahzen:''];
+ function havuz(z,c){const g=hav(z);if(g&&CEHRE678.on()){c.r*=g.hz[0];c.g*=g.hz[1];c.b*=g.hz[2];}}
+ function sec(yer,k){SEC[yer]=L[k]?k:'';if(Z&&CEHRE678.S.z===Z&&CEHRE678.S.pr){CEHRE678.ortam(false);CEHRE678.gir(Z);CEHRE678.S.ent=0;if(HAVUZ904.S.m)HAVUZ904.build();}}
+ return{L,SEC,uygula,havuz,sec,B};
+})();
+
+/* 1036 · Netlik: göz neye bakacağını bilsin (Emre, 26 Ara: "nesneleri ayırt etmek zor, göz yoruyor"; efektler %60 kısık, cümbüş ancak ileri oyunda).
+   Zemin/beden  düşman ve kahraman zeminden hep bir basamak açık; ortam soğuk gri, düşman sıcak, kahraman kemik rengi (678 gölgelendiricisi, d678[34].w)
+   Beden işareti düşman gövdesi 678'e yeniden 'beden' diye bildirilir (ISK36); 760'tan beri zemin sanılıp karartılıyordu
+   Dış çizgi    708'in bir piksellik siyah hattı mahzende renk alır: karanlıkta da seçilir. Sandık, kapı ve ganimet 1156'nın işi
+   Dövüş        yağmur, kül, yer çizimleri ve vitray yansıması dövüşte geri çekilir, bitince döner (d678[35].w)
+   Efekt        alan efektlerinin opaklığı ALAN03 ile: 25. kata kadar bugünkünün %40'ı, 100. katta tamamı. Uyarı halkaları, mermiler ve hasar aynı
+   Yalnız mahzen. Yeni ışık, geçiş, çizim ya da kare başına nesne yok. Kapatma: ?c1036=0 */
+function kisma1036(kat){if(/[?&]c1036=0\b/.test(location.search))return 1;const k=((kat|0)-25)/75;const o=.4+.6*(k<0?0:k>1?1:k);return LOW||MOBILE?o:o*o;/* masaüstünde karışım doğrusal ışıkta: göze %40 için kare (bkz. 1075) */}
+const NETLIK1036=(()=>{
+ const AK=acik710(1036),S={z:null,c:0,h:0,t:0,bek:0,L:[],al:-1,ab:0,err:null};
+ const TB=ALAN03/kisma1036(1);/* cihazın kendi payı: telefon .7, masaüstü .5 */
+ if(!AK||typeof CEHRE678==='undefined')return S;
+ const D=CEHRE678.D,HM=typeof MUREKKEP708!=='undefined'&&MUREKKEP708.HM;
+ /* çizgi rengi: h36.z 0 = toplu düşman (1011), 1 = mahzende tek çizilen gövde (kahramana yakınsa kemik), 2 = kasaba, eski siyah hat */
+ if(HM){HM.uniforms.h36={value:new THREE.Vector3(0,0,2)};
+  HM.vertexShader=HM.vertexShader.replace('uniform vec2 k;','uniform vec2 k;uniform vec3 h36;varying float v36;').replace('vec3 n=normalMatrix*objectNormal;','v36=h36.z>1.5?2.:h36.z>.5?1.-smoothstep(.7,1.,distance((modelMatrix*vec4(transformed,1.)).xz,h36.xy)):0.;vec3 n=normalMatrix*objectNormal;');
+  HM.fragmentShader='uniform float a;varying float v36;void main(){gl_FragColor=v36>1.5?vec4(.012,.008,.006,a):vec4(mix(vec3(.40,.115,.06),vec3(.46,.43,.37),v36),.8);\n#include <encodings_fragment>\n}';HM.needsUpdate=true;}
+ /* 678'e haber: bu program iskeletli bir gövde çizer */
+ {const M=THREE.Material.prototype,_b=M.onBuild;M.onBuild=function(o,p){_b.apply(this,arguments);if(p&&p.skinning&&p.fragmentShader&&p.fragmentShader.includes('#define B678'))p.fragmentShader='#define ISK36\n'+p.fragmentShader;};}
+ if(FXG.ring)FXG.ring=new THREE.RingGeometry(.94,1,64);/* yer halkaları inceldi */
+ /* yerdeki durağan süs çizimleri: kat kurulunca bir kez toplanır; uyarı halkaları sonradan doğduğu için girmez */
+ function topla(z){S.L.length=0;const G=new Set();for(const i of z.inter||[])if(i&&i.g)G.add(i.g);
+  for(const o of z.group.children){const m=o.material;if(!o.isMesh||o.name||G.has(o)||o.count>40||Array.isArray(m)||!m||!m.isMeshBasicMaterial||!m.transparent||!m.map||m.opacity<.5||o.position.y>.08||o.userData.z13||S.L.some(q=>q.m===m))continue;S.L.push({m,o:m.opacity,w:m.opacity});}}
+ function birak(){D[139]=D[143]=0;UD1036.value=1;if(HM)HM.uniforms.h36.value.z=2;}
+ XTICK.push(dt=>{if(S.err)return;try{
+  if(!Z||!P||MODE!=='play'||Z.kind!=='dungeon'||!CEHRE678.on()){birak();if(Z!==S.z){S.z=Z;S.L.length=0;S.bek=0;}return;}
+  if(Z!==S.z){S.z=Z;S.L.length=0;S.bek=.4;S.c=0;S.al=-1;ALAN03=UA1036.value=TB*kisma1036(Z.floor);}
+  if(S.bek>0&&(S.bek-=dt)<=0)topla(Z);
+  if((S.t-=dt)<=0){S.t=.25;let n=0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&e.aggro&&Math.abs(e.x-P.x)+Math.abs(e.z-P.z)<14){n=1;break;}S.h=n;}
+  S.c+=(S.h-S.c)*Math.min(1,dt*(S.h?2.2:.7));D[139]=1;D[143]=S.c;UD1036.value=1-.75*S.c;
+  if(HM)HM.uniforms.h36.value.set(P.x,P.z,1);
+  const h=CEHRE678.S.hava;if(h){const u=h.material.uniforms.al;if(u.value!==S.al)S.ab=u.value;u.value=S.al=S.ab*(1-.8*S.c);}
+  const k=.75-.4*S.c;for(let i=0;i<S.L.length;i++){const q=S.L[i];if(q.m.opacity!==q.w)q.o=q.m.opacity;q.m.opacity=q.w=q.o*k;}
+ }catch(e){S.err=String(e&&e.stack||e);birak();console.warn('c1036',e);}});
+ return S;
+})();
+
 /* V10 C1 — opt-in 15 s device report. X632 is the sole sampler; no frame hook,
    timer, network request or device inspection before the player presses Start. */
 const CIHAZ1050=(()=>{
@@ -100915,22 +101006,22 @@ function kutsalSimge1074(it,sil){return KUTSAL1074?KUTSAL1074.simge(it,sil):null
 /* 1075 · Sakin alan efekti (Emre, 24 Ara: "her yerde patlama çatlama çok oluyor, %30 saydamlaştır").
    Alan patlamasının parçacık, duman ve parlaması ×ALAN03 opaklık (03_engine: telefon .7, masaüstü .5; ikisi de göze %30). Beceri biçimleri (773), alev/buz (267), Ateş Topu patlaması (456),
    Buz Halkası (458), Ezici (460) ve Deprem (461) çatlakları kendi dosyalarında aynı oranda kısıldı.
-   Dokunulmayan: düşman uyarı halkaları, mermiler, şimşek gövdesi, küçük isabet parlaması (yarıçap < 1), ganimet parlaması, hasar, süre.
+   Dokunulmayan: düşman uyarı halkaları, mermiler, şimşek gövdesi, ganimet parlaması, hasar, süre.
    Kare başına iş yok: opaklık doğuşta bir kez yazılır. Kapatma: SET.alan1075=false */
 {
- const A=ALAN03;let ic=0,gan=0;
+ let ic=0,gan=0,A=1;/* 1036: ALAN03 kata göre değişir, A her doğuşta okunur */
  const kis=(ps,a)=>{for(let k=a,n=0;k!==ps.i&&n<ps.n;k=(k+1)%ps.n,n++){ps.baseAlpha[k]*=A;ps.a[k]*=A;}};
  /* ömür boyu opaklığını kendi güncelleyen efekt: yalnız efektin yeni yazdığı değer kısılır, birikmez */
- const sar=f=>{const m=f.mesh&&f.mesh.material;if(!m||Array.isArray(m)||m.isShaderMaterial||!(m.opacity>=0))return;let w=m.opacity*=A;const u=f.upd;
-  if(u)f.upd=function(o,k,dt){const r=u.call(this,o,k,dt);if(m.opacity!==w)w=m.opacity*=A;return r;};};
- const sakin=(fn,sart)=>function(){
-  if(ic||gan||SET.alan1075===false||sart&&!sart.apply(null,arguments))return fn.apply(this,arguments);
-  const a=PA.i,b=PN.i,son=fxl.length;ic=1;
+ const sar=f=>{const A1=A,m=f.mesh&&f.mesh.material;if(!m||Array.isArray(m)||m.isShaderMaterial||!(m.opacity>=0))return;let w=m.opacity*=A1;const u=f.upd;
+  if(u)f.upd=function(o,k,dt){const r=u.call(this,o,k,dt);if(m.opacity!==w)w=m.opacity*=A1;return r;};};
+ const sakin=(fn,kucuk)=>function(){
+  if(ic||gan||SET.alan1075===false)return fn.apply(this,arguments);
+  A=kucuk&&kucuk.apply(null,arguments)?Math.sqrt(kisma1036(Z&&Z.floor)):ALAN03;const a=PA.i,b=PN.i,son=fxl.length;ic=1;
   try{return fn.apply(this,arguments);}finally{ic=0;kis(PA,a);kis(PN,b);for(let i=son;i<fxl.length;i++)sar(fxl[i]);}};
  {const _f=fireBurst;fireBurst=sakin(_f);}
  {const _f=frostBurst;frostBurst=sakin(_f);}
  {const _f=elBurst;elBurst=sakin(_f);}
- {const _f=flashFx;flashFx=sakin(_f,(x,y,z,c,r)=>r>=1);}
+ {const _f=flashFx;flashFx=sakin(_f,(x,y,z,c,r)=>!(r>=1));}
  {const _d=dropItem;dropItem=function(){gan++;try{return _d.apply(this,arguments);}finally{gan--;}};}
 }
 

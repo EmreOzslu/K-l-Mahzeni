@@ -110,7 +110,7 @@ const dirL=new THREE.DirectionalLight(0x98a2aa,.3);dirL.position.set(-6,12,3);sc
 const torch=new THREE.PointLight(0xffb070,1.3,11,1.6);scene.add(torch);
 const LP=[];for(let i=0;i<(LOW?2:MID?3:5);i++){const l=new THREE.PointLight(0xff9050,0,8.5,2);scene.add(l);LP.push(l);}
 /* 1075 · alan efektinin opaklığı: göze %30 daha saydam. Bloom'lu masaüstünde karışım doğrusal ışıkta olduğundan aynı sonuç ×0,5 ister (ölçüm: masaüstü 0,71, telefon 0,70). */
-const ALAN03=(LOW||MOBILE)?.7:.5;
+let ALAN03=((LOW||MOBILE)?.7:.5)*kisma1036(1);const UA1036={value:ALAN03},UD1036={value:1};/* 1036 kata göre açar; gölgelendiriciler UA1036'yı, vitray yansıması UD1036'yı (dövüş) okur */
 let composer=null,NEEDG=false;
 function setupComposer(){composer=null;if(LOW||MOBILE||!THREE.EffectComposer||!THREE.UnrealBloomPass)return;/* mobilde tam ekran bloom pus yapıyordu: doğrudan keskin render */
  try{composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));

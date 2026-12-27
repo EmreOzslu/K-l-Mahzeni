@@ -9,13 +9,13 @@ const YARIK460=(()=>{
  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
  `;
  const fs=`
- uniform float age460;
+ uniform float age460;uniform float alan;
  varying vec3 vPulse460;varying vec3 vInk460;
  void main(){
   float elapsed=age460-vPulse460.x;
   float a=smoothstep(-.005,.018,elapsed)*(1.-smoothstep(vPulse460.z*.27,vPulse460.z,elapsed))*vPulse460.y;
   if(a<.006)discard;
-  gl_FragColor=vec4(vInk460,a*${typeof ALAN03==='undefined'?'.7':ALAN03.toFixed(2)});/* 1075 */
+  gl_FragColor=vec4(vInk460,a*alan);/* 1075 */
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`;
@@ -23,7 +23,7 @@ const YARIK460=(()=>{
   const g=new THREE.BufferGeometry();
   for(const n of ['position','color','pulse460'])g.setAttribute(n,new THREE.BufferAttribute(new Float32Array(MAX*3),3).setUsage(THREE.DynamicDrawUsage));
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,
-   uniforms:{age460:{value:0}},polygonOffset:true,polygonOffsetFactor:-2}));
+   uniforms:{age460:{value:0},alan:typeof UA1036==='undefined'?{value:.7}:UA1036},polygonOffset:true,polygonOffsetFactor:-2}));
   m.name='ezici460-yarik';m.frustumCulled=false;return m;
  });
  const ash=[.90,.91,.95],oldStone=[.47,.46,.48],warm=[1,.60,.27],gold=[1,.82,.41];
