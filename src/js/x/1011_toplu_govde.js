@@ -37,13 +37,16 @@ mat4 getBoneMatrix(const in float i){int k=(int(i+.5)+int(iB+.5))*4;ivec2 q=ivec
  /* --- uygunluk --- */
  const GEOS=new Set();let gn=-1;function bilinen(g){if(gn!==YONTU760.GEO.size){gn=YONTU760.GEO.size;GEOS.clear();for(const K of YONTU760.GEO.values())GEOS.add(K.G);}return GEOS.has(g);}
  const anah=m=>{const c=m._t1011;if(c&&c.v===m.version&&c.f===m.onBeforeCompile)return c.k;const k=m.customProgramCacheKey();m._t1011={v:m.version,f:m.onBeforeCompile,k};return k;};
- const GIZ=[],MASK=[];
+ const GIZ=[],MASK=[],OZ=typeof MOBILE!=='undefined'&&MOBILE?4:7;let oz=0;
+ const ozel=m=>{const U=m.y1149;if(!U)return false;const s=U.S1150&&U.S1150.value;return U.D.value.w>0||U.E.value.w!==0||!!s&&(s.x>.3||s.w>0);};
  function topla(kam){
-  for(const G of GR.values()){G.L.length=0;G.nh=0;}S.n=S.grup=S.cizim=S.tek=0;
+  for(const G of GR.values()){G.L.length=0;G.nh=0;}S.n=S.grup=S.cizim=S.tek=oz=0;
   if(!S.on||!Z||!Z.enemies||MODE!=='play'||scene.overrideMaterial)return bitir();
   FR.setFromProjectionMatrix(M.multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse));let bas=0;const gol=renderer.shadowMap.enabled,HM=typeof MUREKKEP708!=='undefined'?MUREKKEP708.HM:null;
   for(const e of Z.enemies){const r=e.rig,y=r&&r.y760;if(!y)continue;const R=r.root;if(!R.visible||R.parent!==Z.group||!y.visible||y.parent!==R)continue;
    const m=y.material,g=y.geometry;if(e.boss||y.layers.mask!==1||m.transparent||m.opacity!==1||!m.isMeshStandardMaterial||m.emissiveMap||m.alphaTest||m.wireframe||!bilinen(g)){S.tek++;continue;}
+   /* 1149 izi ve 1150 kenarı malzemenin kendi uniformunda: toplu çizimde kaybolurlar. İzi olan ya da vurmaya hazırlanan en çok OZ düşman (ve seçili olan) kendi başına çizilir */
+   if((oz<OZ||typeof NETLIK1036!=='undefined'&&NETLIK1036.e===e)&&ozel(m)){oz++;S.tek++;continue;}
    const cs=gol&&y.castShadow;if(!cs){if(!g.boundingSphere)g.computeBoundingSphere();K.copy(g.boundingSphere).applyMatrix4(y.matrixWorld);if(!FR.intersectsSphere(K))continue;/* three da çizmezdi; asıl ağ yerinde kalır, o da eler */}
    const B=y.skeleton.bones,V=y.skeleton.boneInverses;if(bas+B.length>KAP){S.tek++;continue;}
    const ad=anah(m),b=govdeMal(m,ad,m.map);if(!b||m.roughness!==b.roughness||m.metalness!==b.metalness||m.map!==b.map||m.side!==b.side){S.tek++;continue;}

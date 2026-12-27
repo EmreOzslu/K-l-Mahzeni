@@ -15,3 +15,14 @@ Alan efekti parlaklığı önceki hâlin %39'u (masaüstü ve telefon).
 
 Test: `node tools/tests/netlik1036.cjs`. Kapatma: `?c1036=0`.
 Ana dalda da kırmızı: `temas_izi496/510/513/516/517_webgl.py` (sözdizimi), `ad999.py sovalye` (yanınca +%8, eşik +%12).
+
+## İkinci tur (27 Ara): "çok beyaz, puslu gibi"
+
+Neden: gövdeye eklenen sabit açıklık + 1150'nin düz dolgu ışığı siyahı griye çekiyordu. İkisi kalktı/kısıldı (`SAHNE1150.S.dl`).
+
+- Gövde: kontrast + az doygunluk + soldan arkadan kenar ışığı; maden parlar, kumaş mat (ayrım dokunun renginden, model elden geçmedi).
+- Ayak çevresi koyulaşır: kahraman 678'de, düşmanlar `ayak1036` (tek çizim). Dış çizgi koyu, %22 opak.
+- Seçili düşman: kilit > son vurulan (2,5 sn) > bakılan yöndeki en yakın saldıran. `d678[34].w-1` güç, `[36].w,[37].w` konum.
+- `1036b_isabet.js`: vuruşta 1149'un temas noktasında, darbede kahramanın vurulan yanında parıltı (tek çizim).
+- Hata: 1011 toplu çizimi 1149 izlerini ve 1150 saldırı kenarını yutuyordu. İzi olan en çok 7 (telefon 4) düşman ve seçili olan ayrı çizilir. 14 denendi, `perf --war` takılması arttı.
+- Bedeli: düşman artık zeminden parlaklıkla değil renk ve kontrastla ayrılıyor (L* farkı +1..+3, renk farkı 14–21).
