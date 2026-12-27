@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kind": "weekly-board-integrity",
+  "status": "SCOPED_PASS",
+  "source_sha256": {
+    "weekly_sql": "2332198ac01a4be8cd4e1e899823a0b5a62598090787e1380f20ecefbc8afde5",
+    "weekly_module": "92f5116723bf1d03cd09b520968ee46c6f07917494ec911675387136a92130d3",
+    "router": "9b830ddbc0b73d707a59764cac55841ca305bad91cc11fb21eca47908075e7e9"
+  },
+  "summary": {
+    "board_limit_checks": 7,
+    "malformed_queries_rejected": 5,
+    "direct_update_delete_rejected": 4,
+    "legacy_replace_mutations": 5,
+    "candidate_replace_rejections": 5
+  },
+  "board": {
+    "board_limit_checks": 7,
+    "malformed_queries_rejected": 5,
+    "unauthenticated_rejected": 1,
+    "weekly_rollover": true,
+    "private_board_shape": true,
+    "formula_only_no_reward": true,
+    "receipt_replay": 9,
+    "requests": 42,
+    "sessions": 41,
+    "reference_order": [
+      "Hero higher",
+      "Hero earlier",
+      "Hero a-tie",
+      "Hero mid-tie",
+      "Hero z-tie",
+      "Hero later",
+      "Hero lower"
+    ]
+  },
+  "negative": {
+    "recursive_triggers": 0,
+    "direct_update_delete_rejected": 4,
+    "replacements": [
+      {
+        "kind": "result_same_week",
+        "rejected": false,
+        "changed": true
+      },
+      {
+        "kind": "attempt_same_week",
+        "rejected": false,
+        "changed": true
+      },
+      {
+        "kind": "attempt_global_attempt_id",
+        "rejected": false,
+        "changed": true
+      },
+      {
+        "kind": "attempt_request_cross_week",
+        "rejected": false,
+        "changed": true
+      },
+      {
+        "kind": "result_request_cross_week",
+        "rejected": false,
+        "changed": true
+      }
+    ]
+  },
+  "candidate": {
+    "schema_sha256": "7687449b40318f8d43ba5a8133da700825b679abd627f30ddca8c5ae4160db1f",
+    "board_exact": {
+      "board_limit_checks": 7,
+      "malformed_queries_rejected": 5,
+      "unauthenticated_rejected": 1,
+      "weekly_rollover": true,
+      "private_board_shape": true,
+      "formula_only_no_reward": true,
+      "receipt_replay": 9,
+      "requests": 42,
+      "sessions": 41,
+      "reference_order": [
+        "Hero higher",
+        "Hero earlier",
+        "Hero a-tie",
+        "Hero mid-tie",
+        "Hero z-tie",
+        "Hero later",
+        "Hero lower"
+      ]
+    },
+    "negative": {
+      "recursive_triggers": 0,
+      "direct_update_delete_rejected": 4,
+      "replacements": [
+        {
+          "kind": "result_same_week",
+          "rejected": true,
+          "changed": false
+        },
+        {
+          "kind": "attempt_same_week",
+          "rejected": true,
+          "changed": false
+        },
+        {
+          "kind": "attempt_global_attempt_id",
+          "rejected": true,
+          "changed": false
+        },
+        {
+          "kind": "attempt_request_cross_week",
+          "rejected": true,
+          "changed": false
+        },
+        {
+          "kind": "result_request_cross_week",
+          "rejected": true,
+          "changed": false
+        }
+      ]
+    },
+    "preexisting_db_upgrade": {
+      "existing_rows_exact": true,
+      "reapply_schema_exact": true,
+      "preexisting_receipts_exact": 8,
+      "integrity": "ok"
+    }
+  },
+  "limits": [
+    "Actual route and weekly API local synthetic SQLite only. Formula-only results are not attested gameplay; no rewards granted. Privileged direct SQLite REPLACE negative control is not a remotely reachable API exploit; native Worker uses guarded INSERT. Candidate migration not applied or deployed."
+  ]
+}

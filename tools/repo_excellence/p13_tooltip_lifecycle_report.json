@@ -1,0 +1,44 @@
+{
+  "sourceSha256": "ff982c581e30ea2ae7e4d68336351554883a85b222f5c234f60eb2d098f03240",
+  "scope": "synthetic DOM/events, deterministic timer",
+  "normal": {
+    "cycles": 128,
+    "timeouts": 0,
+    "intervals": 0,
+    "listeners": 10,
+    "cards": 1,
+    "closeCount": 128,
+    "callbacks": 256
+  },
+  "normalTouch": {
+    "cycles": 128,
+    "swallowed": 128,
+    "timeouts": 0,
+    "intervals": 0,
+    "listeners": 10,
+    "cards": 1,
+    "closeCount": 0,
+    "callbacks": 1792
+  },
+  "negativeControlDetected": true,
+  "touchStaleClose": {
+    "visible": false,
+    "secondStillHeld": true,
+    "expectedVisible": true,
+    "intervals": 0,
+    "secondTitle": "Second",
+    "afterOwnReleaseClean": true
+  },
+  "detachedTarget": {
+    "visible": false,
+    "titleRestored": true,
+    "intervals": 0,
+    "timeouts": 0
+  },
+  "blurPending": {
+    "visible": true,
+    "intervals": 1,
+    "expectedVisible": false
+  },
+  "status": "REPRODUCED_DIAGNOSTIC_FAILURE"
+}

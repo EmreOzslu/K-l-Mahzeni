@@ -82,3 +82,32 @@ kaynak main'e alınmaz.
 Aday parent'a ayrı dosya/patch olarak verildi; main/push/yayın
 bu deney tarafından yapılmaz. Root claim, kaynak build ve kritik
 oyun testleri ayrıca gerekli. Fiziksel 60 FPS doğrulanmadı.
+
+## Gerçek yerel oyun sağlık kontrolü (ek, son)
+
+Mevcut saglik1015_web PC floor8 bot, aynı seed85401. Üretilmiş
+baseline HTML 7f77fc67760d9a0c397b4de71f71df8546bb6a295ac3cc7aed8ef129c5ec5b08;
+aday HTML 6293a6b787d3410741711d9db6b3ceef79dbb078cc255fc6a65ab047c5ee7ade.
+Testin orijinal draw çağrıları no-op; gerçek oyun JS/rig/quality
+state ve bot eylemleri, synthetic debug inputs, lokal-only. FPS
+ve gerçek görsel sahne ölçümü değildir.
+
+A baseline 6/6 ve30/30 instance gate geçti; değiştirilmemiş main'de
+boss posture 15s wait timeout, combat bot öncesi exit1. B aday
+aynı gate ve boss posture geçti; 107 bot eylemi, üçgen uzaması0,
+düşman konum ayrılığı max .08, 234 ekran dışı kontrolünden yanlış
+eleme0, bot hata0, sağ­lık bekçisi kapi155/onarım0/err=None,
+kalite sentetik recovery2500ms/backoff24000ms, panel görüntü
+kapısı PASS, page error0, bir beklenen offline relay timeout
+(hata defteri tekrar yok). B gerçek bot tam PASS exit0.
+
+A/B tam eşleştirilmiş iki PASS değildir (A preexisting timeout),
+B tam sağlık kapısı yeşildir. Adaya özel yeni regresyon gözlenmedi;
+FPS kazancı çıkarılmaz. İlk scratch asset kopyası disk kotası
+nedeniyle tamamlanmadı, o başlatma test sayılmadı; başarısız
+kopya kaldırılıp aynı statik varlıklara read-only link ile koşu
+yeniden yapıldı. Sağlık botunda oyun kodu değiştirilmedi.
+
+Source adoption PR #114 e560dc23ebebdbf431b2ee3ed44f5f577c2bcf89: source paired with separately verified contact keys, exact generated build on 4193466, existing 997/1148 tests all 77 clips and critical host 65/65 green. PR build/quality checks completed. Whole-game FPS (especially physical) still unverified.
+
+Production Worker overlay fix separately in PR #115; see [compatibility evidence](particle_worker_overlay_P13_EVIDENCE.md). The original web push failure is explicitly retained, not relabeled flaky.

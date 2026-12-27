@@ -1,0 +1,54 @@
+{
+  "original": {
+    "managers": {
+      "github-actions": {
+        "files": 17,
+        "dependencies": 98
+      },
+      "gradle": {
+        "files": 4,
+        "dependencies": 5
+      },
+      "pep621": {
+        "files": 1,
+        "dependencies": 16
+      }
+    },
+    "files": 22,
+    "dependencies": 119,
+    "extracted_object_sha256": "ab4b06a2316a3454bda9dcab984891a49d29cfb726d9329951af90e966bd4edb",
+    "warning_categories": {
+      "re2_regexp_fallback": 1,
+      "github_lookup_token_absent": 1
+    },
+    "error_messages_count": 0,
+    "raw_dependency_objects_retained": false
+  },
+  "candidate": {
+    "managers": {
+      "github-actions": {
+        "files": 17,
+        "dependencies": 98
+      },
+      "gradle": {
+        "files": 4,
+        "dependencies": 5
+      },
+      "pep621": {
+        "files": 1,
+        "dependencies": 16
+      }
+    },
+    "files": 22,
+    "dependencies": 119,
+    "extracted_object_sha256": "ab4b06a2316a3454bda9dcab984891a49d29cfb726d9329951af90e966bd4edb",
+    "warning_categories": {
+      "re2_regexp_fallback": 1,
+      "github_lookup_token_absent": 1
+    },
+    "error_messages_count": 0,
+    "raw_dependency_objects_retained": false
+  },
+  "extracted_dependency_parity": true,
+  "scope": "local dry-run extraction only; no lookup, activation, PR or lock update proven"
+}

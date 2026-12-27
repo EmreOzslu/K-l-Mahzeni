@@ -3083,5 +3083,17 @@
         }
       ]
     }
+  },
+  "actual_game_health": {
+    "seed": 85401,
+    "profile": "pc floor8 existing saglik1015_web bot; GL draws no-op by original test; synthetic debug actions; local only",
+    "baseline_html_sha256": "7f77fc67760d9a0c397b4de71f71df8546bb6a295ac3cc7aed8ef129c5ec5b08",
+    "candidate_html_sha256": "6293a6b787d3410741711d9db6b3ceef79dbb078cc255fc6a65ab047c5ee7ade",
+    "baseline_exit": 1,
+    "baseline_summary": "6/6 and30/30 native instance gate passed; 15-second boss posture wait timeout before combat bot on unchanged main",
+    "candidate_exit": 0,
+    "candidate_log": "tohum 85401\nd\u00fczeltmeler a\u00e7\u0131k\n\u2714 ayn\u0131 t\u00fcrden 30 d\u00fc\u015fman\u0131n hepsi \u00e7izilir [[6, 6], [30, 30]]\n\u2714 uzaktaki diz \u00e7\u00f6ken patronun g\u00f6vdesi yerinde [True, 0.924659245396739, 0.98, True]\n\u2714 hi\u00e7bir \u00fc\u00e7gen uzamaz 107 ad\u0131m {}\n\u2714 g\u00f6r\u00fcnen d\u00fc\u015fman bulundu\u011fu yerde \u00e7izilir [0.08, [[], 0]]\n\u2714 ekrandaki hi\u00e7bir d\u00fc\u015fman elenmez [234, []]\n\u2714 bot eylemleri hatas\u0131z {}\n\u2714 bek\u00e7i \u00e7al\u0131\u015ft\u0131, onar\u0131ma i\u015f d\u00fc\u015fmedi {'kapi': 155, 'kafa': 3, 'onarim': 0, 'son': [], 'foto': 0, 'cabuk': False, 'ceza': 0, 'err': None, 'hata': 1}\n\u2714 kalite d\u00f6v\u00fc\u015ften sonra 9 sn i\u00e7inde en \u00fcste d\u00f6ner (1112) [2500, 0, 24000]\n\u2714 y\u00fckselince hemen d\u00fc\u015ft\u00fcyse acele etmez [2500, 0, 24000]\n\u2714 panel arkas\u0131nda sa\u011flam kare, kapan\u0131nca kalkar [1, 'block', 1]\n  hata defteri: 1 t\u00fcr [(1, 'Error: R\u00f6le sunucusuna ula\u015f\u0131lamad\u0131 (zaman a\u015f\u0131m\u0131). Bu pencere internet ')]\n\u2714 sessiz hata her karede tekrarlam\u0131yor []\n\u2714 sayfa hatas\u0131 yok []\nPASS\n",
+    "candidate_actions": 107,
+    "paired_baseline_complete": false
   }
 }

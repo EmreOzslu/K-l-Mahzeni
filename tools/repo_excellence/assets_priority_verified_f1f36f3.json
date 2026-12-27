@@ -1,0 +1,1394 @@
+{
+  "schema": 1,
+  "release": "f1f36f3958750022e9d8a03621b20091c466efe0",
+  "source_candidate": {
+    "release": "f1f36f3958750022e9d8a03621b20091c466efe0",
+    "path": "src/js/dunya/22_assets.js",
+    "originalSha": "3184c10aa876d7af042fe17cf6dbde26817033ca6793fc89c5cc2f0fb81635f5",
+    "candidateSha": "6a9348d85523eb410dba23877d7c4e8a8e746a4daa2055e6971c37a9f5d7f790",
+    "original": "function dokuSira(){if(!DOKUQ.ac||DOKUQ.pumping)return;DOKUQ.pumping=true;try{while(DOKUQ.L.length&&DOKUQ.n<6)dokuAl(DOKUQ.L.shift());}finally{DOKUQ.pumping=false;}}",
+    "candidate": "function dokuSira(){if(!DOKUQ.ac||DOKUQ.pumping)return;DOKUQ.pumping=true;try{while(DOKUQ.L.length&&DOKUQ.n<6){\n  const q=DOKUQ.L.shift(),hazir=GORSEL744.isler.get('resim:'+q.u);\n  // Giri\u015fte zaten y\u00fcklenen ayn\u0131 g\u00f6rseli yeniden isteme; PBR kuyru\u011fu ve ba\u011f\u0131ms\u0131z sampler/source korunur.\n  if(hazir?.st===2&&hazir.v?.naturalWidth>0&&hazir.v?.naturalHeight>0){q.tm(hazir.v);continue;}dokuAl(q);\n }}finally{DOKUQ.pumping=false;}}"
+  },
+  "virtual": {
+    "schema": 1,
+    "release": "f1f36f3958750022e9d8a03621b20091c466efe0",
+    "source_sha256": {
+      "index.html": "4185bbe47116b1be1ee7d91bb7107451c4bc6de969d7fa01f1880a02946f2d32",
+      "src/js/cekirdek/01d_gorsel744.js": "b9c52c1b38c8c25e34ed8a190611c6fd7cfc2dc7c761d65a7aed00d064fa0e3c",
+      "src/js/dunya/22_assets.js": "3184c10aa876d7af042fe17cf6dbde26817033ca6793fc89c5cc2f0fb81635f5",
+      "src/js/x/170_sovalye.js": "593a3f705d0b0f8c3e51c041712ea6d4ac6993d959696017c900ab9ac56e539c",
+      "src/js/x/686_yeni_beden.js": "bf58a24c6f34272509cc2839b6b38caf8b97645e4146fc537a28f33a0498cb47",
+      "vendor/three-r147/build/three.min.js": "8b41499f3932967697b34e89fdb7a077920380946ea2f5d410345ddb62f76550",
+      "assets/ui/salon698.webp": "1de7715e1623ebe7fb8672aef33dbaf490360c0ac6556fe30a463be34b85b7ec",
+      "assets/equip547/gear-model-00.png": "2acc4f641e2f2a09c82c2645ab63f49372ff563b07da9dd3076d968139456c66",
+      "assets/hero/sovalye_yeni.glb": "7c6dcd68c99b941753604f58b43bf9d8e2902b27b1817192eca1eb4c690a401b",
+      "assets/hero/sovalye.glb": "5e8187d9245a8e00fdda039c76e9847a9a9799b42f734621d941093a9f836502",
+      "assets/tex/monastery_stone_floor_diff.webp": "cd737b2ba87b398e92ccdab2a8f070ba712394e095a479c5286e5af54ea7dace",
+      "assets/tex/monastery_stone_floor_nor.webp": "1e10967de34e12c83dccd662c00570ca04efd50d03a22e2e83d2943d50016510",
+      "assets/tex/monastery_stone_floor_rough.webp": "aa5618135e3f4564e73096dd73896535f9e78e2919910740c827998d3bf271a7",
+      "assets/tex/cobblestone_floor_04_diff.webp": "e43c8187717e7cee772e9c6f0d441165cd42f6a3e481eba6eb89b1f197479e93",
+      "assets/tex/cobblestone_floor_04_nor.webp": "acc0eed3a401ff7886d88f8f9908ea31b79ecea999e3e7c1ed8258694c946daa",
+      "assets/tex/cobblestone_floor_04_rough.webp": "23abc9e864c9a9717fea9c1f5fd4b314bb2858ccbda7bcc7ef2f794bf467915a",
+      "assets/hero/cadi_yeni.glb": "938203943ee50fe2878bbc8b8530a3c92d90a54ad7dda7b1fe8fd7cee498bff4",
+      "assets/hero/cadi.glb": "4445b2834f9cc2874043beeb808e2eff3cce0d6b975442621ed797d1d3c588ce",
+      "assets/tex/medieval_blocks_05_diff.webp": "d7a81a181fde83f9d8194ec13122fd8deed1c82db5835019b916edabf9145db5",
+      "assets/tex/medieval_blocks_05_nor.webp": "b35087c4038f4db4c8ade8f70bcb78434036a5574b57136c2fb79625dc7fede1",
+      "assets/tex/rough_linen_diff.webp": "aa82e019e0ad4e85532fdcf5a3409e88fc38795c3a2361f3231f21bc61b4fbe4"
+    },
+    "assets": [
+      {
+        "url": "assets/ui/salon698.webp",
+        "path": "assets/ui/salon698.webp",
+        "bytes": 140858,
+        "sha256": "1de7715e1623ebe7fb8672aef33dbaf490360c0ac6556fe30a463be34b85b7ec",
+        "emittedVersion": null,
+        "hasVersion": false
+      },
+      {
+        "url": "assets/equip547/gear-model-00.png?v=d5ab2bf",
+        "path": "assets/equip547/gear-model-00.png",
+        "bytes": 410343,
+        "sha256": "2acc4f641e2f2a09c82c2645ab63f49372ff563b07da9dd3076d968139456c66",
+        "emittedVersion": "d5ab2bf",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/hero/sovalye_yeni.glb",
+        "path": "assets/hero/sovalye_yeni.glb",
+        "bytes": 4382544,
+        "sha256": "7c6dcd68c99b941753604f58b43bf9d8e2902b27b1817192eca1eb4c690a401b",
+        "emittedVersion": "7686137",
+        "hasVersion": false
+      },
+      {
+        "url": "assets/hero/sovalye.glb?v=8d8de3cc",
+        "path": "assets/hero/sovalye.glb",
+        "bytes": 5794064,
+        "sha256": "5e8187d9245a8e00fdda039c76e9847a9a9799b42f734621d941093a9f836502",
+        "emittedVersion": "1fe0b0e",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+        "path": "assets/tex/monastery_stone_floor_diff.webp",
+        "bytes": 139342,
+        "sha256": "cd737b2ba87b398e92ccdab2a8f070ba712394e095a479c5286e5af54ea7dace",
+        "emittedVersion": "3911511",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+        "path": "assets/tex/monastery_stone_floor_nor.webp",
+        "bytes": 231694,
+        "sha256": "1e10967de34e12c83dccd662c00570ca04efd50d03a22e2e83d2943d50016510",
+        "emittedVersion": "26d31b2",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+        "path": "assets/tex/monastery_stone_floor_rough.webp",
+        "bytes": 9804,
+        "sha256": "aa5618135e3f4564e73096dd73896535f9e78e2919910740c827998d3bf271a7",
+        "emittedVersion": "201ff03",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+        "path": "assets/tex/cobblestone_floor_04_diff.webp",
+        "bytes": 195710,
+        "sha256": "e43c8187717e7cee772e9c6f0d441165cd42f6a3e481eba6eb89b1f197479e93",
+        "emittedVersion": "e9758aa",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+        "path": "assets/tex/cobblestone_floor_04_nor.webp",
+        "bytes": 181780,
+        "sha256": "acc0eed3a401ff7886d88f8f9908ea31b79ecea999e3e7c1ed8258694c946daa",
+        "emittedVersion": "1bbc83a",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+        "path": "assets/tex/cobblestone_floor_04_rough.webp",
+        "bytes": 37226,
+        "sha256": "23abc9e864c9a9717fea9c1f5fd4b314bb2858ccbda7bcc7ef2f794bf467915a",
+        "emittedVersion": "368164b",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/hero/cadi_yeni.glb",
+        "path": "assets/hero/cadi_yeni.glb",
+        "bytes": 4475204,
+        "sha256": "938203943ee50fe2878bbc8b8530a3c92d90a54ad7dda7b1fe8fd7cee498bff4",
+        "emittedVersion": "19626a8",
+        "hasVersion": false
+      },
+      {
+        "url": "assets/hero/cadi.glb?v=4f2c956e",
+        "path": "assets/hero/cadi.glb",
+        "bytes": 3147832,
+        "sha256": "4445b2834f9cc2874043beeb808e2eff3cce0d6b975442621ed797d1d3c588ce",
+        "emittedVersion": "d16b4a2",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+        "path": "assets/tex/medieval_blocks_05_diff.webp",
+        "bytes": 235224,
+        "sha256": "d7a81a181fde83f9d8194ec13122fd8deed1c82db5835019b916edabf9145db5",
+        "emittedVersion": "77149b1",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+        "path": "assets/tex/medieval_blocks_05_nor.webp",
+        "bytes": 319206,
+        "sha256": "b35087c4038f4db4c8ade8f70bcb78434036a5574b57136c2fb79625dc7fede1",
+        "emittedVersion": "0e885ce",
+        "hasVersion": true
+      },
+      {
+        "url": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+        "path": "assets/tex/rough_linen_diff.webp",
+        "bytes": 40276,
+        "sha256": "aa82e019e0ad4e85532fdcf5a3409e88fc38795c3a2361f3231f21bc61b4fbe4",
+        "emittedVersion": "eafe27e",
+        "hasVersion": true
+      }
+    ],
+    "scenarios": {
+      "priority": {
+        "initial": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          }
+        ],
+        "waiting": 9,
+        "samePBRTexture": true,
+        "afterDeclare": 1,
+        "beforeGate": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "atlas",
+            "url": "assets/equip547/gear-model-00.png?v=d5ab2bf",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye_yeni.glb",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye.glb?v=8d8de3cc",
+            "t": 0,
+            "done": false,
+            "success": null
+          }
+        ],
+        "legacyOnly": 0,
+        "both": 2,
+        "sixActive": 6,
+        "during": 6,
+        "GLBwhilePBR": 2,
+        "witchNewOnly": 0,
+        "callbacks": [
+          {
+            "label": "hero1",
+            "t": 20
+          },
+          {
+            "label": "hero2",
+            "t": 20
+          },
+          {
+            "label": "witch",
+            "t": 30
+          }
+        ],
+        "atGate": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "atlas",
+            "url": "assets/equip547/gear-model-00.png?v=d5ab2bf",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye_yeni.glb",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye.glb?v=8d8de3cc",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+            "t": 20,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+            "t": 20,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+            "t": 20,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+            "t": 20,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+            "t": 20,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+            "t": 20,
+            "done": false,
+            "success": null
+          }
+        ],
+        "final": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "atlas",
+            "url": "assets/equip547/gear-model-00.png?v=d5ab2bf",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye_yeni.glb",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye.glb?v=8d8de3cc",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/cadi_yeni.glb",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/cadi.glb?v=4f2c956e",
+            "t": 20,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+            "t": 30,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+            "t": 30,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+            "t": 30,
+            "done": true,
+            "success": true
+          }
+        ],
+        "peak": 6,
+        "active": 0,
+        "queue": 0,
+        "manager": {
+          "start": 9,
+          "end": 9,
+          "error": 0
+        },
+        "texturesReady": true,
+        "atlasReady": true
+      },
+      "cancelFallback": {
+        "early": [
+          "live"
+        ],
+        "late": [
+          "canceled-late"
+        ],
+        "lateQueueAfter": 0,
+        "fallback": [
+          "fallback",
+          "fallback-again"
+        ],
+        "fallbackNewState": 3,
+        "newBodyAttempts": 1,
+        "oldBodyAttempts": 1,
+        "notes": "late callback dispatch measured; caller rig identity guards outside fixture, no stale attachment claim"
+      },
+      "criticalRetry": {
+        "failure": {
+          "callbacks": 0,
+          "queueState": 3,
+          "oldState": 3
+        },
+        "before1500": 1,
+        "at1500": 2,
+        "newBodyAttempts": 1,
+        "callbacks": [
+          {
+            "label": "after-retry",
+            "t": 1500
+          }
+        ],
+        "trace": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye_yeni.glb",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye.glb?v=8d8de3cc",
+            "t": 0,
+            "done": true,
+            "success": false
+          },
+          {
+            "kind": "glb",
+            "url": "assets/hero/sovalye.glb?v=8d8de3cc",
+            "t": 1500,
+            "done": true,
+            "success": true
+          }
+        ]
+      },
+      "crossLane": {
+        "before": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "image",
+            "url": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+            "t": 0,
+            "done": false,
+            "success": null
+          }
+        ],
+        "after": [
+          {
+            "kind": "salon",
+            "url": "assets/ui/salon698.webp",
+            "t": 0,
+            "done": false,
+            "success": null
+          },
+          {
+            "kind": "image",
+            "url": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+            "t": 0,
+            "done": true,
+            "success": true
+          },
+          {
+            "kind": "pbr",
+            "url": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+            "t": 0,
+            "done": true,
+            "success": true
+          }
+        ],
+        "rawSourceShared": true,
+        "rawImageShared": true,
+        "pbrImageShared": false,
+        "rawReady": true,
+        "pbrReady": true,
+        "laneKeys": [
+          "resim:assets/tex/rough_linen_diff.webp",
+          "doku:assets/tex/rough_linen_diff.webp"
+        ],
+        "manager": {
+          "start": 1,
+          "end": 1,
+          "error": 0
+        }
+      },
+      "gateTiming": {
+        "before60": 0,
+        "at60": 1,
+        "before4000": 0,
+        "at4000": 1
+      }
+    },
+    "adoptions": 0,
+    "scope": "virtual transport fixture, actual source, real tracked assets; not native network priority/physical timing"
+  },
+  "native": {
+    "originalA1": {
+      "beforeDeclare": {
+        "active": 0,
+        "queue": 9,
+        "atlasReady": false
+      },
+      "preGate": {
+        "time": 62.200000000186265,
+        "active": 0,
+        "queue": 9,
+        "pbrStarts": 0,
+        "rawImageShared": true,
+        "rawSourceShared": true,
+        "svgReady": false,
+        "atlasReady": true,
+        "rawSize": [
+          512,
+          512
+        ]
+      },
+      "afterSvg": {
+        "ready": true,
+        "event": "load",
+        "active": 0
+      },
+      "atGate": {
+        "time": 124.79999999981374,
+        "active": 6,
+        "queue": 3
+      },
+      "after": {
+        "active": 0,
+        "queue": 0,
+        "pbrStarts": [
+          {
+            "u": "assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+            "t": 124.40000000037253,
+            "active": 1
+          },
+          {
+            "u": "assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+            "t": 124.70000000018626,
+            "active": 2
+          },
+          {
+            "u": "assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+            "t": 124.70000000018626,
+            "active": 3
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+            "t": 124.79999999981374,
+            "active": 4
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+            "t": 124.79999999981374,
+            "active": 5
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+            "t": 124.79999999981374,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+            "t": 187.79999999981374,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+            "t": 188.20000000018626,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+            "t": 188.79999999981374,
+            "active": 6
+          }
+        ],
+        "counts": {
+          "start": 9,
+          "end": 9,
+          "error": 0
+        },
+        "reuse": true,
+        "pbrImageSameAsRaw": false,
+        "pbrSourceSameAsRaw": false,
+        "rawImageShared": true,
+        "rawSourceShared": true,
+        "uvIndependent": true,
+        "sameDimensions": true,
+        "allReady": true,
+        "managerLoading": null
+      },
+      "signature": [
+        {
+          "pixels": "8678e57046020e86b90740a5ef05227cbdf344254cb57b6231d8b2d149e22eb9",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "d37d86ee7c8bb05ebdbfa9150dc93bc08ad3e76b95b63eb73b36a584621ba0ab",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "6a9997291526f3a8ecc3f9a9fa7ce8ed58912c2d9f89438c91c23e5fc5debcae",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "pixels": "e89e34c22163612239569d37a546beacb5d19a757b7f278e0c1be5574be8df8b",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "bb17a5ee77955062db184635f32b84540094b13fb7d4de293c27ef51e68abacf",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "f3ac38c9fc1a648cda4fb866d313c84d8876b94891ab6eda62846fef9b4417ed",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "pixels": "8807e653bca3c04b5b07296919b976b86470c3623c7de8cfc6e04583a8045fdb",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "7ad9cc5cb4998f7f9aebc8e53616941273ddcb24193a7b2315af1f802b4ee363",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "33631d5da6ec9895ddc115df2345015f90e476520e94aaeaf3aca96f0526a58e",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "rawPixels": "33631d5da6ec9895ddc115df2345015f90e476520e94aaeaf3aca96f0526a58e",
+      "resourceEntries": [
+        {
+          "url": "http://127.0.0.1:40403/core.js",
+          "transferSize": 608601,
+          "encodedBodySize": 608301,
+          "initiatorType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:40403/queue.js",
+          "transferSize": 39107,
+          "encodedBodySize": 38807,
+          "initiatorType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/equip547/gear-model-00.png?v=d5ab2bf",
+          "transferSize": 410643,
+          "encodedBodySize": 410343,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/rough_linen_diff.webp?v=eafe27e",
+          "transferSize": 40576,
+          "encodedBodySize": 40276,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/ic12/sk1.webp?v=78dd432",
+          "transferSize": 58548,
+          "encodedBodySize": 58248,
+          "initiatorType": "image"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+          "transferSize": 139642,
+          "encodedBodySize": 139342,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+          "transferSize": 10104,
+          "encodedBodySize": 9804,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+          "transferSize": 231994,
+          "encodedBodySize": 231694,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+          "transferSize": 196010,
+          "encodedBodySize": 195710,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+          "transferSize": 182080,
+          "encodedBodySize": 181780,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+          "transferSize": 37526,
+          "encodedBodySize": 37226,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+          "transferSize": 235524,
+          "encodedBodySize": 235224,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+          "transferSize": 319506,
+          "encodedBodySize": 319206,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40403/assets/tex/rough_linen_diff.webp?v=eafe27e",
+          "transferSize": 40576,
+          "encodedBodySize": 40276,
+          "initiatorType": "img"
+        }
+      ],
+      "errors": []
+    },
+    "originalA2": {
+      "beforeDeclare": {
+        "active": 0,
+        "queue": 9,
+        "atlasReady": false
+      },
+      "preGate": {
+        "time": 62.200000000186265,
+        "active": 0,
+        "queue": 9,
+        "pbrStarts": 0,
+        "rawImageShared": true,
+        "rawSourceShared": true,
+        "svgReady": false,
+        "atlasReady": true,
+        "rawSize": [
+          512,
+          512
+        ]
+      },
+      "afterSvg": {
+        "ready": true,
+        "event": "load",
+        "active": 0
+      },
+      "atGate": {
+        "time": 124.90000000037253,
+        "active": 6,
+        "queue": 3
+      },
+      "after": {
+        "active": 0,
+        "queue": 0,
+        "pbrStarts": [
+          {
+            "u": "assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+            "t": 124.6000000005588,
+            "active": 1
+          },
+          {
+            "u": "assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+            "t": 124.79999999981374,
+            "active": 2
+          },
+          {
+            "u": "assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+            "t": 124.79999999981374,
+            "active": 3
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+            "t": 124.79999999981374,
+            "active": 4
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+            "t": 124.79999999981374,
+            "active": 5
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+            "t": 124.79999999981374,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+            "t": 189.1000000005588,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+            "t": 190.90000000037253,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/rough_linen_diff.webp?v=eafe27e",
+            "t": 191.20000000018626,
+            "active": 6
+          }
+        ],
+        "counts": {
+          "start": 9,
+          "end": 9,
+          "error": 0
+        },
+        "reuse": true,
+        "pbrImageSameAsRaw": false,
+        "pbrSourceSameAsRaw": false,
+        "rawImageShared": true,
+        "rawSourceShared": true,
+        "uvIndependent": true,
+        "sameDimensions": true,
+        "allReady": true,
+        "managerLoading": null
+      },
+      "signature": [
+        {
+          "pixels": "8678e57046020e86b90740a5ef05227cbdf344254cb57b6231d8b2d149e22eb9",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "d37d86ee7c8bb05ebdbfa9150dc93bc08ad3e76b95b63eb73b36a584621ba0ab",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "6a9997291526f3a8ecc3f9a9fa7ce8ed58912c2d9f89438c91c23e5fc5debcae",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "pixels": "e89e34c22163612239569d37a546beacb5d19a757b7f278e0c1be5574be8df8b",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "bb17a5ee77955062db184635f32b84540094b13fb7d4de293c27ef51e68abacf",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "f3ac38c9fc1a648cda4fb866d313c84d8876b94891ab6eda62846fef9b4417ed",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "pixels": "8807e653bca3c04b5b07296919b976b86470c3623c7de8cfc6e04583a8045fdb",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "7ad9cc5cb4998f7f9aebc8e53616941273ddcb24193a7b2315af1f802b4ee363",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "33631d5da6ec9895ddc115df2345015f90e476520e94aaeaf3aca96f0526a58e",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "rawPixels": "33631d5da6ec9895ddc115df2345015f90e476520e94aaeaf3aca96f0526a58e",
+      "resourceEntries": [
+        {
+          "url": "http://127.0.0.1:41561/core.js",
+          "transferSize": 608601,
+          "encodedBodySize": 608301,
+          "initiatorType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:41561/queue.js",
+          "transferSize": 39107,
+          "encodedBodySize": 38807,
+          "initiatorType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/equip547/gear-model-00.png?v=d5ab2bf",
+          "transferSize": 410643,
+          "encodedBodySize": 410343,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/rough_linen_diff.webp?v=eafe27e",
+          "transferSize": 40576,
+          "encodedBodySize": 40276,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/ic12/sk1.webp?v=78dd432",
+          "transferSize": 58548,
+          "encodedBodySize": 58248,
+          "initiatorType": "image"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+          "transferSize": 139642,
+          "encodedBodySize": 139342,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+          "transferSize": 231994,
+          "encodedBodySize": 231694,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+          "transferSize": 10104,
+          "encodedBodySize": 9804,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+          "transferSize": 196010,
+          "encodedBodySize": 195710,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+          "transferSize": 182080,
+          "encodedBodySize": 181780,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+          "transferSize": 37526,
+          "encodedBodySize": 37226,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+          "transferSize": 235524,
+          "encodedBodySize": 235224,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+          "transferSize": 319506,
+          "encodedBodySize": 319206,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:41561/assets/tex/rough_linen_diff.webp?v=eafe27e",
+          "transferSize": 40576,
+          "encodedBodySize": 40276,
+          "initiatorType": "img"
+        }
+      ],
+      "errors": []
+    },
+    "candidateB": {
+      "beforeDeclare": {
+        "active": 0,
+        "queue": 9,
+        "atlasReady": false
+      },
+      "preGate": {
+        "time": 62.60000000055879,
+        "active": 0,
+        "queue": 9,
+        "pbrStarts": 0,
+        "rawImageShared": true,
+        "rawSourceShared": true,
+        "svgReady": false,
+        "atlasReady": true,
+        "rawSize": [
+          512,
+          512
+        ]
+      },
+      "afterSvg": {
+        "ready": true,
+        "event": "load",
+        "active": 0
+      },
+      "atGate": {
+        "time": 125.40000000037253,
+        "active": 6,
+        "queue": 3
+      },
+      "after": {
+        "active": 0,
+        "queue": 0,
+        "pbrStarts": [
+          {
+            "u": "assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+            "t": 125,
+            "active": 1
+          },
+          {
+            "u": "assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+            "t": 125.29999999981374,
+            "active": 2
+          },
+          {
+            "u": "assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+            "t": 125.40000000037253,
+            "active": 3
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+            "t": 125.40000000037253,
+            "active": 4
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+            "t": 125.40000000037253,
+            "active": 5
+          },
+          {
+            "u": "assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+            "t": 125.40000000037253,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+            "t": 195.70000000018626,
+            "active": 6
+          },
+          {
+            "u": "assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+            "t": 196.1000000005588,
+            "active": 6
+          }
+        ],
+        "counts": {
+          "start": 8,
+          "end": 8,
+          "error": 0
+        },
+        "reuse": true,
+        "pbrImageSameAsRaw": true,
+        "pbrSourceSameAsRaw": false,
+        "rawImageShared": true,
+        "rawSourceShared": true,
+        "uvIndependent": true,
+        "sameDimensions": true,
+        "allReady": true,
+        "managerLoading": null
+      },
+      "signature": [
+        {
+          "pixels": "8678e57046020e86b90740a5ef05227cbdf344254cb57b6231d8b2d149e22eb9",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "d37d86ee7c8bb05ebdbfa9150dc93bc08ad3e76b95b63eb73b36a584621ba0ab",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "6a9997291526f3a8ecc3f9a9fa7ce8ed58912c2d9f89438c91c23e5fc5debcae",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "pixels": "e89e34c22163612239569d37a546beacb5d19a757b7f278e0c1be5574be8df8b",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "bb17a5ee77955062db184635f32b84540094b13fb7d4de293c27ef51e68abacf",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "f3ac38c9fc1a648cda4fb866d313c84d8876b94891ab6eda62846fef9b4417ed",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "pixels": "8807e653bca3c04b5b07296919b976b86470c3623c7de8cfc6e04583a8045fdb",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "7ad9cc5cb4998f7f9aebc8e53616941273ddcb24193a7b2315af1f802b4ee363",
+          "encoding": 3000,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "pixels": "33631d5da6ec9895ddc115df2345015f90e476520e94aaeaf3aca96f0526a58e",
+          "encoding": 3001,
+          "wrapS": 1000,
+          "wrapT": 1000,
+          "anisotropy": 4,
+          "mipmaps": true,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "rawPixels": "33631d5da6ec9895ddc115df2345015f90e476520e94aaeaf3aca96f0526a58e",
+      "resourceEntries": [
+        {
+          "url": "http://127.0.0.1:40793/core.js",
+          "transferSize": 608601,
+          "encodedBodySize": 608301,
+          "initiatorType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:40793/queue.js",
+          "transferSize": 39373,
+          "encodedBodySize": 39073,
+          "initiatorType": "script"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/equip547/gear-model-00.png?v=d5ab2bf",
+          "transferSize": 410643,
+          "encodedBodySize": 410343,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/rough_linen_diff.webp?v=eafe27e",
+          "transferSize": 40576,
+          "encodedBodySize": 40276,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/ic12/sk1.webp?v=78dd432",
+          "transferSize": 58548,
+          "encodedBodySize": 58248,
+          "initiatorType": "image"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/monastery_stone_floor_diff.webp?v=3911511",
+          "transferSize": 139642,
+          "encodedBodySize": 139342,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/monastery_stone_floor_nor.webp?v=26d31b2",
+          "transferSize": 231994,
+          "encodedBodySize": 231694,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/monastery_stone_floor_rough.webp?v=201ff03",
+          "transferSize": 10104,
+          "encodedBodySize": 9804,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/cobblestone_floor_04_nor.webp?v=1bbc83a",
+          "transferSize": 182080,
+          "encodedBodySize": 181780,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/cobblestone_floor_04_diff.webp?v=e9758aa",
+          "transferSize": 196010,
+          "encodedBodySize": 195710,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/cobblestone_floor_04_rough.webp?v=368164b",
+          "transferSize": 37526,
+          "encodedBodySize": 37226,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/medieval_blocks_05_diff.webp?v=77149b1",
+          "transferSize": 235524,
+          "encodedBodySize": 235224,
+          "initiatorType": "img"
+        },
+        {
+          "url": "http://127.0.0.1:40793/assets/tex/medieval_blocks_05_nor.webp?v=0e885ce",
+          "transferSize": 319506,
+          "encodedBodySize": 319206,
+          "initiatorType": "img"
+        }
+      ],
+      "errors": []
+    },
+    "http": [
+      {
+        "allRequests": 13,
+        "responsePayloadBytes": 2039987,
+        "roughLinenRequests": 2,
+        "roughLinenBodyBytes": 80552,
+        "roughLinenResourceTransferBytes": 81152,
+        "roughLinenResourceEncodedBytes": 80552
+      },
+      {
+        "allRequests": 13,
+        "responsePayloadBytes": 2039987,
+        "roughLinenRequests": 2,
+        "roughLinenBodyBytes": 80552,
+        "roughLinenResourceTransferBytes": 81152,
+        "roughLinenResourceEncodedBytes": 80552
+      },
+      {
+        "allRequests": 12,
+        "responsePayloadBytes": 1999711,
+        "roughLinenRequests": 1,
+        "roughLinenBodyBytes": 40276,
+        "roughLinenResourceTransferBytes": 40576,
+        "roughLinenResourceEncodedBytes": 40276
+      }
+    ],
+    "pixel_signatures_equal": true,
+    "rgba_channels_per_profile": 28311552,
+    "http_body_saved": 40276,
+    "resource_transfer_saved": 40576,
+    "native_error_count": 0
+  },
+  "runtime_adoptions": 0,
+  "scope": "real native DOM images and HTTP loopback no-store; PBR lane only, no browser global priority, CDN/no-cache guarantee, WebGL upload/physical FPS/full-game claims"
+}

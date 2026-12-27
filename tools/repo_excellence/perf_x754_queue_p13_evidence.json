@@ -1,0 +1,2033 @@
+{
+  "baseline_commit": "9edb486d76bf806befc105b0764c33e775e7c5c3",
+  "base_source_sha256": "c241f4b2f1ef52d30acb937ffc51395ff738b4400e8c881c427fabb9b0d88001",
+  "candidate_source_sha256": "334e9582ce0fb42b90f60242703a987664cc82d9ea525d97f014a58a77ed520a",
+  "scope": "x754 late queue generation ownership, no per-frame drain changes, no shader/watchdog/pin policy changes",
+  "cpu": {
+    "three": "147",
+    "normal": [
+      {
+        "pin": false,
+        "mode": "normal",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": false,
+        "mode": "repeat",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": false,
+        "mode": "replace",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C",
+              "compile:B"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": false,
+        "mode": "remove",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": false,
+        "mode": "retry",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "throw:compile-fixture",
+              "tex:texture-2",
+              "compile:B",
+              "throw:compile-fixture",
+              "compile:C",
+              "throw:compile-fixture"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "throw:compile-fixture",
+              "tex:texture-2",
+              "compile:B",
+              "throw:compile-fixture",
+              "compile:C",
+              "throw:compile-fixture",
+              "compile:A",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": false,
+        "mode": "zone",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": true,
+        "mode": "normal",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": true,
+        "mode": "repeat",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": true,
+        "mode": "replace",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C",
+              "compile:B"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": true,
+        "mode": "remove",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": true,
+        "mode": "retry",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "throw:compile-fixture",
+              "tex:texture-2",
+              "compile:B",
+              "throw:compile-fixture",
+              "compile:C",
+              "throw:compile-fixture"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:A",
+              "throw:compile-fixture",
+              "tex:texture-2",
+              "compile:B",
+              "throw:compile-fixture",
+              "compile:C",
+              "throw:compile-fixture",
+              "compile:A",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      },
+      {
+        "pin": true,
+        "mode": "zone",
+        "states": [
+          {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        ]
+      }
+    ],
+    "life": [
+      {
+        "pin": false,
+        "baseline": {
+          "before": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "lost": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "rescan": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "restored": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "after": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "tex:texture-2",
+              "compile:B",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        },
+        "candidate": {
+          "before": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "lost": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "rescan": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "restored": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "after": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:B",
+              "tex:texture-2",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          }
+        }
+      },
+      {
+        "pin": true,
+        "baseline": {
+          "before": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "lost": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 1,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "rescan": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 1,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "restored": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 2,
+              "bind": 1,
+              "ext": 1
+            }
+          },
+          "after": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:B",
+              "tex:texture-2",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 2,
+              "bind": 1,
+              "ext": 1
+            }
+          }
+        },
+        "candidate": {
+          "before": {
+            "n": 5,
+            "queue": [
+              "texture-1",
+              "A",
+              "texture-2",
+              "B",
+              "C"
+            ],
+            "tex": 2,
+            "nodes": 3,
+            "mats": 3,
+            "zone": true,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 0,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "lost": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 1,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "rescan": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": true,
+            "seen": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 1,
+              "bind": 0,
+              "ext": 0
+            }
+          },
+          "restored": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [],
+            "counts": {
+              "bosalt": 2,
+              "bind": 1,
+              "ext": 1
+            }
+          },
+          "after": {
+            "n": 0,
+            "queue": [],
+            "tex": 0,
+            "nodes": 0,
+            "mats": 0,
+            "zone": false,
+            "warm": false,
+            "seen": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "parents": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "calls": [
+              "tex:texture-1",
+              "compile:B",
+              "tex:texture-2",
+              "compile:C"
+            ],
+            "counts": {
+              "bosalt": 2,
+              "bind": 1,
+              "ext": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "web": {
+    "rows": [
+      {
+        "pin": false,
+        "initial": {
+          "n": 4,
+          "queue": [
+            "tex-active",
+            "active",
+            "tex-other",
+            "other"
+          ],
+          "tex": 2,
+          "nodes": 2,
+          "mats": 2,
+          "zone": true,
+          "warm": true
+        },
+        "normal": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "beforeLoss": {
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true
+        },
+        "lost": {
+          "trusted": true,
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true,
+          "lost": true
+        },
+        "rescan": {
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true
+        },
+        "restored": {
+          "trusted": true,
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true,
+          "lost": false
+        },
+        "final": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "counts": {
+          "bosalt": 0,
+          "bind": 0,
+          "ext": 0
+        },
+        "glBefore": 0,
+        "glAfter": 0,
+        "exact": true,
+        "nonzero": 4356,
+        "drawCalls": 2,
+        "programs": 1,
+        "label": "base",
+        "errors": [],
+        "pixelsBeforeHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd",
+        "pixelsAfterHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd"
+      },
+      {
+        "pin": false,
+        "initial": {
+          "n": 4,
+          "queue": [
+            "tex-active",
+            "active",
+            "tex-other",
+            "other"
+          ],
+          "tex": 2,
+          "nodes": 2,
+          "mats": 2,
+          "zone": true,
+          "warm": true
+        },
+        "normal": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "beforeLoss": {
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true
+        },
+        "lost": {
+          "trusted": true,
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true,
+          "lost": true
+        },
+        "rescan": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "restored": {
+          "trusted": true,
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": false,
+          "lost": false
+        },
+        "final": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": false
+        },
+        "counts": {
+          "bosalt": 0,
+          "bind": 0,
+          "ext": 0
+        },
+        "glBefore": 0,
+        "glAfter": 0,
+        "exact": true,
+        "nonzero": 4356,
+        "drawCalls": 2,
+        "programs": 1,
+        "label": "candidate",
+        "errors": [],
+        "pixelsBeforeHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd",
+        "pixelsAfterHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd"
+      },
+      {
+        "pin": true,
+        "initial": {
+          "n": 4,
+          "queue": [
+            "tex-active",
+            "active",
+            "tex-other",
+            "other"
+          ],
+          "tex": 2,
+          "nodes": 2,
+          "mats": 2,
+          "zone": true,
+          "warm": true
+        },
+        "normal": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "beforeLoss": {
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true
+        },
+        "lost": {
+          "trusted": true,
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true,
+          "lost": true
+        },
+        "rescan": {
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true
+        },
+        "restored": {
+          "trusted": true,
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": false,
+          "lost": false
+        },
+        "final": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": false
+        },
+        "counts": {
+          "bosalt": 2,
+          "bind": 1,
+          "ext": 1
+        },
+        "glBefore": 0,
+        "glAfter": 0,
+        "exact": true,
+        "nonzero": 4356,
+        "drawCalls": 2,
+        "programs": 1,
+        "label": "base",
+        "errors": [],
+        "pixelsBeforeHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd",
+        "pixelsAfterHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd"
+      },
+      {
+        "pin": true,
+        "initial": {
+          "n": 4,
+          "queue": [
+            "tex-active",
+            "active",
+            "tex-other",
+            "other"
+          ],
+          "tex": 2,
+          "nodes": 2,
+          "mats": 2,
+          "zone": true,
+          "warm": true
+        },
+        "normal": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "beforeLoss": {
+          "n": 2,
+          "queue": [
+            "late-texture",
+            "detached-late"
+          ],
+          "tex": 1,
+          "nodes": 1,
+          "mats": 1,
+          "zone": true,
+          "warm": true
+        },
+        "lost": {
+          "trusted": true,
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true,
+          "lost": true
+        },
+        "rescan": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": true
+        },
+        "restored": {
+          "trusted": true,
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": false,
+          "lost": false
+        },
+        "final": {
+          "n": 0,
+          "queue": [],
+          "tex": 0,
+          "nodes": 0,
+          "mats": 0,
+          "zone": false,
+          "warm": false
+        },
+        "counts": {
+          "bosalt": 2,
+          "bind": 1,
+          "ext": 1
+        },
+        "glBefore": 0,
+        "glAfter": 0,
+        "exact": true,
+        "nonzero": 4356,
+        "drawCalls": 2,
+        "programs": 1,
+        "label": "candidate",
+        "errors": [],
+        "pixelsBeforeHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd",
+        "pixelsAfterHash": "4ab7017f304588c5aada924b437a147c80f39158eacaeb6998af46c18d99d0fd"
+      }
+    ],
+    "normal_pair_pixel_bytes": 55296,
+    "candidate_restore_pixel_bytes": 55296,
+    "pass": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source_checkout": "e560dc23ebebdbf431b2ee3ed44f5f577c2bcf89",
+  "observed_tag_sha": "e560dc23ebebdbf431b2ee3ed44f5f577c2bcf89",
+  "tag_inputs_match_checkout": true,
+  "packages": {
+    "KulMahzeni.apk": {
+      "id": 949536674,
+      "size": 192463967,
+      "sha256": "a476a940ad69c70caaa34bee0665a10075c42d5f6b75f850baa13c3e97d01c7b",
+      "game_payload_files": 1710,
+      "payload_exact": true
+    },
+    "KulMahzeni.aab": {
+      "id": 949539501,
+      "size": 157277460,
+      "sha256": "3733a3feac3c295db22bf7ef00b69f1c50c05907e3a2b9b67505c552467c7b22",
+      "game_payload_files": 1710,
+      "payload_exact": true
+    }
+  },
+  "apk_signature": {
+    "apk_verified": true,
+    "apk_v1": false,
+    "apk_v2": true,
+    "apk_v3": false,
+    "apk_warning_count": 0,
+    "aab_signed_entries": 2044,
+    "aab_unsigned_entries": 0,
+    "same_certificate": true,
+    "certificate_sha256": "7ad506d4605cac98ed1b29e38e0b38d9db3dca2bb2f98672f164972a92315654"
+  },
+  "physical_device": "not_checked",
+  "installed": false,
+  "writes": 0
+}

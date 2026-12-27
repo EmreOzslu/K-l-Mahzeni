@@ -1,0 +1,640 @@
+{
+  "pixel_equal": true,
+  "compared_bytes": 884736,
+  "all_state_equal": true,
+  "visible_frames": 17,
+  "rows": [
+    {
+      "frames": [
+        {
+          "j": 0,
+          "draw": 1,
+          "points": 17,
+          "range": [
+            1,
+            17
+          ],
+          "alive": 15,
+          "error": 0,
+          "rng": [
+            3948651851,
+            282
+          ],
+          "hash": "004e49a5896be44da33f8f6d175e5be4d20102520b169e126df70a47626977d5",
+          "nonzero_rgb": 56
+        },
+        {
+          "j": 1,
+          "draw": 1,
+          "points": 36,
+          "range": [
+            1,
+            36
+          ],
+          "alive": 31,
+          "error": 0,
+          "rng": [
+            3928478349,
+            564
+          ],
+          "hash": "989ceb54a4adfbcbebbdb528906e11d99b368953f84a298620f345647b1464a8",
+          "nonzero_rgb": 103
+        },
+        {
+          "j": 2,
+          "draw": 1,
+          "points": 54,
+          "range": [
+            2,
+            54
+          ],
+          "alive": 45,
+          "error": 0,
+          "rng": [
+            4211950047,
+            846
+          ],
+          "hash": "49a73030251a439784e43c314039bbac961ac400e79cb3e4f272ba915d5c87b9",
+          "nonzero_rgb": 148
+        },
+        {
+          "j": 3,
+          "draw": 1,
+          "points": 73,
+          "range": [
+            2,
+            73
+          ],
+          "alive": 60,
+          "error": 0,
+          "rng": [
+            2612315073,
+            1128
+          ],
+          "hash": "a2f0c8071351f974e3159a4c2f79818fff4c9507ee769beb56ccbd0c214ac3bf",
+          "nonzero_rgb": 196
+        },
+        {
+          "j": 4,
+          "draw": 1,
+          "points": 92,
+          "range": [
+            2,
+            92
+          ],
+          "alive": 75,
+          "error": 0,
+          "rng": [
+            2533600435,
+            1410
+          ],
+          "hash": "6e4075200b99335ff848fe3dd1ef30c52b6e09730485d8f415b6c4e7ed43639c",
+          "nonzero_rgb": 246
+        },
+        {
+          "j": 5,
+          "draw": 1,
+          "points": 93,
+          "range": [
+            1,
+            93
+          ],
+          "alive": 75,
+          "error": 0,
+          "rng": [
+            917501237,
+            1692
+          ],
+          "hash": "27fa599ac09b1c76807f4932aed776ad4151986c668dac6bd1b67419e4942ffb",
+          "nonzero_rgb": 241
+        },
+        {
+          "j": 6,
+          "draw": 1,
+          "points": 93,
+          "range": [
+            1,
+            93
+          ],
+          "alive": 76,
+          "error": 0,
+          "rng": [
+            2130008519,
+            1974
+          ],
+          "hash": "835d0c204a14535de0927f49ff2ff1a5a1b932b6218ea68ae1cadeb77a105f39",
+          "nonzero_rgb": 245
+        },
+        {
+          "j": 7,
+          "draw": 1,
+          "points": 93,
+          "range": [
+            1,
+            93
+          ],
+          "alive": 78,
+          "error": 0,
+          "rng": [
+            2977135337,
+            2256
+          ],
+          "hash": "197b726015efac41574c19c89e3b9ce4871c3c163525855399f96c9f72b0781d",
+          "nonzero_rgb": 258
+        },
+        {
+          "j": 8,
+          "draw": 1,
+          "points": 0,
+          "range": [
+            0,
+            0
+          ],
+          "alive": 0,
+          "error": 0,
+          "rng": [
+            2625436955,
+            2538
+          ],
+          "hash": "a51aa3e82ad25f7d0cca1aac440a629eb3ae696b40819f99fd7cddf04d2423bd",
+          "nonzero_rgb": 0
+        },
+        {
+          "j": 9,
+          "draw": 1,
+          "points": 17,
+          "range": [
+            76,
+            17
+          ],
+          "alive": 16,
+          "error": 0,
+          "rng": [
+            3328157917,
+            2820
+          ],
+          "hash": "6673d700f67bfe17ff83c80e716ec1fa023cabb4b4c668f51500901e643af095",
+          "nonzero_rgb": 56
+        },
+        {
+          "j": 10,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 31,
+          "error": 0,
+          "rng": [
+            1617791663,
+            3102
+          ],
+          "hash": "52ef14a068bd95016e9766629415d6cc8791280d0db4e0766a1c9b1cdc0d25de",
+          "nonzero_rgb": 110
+        },
+        {
+          "j": 11,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 45,
+          "error": 0,
+          "rng": [
+            2882474769,
+            3384
+          ],
+          "hash": "8636cc4a4989197a70a44ee28ccfa3fc28b2694fcfd03be099de7db7ec93f03d",
+          "nonzero_rgb": 153
+        },
+        {
+          "j": 12,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 61,
+          "error": 0,
+          "rng": [
+            711341699,
+            3666
+          ],
+          "hash": "bbdfc5540f7213a356c24a12010400ff9f307924247111d07881ae0bcfff018d",
+          "nonzero_rgb": 197
+        },
+        {
+          "j": 13,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 76,
+          "error": 0,
+          "rng": [
+            675974533,
+            3948
+          ],
+          "hash": "18b3a363fa5c557e8aaa0528abba42e0cddee6bd7551358592dbc343e378270e",
+          "nonzero_rgb": 254
+        },
+        {
+          "j": 14,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 78,
+          "error": 0,
+          "rng": [
+            4003886231,
+            4230
+          ],
+          "hash": "3568de4e22f5d27e3918c2808940be088c4e7884e1e2093952e463e072adb13e",
+          "nonzero_rgb": 241
+        },
+        {
+          "j": 15,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 75,
+          "error": 0,
+          "rng": [
+            3606916153,
+            4512
+          ],
+          "hash": "c6570d6437ba77059b112e324c8e91d6181c7346d39e95860df16d73bcf198a8",
+          "nonzero_rgb": 243
+        },
+        {
+          "j": 16,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 79,
+          "error": 0,
+          "rng": [
+            2384591083,
+            4794
+          ],
+          "hash": "e591326a90c60779f0ff5ca261c4c52dc02c8d0832800602afd8b4362719128b",
+          "nonzero_rgb": 251
+        },
+        {
+          "j": 17,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 78,
+          "error": 0,
+          "rng": [
+            2959622957,
+            5076
+          ],
+          "hash": "6b5c49a7c5048aa1efa514e39b5cb236385513f4dd3f1a5b0de0d41f5f635ebe",
+          "nonzero_rgb": 231
+        }
+      ],
+      "memory": {
+        "geometries": 1,
+        "textures": 0
+      },
+      "programs": 1,
+      "errors": []
+    },
+    {
+      "frames": [
+        {
+          "j": 0,
+          "draw": 1,
+          "points": 17,
+          "range": [
+            1,
+            17
+          ],
+          "alive": 15,
+          "error": 0,
+          "rng": [
+            3948651851,
+            282
+          ],
+          "hash": "004e49a5896be44da33f8f6d175e5be4d20102520b169e126df70a47626977d5",
+          "nonzero_rgb": 56
+        },
+        {
+          "j": 1,
+          "draw": 1,
+          "points": 36,
+          "range": [
+            1,
+            36
+          ],
+          "alive": 31,
+          "error": 0,
+          "rng": [
+            3928478349,
+            564
+          ],
+          "hash": "989ceb54a4adfbcbebbdb528906e11d99b368953f84a298620f345647b1464a8",
+          "nonzero_rgb": 103
+        },
+        {
+          "j": 2,
+          "draw": 1,
+          "points": 54,
+          "range": [
+            2,
+            54
+          ],
+          "alive": 45,
+          "error": 0,
+          "rng": [
+            4211950047,
+            846
+          ],
+          "hash": "49a73030251a439784e43c314039bbac961ac400e79cb3e4f272ba915d5c87b9",
+          "nonzero_rgb": 148
+        },
+        {
+          "j": 3,
+          "draw": 1,
+          "points": 73,
+          "range": [
+            2,
+            73
+          ],
+          "alive": 60,
+          "error": 0,
+          "rng": [
+            2612315073,
+            1128
+          ],
+          "hash": "a2f0c8071351f974e3159a4c2f79818fff4c9507ee769beb56ccbd0c214ac3bf",
+          "nonzero_rgb": 196
+        },
+        {
+          "j": 4,
+          "draw": 1,
+          "points": 92,
+          "range": [
+            2,
+            92
+          ],
+          "alive": 75,
+          "error": 0,
+          "rng": [
+            2533600435,
+            1410
+          ],
+          "hash": "6e4075200b99335ff848fe3dd1ef30c52b6e09730485d8f415b6c4e7ed43639c",
+          "nonzero_rgb": 246
+        },
+        {
+          "j": 5,
+          "draw": 1,
+          "points": 93,
+          "range": [
+            1,
+            93
+          ],
+          "alive": 75,
+          "error": 0,
+          "rng": [
+            917501237,
+            1692
+          ],
+          "hash": "27fa599ac09b1c76807f4932aed776ad4151986c668dac6bd1b67419e4942ffb",
+          "nonzero_rgb": 241
+        },
+        {
+          "j": 6,
+          "draw": 1,
+          "points": 93,
+          "range": [
+            1,
+            93
+          ],
+          "alive": 76,
+          "error": 0,
+          "rng": [
+            2130008519,
+            1974
+          ],
+          "hash": "835d0c204a14535de0927f49ff2ff1a5a1b932b6218ea68ae1cadeb77a105f39",
+          "nonzero_rgb": 245
+        },
+        {
+          "j": 7,
+          "draw": 1,
+          "points": 93,
+          "range": [
+            1,
+            93
+          ],
+          "alive": 78,
+          "error": 0,
+          "rng": [
+            2977135337,
+            2256
+          ],
+          "hash": "197b726015efac41574c19c89e3b9ce4871c3c163525855399f96c9f72b0781d",
+          "nonzero_rgb": 258
+        },
+        {
+          "j": 8,
+          "draw": 1,
+          "points": 0,
+          "range": [
+            0,
+            0
+          ],
+          "alive": 0,
+          "error": 0,
+          "rng": [
+            2625436955,
+            2538
+          ],
+          "hash": "a51aa3e82ad25f7d0cca1aac440a629eb3ae696b40819f99fd7cddf04d2423bd",
+          "nonzero_rgb": 0
+        },
+        {
+          "j": 9,
+          "draw": 1,
+          "points": 17,
+          "range": [
+            76,
+            17
+          ],
+          "alive": 16,
+          "error": 0,
+          "rng": [
+            3328157917,
+            2820
+          ],
+          "hash": "6673d700f67bfe17ff83c80e716ec1fa023cabb4b4c668f51500901e643af095",
+          "nonzero_rgb": 56
+        },
+        {
+          "j": 10,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 31,
+          "error": 0,
+          "rng": [
+            1617791663,
+            3102
+          ],
+          "hash": "52ef14a068bd95016e9766629415d6cc8791280d0db4e0766a1c9b1cdc0d25de",
+          "nonzero_rgb": 110
+        },
+        {
+          "j": 11,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 45,
+          "error": 0,
+          "rng": [
+            2882474769,
+            3384
+          ],
+          "hash": "8636cc4a4989197a70a44ee28ccfa3fc28b2694fcfd03be099de7db7ec93f03d",
+          "nonzero_rgb": 153
+        },
+        {
+          "j": 12,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 61,
+          "error": 0,
+          "rng": [
+            711341699,
+            3666
+          ],
+          "hash": "bbdfc5540f7213a356c24a12010400ff9f307924247111d07881ae0bcfff018d",
+          "nonzero_rgb": 197
+        },
+        {
+          "j": 13,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 76,
+          "error": 0,
+          "rng": [
+            675974533,
+            3948
+          ],
+          "hash": "18b3a363fa5c557e8aaa0528abba42e0cddee6bd7551358592dbc343e378270e",
+          "nonzero_rgb": 254
+        },
+        {
+          "j": 14,
+          "draw": 1,
+          "points": 95,
+          "range": [
+            1,
+            95
+          ],
+          "alive": 78,
+          "error": 0,
+          "rng": [
+            4003886231,
+            4230
+          ],
+          "hash": "3568de4e22f5d27e3918c2808940be088c4e7884e1e2093952e463e072adb13e",
+          "nonzero_rgb": 241
+        },
+        {
+          "j": 15,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 75,
+          "error": 0,
+          "rng": [
+            3606916153,
+            4512
+          ],
+          "hash": "c6570d6437ba77059b112e324c8e91d6181c7346d39e95860df16d73bcf198a8",
+          "nonzero_rgb": 243
+        },
+        {
+          "j": 16,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 79,
+          "error": 0,
+          "rng": [
+            2384591083,
+            4794
+          ],
+          "hash": "e591326a90c60779f0ff5ca261c4c52dc02c8d0832800602afd8b4362719128b",
+          "nonzero_rgb": 251
+        },
+        {
+          "j": 17,
+          "draw": 1,
+          "points": 96,
+          "range": [
+            0,
+            96
+          ],
+          "alive": 78,
+          "error": 0,
+          "rng": [
+            2959622957,
+            5076
+          ],
+          "hash": "6b5c49a7c5048aa1efa514e39b5cb236385513f4dd3f1a5b0de0d41f5f635ebe",
+          "nonzero_rgb": 231
+        }
+      ],
+      "memory": {
+        "geometries": 1,
+        "textures": 0
+      },
+      "programs": 1,
+      "errors": []
+    }
+  ]
+}

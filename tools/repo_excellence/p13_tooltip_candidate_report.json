@@ -1,0 +1,44 @@
+{
+  "sourceSha256": "9fed77cee65f37ca5811674ce288deb565b7e9a73d7103177f23107df582d4e4",
+  "scope": "synthetic DOM/events, deterministic timer",
+  "normal": {
+    "cycles": 128,
+    "timeouts": 0,
+    "intervals": 0,
+    "listeners": 10,
+    "cards": 1,
+    "closeCount": 128,
+    "callbacks": 256
+  },
+  "normalTouch": {
+    "cycles": 128,
+    "swallowed": 128,
+    "timeouts": 0,
+    "intervals": 0,
+    "listeners": 10,
+    "cards": 1,
+    "closeCount": 0,
+    "callbacks": 1792
+  },
+  "negativeControlDetected": true,
+  "touchStaleClose": {
+    "visible": true,
+    "secondStillHeld": true,
+    "expectedVisible": true,
+    "intervals": 1,
+    "secondTitle": "",
+    "afterOwnReleaseClean": true
+  },
+  "detachedTarget": {
+    "visible": false,
+    "titleRestored": true,
+    "intervals": 0,
+    "timeouts": 0
+  },
+  "blurPending": {
+    "visible": false,
+    "intervals": 0,
+    "expectedVisible": false
+  },
+  "status": "PASS"
+}

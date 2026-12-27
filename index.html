@@ -32063,7 +32063,27 @@ function olSk17(c,th){const k=c+'|'+th;let m=FPS17.olm[k];if(m)return m;m=new TH
  const k=P0.map(s=>s.g.uuid+'@'+s.bi+':'+s.rel.elements.map(v=>Math.round(v*400)).join(',')).join('|');let G=FPS17.OG.get(k);if(!G){G=rel17(P0);if(FPS17.OG.size<200){FPS17.OG.set(k,G);G.dispose=function(){};}}
  const h=new THREE.SkinnedMesh(G,olSk17(col,t));h.userData.ol=1;h.userData.ol17=1;h.renderOrder=-1;rig.root.add(h);h.updateMatrixWorld(true);h.bind(sms[0].skeleton,sms[0].bindMatrix);rig.ol17.push(h);};}
 /* bağ anındaki kök-göreli matrislerden kemik indeksli geometri (kabuk için; konum+normal+kemik) */
-function rel17(L){let n=0;const parts=L.map(s=>{const g=flat17(s.g);g.applyMatrix4(s.rel);n+=g.attributes.position.count;return g;});
+function rel17(L){
+ // Keep the legacy path for nonstandard attribute layouts. In the common case
+ // read native accessor values through the same Float32 rounding, transform
+ // directly into final buffers, and preserve temporary geometry ID/UUID order.
+ const native=(a,w)=>{if(!a)return false;const t=a.isInterleavedBufferAttribute?THREE.InterleavedBufferAttribute.prototype:THREE.BufferAttribute.prototype;return !a.isGLBufferAttribute&&a.getX===t.getX&&(w<2||a.getY===t.getY)&&(w<3||a.getZ===t.getZ);};
+ if(String(THREE.REVISION)!=='147'||L.some(s=>{const a=s.g.attributes,p=a.position,n=a.normal,u=a.uv,ix=s.g.index;return !p||!n||p.itemSize!==3||n.itemSize!==3||p.count!==n.count||!native(p,3)||!native(n,3)||(u&&(u.itemSize<1||u.itemSize>3||!native(u,u.itemSize)))||(ix&&(ix.itemSize!==1||!native(ix,1)));}))return relLegacy17(L);
+ let n=0;for(const s of L)n+=s.g.index?s.g.index.count:s.g.attributes.position.count;
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),si=new Uint16Array(n*4),sw=new Float32Array(n*4),nm=new THREE.Matrix3();let o=0;
+ const f=Math.fround,raw=a=>!a.normalized&&!a.isInterleavedBufferAttribute&&!a.isGLBufferAttribute&&a.array instanceof Float32Array?a.array:null;
+ for(const s of L){const scratch=new THREE.BufferGeometry(),g=s.g,ix=g.index,P=g.attributes.position,N=g.attributes.normal,c=ix?ix.count:P.count,b=s.bi,m=s.rel;nm.getNormalMatrix(m);
+  const e=m.elements,q=nm.elements,pa=raw(P),na=raw(N),ia=ix&&!ix.normalized&&!ix.isInterleavedBufferAttribute?ix.array:null;
+  for(let i=0;i<c;i++){const j=ix?(ia?ia[i]:ix.getX(i)):i,h=j*3,d=(o+i)*3,k=(o+i)*4;
+   const x=pa?pa[h]:f(P.getX(j)),y=pa?pa[h+1]:f(P.getY(j)),z=pa?pa[h+2]:f(P.getZ(j)),w=1/(e[3]*x+e[7]*y+e[11]*z+e[15]);
+   pos[d]=(e[0]*x+e[4]*y+e[8]*z+e[12])*w;pos[d+1]=(e[1]*x+e[5]*y+e[9]*z+e[13])*w;pos[d+2]=(e[2]*x+e[6]*y+e[10]*z+e[14])*w;
+   const a=na?na[h]:f(N.getX(j)),b0=na?na[h+1]:f(N.getY(j)),c0=na?na[h+2]:f(N.getZ(j)),X=q[0]*a+q[3]*b0+q[6]*c0,Y=q[1]*a+q[4]*b0+q[7]*c0,Z=q[2]*a+q[5]*b0+q[8]*c0,k0=1/(Math.sqrt(X*X+Y*Y+Z*Z)||1);
+   nor[d]=X*k0;nor[d+1]=Y*k0;nor[d+2]=Z*k0;si[k]=b;sw[k]=1;}
+  scratch.dispose();o+=c;
+ }
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));
+ G.computeBoundingSphere();G.boundingSphere.radius=G.boundingSphere.radius*1.3+.3;return G;}
+function relLegacy17(L){let n=0;const parts=L.map(s=>{const g=flat17(s.g);g.applyMatrix4(s.rel);n+=g.attributes.position.count;return g;});
  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),si=new Uint16Array(n*4),sw=new Float32Array(n*4);let o=0;
  parts.forEach((g,k)=>{const c=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);const b=L[k].bi;for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}o+=c;g.dispose();});
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));
