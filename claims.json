@@ -202,15 +202,6 @@
         "tools/mocap_crouch347.py",
         "tools/mocap_elden_alma380.py"
       ]
-    },
-    "DOT-REPO-EXCELLENCE-P8-ARIA": {
-      "agent": "codex",
-      "base": "a3e96036322a71dd1ac59351f638f2f9c812b01e",
-      "branch": "dot/repo-excellence-aria-cleanup",
-      "id": "dot-excellence-p8-aria-20261227",
-      "paths": [
-        "src/js/x/28_kayd.js"
-      ]
     }
   },
   "version": 1
