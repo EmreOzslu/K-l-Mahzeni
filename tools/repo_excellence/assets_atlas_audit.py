@@ -2,7 +2,6 @@
 """Read-only audit of declared authored icon atlas contracts at a git commit. Requires Pillow."""
 import argparse, collections, hashlib, io, json, re, subprocess
 from pathlib import Path
-from PIL import Image
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -29,6 +28,7 @@ def overlaps(claims):
                 if max(x,a)<min(x+w,a+c) and max(y,b)<min(y+h,b+d): overlap.append([p,[x,y,w,h],[a,b,c,d]])
     return overlap
 def audit(root,ref):
+    from PIL import Image  # Actual image decoding only; geometry fixtures are stdlib-only.
     def git(*args): return subprocess.check_output(['git','-C',str(root),*args])
     commit=git('rev-parse',ref).decode().strip()
     paths=set(git('ls-tree','-r','--name-only',commit).decode().splitlines())

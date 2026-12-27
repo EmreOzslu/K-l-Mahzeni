@@ -25,3 +25,5 @@ python tools/repo_excellence/assets_atlas_audit.py . 98876bd --out /tmp/atlas-au
 node tools/repo_excellence/assets_atlas_runtime.cjs . 98876bd
 (cd tools/repo_excellence && python -m unittest assets_atlas_test -v)
 ```
+
+PR #117 CI initially rejected the pure geometry fixtures because the audit loaded Pillow at module import. Decoder import now occurs only inside actual image audit; same seven fixture tests pass with `python -S` (no site packages). Full image decoding scope still explicitly requires Pillow; no test was skipped.
