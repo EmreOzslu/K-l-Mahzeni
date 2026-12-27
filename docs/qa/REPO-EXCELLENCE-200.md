@@ -4,7 +4,7 @@ Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. P1
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-97 doğrulanmış yeni uygulama/denetim; 21 mevcut; 73 kısmi; 9 bekliyor.
+99 doğrulanmış yeni uygulama/denetim; 21 mevcut; 71 kısmi; 9 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
@@ -84,9 +84,9 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 74 | E | Eski CI iptal/yayını koru | Mevcut concurrency ve yeni işte cancel-in-progress. |
 | 75 | V | Cache hash anahtarı | Gerçek 3 lockfile/araç sürümü/OS/arch sabit hash anahtar ve fork yazma politikası 6 fixture; cache dağıtımı yok. |
 | 76 | P | Tek artifact yayını | Yeni manifest SHA, mevcut yayın hattı değiştirilmedi. |
-| 77 | V | Web/APK SHA bağı | Public APK/AAB tag 9cda3c3, a526271 ve 35c8a13 exact canlı web SHA; her release 1710/1710 payload exact, imza fingerprint aynı. |
+| 77 | V | Web/APK SHA bağı | P10 #110 exact 86a7e85 web/API release and APK+AAB 1710/1710 payload identical, tag before/after, valid signatures same prior certificate. Physical install not checked. |
 | 78 | V | Eski kırmızı ayrımı | ci_lane/test_runner; girdi fixture sorunu bulundu ve düzeltildi. |
-| 79 | P | Flaky karantina | Aynı SHA/seed farklı timestamp flaky ve tekrar rapor kontrolü, hiçbir kırmızıyı gizlemez; otomatik karantina yok. |
+| 79 | P | Flaky karantina | P11 strict clean SHA/seed/suite/mode/replay receipt validator + bounded review-only manifest, 11 tests; 7 actual clean receipts/152 pass, dirty P6 rejected; no real qualified mixed receipt or reviewer approval yet. |
 | 80 | V | Build süre ve byte metrikleri | ci_lane gerçek süre ve hash raporu; sağlık delta. |
 | 81 | V | Test ID/etiket | P7 registry 45→50; 3 gerçek seeded combat/loot/pickup quick ve belge/workflow fixture. |
 | 82 | V | Vitest | Vitest 5.1.2 gerçek weekly1055 saf fonksiyon 6/6, izole npm ci; runtime bağımlılığı yok. |
@@ -96,9 +96,9 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 86 | P | Telefon/iPad UI | Chromium ve WebKit dört görünüm DOM sınıf erişimi 8/8; gerçek cihaz ve tam oynanış değil. |
 | 87 | V | İlk 10 dakika doğal | P5 4b5c78f gerçek 600.73 sn UI, 12 trusted clicks, floor1 playable 230.79 sn, 2 kill, 0 pageerror, v2 PASS; daha yeni fc1bb77 ve fiziksel FPS test edilmedi. |
 | 88 | V | Sınıf kilitleri | Chromium/WebKit 8 görünümde 2 aktif/6 kilit; JS hata yok; yalnız DOM. |
-| 89 | P | Deterministik oturum | P5 aralıklı native replay farkı frame68, P6 aynı tarihsel seed 4 context/280 checkpoint/210 karşılaştırma eşit; neden ve kesin düzeltme yok. |
+| 89 | P | Deterministik oturum | P11 250 procedural floor IDs ×2 independent VM contexts, 580374 native RNG draws exact, zero replay divergence; prior intermittent full gameplay replay distinct. |
 | 90 | V | Hata seed saklama | Runner seed ve kısa redacted replay; MQTT kontrol hata fixture seed 314159 birebir tekrar. |
-| 91 | P | Kat yolları | Mevcut floor-order suite; tüm 250 kat fiziksel oyun testi yok. |
+| 91 | P | Kat yolları | P11 250 actual native procedural IDs, 2024292 cells BFS/native exact, all required entry/exit and open-room paths reachable; 16 disconnected optional cells, 25 blocked centers,10 empty pseudo-rooms advisory; actual authored/dressed/physical gameplay not covered. |
 | 92 | V | Çift loot | P7 native 384 loot roll/831 delivered/10288 RNG, repeated death exact no additional loot; 128 pickup/1056 exactly-once removal; synthetic leaves, bütün affix değil. |
 | 93 | V | Çift hasar | P7 accepted native projectile/dealHit 128 seeded same-frame cases, 256 hit/96 kill, repeated and frozen reference parity; tüm skill zinciri değil. |
 | 94 | P | Listener yaşam döngüsü | P5 native CDP 128 audio context/2688 wake, eski 127 listener 0, 32 lifecycle çiftinde tek save, 8 window+visibility kayıt sabit; bütün oyun heap değil. |
@@ -109,8 +109,8 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 99 | V | Tekrar kanıt raporu | Test ID, seed, bounded redacted hata, süre. |
 | 100 | V | Küçültülmüş hata tekrarı | MQTT kontrollü hata 40→5 bayt, 12 oracle, 1-minimal replay; doğal oyun çöküşü minimizerı değil. |
 | 101 | V | Kare p50/p95/p99/drop | perf_evidence.py, 8 fixture. |
-| 102 | P | CPU/GPU/UI bütçe | P7 production-like GL logs0, query208/11.7985s, x1112 reads2/5.864s; P8 async fence A/B default framebuffer pixels fail2/2 despite timer responsiveness; rejected. |
-| 103 | P | A/A ve A/B | P7 two diagnostic A/A + webdriver=false production-like; self-selected Mid/High quality changed, strict A/B optimization not claimed. |
+| 102 | P | CPU/GPU/UI bütçe | P10 actual fixed pass prewarm A/A/B late uniform query 11.801/9.891→0.223s, but playable 87.124/93.642→96.899s and calibration incomplete pct94; rejected. P8 fence rejection retained. |
+| 103 | P | A/A ve A/B | P10 same renderer fixture 49152 RGBA exact, actual candidate late queries improved but total time and measured quality parity fail; no source adopted, physical FPS unknown. |
 | 104 | P | Seed benchmark | Mevcut perf/war, tam sahne matrisi çalışmadı. |
 | 105 | P | Fiziksel cihaz raporu | Privacy-safe analyzer; gerçek cihaz verisi yok. |
 | 106 | B | Perfetto fiziksel Android | Fiziksel cihaz izine ihtiyaç var. |
@@ -140,7 +140,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 130 | V | r147 KTX fallback | P5 original vendor r147, dış staged official loader, 66 native/forced RGBA yükleme; optional WebP fallback/required reject 3 profil; WebGL1 NPOT 2 GL hata, aday reddi. |
 | 131 | V | Blender headless | Blender 4.3.2 gerçek Kıyamet iki bağımsız export aynı SHA/276096B, 2 Khronos temiz; kaynak eşitliği değil. |
 | 132 | V | Rig ağırlık/bağlantı | P10 21 GLB /326655 verts/1054608 indices, 53 bone names+inverse exact; 140 actual 689 merge configs exact; flattened armor export skeletons unused, actual 20 live bindings same body skeleton. Weapon IK/full combat separate. |
-| 133 | P | Mocap kayma | Klip örnekleri denetlendi; ayak kayması fiziksel test değil. |
+| 133 | V | Mocap kayma | P11 77 özgün 997/1148 klip, 12641 dense 120Hz samples, 81 explicit stationary target windows; 5 >5mm incremental codec drift, max9.77mm c_buzmizrak; physical sole/terrain/locomotion not tested, no asset rewrite. |
 | 134 | V | Zırh iki profil | P10 actual Knight/Witch LOW/MID 4/4, 20 slot binds, 12 native frames synthetic rest/bend/reset, pixels+CPU vertices reset exact, GL0; real clipping/full combat not proven. |
 | 135 | P | Doku atlası | P5 248 gerçek plane+PBR görüş, alpha/mip/wrap/normal fark ölçüldü; atlas migration yok. |
 | 136 | V | FFmpeg ses denetim | 655/655 FFmpeg decode/probe, 3.361,278 saniye; 595 anlamlı LUFS, 134 true peak >0 inceleme adayı. |
@@ -177,7 +177,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 167 | V | CI token izinleri | P7 four unclaimed workflows seven literal matrix shell interpolations env/allowlist; 14 exact positive traces +42 malformed reject, reviews8→1, 0 new blocks. |
 | 168 | P | Fork izolasyonu | P7 matrix values allowlisted before invocation; actual Bash mocks no external tool exec; real fork isolation not exercised. |
 | 169 | V | SBOM | P5 gerçek dependency inventory 876 CycloneDX component, 875 purl, 992 lock integrity; Syft bağımsız 705 component; meshopt sürüm unknown, 20 lisans unknown. |
-| 170 | V | Artefact checksum | P5 a526271 ve P6 35c8a13 APK/AAB 1710 payload exact, v2/2044 signed entry, aynı public signer; yayınlar arası continuity doğrulandı. |
+| 170 | V | Artefact checksum | P10 #110 actual APK 192439275 B/AAB157267624 B SHA256 GitHub digest match; 1710 payload exact, APKv2/AAB2044 signed, certificate continuity. |
 | 171 | P | Demo/beta/yönetici | Local gerçek staged Worker 46 koşul x3, demo/beta access sınırı read-only; canlı authenticated owner testi yok. |
 | 172 | P | Logout cache | Local staged Worker cache/revocation/gizlilik kanıtı; canlı gerçek logout yok. |
 | 173 | P | Canlı paket manifest | Tam lokal demo 1.017, beta 1.740 manifest, tüm kopyalar/split SHA exact; tüm canlı URL varlıkları indirilmedi. |
@@ -198,7 +198,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 188 | P | ADR | Kaynak araç ADR ve bu belge; tüm proje karar arşivi yok. |
 | 189 | V | Link kontrol | P7 immutable 684 tracked Markdown baseline, 440 valid local +5 errors; three scope-claimed files fixed 5 paths, exact commit link regression gate, 588 external/root omitted. |
 | 190 | V | Draw.io | Gerçek ESM grup grafiği 11 Draw.io XML hücresi, 3 grup arası kenar; Mermaid ve Draw.io dosyası. |
-| 191 | P | README canlı adres | P7 docs/README broken image-heading anchors removed; full local inventory done, public release URLs previously exact; all external URLs not fetched. |
+| 191 | V | README canlı adres | P11 exact README 9 external links + loopback, 10 real HEAD checks incl protected version 401 and owner redirect; 6 fixture, static source-only CI; no authenticated access or full third-party content proof. |
 | 192 | P | Belge/araştırma ayırma | Mevcut docs/kategoriler korunuyor, global taşıma yok. |
 | 193 | P | Çelişkili doküman birleştirme | 21 kanonik belgenin exact tekrar/URL/revision çatışması tarandı, 0 aday; semantik arşiv birleştirmesi yok. |
 | 194 | V | Sürüm notu | İki Git SHA arasında otomatize JSON/Markdown sürüm/devir notu, 47 real diff, 6 belge, 0 kırık yerel bağlantı. |
@@ -256,3 +256,6 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 
 ## Onuncu paket kanıtları
 - [Ortak CI sözleşmesi](../../tools/repo_excellence/workflow_integrity_P10_EVIDENCE.md), [ayar açılış ve kayıt güvenliği](../../tools/repo_excellence/source_settings_boot_guard_README.md), [iki sınıf ve 140 zırh kombinasyonu](../../tools/repo_excellence/assets_P10_RIG_CONTRACT_EVIDENCE.md), [reddedilen başlık landmark denemesi](../../tools/repo_excellence/p9_title_landmark_EVIDENCE.md).
+
+## On birinci paket kanıtları
+- [README canlı bağlantı sözleşmesi ve Android doğrulaması](../../tools/repo_excellence/readme_live_P11_EVIDENCE.md), [tekrar/karantina kanıtı](../../tools/repo_excellence/retry_quarantine_README.md), [77 klip ayak hedefi tanısı](../../tools/repo_excellence/assets_P11_MOTION_CONTACT_EVIDENCE.md), [250 prosedürel kat topology](../../tools/repo_excellence/floor_topology_native_README.md), [reddedilen composer prewarm](../../tools/repo_excellence/perf_FIXED_PASS_P10.md).
