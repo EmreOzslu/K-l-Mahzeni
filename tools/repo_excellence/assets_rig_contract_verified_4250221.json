@@ -1,0 +1,2509 @@
+{
+  "schema": 1,
+  "cpu_release": "4250221a370c1715575ff2ec950e1b378b871bcc",
+  "browser_release": "4250221a370c1715575ff2ec950e1b378b871bcc",
+  "index_sha256": "a97845735dcd92ad9883850d2fc740cc85d81e3f4ec0cdc08a0703ba5a3e1192",
+  "source_sha256": {
+    "gear": "e75e0e339e66e0f4f1085424155f55fe28970213560af5286522b3f472b2a7fd",
+    "merge": "a8909a4680eed292c08e3a88889ef012f18e8fa03dfc1465641e716ed9f064e3",
+    "vendor": "8b41499f3932967697b34e89fdb7a077920380946ea2f5d410345ddb62f76550",
+    "decoder": "97c09c7d46d015d5c74a25122a1daddf7f7b57b05f1d153dc67bbdd2dbf09e23"
+  },
+  "numeric": {
+    "files": 21,
+    "passed": 21,
+    "vertices": 326655,
+    "indices": 1054608,
+    "parts": 152,
+    "hierarchyLocalExact": 19,
+    "rows": [
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/sovalye.glb",
+        "role": "base",
+        "sha256": "5e8187d9245a8e00fdda039c76e9847a9a9799b42f734621d941093a9f836502",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 17,
+        "vertices": 54437,
+        "indices": 148701,
+        "badNumeric": 0,
+        "maxWeightError": 1.2665987014770508e-07,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/sovalye_yeni.glb",
+        "role": "686-body",
+        "sha256": "7c6dcd68c99b941753604f58b43bf9d8e2902b27b1817192eca1eb4c690a401b",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 6,
+        "vertices": 38103,
+        "indices": 110709,
+        "badNumeric": 0,
+        "maxWeightError": 2.220446049250313e-16,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/sovalye_zirh.glb",
+        "role": "689-armor",
+        "sha256": "10944ebc2df7cc018221557a42a8cb4cf87ec33ba135764330224850678c9f93",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": false,
+        "localEqual": false,
+        "inverseEqual": true,
+        "parts": 48,
+        "vertices": 71580,
+        "indices": 226062,
+        "badNumeric": 0,
+        "maxWeightError": 2.220446049250313e-16,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/kiyamet.glb",
+        "role": "183-gear",
+        "sha256": "be5391e1bfad1f0ac91d762e0173ad8730a48fdff92d432b4783bd72e01fd7f2",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 3890,
+        "indices": 19236,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/pul.glb",
+        "role": "183-gear",
+        "sha256": "76ba1081052e99c9a6e2671e77e4192403fa2a7300ce57820caf1ff3e83a0230",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 3269,
+        "indices": 13767,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/ejder.glb",
+        "role": "183-gear",
+        "sha256": "3c990270a2d55869dc2cf8303012492c8b30f130d5ec32638103c3ae899875a9",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 4190,
+        "indices": 21021,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/cirakdemiri.glb",
+        "role": "183-gear",
+        "sha256": "255fd580d76e0be8a9c51d996be057c2e36a8789ddcec5deb2488879a6230edb",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1942,
+        "indices": 10626,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/km20_sovalye_yol.glb",
+        "role": "183-gear",
+        "sha256": "1eb01c381e2e25e8375ef9461815e97c9a13a37ea2d3b859bdfd2f88577ecc23",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1076,
+        "indices": 5334,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/km20_sovalye_kor.glb",
+        "role": "183-gear",
+        "sha256": "ad9eaf10cbfd47ef2584ca04065fc27dd06011281b76beae2b66db0bd5d9ea05",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1723,
+        "indices": 8448,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "sovalye",
+        "path": "assets/hero/km20_sovalye_gun.glb",
+        "role": "183-gear",
+        "sha256": "edf5f797c93add9abbdb731c27221ec6c1f82be7e4a6278d6a23f85ff7820b26",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1799,
+        "indices": 8634,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/cadi.glb",
+        "role": "base",
+        "sha256": "4445b2834f9cc2874043beeb808e2eff3cce0d6b975442621ed797d1d3c588ce",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 7,
+        "vertices": 28388,
+        "indices": 96000,
+        "badNumeric": 0,
+        "maxWeightError": 1.2665987014770508e-07,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/cadi_yeni.glb",
+        "role": "686-body",
+        "sha256": "938203943ee50fe2878bbc8b8530a3c92d90a54ad7dda7b1fe8fd7cee498bff4",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 7,
+        "vertices": 40060,
+        "indices": 111618,
+        "badNumeric": 0,
+        "maxWeightError": 2.220446049250313e-16,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/cadi_zirh.glb",
+        "role": "689-armor",
+        "sha256": "8ae26b2592dfcf1f9f48d13389ce79bd557025a504734d339855927a0e966d83",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": false,
+        "localEqual": false,
+        "inverseEqual": true,
+        "parts": 38,
+        "vertices": 64357,
+        "indices": 212604,
+        "badNumeric": 0,
+        "maxWeightError": 2.220446049250313e-16,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/kultaci.glb",
+        "role": "183-gear",
+        "sha256": "79e16ffd149f511835ce55c01856fd8bb7c7f1d830b73dde984f275021287285",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 1,
+        "vertices": 792,
+        "indices": 4572,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/yildizyarigi.glb",
+        "role": "183-gear",
+        "sha256": "06860ca8e9b54d65ebb5bb1a7f14e871943fea6f90cac9889bd9334cd601d69b",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1681,
+        "indices": 8292,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/bulutcozgusu.glb",
+        "role": "183-gear",
+        "sha256": "f51aadb433a797c11db44a480bb401dd54a3aa3d8dc2bdd387ace6773eb5eed5",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1490,
+        "indices": 7866,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/km20_cadi_ruzgar.glb",
+        "role": "183-gear",
+        "sha256": "be6abb421ba9a8f5d1c9259ca064493277bb9ea239d0b201be3c9c4cd6db9c09",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1262,
+        "indices": 6654,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/km20_cadi_tufan.glb",
+        "role": "183-gear",
+        "sha256": "fa337de688a651a47b30b3bf26f00e234eb49bed7fe8030ac7398194fc2a79d3",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 2004,
+        "indices": 10080,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/km20_cadi_sarmal.glb",
+        "role": "183-gear",
+        "sha256": "604d61799e4ec857a0a806e6e1801fce9fdcd0f149cc01d80154a8ee61f212b6",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1514,
+        "indices": 8106,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/km20_cadi_gece.glb",
+        "role": "183-gear",
+        "sha256": "ab39c64c4e654ed9c60eb3d61ca0249e506e15f0c99a4fd5f08a94928ccdfb34",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1452,
+        "indices": 7656,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      },
+      {
+        "cls": "cadi",
+        "path": "assets/hero/km20_cadi_simsek.glb",
+        "role": "183-gear",
+        "sha256": "daa6cf8d9710767f56991f3cce90d381a5d6e503f89483527624a1ee098ea3c0",
+        "boneCount": 53,
+        "nameEqual": true,
+        "hierarchyEqual": true,
+        "localEqual": true,
+        "inverseEqual": true,
+        "parts": 2,
+        "vertices": 1646,
+        "indices": 8622,
+        "badNumeric": 0,
+        "maxWeightError": 0,
+        "numeric_pass": true
+      }
+    ]
+  },
+  "merge": {
+    "sovalye": {
+      "cases": 70,
+      "passed": 70,
+      "vertices": 332048,
+      "indices": 1022292,
+      "failures": []
+    },
+    "cadi": {
+      "cases": 70,
+      "passed": 70,
+      "vertices": 255496,
+      "indices": 835572,
+      "failures": []
+    }
+  },
+  "runtime": {
+    "sovalye/low": {
+      "status": "measured",
+      "pass": true,
+      "reasons": [],
+      "starter": {
+        "starter": true,
+        "starterSkirt": true,
+        "base": true,
+        "oldBase": false,
+        "oldArmor": false,
+        "oldHelm": false,
+        "slots": {
+          "armor": {
+            "active": false,
+            "flag": false
+          },
+          "helm": {
+            "active": false,
+            "flag": false
+          },
+          "gloves": {
+            "active": false,
+            "flag": false
+          },
+          "boots": {
+            "active": false,
+            "flag": false
+          },
+          "belt": {
+            "active": false,
+            "flag": false
+          }
+        },
+        "low": true,
+        "quality": "low",
+        "bones": 53,
+        "bodyReference": true,
+        "oldReference": true,
+        "bodyError": false,
+        "armorError": false
+      },
+      "equipped": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": true,
+          "quality": "low",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 9602,
+            "indices": 29634,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1208,
+            "indices": 4032,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1960,
+            "indices": 6240,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 4564,
+            "indices": 13440,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1610,
+            "indices": 4362,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "poses": [
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 18944,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.35708201498915376,
+                0.6618705839284679,
+                -0.2854823727555587
+              ],
+              [
+                0.35708200064764906,
+                1.625283759219849,
+                0.2840216599740692
+              ]
+            ],
+            [
+              [
+                -0.10558720678091814,
+                1.6426993609953795,
+                -0.08558669012665888
+              ],
+              [
+                0.10590697824954659,
+                1.8808667921886857,
+                0.18712854420573258
+              ]
+            ],
+            [
+              [
+                -0.3189206970752782,
+                0.8619929872773953,
+                -0.07172491444997836
+              ],
+              [
+                0.3189206793152515,
+                1.2485821583831302,
+                0.13487345889486366
+              ]
+            ],
+            [
+              [
+                -0.2191405015666981,
+                0.028269893669669015,
+                -0.07418561004328182
+              ],
+              [
+                0.21914047017548768,
+                0.6935428017563581,
+                0.2472174654936248
+              ]
+            ],
+            [
+              [
+                -0.2292638719081901,
+                1.0335729238752396,
+                -0.15577028977520843
+              ],
+              [
+                0.2335105985403055,
+                1.1163995382630936,
+                0.21947636948041196
+              ]
+            ]
+          ],
+          "draws": 10,
+          "triangles": 51941,
+          "visible": 12118,
+          "hash": "c583c709",
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "maxMove": 0.2150944644141583,
+          "pixelDiff": 33437,
+          "pixelMax": 249,
+          "vertices": 18944,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.37584949763319647,
+                0.6684171898991346,
+                -0.28554755083227046
+              ],
+              [
+                0.3682163193989224,
+                1.6479137154412244,
+                0.288089201909207
+              ]
+            ],
+            [
+              [
+                -0.17050714096934055,
+                1.6336065928757988,
+                -0.08467507676847626
+              ],
+              [
+                0.043835314957749595,
+                1.8739550192468557,
+                0.1886311027826627
+              ]
+            ],
+            [
+              [
+                -0.2939576148041866,
+                0.8226947356387287,
+                -0.08338151847372471
+              ],
+              [
+                0.5192604977950751,
+                1.30481449552489,
+                0.12172478093894351
+              ]
+            ],
+            [
+              [
+                -0.2593937811016499,
+                0.02962090013419397,
+                -0.07382372728996298
+              ],
+              [
+                0.15979512852556568,
+                0.7060956634125867,
+                0.3150526880788997
+              ]
+            ],
+            [
+              [
+                -0.2292638719081901,
+                1.0335729238752396,
+                -0.15577028977520843
+              ],
+              [
+                0.2335105985403055,
+                1.1163995382630936,
+                0.21947636948041196
+              ]
+            ]
+          ],
+          "draws": 10,
+          "triangles": 51941,
+          "visible": 12409,
+          "hash": "129d4e5a",
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 18944,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.35708201498915376,
+                0.6618705839284679,
+                -0.2854823727555587
+              ],
+              [
+                0.35708200064764906,
+                1.625283759219849,
+                0.2840216599740692
+              ]
+            ],
+            [
+              [
+                -0.10558720678091814,
+                1.6426993609953795,
+                -0.08558669012665888
+              ],
+              [
+                0.10590697824954659,
+                1.8808667921886857,
+                0.18712854420573258
+              ]
+            ],
+            [
+              [
+                -0.3189206970752782,
+                0.8619929872773953,
+                -0.07172491444997836
+              ],
+              [
+                0.3189206793152515,
+                1.2485821583831302,
+                0.13487345889486366
+              ]
+            ],
+            [
+              [
+                -0.2191405015666981,
+                0.028269893669669015,
+                -0.07418561004328182
+              ],
+              [
+                0.21914047017548768,
+                0.6935428017563581,
+                0.2472174654936248
+              ]
+            ],
+            [
+              [
+                -0.2292638719081901,
+                1.0335729238752396,
+                -0.15577028977520843
+              ],
+              [
+                0.2335105985403055,
+                1.1163995382630936,
+                0.21947636948041196
+              ]
+            ]
+          ],
+          "draws": 10,
+          "triangles": 51941,
+          "visible": 12118,
+          "hash": "c583c709",
+          "gl": 0
+        }
+      ],
+      "repeated": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": true,
+          "quality": "low",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 9602,
+            "indices": 29634,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1208,
+            "indices": 4032,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1960,
+            "indices": 6240,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 4564,
+            "indices": 13440,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1610,
+            "indices": 4362,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "restored": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": false,
+              "flag": false
+            },
+            "helm": {
+              "active": false,
+              "flag": false
+            },
+            "gloves": {
+              "active": false,
+              "flag": false
+            },
+            "boots": {
+              "active": false,
+              "flag": false
+            },
+            "belt": {
+              "active": false,
+              "flag": false
+            }
+          },
+          "low": true,
+          "quality": "low",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "dispose": 0,
+        "geometryRetained": true
+      },
+      "errors": []
+    },
+    "sovalye/mid": {
+      "status": "measured",
+      "pass": true,
+      "reasons": [],
+      "starter": {
+        "starter": true,
+        "starterSkirt": true,
+        "base": true,
+        "oldBase": false,
+        "oldArmor": false,
+        "oldHelm": false,
+        "slots": {
+          "armor": {
+            "active": false,
+            "flag": false
+          },
+          "helm": {
+            "active": false,
+            "flag": false
+          },
+          "gloves": {
+            "active": false,
+            "flag": false
+          },
+          "boots": {
+            "active": false,
+            "flag": false
+          },
+          "belt": {
+            "active": false,
+            "flag": false
+          }
+        },
+        "low": false,
+        "quality": "mid",
+        "bones": 53,
+        "bodyReference": true,
+        "oldReference": true,
+        "bodyError": false,
+        "armorError": false
+      },
+      "equipped": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": false,
+          "quality": "mid",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 9602,
+            "indices": 29634,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1208,
+            "indices": 4032,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1960,
+            "indices": 6240,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 4564,
+            "indices": 13440,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1610,
+            "indices": 4362,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "poses": [
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 18944,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.35708201498915365,
+                0.6604614381638629,
+                -0.2807240535727608
+              ],
+              [
+                0.3570820006476491,
+                1.6257081538452243,
+                0.2840216599740693
+              ]
+            ],
+            [
+              [
+                -0.10558720678091806,
+                1.6444123983072654,
+                -0.09588649231893823
+              ],
+              [
+                0.10590697824954669,
+                1.881920360100586,
+                0.17715887916712605
+              ]
+            ],
+            [
+              [
+                -0.31892069707527837,
+                0.8654284133978082,
+                -0.06524053033840015
+              ],
+              [
+                0.3189206793152518,
+                1.2488781072525412,
+                0.14938804877597878
+              ]
+            ],
+            [
+              [
+                -0.23853570604701077,
+                0.030706455208839706,
+                -0.07418561004328175
+              ],
+              [
+                0.23853567257148142,
+                0.6944084834402341,
+                0.24721746549362486
+              ]
+            ],
+            [
+              [
+                -0.2292638719081901,
+                1.0335729238752396,
+                -0.15577028977520843
+              ],
+              [
+                0.2335105985403055,
+                1.1163995382630936,
+                0.21947636948041196
+              ]
+            ]
+          ],
+          "draws": 10,
+          "triangles": 51941,
+          "visible": 12173,
+          "hash": "7873dc0c",
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "maxMove": 0.21509446441415814,
+          "pixelDiff": 35498,
+          "pixelMax": 248,
+          "vertices": 18944,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.37584949763319625,
+                0.6667523468044054,
+                -0.2808038254990663
+              ],
+              [
+                0.36821631939892246,
+                1.6482308755717863,
+                0.28808920190920706
+              ]
+            ],
+            [
+              [
+                -0.170271301478674,
+                1.6353830381220362,
+                -0.09476644387081079
+              ],
+              [
+                0.044037599281951265,
+                1.8750762530240144,
+                0.17898583581319283
+              ]
+            ],
+            [
+              [
+                -0.29395761480418675,
+                0.8252266843654191,
+                -0.07832390924729138
+              ],
+              [
+                0.519260497795075,
+                1.3048242501510308,
+                0.12954577574090165
+              ]
+            ],
+            [
+              [
+                -0.2883125748311473,
+                0.02814274723105088,
+                -0.07382372728996289
+              ],
+              [
+                0.17039368706669256,
+                0.7049457069559133,
+                0.31505268807889963
+              ]
+            ],
+            [
+              [
+                -0.2292638719081901,
+                1.0335729238752396,
+                -0.15577028977520843
+              ],
+              [
+                0.2335105985403055,
+                1.1163995382630936,
+                0.21947636948041196
+              ]
+            ]
+          ],
+          "draws": 10,
+          "triangles": 51941,
+          "visible": 12640,
+          "hash": "62a53b4c",
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 18944,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.35708201498915365,
+                0.6604614381638629,
+                -0.2807240535727608
+              ],
+              [
+                0.3570820006476491,
+                1.6257081538452243,
+                0.2840216599740693
+              ]
+            ],
+            [
+              [
+                -0.10558720678091806,
+                1.6444123983072654,
+                -0.09588649231893823
+              ],
+              [
+                0.10590697824954669,
+                1.881920360100586,
+                0.17715887916712605
+              ]
+            ],
+            [
+              [
+                -0.31892069707527837,
+                0.8654284133978082,
+                -0.06524053033840015
+              ],
+              [
+                0.3189206793152518,
+                1.2488781072525412,
+                0.14938804877597878
+              ]
+            ],
+            [
+              [
+                -0.23853570604701077,
+                0.030706455208839706,
+                -0.07418561004328175
+              ],
+              [
+                0.23853567257148142,
+                0.6944084834402341,
+                0.24721746549362486
+              ]
+            ],
+            [
+              [
+                -0.2292638719081901,
+                1.0335729238752396,
+                -0.15577028977520843
+              ],
+              [
+                0.2335105985403055,
+                1.1163995382630936,
+                0.21947636948041196
+              ]
+            ]
+          ],
+          "draws": 10,
+          "triangles": 51941,
+          "visible": 12173,
+          "hash": "7873dc0c",
+          "gl": 0
+        }
+      ],
+      "repeated": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": false,
+          "quality": "mid",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 9602,
+            "indices": 29634,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1208,
+            "indices": 4032,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1960,
+            "indices": 6240,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 4564,
+            "indices": 13440,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1610,
+            "indices": 4362,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "restored": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": false,
+              "flag": false
+            },
+            "helm": {
+              "active": false,
+              "flag": false
+            },
+            "gloves": {
+              "active": false,
+              "flag": false
+            },
+            "boots": {
+              "active": false,
+              "flag": false
+            },
+            "belt": {
+              "active": false,
+              "flag": false
+            }
+          },
+          "low": false,
+          "quality": "mid",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "dispose": 0,
+        "geometryRetained": true
+      },
+      "errors": []
+    },
+    "cadi/low": {
+      "status": "measured",
+      "pass": true,
+      "reasons": [],
+      "starter": {
+        "starter": true,
+        "starterSkirt": true,
+        "base": true,
+        "oldBase": false,
+        "oldArmor": false,
+        "oldHelm": false,
+        "slots": {
+          "armor": {
+            "active": false,
+            "flag": false
+          },
+          "helm": {
+            "active": false,
+            "flag": false
+          },
+          "gloves": {
+            "active": false,
+            "flag": false
+          },
+          "boots": {
+            "active": false,
+            "flag": false
+          },
+          "belt": {
+            "active": false,
+            "flag": false
+          }
+        },
+        "low": true,
+        "quality": "low",
+        "bones": 53,
+        "bodyReference": true,
+        "oldReference": true,
+        "bodyError": false,
+        "armorError": false
+      },
+      "equipped": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": true,
+          "quality": "low",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 7059,
+            "indices": 22698,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1833,
+            "indices": 5904,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1600,
+            "indices": 4776,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1454,
+            "indices": 5100,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1003,
+            "indices": 3492,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "poses": [
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 12949,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.32545755851078173,
+                0.859030442102322,
+                -0.1363119266823053
+              ],
+              [
+                0.32545746637162604,
+                1.5077298721911334,
+                0.22981813928241468
+              ]
+            ],
+            [
+              [
+                -0.12562723457813232,
+                1.6447730463263237,
+                -0.08451627497177924
+              ],
+              [
+                0.1256272345781329,
+                1.7306297294282922,
+                0.17116858153850883
+              ]
+            ],
+            [
+              [
+                -0.23165756254333406,
+                0.8451807116262122,
+                -0.050762731006980234
+              ],
+              [
+                0.23165747768938,
+                1.0900131484188105,
+                0.08799013274667945
+              ]
+            ],
+            [
+              [
+                -0.17991620639770162,
+                0.10737106044900356,
+                0.0009535063482945665
+              ],
+              [
+                0.17991621511849584,
+                0.5874498280276601,
+                0.0956270139888484
+              ]
+            ],
+            [
+              [
+                -0.22891680896282196,
+                0.9567999761598227,
+                -0.12723995024933255
+              ],
+              [
+                0.19734948873519897,
+                1.0371999995561487,
+                0.21089466118720934
+              ]
+            ]
+          ],
+          "draws": 12,
+          "triangles": 51196,
+          "visible": 10733,
+          "hash": "f2365006",
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "maxMove": 0.18449340729605568,
+          "pixelDiff": 29804,
+          "pixelMax": 248,
+          "vertices": 12949,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.34195585305466586,
+                0.8562481085690902,
+                -0.13636707597590075
+              ],
+              [
+                0.31479252832075644,
+                1.5332490424222383,
+                0.2298151682771256
+              ]
+            ],
+            [
+              [
+                -0.2067021000155249,
+                1.6261222248832339,
+                -0.08454935676389636
+              ],
+              [
+                0.04173105228836358,
+                1.7416245663795893,
+                0.17114944367957324
+              ]
+            ],
+            [
+              [
+                -0.20506141269922493,
+                0.8196086154790776,
+                -0.05541558794959422
+              ],
+              [
+                0.40145896084972366,
+                1.1660522784654512,
+                0.08639475845140492
+              ]
+            ],
+            [
+              [
+                -0.20436495483273748,
+                0.11076611362089744,
+                0.0005359493127738047
+              ],
+              [
+                0.1076242094440927,
+                0.5913379864174245,
+                0.15208705852818094
+              ]
+            ],
+            [
+              [
+                -0.22891680896282196,
+                0.9567999761598227,
+                -0.12723995024933255
+              ],
+              [
+                0.19734948873519897,
+                1.0371999995561487,
+                0.21089466118720934
+              ]
+            ]
+          ],
+          "draws": 12,
+          "triangles": 51196,
+          "visible": 10950,
+          "hash": "735ebe68",
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 12949,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.32545755851078173,
+                0.859030442102322,
+                -0.1363119266823053
+              ],
+              [
+                0.32545746637162604,
+                1.5077298721911334,
+                0.22981813928241468
+              ]
+            ],
+            [
+              [
+                -0.12562723457813232,
+                1.6447730463263237,
+                -0.08451627497177924
+              ],
+              [
+                0.1256272345781329,
+                1.7306297294282922,
+                0.17116858153850883
+              ]
+            ],
+            [
+              [
+                -0.23165756254333406,
+                0.8451807116262122,
+                -0.050762731006980234
+              ],
+              [
+                0.23165747768938,
+                1.0900131484188105,
+                0.08799013274667945
+              ]
+            ],
+            [
+              [
+                -0.17991620639770162,
+                0.10737106044900356,
+                0.0009535063482945665
+              ],
+              [
+                0.17991621511849584,
+                0.5874498280276601,
+                0.0956270139888484
+              ]
+            ],
+            [
+              [
+                -0.22891680896282196,
+                0.9567999761598227,
+                -0.12723995024933255
+              ],
+              [
+                0.19734948873519897,
+                1.0371999995561487,
+                0.21089466118720934
+              ]
+            ]
+          ],
+          "draws": 12,
+          "triangles": 51196,
+          "visible": 10733,
+          "hash": "f2365006",
+          "gl": 0
+        }
+      ],
+      "repeated": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": true,
+          "quality": "low",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 7059,
+            "indices": 22698,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1833,
+            "indices": 5904,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1600,
+            "indices": 4776,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1454,
+            "indices": 5100,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1003,
+            "indices": 3492,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "restored": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": false,
+              "flag": false
+            },
+            "helm": {
+              "active": false,
+              "flag": false
+            },
+            "gloves": {
+              "active": false,
+              "flag": false
+            },
+            "boots": {
+              "active": false,
+              "flag": false
+            },
+            "belt": {
+              "active": false,
+              "flag": false
+            }
+          },
+          "low": true,
+          "quality": "low",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "dispose": 0,
+        "geometryRetained": true
+      },
+      "errors": []
+    },
+    "cadi/mid": {
+      "status": "measured",
+      "pass": true,
+      "reasons": [],
+      "starter": {
+        "starter": true,
+        "starterSkirt": true,
+        "base": true,
+        "oldBase": false,
+        "oldArmor": false,
+        "oldHelm": false,
+        "slots": {
+          "armor": {
+            "active": false,
+            "flag": false
+          },
+          "helm": {
+            "active": false,
+            "flag": false
+          },
+          "gloves": {
+            "active": false,
+            "flag": false
+          },
+          "boots": {
+            "active": false,
+            "flag": false
+          },
+          "belt": {
+            "active": false,
+            "flag": false
+          }
+        },
+        "low": false,
+        "quality": "mid",
+        "bones": 53,
+        "bodyReference": true,
+        "oldReference": true,
+        "bodyError": false,
+        "armorError": false
+      },
+      "equipped": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": false,
+          "quality": "mid",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 7059,
+            "indices": 22698,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1833,
+            "indices": 5904,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1600,
+            "indices": 4776,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1454,
+            "indices": 5100,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1003,
+            "indices": 3492,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "poses": [
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 12949,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.3111605110423148,
+                0.859030442102322,
+                -0.13563459110618323
+              ],
+              [
+                0.339461291383792,
+                1.5122541803866079,
+                0.23081558503825597
+              ]
+            ],
+            [
+              [
+                -0.11249405002195964,
+                1.6407420335130598,
+                -0.08637986845354739
+              ],
+              [
+                0.13828250554146249,
+                1.7342975920597303,
+                0.1695885910870266
+              ]
+            ],
+            [
+              [
+                -0.22465440964512942,
+                0.8390026258501361,
+                -0.04832377422527668
+              ],
+              [
+                0.23942875934954147,
+                1.0962922170844993,
+                0.09085708316861854
+              ]
+            ],
+            [
+              [
+                -0.17991620639770162,
+                0.10737106044900356,
+                0.0009535063482945665
+              ],
+              [
+                0.17991621511849584,
+                0.5874498280276601,
+                0.0956270139888484
+              ]
+            ],
+            [
+              [
+                -0.22891680896282196,
+                0.9567999761598227,
+                -0.12723995024933255
+              ],
+              [
+                0.19734948873519897,
+                1.0371999995561487,
+                0.21089466118720934
+              ]
+            ]
+          ],
+          "draws": 12,
+          "triangles": 51196,
+          "visible": 10750,
+          "hash": "c0c37be8",
+          "gl": 0
+        },
+        {
+          "pose": 1,
+          "maxMove": 0.1870186994982175,
+          "pixelDiff": 30336,
+          "pixelMax": 239,
+          "vertices": 12949,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.3291550724555131,
+                0.8562481085690902,
+                -0.13550514885641501
+              ],
+              [
+                0.33075086338129883,
+                1.5295078303703704,
+                0.23083477224947008
+              ]
+            ],
+            [
+              [
+                -0.1930000349901753,
+                1.62350586785177,
+                -0.08626004114538194
+              ],
+              [
+                0.05365265890200259,
+                1.7455938774907054,
+                0.16971468467846432
+              ]
+            ],
+            [
+              [
+                -0.19859178986909473,
+                0.8224919908345254,
+                -0.05117837743351385
+              ],
+              [
+                0.4047995096407285,
+                1.1562319862423838,
+                0.08828927174003666
+              ]
+            ],
+            [
+              [
+                -0.20436495483273748,
+                0.11076611362089744,
+                0.0005359493127738047
+              ],
+              [
+                0.1076242094440927,
+                0.5913379864174245,
+                0.15208705852818094
+              ]
+            ],
+            [
+              [
+                -0.22891680896282196,
+                0.9567999761598227,
+                -0.12723995024933255
+              ],
+              [
+                0.19734948873519897,
+                1.0371999995561487,
+                0.21089466118720934
+              ]
+            ]
+          ],
+          "draws": 12,
+          "triangles": 51196,
+          "visible": 10942,
+          "hash": "a2eaace2",
+          "gl": 0
+        },
+        {
+          "pose": 0,
+          "maxMove": 0,
+          "pixelDiff": 0,
+          "pixelMax": 0,
+          "vertices": 12949,
+          "bad": 0,
+          "bounds": [
+            [
+              [
+                -0.3111605110423148,
+                0.859030442102322,
+                -0.13563459110618323
+              ],
+              [
+                0.339461291383792,
+                1.5122541803866079,
+                0.23081558503825597
+              ]
+            ],
+            [
+              [
+                -0.11249405002195964,
+                1.6407420335130598,
+                -0.08637986845354739
+              ],
+              [
+                0.13828250554146249,
+                1.7342975920597303,
+                0.1695885910870266
+              ]
+            ],
+            [
+              [
+                -0.22465440964512942,
+                0.8390026258501361,
+                -0.04832377422527668
+              ],
+              [
+                0.23942875934954147,
+                1.0962922170844993,
+                0.09085708316861854
+              ]
+            ],
+            [
+              [
+                -0.17991620639770162,
+                0.10737106044900356,
+                0.0009535063482945665
+              ],
+              [
+                0.17991621511849584,
+                0.5874498280276601,
+                0.0956270139888484
+              ]
+            ],
+            [
+              [
+                -0.22891680896282196,
+                0.9567999761598227,
+                -0.12723995024933255
+              ],
+              [
+                0.19734948873519897,
+                1.0371999995561487,
+                0.21089466118720934
+              ]
+            ]
+          ],
+          "draws": 12,
+          "triangles": 51196,
+          "visible": 10750,
+          "hash": "c0c37be8",
+          "gl": 0
+        }
+      ],
+      "repeated": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": true,
+              "flag": true
+            },
+            "helm": {
+              "active": true,
+              "flag": true
+            },
+            "gloves": {
+              "active": true,
+              "flag": true
+            },
+            "boots": {
+              "active": true,
+              "flag": true
+            },
+            "belt": {
+              "active": true,
+              "flag": true
+            }
+          },
+          "low": false,
+          "quality": "mid",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "eqUntouched": true,
+        "slots": {
+          "armor": {
+            "sameSkeletonBindParent": true,
+            "vertices": 7059,
+            "indices": 22698,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 2.220446049250313e-16,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "helm": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1833,
+            "indices": 5904,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "gloves": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1600,
+            "indices": 4776,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "boots": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1454,
+            "indices": 5100,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          },
+          "belt": {
+            "sameSkeletonBindParent": true,
+            "vertices": 1003,
+            "indices": 3492,
+            "indexInBounds": true,
+            "bad": 0,
+            "maxError": 0,
+            "active": true,
+            "oldActive": false,
+            "sameMesh": true,
+            "sameGeometry": true,
+            "sameMaterial": true
+          }
+        },
+        "dispose": 0
+      },
+      "restored": {
+        "state": {
+          "starter": true,
+          "starterSkirt": true,
+          "base": true,
+          "oldBase": false,
+          "oldArmor": false,
+          "oldHelm": false,
+          "slots": {
+            "armor": {
+              "active": false,
+              "flag": false
+            },
+            "helm": {
+              "active": false,
+              "flag": false
+            },
+            "gloves": {
+              "active": false,
+              "flag": false
+            },
+            "boots": {
+              "active": false,
+              "flag": false
+            },
+            "belt": {
+              "active": false,
+              "flag": false
+            }
+          },
+          "low": false,
+          "quality": "mid",
+          "bones": 53,
+          "bodyReference": true,
+          "oldReference": true,
+          "bodyError": false,
+          "armorError": false
+        },
+        "dispose": 0,
+        "geometryRetained": true
+      },
+      "errors": []
+    }
+  },
+  "runtime_profiles_passed": 4,
+  "runtime_profiles_expected": 4,
+  "adoptions": 0,
+  "scope": "synthetic game rig pose/visibility/ownership; no physical-device or geometric intersection/clipping proof"
+}

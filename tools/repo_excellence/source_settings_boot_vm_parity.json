@@ -1,0 +1,17 @@
+{
+  "base": "58859015c93ffd61ad768378b66eda22bb7e507ec89c6db77246debb7bc64390",
+  "candidate": "42776f3b17123b51bb5d4de82ba2f0fc70e90cb4eb0a1d4a2bf987be1733b815",
+  "normal_descriptor_storage_trace_parity": 32,
+  "base_report": {
+    "native_cases": 7,
+    "legacy_fields": 21,
+    "legacy_storage_keys": 4,
+    "advisories": 3
+  },
+  "candidate_report": {
+    "native_cases": 7,
+    "legacy_fields": 21,
+    "legacy_storage_keys": 4,
+    "advisories": 1
+  }
+}

@@ -4,7 +4,7 @@ Bu bir **kanıt tablosu**, 200 yeni uygulanmış özellik iddiası değildir. P1
 
 Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = mevcut sistem yeniden doğrulandı veya mevcut kuralı inceledik; **P** = kısmi, pilot veya denetim; **B** = bekliyor/haricî koşul. Araştırma ve öneri tamamlanmış uygulama sayılmaz.
 
-94 doğrulanmış yeni uygulama/denetim; 21 mevcut; 76 kısmi; 9 bekliyor.
+97 doğrulanmış yeni uygulama/denetim; 21 mevcut; 73 kısmi; 9 bekliyor.
 
 | No | Durum | İş | Kanıt / açık kapsam |
 |---:|:---:|---|---|
@@ -64,7 +64,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 54 | V | Global yazım denetimi | AST envanteri, yeni risk baseline gate mevcut. |
 | 55 | P | Saf combat/ekonomi/kayıt refactor | Saf hasar/cost staging adayı: 20.170 damage +20.170 rounding +32.138 cost karşılaştırması 0 fark; runtime/side-effect entegrasyonu yapılmadı. |
 | 56 | P | Yaşam döngüsü sözleşmesi | P5 566 ilgili modül, listener/timer lifecycle AST ve 8 actual device-report VM testi; tüm runtime leak profili değil. |
-| 57 | P | Ayar anahtarları tek şema | 292 statik SET anahtarı, 7 ilk varsayılan, dinamik kullanım ayrı; runtime tip şeması değil. |
+| 57 | P | Ayar anahtarları tek şema | P10 7 native settings cases, 21 legacy fields+4 storage keys, 32 VM normal A/B and 24 real Chromium stages exact; non-record/root prototype protection source [PR #110](https://github.com/EmreOzslu/K-l-Mahzeni/pull/110) merged, exact 65/65 critical host. Broad per-key type schema remains partial. |
 | 58 | P | Deneysel ölü kod | 167 dinamik kullanım belirsiz aday; tüm runtime kullanılmama kanıtı yok. |
 | 59 | P | Sabit birimleri | 20 kaynak doğrulanmış birim sınırı, 2.022 çağrı/alan ve 1.385 sayısal aday; 3 büyüklük elle kontrol, runtime sabitleri normalize edilmedi. |
 | 60 | P | Küçük modülerleştirme | Saf damage/cost staging parity kanıtı 72.478 karşılaştırma; oyun modüllerine import edilmedi. |
@@ -77,7 +77,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 67 | P | Pre-commit | Yapılandırma doğrulandı; başka çalışma ortamına kurulmadı. |
 | 68 | V | Actionlint | 15 mevcut workflow + yeni kalite workflow actionlint temiz. |
 | 69 | B | act | Kuru prova config önerildi, Docker runner çalıştırılmadı. |
-| 70 | P | Ortak CI şablonu | Sabit read-only reusable örnek, actionlint ve 16 mevcut workflow sözleşmesi; aktif workflow migration yok. |
+| 70 | V | Ortak CI şablonu | P10 workflow_call + manual local caller, 4 existing check commands real local 20/20 tests, 9 contract fixtures, 18 workflows 0 new block; no automatic duplicate jobs. Remote manual run pending. |
 | 71 | P | Etki tabanlı test | dene.py mevcut, impact.py reverse AST grafiği ve test registry; 19 → 204 combat test adayı, 3 fixture. |
 | 72 | V | Seçim/tam test kıyası | 17 quick ile 25 kayıtlı non-browser suite aynı SHA/seed karşılaştırması; eski D1 fixture açığı bulunup giderildi; bütün 734 test dosyası değil. |
 | 73 | P | Zorunlu CI agregasyon | P7 quality CI exact base/head kaynak ve belge-path gate, 4 ayrı workflow shell guard; GitHub ruleset zorunluluğu ayrı. |
@@ -104,7 +104,7 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 94 | P | Listener yaşam döngüsü | P5 native CDP 128 audio context/2688 wake, eski 127 listener 0, 32 lifecycle çiftinde tek save, 8 window+visibility kayıt sabit; bütün oyun heap değil. |
 | 95 | V | Input lifecycle | 5/5 gerçek üretim controller helper ile; cihaz hareketi ayrı. |
 | 96 | E | Eski anonim kayıtlar | 5 tarihsel legacy gameplay fixture +5 bozuk/eksik/yazma hatası testleri gerçek mevcut kayıt kodunda geçti; gerçek oyuncu yok. |
-| 97 | P | axe-core | P8 4 actual desktop/touch axe title/class checks: zoom/landmark/serious ARIA. PR #107 legacy overlay aria-label 1→0 both profiles, 16 UI A/B states exact. 82 contrast incomplete, settings/inventory not checked. |
+| 97 | P | axe-core | P8 #107 legacy overlay aria-label serious 1→0. P9 title landmark candidate 5→2 but repeated real keyboard cBack regression in two snapshots, rejected; contrast incomplete, settings/inventory not checked. |
 | 98 | P | Eş kamera screenshot | Mevcut görsel/test altyapısı, bu pakette bütün paneller değil. |
 | 99 | V | Tekrar kanıt raporu | Test ID, seed, bounded redacted hata, süre. |
 | 100 | V | Küçültülmüş hata tekrarı | MQTT kontrollü hata 40→5 bayt, 12 oracle, 1-minimal replay; doğal oyun çöküşü minimizerı değil. |
@@ -139,9 +139,9 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 | 129 | V | KTX profil | P5 6 gerçek doku 27 KTX2 aday, official 27/27; kalite/size testinde ETC1S+54.5%, UASTC+551%, lossy, üretime alınmadı. |
 | 130 | V | r147 KTX fallback | P5 original vendor r147, dış staged official loader, 66 native/forced RGBA yükleme; optional WebP fallback/required reject 3 profil; WebGL1 NPOT 2 GL hata, aday reddi. |
 | 131 | V | Blender headless | Blender 4.3.2 gerçek Kıyamet iki bağımsız export aynı SHA/276096B, 2 Khronos temiz; kaynak eşitliği değil. |
-| 132 | P | Rig ağırlık/bağlantı | 38 rigli/3 statik modelde 164/164 metadata parity pose/bone/draw/tri eşit; oyun içi zırh/silah/IK bağlama testi değil. |
+| 132 | V | Rig ağırlık/bağlantı | P10 21 GLB /326655 verts/1054608 indices, 53 bone names+inverse exact; 140 actual 689 merge configs exact; flattened armor export skeletons unused, actual 20 live bindings same body skeleton. Weapon IK/full combat separate. |
 | 133 | P | Mocap kayma | Klip örnekleri denetlendi; ayak kayması fiziksel test değil. |
-| 134 | P | Zırh iki profil | GLB tarandı, oynanış poz taşma testi yok. |
+| 134 | V | Zırh iki profil | P10 actual Knight/Witch LOW/MID 4/4, 20 slot binds, 12 native frames synthetic rest/bend/reset, pixels+CPU vertices reset exact, GL0; real clipping/full combat not proven. |
 | 135 | P | Doku atlası | P5 248 gerçek plane+PBR görüş, alpha/mip/wrap/normal fark ölçüldü; atlas migration yok. |
 | 136 | V | FFmpeg ses denetim | 655/655 FFmpeg decode/probe, 3.361,278 saniye; 595 anlamlı LUFS, 134 true peak >0 inceleme adayı. |
 | 137 | P | Asset öncelik | Manifest hazır, runtime loading sırası değişmedi. |
@@ -253,3 +253,6 @@ Durum: **V** = yeni uygulama/denetim doğrulandı (belirtilen kapsam); **E** = m
 
 ## Dokuzuncu paket kanıtları
 - [Kritik olay sözleşmeleri](../../tools/repo_excellence/source_event_gate_README.md), [yerel CodeQL](../../tools/repo_excellence/codeql_local_P9_EVIDENCE.md), [Kıyamet meshopt aday doğrulaması](../../tools/repo_excellence/assets_P9_KIYAMET_MESHOPT_EVIDENCE.md), [gerçek geç shader programı profili](../../tools/repo_excellence/perf_LATE_PROGRAM_P9.md).
+
+## Onuncu paket kanıtları
+- [Ortak CI sözleşmesi](../../tools/repo_excellence/workflow_integrity_P10_EVIDENCE.md), [ayar açılış ve kayıt güvenliği](../../tools/repo_excellence/source_settings_boot_guard_README.md), [iki sınıf ve 140 zırh kombinasyonu](../../tools/repo_excellence/assets_P10_RIG_CONTRACT_EVIDENCE.md), [reddedilen başlık landmark denemesi](../../tools/repo_excellence/p9_title_landmark_EVIDENCE.md).
