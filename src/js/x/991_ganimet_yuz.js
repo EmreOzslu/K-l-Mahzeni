@@ -59,8 +59,9 @@ const GANIMET991=(()=>{
  const sure=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
  function goster(K,Y){if(!S.el){S.el=document.createElement('div');S.el.id='ozet991';S.el.setAttribute('role','status');document.body.appendChild(S.el);}
   const n=Y.length,L=Y.slice(0,4).map(i=>`<li class="${rarCls(i)}"><i></i>${esc(i.unid?T('Tanımsız eşya','Unidentified item'):LANG12==='en'?trItemName12(i.n||i.name||labelText(i)):labelText(i))}</li>`).join('');
-  S.el.innerHTML=`<header><small>${T('Kat tamamlandı','Floor cleared')}</small><b>${T(K.f+'. kat','Floor '+K.f)}</b></header><dl><div><dt>${T('Süre','Time')}</dt><dd>${sure(K.t)}</dd></div><div><dt>${T('En sert vuruş','Best hit')}</dt><dd class="${K.kr?'kr':''}">${Math.round(K.mx).toLocaleString()}</dd></div><div><dt>${T('Düşen düşman','Slain')}</dt><dd>${K.ol}</dd></div><div><dt>${T('Bulunan eşya','Found')}</dt><dd>${n}</dd></div></dl>${n?`<ul>${L}${n>4?`<li class="dv">+${n-4}</li>`:''}</ul>`:''}`;
-  S.oz=6.5;S.el.classList.add('on');}
+  const ic=`<header><small>${T('Kat tamamlandı','Floor cleared')}</small><b>${T(K.f+'. kat','Floor '+K.f)}</b></header><dl><div><dt>${T('Süre','Time')}</dt><dd>${sure(K.t)}</dd></div><div><dt>${T('En sert vuruş','Best hit')}</dt><dd class="${K.kr?'kr':''}">${Math.round(K.mx).toLocaleString()}</dd></div><div><dt>${T('Düşen düşman','Slain')}</dt><dd>${K.ol}</dd></div><div><dt>${T('Bulunan eşya','Found')}</dt><dd>${n}</dd></div></dl>${n?`<ul>${L}${n>4?`<li class="dv">+${n-4}</li>`:''}</ul>`:''}`;
+  /* 1155: özet üstteki simgeye gider; şerit kapalıysa eski kart */if(typeof SERIT1155!=='undefined'&&SERIT1155.ozet(ic))return;
+  S.el.innerHTML=ic;S.oz=6.5;S.el.classList.add('on');}
  if(AK)XTICK.push(dt=>{if(S.oz!=null&&MODE==='play'){if(typeof AKICI754==='undefined'||!AKICI754.S.on)S.oz-=dt;if(S.oz<=0){S.oz=null;S.el.classList.remove('on');}}
   if(MODE!=='play'||!P||!Z||S.err>4)return;if(S.z!==Z){const K=S.K;S.z=Z;S.L=null;try{bitir(K);}catch(e){S.err++;console.warn('991 özet',e);}basla(Z);S.t=0;}
   if(S.K&&!P.dead)S.K.t+=dt;if((S.t-=dt)>0)return;S.t=.12;S.sn=(S.sn+1)%8;
