@@ -16493,13 +16493,16 @@ class PSys{
   const fade=typeof PA!=='undefined'&&this===PA&&activeContrast610(),cx=fade?camera.position.x:0,cy=fade?camera.position.y:0,cz=fade?camera.position.z:0;
   const vx=fade?P.x-cx:0,vy=fade?.94-cy:0,vz=fade?P.z-cz:0;
   const inv=fade?1/Math.max(.01,vx*vx+vy*vy+vz*vz):0;
-  const p=this.p,v=this.v;let j=0,lo=this.n,hi=-1;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
-   if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;this.removeLive(j,k);continue;}
+  // The live-slot swap order and every Float32 write remain the same.
+  // Cache the fixed typed-array references within this synchronous step.
+  const p=this.p,v=this.v,l=this.l,ml=this.ml,g=this.g,d=this.d,sz=this.s,s0=this.s0,gr=this.gr,alpha=this.a,base=this.baseAlpha,slots=this.liveSlots,index=this.slotIndex;
+  let alive=this.alive,j=0,lo=this.n,hi=-1;while(j<alive){const k=slots[j];l[k]-=dt;const k3=k*3;
+   if(l[k]<=0){p[k3+1]=-999;alpha[k]=0;const tail=slots[--alive];this.alive=alive;if(j<alive){slots[j]=tail;index[tail]=j;}index[k]=-1;continue;}
    j++;if(k<lo)lo=k;if(k>hi)hi=k;
-   v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
-   const t=this.l[k]/this.ml[k];const a=this.baseAlpha[k];this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));
-   this.a[k]=Math.abs(a)*Math.min(1,t*2.2)*(fade&&a<0?obscuringSpark610(p[k3],p[k3+1],p[k3+2],this.s[k],cx,cy,cz,vx,vy,vz,inv):1);}
-  this.geo.setDrawRange(this.alive?lo:0,this.alive?hi-lo+1:0);
+   v[k3+1]-=g[k]*dt;const dr=1-d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
+   const t=l[k]/ml[k];const a=base[k];sz[k]=s0[k]*(1+gr[k]*(1-t));
+   alpha[k]=Math.abs(a)*Math.min(1,t*2.2)*(fade&&a<0?obscuringSpark610(p[k3],p[k3+1],p[k3+2],sz[k],cx,cy,cz,vx,vy,vz,inv):1);}
+  this.geo.setDrawRange(alive?lo:0,alive?hi-lo+1:0);
  }
  clear(){
   const range=this.geo.drawRange;
@@ -99111,8 +99114,8 @@ const INIS997=(()=>{
    Cadı aynı motoru 1148'deki kendi paketiyle kullanır. Yalnız çizim: hasar, menzil, bekleme ve kombo saati değişmez. Klibin temas anı oyunun kendi temas anına biner,
    toparlanma kendi hızında akar; yeni vuruş, yürüyüş ve takla onu keser. Kapatma: SET.vurus997=false */
 // <997-dizin>
-const VURUS997_BIN={"url":"assets/hareket/vurus997.bin","v":"069a15a06a","bytes":465412};
-const VURUS997_IDX=[["great_0",1.2,0.32,59,0,0,1],["great_1",1.15,0.28,51,5841,0,1],["great_2",1.45,0.5,52,10890,0,1],["sword_0",1,0.27,38,16038,0,1],["sword_1",1,0.24,49,19800,0,1],["sword_2",1.35,0.52,76,24651,0,0],["axe_0",1.15,0.32,65,32175,0,1],["axe_1",1.15,0.32,57,38610,0,1],["axe_2",1.55,0.55,69,44253,0,1],["mace_0",1.05,0.3,41,51084,0,0],["mace_1",1.05,0.28,57,55143,0,0],["mace_2",1.4,0.5,55,60786,0,0],["hammer_0",1.5,0.46,57,66231,0,1],["hammer_1",1.85,0.72,81,71874,0,1],["spear_0",0.85,0.22,39,79893,0,1],["spear_1",0.9,0.24,40,83754,0,1],["spear_2",1.05,0.34,46,87714,0,1],["spear_3",1.4,0.42,51,92268,0,1],["blades_0",0.8,0.2,56,97317,1,0],["blades_1",0.8,0.17,42,103253,1,0],["blades_2",0.9,0.24,39,107705,1,0],["blades_5",1.35,0.3,69,111839,1,0],["flail_0",1.25,0.5,74,119153,0,0],["flail_1",1.2,0.24,71,126479,0,0],["flail_3",1.45,0.56,58,133508,0,0],["s_ezici",1.5,0.56,73,139250,0,1],["s_nara",1.6,0.5,40,146477,0,0],["s_hamle",1.8,0.78,81,150437,0,1],["s_kasirga",1.9,0.36,88,158456,0,1],["s_alev",1.45,0.44,71,167168,0,1],["s_kalkan",1.35,0.5,43,174197,0,0],["s_deprem",1.75,0.62,69,178454,0,1],["s_kilic",1.5,0.44,46,185285,0,0,0.45,1],["s_yeryarigi",1.65,0.52,51,189839,0,1],["s_gok",1.8,0.84,75,194888,0,0],["s_zincir",1.65,0.36,84,202313,0,0],["s_kiyamet",2.1,1.02,81,210629,0,1],["s_cap110",2,0.98,79,218648,0,1],["s_cap310",1.8,0.7,63,226469,0,0]];
+const VURUS997_BIN={"url":"assets/hareket/vurus997.bin","v":"685c8ff6f3","bytes":465624};
+const VURUS997_IDX=[["great_0",1.2,0.32,59,0,0,1],["great_1",1.15,0.28,51,5841,0,1],["great_2",1.45,0.5,52,10890,0,1],["sword_0",1,0.27,38,16038,0,1],["sword_1",1,0.24,49,19800,0,1],["sword_2",1.35,0.52,76,24651,0,0],["axe_0",1.15,0.32,65,32175,0,1],["axe_1",1.15,0.32,57,38610,0,1],["axe_2",1.55,0.55,69,44253,0,1],["mace_0",1.05,0.3,41,51084,0,0],["mace_1",1.05,0.28,57,55143,0,0],["mace_2",1.4,0.5,55,60786,0,0],["hammer_0",1.5,0.46,57,66231,0,1],["hammer_1",1.85,0.72,81,71874,0,1],["spear_0",0.85,0.22,39,79893,0,1],["spear_1",0.9,0.24,40,83754,0,1],["spear_2",1.05,0.34,46,87714,0,1],["spear_3",1.4,0.42,51,92268,0,1],["blades_0",0.8,0.2,56,97317,1,0],["blades_1",0.8,0.17,42,103253,1,0],["blades_2",0.9,0.24,39,107705,1,0],["blades_5",1.35,0.3,70,111839,1,0],["flail_0",1.25,0.5,74,119259,0,0],["flail_1",1.2,0.24,71,126585,0,0],["flail_3",1.45,0.56,58,133614,0,0],["s_ezici",1.5,0.56,73,139356,0,1],["s_nara",1.6,0.5,40,146583,0,0],["s_hamle",1.8,0.78,81,150543,0,1],["s_kasirga",1.9,0.36,88,158562,0,1],["s_alev",1.45,0.44,71,167274,0,1],["s_kalkan",1.35,0.5,43,174303,0,0],["s_deprem",1.75,0.62,69,178560,0,1],["s_kilic",1.5,0.44,46,185391,0,0,0.45,1],["s_yeryarigi",1.65,0.52,51,189945,0,1],["s_gok",1.8,0.84,75,194994,0,0],["s_zincir",1.65,0.36,84,202419,0,0],["s_kiyamet",2.1,1.02,81,210735,0,1],["s_cap110",2,0.98,79,218754,0,1],["s_cap310",1.8,0.7,63,226575,0,0]];
 // </997-dizin>
 const VURUS997=(()=>{
  const KEM=['pelvis','spine_01','spine_02','spine_03','neck_01','head','clavicle_l','upperarm_l','lowerarm_l','hand_l','clavicle_r','upperarm_r','lowerarm_r','hand_r','thigh_l','calf_l','foot_l','ball_l','thigh_r','calf_r','foot_r','ball_r'];
@@ -109844,8 +109847,8 @@ const MOB1147=(()=>{
    Kaynak: tools/cadi_buyu/klipler.js → node tools/sovalye_vurus/pisir.cjs --cadi → assets/hareket/cadi1148.bin. Hareketler elde yazıldı.
    Oynatıcı 997'dir; burada yalnız cadının paketi var. Hasar, menzil, bekleme ve mana değişmez. Kapatma: SET.cadi1148=false */
 // <1148-dizin>
-const VURUS1148_BIN={"url":"assets/hareket/cadi1148.bin","v":"0d7df1433a","bytes":366132};
-const VURUS1148_IDX=[["staff_0",1,0.26,43,0,0,1],["staff_1",1.05,0.26,48,4257,0,1],["staff_2",1.45,0.28,63,9009,0,1],["lstaff_0",1.35,0.26,49,15246,0,1],["lstaff_1",1.75,0.26,76,20097,0,1],["wand_0",0.95,0.26,42,27621,0,0],["wand_1",0.95,0.26,52,31779,0,0],["wand_2",1.35,0.27,51,36927,0,0],["twand_0",0.7,0.22,24,41976,1,0],["twand_1",0.7,0.22,26,44520,1,0],["twand_2",1.2,0.27,37,47276,1,0],["orb_0",1.05,0.26,40,51198,0,2],["orb_1",1.1,0.26,42,55158,0,2],["orb_2",1.55,0.3,57,59316,0,2],["tome_0",1.05,0.26,54,64959,0,2],["tome_1",1.05,0.26,32,70305,0,2],["tome_2",1.45,0.28,44,73473,0,2],["scepter_0",1.25,0.32,42,77829,0,0],["scepter_1",1.75,0.34,44,81987,0,0],["athame_0",0.8,0.22,38,86343,0,0],["athame_1",0.8,0.22,41,90105,0,0],["athame_2",0.9,0.23,42,94164,0,0],["athame_3",1.45,0.27,72,98322,0,0],["c_atestopu",1.25,0.27,49,105450,0,0],["c_buzhalka",1.35,0.28,48,110301,0,0],["c_zincir",1.3,0.26,56,115053,0,0],["c_buzmizrak",1.3,0.27,41,120597,0,0],["c_alevduvar",1.45,0.4,50,124656,0,0],["c_isin",1.15,0.14,35,129606,0,0],["c_kar",2,0.5,39,133071,0,0],["c_yorunge",1.55,0.42,74,136932,0,0],["c_goktasi",2.1,0.95,53,144258,0,0],["c_ejder",1.7,0.26,45,149505,0,0],["c_buzkalkan",1.5,0.36,27,153960,0,0],["c_tesla",1.75,0.5,67,156633,0,0],["c_yildirim",2,0.5,66,163266,0,0],["c_atesyag",1.9,0.5,72,169800,0,0],["c_sifir",2.1,0.32,62,176928,0,0]];
+const VURUS1148_BIN={"url":"assets/hareket/cadi1148.bin","v":"a4f1b3fa58","bytes":367546};
+const VURUS1148_IDX=[["staff_0",1,0.26,43,0,0,1],["staff_1",1.05,0.26,48,4257,0,1],["staff_2",1.45,0.28,63,9009,0,1],["lstaff_0",1.35,0.26,49,15246,0,1],["lstaff_1",1.75,0.26,76,20097,0,1],["wand_0",0.95,0.26,42,27621,0,0],["wand_1",0.95,0.26,52,31779,0,0],["wand_2",1.35,0.27,52,36927,0,0],["twand_0",0.7,0.22,24,42075,1,0],["twand_1",0.7,0.22,26,44619,1,0],["twand_2",1.2,0.27,39,47375,1,0],["orb_0",1.05,0.26,40,51509,0,2],["orb_1",1.1,0.26,42,55469,0,2],["orb_2",1.55,0.3,57,59627,0,2],["tome_0",1.05,0.26,54,65270,0,2],["tome_1",1.05,0.26,32,70616,0,2],["tome_2",1.45,0.28,44,73784,0,2],["scepter_0",1.25,0.32,42,78140,0,0],["scepter_1",1.75,0.34,44,82298,0,0],["athame_0",0.8,0.22,38,86654,0,0],["athame_1",0.8,0.22,41,90416,0,0],["athame_2",0.9,0.23,42,94475,0,0],["athame_3",1.45,0.27,72,98633,0,0],["c_atestopu",1.25,0.27,49,105761,0,0],["c_buzhalka",1.35,0.28,48,110612,0,0],["c_zincir",1.3,0.26,56,115364,0,0],["c_buzmizrak",1.3,0.27,45,120908,0,0],["c_alevduvar",1.45,0.4,50,125363,0,0],["c_isin",1.15,0.14,35,130313,0,0],["c_kar",2,0.5,39,133778,0,0],["c_yorunge",1.55,0.42,74,137639,0,0],["c_goktasi",2.1,0.95,53,144965,0,0],["c_ejder",1.7,0.26,45,150212,0,0],["c_buzkalkan",1.5,0.36,27,154667,0,0],["c_tesla",1.75,0.5,67,157340,0,0],["c_yildirim",2,0.5,66,163973,0,0],["c_atesyag",1.9,0.5,72,170507,0,0],["c_sifir",2.1,0.32,62,177635,0,0]];
 // </1148-dizin>
 VURUS997.SINIF.cadi=VURUS997.paket(VURUS1148_BIN,VURUS1148_IDX,{
  /* silahın kombo adımı → klip */
