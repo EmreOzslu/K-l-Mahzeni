@@ -2,7 +2,7 @@
 let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
 const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25,aeq9:false};
-try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('km2set')||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))for(const k of Object.keys(d))if(k!=='__proto__')SET[k]=d[k];}catch(e){}
 if(!['auto','low','mid','high'].includes(SET.q))SET.q='auto';
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 function gameLanguage489(){
