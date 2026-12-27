@@ -909,7 +909,7 @@
 | `x/1031_patron.js` | 1031 · V10-B5 · Bölüm sonu patronunun dövüş süresi dar aralıkta kalır. | 2 |
 | `x/1032_egri.js` | 1032 · V10-B4 · Komşu katlar arasında zorluk sıçramasın. | 1 |
 | `x/1033_on_kat2.js` | 1033 · V10-B3 · İkinci bölümün on katı elle: 55, 60 … 100. Planı ve sahneyi 713'ün kalıbına ekler; her katta birinci bölümde olmayan tek bir oyun var. | 33 |
-| `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 7 |
+| `x/1034_yonetici.js` | 1034 · Yönetici sınama kahramanları. Yalnız sunucunun yönetici dediği hesapta (kapalı beta, /api/account → isAdmin) görünür; başka hesapta hiçbir şey eklenmez. | 8 |
 | `x/1035_gorunum.js` | 1035 · Görünüm: kasaba ve mahzen için beşer ışık dili. 678'in bölge profilini ve yüzeylerin son adımındaki kontrast/pozlama/ikili tonu değiştirir; telefon ve bilgisayarda aynı yol, HUD etkilenmez. | 6 |
 | `x/1036_netlik.js` | 1036 · Netlik: göz neye bakacağını bilsin (Emre, 26 Ara: "nesneleri ayırt etmek zor, göz yoruyor"; efektler %60 kısık, cümbüş ancak ileri oyunda). | 5 |
 | `x/1036b_isabet.js` | 1036b · İsabet parıltısı ve ayak gölgesi (Emre, 27 Ara: "vurduğumuz yerde hafif efekt çıksın, aldığımız darbede de"). | 4 |
